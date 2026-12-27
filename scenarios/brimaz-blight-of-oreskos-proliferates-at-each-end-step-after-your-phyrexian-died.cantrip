@@ -1,0 +1,50 @@
+# Brimaz: "At the beginning of each end step, if a Phyrexian died under your control this turn, proliferate."
+# Glistener Elf's cast made an Incubator with one counter. Bot2's Shock kills the Elf on turn 2, and at the end step
+# of Bot2's turn Bot1 proliferates (CR 701.34a). On turn 3 no Phyrexian died, so its end step has no trigger.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Brimaz, Blight of Oreskos
+Glistener Elf
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Brimaz, Blight of Oreskos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Glistener Elf)
+[T2 Bot2.End]
+? Stack = Brimaz, Blight of Oreskos
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Incubator Token)
+? Turn = 2
+? Step = End
+? Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
