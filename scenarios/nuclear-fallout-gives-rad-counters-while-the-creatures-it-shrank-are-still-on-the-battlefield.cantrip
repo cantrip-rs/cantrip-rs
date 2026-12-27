@@ -1,0 +1,58 @@
+# Nuclear Fallout for X = 3 against Bot2's Vorinclex, Monstrous Raider (6/6): -6/-6 leaves it at toughness 0, but it is
+# still on the battlefield as the rad counters are given, since state-based actions wait for the spell to finish
+# resolving (CR 704.3). So it halves them (CR 122.1, 614.1): each player gets one, not three, and then Vorinclex dies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Swamp
+Nuclear Fallout
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Vorinclex, Monstrous Raider
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Vorinclex, Monstrous Raider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nuclear Fallout.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Rad = 1
+Bot2.Rad = 1
+Bot2.Graveyard = Vorinclex, Monstrous Raider; Black Lotus

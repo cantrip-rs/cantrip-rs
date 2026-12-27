@@ -1,0 +1,95 @@
+# Nuclear Fallout for X = 1 in a game of three: "twice -X/-X" is -2/-2 on every creature, whoever controls it (CR 611.2c),
+# and each player - the caster and both opponents - gets one rad counter (CR 122.1i). Bot1's Grizzly Bears (2/2) dies, Bot2's
+# Craw Wurm (6/4) is 4/2 and Bot3's Hill Giant (3/3) is 1/1. Memnite, cast after the spell resolved, is not affected.
+# It is a sorcery: it is not offered in Bot1's own upkeep though {B}{B} could be paid. On the next turn the effect has ended.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Nuclear Fallout
+Memnite
+Swamp
+Island
+Swamp
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Craw Wurm
+Forest x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Hill Giant.Cast
+[T4 Bot1.Upkeep]
+! Bot1.Hand.Nuclear Fallout.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nuclear Fallout.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Grizzly Bears; Nuclear Fallout
+? Bot2.Battlefield.Craw Wurm.Power = 4
+? Bot2.Battlefield.Craw Wurm.Toughness = 2
+? Bot3.Battlefield.Hill Giant.Power = 1
+? Bot3.Battlefield.Hill Giant.Toughness = 1
+? Bot1.Rad = 1
+? Bot2.Rad = 1
+? Bot3.Rad = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot2.Upkeep]
+
+[Expect]
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot2.Battlefield.Craw Wurm.Toughness = 4
+Bot3.Battlefield.Hill Giant.Power = 3
+Bot3.Battlefield.Hill Giant.Toughness = 3
+Bot1.Battlefield.Memnite.Toughness = 1

@@ -1,0 +1,95 @@
+# Nuclear Fallout's cost and its X (CR 107.3, 122.1i). With one black source untapped, and two of other colors, the cost
+# {X}{B}{B} can't be paid even for X = 0. Cast for X = 0 with {B}{B}, nothing is changed and no player gets a rad counter:
+# Ornithopter stays 0/2. Cast for X = 2 ({2}{B}{B}), every creature gets -4/-4: Bot2's Craw Wurm, toughness 4, dies and
+# Leatherback Baloth, toughness 5, is left 0/1; Darksteel Myr is indestructible and still dies of toughness below 1 (CR 704.5f).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Swamp
+Nuclear Fallout
+Nuclear Fallout
+Island
+Swamp
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Craw Wurm
+Leatherback Baloth
+Ornithopter
+Darksteel Myr
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Nuclear Fallout.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nuclear Fallout.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+? Bot2.Battlefield.Craw Wurm.Toughness = 4
+? Bot1.Rad = (absent)
+? Bot2.Rad = (absent)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nuclear Fallout.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 0
+Bot2.Battlefield.Leatherback Baloth.Toughness = 1
+Bot2.Battlefield.Craw Wurm = (absent)
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Darksteel Myr = (absent)
+Bot1.Rad = 2
+Bot2.Rad = 2
