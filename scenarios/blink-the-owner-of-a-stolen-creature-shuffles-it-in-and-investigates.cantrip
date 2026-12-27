@@ -1,0 +1,60 @@
+# Blink, chapter I: "Its owner shuffles it into their library, then investigates." Bot1 controls Bot2's Hill Giant through Act of Treason: it
+# goes into Bot2's library, and the Clue is Bot2's.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Act of Treason
+Blink
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Hill Giant
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Gleemox; Hill Giant
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Blink.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 17
+? Bot2.Library.Count = 15
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Gleemox; Blink
+Bot1.Library.Count = 17
+Bot2.Library.Count = 16
+Bot2.Battlefield = Gleemox; Clue Token
