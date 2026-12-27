@@ -1,0 +1,53 @@
+# Rise of Eagles: "Create two 2/2 blue Bird enchantment creature tokens with flying. Scry 1." (CR 111.4, 205.2a, 701.22). Bot1 pays
+# {4}{U}{U} on turn 5 with three Islands (blue), Sol Ring ({C}{C}) and Mox Sapphire (blue); Mox Sapphire was cast for free on turn 1.
+# The two tokens are "Enchantment Creature - Bird" 2/2 blue with flying, then the scry prompt appears: the top Island goes to the bottom.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Sol Ring
+Island
+Island
+Rise of Eagles
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rise of Eagles.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Bird Token#1.Types = Enchantment; Creature
+Bot1.Battlefield.Bird Token#1.Subtypes = Bird
+Bot1.Battlefield.Bird Token#1.Power = 2
+Bot1.Battlefield.Bird Token#1.Toughness = 2
+Bot1.Battlefield.Bird Token#1.Keywords = Flying
+Bot1.Battlefield.Bird Token#2.Colors = Blue
+Bot1.Battlefield.Bird Token#2.Power = 2
+Bot1.Battlefield = Island; Island; Island; Mox Sapphire; Sol Ring; Bird Token; Bird Token
+Bot1.Hand.Count = 3
