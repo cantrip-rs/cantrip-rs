@@ -1,0 +1,35 @@
+# Marauding Knight, "for each Plains your opponents control" (ruling 2004-10-04): in a three-player game Bot2 and Bot3 each play a Plains,
+# and the 2/2 Knight becomes 3/3 and then 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Marauding Knight
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Bot3 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marauding Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Marauding Knight.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+? Bot1.Battlefield.Marauding Knight.Power = 3
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Marauding Knight.Power = 4
+Bot1.Battlefield.Marauding Knight.Toughness = 4

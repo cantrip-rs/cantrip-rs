@@ -1,0 +1,55 @@
+# Marauding Knight: on turn 4 Bot2 plays its second Plains, so the Knight is a 4/4. Protection from white does not stop Bot2's
+# Lightning Bolt (red): it deals 3 damage, and the 4/4 survives with 3 damage marked.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Marauding Knight
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Plains
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Marauding Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+? Bot1.Battlefield.Marauding Knight.Power = 4
+? Bot1.Battlefield.Marauding Knight.Toughness = 4
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Marauding Knight)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Marauding Knight.Damage = 3
+? Bot1.Battlefield.Marauding Knight.Power = 4
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Lightning Bolt
