@@ -1,0 +1,45 @@
+# Tangled Skyline gives Phyrexians reach (CR 702.17b): on turn 3 Mox Pearl and Forest transform the five-counter Incubator into a 5/5
+# Phyrexian Token, which blocks Bot2's Ornithopter (a 0/2 flyer) on turn 4. The Ornithopter dies and Bot1 stays at 25 life.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Tangled Skyline
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tangled Skyline.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter)
+Bot1.Block(Phyrexian Token > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 25
+Bot1.Battlefield.Phyrexian Token.Power = 5
+Bot2.Graveyard = Ornithopter
