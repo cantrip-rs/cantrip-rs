@@ -1,0 +1,58 @@
+# Both colour words of Rattleblaze Scarecrow are read through its own text (CR 612.2). With green Grizzly Bears it has nothing;
+# Sleight of Mind changes red to green and gives it haste, a second one changes black to green, and it returns when Murder kills
+# it.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Rattleblaze Scarecrow
+Grizzly Bears
+Sleight of Mind
+Sleight of Mind
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Rattleblaze Scarecrow.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rattleblaze Scarecrow.Keywords = (absent)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Rattleblaze Scarecrow; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+? Bot1.Battlefield.Rattleblaze Scarecrow.Keywords = Haste
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Rattleblaze Scarecrow; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Rattleblaze Scarecrow; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Rattleblaze Scarecrow.Counters.MinusOneMinusOne = 1
