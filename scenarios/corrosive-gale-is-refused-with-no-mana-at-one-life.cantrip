@@ -1,0 +1,24 @@
+# Corrosive Gale ({X}{G/P}) with no mana at all, at one life: the {G/P} can be paid with {G} or 2 life (CR 107.4f), and Bot1 has neither,
+# so the cast is refused and the Gale stays in hand.
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Ornithopter
+Corrosive Gale
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Corrosive Gale.Cast(X: 0; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard =
+Bot1.Life = 1
