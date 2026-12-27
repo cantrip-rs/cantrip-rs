@@ -1,0 +1,96 @@
+# Mari, the Killing Quill {1}{B}{B} 3/2: Bot2's Memnite dies and is exiled with a hit counter on it; the dead Goblin
+# token is no card in exile (CR 111.7). Mari, an Assassin, Ali Baba, a Rogue, and Cateran Persuader, a Mercenary, have
+# deathtouch, Ornithopter hasn't. Mari and Ali Baba deal combat damage to Bot2: Mari's trigger takes the only hit
+# counter for a card and two Treasures, Ali Baba's finds none. {R}{R} and {B} don't cast Mari.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mari, the Killing Quill
+Ali Baba
+Shock
+Shock
+Mox Ruby
+Mox Jet
+Cateran Persuader
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Pearl
+Dragon Fodder
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Actions]
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Mox Jet#1.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Mari, the Killing Quill.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mari, the Killing Quill.Cast(Spend: B, B, B)
+Bot1.Hand.Ali Baba.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Cateran Persuader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock#1.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot2.Exile.Memnite.Counters.Hit = 1
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Battlefield.Mari, the Killing Quill.Keywords = Deathtouch
+? Bot1.Battlefield.Ali Baba.Keywords = Deathtouch
+? Bot1.Battlefield.Cateran Persuader.Keywords = Deathtouch
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Hand.Count = 0
+Bot1.Attack(Mari, the Killing Quill; Ali Baba)
+Bot1.Triggers(Mari, the Killing Quill; Ali Baba)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Exile = Memnite
+Bot2.Exile.Memnite.Counters.Hit = (absent)
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
