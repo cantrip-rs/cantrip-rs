@@ -1766,6 +1766,23 @@ pub fn you_attack_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<F
     }
 }
 
+/// "Whenever one or more [subtype] you control attack a player" (CR 508.1, 603.2c): a creature of the subtype under the ability's
+/// controller's control (`SUBTYPE` a `Subtype` as `u16`, `lands::sub`, read through the words of the source's text, CR 612.2),
+/// declared as an attacker of a player rather than a planeswalker or battle. Each player attacked is a batch of its own
+/// (`batch_by_data` on the defender), so the ability triggers once for each player they attack, whatever their number. A creature
+/// put onto the battlefield attacking was never declared as an attacker (CR 508.4) and triggers nothing. Attuma, Atlantean Warlord
+/// (Merfolk) and Meriadoc Brandybuck (Halflings) print it.
+pub fn one_or_more_of_subtype_you_control_attack_a_player<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, defender: Target::Player(player), .. }
+            if q.controller(*attacker) == me.controller && q.chars(*attacker).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) =>
+        {
+            Some(Fired { subject: Target::Object(*attacker), data: [0, player.0 as u32] })
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a creature deals combat damage to one of your opponents" (CR 510.2, 603.2), whoever controls the creature: one trigger
 /// for each creature that deals combat damage to a player who is an opponent of the ability's controller. The creature is the
 /// subject ("its controller") and the damaged player rides along in `data[0]` ("that opponent"), and in
