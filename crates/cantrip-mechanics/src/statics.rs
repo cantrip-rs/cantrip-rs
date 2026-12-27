@@ -1684,6 +1684,28 @@ pub fn has_activated_abilities_of_creature_cards_exiled_with_it(view: &dyn Layer
     grant_activated_abilities_from(view, &cards, chars);
 }
 
+/// "As long as the top card of your library is a [kind of] card, this creature has all activated abilities of that card"
+/// (CR 604.1, 613.1f), a layer-6 apply; `is_that_kind` judges the card as the layers made it. It is the card the controller's
+/// library is played with revealed, so the source needs a "play with the top card of your library revealed" rule: a new top card is
+/// not revealed until the spell being cast, or the ability being activated, has been (CR 401.5), and until then the source has none
+/// of its abilities (Conspicuous Snoop's ruling). The one revealed may also just have left, as the spell being cast. The abilities
+/// are the source's own, as `grant_activated_abilities_from` gives them, so an ability that names that card means the source.
+/// Conspicuous Snoop (a Goblin card) and Skill Borrower (an artifact or creature card) print it.
+pub fn has_activated_abilities_of_revealed_library_top(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars, is_that_kind: impl Fn(&Chars) -> bool) {
+    let s = view.state();
+    let controller = view.controller(source);
+    let cards: Vec<_> = s
+        .player(controller)
+        .revealed_library_top
+        .filter(|&top| s.library_top(controller) == Some(top))
+        .map(|top| (top, view.chars(top)))
+        .filter(|(_, card)| is_that_kind(card))
+        .map(|(top, card)| (top, card.card))
+        .into_iter()
+        .collect();
+    grant_activated_abilities_from(view, &cards, chars);
+}
+
 /// "Has all activated and triggered abilities of [the card]" (CR 602.1, 603.1, 613.1f), a layer-6 apply for the one card `donor`: its
 /// activated abilities as `grant_activated_abilities_from` gives them, then each triggered ability it prints, as written, each lent with
 /// the card as its donor (CR 113.2c). Koh, the Face Stealer (the last chosen card) and Idris, Soul of the TARDIS (the exiled card)
