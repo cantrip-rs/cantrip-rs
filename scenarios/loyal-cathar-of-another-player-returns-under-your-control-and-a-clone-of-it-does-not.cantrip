@@ -1,0 +1,69 @@
+# Bot2 takes Bot1's Loyal Cathar with Act of Treason and sacrifices it: Unhallowed Cathar enters under Bot2's
+# control and stays there. Clone, not a double-faced card, dies as a copy of Loyal Cathar on Bot1's side and stays
+# in the graveyard at the end step (CR 712.11a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Loyal Cathar
+Clone
+Loyal Cathar
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Carrion Feeder
+Act of Treason
+Murder
+Black Lotus
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Loyal Cathar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Loyal Cathar#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Carrion Feeder.Activate
+Bot2.Choose(Loyal Cathar)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Loyal Cathar)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 4
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Carrion Feeder; Mox Jet; Unhallowed Cathar
+Bot1.Battlefield = Mox Sapphire
+Bot1.Graveyard.Count = 3
