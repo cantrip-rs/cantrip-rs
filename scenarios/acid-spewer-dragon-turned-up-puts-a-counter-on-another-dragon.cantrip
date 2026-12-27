@@ -1,0 +1,62 @@
+# Acid-Spewer Dragon (Megamorph {5}{B}{B}, CR 702.37b) with another Dragon in play. Turn 1: Dragon Hatchling ({1}{R}) is cast face
+# up with Mox Jet and Mox Ruby, then Acid-Spewer is cast face down for {3} with three more moxen. On turn 3 five moxen are one
+# short of the {5}{B}{B} seven, so the turn-up is refused (CR 702.37e); Black Lotus adds three black, and four moxen pay the rest.
+# The turned-up trigger puts a +1/+1 counter on the Hatchling (0/1 becomes 1/2) and not on Acid-Spewer itself, whose only counter
+# is the megamorph counter (3/3 printed becomes 4/4).
+
+[Bot1 Deck]
+Black Lotus
+Acid-Spewer Dragon
+Dragon Hatchling
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Acid-Spewer Dragon.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Acid-Spewer Dragon.Power = 4
+Bot1.Battlefield.Acid-Spewer Dragon.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Dragon Hatchling.Power = 1
+Bot1.Battlefield.Dragon Hatchling.Counters.PlusOnePlusOne = 1

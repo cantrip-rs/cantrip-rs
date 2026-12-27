@@ -1,0 +1,47 @@
+# Acid-Spewer Dragon (Megamorph {5}{B}{B}, CR 702.37b): on turn 3 Mox Jet, Mox Pearl, Mox Sapphire and Mox Ruby and the three
+# green mana of a second Black Lotus make seven mana, the right amount, but only one of it is black and the cost needs two. So it
+# can't be turned face up (CR 702.37e) and stays a face-down 2/2 (CR 708.2a).
+
+[Bot1 Deck]
+Black Lotus
+Acid-Spewer Dragon
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Acid-Spewer Dragon.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Turn = 3
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Toughness = 2
