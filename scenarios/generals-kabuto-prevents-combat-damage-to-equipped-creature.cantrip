@@ -1,0 +1,50 @@
+# General's Kabuto: Ornithopter is equipped on T3. On T4 Bot2's Memnite attacks and Ornithopter blocks; the 1 combat
+# damage Memnite would deal to Ornithopter is prevented, so Ornithopter has no damage (CR 615.1).
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+General's Kabuto
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.General's Kabuto.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.General's Kabuto.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.General's Kabuto.AttachedTo = Ornithopter
+[T4 Bot2.Attackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Ornithopter.Damage = 0
+? Bot2.Battlefield.Memnite.Damage = 0
+? Bot1.Life = 20
