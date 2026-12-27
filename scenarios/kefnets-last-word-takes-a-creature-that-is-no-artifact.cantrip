@@ -1,0 +1,48 @@
+# Kefnet's Last Word {2}{U}{U}: "Gain control of target artifact, creature, or enchantment. Lands you control don't untap during
+# your next untap step." Bot2 casts Llanowar Elves on turn 2, a creature that is no artifact (CR 613.1b). On turn 7 Bot1 takes it
+# with four Islands and keeps it. Bot2 keeps its Forest.
+# A land is refused first, with the same mana in the pool that then pays for the legal cast (CR 115.1).
+
+[Bot1 Deck]
+Kefnet's Last Word
+Island x6
+Island x14
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x6
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+! Bot1.Hand.Kefnet's Last Word.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Kefnet's Last Word.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Llanowar Elves
+Bot1.Graveyard = Kefnet's Last Word
+Bot2.Battlefield = Forest

@@ -1,0 +1,43 @@
+# Kefnet's Last Word: "Lands you control don't untap during your next untap step" is a rule about the step, not about the lands Bot1
+# has as the spell resolves (CR 611.2c; ruling of 2017-07-14). Bot1 plays its second Island after the spell and taps it: neither
+# Island untaps on turn 5, the Moxen do, and on turn 7 both Islands untap.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Kefnet's Last Word
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kefnet's Last Word.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Island#1.Tapped = true
+? Bot1.Battlefield.Island#2.Tapped = true
+? Bot1.Battlefield.Mox Pearl.Tapped = false
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Island#1.Tapped = false
+Bot1.Battlefield.Island#2.Tapped = false
+Bot1.Battlefield = Island; Island; Mox Sapphire; Mox Sapphire; Mox Pearl; Memnite

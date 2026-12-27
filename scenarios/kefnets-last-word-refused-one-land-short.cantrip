@@ -1,0 +1,36 @@
+# Kefnet's Last Word {2}{U}{U}: "Gain control of target artifact, creature, or enchantment. Lands you control don't untap during
+# your next untap step." On turn 5 Bot1 has only three Islands, one short of the four mana the cost needs (CR 601.2f, 601.2h).
+# The spell is refused for cost, so nothing is taken and Bot2's Memnite stays with Bot2.
+
+[Bot1 Deck]
+Kefnet's Last Word
+Island x6
+Island x14
+
+[Bot2 Deck]
+Memnite
+Forest x6
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Kefnet's Last Word.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Kefnet's Last Word; Island; Island; Island; Island; Island
+Bot1.Battlefield = Island; Island; Island
+Bot2.Battlefield = Forest; Memnite

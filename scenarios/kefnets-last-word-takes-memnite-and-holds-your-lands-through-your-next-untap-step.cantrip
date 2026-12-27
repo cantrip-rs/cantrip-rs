@@ -1,0 +1,55 @@
+# Kefnet's Last Word {2}{U}{U}: "Gain control of target artifact, creature, or enchantment. Lands you control don't untap during
+# your next untap step." On turn 7 Bot1 has four Islands and casts it on Bot2's Memnite, which Bot1 keeps (CR 613.1b, 611.2a). The
+# four Islands tapped for the cost stay tapped through Bot1's untap step on turn 9 (CR 502.3, 611.2c), and untap on turn 11, the
+# step after that. Bot2 keeps its Forest, and the spell goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Kefnet's Last Word
+Island x6
+Island x14
+
+[Bot2 Deck]
+Memnite
+Forest x6
+Forest x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Kefnet's Last Word.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield = Forest
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Island#1.Tapped = true
+? Bot1.Battlefield.Island#4.Tapped = true
+[T10 Bot2.Main1]
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Island#1.Tapped = false
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Memnite
+Bot2.Battlefield = Forest
+Bot1.Graveyard = Kefnet's Last Word
