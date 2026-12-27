@@ -1,0 +1,51 @@
+# Grave Upheaval ({4}{B}{R}): "Put target creature card from a graveyard onto the battlefield under your control. It gains haste." Bot1 puts
+# Cragsmasher Yeti into its graveyard by mountaincycling on turn 1, then on turn 3 pays six mana with a Mountain and five moxes and takes the Yeti
+# back with haste.
+
+[Bot1 Deck]
+Grave Upheaval
+Cragsmasher Yeti
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cragsmasher Yeti.Activate(Ability: Mountaincycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grave Upheaval.Cast(Bot1.Graveyard.Cragsmasher Yeti)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Grave Upheaval
+Bot1.Hand = Island
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Cragsmasher Yeti.Keywords = Haste; Trample
+Bot1.Battlefield.Cragsmasher Yeti.SummoningSick = false
+Bot1.Battlefield.Cragsmasher Yeti.Tapped = false
