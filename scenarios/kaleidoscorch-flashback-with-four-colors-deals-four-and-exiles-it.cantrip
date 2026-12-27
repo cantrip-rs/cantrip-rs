@@ -1,0 +1,50 @@
+# Kaleidoscorch cast from hand on Turn 1 with Mox Ruby (R) and an Island (U): two colors, so Bot2 goes to 18. On Turn 3 Mox Jet (B),
+# Mox Pearl (W), Mox Ruby (R), Mox Sapphire (U) and an Island (U) pay the flashback {4}{R} exactly: four colors (R, U, B, W), so X is 4
+# and Bot2 goes from 18 to 14. The spell is then exiled.
+
+[Bot1 Deck]
+Kaleidoscorch
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kaleidoscorch.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Kaleidoscorch.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Kaleidoscorch
+Bot1.Graveyard.Count = 0
+Bot2.Life = 14

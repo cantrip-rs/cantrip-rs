@@ -1,0 +1,31 @@
+# Kaleidoscorch {1}{R} cast from hand on Turn 1 with Mox Ruby (R) and Mox Sapphire (U): two colors spent, so X is 2 and Bot2 goes from
+# 20 to 18. A Mox is not a legal "any target", so the cast at Mox Ruby is refused first. The spell goes to the graveyard.
+
+[Bot1 Deck]
+Kaleidoscorch
+Mox Ruby
+Mox Sapphire
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Kaleidoscorch.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Kaleidoscorch.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Graveyard = Kaleidoscorch
