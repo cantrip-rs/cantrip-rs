@@ -1,0 +1,118 @@
+# Red XIII, Proud Warrior: "you" is its controller, and an Equipment modifies whoever controls it (ruling 2025-06-06). Turn 1 Red XIII
+# returns the Holy Strength (an Aura) Bot1 discarded to Careful Study. Bot2's Memnite is equipped with Bot2's Bonesplitter, and has
+# no keywords while Bot2 controls it. Turn 3 Bot1's Holy Strength modifies its Runeclaw Bear, and Act of Treason takes the Memnite:
+# it gains vigilance and trample with Bot2's Bonesplitter on it. Turn 4 Bot2 takes Red XIII with Act of Treason: its Memnite has
+# them now, Bot1's Bear does not.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Careful Study
+Holy Strength
+Red XIII, Proud Warrior
+Mox Ruby
+Island
+Ancestral Recall
+Runeclaw Bear
+Act of Treason
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Ruby
+Memnite
+Bonesplitter
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Island)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Red XIII, Proud Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Holy Strength
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Ability: Equip; Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Runeclaw Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Runeclaw Bear)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Runeclaw Bear.Keywords = Trample; Vigilance
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste; Trample; Vigilance
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Red XIII, Proud Warrior)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Red XIII, Proud Warrior.Keywords = Haste; Trample; Vigilance
+Bot2.Battlefield.Memnite.Keywords = Trample; Vigilance
+Bot1.Battlefield.Runeclaw Bear.Keywords = (absent)

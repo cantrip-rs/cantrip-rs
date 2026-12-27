@@ -1,0 +1,90 @@
+# Red XIII, Proud Warrior: "When Red XIII enters, return target Aura or Equipment card from your graveyard to your hand." Bot1's
+# Careful Studies put Bonesplitter and Holy Strength (turn 1), Memnite (an artifact creature) and Glorious Anthem (an enchantment
+# that is no Aura; turn 3) into its graveyard; turn 2 Bot2's puts Leonin Scimitar into Bot2's. Turn 3 the cast is first refused with
+# three untapped sources and no green. Paid {1}{R}{G}, Red XIII's trigger may not target Memnite, the Anthem or Bot2's Scimitar, and
+# Bot1 takes Bonesplitter.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Careful Study
+Careful Study
+Bonesplitter
+Holy Strength
+Memnite
+Glorious Anthem
+Mox Jet
+Red XIII, Proud Warrior
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Careful Study
+Leonin Scimitar
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonesplitter; Holy Strength)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Leonin Scimitar; Island#1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Glorious Anthem)
+! Bot1.Hand.Red XIII, Proud Warrior.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Red XIII, Proud Warrior.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Memnite)
+! Bot1.Target(Glorious Anthem)
+! Bot1.Target(Bot2.Graveyard.Leonin Scimitar)
+Bot1.Target(Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Red XIII, Proud Warrior.Types = Creature
+Bot1.Battlefield.Red XIII, Proud Warrior.Supertypes = Legendary
+Bot1.Battlefield.Red XIII, Proud Warrior.Subtypes = Beast; Warrior
+Bot1.Battlefield.Red XIII, Proud Warrior.Colors = Green; Red
+Bot1.Battlefield.Red XIII, Proud Warrior.Power = 3
+Bot1.Battlefield.Red XIII, Proud Warrior.Toughness = 3
+Bot1.Battlefield.Red XIII, Proud Warrior.Keywords = Trample; Vigilance
+Bot1.Hand = Bonesplitter
+Bot2.Graveyard.Count = 3

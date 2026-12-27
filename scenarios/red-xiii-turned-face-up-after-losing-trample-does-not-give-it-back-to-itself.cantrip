@@ -1,0 +1,70 @@
+# Red XIII, Proud Warrior: "Other modified creatures" leaves Red XIII out, though it is modified. Turn 1 Bot1's Soul Summons
+# manifests Red XIII from the top of its library. Turn 3 the face-down creature gets Bonesplitter, and Walking Sponge makes it lose
+# trample until end of turn; Bot1 then turns it face up for {1}{R}{G} (CR 701.40b), which gives Red XIII and so its static
+# ability a new timestamp, later than the Sponge's effect (CR 613.7f, 613.7a). Its grant does not reach itself: it has vigilance
+# alone, though the Bonesplitter keeps it modified.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Walking Sponge
+Soul Summons
+Red XIII, Proud Warrior
+Bonesplitter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Soul Summons.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Red XIII, Proud Warrior
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Walking Sponge.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Ability: Equip; #1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Walking Sponge.Activate(#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Trample)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.#1.Activate
+
+[Expect]
+Turn = 3
+Bot1.Mana =
+Bot1.Battlefield.Red XIII, Proud Warrior.Keywords = Vigilance
+Bot1.Battlefield.Red XIII, Proud Warrior.Power = 5
+Bot1.Battlefield.Red XIII, Proud Warrior.Toughness = 3
