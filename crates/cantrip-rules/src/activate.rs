@@ -403,7 +403,7 @@ pub(crate) fn granted_by(
     }
     let slot = chars.abilities.iter().enumerate().filter(|(_, a)| a.is_some()).nth(index)?.0;
     let giver = givers.get_or_init(|| layers::ability_givers(cx.cards(), cx.s(), &cx.g.log, id))[slot].object;
-    (giver != ObjectId::NONE && giver != id).then_some(Grant { object: giver, ability })
+    (giver != ObjectId::NONE && giver != id).then_some(Grant::new(giver, ability))
 }
 
 /// How `source` acquired its `index`th ability, as `Chars::abilities()` counts them (CR 607.5; `layers::acquired`).

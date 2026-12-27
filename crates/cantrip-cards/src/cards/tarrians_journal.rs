@@ -24,7 +24,7 @@ pub static BACK: CardDef = CardDef {
         ),
     ],
     lasting_ways: &[GrantedWay {
-        text: "You may cast a creature spell from your graveyard this turn.",
+        text: "You may cast a creature spell from your graveyard this turn. If you do, it enters with a finality counter on it and is a Vampire in addition to its other types.",
         cost: cast_from_your_graveyard::card_of_type::<{ CardType::Creature as u8 }>,
         permission: true,
         spell_replacement: Some(0),

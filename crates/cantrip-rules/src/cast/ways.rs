@@ -94,7 +94,7 @@ impl Route {
 
     /// Retrace (CR 702.81a): a cast from the graveyard for its ordinary costs and a land card discarded.
     fn retrace(card: ObjectId, printed: CardId) -> Route {
-        Route { by: Some(Grant { object: card, ability: AbilityRef::retrace(printed) }), additional: &RETRACE, ..Route::RULES }
+        Route { by: Some(Grant::new(card, AbilityRef::retrace(printed))), additional: &RETRACE, ..Route::RULES }
     }
 
     /// A way a permanent gives that is a permission to cast cards from a graveyard (Lurrus of the Dream-Den) or from outside
@@ -776,7 +776,7 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
     if let Some(top) = library_top_castable(cx, player, barred) {
         let mut routes = Vec::new();
         each_play_rule_named(cx, cx.cards(), player, false, |source, ability, rule| {
-            routes.extend(Route::library_top(cx, cx.cards(), player, Grant { object: source, ability }, rule));
+            routes.extend(Route::library_top(cx, cx.cards(), player, Grant::new(source, ability), rule));
         });
         if !routes.is_empty() {
             let def = cx.card(cx.s().obj(top).card);
@@ -1571,7 +1571,7 @@ pub(crate) mod tests {
 
     /// The cast of `card` for the first alternative cost `by` gives (`ActionOption::paid_by`).
     fn paying(game: &Game, card: ObjectId, by: ObjectId) -> ActionOption {
-        let grant = Grant { object: by, ability: AbilityRef::spell_alternative(game.state.obj(by).card, 0) };
+        let grant = Grant::new(by, AbilityRef::spell_alternative(game.state.obj(by).card, 0));
         ActionOption { paid_by: Some(grant), ..ActionOption::on(ActionKind::CastSpell, card, 0) }
     }
 
@@ -1582,7 +1582,7 @@ pub(crate) mod tests {
 
     /// A permission an effect gave.
     fn permission(card: ObjectId, grant: PlayGrant) -> PlayPermission {
-        PlayPermission { what: Playable::Card(card), player: ME, grant, by: Grant { object: card, ability: AbilityRef::default() }, turn: 2 }
+        PlayPermission { what: Playable::Card(card), player: ME, grant, by: Grant::new(card, AbilityRef::default()), turn: 2 }
     }
 
     /// CR 118.9, 601.2b: a Dragon in hand that no mana could pay for is offered without paying its mana cost, and only that;

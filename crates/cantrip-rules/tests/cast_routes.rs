@@ -762,7 +762,7 @@ fn put(game: &mut RulesGame, name: &str, player: PlayerId) -> ObjectId {
 }
 
 fn permission(card: ObjectId, by: ObjectId, grant: PlayGrant) -> PlayPermission {
-    PlayPermission { what: Playable::Card(card), player: ME, grant, by: Grant { object: by, ability: AbilityRef::spell(CardId(0)) }, turn: 1 }
+    PlayPermission { what: Playable::Card(card), player: ME, grant, by: Grant::new(by, AbilityRef::spell(CardId(0))), turn: 1 }
 }
 
 fn casts_of(game: &RulesGame, card: ObjectId) -> Vec<ActionOption> {
@@ -1231,7 +1231,7 @@ fn a_cast_by_a_permission_not_offered_is_refused() {
     let option = casts_of(&game, spell).into_iter().next().unwrap();
     let request = game.pending().unwrap().clone();
     let mut forged = Action::of(&option);
-    forged.granted_by = Some(Grant { object: source, ability: AbilityRef::spell(CardId(1)) });
+    forged.granted_by = Some(Grant::new(source, AbilityRef::spell(CardId(1))));
     assert!(game.answer(request.id, request.player, Answer::Act(forged.clone())).is_err());
     forged.granted_by = None;
     assert!(game.answer(request.id, request.player, Answer::Act(forged)).is_err());
@@ -1251,8 +1251,8 @@ fn a_cast_for_an_alternative_cost_not_offered_is_refused() {
     let option = casts_of(&game, spell).into_iter().find(|o| by(o) == Some(source)).expect("the permission's cast");
     assert!(option.paid_by.is_none());
     for paid_by in [
-        Grant { object: payer, ability: AbilityRef::spell_alternative(game.state.obj(payer).card, 0) },
-        Grant { object: source, ability: AbilityRef::spell_alternative(game.state.obj(source).card, 0) },
+        Grant::new(payer, AbilityRef::spell_alternative(game.state.obj(payer).card, 0)),
+        Grant::new(source, AbilityRef::spell_alternative(game.state.obj(source).card, 0)),
     ] {
         let mut forged = Action::of(&option);
         forged.paid_by = Some(paid_by);

@@ -260,7 +260,13 @@ fn cast(g: &mut Game, card: ObjectId, granted: bool) -> ObjectId {
         .find(|o| o.kind == ActionKind::CastSpell && o.source == Some(card) && o.granted_by.is_some() == granted && o.paid_by.is_none())
         .expect("the cast is offered")
         .clone();
-    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    cast_by_option(g, &option)
+}
+
+/// Casts a spell by `option`, one of those offered now, and pays from the pool.
+fn cast_by_option(g: &mut Game, option: &ActionOption) -> ObjectId {
+    let r = next(g);
+    g.answer(r.id, r.player, Answer::Act(Action::of(option))).expect("a legal answer");
     loop {
         let r = next(g);
         let RequestKind::PayCosts { options, .. } = &r.kind else { break };
@@ -796,6 +802,38 @@ fn a_creature_cast_by_a_way_with_spell_effects_is_a_vampire_on_the_stack_and_on_
     assert!(g.state.obj(permanent).zone.is(ZoneKind::Battlefield));
     assert!(is_a_vampire(&g, permanent), "a Vampire on the battlefield");
     assert!(cantrip_api::Query::chars(&g, permanent).is(CardType::Creature));
+}
+
+/// CR 611.2a, 612.1, 601.2b: each time the source gives the way is an effect of its own, in the words its text had then. Those that
+/// do the same to the spell - printed, or changed in a word the way does not say - are offered as one way, those that make it another
+/// type as a way of their own; the spell is cast by the one chosen, whichever is older, and uses up one of that way's effects.
+#[test]
+fn ways_one_source_gave_in_words_that_do_other_things_are_each_offered_and_used() {
+    let mut g = game();
+    let giver = put(&mut g, &TOMB, Zone::graveyard(YOU));
+    let cards = [(); 4].map(|_| put(&mut g, &SQUIRREL, Zone::graveyard(YOU)));
+    add(&mut g, Mana::G, 4);
+    let change = |from, to| Words::NONE.changed(Word::Subtype(from), Word::Subtype(to));
+    let zombie = change(Subtype::Vampire, Subtype::Zombie);
+    for words in [Words::NONE, zombie, change(Subtype::Elf, Subtype::Goblin), change(Subtype::Vampire, Subtype::Elf)] {
+        let kind = EffectKind::LastingWay { card: g.cards.id_of(&TOMB), index: 0, player: YOU, words, once: true };
+        between(&mut g, |cx| cantrip_api::Game::add_player_effect(cx, YOU, giver, kind, Duration::EndOfTurn));
+    }
+    // Which way is taken of those offered, how many are, and what the creature is by it. The Zombie's, once used, leaves the
+    // Elf's in its place; the Vampires' stays the first until both are used.
+    for (card, (taken, offers, is)) in cards.into_iter().zip([(1, 3, Subtype::Zombie), (1, 2, Subtype::Elf), (0, 1, Subtype::Vampire), (0, 1, Subtype::Vampire)]) {
+        let r = next(&mut g);
+        let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+        let ways: Vec<&ActionOption> = options.iter().filter(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)).collect();
+        assert_eq!(ways.iter().map(|o| o.granted_by.expect("by the way").nth).collect::<Vec<_>>(), (0..offers).collect::<Vec<u32>>(), "{is:?}");
+        let spell = cast_by_option(&mut g, ways[taken]);
+        let types = |g: &Game, object| [Subtype::Vampire, Subtype::Zombie, Subtype::Elf].map(|t| cantrip_api::Query::chars(g, object).subtypes.has(t));
+        assert_eq!(types(&g, spell), [Subtype::Vampire, Subtype::Zombie, Subtype::Elf].map(|t| t == is), "on the stack");
+        resolve_all(&mut g);
+        let permanent = g.state.obj(spell).became.expect("it resolved");
+        assert_eq!(types(&g, permanent), [Subtype::Vampire, Subtype::Zombie, Subtype::Elf].map(|t| t == is), "on the battlefield");
+    }
+    assert!(g.state.effects.iter().all(|e| !matches!(e.kind, EffectKind::LastingWay { .. })), "all four are used up");
 }
 
 /// A creature cast from the hand beside the way is no Vampire: the effect is about the spell cast by the way alone.

@@ -20,6 +20,16 @@ pub fn changed_text(text: &str, card: &CardDef, cards: &CardTable, words: Words)
     changed_outside(text, &names, words)
 }
 
+/// What `option`'s row says (`describe`), the text of a way a resolved spell or ability gave in the words it was given in (CR 612.1,
+/// `lasting_way_text`): "it ... is a Zombie in addition to its other types".
+pub fn described(cards: &'static CardTable, state: &GameState, log: &[Record], option: &ActionOption) -> std::borrow::Cow<'static, str> {
+    let text = crate::describe(cards, state, log, option);
+    match crate::lasting_way_text(cards, state, log, option) {
+        Some((printed, card, words)) if !words.is_printed() => text.replacen(printed, &changed_text(printed, cards.get(card), cards, words), 1).into(),
+        _ => text,
+    }
+}
+
 pub use cantrip_api::rules_text::{labels, names, plural, used_as_type};
 #[cfg(test)]
 use cantrip_api::rules_text::LABEL_DASH;

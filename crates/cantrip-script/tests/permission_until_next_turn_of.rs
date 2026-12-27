@@ -45,7 +45,7 @@ fn a_permission_held_by_the_other_player_lasts_until_the_named_players_next_turn
         what: Playable::Card(card),
         player: PlayerId(0),
         grant: PlayGrant { lands: true, expiry: Expiry::UntilNextTurnOf(PlayerId(1)), ..PlayGrant::CAST },
-        by: Grant { object: source, ability: AbilityRef::spell(table().id_of(&SOURCE)) },
+        by: Grant::new(source, AbilityRef::spell(table().id_of(&SOURCE))),
         turn: 1,
     });
     pass_until(&mut game, |g| g.state.turn.number == 1 && g.state.turn.step() == Step::End);

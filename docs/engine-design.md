@@ -3059,7 +3059,10 @@ play a land (CR 116.2a, 305.1) - and an offered action (`ActionOption`) names fo
   card's `abilities` as anywhere else, or one of the static abilities a card lists apart, by band: `AbilityRef::granted_way`,
   `exile_cast`, `spell_alternative`, `play_rule` (the kth play rule, those under a `While` counted), and `retrace` (the
   card's own keyword, printed or given). A play permission an effect gave keeps the spell or ability that gave it
-  (`PlayPermission::by`, from the cause as `allow_play` runs); Yawgmoth's Will's is the spell whose effect it is. None for a
+  (`PlayPermission::by`, from the cause as `allow_play` runs); Yawgmoth's Will's is the spell whose effect it is. The effects one
+  ability made each time it resolved (`EffectKind::LastingWay`) are one grant where they do the same to what is cast by them, and
+  told apart by `Grant::nth` where a text change in between makes them do other things (CR 611.2a, 612.1: The Tomb of
+  Aclazotz's Vampire and Zombie), so the player chooses which is used. None for a
   card cast or played from its owner's hand, a card on an Adventure (CR 716.3d), a prepare spell's copy (CR 723.3) and a
   card's own "you may cast this card from your graveyard".
 - **paid_by** (`Option<Grant>`): the alternative cost another object gives that a cast pays rather than its mana cost (CR
@@ -3100,7 +3103,7 @@ Ghirapur Orrery, Storm Cauldron) and the "you may play an additional land this t
 for its controller (`Game::additional_land_plays`, `EffectKind::ExtraLandPlays`, until end of turn). The
 common case pays as before: a card in hand has the one route, and the rest is looked for only where a card is in another
 zone, each list built lazily once per pass, and a face other than the card itself judged through a view of it only where
-there is a face to judge. The records keep a grant in eight bytes (`Grant::NONE` for none) rather than an `Option`'s twelve.
+there is a face to judge. The records keep a grant in twelve bytes (`Grant::NONE` for none) rather than an `Option`'s sixteen.
 The benchmark measured 8.15 us per decision against 8.21 us on main, six runs each alternating the two builds (2026-10-20);
 before the faces were judged lazily it was 9.2 us, nearly all of it `CardTable::id_of`'s search for each face's id.
 

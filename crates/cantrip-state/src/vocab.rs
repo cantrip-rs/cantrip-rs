@@ -96,12 +96,21 @@ pub const WAY_SPLICED: u8 = 246;
 pub struct Grant {
     pub object: ObjectId,
     pub ability: AbilityRef,
+    /// Which of the effects that `ability` of `object` made, where a resolved spell or ability gave the way more than once in words
+    /// that make it do other things (`EffectKind::LastingWay`, CR 611.2a, 612.1): their place among those standing now, oldest
+    /// first, those that do the same counted as one. Read off the state the action is offered and taken in: a record of the cast or
+    /// play (`Cast::by`) says it too, but names no effect by it once one of them has ended. 0 for everything else.
+    pub nth: u32,
 }
 
 impl Grant {
-    /// No grant, where a record keeps one in eight bytes rather than an `Option`'s twelve (`Cast::by`,
+    /// No grant, where a record keeps one in twelve bytes rather than an `Option`'s sixteen (`Cast::by`,
     /// `Event::LandPlayed`): the history is the engine's largest buffer, and its records are read on every question.
-    pub const NONE: Grant = Grant { object: ObjectId::NONE, ability: AbilityRef { card: CardId(0), index: 0 } };
+    pub const NONE: Grant = Grant::new(ObjectId::NONE, AbilityRef { card: CardId(0), index: 0 });
+
+    pub const fn new(object: ObjectId, ability: AbilityRef) -> Grant {
+        Grant { object, ability, nth: 0 }
+    }
 
     /// The grant, or none where this is `Grant::NONE`.
     pub fn some(self) -> Option<Grant> {

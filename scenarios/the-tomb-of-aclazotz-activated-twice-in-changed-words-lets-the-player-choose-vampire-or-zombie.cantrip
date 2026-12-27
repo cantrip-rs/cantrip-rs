@@ -1,0 +1,77 @@
+# The Tomb of Aclazotz activated twice in a turn, its text changed in between: each resolution is an effect of its own that lets
+# one creature spell be cast, in the words it resolved with (CR 611.2a, 611.2c, 612.1, 612.2) - one makes the creature a Vampire, the
+# other, after Artificial Evolution, a Zombie. The player chooses which permission a spell is cast by (CR 601.2b): Grizzly Bears by
+# the newer, a Bear Zombie, and Memnite by the older, which still stands, a Construct Vampire. Each is then used up.
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Bot1 Deck]
+Tarrian's Journal
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Memnite
+Ornithopter
+Island
+Artificial Evolution
+Twiddle
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tarrian's Journal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Tarrian's Journal.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Ornithopter; Memnite; Grizzly Bears
+[T5 Bot1.Main1]
+Bot1.Battlefield.The Tomb of Aclazotz.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(The Tomb of Aclazotz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Zombie)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Twiddle.Cast(The Tomb of Aclazotz)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Battlefield.The Tomb of Aclazotz.Activate(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Grizzly Bears.Cast(Ability: is a Zombie in addition)
+? Stack.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Memnite.Cast(Ability: is a Zombie in addition)
+Bot1.Graveyard.Memnite.Cast(Ability: is a Vampire in addition)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Ornithopter.Cast
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Battlefield.Memnite.Subtypes = Construct; Vampire
+Bot1.Graveyard = Twiddle; Artificial Evolution; Ornithopter
+Stack.Count = 0

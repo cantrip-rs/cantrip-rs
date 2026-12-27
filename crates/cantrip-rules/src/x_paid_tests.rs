@@ -72,7 +72,7 @@ fn add(g: &mut Game, player: PlayerId, mana: Mana, n: u32, restriction: Option<M
 /// `def` in exile with a permission on these terms for you to cast it.
 fn exiled(g: &mut Game, def: &'static CardDef, grant: PlayGrant) -> ObjectId {
     let card = put(g, def, YOU, Zone::exile(YOU));
-    g.state.permission_push(PlayPermission { what: Playable::Card(card), player: YOU, grant, by: Grant { object: card, ability: AbilityRef::default() }, turn: 0 });
+    g.state.permission_push(PlayPermission { what: Playable::Card(card), player: YOU, grant, by: Grant::new(card, AbilityRef::default()), turn: 0 });
     card
 }
 

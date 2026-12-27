@@ -222,7 +222,7 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
     m.targets_required = wire(o.targets_required);
     m.targets_optional = o.targets_optional;
     m.color_choices = colors_view(o.color_choices);
-    m.description = describe(game.cards, &game.state, &game.log, o).to_string();
+    m.description = cantrip_engine::text::described(game.cards, &game.state, &game.log, o).to_string();
     // Mana from a snow source says whether it pays a {S} symbol (CR 107.4h) or an ordinary one; any other pool mana keeps
     // its own description.
     if o.kind == ActionKind::AssignMana && (o.snow || o.pay_snow) && let Some(mana) = o.mana {
@@ -2396,7 +2396,7 @@ mod tests {
         };
         let (source, free, bear) = (put(&SOURCE), put(&FREE), put(&BEAR));
         put(&TAX);
-        let paid_by = Some(Grant { object: free, ability: AbilityRef::ability_alternative(cards.id_of(&FREE), 0) });
+        let paid_by = Some(Grant::new(free, AbilityRef::ability_alternative(cards.id_of(&FREE), 0)));
         let row = |index: u8, paid_by: Option<Grant>| {
             let mut option = ActionOption { paid_by, ..ActionOption::on(ActionKind::ActivateAbility, source, index) };
             if index == 1 {

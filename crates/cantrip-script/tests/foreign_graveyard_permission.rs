@@ -50,7 +50,7 @@ fn setup(recipient: Option<PlayerId>, enough_mana: bool) -> (Game, ObjectId, Obj
             what: Playable::Card(bear),
             player,
             grant: PlayGrant { expiry: Expiry::EndOfTurn, ..PlayGrant::CAST },
-            by: Grant { object: source, ability: AbilityRef::spell(table().id_of(&PERMISSION)) },
+            by: Grant::new(source, AbilityRef::spell(table().id_of(&PERMISSION))),
             turn: 1,
         });
     }

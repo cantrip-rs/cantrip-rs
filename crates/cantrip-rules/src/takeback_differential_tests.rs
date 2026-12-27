@@ -192,7 +192,7 @@ fn board(players: usize) -> Board {
         what: cantrip_state::Playable::Card(playable),
         player: YOU,
         grant: cantrip_state::PlayGrant { expiry: Expiry::WhileControls(shared), ..cantrip_state::PlayGrant::CAST },
-        by: cantrip_state::Grant { object: shared, ability: AbilityRef::default() },
+        by: cantrip_state::Grant::new(shared, AbilityRef::default()),
         turn: 1,
     });
     let lasting = |g: &mut Game, source: ObjectId, affected: ObjectId, kind: EffectKind| {

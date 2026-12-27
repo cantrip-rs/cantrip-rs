@@ -1247,7 +1247,7 @@ pub fn activation_alternatives(
     for t in alternative_sources {
         for (k, rule) in t.def.ability_alternatives.iter().enumerate() {
             if let Some(cost) = rule(cx, &t.asker(cx, RuleList::AbilityAlternatives, k), player, permanent, def) {
-                all.push((Grant { object: t.id, ability: AbilityRef::ability_alternative(t.card, k) }, cost));
+                all.push((Grant::new(t.id, AbilityRef::ability_alternative(t.card, k)), cost));
             }
         }
     }

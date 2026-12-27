@@ -823,7 +823,7 @@ fn a_permission_used_is_the_copying_s() {
     become_copy_of(&mut g, copy, &PAIRED, Duration::Indefinite);
     let text = g.cards.id_of(&PAIRED);
     let instance = g.state.copy_acquired(copy, text);
-    let by = Grant { object: copy, ability: AbilityRef { card: g.cards.id_of(&PAIRED), index: 0 } };
+    let by = Grant::new(copy, AbilityRef { card: g.cards.id_of(&PAIRED), index: 0 });
     cx(&mut g).record_by(Event::PaidAlternative { spell: copy, by }, AbilityInstance::new(by.ability, instance).acquisition);
     become_copy_of(&mut g, copy, &BEAR, Duration::EndOfTurn);
     end_of_turn(&mut g);

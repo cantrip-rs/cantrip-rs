@@ -895,6 +895,14 @@ pub fn describe(cards: &'static CardTable, state: &GameState, log: &[Record], op
     }
 }
 
+/// The text of the way `option` is made by, where a resolved spell or ability gave it (`EffectKind::LastingWay`), with its card and
+/// the words that text had as it did (CR 612.1): what its row says is that text in those words, which tell apart the ways a text
+/// changed in between gave (The Tomb of Aclazotz activated twice). `describe` says it as printed.
+pub fn lasting_way_text(cards: &'static CardTable, state: &GameState, log: &[Record], option: &ActionOption) -> Option<(&'static str, CardId, Words)> {
+    let reader = crate::resolve::Reader { cards, state, events: log };
+    crate::permissions::lasting_way_text(&reader, cards, option.granted_by?, asked_player(state), option.source?)
+}
+
 /// What made an action possible, as the player knows it: the permanent, the spell, retrace.
 fn permission_name(cards: &CardTable, state: &GameState, g: Grant) -> String {
     if g.ability.is_retrace() { "Retrace".to_string() } else { cards.get(state.obj(g.object).card).name.to_string() }

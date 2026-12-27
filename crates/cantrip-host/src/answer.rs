@@ -488,7 +488,7 @@ mod option_id_tests {
         let mut handles = HandleSpace::new();
         let handle = handles.handle(source);
         let first = ActionOption::on(ActionKind::CastSpell, source, 0);
-        let second = ActionOption { granted_by: Some(Grant { object: ObjectId(1), ability: AbilityRef::default() }), ..first.clone() };
+        let second = ActionOption { granted_by: Some(Grant::new(ObjectId(1), AbilityRef::default())), ..first.clone() };
         let request = Request { id: 1, player: PlayerId(0), may_cancel: false, words: None, kind: RequestKind::Priority { options: vec![first, second] } };
         (game, request, handles, handle)
     }
@@ -535,7 +535,7 @@ mod option_id_tests {
         taken.option_id = 2;
         let Ok(answer) = translate(&AnswerPayload::TakeActionAnswer(taken), &request, &handles, &game) else { panic!("an offered option") };
         let Answer::Act(action) = &answer else { panic!("an action") };
-        assert_eq!(action.granted_by, Some(Grant { object: ObjectId(1), ability: AbilityRef::default() }));
+        assert_eq!(action.granted_by, Some(Grant::new(ObjectId(1), AbilityRef::default())));
         let AnswerPayload::TakeActionAnswer(back) = payload_of(&answer, &request, &mut handles, &game) else { panic!("an action") };
         assert_eq!(back.option_id, 2);
     }
