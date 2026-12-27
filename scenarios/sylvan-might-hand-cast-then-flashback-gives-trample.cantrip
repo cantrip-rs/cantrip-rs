@@ -1,0 +1,52 @@
+# Sylvan Might is refused on turn 3 when aimed at Mox Jet, which is not a creature. On turn 3 two Forests pay {1}{G} exactly and Memnite
+# becomes 3/3 with trample until end of turn. On turn 5 the flashback {2}{G}{G} is paid exactly by two Forests, Mox Jet and Island,
+# Memnite is 3/3 with trample again, and Sylvan Might is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Memnite
+Forest
+Forest
+Island
+Mox Jet
+Sylvan Might
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Sylvan Might.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sylvan Might.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Sylvan Might.Cast(Bot1.Battlefield.Memnite; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T5 Bot1.Main2]
+! Bot1.Exile.Sylvan Might.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Sylvan Might
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = Trample
