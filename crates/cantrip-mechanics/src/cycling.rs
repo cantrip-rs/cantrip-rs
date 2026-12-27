@@ -27,3 +27,9 @@ pub const fn cost(mana: ManaCost) -> Cost {
 pub fn has_cycling(q: &dyn Query, card: ObjectId) -> bool {
     q.chars(card).abilities().any(|a| q.activated_ability(a).is_some_and(|def| def.cycling))
 }
+
+/// `has_cycling` as a static ability asks it, while the layers are applied (CR 613.1f): the abilities the layers before its own leave the
+/// card. "This creature gets +1/+0 for each card with cycling in your graveyard" (Vile Manifestation) reads it in layer 7c.
+pub fn has_cycling_in_layers(view: &dyn LayerQuery, card: ObjectId) -> bool {
+    view.chars(card).abilities().any(|a| matches!(view.cards().ability(a), AbilityDef::Activated(def) if def.cycling))
+}
