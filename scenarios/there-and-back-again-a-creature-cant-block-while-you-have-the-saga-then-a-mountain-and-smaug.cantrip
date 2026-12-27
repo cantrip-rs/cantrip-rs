@@ -1,0 +1,78 @@
+# There and Back Again. I: Bot2's Ornithopter can't block for as long as Bot1 controls the Saga, and the Ring tempts Bot1. II: Bot1 may find a
+# Mountain card, Stomping Ground too, and no Forest. III: Smaug, a legendary 6/6 red Dragon, flies at once for 6. The Saga is gone after that, and
+# Ornithopter blocks again.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+There and Back Again
+Memnite
+Forest x6
+Stomping Ground
+Snow-Covered Mountain
+Forest x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.There and Back Again.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.RingTempted = 1
+? Bot1.Battlefield.Memnite.RingBearer = true
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Snow-Covered Mountain)
+? Bot1.Battlefield.Snow-Covered Mountain.Tapped = false
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Memnite; Snow-Covered Mountain; Smaug
+? Bot1.Battlefield.Smaug.Supertypes = Legendary
+? Bot1.Battlefield.Smaug.Subtypes = Dragon
+? Bot1.Battlefield.Smaug.Colors = Red
+? Bot1.Battlefield.Smaug.Toughness = 6
+Bot1.Attack(Smaug > Bot2; Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot2.Life = 12
+Bot1.Graveyard = There and Back Again; Black Lotus
