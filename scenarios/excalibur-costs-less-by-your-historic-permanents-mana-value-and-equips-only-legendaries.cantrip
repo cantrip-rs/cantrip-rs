@@ -1,0 +1,71 @@
+# Excalibur, Sword of Eden: "costs {X} less, X the total mana value of historic permanents you control. +10/+0 and vigilance.
+# Equip legendary creature {2}" (CR 601.2f, 700.6). Bot1 has Thran Dynamo (4), Sol Ring (1) and Isamaru (1): {6} is paid
+# exactly. The Grizzly Bears (not historic) and Bot2's Isamaru count nothing. Only Isamaru can be equipped.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Thran Dynamo
+Grizzly Bears
+Isamaru, Hound of Konda
+Sol Ring
+Excalibur, Sword of Eden
+Forest
+Plains
+Island x16
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thran Dynamo.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Thran Dynamo.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Excalibur, Sword of Eden.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Excalibur, Sword of Eden.Activate(Grizzly Bears)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Excalibur, Sword of Eden.Activate(Isamaru, Hound of Konda)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Excalibur, Sword of Eden.AttachedTo = Isamaru, Hound of Konda
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 12
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Vigilance

@@ -1,0 +1,6 @@
+{
+  "name": "Excalibur, Sword of Eden",
+  "manaCost": "{12}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "This spell costs {X} less to cast, where X is the total mana value of historic permanents you control. (Artifacts, legendaries, and Sagas are historic.)\nEquipped creature gets +10/+0 and has vigilance.\nEquip legendary creature {2}"
+}
