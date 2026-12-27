@@ -1,0 +1,41 @@
+# "Non-Saga token": Flash Photography makes a token of City of Death, whose own chapter I makes a second Treasure. On turn 3 the token is
+# refused as the target of the City's chapter II, a Treasure is not.
+
+[Variant]
+Bot1: hand 5; maximum 10
+
+[Bot1 Deck]
+Black Lotus x3
+City of Death
+Flash Photography
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.City of Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flash Photography.Cast(City of Death)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.City of Death#2.ManaValue = 3
+? Bot1.Battlefield.City of Death#3 = (absent)
+? Bot1.Battlefield.Treasure Token#2.ManaValue = 0
+? Bot1.Battlefield.Treasure Token#3 = (absent)
+[T3 Bot1.Main1]
+! Bot1.Target(City of Death#2)
+Bot1.Target(Treasure Token#1)
+Bot1.Target(Treasure Token#1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = City of Death; City of Death; Treasure Token; Treasure Token; Treasure Token; Treasure Token
