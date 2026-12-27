@@ -1,0 +1,39 @@
+# Dwarven Lightsmith, {5}{W} 3/4: when it enters, creatures your team controls get +1/+1 until end of turn. With no teams, the team is
+# Bot1 alone, so the Ornithopter (0/2) and the Lightsmith itself both get +1/+1 (CR 611.2a). Bot1 pays six (Black Lotus for three
+# White, Pearl, Sapphire, Jet), turn 1, with Ornithopter cast for zero.
+
+[Bot1 Deck]
+Ornithopter
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Dwarven Lightsmith
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dwarven Lightsmith.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Dwarven Lightsmith.Power = 4
+Bot1.Battlefield.Dwarven Lightsmith.Toughness = 5
