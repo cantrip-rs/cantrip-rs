@@ -1,0 +1,6 @@
+{
+  "name": "Steelshaper's Gift",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for an Equipment card, reveal that card, put it into your hand, then shuffle."
+}
