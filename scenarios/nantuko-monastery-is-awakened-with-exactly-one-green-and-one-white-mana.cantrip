@@ -1,0 +1,47 @@
+# Nantuko Monastery's threshold ability costs {G}{W} (CR 602.2b): with seven cards in the graveyard Bot1 is refused it with a Forest
+# alone on turn 3 and pays it with the Forest and a Plains on turn 5.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Nantuko Monastery
+Black Lotus x7
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Nantuko Monastery.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Nantuko Monastery.Activate(Ability: Threshold; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Nantuko Monastery.Activate(Ability: Threshold)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Nantuko Monastery.Power = 4
+Bot1.Battlefield.Nantuko Monastery.Toughness = 4

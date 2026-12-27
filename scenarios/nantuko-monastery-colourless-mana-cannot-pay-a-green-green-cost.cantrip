@@ -1,0 +1,40 @@
+# Nantuko Monastery's {T}: Add {C} (CR 605.1a, 106.1b, 107.4): on turn 3 Bot1 taps the Monastery and one Forest. Together they make one green
+# and one colourless mana, which cannot pay the {G}{G} of Whirling Dervish, so the Dervish is refused. On turn 5 a second Forest is played,
+# and the two Forests make {G}{G}: the Dervish is cast and enters the battlefield. The refusal is checked before the positive cast, so the
+# same card and cost are shown to be castable once the second green source is there.
+
+[Bot1 Deck]
+Nantuko Monastery
+Whirling Dervish
+Forest x5
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Nantuko Monastery.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Nantuko Monastery.Activate
+Bot1.Battlefield.Forest#1.Activate
+! Bot1.Hand.Whirling Dervish.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Whirling Dervish.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Whirling Dervish.Power = 1
+Bot1.Life = 20
