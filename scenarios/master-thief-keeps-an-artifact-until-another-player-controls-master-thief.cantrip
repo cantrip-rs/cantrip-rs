@@ -1,0 +1,55 @@
+# Grizzly Bears, no artifact, is no legal target. Master Thief takes Bot2's Mox Ruby for as long as Bot1 controls Master
+# Thief. Bot2 takes Master Thief for a turn with Act of Treason: Mox Ruby is Bot2's again, and stays so when Master
+# Thief returns.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Master Thief
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Forest
+Grizzly Bears
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Master Thief.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {R}
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Master Thief)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mox Ruby.Tapped = true
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Master Thief.Power = 2
+Bot2.Battlefield.Mox Ruby.Tapped = true
