@@ -2056,7 +2056,7 @@ fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<O
         hints: texts.iter().map(|&(_, _, hint)| hint.into()).collect(),
         hint_words,
         damage: None,
-        turn: false,
+        turn: false, part: None,
         counters: Vec::new(),
         draw: false,
         mana: false,
