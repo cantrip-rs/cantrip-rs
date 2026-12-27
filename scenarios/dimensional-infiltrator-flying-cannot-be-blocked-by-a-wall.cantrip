@@ -1,0 +1,53 @@
+# Dimensional Infiltrator (devoid, {1}{C}, 2/2, flash and flying) is cast on turn 3 with Wastes and an Island. On turn 5 it attacks
+# Bot2 and Bot2's Wall of Omens (no flying, no reach) is refused as a blocker, so the 2 damage goes through (Bot2 to 18).
+# A break that removes flying would let the Wall block.
+
+[Bot1 Deck]
+Island
+Island
+Wastes
+Dimensional Infiltrator
+Island x20
+
+[Bot2 Deck]
+Plains
+Wall of Omens
+Plains x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dimensional Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Dimensional Infiltrator.Keywords = Flash; Flying
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dimensional Infiltrator > Bot2)
+! Bot2.Block(Wall of Omens > Dimensional Infiltrator)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Dimensional Infiltrator.Power = 2
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Dimensional Infiltrator.Power = 2
