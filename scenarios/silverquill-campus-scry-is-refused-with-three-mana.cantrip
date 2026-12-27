@@ -1,0 +1,18 @@
+# {4}, {T}: with three mana the ability can't be activated.
+[Bot1 Deck]
+Silverquill Campus
+Black Lotus
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Silverquill Campus.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Silverquill Campus.Activate(Ability: {4}, {T}; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Silverquill Campus.Tapped = false

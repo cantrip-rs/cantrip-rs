@@ -1,0 +1,15 @@
+# Silverquill Campus's {T}: Add {W} or {B} must be able to make black; the colour is chosen as the mana is made.
+[Bot1 Deck]
+Silverquill Campus
+Island x19
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Silverquill Campus.Play
+? Bot1.Battlefield.Silverquill Campus.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Silverquill Campus.Activate(Ability: {W} or {B}; Color: Black)
+? Bot1.Mana = {B}
+[Expect]
+Turn = 3
+Bot1.Battlefield.Silverquill Campus.Tapped = true
