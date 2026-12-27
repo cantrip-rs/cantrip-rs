@@ -1,0 +1,6 @@
+{
+  "name": "Sylvan Bounty",
+  "manaCost": "{5}{G}",
+  "type": "Instant",
+  "oracleText": "Target player gains 8 life.\nBasic landcycling {1}{G} ({1}{G}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)"
+}
