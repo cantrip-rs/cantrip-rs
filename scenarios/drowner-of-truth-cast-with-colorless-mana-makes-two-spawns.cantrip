@@ -1,0 +1,43 @@
+# Drowner of Truth is cast with one {C} among its seven mana, so its trigger makes two Eldrazi Spawns before it resolves
+# (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Wastes
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Drowner of Truth
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Drowner of Truth.Cast
+Bot1.Pass
+? Bot1.Mana =
+? Stack.Count = 2
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Power = 0
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Toughness = 1
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Colors = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Drowner of Truth; Eldrazi Spawn Token; Eldrazi Spawn Token; Mox Emerald; Mox Ruby; Mox Sapphire; Wastes
+Bot1.Battlefield.Drowner of Truth.Power = 7
+Bot1.Battlefield.Drowner of Truth.Colors = (absent)
