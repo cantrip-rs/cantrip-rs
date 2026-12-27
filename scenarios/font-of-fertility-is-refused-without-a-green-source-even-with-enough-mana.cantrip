@@ -1,0 +1,29 @@
+# Font of Fertility: {1}{G} needs a green source. Black Lotus makes three white mana, enough in all but none of it green, so the
+# ability is refused and nothing is sacrificed or searched.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Font of Fertility
+Plains x4
+Island x3
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Font of Fertility.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Battlefield.Font of Fertility.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Forest; Font of Fertility
+Bot1.Hand = Plains; Plains; Plains; Plains
+Bot1.Library.Count = 8
+Bot1.Shuffles = 0
