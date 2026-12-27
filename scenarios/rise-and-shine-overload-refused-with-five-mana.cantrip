@@ -1,0 +1,34 @@
+# Overloaded Rise and Shine costs {4}{U}{U}, six mana. On turn 3 Bot1 has five: Black Lotus for three blue, one Island, and the untapped
+# Mox Ruby, which counts as one more. The overloaded cast is refused, so Mox Ruby stays a noncreature artifact. The Lotus is
+# sacrificed for its mana before the refusal.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Rise and Shine
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Rise and Shine.Cast(Ability: Overload; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Types = Artifact
+Bot1.Graveyard = Black Lotus
+Stack.Count = 0

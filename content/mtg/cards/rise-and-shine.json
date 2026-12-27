@@ -1,0 +1,6 @@
+{
+  "name": "Rise and Shine",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target noncreature artifact you control becomes a 0/0 artifact creature. Put four +1/+1 counters on each artifact that became a creature this way.\nOverload {4}{U}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")"
+}

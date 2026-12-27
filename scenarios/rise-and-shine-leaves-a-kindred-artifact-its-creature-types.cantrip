@@ -1,0 +1,33 @@
+# "Becomes a 0/0 artifact creature" names no creature type, so the artifact keeps those it has (CR 205.1b): Firdoch Core, a Kindred
+# Artifact with changeling, is still a Shapeshifter and every other creature type, and a 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mox Sapphire
+Firdoch Core
+Rise and Shine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rise and Shine.Cast(Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact; Creature
+Bot1.Battlefield.Firdoch Core.Subtypes = (every creature type)
+Bot1.Battlefield.Firdoch Core.Power = 4

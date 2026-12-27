@@ -1,0 +1,45 @@
+# Overloaded Rise and Shine ({4}{U}{U}, paid exactly) puts four +1/+1 counters on each of Bot1's two Moxen, 4/4 creatures now, and leaves
+# Bot2's Mox Ruby a noncreature artifact with none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Rise and Shine
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rise and Shine.Cast(Ability: Overload)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Island#1.Types = Land
+Bot1.Battlefield.Mox Sapphire.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Mox Pearl.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Mox Pearl.Power = 4
+Bot2.Battlefield.Mox Ruby.Types = Artifact
+Bot2.Battlefield.Mox Ruby.Counters.PlusOnePlusOne = (absent)
