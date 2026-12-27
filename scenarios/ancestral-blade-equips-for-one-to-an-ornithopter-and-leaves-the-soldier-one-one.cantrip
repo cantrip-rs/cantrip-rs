@@ -1,0 +1,46 @@
+# Ancestral Blade: the Soldier is 2/2 with the Equipment on it. Equip {1} (CR 702.6a) at sorcery speed moves it to Bot1's
+# Ornithopter, paid with Mox Pearl alone. The Ornithopter becomes 1/3 flying and the Soldier is back to 1/1.
+# On turn 1, with one mana too few left, the equip is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Ancestral Blade
+Ornithopter
+Plains
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Blade.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ancestral Blade.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {1}; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ancestral Blade.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {1})
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ancestral Blade.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Keywords = (absent)
