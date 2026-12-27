@@ -1,0 +1,42 @@
+# Hollow One costs {5} less {2} for each card discarded this turn. Cycling Frostveil Ambush ({1}) discards one card, so Hollow One costs {3}.
+# Two Moxes (two mana) are refused; a third Mox makes it castable. A version reducing by {3} per card would cost {2} and accept two mana.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Frostveil Ambush
+Hollow One
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Frostveil Ambush.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hollow One.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hollow One.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Frostveil Ambush
+Bot1.Battlefield.Hollow One.Power = 4

@@ -1,0 +1,47 @@
+# Hollow One: "This spell costs {2} less to cast for each card you've cycled or discarded this turn" (CR 601.2f, 118.7a). Turn 7 Bot1 has
+# four Plains. It cycles Drannith Stinger for {1} (one card cycled, a discard), so Hollow One costs {5} - {2} = {3}, which the other three
+# Plains pay. Hollow One is a 4/4 on the battlefield.
+
+[Bot1 Deck]
+Plains
+Drannith Stinger
+Djeru's Resolve
+Hollow One
+Plains
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Drannith Stinger.Activate
+Bot1.Hand.Hollow One.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Drannith Stinger
+Bot1.Battlefield.Hollow One.Power = 4
+Bot1.Battlefield.Hollow One.Toughness = 4
