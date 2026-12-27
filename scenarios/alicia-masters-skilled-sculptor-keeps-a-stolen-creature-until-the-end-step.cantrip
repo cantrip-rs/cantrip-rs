@@ -1,0 +1,42 @@
+# Alicia Masters, Skilled Sculptor: her trigger is at the beginning of the end step, not the beginning of combat. Turn 2 Bot2 casts Memnite.
+# Turn 3 Bot1 casts Act of Treason on it, and the Memnite is still Bot1's at the second main phase, before the end step begins (CR 513.1).
+# The scenario stops at that wait, so the Memnite must still be under Bot1's control.
+
+[Bot1 Deck]
+Mountain x2
+Black Lotus x2
+Alicia Masters, Skilled Sculptor
+Act of Treason
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Alicia Masters, Skilled Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)

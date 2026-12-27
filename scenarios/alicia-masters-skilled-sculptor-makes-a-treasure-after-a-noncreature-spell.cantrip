@@ -1,0 +1,34 @@
+# Alicia Masters, Skilled Sculptor ({1}{R}, 0/4): "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a
+# Treasure token." Turn 1 Bot1 casts Black Lotus (a noncreature artifact) and then Alicia with the Lotus's red. Alicia is on the battlefield when
+# combat begins, and the Lotus counts as a noncreature spell cast this turn, so one Treasure appears (CR 603.2, 111.10a).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Alicia Masters, Skilled Sculptor
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Alicia Masters, Skilled Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Alicia Masters, Skilled Sculptor.Power = 0
+Bot1.Battlefield.Alicia Masters, Skilled Sculptor.Toughness = 4

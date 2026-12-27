@@ -1,0 +1,56 @@
+# Alicia Masters, Skilled Sculptor, "Sense the Good": "At the beginning of your end step, each player gains control of all creatures they own."
+# Turn 2 Bot2 casts Black Lotus and a Forest, then Grizzly Bears (a creature that is not an artifact). Turn 3 Bot1 casts Act of Treason on the
+# Bears, and Alicia's end-step trigger returns it to Bot2, its owner (CR 603.2). The Bears are not an artifact, so only a creature check finds them.
+
+[Bot1 Deck]
+Mountain x2
+Black Lotus x2
+Alicia Masters, Skilled Sculptor
+Act of Treason
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Alicia Masters, Skilled Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears = (absent)

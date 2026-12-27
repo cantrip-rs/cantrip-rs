@@ -1,0 +1,8 @@
+{
+  "name": "Alicia Masters, Skilled Sculptor",
+  "manaCost": "{1}{R}",
+  "type": "Legendary Creature — Human Artificer",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "At the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a Treasure token.\nSense the Good — At the beginning of your end step, each player gains control of all creatures they own."
+}

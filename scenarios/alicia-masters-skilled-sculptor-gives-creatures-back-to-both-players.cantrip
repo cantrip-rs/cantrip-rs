@@ -1,0 +1,51 @@
+# Alicia Masters, Skilled Sculptor: "At the beginning of your end step, each player gains control of all creatures they own." Bot2 took Bot1's
+# Memnite with Control Magic on turn 2, and Bot1 takes Bot2's Ornithopter with Act of Treason on turn 3. At Bot1's end step both go home:
+# Alicia's effect is newer than Control Magic's (CR 613.7), which stays attached and does nothing more.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x2
+Alicia Masters, Skilled Sculptor
+Memnite
+Act of Treason
+Mountain x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Control Magic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Alicia Masters, Skilled Sculptor.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Control Magic.Tapped = false
