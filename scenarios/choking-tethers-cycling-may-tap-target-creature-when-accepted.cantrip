@@ -1,0 +1,37 @@
+# Choking Tethers' cycling ({1}{U}, discard: draw a card) also makes a "you may tap target creature" trigger. With Memnite on the
+# battlefield, Bot1 accepts the may and Memnite is tapped; the card is in the graveyard and the library shows the draw.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Choking Tethers
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Choking Tethers.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Graveyard = Choking Tethers
+Bot1.Library.Count = 19
