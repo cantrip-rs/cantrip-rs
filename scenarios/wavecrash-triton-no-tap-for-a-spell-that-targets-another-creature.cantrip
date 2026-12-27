@@ -1,0 +1,42 @@
+# Wavecrash Triton says "this creature": Brute Force on Bot2's Goblin on T3 makes the Goblin 4/4 and does not tap it (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Wavecrash Triton
+Black Lotus
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Mons's Goblin Raiders
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wavecrash Triton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot2.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Mons's Goblin Raiders.Power = 4
+Bot2.Battlefield.Mons's Goblin Raiders.Tapped = false

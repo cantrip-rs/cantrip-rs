@@ -1,0 +1,48 @@
+# Wavecrash Triton: "tap target creature an opponent controls. That creature doesn't untap during its controller's
+# next untap step." Bot1's own Phyrexian Walker is no target. Bot2's Memnite is still tapped after Bot2's untap step
+# on turn 4 and untaps on turn 6 (CR 502.3).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Wavecrash Triton
+Phyrexian Walker
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wavecrash Triton.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Wavecrash Triton)
+! Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
