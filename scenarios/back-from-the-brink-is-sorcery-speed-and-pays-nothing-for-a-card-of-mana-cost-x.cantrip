@@ -1,0 +1,43 @@
+# Walking Ballista's {X}{X} is {0} on a card in a graveyard (CR 202.3e, 107.3g), so an empty pool pays it, and the token enters with no
+# counters: a 0/0 that dies. "Activate only as a sorcery": not in Bot1's upkeep, nor in Bot2's turn. Dryad Arbor has no mana cost, which
+# can't be paid (CR 118.6), so it is no choice.
+
+[Variant]
+Bot1: hand 5; maximum 10
+
+[Bot1 Deck]
+Black Lotus x3
+Back from the Brink
+Buried Alive
+Island
+Walking Ballista
+Dryad Arbor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Back from the Brink.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Walking Ballista; Dryad Arbor)
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Back from the Brink.Activate
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Back from the Brink.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Back from the Brink.Activate
+! Bot1.Choose(Dryad Arbor)
+Bot1.Choose(Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Walking Ballista
+Bot1.Battlefield = Back from the Brink
