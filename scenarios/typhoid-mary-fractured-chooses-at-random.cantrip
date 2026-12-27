@@ -1,0 +1,56 @@
+# Typhoid Mary, Fractured {1}{B}{R} 3/3 attacks twice without a discard: the random modes (CR 700.2) are the third, Bot2
+# and Bot3 each lose 2 life and Bot1 gains 2, and then the first, a Treasure. Bot1 is never asked. {W}{G}{B} doesn't
+# cast her.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Typhoid Mary, Fractured
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Dice]
+3; 1
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Typhoid Mary, Fractured.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Typhoid Mary, Fractured.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Typhoid Mary, Fractured > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot1.Life = 22
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Typhoid Mary, Fractured > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 22
+Bot2.Life = 15
+Bot3.Life = 18
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
