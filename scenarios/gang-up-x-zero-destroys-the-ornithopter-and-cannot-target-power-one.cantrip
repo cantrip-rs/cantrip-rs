@@ -1,0 +1,46 @@
+# Gang Up with X = 0 costs {B} and may target only a creature with power 0 or less (CR 601.2b, 601.2c). Bot2's
+# Llanowar Elves (power 1) is refused; Bot2's Ornithopter (power 0) is destroyed. Bot1's own Ornithopter is a legal
+# target too, so the target is asked for.
+
+[Bot1 Deck]
+Mox Jet
+Ornithopter
+Gang Up
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Ornithopter
+Forest x15
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Gang Up.Cast(X: 0)
+! Bot1.Target(Llanowar Elves)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Llanowar Elves; Mox Emerald
+Bot1.Battlefield = Mox Jet; Ornithopter
