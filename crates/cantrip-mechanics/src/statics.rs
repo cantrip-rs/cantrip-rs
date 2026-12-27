@@ -1204,6 +1204,15 @@ pub fn plus_one_plus_one_per_land_you_control(view: &dyn LayerQuery, source: Obj
     chars.toughness = chars.toughness.map(|v| v + n);
 }
 
+/// "Gets +1/+1 for each card in your hand" (CR 613.4c, layer 7c): "you" is the controller of the source (CR 109.5), whoever controls
+/// the creature that gets it, and the hand is counted whenever characteristics are computed. Empyrial Plate and Vision of the
+/// Unspeakable print it.
+pub fn plus_one_plus_one_per_card_in_your_hand(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let n = view.state().zone(Zone::hand(view.controller(source))).len() as i32;
+    chars.power = chars.power.map(|v| v + n);
+    chars.toughness = chars.toughness.map(|v| v + n);
+}
+
 /// "Enchanted creature gets +1/+1 for each enchantment you control" (CR 613.4c, layer 7c): "you" is the controller of the source,
 /// the Aura (CR 109.5), counted as the earlier layers left every permanent, the Aura itself among them. Ethereal Armor and Tempest
 /// Technique print it.

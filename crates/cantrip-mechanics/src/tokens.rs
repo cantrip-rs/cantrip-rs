@@ -341,6 +341,13 @@ pub fn create_two_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
+/// "Create three Treasure tokens" (CR 111.10a) under `item`'s controller. Atsushi, the Blazing Sky and Urabrask's The Great Work
+/// print it.
+pub fn create_three_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_by_rule(g, item.controller, &TREASURE, 3, false)?;
+    Ok(())
+}
+
 /// "You lose 1 life and create a Treasure token" (CR 119.3): the life is lost, not damage dealt, and the Treasure is made after it.
 /// `controller` is the ability's controller, whoever the "you" of the card is. Namazu Trader, Lotho, Corrupt Shirriff and Life
 /// Insurance print it.
@@ -3534,6 +3541,13 @@ pub static SPIRIT_1_1_COLORLESS: CardDef = CardDef {
     ..token!(Spirit)
 };
 
+/// "Create a 1/1 colorless Spirit creature token" (CR 111.1): one `SPIRIT_1_1_COLORLESS` under `item`'s controller, whichever spell has
+/// the text (CR 702.47c). Baku Altar, Spiritual Visit, Teachings of the Kirin and The Restoration of Eiganjo print it.
+pub fn create_a_colorless_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &SPIRIT_1_1_COLORLESS, 1)?;
+    Ok(())
+}
+
 /// A 2/2 white Knight Ally creature token (CR 111). Allied Reinforcements and Gideon, Ally of Zendikar create
 /// this exact token.
 pub static KNIGHT_ALLY: CardDef = CardDef {
@@ -3555,6 +3569,13 @@ pub static HUMAN_MONK: CardDef = CardDef {
     abilities: &[mana_ability(TAP, add(Mana::G), "{T}: Add {G}.")],
     ..token!(Human Monk)
 };
+
+/// "Create a 1/1 green Human Monk creature token with "{T}: Add {G}."" (CR 111.1): one `HUMAN_MONK` under `item`'s controller.
+/// Careful Cultivation and Jugan Defends the Temple print it.
+pub fn create_a_human_monk(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &HUMAN_MONK, 1)?;
+    Ok(())
+}
 
 /// A 1/1 white, red, and green Sand Warrior creature token (CR 111).
 /// Hazezon Tamar, Hazezon, Shaper of Sand and Desert Warfare create this exact token.
