@@ -1,0 +1,8 @@
+{
+  "name": "Dragon Hunter",
+  "manaCost": "{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Protection from Dragons\nThis creature can block Dragons as though it had reach."
+}

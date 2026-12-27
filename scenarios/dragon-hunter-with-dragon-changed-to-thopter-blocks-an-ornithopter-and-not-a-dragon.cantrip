@@ -1,0 +1,52 @@
+# Dragon Hunter: "Dragons" is a word of its text in both abilities (CR 612.2). On turn 3 Bot1's Artificial Evolution changes Dragon to
+# Thopter on it. On turn 4 Bot2's Dragon Hatchling and Ornithopter (a Thopter), both with flying, attack: the Hunter may no longer block
+# the Dragon, and may block the Ornithopter, which its 2 damage kills.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Dragon Hunter
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Hatchling
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dragon Hunter.ProtectionFromSubtypes = Dragon
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Dragon Hunter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Thopter)
+? Bot1.Battlefield.Dragon Hunter.ProtectionFromSubtypes = Thopter
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dragon Hatchling > Bot1; Ornithopter > Bot1)
+[T4 Bot2.DeclareBlockers]
+! Bot1.Block(Dragon Hunter > Dragon Hatchling)
+Bot1.Block(Dragon Hunter > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Ornithopter; Black Lotus

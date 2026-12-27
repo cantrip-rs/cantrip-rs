@@ -1,0 +1,38 @@
+# Dragon Hunter: Avian Changeling (2/2, flying) has changeling, so it is every creature type and a Dragon (CR 702.73a). On turn 4 it
+# attacks and the Dragon Hunter blocks it as though it had reach (CR 609.4, 702.9b); the Changeling's 2 damage to the Hunter is prevented
+# (CR 702.16e), and the Hunter's 2 damage kills it.
+
+[Bot1 Deck]
+Mox Pearl
+Dragon Hunter
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Avian Changeling
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Avian Changeling.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Avian Changeling > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Dragon Hunter > Avian Changeling)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Battlefield.Dragon Hunter.Damage = 0
+Bot2.Graveyard = Avian Changeling; Black Lotus
+Prevented = 2 Avian Changeling > Dragon Hunter by Dragon Hunter
