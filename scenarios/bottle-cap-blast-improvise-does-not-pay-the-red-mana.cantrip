@@ -1,0 +1,40 @@
+# Bottle-Cap Blast: improvise pays for generic mana only (the 2024-03-08 ruling). With four Moxen and only {W} for its red mana,
+# the payment can't be finished.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Memnite
+Memnite
+Bottle-Cap Blast
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Bottle-Cap Blast.Cast(Memnite; Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Bottle-Cap Blast
