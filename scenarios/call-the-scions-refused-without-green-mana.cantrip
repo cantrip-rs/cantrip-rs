@@ -1,0 +1,34 @@
+# Call the Scions' {2}{G} (devoid, CR 702.114a): on turn 1 Bot1 has Island and three Moxes, enough mana for the {2} but no green source, so the {G} can't be paid
+# and the spell is refused. Nothing is made.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Call the Scions
+Island
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Call the Scions.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Call the Scions.Colors =
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot1.Battlefield.Count = 4
