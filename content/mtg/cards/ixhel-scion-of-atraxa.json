@@ -1,0 +1,13 @@
+{
+  "name": "Ixhel, Scion of Atraxa",
+  "manaCost": "{1}{W}{B}{G}",
+  "type": "Legendary Creature — Phyrexian Angel",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Flying, vigilance, toxic 2\nCorrupted — At the beginning of your end step, each opponent who has three or more poison counters exiles the top card of their library face down. You may look at and play those cards for as long as they remain exiled, and you may spend mana as though it were mana of any color to cast those spells.",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Toxic 2"
+  ]
+}

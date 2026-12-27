@@ -1,0 +1,70 @@
+# Ixhel's permission outlasts her (the 2023-02-04 ruling, CR 611.2a): Bot2 terminates her after her end step exiled a Forest,
+# and Bot1 still plays that Forest from exile on a later turn, as that turn's land (CR 305.2). Its owner Bot2 can't play it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Ixhel, Scion of Atraxa
+Prologue to Phyresis
+Swamp x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Terminate
+Island x5
+Forest
+Island x12
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ixhel, Scion of Atraxa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Ixhel, Scion of Atraxa > Bot2)
+[T4 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile.Count = 1
+[T5 Bot2.Main1]
+! Bot2.Exile.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Ixhel, Scion of Atraxa)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Graveyard = Ixhel, Scion of Atraxa; Prologue to Phyresis; Black Lotus
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Swamp.Play
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Exile.Count = 0

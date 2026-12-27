@@ -1,0 +1,68 @@
+# Ixhel, Scion of Atraxa, three players. A Prologue to Phyresis and then Ixhel's toxic 2 leave Bot2 at three poison counters
+# and Bot3 at one, so at Bot1's end step only Bot2's top card (Shock) is exiled face down (CR 406.3). Bot1 casts it from
+# exile with Mox Jet's black mana (CR 609.4b). Only Bot1 looks at it. Ixhel flies and is vigilant.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Ixhel, Scion of Atraxa
+Prologue to Phyresis
+Swamp x14
+
+[Bot2 Deck]
+Island x8
+Shock
+Island x12
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ixhel, Scion of Atraxa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+? Exile.Count = 0
+Bot1.Attack(Ixhel, Scion of Atraxa > Bot2)
+[T4 Bot1.End]
+? Bot2.Poison = 3
+? Bot3.Poison = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = (face down)
+? Bot1.Looked = Shock
+? Bot2.Looked = (absent)
+? Bot3.Looked = (absent)
+? Bot1.Battlefield.Ixhel, Scion of Atraxa.Tapped = false
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Shock.Cast(Bot3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Life = 18
+Bot2.Life = 18
+Exile.Count = 0
+Bot1.Battlefield.Ixhel, Scion of Atraxa.Keywords = Flying; Vigilance
