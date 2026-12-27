@@ -1,0 +1,64 @@
+# Ugin's Binding costs {2}{U}: refused with {R}{R}{R}, and {R} is left over; Bot1's own permanent and a land are no
+# targets. Cast later, the colorless Drowner of Truth lets Bot1 exile it from the graveyard, and only "when you do" does
+# a second ability return every nonland permanent Bot1 doesn't control (CR 603.12).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Ugin's Binding
+Drowner of Truth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Ugin's Binding.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Ugin's Binding.Cast(Bot1.Battlefield.Mox Sapphire)
+! Bot1.Hand.Ugin's Binding.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Ugin's Binding.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island; Mox Jet
+? Bot1.Graveyard.Ugin's Binding.Colors =
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Drowner of Truth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Ugin's Binding
+? Bot2.Battlefield = Island; Memnite; Mox Jet
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Drowner of Truth; Mox Emerald; Mox Sapphire
+Exile = Ugin's Binding

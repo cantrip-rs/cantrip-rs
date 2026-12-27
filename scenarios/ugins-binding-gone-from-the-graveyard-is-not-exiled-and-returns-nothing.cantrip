@@ -1,0 +1,55 @@
+# Bot2 exiles Bot1's graveyard with Tormod's Crypt while the ability is on the stack: Bot1 is asked nothing and no
+# permanent is returned (CR 400.7, 603.12).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mana Crypt
+Ugin's Binding
+Ulamog's Crusher
+Swamp
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Ornithopter
+Tormod's Crypt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ugin's Binding.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Phyrexian Walker; Tormod's Crypt
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ulamog's Crusher.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Phyrexian Walker
+Bot1.Battlefield = Mana Crypt; Ulamog's Crusher

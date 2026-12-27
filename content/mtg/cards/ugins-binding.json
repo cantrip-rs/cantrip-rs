@@ -1,0 +1,6 @@
+{
+  "name": "Ugin's Binding",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nReturn target nonland permanent you don't control to its owner's hand.\nWhenever you cast a colorless spell with mana value 7 or greater, you may exile this card from your graveyard. When you do, return each nonland permanent you don't control to its owner's hand."
+}
