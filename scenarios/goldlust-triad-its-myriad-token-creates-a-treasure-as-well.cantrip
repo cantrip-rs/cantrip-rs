@@ -1,0 +1,42 @@
+# Goldlust Triad {4}{R} 4/3 flying, myriad (CR 702.116a): attacking Bot2, it makes a token copy tapped and attacking
+# Bot3. Both deal combat damage to a player, and each creates a Treasure for Bot1 (CR 510.3a). The token is exiled at
+# end of combat.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Goldlust Triad
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goldlust Triad.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Goldlust Triad > Bot2)
+Bot1.Target(Bot3)
+[T4 Bot1.CombatDamage]
+? Bot1.Battlefield.Goldlust Triad#1.Tapped = true
+? Bot1.Battlefield.Goldlust Triad#2.Tapped = true
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Goldlust Triad#2 = (absent)
+
+[Expect]
+Turn = 4
+Bot2.Life = 16
+Bot3.Life = 16
+Bot1.Battlefield.Goldlust Triad.Power = 4
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
