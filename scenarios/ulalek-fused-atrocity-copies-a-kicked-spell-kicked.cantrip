@@ -1,0 +1,61 @@
+# The copy of a kicked Voidpouncer is kicked too, and the token it becomes enters with two +1/+1 counters and a trample
+# counter (CR 707.10, 702.33d).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ulalek, Fused Atrocity
+Voidpouncer
+Sol Ring
+Mana Crypt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulalek, Fused Atrocity.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Voidpouncer.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.PayCost
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voidpouncer.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Voidpouncer.Counters.Trample = 1
+? Bot1.Battlefield.Voidpouncer.Power = 5
+? Bot1.Battlefield.Voidpouncer.Keywords = Haste; Trample
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voidpouncer#1.Power = 5
+Bot1.Battlefield.Voidpouncer#2.Power = 5
+Stack.Count = 0
