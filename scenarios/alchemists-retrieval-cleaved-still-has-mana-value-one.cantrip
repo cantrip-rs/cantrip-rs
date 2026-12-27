@@ -1,0 +1,35 @@
+# Casting a spell for its cleave cost doesn't change its mana value (CR 118.9c; Alchemist's Retrieval's ruling). Bot1
+# casts it for {1}{U}, and Bot2's Mental Misstep, "Counter target spell with mana value 1", paid with 2 life,
+# counters it: Bot2's Memnite stays.
+
+[Bot1 Deck]
+Gleemox x2
+Alchemist's Retrieval
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mental Misstep
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Alchemist's Retrieval.Cast(Ability: Cleave)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Hand.Mental Misstep.Cast(Stack.Alchemist's Retrieval)
+Bot2.Modes(1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Graveyard = Alchemist's Retrieval
+Bot2.Graveyard = Mental Misstep
+Bot2.Life = 18

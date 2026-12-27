@@ -1,0 +1,38 @@
+# Alchemist's Retrieval's cleave cost is {1}{U}, and the cleaved spell has no "you control" (CR 702.148a). Two green
+# mana don't pay for it; with an Island it returns Bot2's Memnite, one green mana left over. "Nonland" is not in
+# brackets: Bot2's Island is still refused.
+
+[Bot1 Deck]
+Gleemox x2
+Alchemist's Retrieval
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.Hand.Alchemist's Retrieval.Cast(Ability: Cleave; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Alchemist's Retrieval.Cast(Ability: Cleave)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Hand.Memnite.Power = 1
+Bot1.Graveyard = Alchemist's Retrieval
