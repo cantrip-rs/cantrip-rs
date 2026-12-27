@@ -1,0 +1,60 @@
+# Vazi, Keen Negotiator counts the Treasure tokens as they were created (CR 608.2i): Relic's Roar makes Bot1's new Treasure a
+# creature too, and Sugar Coat makes it a Food artifact and nothing else. Bot1 controls no Treasure any more, and X is still 1.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Vazi, Keen Negotiator
+Strike It Rich
+Relic's Roar
+Sugar Coat
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vazi, Keen Negotiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Relic's Roar.Cast(Bot1.Battlefield.Treasure Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Sugar Coat.Cast(Bot1.Battlefield.Treasure Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Subtypes = Food
+Bot1.Battlefield.Vazi, Keen Negotiator.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Treasure Token.Subtypes = Treasure
+Bot2.Battlefield.Treasure Token#2 = (absent)

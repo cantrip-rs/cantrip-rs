@@ -1,0 +1,65 @@
+# Vazi, Keen Negotiator counts only what was a Treasure as Bot1 created it (CR 608.2i, 701.7a). Dragon Fodder creates two Goblins, and
+# Kitesail Larcenist makes one of them a Treasure artifact. With the Treasure from Strike It Rich, Bot1 controls two Treasures
+# that are tokens it created this turn, and X is 1.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Vazi, Keen Negotiator
+Strike It Rich
+Dragon Fodder
+Kitesail Larcenist
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vazi, Keen Negotiator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Kitesail Larcenist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Subtypes = Treasure
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+Bot1.Battlefield.Vazi, Keen Negotiator.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Treasure Token.Tapped = false
+Bot2.Battlefield.Treasure Token#2 = (absent)

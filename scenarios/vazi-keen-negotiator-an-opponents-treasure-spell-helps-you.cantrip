@@ -1,0 +1,90 @@
+# Vazi, Keen Negotiator {2}{B}{R}{G} 3/3 haste: Bot1 created two Treasures this turn, so {T} makes target opponent Bot2
+# create two. Bot2's Faerie Miscreant cast with {U} from a Mox triggers nothing; Talas Merchant cast with mana from a
+# Treasure and a Mox does: a +1/+1 counter on Vazi, and Bot1 draws. {C}{C}{B}{R}{W} doesn't cast Vazi.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Vazi, Keen Negotiator
+Strike It Rich
+Strike It Rich
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Faerie Miscreant
+Talas Merchant
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Vazi, Keen Negotiator.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vazi, Keen Negotiator.Cast(Spend: C, C)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vazi, Keen Negotiator.Keywords = Haste
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Strike It Rich#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Vazi, Keen Negotiator.Activate(Bot1)
+Bot1.Battlefield.Vazi, Keen Negotiator.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Treasure Token#1.Tapped = false
+? Bot2.Battlefield.Treasure Token#2.Tapped = false
+? Bot2.Battlefield.Treasure Token#3 = (absent)
+? Bot1.Hand.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire#1.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Faerie Miscreant.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Treasure Token#1.Activate(Color: Red)
+Bot2.Hand.Talas Merchant.Cast
+Bot1.Target(Vazi, Keen Negotiator)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Vazi, Keen Negotiator.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot2.Battlefield.Treasure Token.Tapped = false
+Bot2.Battlefield.Treasure Token#2 = (absent)
