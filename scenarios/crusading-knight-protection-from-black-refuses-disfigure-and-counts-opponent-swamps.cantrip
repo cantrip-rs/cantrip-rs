@@ -1,0 +1,49 @@
+# Crusading Knight: "Protection from black" and "This creature gets +1/+1 for each Swamp your opponents control." Turn 3: the
+# Knight is a 3/3 because Bot2 controls one Swamp (Bot1 controls none, and its own Swamps would not count). Bot2's Disfigure
+# (black) is refused for it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Crusading Knight
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Disfigure
+Swamp
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Crusading Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crusading Knight.Power = 3
+? Bot1.Battlefield.Crusading Knight.Toughness = 3
+Bot1.Pass
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Crusading Knight)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3

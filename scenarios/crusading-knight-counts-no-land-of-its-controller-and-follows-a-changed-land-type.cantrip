@@ -1,0 +1,49 @@
+# Crusading Knight, "+1/+1 for each Swamp your opponents control" (CR 613.4c): Bot1's own Swamp does not count, so the Knight is 2/2 on
+# turn 1 and 3/3 once Bot2 plays a Swamp on turn 2. On turn 3 Bot1's Magical Hack changes Swamp to Island in its text (CR 612.2): 2/2 with
+# no Island across the table, and 3/3 again when Bot2 plays an Island on turn 4.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Crusading Knight
+Magical Hack
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Island
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crusading Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crusading Knight.Power = 2
+? Bot1.Battlefield.Crusading Knight.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot1.Battlefield.Crusading Knight.Power = 3
+? Bot1.Battlefield.Crusading Knight.Toughness = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Crusading Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+? Bot1.Battlefield.Crusading Knight.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Crusading Knight.Power = 3
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Crusading Knight.Toughness = 3

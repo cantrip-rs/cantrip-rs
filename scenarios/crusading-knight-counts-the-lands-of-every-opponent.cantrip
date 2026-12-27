@@ -1,0 +1,35 @@
+# Crusading Knight, "for each Swamp your opponents control" (ruling 2004-10-04): in a three-player game Bot2 and Bot3 each play a Swamp,
+# and the 2/2 Knight becomes 3/3 and then 4/4.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Crusading Knight
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Bot3 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crusading Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Crusading Knight.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+? Bot1.Battlefield.Crusading Knight.Power = 3
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Crusading Knight.Power = 4
+Bot1.Battlefield.Crusading Knight.Toughness = 4
