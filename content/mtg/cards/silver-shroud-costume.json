@@ -1,0 +1,9 @@
+{
+  "name": "Silver Shroud Costume",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Flash\nWhen this Equipment enters, attach it to target creature you control. That creature gains shroud until end of turn. (It can't be the target of spells or abilities.)\nEquipped creature can't be blocked.\nEquip {3}",
+  "keywords": [
+    "Flash"
+  ]
+}

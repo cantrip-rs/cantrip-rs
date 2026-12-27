@@ -1,0 +1,47 @@
+# With Silver Shroud Costume destroyed in response to its enters ability, there is nothing to attach (CR 701.3b), and the
+# Memnite, still a legal target, gains shroud all the same (CR 608.2c): Bot2's Bolt can't target it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Silver Shroud Costume
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Shatter
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Silver Shroud Costume.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shatter.Cast(Silver Shroud Costume)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Shroud
+Bot1.Graveyard = Silver Shroud Costume
