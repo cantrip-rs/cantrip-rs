@@ -1,0 +1,76 @@
+# "Do this only once each turn" (CR 603.2h) is about the one ability it is on. Bot1 controls Emet-Selch of the Third Seat and a Spark Double
+# that is a copy of it, and casts a Lightning Bolt with the ability of one of them, paid for with Grove of the Burnwillows under Tainted
+# Remedy. The life Bot2 loses by that triggers the other alone, which Bot1 has done nothing with yet: with the Bolt and the
+# other's first ability still waiting, the stack holds three objects.
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Black Lotus
+Black Lotus
+Grove of the Burnwillows
+Lightning Bolt
+Emet-Selch of the Third Seat
+Spark Double
+Tainted Remedy
+Lightning Bolt
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Grove of the Burnwillows.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Emet-Selch of the Third Seat.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tainted Remedy.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Grove of the Burnwillows.Activate(Ability: {T}: Add {R} or {G}; Color: Red)
+? Bot2.Life = 13
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Life = 13
+? Stack.Count = 2
+
+[Expect]
+Turn = 5
+Bot2.Life = 10
