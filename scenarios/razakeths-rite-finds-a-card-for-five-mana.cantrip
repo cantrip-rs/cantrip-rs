@@ -1,0 +1,38 @@
+# Razaketh's Rite: "Search your library for a card, put that card into your hand, then shuffle" (CR 701.23d). Swamp and four Moxes pay
+# {3}{B}{B}; the Rite resolves, Bot1 names Black Lotus, which goes to the hand and leaves the library (eight cards remain). The Rite
+# is in the graveyard.
+
+[Bot1 Deck]
+Razaketh's Rite
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Black Lotus
+Island x8
+
+[Bot2 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Razaketh's Rite.Cast
+Bot1.Pass
+Bot1.Search(Black Lotus)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Hand = Island; Black Lotus
+Bot1.Graveyard = Razaketh's Rite

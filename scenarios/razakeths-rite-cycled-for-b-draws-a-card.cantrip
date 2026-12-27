@@ -1,0 +1,31 @@
+# Razaketh's Rite's cycling {B} (CR 702.29a): with no land in play the ability is not offered (refused with Mana: short); Swamp pays
+# {B}, the Rite is discarded from the hand to the graveyard, and one card is drawn (an Island). The pool ends empty.
+
+[Bot1 Deck]
+Razaketh's Rite
+Swamp
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Razaketh's Rite.Activate(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Razaketh's Rite.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Graveyard = Razaketh's Rite
+Bot1.Hand.Count = 6
