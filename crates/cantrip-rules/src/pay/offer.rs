@@ -242,7 +242,7 @@ fn payable_after_life(cx: &Cx, asker: &Asker, cost: &Cost, judged: Judged, paid:
     let most = u64::from(payable_life_for(cx, controller, paid).max(0) as u32);
     let top = (u64::from(required) + optional).min(most) as u32;
     let mut copy = cx.g.hypothetical();
-    let mut sim = Cx { g: &mut copy, frame: cx.frame, cursor: cx.cursor, mana_source: cx.mana_source, entering: cx.entering,
+    let mut sim = Cx { g: &mut copy, frame: cx.frame, cursor: cx.cursor, mana_source: cx.mana_source, entering: cx.entering.clone(),
         lineage: Vec::new(), damage: None, asked_at: cx.asked_at, doer: cx.doer, producing: None, reached: None };
     for lost in required..=top {
         for energy_paid in [true, false] {
@@ -468,7 +468,7 @@ fn parts_payable(cx: &Cx, asker: &Asker, parts: &PayParts, paid: Option<CostFor>
             let id = copy.state.push_obj(cantrip_state::Obj::new(card, asker.controller, zone));
             copy.state.zone_push(zone, id);
         }
-        payable(&Cx { g: &mut copy, frame: cx.frame, cursor: cx.cursor, mana_source: cx.mana_source, entering: cx.entering,
+        payable(&Cx { g: &mut copy, frame: cx.frame, cursor: cx.cursor, mana_source: cx.mana_source, entering: cx.entering.clone(),
             lineage: Vec::new(), damage: None, asked_at: cx.asked_at, doer: cx.doer, producing: None, reached: None })
     })
 }

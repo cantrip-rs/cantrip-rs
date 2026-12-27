@@ -292,7 +292,7 @@ fn it_is_judged_again_after_a_replacement_changes_how_it_enters() {
         replaced: false,
     };
     ops::rejudge_entering(&mut cx, &change(P1, Zone::BATTLEFIELD));
-    assert!(cx.entering.is_some_and(|w| w.chars.is(CardType::Creature) && w.entering.controller == P1));
+    assert!(cx.entering.as_ref().is_some_and(|w| w.chars.is(CardType::Creature) && w.entering.controller == P1));
     assert!(cx.chars(relic).is(CardType::Creature));
     ops::rejudge_entering(&mut cx, &change(P1, Zone::exile(P0)));
     assert!(cx.entering.is_none());

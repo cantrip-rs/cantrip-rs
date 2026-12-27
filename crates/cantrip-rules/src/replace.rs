@@ -12,7 +12,7 @@
 
 use cantrip_api::*;
 
-use crate::layers::live;
+use crate::layers::{live, GivenReplacement};
 use crate::cast::as_cast::WithWords;
 use crate::Cx;
 
@@ -21,6 +21,9 @@ use crate::Cx;
 pub(crate) enum Origin {
     /// One of its source card's `replacements`.
     Printed,
+    /// One its source was given as an ability (CR 613.1f, `AbilityDef::Replacement`), by which of its abilities it is (CR
+    /// 113.2c): two instances of one keyword are two effects (CR 616.1), and each stays itself whatever others come and go.
+    Given(AbilityInstance),
     /// One a spell or ability made (CR 611.2, `EffectKind::Replacement`), named by that effect's timestamp: one of the
     /// `granted_replacements` of the card the effect names.
     Granted(u32),
@@ -384,7 +387,7 @@ fn leaving_applies(cx: &Cx, z: &ZoneChange) -> bool {
 /// the battlefield (CR 614.12), the card it would have there (a copy's), as whether it would have lost its abilities is
 /// (`Query::lost_all_abilities`).
 fn source_card(cx: &Cx, id: ObjectId) -> CardId {
-    match cx.entering {
+    match &cx.entering {
         Some(w) if w.object == id => w.chars.card,
         _ => card_of(cx, id),
     }
@@ -407,7 +410,7 @@ fn has_more_text(obj: &Obj) -> bool {
 /// each of its other components' (CR 702.140e, `CardTable::texts`), and for a Room each of its unlocked doors' (CR 709.5): a
 /// printed effect's index counts through them all, in this order.
 fn source_text_ids<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = CardId> + 'a {
-    let entering = matches!(cx.entering, Some(w) if w.object == id);
+    let entering = matches!(&cx.entering, Some(w) if w.object == id);
     let first = source_card(cx, id);
     let obj = cx.s().obj(id);
     let rest = if entering || !has_more_text(obj) { None } else { Some(cx.cards().texts(cx.s(), obj).skip(1)) };
@@ -418,7 +421,7 @@ fn source_text_ids<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = CardId>
 /// object has, a merged permanent's other component's own (`CardTable::component_link`), so that component's effect reads
 /// what its own card exiled or chose.
 fn source_texts_linked<'a>(cx: &'a Cx, id: ObjectId) -> impl Iterator<Item = (CardId, Option<Linked>)> + 'a {
-    let entering = matches!(cx.entering, Some(w) if w.object == id);
+    let entering = matches!(&cx.entering, Some(w) if w.object == id);
     let first = (source_card(cx, id), None);
     let rest = if entering || !has_more_text(cx.s().obj(id)) { None } else { Some(cx.cards().texts_linked(cx.s(), id).skip(1)) };
     std::iter::once(first).chain(rest.into_iter().flatten())
@@ -503,6 +506,102 @@ fn printed_asker(cx: &Cx, id: ObjectId, index: u8, controller: PlayerId) -> Opti
     printed_replacements(cx, id).nth(index as usize).map(|p| p.asker(cx, id, controller, RuleList::Replacements))
 }
 
+/// A replacement effect `id` was given as an ability (`AbilityDef::Replacement`): its definition, and how `id` has it.
+struct Given {
+    def: &'static ReplacementDef,
+    held: GivenReplacement,
+}
+
+impl Given {
+    fn asker(&self, source: ObjectId, controller: PlayerId) -> Asker {
+        Asker::ability(source, controller, self.held.instance, self.held.by)
+    }
+
+    /// Reads the text that gave it until the guard drops (`Cx::ability_text`), as every function of it is asked.
+    fn text<'a>(&self, cx: &'a Cx, source: ObjectId) -> Option<crate::AbilityText<'a>> {
+        self.held.words.map(|words| cx.ability_text(source, || words))
+    }
+}
+
+/// The replacement effects `id` was given as abilities (CR 613.1f, 614.1), each instance one (CR 113.2c): those among its
+/// abilities once layer 6 is done, so one a later "loses all abilities" took is gone, and one given after an older loss is there
+/// though what `id` prints is not (CR 613.7). A permanent about to enter has those it would have on the battlefield, each
+/// acquired as it would be there (CR 614.12, `ops::WouldExist::replacements`).
+/// Asked only where one might have been given (`layers::replacement_given_possible`).
+fn given_replacements(cx: &Cx, id: ObjectId) -> Vec<Given> {
+    let cards = cx.cards();
+    let held = match &cx.entering {
+        Some(w) if w.object == id => w.replacements.to_vec(),
+        _ => crate::layers::given_replacements(cards, cx.s(), &cx.g.log, id, &cx.chars_ref(id)),
+    };
+    held.into_iter()
+        .filter_map(|held| match cards.ability(held.instance.ability) {
+            AbilityDef::Replacement(given) => Some(Given { def: &given.rule, held }),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The given replacement effect `c` is, if it is one its source still has.
+fn given_replacement(cx: &Cx, c: Candidate) -> Option<Given> {
+    let Origin::Given(instance) = c.origin else { return None };
+    given_replacements(cx, c.source).into_iter().find(|given| given.held.instance == instance)
+}
+
+/// The definition of `c`, a replacement effect of a static ability of its source: printed, or given it.
+fn static_replacement(cx: &Cx, c: Candidate) -> &'static ReplacementDef {
+    match c.origin {
+        Origin::Given(instance) => match cx.cards().ability(instance.ability) {
+            AbilityDef::Replacement(given) => &given.rule,
+            _ => &NO_REPLACEMENT,
+        },
+        _ => printed_replacement(cx, c.source, c.index),
+    }
+}
+
+/// What `c`, a static ability's replacement effect, is asked as under `controller`: None where its source no longer has it.
+fn static_asker(cx: &Cx, c: Candidate, controller: PlayerId) -> Option<Asker> {
+    match c.origin {
+        Origin::Given(_) => given_replacement(cx, c).map(|given| given.asker(c.source, controller)),
+        _ => printed_asker(cx, c.source, c.index, controller),
+    }
+}
+
+/// The words `c`'s functions are asked in, where they are not its source's own now (`GivenReplacement::words`).
+fn static_words(cx: &Cx, c: Candidate) -> Option<Words> {
+    if !cx.s().text_changed { None } else { given_replacement(cx, c).and_then(|given| given.held.words) }
+}
+
+/// Reads the text `c` is of until the guard drops: the one that gave it, or, with none, its source's own as the caller reads it.
+fn static_text<'a>(cx: &'a Cx, c: Candidate) -> Option<crate::AbilityText<'a>> {
+    static_words(cx, c).map(|words| cx.ability_text(c.source, || words))
+}
+
+/// Whether an object could now have a replacement effect of `kind` it was given (`given_among`), but for one off the battlefield
+/// that has it as a copy effect's exception.
+fn given_possible(cx: &Cx, kind: ReplacementKind) -> bool {
+    given_among(cx, 1 << kind as u32, None)
+}
+
+/// Whether an object could now have a replacement effect of one of `kinds` it was given (`layers::replacement_given_possible`),
+/// the exception of a copy effect over the event's `subject`, or over the permanent it would enter as, among what gives one (CR
+/// 707.9a).
+fn given_among(cx: &Cx, kinds: u32, subject: Option<ObjectId>) -> bool {
+    let cards = cx.cards();
+    cards.any_granted_replacements & kinds != 0
+        && (crate::layers::replacement_given_possible(cards, cx.s(), kinds)
+            || subject.is_some_and(|id| cx.s().obj(id).copy.is_some_and(|c| crate::layers::exception_gives_replacement(cards, &c, kinds)))
+            || cx.entering.as_ref().is_some_and(|w| {
+                w.replacements.iter().any(|held| matches!(cards.ability(held.instance.ability), AbilityDef::Replacement(given) if given.rule.given_as() & kinds != 0))
+            }))
+}
+
+/// Whether the copy effect `copy`, which a permanent enters with, brings it replacement effects: what it copies prints, or an
+/// exception gives it (CR 707.9a).
+pub(crate) fn copy_replaces(cx: &Cx, copied: CardId, copy: &Copiable) -> bool {
+    cx.cards().replaces[copied.0 as usize] || crate::layers::exception_gives_replacement(cx.cards(), copy, !0)
+}
+
 /// `id`'s printed prevention effect `index` (`printed_preventions`).
 fn printed_prevention(cx: &Cx, id: ObjectId, index: u8) -> &'static PreventionDef {
     printed_preventions(cx, id).nth(index as usize).map_or(&NO_PREVENTION, |p| p.def)
@@ -558,6 +657,11 @@ pub(crate) fn possible(cx: &Cx, subject: Option<ObjectId>) -> bool {
     }) {
         return true;
     }
+    // One an object was given as an ability: those that function in a graveyard are looked for by a draw alone
+    // (`graveyard_replaces_draws`).
+    if given_among(cx, !ReplacementDef::GIVEN_IN_GRAVEYARD, subject) {
+        return true;
+    }
     if !cards.any_replaces {
         return false;
     }
@@ -581,14 +685,16 @@ pub(crate) fn paying_life_replacers(cx: &Cx, player: PlayerId, amount: u32) -> V
     candidates(cx, &Proposal::LifeChange(LifeChange::paying(player, amount)), &[], None, [None; 8]).into_iter().map(|c| c.source).collect()
 }
 
-/// Whether a card in `player`'s graveyard has an ability that replaces their draws there (CR 702.52a: dredge).
+/// Whether a card in `player`'s graveyard - a token there is none (CR 108.2b) - has an ability that replaces their draws there
+/// (CR 702.52a: dredge), or could have been given one (CR 613.1f).
 fn graveyard_replaces_draws(cx: &Cx, player: PlayerId) -> bool {
     let cards = cx.cards();
     cards.any_replaces
-        && cx.s().zone(Zone::graveyard(player)).iter().any(|&id| {
+        && cx.s().graveyard_cards(player).any(|id| {
             let card = card_of(cx, id);
             cards.replaces[card.0 as usize] && cards.get(card).replacements.iter().any(|r| r.in_graveyard)
         })
+        || crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD) && cx.s().graveyard_cards(player).next().is_some()
 }
 
 /// Whether every draw `player` has left of the instruction under way changes nothing (CR 121.4, 121.6): the library has no
@@ -649,11 +755,11 @@ pub fn draws_only_repeat_an_attempt_from_an_empty_library(cx: &Cx, player: Playe
 fn only_redraws(cx: &Cx, c: &Candidate, draw: &Proposal) -> Option<bool> {
     let Proposal::Draw(CardDraw { player, .. }) = *draw else { return None };
     let _others = cx.others_text();
-    if c.origin != Origin::Printed {
+    if !is_static(c.origin) {
         return None;
     }
-    let def = printed_replacement(cx, c.source, c.index);
-    if def.then.is_some() || def.optional.is_some() || printed_controller(cx, c.source, c.index, draw) != player {
+    let def = static_replacement(cx, *c);
+    if def.then.is_some() || def.optional.is_some() || static_controller(cx, *c, draw) != player {
         return None;
     }
     // A win that would happen ends the game; one that can't does nothing (`ops::win_game`), and nothing the draws left do
@@ -661,7 +767,8 @@ fn only_redraws(cx: &Cx, c: &Candidate, draw: &Proposal) -> Option<bool> {
     if def.wins && crate::ops::can_win(cx, player) {
         return None;
     }
-    let asker = printed_asker(cx, c.source, c.index, player)?;
+    let asker = static_asker(cx, *c, player)?;
+    let _text = static_text(cx, *c);
     let mut after = *draw;
     def.reshape(cx, &asker, &mut after);
     match after {
@@ -838,24 +945,50 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         Own,
         Graveyard,
     }
+    // Whether an object could have been given one that replaces such an event (CR 613.1f), where it functions in a graveyard and
+    // where it doesn't.
+    let given = given_among(cx, 1 << kind as u32, subject);
+    let given_in_graveyard = kind == ReplacementKind::Draw && crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD);
     let mut consider = |id: ObjectId, at: At| {
         // A permanent about to enter is judged as it would exist on the battlefield (CR 614.12): the card its replacements
         // of its own are read from is the one it would have there (a copy's), as its abilities are whether it would have
         // lost them (`Query::lost_all_abilities`).
-        // A permanent that has lost all its abilities has no replacement effects (CR 613.1f).
-        if !source_text_ids(cx, id).any(|c| cards.replaces[c.0 as usize]) || cx.lost_all_abilities(id) {
+        // A permanent that has lost all its abilities has no replacement effects (CR 613.1f), but those given it since (CR 613.7).
+        let prints = source_text_ids(cx, id).any(|c| cards.replaces[c.0 as usize]) && !cx.lost_all_abilities(id);
+        let given = if at == At::Graveyard { given_in_graveyard } else { given };
+        if !prints && !given {
             return;
         }
         // "You" for an ability of a card in a graveyard is its owner (CR 108.4a: it has no controller).
         let controller = if at == At::Graveyard { cx.s().obj(id).owner } else { controller_of(cx, id, proposal) };
+        let functions = |def: &ReplacementDef| match at {
+            At::Field => !def.in_graveyard,
+            At::Own => def.own_everywhere,
+            At::Graveyard => def.in_graveyard,
+        };
+        // Each instance it was given is an effect of its own (CR 113.2c, 616.1).
+        if given {
+            for given in given_replacements(cx, id) {
+                let (def, origin) = (given.def, Origin::Given(given.held.instance));
+                if def.kind != kind || !functions(def) || applied.contains(&(id, 0, origin)) {
+                    continue;
+                }
+                let Some(selected) = select((id, 0, origin)) else { continue };
+                let asker = given.asker(id, controller);
+                let _text = given.text(cx, id);
+                if def.applies_to(cx, &asker, &selected)
+                    && valid_redirection(cx, &selected, |after| def.reshape(cx, &asker, after))
+                {
+                    found.push(Candidate { source: id, index: 0, origin });
+                }
+            }
+        }
+        if !prints {
+            return;
+        }
         for (index, printed) in printed_replacements(cx, id).enumerate() {
             let (index, def) = (index as u8, printed.def);
-            let functions = match at {
-                At::Field => !def.in_graveyard,
-                At::Own => def.own_everywhere,
-                At::Graveyard => def.in_graveyard,
-            };
-            if def.kind != kind || !functions || applied.contains(&(id, index, Origin::Printed)) {
+            if def.kind != kind || !functions(def) || applied.contains(&(id, index, Origin::Printed)) {
                 continue;
             }
             let Some(selected) = select((id, index, Origin::Printed)) else { continue };
@@ -904,11 +1037,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     {
         consider(id, At::Own);
     }
-    // The drawing player's graveyard, whose cards' dredge replaces their draws (CR 702.52a).
+    // The drawing player's graveyard, whose cards' dredge replaces their draws (CR 702.52a): a token still there as the draw is
+    // made is no card (CR 108.2b).
     if let Proposal::Draw(d) = proposal
         && graveyard_replaces_draws(cx, d.player)
     {
-        for &id in cx.s().zone(Zone::graveyard(d.player)) {
+        for id in cx.s().graveyard_cards(d.player) {
             consider(id, At::Graveyard);
         }
     }
@@ -983,14 +1117,14 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     if let (Some(e), Proposal::ZoneChange(z)) = (entry, proposal)
         && z.object == e.object
         && z.to.is(ZoneKind::Battlefield)
-        && !cx.entering.is_some_and(|w| w.object == e.object && w.lost)
+        && !cx.entering.as_ref().is_some_and(|w| w.object == e.object && w.lost)
     {
         let own = e.own.map(|card| Candidate { source: e.object, index: 0, origin: Origin::Enters(card) });
         let after_own = usize::from(own.is_some());
         found.splice(0..0, own);
         // An instance of riot it would have and that has not applied yet (CR 702.136b), judged as it would exist with those
         // applied so far (CR 616.1f): one its own "as this enters" gives it applies after that one. Offered after its own.
-        if let Some(w) = cx.entering.filter(|w| w.object == e.object) {
+        if let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object) {
             let applied_riot = applied.iter().filter(|&&(source, _, origin)| source == e.object && origin == Origin::Riot).count();
             if usize::from(w.chars.riot) > applied_riot {
                 found.insert(after_own, Candidate { source: e.object, index: 0, origin: Origin::Riot });
@@ -1002,7 +1136,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     if let (Some(e), Proposal::ZoneChange(z)) = (entry, proposal)
         && z.object == e.object
         && z.to.is(ZoneKind::Battlefield)
-        && let Some(w) = cx.entering.filter(|w| w.object == e.object)
+        && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
     {
         let under = Entering { controller: z.controller, tapped: z.tapped, ..*e };
         found.extend(
@@ -1019,7 +1153,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         && z.object == e.object
         && z.to.is(ZoneKind::Battlefield)
         && let Some(counters) = e.counters_if
-        && let Some(w) = cx.entering.filter(|w| w.object == e.object)
+        && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
         && counters.counters(&w.chars).iter().any(|&n| n > 0)
     {
         found.push(Candidate { source: e.object, index: 0, origin: Origin::CountersIf });
@@ -1031,7 +1165,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         && z.object == e.object
         && z.to.is(ZoneKind::Battlefield)
         && !applied.contains(&(e.object, 0, Origin::Intrinsic))
-        && let Some(w) = cx.entering.filter(|w| w.object == e.object)
+        && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
         && crate::ops::intrinsic_counters(cx, &w.entering, Some(&w.chars)).iter().any(|&n| n > 0)
     {
         found.insert(0, Candidate { source: e.object, index: 0, origin: Origin::Intrinsic });
@@ -1197,6 +1331,9 @@ fn hint_text(cx: &Cx, c: &Candidate) -> Option<(CardId, Words)> {
         Origin::Printed if !printed_replacement(cx, c.source, c.index).by_rule => {
             Some((printed_card(cx, c.source, c.index, |d| d.replacements.len())?, Query::words(cx, c.source)))
         }
+        Origin::Given(instance) if !static_replacement(cx, *c).by_rule => {
+            Some((instance.ability.card, static_words(cx, *c).unwrap_or_else(|| Query::words(cx, c.source))))
+        }
         Origin::Prevention => Some((printed_card(cx, c.source, c.index, |d| d.preventions.len())?, Query::words(cx, c.source))),
         Origin::Granted(timestamp) | Origin::GrantedPrevention(timestamp) => {
             let e = cx.s().effects.iter().find(|e| e.timestamp == timestamp)?;
@@ -1215,7 +1352,7 @@ fn hint_text(cx: &Cx, c: &Candidate) -> Option<(CardId, Words)> {
 /// What an effect says it does, for the player who orders several (CR 616.1).
 fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
     match c.origin {
-        Origin::Printed => printed_replacement(cx, c.source, c.index).hint,
+        Origin::Printed | Origin::Given(_) => static_replacement(cx, *c).hint,
         Origin::Granted(timestamp) => granted(cx, timestamp).map_or("", |(_, def)| def.hint),
         Origin::Madness => MADNESS_HINT,
         Origin::Commander => "put this commander into the command zone instead",
@@ -1251,7 +1388,7 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
         Origin::Riot => RIOT_HINT,
         Origin::EntersWith(ability) => cx.cards().ability(ability).text(),
         Origin::CountersIf => COUNTERS_IF_HINT,
-        Origin::Intrinsic => cx.entering.map_or("", |w| intrinsic_hint(cx.card(crate::ops::entering_card(cx, &w.entering)))),
+        Origin::Intrinsic => cx.entering.as_ref().map_or("", |w| intrinsic_hint(cx.card(crate::ops::entering_card(cx, &w.entering)))),
         Origin::Stun => STUN_HINT,
     }
 }
@@ -1291,7 +1428,7 @@ fn prevents_all(cx: &Cx, c: &Candidate) -> bool {
 fn stackable_probe(cx: &Cx, parts: &[Proposal], c: Candidate) -> Option<Vec<Proposal>> {
     if c.origin != Origin::Printed
         || !cx.s().obj(c.source).zone.is(ZoneKind::Battlefield)
-        || cx.entering.is_some_and(|w| w.object == c.source)
+        || cx.entering.as_ref().is_some_and(|w| w.object == c.source)
         || parts.iter().any(|p| subject_of(p) == Some(c.source))
     {
         return None;
@@ -1302,7 +1439,7 @@ fn stackable_probe(cx: &Cx, parts: &[Proposal], c: Candidate) -> Option<Vec<Prop
     {
         return None;
     }
-    let asker = printed_asker(cx, c.source, c.index, printed_controller(cx, c.source, c.index, &parts[0]))?;
+    let asker = printed_asker(cx, c.source, c.index, static_controller(cx, c, &parts[0]))?;
     let mut out = Vec::with_capacity(parts.len());
     for &before in parts {
         let mut after = before;
@@ -1336,7 +1473,7 @@ fn same_effect(cx: &Cx, parts: &[Proposal], a: Candidate, b: Candidate) -> bool 
     if a.index != b.index
         || !source_text_ids(cx, a.source).eq(source_text_ids(cx, b.source))
         || printed_link(cx, a.source, a.index) != printed_link(cx, b.source, b.index)
-        || printed_controller(cx, a.source, a.index, &parts[0]) != printed_controller(cx, b.source, b.index, &parts[0])
+        || static_controller(cx, a, &parts[0]) != static_controller(cx, b, &parts[0])
     {
         return false;
     }
@@ -1403,7 +1540,7 @@ fn judge(cx: &mut Cx, (z, e): &Entry) {
 
 /// The effects that apply to `entry` once `first` has, and are none of `others`.
 fn applying_after(cx: &mut Cx, entry: Entry, applied: &[Applied], first: Candidate, others: &[Candidate], declined: &[Option<Zone>; 8]) -> Vec<Candidate> {
-    let now = cx.entering;
+    let now = cx.entering.clone();
     let mut found = Vec::new();
     let mut applied = applied.to_vec();
     applied.push((first.source, first.index, first.origin));
@@ -1418,7 +1555,7 @@ fn applying_after(cx: &mut Cx, entry: Entry, applied: &[Applied], first: Candida
 /// What `effects`, applied one after another, could make of `entry`, each where it still applies to what the ones before it made
 /// of it (CR 616.1f): nothing is asked and nothing is done. `None` where that can't be told without doing it.
 fn in_turn(cx: &mut Cx, entry: Entry, applied: &[Applied], effects: &[Candidate], declined: &[Option<Zone>; 8]) -> Option<Vec<Entry>> {
-    let now = cx.entering;
+    let now = cx.entering.clone();
     let mut applied = applied.to_vec();
     let mut made = Some(vec![entry]);
     for &c in effects {
@@ -1452,18 +1589,19 @@ fn outcomes(cx: &mut Cx, (z, e): &Entry, c: Candidate) -> Option<Vec<Entry>> {
     let mut optional = false;
     match c.origin {
         Origin::Intrinsic => {
-            let would = cx.entering?;
+            let would = cx.entering.as_ref()?;
             let counts = crate::ops::intrinsic_counters(cx, &would.entering, Some(&would.chars));
             crate::ops::add_counters(&mut entry, &counts);
         }
-        Origin::Printed => {
-            let def = printed_replacement(cx, c.source, c.index);
+        Origin::Printed | Origin::Given(_) => {
+            let def = static_replacement(cx, c);
             if def.then.is_some() {
                 return None;
             }
             optional = def.optional.is_some();
-            let controller = printed_controller(cx, c.source, c.index, &before);
-            let asker = printed_asker(cx, c.source, c.index, controller)?;
+            let controller = static_controller(cx, c, &before);
+            let asker = static_asker(cx, c, controller)?;
+            let _text = static_text(cx, c);
             def.reshape(cx, &asker, &mut after);
         }
         Origin::Granted(timestamp) => {
@@ -1477,11 +1615,11 @@ fn outcomes(cx: &mut Cx, (z, e): &Entry, c: Candidate) -> Option<Vec<Entry>> {
         }
         Origin::CountersIf => {
             let counters = entry.counters_if.take()?;
-            crate::ops::add_counters(&mut entry, &counters.counters(&cx.entering?.chars));
+            crate::ops::add_counters(&mut entry, &counters.counters(&cx.entering.as_ref()?.chars));
         }
         Origin::EntersWith(ability) => {
             let under = Entering { controller: z.controller, tapped: z.tapped, ..entry };
-            let (_, _, counter, count) = crate::ops::enters_with(cx, &cx.entering?.chars, &under, |a, i| (a, i) != (ability, c.index)).pop()?;
+            let (_, _, counter, count) = crate::ops::enters_with(cx, &cx.entering.as_ref()?.chars, &under, |a, i| (a, i) != (ability, c.index)).pop()?;
             crate::ops::apply_enters_with(&mut entry, counter, count);
         }
         Origin::Riot => {
@@ -1882,13 +2020,13 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
         let start = *proposal;
         let mut added = Vec::new();
         match origin {
-            Origin::Printed => {
+            Origin::Printed | Origin::Given(_) => {
                 // Declined, it has had its opportunity, and the event goes on as it was (CR 614.5, 616.1).
-                if !printed_taken(cx, source, index, proposal) {
+                if !static_taken(cx, chosen, proposal) {
                     if group_once { return Some(DamageProgress::Expanded { added, applied }); }
                     continue;
                 }
-                apply_printed(cx, proposal, source, index, &applied, &mut added);
+                apply_static(cx, proposal, chosen, &applied, &mut added);
             }
             Origin::Granted(timestamp) => {
                 let Some((&e, def)) = granted(cx, timestamp) else { continue };
@@ -1951,7 +2089,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             // judged again as it would exist with them (CR 614.12).
             Origin::EntersWith(ability) => {
                 if let (Some(e), Proposal::ZoneChange(z)) = (entry.as_deref_mut(), &mut *proposal)
-                    && let Some(w) = cx.entering.filter(|w| w.object == e.object)
+                    && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
                 {
                     e.controller = z.controller;
                     e.tapped = z.tapped;
@@ -1968,7 +2106,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             Origin::CountersIf => {
                 if let (Some(e), Proposal::ZoneChange(z)) = (entry.as_deref_mut(), &mut *proposal)
                     && let Some(counters) = e.counters_if.take()
-                    && let Some(w) = cx.entering.filter(|w| w.object == e.object)
+                    && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
                 {
                     e.controller = z.controller;
                     e.tapped = z.tapped;
@@ -1983,7 +2121,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             // from then on, which "other creatures you control enter with ..." applies to (CR 616.1f).
             Origin::Intrinsic => {
                 if let (Some(e), Proposal::ZoneChange(z)) = (entry.as_deref_mut(), &mut *proposal)
-                    && let Some(w) = cx.entering.filter(|w| w.object == e.object)
+                    && let Some(w) = cx.entering.as_ref().filter(|w| w.object == e.object)
                 {
                     e.controller = z.controller;
                     e.tapped = z.tapped;
@@ -2132,7 +2270,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     }
                     if let Some(then) = def.then {
                         let parts = vec![Replaced { before: start, after: *proposal }];
-                        after_the_event(cx, Afterward::Printed { then, key: (source, index, origin), asker, parts, applied: applied.clone() });
+                        after_the_event(cx, Afterward::Printed { then, key: (source, index, origin), asker, words: None, parts, applied: applied.clone() });
                     }
                 }
             }
@@ -2243,7 +2381,7 @@ fn occurrence_candidates(cx: &Cx, pending: &[MixedOccurrence], at: usize) -> Vec
 fn mixed_has_choice(cx: &Cx, proposal: &Proposal, found: &[Candidate]) -> bool {
     // A set of identical effects is one choice (RX-12): several of one alone are applied as one mandatory effect is.
     (found.len() > 1 && identical_sets(cx, std::slice::from_ref(proposal), found, &|_, _, _| true).len() > 1) || found.iter().any(|c| match c.origin {
-        Origin::Printed => printed_replacement(cx, c.source, c.index).optional.is_some(),
+        Origin::Printed | Origin::Given(_) => static_replacement(cx, *c).optional.is_some(),
         Origin::Commander => true,
         _ => false,
     }) || matches!(proposal, Proposal::Damage(_))
@@ -2335,7 +2473,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
             let found = occurrence_candidates(cx, &pending, at);
             if found.is_empty() { pending[at].done = true; continue; }
             let chosen = part.selected.filter(|c| found.contains(c)).or_else(|| {
-                (found.len() == 1 && (matches!(found[0].origin, Origin::Printed if printed_replacement(cx, found[0].source, found[0].index).optional.is_some())
+                (found.len() == 1 && (is_static(found[0].origin) && static_replacement(cx, found[0]).optional.is_some()
                     || matches!(found[0].origin, Origin::Commander))).then_some(found[0])
             });
             pending[at].selected = chosen;
@@ -2383,7 +2521,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
         } else { found[0] };
         // Ordering the effects and an optional controller's decision are separate choices.
         if previously_selected.is_none()
-            && (matches!(selected.origin, Origin::Printed if printed_replacement(cx, selected.source, selected.index).optional.is_some())
+            && (is_static(selected.origin) && static_replacement(cx, selected).optional.is_some()
                 || matches!(selected.origin, Origin::Commander))
         {
             part.selected = Some(selected);
@@ -2428,25 +2566,30 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
     true
 }
 
-/// The player whose "you" a source's printed effect has: its controller - for the permanent entering, the player it enters
-/// under - or, for one functioning from a graveyard, its owner (CR 108.4a).
-fn printed_controller(cx: &Cx, source: ObjectId, index: u8, proposal: &Proposal) -> PlayerId {
-    let def = printed_replacement(cx, source, index);
-    if def.in_graveyard { cx.s().obj(source).owner } else { controller_of(cx, source, proposal) }
+/// Whether an effect is a static ability's replacement effect of its source: one it prints, or one it was given.
+fn is_static(origin: Origin) -> bool {
+    matches!(origin, Origin::Printed | Origin::Given(_))
 }
 
-/// Whether a source's printed effect is taken as it applies: one that is not optional always is; an optional one ("you
+/// The player whose "you" a static ability's effect has: its controller - for the permanent entering, the player it enters
+/// under - or, for one functioning from a graveyard, its owner (CR 108.4a).
+fn static_controller(cx: &Cx, c: Candidate, proposal: &Proposal) -> PlayerId {
+    let def = static_replacement(cx, c);
+    if def.in_graveyard { cx.s().obj(c.source).owner } else { controller_of(cx, c.source, proposal) }
+}
+
+/// Whether a static ability's effect is taken as it applies: one that is not optional always is; an optional one ("you
 /// may ... instead", CR 614.1a) is its controller's to take (`takes`).
-fn printed_taken(cx: &mut Cx, source: ObjectId, index: u8, proposal: &Proposal) -> bool {
-    let Some(question) = printed_replacement(cx, source, index).optional else { return true };
-    let controller = printed_controller(cx, source, index, proposal);
-    takes(cx, controller, source, question, Some(proposal))
+fn static_taken(cx: &mut Cx, c: Candidate, proposal: &Proposal) -> bool {
+    let Some(question) = static_replacement(cx, c).optional else { return true };
+    let controller = static_controller(cx, c, proposal);
+    takes(cx, controller, c.source, question, Some(proposal))
 }
 
 /// Both standing and lasting effects use the same optional-choice procedure (CR 614.1a).
 fn candidate_optional(cx: &Cx, c: Candidate) -> bool {
     match c.origin {
-        Origin::Printed => printed_replacement(cx, c.source, c.index).optional.is_some(),
+        Origin::Printed | Origin::Given(_) => static_replacement(cx, c).optional.is_some(),
         Origin::Granted(timestamp) => granted(cx, timestamp).is_some_and(|(_, d)| d.optional.is_some()),
         _ => false,
     }
@@ -2458,7 +2601,7 @@ fn taker(cx: &Cx, c: Candidate, proposal: &Proposal) -> Option<PlayerId> {
     match c.origin {
         Origin::Commander => Some(cx.s().obj(c.source).owner),
         Origin::Granted(timestamp) if candidate_optional(cx, c) => granted(cx, timestamp).map(|(effect, _)| effect.controller),
-        _ if candidate_optional(cx, c) => Some(printed_controller(cx, c.source, c.index, proposal)),
+        _ if candidate_optional(cx, c) => Some(static_controller(cx, c, proposal)),
         _ => None,
     }
 }
@@ -2475,18 +2618,24 @@ fn normalize(proposal: &mut Proposal) {
     }
 }
 
-/// A source's printed effect, taken, applied to the event: what it changes of it, unless that is a redirection that can't be
+/// A static ability's effect (`is_static`), taken, applied to the event: what it changes of it, unless that is a redirection that can't be
 /// (CR 614.9), and what it does to the game besides, when an event of its kind has that happen (`ReplacementKind::more_done`).
-fn apply_printed(cx: &mut Cx, proposal: &mut Proposal, source: ObjectId, index: u8, applied: &[Applied], added: &mut Vec<DamageComponent>) {
-    let def = printed_replacement(cx, source, index);
+fn apply_static(cx: &mut Cx, proposal: &mut Proposal, c: Candidate, applied: &[Applied], added: &mut Vec<DamageComponent>) {
+    let source = c.source;
+    let def = static_replacement(cx, c);
     let then = def.then;
-    let controller = printed_controller(cx, source, index, proposal);
+    let controller = static_controller(cx, c, proposal);
     // One its source no longer has (`NO_REPLACEMENT`) does nothing.
-    let Some(asker) = printed_asker(cx, source, index, controller) else { return };
+    let Some(asker) = static_asker(cx, c, controller) else { return };
+    // The text that gave it, for all it does (CR 612.3): its functions here and its `then`.
+    let words = static_words(cx, c);
     let before = *proposal;
     let mut after = before;
     if let (Some(types), Proposal::ManaProduction(m)) = (def.mana_types, &mut after) {
-        let choices = types(&*cx, &asker, m.permanent, m.player);
+        let choices = {
+            let _text = words.map(|words| cx.ability_text(source, || words));
+            types(&*cx, &asker, m.permanent, m.player)
+        };
         if !choices.is_empty() {
             let choice = if choices.len() == 1 { 0 } else {
                 let ask = RequestKind::ChooseModes { source, modes: choices.iter().copied().map(Label::ManaType).collect(), eligible: (0..choices.len() as u8).collect(), count: 1, at_most: 1, affordable: Vec::new(), additional_cost: false, repeat: false, pawprints: Vec::new() };
@@ -2497,11 +2646,13 @@ fn apply_printed(cx: &mut Cx, proposal: &mut Proposal, source: ObjectId, index: 
             m.mana.0[choices[choice] as usize] = total;
         }
     } else {
+        let _text = words.map(|words| cx.ability_text(source, || words));
         def.reshape(&*cx, &asker, &mut after);
     }
     normalize(&mut after);
     if !valid_redirection(&*cx, &before, |p| *p = after) { return; }
     let components = if let (Some(damage), Proposal::Damage(before), Proposal::Damage(after)) = (def.damage, before, after) {
+        let _text = words.map(|words| cx.ability_text(source, || words));
         damage(&*cx, &asker, &before, &after)
     } else { Vec::new() };
     if !valid_damage_components(&*cx, &before, &components) { return; }
@@ -2511,7 +2662,7 @@ fn apply_printed(cx: &mut Cx, proposal: &mut Proposal, source: ObjectId, index: 
     added.extend(components);
     if let Some(then) = then {
         let parts = vec![Replaced { before, after: *proposal }];
-        more_to_do(cx, def.kind, Afterward::Printed { then, key: (source, index, Origin::Printed), asker, parts, applied: applied.to_vec() });
+        more_to_do(cx, def.kind, Afterward::Printed { then, key: (source, c.index, c.origin), asker, words, parts, applied: applied.to_vec() });
     }
     // "Draw two cards instead" (CR 121.6): the effect's controller's draws, made as it applies, as a `then`'s are.
     if def.draws > 0 {
@@ -2546,9 +2697,10 @@ pub(crate) enum Afterward {
     /// counter (CR 122.1c), or one for each 1 damage (`PreventionAmount::CounterForEach`). Spoken for from the moment the
     /// effect applies (`counters_left`), and still on the permanent until the damage has been dealt.
     CountersRemoved { object: ObjectId, kind: CounterKind, n: u32 },
-    /// A printed replacement or prevention effect's `then`: the parts it applied to, and the effects that had applied to any
-    /// of them by then (CR 614.5).
-    Printed { then: ReplacementThen, key: Applied, asker: Asker, parts: Vec<Replaced>, applied: Vec<Applied> },
+    /// A static ability's replacement or prevention effect's `then`, printed or given: the parts it applied to, and the effects
+    /// that had applied to any of them by then (CR 614.5). `words` are those of the text that gave it, where that is not its
+    /// source's own (`static_words`).
+    Printed { then: ReplacementThen, key: Applied, asker: Asker, words: Option<Words>, parts: Vec<Replaced>, applied: Vec<Applied> },
     /// A lasting replacement effect's, the effect as it was as it first applied.
     Granted { then: cantrip_api::GrantedThen, effect: ContinuousEffect, asker: Asker, parts: Vec<Replaced>, applied: Vec<Applied> },
     /// What a `then` that was run with the event (`MoreDone::WithTheEvent`) returned that is an event of its own after it: the
@@ -2565,7 +2717,7 @@ impl Afterward {
     /// never a prevention effect's, which follows the event (CR 615.5).
     fn with_the_event(&self) -> bool {
         match self {
-            Afterward::Printed { key: (_, _, Origin::Printed), parts, .. } | Afterward::Granted { parts, .. } => {
+            Afterward::Printed { key: (_, _, Origin::Printed | Origin::Given(_)), parts, .. } | Afterward::Granted { parts, .. } => {
                 parts.first().is_some_and(|part| part.before.kind().more_done() == Some(MoreDone::WithTheEvent))
             }
             _ => false,
@@ -2752,7 +2904,7 @@ fn rest_of(cx: &mut Cx, rest: Vec<Afterward>, spared: &[ObjectId]) {
     // (`Cx::own_text`).
     cx.instruction(|cx| cx.own_text(false, |cx| {
         let (instead, prevented): (Vec<_>, Vec<_>) = rest.into_iter()
-            .partition(|r| matches!(r, Afterward::Granted { .. } | Afterward::Settled { .. } | Afterward::Printed { key: (_, _, Origin::Printed), .. }));
+            .partition(|r| matches!(r, Afterward::Granted { .. } | Afterward::Settled { .. } | Afterward::Printed { key: (_, _, Origin::Printed | Origin::Given(_)), .. }));
         carry_out(cx, instead, spared);
         carry_out(cx, prevented, &[]);
     }), |_| true);
@@ -2796,9 +2948,10 @@ fn run_thens(cx: &mut Cx, mut rest: Vec<Afterward>) -> Vec<(Option<Doing>, Vec<T
                 (None, if there { vec![Together::RemoveCounters { from: object, kind, count: n }] } else { Vec::new() })
             }
             Afterward::Settled { by, parts } => (Some(by), parts),
-            Afterward::Printed { then, asker, parts, applied, .. } => {
-                let words = Query::words(&*cx, asker.source);
-                let with = run_then(cx, &applied, asker.source, asker.controller, |cx| then(cx, &asker, &parts));
+            Afterward::Printed { then, asker, words: given, parts, applied, .. } => {
+                let words = given.unwrap_or_else(|| Query::words(&*cx, asker.source));
+                let run = |cx: &mut Cx| run_then(cx, &applied, asker.source, asker.controller, |cx| then(cx, &asker, &parts));
+                let with = if given.is_some() { cx.as_ability(asker.source, words, run) } else { run(cx) };
                 (Some(Doing { source: asker.source, controller: asker.controller, words, applied }), with)
             }
             Afterward::Granted { then, effect, asker, parts, applied } => {
@@ -2924,23 +3077,23 @@ fn apply_to_parts(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec<Opt
     cx.instruction(|cx| cx.own_text(false, |cx| apply_to_each_part(cx, parts, made_for)), |_| true);
 }
 
-/// What a printed effect that has just applied to a group of a token creation adds to the event (`ReplacementDef::plus`),
+/// What a static ability's effect that has just applied to a group of a token creation adds to the event (`ReplacementDef::plus`),
 /// asked of the group as the effect left it, with the "you" `apply` had: a group for each `PlusCount::ForTheGroup`, made
 /// for what this group is made for, into `added`; and the tokens for the event (`PlusCount::OneForTheEvent`) into `once`,
 /// taken from the first group the effect names any for - the event gains them once, however many of its groups the effect
 /// applied to.
 fn plus_of(
     cx: &Cx,
-    source: ObjectId,
-    index: u8,
+    c: Candidate,
     part: &Proposal,
     made_for: Option<usize>,
     added: &mut Vec<(TokenCreation, Option<usize>)>,
     once: &mut Option<Vec<TokenCreation>>,
 ) {
-    let def = printed_replacement(cx, source, index);
+    let def = static_replacement(cx, c);
     let (Some(plus), Proposal::TokenCreation(t)) = (def.plus, part) else { return };
-    let Some(asker) = printed_asker(cx, source, index, printed_controller(cx, source, index, part)) else { return };
+    let Some(asker) = static_asker(cx, c, static_controller(cx, c, part)) else { return };
+    let _text = static_text(cx, c);
     let mut for_the_event = Vec::new();
     for p in plus(cx, &asker, t) {
         let group = |count| TokenCreation { controller: t.controller, token: p.token, copy: p.copy, count };
@@ -3038,21 +3191,21 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
         applied.push((source, index, origin));
         let meets = |j: usize| found[j].iter().any(|c| (c.source, c.index, c.origin) == (source, index, origin));
         match origin {
-            Origin::Printed => {
+            Origin::Printed | Origin::Given(_) => {
                 let Some(at) = (0..parts.len()).find(|&j| meets(j)) else { continue };
-                if !printed_taken(cx, source, index, &parts[at]) {
+                if !static_taken(cx, chosen, &parts[at]) {
                     continue;
                 }
                 if one_number {
-                    apply_as_one_number(cx, parts, |cx, whole| apply_printed(cx, whole, source, index, &applied, &mut Vec::new()));
+                    apply_as_one_number(cx, parts, |cx, whole| apply_static(cx, whole, chosen, &applied, &mut Vec::new()));
                     continue;
                 }
                 let (mut added, mut once) = (Vec::new(), None);
                 for j in (0..parts.len()).filter(|&j| meets(j)) {
                     let mut damage = Vec::new();
                     // Only a damage replacement adds damage (`ReplacementDef::with_damage`); these are no damage.
-                    apply_printed(cx, &mut parts[j], source, index, &applied, &mut damage);
-                    plus_of(cx, source, index, &parts[j], made_for[j], &mut added, &mut once);
+                    apply_static(cx, &mut parts[j], chosen, &applied, &mut damage);
+                    plus_of(cx, chosen, &parts[j], made_for[j], &mut added, &mut once);
                 }
                 let added = added.into_iter().chain(once.into_iter().flatten().map(|t| (t, None)));
                 for (t, from) in added {
@@ -3079,7 +3232,7 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
                     used_up(cx, timestamp);
                 }
             }
-            // Only a printed or a lasting effect replaces anything but a zone change or damage.
+            // Only a static ability's or a lasting effect replaces anything but a zone change or damage.
             _ => {}
         }
     }
@@ -3119,9 +3272,10 @@ fn drop_replaced_arrival(before: &Proposal, after: &mut Proposal) {
 fn reshape(cx: &Cx, c: &Candidate, proposal: &mut Proposal) {
     let _others = cx.others_text();
     match c.origin {
-        Origin::Printed => {
-            let def = printed_replacement(cx, c.source, c.index);
-            let Some(asker) = printed_asker(cx, c.source, c.index, controller_of(cx, c.source, proposal)) else { return };
+        Origin::Printed | Origin::Given(_) => {
+            let def = static_replacement(cx, *c);
+            let Some(asker) = static_asker(cx, *c, controller_of(cx, c.source, proposal)) else { return };
+            let _text = static_text(cx, *c);
             def.reshape(cx, &asker, proposal);
         }
         Origin::Granted(timestamp) => {
@@ -3136,15 +3290,25 @@ fn reshape(cx: &Cx, c: &Candidate, proposal: &mut Proposal) {
 }
 
 /// Whether a replacement effect could apply to the mana a permanent tapped for mana produces (CR 106.12b): a permanent on the
-/// battlefield whose card has one (`CardTable::mana_replaces`), or one a spell or ability made, still lasting. The guard that
-/// keeps a tap for mana, and the advice on what one would produce, free of the production's proposal on nearly every board.
+/// battlefield whose card has one (`CardTable::mana_replaces`) or that could have been given one, or one a spell or ability made, still
+/// lasting. The guard that keeps a tap for mana, and the advice on what one would produce, free of the production's proposal on
+/// nearly every board.
 pub(crate) fn mana_may_be_replaced(cx: &Cx) -> bool {
     mana_may_be_replaced_in(cx.s(), cx.cards())
+}
+
+/// Whether `id`, a permanent, was given a replacement effect whose end, as it leaves, may let mana be made that could not be: one of
+/// the mana permanents produce, or, where some card is to move as mana is paid (`moves`), one that says where other objects go.
+pub(crate) fn given_holds_back(cx: &Cx, id: ObjectId, moves: bool) -> bool {
+    let holds = |def: &ReplacementDef| def.kind == ReplacementKind::ManaProduction || moves && def.kind == ReplacementKind::ZoneChange && !def.own_everywhere;
+    (given_possible(cx, ReplacementKind::ManaProduction) || moves && given_possible(cx, ReplacementKind::ZoneChange))
+        && given_replacements(cx, id).iter().any(|given| holds(given.def))
 }
 
 /// `mana_may_be_replaced`, of a position.
 pub(crate) fn mana_may_be_replaced_in(s: &GameState, cards: &CardTable) -> bool {
     s.battlefield().iter().any(|&id| cards.texts(s, s.obj(id)).any(|c| cards.mana_replaces[c.0 as usize]))
+        || crate::layers::replacement_given_possible(cards, s, 1 << ReplacementKind::ManaProduction as u32)
         || s.effects.iter().any(|e| match e.kind {
             EffectKind::Replacement { card, index, .. } | EffectKind::ReplacementRule { card, index, .. } => {
                 cards.get(card).granted_replacements[index as usize].kind == ReplacementKind::ManaProduction
@@ -3196,11 +3360,11 @@ pub(crate) fn mana_outcomes(cx: &Cx, production: ManaProduction) -> Vec<ManaProd
             if optional {
                 walk(cx, proposal, applied, seen, out);
             }
-            let alternatives = if c.origin == Origin::Printed {
-                let def = printed_replacement(cx, c.source, c.index);
+            let alternatives = if is_static(c.origin) {
+                let def = static_replacement(cx, c);
                 if let (Some(types), Proposal::ManaProduction(m)) = (def.mana_types, proposal)
-                    && let Some(asker) = printed_asker(cx, c.source, c.index, controller_of(cx, c.source, &proposal)) {
-                    let choices = { let _others = cx.others_text(); types(cx, &asker, m.permanent, m.player) };
+                    && let Some(asker) = static_asker(cx, c, controller_of(cx, c.source, &proposal)) {
+                    let choices = { let _others = cx.others_text(); let _text = static_text(cx, c); types(cx, &asker, m.permanent, m.player) };
                     choices.into_iter().map(|mana| {
                         let mut next = m;
                         next.mana = ManaPool::default();
@@ -3237,8 +3401,20 @@ pub(crate) fn combination_types(cx: &Cx, permanent: ObjectId, player: PlayerId, 
     if total == Some(0) { return 0; }
     let mut bounds = match total { Some(total) => vec![total], None => vec![1, 2] };
     if total.is_none() {
+        let given = given_possible(cx, ReplacementKind::ManaProduction);
         for &id in cx.s().battlefield() {
-            if !live(cx.s(), id) || cx.lost_all_abilities(id) { continue; }
+            if !live(cx.s(), id) { continue; }
+            if given {
+                for given in given_replacements(cx, id) {
+                    if given.def.kind != ReplacementKind::ManaProduction || cx.lineage.contains(&(id, 0, Origin::Given(given.held.instance))) { continue; }
+                    let Some(rule) = given.def.fixed_mana else { continue };
+                    let _text = given.text(cx, id);
+                    if rule.minimum > 1 && (rule.source)(cx, &given.asker(id, cx.controller(id)), permanent, player) {
+                        bounds.push(rule.minimum);
+                    }
+                }
+            }
+            if cx.lost_all_abilities(id) { continue; }
             for (index, printed) in printed_replacements(cx, id).enumerate() {
                 let def = printed.def;
                 if def.kind != ReplacementKind::ManaProduction || def.in_graveyard
@@ -3284,7 +3460,7 @@ pub(crate) fn damage_may_change(cx: &Cx) -> bool {
         live(cx.s(), id)
             && !cx.lost_all_abilities(id)
             && cards.texts(cx.s(), cx.s().obj(id)).any(|c| cards.get(c).replacements.iter().any(|r| r.kind == ReplacementKind::Damage))
-    })
+    }) || given_possible(cx, ReplacementKind::Damage)
 }
 
 /// A lasting effect that takes a number of damage and no more: a prevention shield of the next N damage (CR 615.7), or a
@@ -3590,7 +3766,7 @@ pub fn would_proliferate(cx: &mut Cx, player: PlayerId, source: ObjectId) -> boo
 
 /// Whether a lasting replacement effect a spell or ability made watches for events of `kind` (CR 611.2, 614.1): the guard of
 /// the events only such an effect replaces - a permanent becoming tapped, a creature assigning combat damage - which no
-/// static ability does.
+/// card's own static ability does, or could have been given to an object (`AbilityDef::Replacement`).
 pub(crate) fn lasting_replaces(cx: &Cx, kind: ReplacementKind) -> bool {
     let cards = cx.cards();
     cx.s().effects.iter().any(|e| match e.kind {
@@ -3598,7 +3774,7 @@ pub(crate) fn lasting_replaces(cx: &Cx, kind: ReplacementKind) -> bool {
             cards.get(card).granted_replacements[index as usize].kind == kind
         }
         _ => false,
-    })
+    }) || given_possible(cx, kind)
 }
 
 /// An untapped permanent about to become tapped meets the effects that would replace it (CR 701.26a, 614.1, 616.1), each

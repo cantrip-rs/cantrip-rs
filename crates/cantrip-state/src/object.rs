@@ -734,7 +734,7 @@ pub struct Phased {
 /// effect (CR 707.2), or an effect that granted the ability (CR 613.1f), a resolved one or a static ability's. Abilities an
 /// object acquired by one effect are linked only to one another (CR 607.5), and those it lost and has again are others
 /// (`GivenAbility`).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Acquired {
     pub by: AcquiredBy,
     /// Which of its source's static abilities the effect is, so two are two effects.
@@ -755,7 +755,7 @@ pub struct Acquired {
     pub donor: ObjectId,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub enum AcquiredBy {
     /// Its own text.
     #[default]
@@ -779,7 +779,7 @@ impl Acquired {
 /// An individual ability's acquisition (CR 113.2c, 602.5c), independent of its current offered slot.
 /// `Acquired` still groups linked abilities (CR 607); this also distinguishes the donor and equal instances.
 /// `acquired` is the actual layer entry even when linked abilities count a self-granted ability as its own text.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct AbilityAcquisition {
     pub acquired: Acquired,
     /// The particular card whose abilities were granted, not merely its card definition.
@@ -809,7 +809,7 @@ impl AbilityAcquisition {
 impl Default for AbilityAcquisition { fn default() -> Self { Self::OWN } }
 
 /// The definition and acquisition of the ability being asked, with its source carried by the asker/item/event.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct AbilityInstance {
     pub ability: AbilityRef,
     pub acquisition: AbilityAcquisition,

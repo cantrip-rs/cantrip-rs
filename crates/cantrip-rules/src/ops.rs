@@ -2476,7 +2476,7 @@ fn entry_replacements(cx: &mut Cx, entering: &mut Entering, proposed: ZoneChange
     let riot = riot_may_apply(cx, entering);
     let with = enters_with_may_apply(cx, entering);
     // A copy's own replacements that function from every zone are its, not its card's (`judged_entering`).
-    let copy_replaces = copy_over(cx, entering) && cx.cards().replaces[entering_card(cx, entering).0 as usize];
+    let copy_replaces = copy_over(cx, entering) && entering.copy.is_some_and(|c| crate::replace::copy_replaces(cx, entering_card(cx, entering), &c));
     let others = copy_replaces || crate::replace::zone_change_possible(cx, &proposed);
     // The counters the effect putting it there gives it for what it is (`Entering::counters_if`) are judged on it as it would
     // exist as they apply, ordered with the rest (CR 614.12, 616.1): never the shortcut.
@@ -2897,7 +2897,7 @@ fn enters_by_daybound(cx: &mut Cx, entering: &Entering, may_lose: bool) -> bool 
 
 /// A permanent about to enter the battlefield as it would exist there (CR 614.12): what the replacement effects that
 /// modify how it enters are judged on.
-#[derive(Clone, Copy)]
+#[derive(Clone)]
 pub(crate) struct WouldExist {
     pub object: ObjectId,
     /// How it enters, as the replacements applied so far have made it: what it is judged again from when one changes it.
@@ -2911,6 +2911,10 @@ pub(crate) struct WouldExist {
     pub mana_value: u32,
     /// It would have lost all its abilities there (CR 613.1f), or a land the abilities of its rules text (CR 305.7).
     pub lost: bool,
+    /// The replacement effects it would have been given there as abilities (`AbilityDef::Replacement`), each as it would have
+    /// acquired it: so each stays itself (CR 614.5) as the entry is judged again with others gone, and is asked in the words of
+    /// the text that gives it (CR 612.3). Empty, so unallocated, for nearly every permanent.
+    pub replacements: Box<[layers::GivenReplacement]>,
 }
 
 /// The permanent `entering` would be on the battlefield (CR 614.12): "check the characteristics of the permanent as it
@@ -2949,9 +2953,10 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     let chars = layers::chars(cx.cards(), cx.s(), &cx.g.log, id);
     let mana_value = cantrip_api::mana_value_as_permanent(&|c| cx.card(c), cx.s(), id, &chars);
     let lost = layers::lost_all_abilities(cx.cards(), cx.s(), &cx.g.log, id);
+    let replacements = if cx.cards().any_granted_replacements == 0 { Vec::new() } else { layers::given_replacements(cx.cards(), cx.s(), &cx.g.log, id, &chars) };
     cx.s().judged_entering.set(judged);
     cx.st().revert(mark);
-    WouldExist { object: id, entering: *entering, given: [0; CounterKind::COUNT], chars, mana_value, lost }
+    WouldExist { object: id, entering: *entering, given: [0; CounterKind::COUNT], chars, mana_value, lost, replacements: replacements.into() }
 }
 
 /// Makes the spell `o` the face it is cast as, `face`, which is not its card's own: a double-faced card's back face is the face
@@ -3023,7 +3028,7 @@ pub(crate) fn as_cast<T>(cx: &mut Cx, card: ObjectId, face: Option<CardId>, by: 
 ///
 /// Judged again after each replacement that changes how it enters (`rejudge_entering`).
 fn judged_entering<T>(cx: &mut Cx, entering: &Entering, counters: bool, f: impl FnOnce(&mut Cx) -> T) -> T {
-    let copy_replaces = copy_over(cx, entering) && cx.cards().replaces[entering_card(cx, entering).0 as usize];
+    let copy_replaces = copy_over(cx, entering) && entering.copy.is_some_and(|c| crate::replace::copy_replaces(cx, entering_card(cx, entering), &c));
     if !(copy_replaces || crate::replace::possible(cx, Some(entering.object)) || (counters && crate::static_rules::counter_bans_possible(cx.s(), cx.cards())))
     {
         return f(cx);
@@ -3109,7 +3114,7 @@ pub(crate) fn entry_forbidden(cx: &mut Cx, entering: &Entering) -> bool {
 /// `entry_forbidden` of `object`, the permanent judged now as it would exist (`Cx::entering`): asked of an entry after each
 /// replacement effect that modified it (CR 614.17c-d, `replace::apply_each`). False of anything not being judged so.
 pub(crate) fn judged_entry_forbidden(cx: &Cx, object: ObjectId) -> bool {
-    if !cx.entering.is_some_and(|w| w.object == object) {
+    if !cx.entering.as_ref().is_some_and(|w| w.object == object) {
         return false;
     }
     let bans = crate::static_rules::permanent_enter_bans(cx);
@@ -3121,7 +3126,7 @@ pub(crate) fn judged_entry_forbidden(cx: &Cx, object: ObjectId) -> bool {
 /// under, tapped or not, and with the counters they give it; and one that sends it elsewhere (Containment Priest) leaves it no
 /// permanent to judge, so the rest see the card it is. Called by `replace::apply` after each replacement of a zone change.
 pub(crate) fn rejudge_entering(cx: &mut Cx, change: &ZoneChange) {
-    let Some(would) = cx.entering.filter(|w| w.object == change.object) else { return };
+    let Some(would) = cx.entering.as_ref().filter(|w| w.object == change.object) else { return };
     if !change.to.is(ZoneKind::Battlefield) {
         cx.entering = None;
         return;

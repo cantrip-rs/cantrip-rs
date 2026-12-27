@@ -153,7 +153,7 @@ fn changes_mana_abilities(cx: &Cx, player: PlayerId, id: ObjectId) -> bool {
 /// creature that is to have power 4), and where some card is to move as mana is paid (`moves`), one that says where cards go
 /// (Containment Priest, `CardTable::changes_moves`).
 fn holds_back(cx: &Cx, player: PlayerId, id: ObjectId, lasting: &[ObjectId], unmet: bool, moves: bool) -> bool {
-    if lasting.contains(&id) {
+    if lasting.contains(&id) || crate::replace::given_holds_back(cx, id, moves) {
         return true;
     }
     let texts = || cx.cards().texts(cx.s(), cx.s().obj(id));

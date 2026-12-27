@@ -498,7 +498,7 @@ fn resolution_rest_payable(cx: &Cx, asker: Asker, with: &[ObjectId], cost: &Cost
         let zone = copy.state.obj(o).zone;
         copy.state.zone_remove(zone, o);
     }
-    let sim = Cx { g: &mut copy, frame: cx.frame, cursor: cx.cursor, mana_source: cx.mana_source, entering: cx.entering,
+    let sim = Cx { g: &mut copy, frame: cx.frame, cursor: cx.cursor, mana_source: cx.mana_source, entering: cx.entering.clone(),
         lineage: Vec::new(), damage: None, asked_at: cx.asked_at, doer: cx.doer, producing: None, reached: None };
     can_pay_other_fed(&sim, &asker, &rest, Judged::Activation, None, feeds) || cost.taps()
 }

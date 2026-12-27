@@ -338,6 +338,8 @@ mod trigger_on_stack_tests;
 #[cfg(test)]
 mod given_play_rule_tests;
 #[cfg(test)]
+mod given_replacement_tests;
+#[cfg(test)]
 mod given_way_tests;
 #[cfg(test)]
 mod exiled_with_permission_tests;
@@ -3753,7 +3755,7 @@ impl Query for Cx<'_> {
     }
 
     fn chars(&self, id: ObjectId) -> Chars {
-        match self.entering {
+        match &self.entering {
             Some(e) if e.object == id => e.chars,
             _ => layers::source_chars(self.g.cards, &self.g.state, &self.g.log, id),
         }
@@ -3766,7 +3768,7 @@ impl Query for Cx<'_> {
     /// A permanent about to enter has the mana value it would have on the battlefield (CR 614.12): an {X} in its cost is 0
     /// there (CR 202.3e), whatever was chosen for it as a spell.
     fn mana_value(&self, id: ObjectId) -> u32 {
-        match self.entering {
+        match &self.entering {
             Some(e) if e.object == id => e.mana_value,
             _ => cantrip_api::mana_value_of(&|card| self.card(card), self.state(), id, &self.chars(id)),
         }
@@ -3777,7 +3779,7 @@ impl Query for Cx<'_> {
     }
 
     fn lost_all_abilities(&self, id: ObjectId) -> bool {
-        match self.entering {
+        match &self.entering {
             Some(e) if e.object == id => e.lost,
             _ => layers::lost_all_abilities(self.g.cards, &self.g.state, &self.g.log, id),
         }

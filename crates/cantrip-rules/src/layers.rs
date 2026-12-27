@@ -249,8 +249,13 @@ pub fn acquired_instance(cards: &CardTable, state: &GameState, log: &[Record], i
 pub fn instance(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars, slot: usize) -> AbilityAcquisition {
     let givers = (!surely_its_text(cards, chars, slot) && acquisition_possible(cards, state))
         .then(|| ability_givers(cards, state, log, id));
+    instance_by(cards, state, id, chars, slot, givers.as_ref())
+}
+
+/// `instance`, by the givers already worked out (`ability_givers`): none where nothing could have given `id` an ability.
+fn instance_by(cards: &CardTable, state: &GameState, id: ObjectId, chars: &Chars, slot: usize, givers: Option<&[Giver; cantrip_state::MAX_ABILITIES]>) -> AbilityAcquisition {
     let base = |at: usize| {
-        let giver = givers.as_ref().map_or(Giver::NONE, |g| g[at]);
+        let giver = givers.map_or(Giver::NONE, |g| g[at]);
         AbilityAcquisition {
             acquired: giver.instance(text_acquired(cards, state, id, chars, at)),
             origin: giver.by.donor,
@@ -318,6 +323,45 @@ pub fn granted_words_at(cards: &CardTable, state: &GameState, log: &[Record], id
 pub fn given_link(cards: &CardTable, state: &GameState, id: ObjectId, ability: AbilityRef, acquired: Acquired) -> Option<Linked> {
     let by = Linked { object: id, text: cards.linked_card(ability.card), acquired };
     (by != cards.linked_to(state, id)).then_some(by)
+}
+
+/// A replacement effect an object was given as an ability (`AbilityDef::Replacement`), as `given_replacements` finds it.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct GivenReplacement {
+    pub instance: AbilityInstance,
+    /// The link it is asked with (`given_link`, CR 607.5).
+    pub by: Option<Linked>,
+    /// The words of the text that gave it, where that is not the object's own (`granted_words`, CR 612.3): only once a text has
+    /// been changed.
+    pub words: Option<Words>,
+}
+
+/// The replacement effects among the abilities `id` has in `chars`, its characteristics now, each instance one (CR 113.2c), in
+/// slot order. What gave them is worked out once for them all.
+pub(crate) fn given_replacements(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars) -> Vec<GivenReplacement> {
+    if !chars.abilities().any(|a| matches!(cards.ability(a), AbilityDef::Replacement(_))) {
+        return Vec::new();
+    }
+    let givers = acquisition_possible(cards, state).then(|| ability_givers(cards, state, log, id));
+    chars
+        .abilities
+        .iter()
+        .enumerate()
+        .filter_map(|(slot, a)| a.filter(|a| matches!(cards.ability(*a), AbilityDef::Replacement(_))).map(|a| (slot, a)))
+        .map(|(slot, ability)| {
+            let giver = givers.as_ref().map(|g| g[slot]);
+            let acquired = match giver {
+                Some(giver) if giver.object != ObjectId::NONE => giver.acquired,
+                Some(_) => text_acquired(cards, state, id, chars, slot),
+                None => Acquired::OWN,
+            };
+            GivenReplacement {
+                instance: AbilityInstance { ability, acquisition: instance_by(cards, state, id, chars, slot, givers.as_ref()) },
+                by: given_link(cards, state, id, ability, acquired),
+                words: giver.filter(|_| state.text_changed).and_then(|giver| granted_words(cards, state, id, ability, giver)),
+            }
+        })
+        .collect()
 }
 
 /// How an object has one of its abilities, as `acquisitions` keeps it for a look back (CR 603.10a).
@@ -3710,7 +3754,7 @@ pub fn apply_contract_check(cards: &'static CardTable) -> ApplyContract {
 /// Whether an object could now have a play rule it was given (`AbilityDef::PlayRule`, CR 613.1f). The guard of
 /// `permissions::each_play_rule`'s look at what each permanent has: with none, only printed play rules are read.
 pub(crate) fn play_rules_given_possible(cards: &CardTable, state: &GameState) -> bool {
-    cards.any_granted_play_rules && given_possible(cards, state, &cards.grants_play_rules, |a| matches!(a, AbilityDef::PlayRule(_)))
+    cards.any_granted_play_rules && given_possible(cards, state, |c| cards.grants_play_rules[c.0 as usize], |a| matches!(a, AbilityDef::PlayRule(_)))
 }
 
 /// Whether an object could now have a rule it was given that makes abilities trigger again (`AbilityDef::TriggersAgain`, CR
@@ -3720,31 +3764,50 @@ pub(crate) fn play_rules_given_possible(cards: &CardTable, state: &GameState) ->
 /// Of the game as it is now: for a look back (CR 603.10a) it is asked just before the events (`settle::Then`), as what gave one
 /// may leave with them.
 pub(crate) fn trigger_rules_given_possible(cards: &CardTable, state: &GameState) -> bool {
-    cards.any_granted_additional_triggers && given_possible(cards, state, &cards.grants_additional_triggers, |a| matches!(a, AbilityDef::TriggersAgain(_)))
+    cards.any_granted_additional_triggers && given_possible(cards, state, |c| cards.grants_additional_triggers[c.0 as usize], |a| matches!(a, AbilityDef::TriggersAgain(_)))
 }
 
 /// Whether an object could now have a way of casting cards it was given (`AbilityDef::GrantedWay`, CR 613.1f). The guard of
 /// `permissions::granted_ways_of`'s look at what each permanent has: with none, only printed ways are read.
 pub(crate) fn ways_given_possible(cards: &CardTable, state: &GameState) -> bool {
-    cards.any_granted_ways && given_possible(cards, state, &cards.grants_ways, |a| matches!(a, AbilityDef::GrantedWay(_)))
+    cards.any_granted_ways && given_possible(cards, state, |c| cards.grants_ways[c.0 as usize], |a| matches!(a, AbilityDef::GrantedWay(_)))
 }
 
 /// Whether an object could now have absorb (`AbilityDef::Absorb`, CR 613.1f, 702.64a). The guard of `replace::absorbs`' look at
 /// what the damaged creature has.
 pub(crate) fn absorb_given_possible(cards: &CardTable, state: &GameState) -> bool {
-    given_possible(cards, state, &cards.grants_absorb, |a| matches!(a, AbilityDef::Absorb(_)))
+    given_possible(cards, state, |c| cards.grants_absorb[c.0 as usize], |a| matches!(a, AbilityDef::Absorb(_)))
 }
 
 /// Whether an object could now have an exile replacement it was given (`AbilityDef::ExileOnLeave`, CR 613.1f). The guard of
 /// `replace::unearth_applies`' look at what a permanent leaving the battlefield has.
 pub(crate) fn exile_on_leave_given_possible(cards: &CardTable, state: &GameState) -> bool {
-    given_possible(cards, state, &cards.grants_exile_on_leave, |a| matches!(a, AbilityDef::ExileOnLeave(_)))
+    given_possible(cards, state, |c| cards.grants_exile_on_leave[c.0 as usize], |a| matches!(a, AbilityDef::ExileOnLeave(_)))
 }
 
 /// Whether an object could now have an "enters with ... counters" it was given (`AbilityDef::EntersWith`, CR 613.1f), an effect on a
 /// spell among what gives one (CR 400.7a). The guard of `ops::enters_with`'s look at what the entering permanent would have.
 pub(crate) fn enters_with_given_possible(cards: &CardTable, state: &GameState) -> bool {
-    given_possible(cards, state, &cards.grants_enters_with, |a| matches!(a, AbilityDef::EntersWith(_)))
+    given_possible(cards, state, |c| cards.grants_enters_with[c.0 as usize], |a| matches!(a, AbilityDef::EntersWith(_)))
+}
+
+/// Whether an object could now have a replacement effect it was given (`AbilityDef::Replacement`, CR 613.1f, 614.1) of one of
+/// `kinds` (`ReplacementDef::given_as`), a copy effect's exception (CR 707.9a) among what gives one. The guard of
+/// `replace::given_replacements`' look at what each object has: with none, only printed ones are read. Free of any look at the
+/// game while no card lists one of those kinds to give.
+pub(crate) fn replacement_given_possible(cards: &CardTable, state: &GameState, kinds: u32) -> bool {
+    let kinds = kinds & cards.any_granted_replacements;
+    let is_one = |a: &AbilityDef| matches!(a, AbilityDef::Replacement(given) if given.rule.given_as() & kinds != 0);
+    kinds != 0
+        && (given_possible(cards, state, |c| cards.grants_replacements[c.0 as usize] & kinds != 0, is_one)
+            || (kinds != ReplacementDef::GIVEN_IN_GRAVEYARD
+                && state.battlefield().iter().any(|&id| state.obj(id).copy.is_some_and(|c| exception_gives_replacement(cards, &c, kinds)))))
+}
+
+/// Whether an exception of the copy effect `copy` adds a replacement effect of one of `kinds` as an ability (CR 707.9a).
+pub(crate) fn exception_gives_replacement(cards: &CardTable, copy: &Copiable, kinds: u32) -> bool {
+    cards.any_granted_replacements & kinds != 0
+        && copy.extra_instances().any(|a| matches!(cards.ability(a), AbilityDef::Replacement(given) if given.rule.given_as() & kinds != 0))
 }
 
 /// Whether an ability in the game could now trigger on an event of the kind `of` is about (CR 603.2): the guard of an event few
@@ -3810,17 +3873,17 @@ fn listener_given_possible(cards: &CardTable, state: &GameState, of: &Listeners,
 }
 
 /// Whether an object could now have one of the abilities of kind `kind` that only a card's list to give has (`CardDef::delayed`,
-/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, absorb, an exile replacement, none of which a card prints among its
-/// `abilities`: a resolved effect gave one, or a static ability whose card (`grants`) lists one to give functions, or a granted
-/// static ability could give one. A static ability that lends another object's abilities lends activated and triggered ones
+/// CR 613.1f) - a play rule, a rule that makes abilities trigger again, a way of casting, absorb, a replacement effect, none
+/// of which a card prints among its `abilities`: a resolved effect gave one, or a static ability whose card lists one (`lists`)
+/// to give functions, or a granted static ability could give one. A static ability that lends another object's abilities lends activated and triggered ones
 /// (Koh, the Face Stealer, Marvin, Murderous Mimic), never one of these; a triggered one is `listened`'s.
-fn given_possible(cards: &CardTable, state: &GameState, grants: &[bool], kind: impl Fn(&AbilityDef) -> bool) -> bool {
+fn given_possible(cards: &CardTable, state: &GameState, lists: impl Fn(CardId) -> bool, kind: impl Fn(&AbilityDef) -> bool) -> bool {
     state.effects.iter().any(|e| matches!(e.kind, EffectKind::AddAbility(a) if a.is_delayed() && kind(cards.ability(a))))
         || (state.statics_seen && {
             let found = static_sources(cards, state);
             !found.granted.is_empty()
                 || found.list.iter().any(|&(source, _, _)| {
-                    cards.texts(state, state.obj(source)).any(|card| cards.ability_statics[card.0 as usize] && grants[card.0 as usize])
+                    cards.texts(state, state.obj(source)).any(|card| cards.ability_statics[card.0 as usize] && lists(card))
                 })
         })
 }

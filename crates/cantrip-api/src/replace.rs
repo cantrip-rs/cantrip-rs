@@ -953,6 +953,16 @@ impl ReplacementDef {
         by_rule: false,
     };
 
+    /// What `CardTable::grants_replacements` keeps of an effect a card lists to give: the bit of the kind of event it replaces, or
+    /// `GIVEN_IN_GRAVEYARD` for one that functions only while its object is in a graveyard, which no event but its owner's draws
+    /// asks about.
+    pub const fn given_as(&self) -> u32 {
+        if self.in_graveyard { ReplacementDef::GIVEN_IN_GRAVEYARD } else { 1 << self.kind as u32 }
+    }
+
+    /// `given_as` of dredge and of any effect that functions in a graveyard.
+    pub const GIVEN_IN_GRAVEYARD: u32 = 1 << 31;
+
     pub fn applies_to(&self, q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
         if let Some(rule) = self.fixed_mana {
             matches!(proposal, Proposal::ManaProduction(m) if m.total() >= rule.minimum

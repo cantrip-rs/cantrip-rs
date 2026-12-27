@@ -641,6 +641,17 @@ searches only the values those players have. An activated ability's defined X is
   controls, after the printed ones, only while one might have been given (`layers::play_rules_given_possible`: an effect
   gave one, or a source whose card lists one to give functions), and names it by its `AbilityRef::delayed` (`Grant`,
   `play_rule_at`); a maximum hand size it sets has the later of its permanent's timestamp and its giver's (613.7a).
+- **Replacement effects given to objects (613.1f, 614.1)** are `given_replacement` entries (`AbilityDef::Replacement`) of a card's
+  `delayed` list, given with `EffectKind::AddAbility` or by a static ability, one that reaches a graveyard included ("land cards in
+  your graveyard have dredge 2", `dredge::ability`). `replace::given_replacements` reads them off an object's abilities, so
+  timestamps, dependencies and an older or newer "loses all abilities" are the layers' (613.7), and each functions where a printed
+  one would (`own_everywhere`, `in_graveyard`). Each instance is a candidate of its own beside the printed ones (616.1,
+  `Origin::Given`), named by how its object acquired it (`layers::instance`) so that it stays itself, and applied once to an event
+  (614.5), whatever others come and go; it is asked in the giving text's words (612.3). A permanent about to enter has those it
+  would be given there (614.12, `ops::WouldExist::replacements`), acquired and worded as they would be there. Objects are looked at only while one of the
+  event's kind might have been given (`layers::replacement_given_possible`, by the kinds each card lists), one that functions in
+  a graveyard only by its owner's draws. `granted_replacement` is another thing: an effect a resolved spell or ability made, no
+  object's ability (611.2). No prevention effect but absorb is given as an ability yet.
 - **"Loses all abilities" (613.1f)** comes from a resolved effect (`EffectKind::LoseAllAbilities`: Oko's Elk, The Wondrous
   Wasp) or a static ability (`loses_all_abilities(affects, text)`, a `StaticDef` with `loses_all`: Eaten by Piranhas; Darksteel
   Mutation, Kenrith's Transformation, Frogify and Humility print the same; `loses_all_abilities_except_mana_abilities` keeps
@@ -1713,7 +1724,7 @@ draws from an empty library under it end after the first (#3452). Once the game 
 an instruction's own included (`ops::draw_cards`): Laboratory Maniac's win instead of the first of 2^X ends them; the rest of
 the run under way goes on as before, making nothing more of a game that is over. A "you may ... instead" (`ReplacementDef::optional`, dredge, Abundance) asks its question as it would apply, and
 declined leaves the event to the others. Dredge functions in its owner's graveyard (`ReplacementDef::in_graveyard`), the one
-kind of replacement a card there has. A resolved "the next time you would draw a card" is a granted replacement that is used
+kind of replacement a card there has, printed on it or given it (`AbilityDef::Replacement`). A resolved "the next time you would draw a card" is a granted replacement that is used
 up as it applies (`GrantedReplacementDef::once`). A question a `then` asks (which card to discard) suspends a run that cannot
 stop there; the run is wound back to where the question was asked (`Cx::asked_at`), so the question names objects that exist.
 What such a run does after its question, with a default answer no one gave, is thrown away however it ends, so it makes no

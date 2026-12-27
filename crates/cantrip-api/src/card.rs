@@ -2191,6 +2191,15 @@ pub enum AbilityDef {
     /// one does (`permissions::granted_ways_of`), named by this `AbilityRef::delayed` (`Grant`); the indices it holds
     /// (`gains`, `end_step_rider`, `spell_replacement`) are of the same card's lists.
     GrantedWay(GrantedWay),
+    /// A replacement effect as an ability an object is given (CR 613.1f, 614.1, 604.1): a static ability of the kind a card
+    /// prints in its `replacements`, one of a card's `delayed` list (`given_replacement`) - dredge, which "land cards in your
+    /// graveyard have dredge 2" gives cards in a graveyard. An effect gives it with `EffectKind::AddAbility`, or a static ability
+    /// gives it as it gives any ability; the object has it among its abilities from layer 6 on, so a later "loses all abilities"
+    /// takes it and one older leaves it (CR 613.7), and it ends with the effect. While the object has it, it functions as a
+    /// printed one does, in the zones its definition says (`own_everywhere`, `in_graveyard`), "you" being the object's controller,
+    /// or its owner for a card in a graveyard. Each instance is an effect of its own the affected player orders with the others
+    /// (CR 113.2c, 616.1), beside those the object prints (`cantrip_rules::replace::given_replacements`).
+    Replacement(GivenReplacementDef),
 }
 
 /// The named quality of "bands with other [quality]". The quality describes
@@ -2259,6 +2268,14 @@ pub struct TriggersAgainDef {
     pub text: &'static str,
 }
 
+/// A replacement effect as an ability an object is given (`AbilityDef::Replacement`): the effect, asked as a printed
+/// `CardDef::replacements` entry is, and the text that gives it.
+#[derive(Clone, Copy)]
+pub struct GivenReplacementDef {
+    pub rule: ReplacementDef,
+    pub text: &'static str,
+}
+
 /// A play rule as an ability an object is given (`AbilityDef::PlayRule`): the rule, and the quoted text that gives it.
 #[derive(Clone, Copy)]
 pub struct PlayRuleDef {
@@ -2281,6 +2298,7 @@ impl AbilityDef {
             AbilityDef::EntersWith(with) => with.text,
             AbilityDef::TriggersAgain(again) => again.text,
             AbilityDef::GrantedWay(way) => way.text,
+            AbilityDef::Replacement(given) => given.text,
         }
     }
 }
@@ -3692,6 +3710,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::EntersWith(with) => with.text,
         AbilityDef::TriggersAgain(again) => again.text,
         AbilityDef::GrantedWay(way) => way.text,
+        AbilityDef::Replacement(given) => given.text,
     }
 }
 
@@ -6137,6 +6156,11 @@ pub struct CardTable {
     /// Which cards list an "enters with ... counters" to give (`AbilityDef::EntersWith` in `delayed`): what an entering permanent was
     /// given is looked for only when one might have been.
     pub grants_enters_with: Vec<bool>,
+    /// The kinds of event the replacement effects each card lists to give are of (`AbilityDef::Replacement` in `delayed`,
+    /// `ReplacementDef::given_as`), and those of all cards together: what objects were given is looked for only when one of the
+    /// event's kind might have been.
+    pub grants_replacements: Vec<u32>,
+    pub any_granted_replacements: u32,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
     pub trigger_on_stack: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
@@ -6767,10 +6791,17 @@ fn could_hold_mana_back(card: &CardDef) -> bool {
         || !card.counter_bans.is_empty()
         || !card.player_counter_bans.is_empty()
         || !card.trigger_rules.is_empty()
-        || card.replacements.iter().any(|r| r.kind == ReplacementKind::ManaProduction)
+        || replacements_of(card).any(|r| r.kind == ReplacementKind::ManaProduction)
         || card.statics.iter().any(|s| {
             s.from == ZoneKind::Battlefield && !s.own && (matches!(s.layer, Layer::Control | Layer::Text | Layer::Type | Layer::Color) || s.loses_all)
         })
+}
+
+/// The replacement effects of static abilities `card` prints, and those it lists to give (`AbilityDef::Replacement`), which end
+/// with the static ability that gives them.
+fn replacements_of(card: &CardDef) -> impl Iterator<Item = &ReplacementDef> {
+    let given = card.delayed.iter().filter_map(|a| if let AbilityDef::Replacement(given) = a { Some(&given.rule) } else { None });
+    card.replacements.iter().chain(given)
 }
 
 /// A card and every face it brings (`CardDef::back`, `flip`, `split`, `adventure`, `omen`, `bestow`, `prepare`).
@@ -6857,7 +6888,7 @@ impl CardTable {
                 "{}: absorb is given from the battlefield",
                 card.name
             );
-            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_))), "{}: a printed replacement effect is in its replacements", card.name);
+            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_) | AbilityDef::Replacement(_))), "{}: a printed replacement effect is in its replacements", card.name);
             // "Choose one at random" is built for a triggered ability's one mode (`ModalDef::at_random`).
             let random = |m: Option<&ModalDef>| m.is_some_and(|m| m.at_random);
             assert!(
@@ -7042,6 +7073,11 @@ impl CardTable {
         let grants_enters_with: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::EntersWith(_)))).collect();
         let grants_absorb: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_)))).collect();
         let grants_exile_on_leave: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_)))).collect();
+        let grants_replacements: Vec<u32> = cards
+            .iter()
+            .map(|c| c.delayed.iter().fold(0, |all, a| if let AbilityDef::Replacement(given) = a { all | given.rule.given_as() } else { all }))
+            .collect();
+        let any_granted_replacements = grants_replacements.iter().fold(0, |all, &kinds| all | kinds);
         let replaces: Vec<bool> =
             cards.iter().zip(&grants_absorb).map(|(c, &absorb)| !c.replacements.is_empty() || !c.preventions.is_empty() || absorb).collect();
         let any_replaces = replaces.iter().any(|&r| r);
@@ -7055,7 +7091,7 @@ impl CardTable {
                 !c.enter_rules.is_empty()
                     || !c.permanent_enter_rules.is_empty()
                     || !c.enter_as_copy_rules.is_empty()
-                    || c.replacements.iter().any(|r| r.kind == ReplacementKind::ZoneChange && !r.own_everywhere)
+                    || replacements_of(c).any(|r| r.kind == ReplacementKind::ZoneChange && !r.own_everywhere)
             })
             .collect();
         let graveyard_sources: Vec<bool> = cards.iter().map(|c| c.statics.iter().any(|s| s.from == ZoneKind::Graveyard)).collect();
@@ -7250,6 +7286,8 @@ impl CardTable {
             grants_absorb,
             grants_exile_on_leave,
             grants_enters_with,
+            grants_replacements,
+            any_granted_replacements,
             trigger_on_stack,
             resolved,
             replaces,
@@ -7839,7 +7877,7 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) => None,
         }
     }
 
@@ -7858,7 +7896,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) => &[],
         }
     }
 

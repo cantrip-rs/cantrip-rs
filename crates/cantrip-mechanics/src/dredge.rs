@@ -1,7 +1,7 @@
 //! Dredge (CR 702.52): "Dredge N" means "As long as you have at least N cards in your library, if you would draw a card, you
 //! may instead mill N cards and return this card from your graveyard to your hand." A static ability that functions only
 //! while the card is in a graveyard (CR 702.52a), its owner's "you". Golgari Grave-Troll (dredge 6) and Stinkweed Imp
-//! (dredge 5) print it.
+//! (dredge 5) print it. The Necrobloom's "land cards in your graveyard have dredge 2" gives it (`ability`).
 
 use cantrip_api::*;
 
@@ -45,11 +45,17 @@ static HINTS: [&str; 6] = [
     "may mill six cards and return this card to hand instead (dredge 6)",
 ];
 
-/// "Dredge N" (CR 702.52a), N from 1 to 6, as a card's replacement effect.
+/// "Dredge N" (CR 702.52a), N from 1 to 6, as a card's replacement effect, for its `replacements`.
 pub const fn dredge<const N: u8>() -> ReplacementDef {
     assert!(N >= 1 && N <= 6, "dredge 1 to dredge 6 are printed");
     replacement(ReplacementKind::Draw, applies::<N>, instead_of_drawing, HINTS[N as usize - 1])
         .then(mill_and_return::<N>)
         .optional(&QUESTIONS[N as usize - 1])
         .in_graveyard()
+}
+
+/// "Dredge N" as an ability a card in a graveyard is given (CR 613.1f), for the `delayed` list of the card whose text gives it:
+/// `text` is "Dredge N". Each card given it has an instance of its own, beside any it prints (CR 113.2c, 616.1).
+pub const fn ability<const N: u8>(text: &'static str) -> AbilityDef {
+    given_replacement(dredge::<N>(), text)
 }
