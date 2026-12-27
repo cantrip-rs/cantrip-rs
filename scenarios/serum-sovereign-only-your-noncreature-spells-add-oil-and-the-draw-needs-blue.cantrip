@@ -1,0 +1,46 @@
+# Bot1's Memnite is a creature spell and Bot2's Mox is not Bot1's: no oil. Bot1's Mox Pearl adds one. The draw costs {U}: the Pearl's {W} can't pay
+# it, the Sapphire's {U} can.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Serum Sovereign
+Memnite
+Mox Pearl
+Mox Sapphire
+Island
+Forest
+Swamp
+Mountain
+Plains
+Island x9
+
+[Bot2 Deck]
+Mox Ruby
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Serum Sovereign.Cast
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Serum Sovereign.Counters.Oil = (absent)
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Serum Sovereign.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Serum Sovereign.Activate
+Bot1.Arrange(Plains | Mountain)
+
+[Expect]
+Bot1.Battlefield.Serum Sovereign.Counters.Oil = 1
+Bot1.Hand = Island; Forest; Swamp
+Bot1.Library.Top = Plains

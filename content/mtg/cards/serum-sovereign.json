@@ -1,0 +1,11 @@
+{
+  "name": "Serum Sovereign",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Phyrexian Sphinx",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, put an oil counter on this creature.\n{U}, Remove an oil counter from this creature: Draw a card, then scry 2.",
+  "keywords": [
+    "Flying"
+  ]
+}

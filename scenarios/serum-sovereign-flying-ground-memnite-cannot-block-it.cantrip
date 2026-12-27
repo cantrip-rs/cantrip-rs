@@ -1,0 +1,56 @@
+# Serum Sovereign has flying (CR 702.9b): only a creature with flying or reach can block it. Bot1 casts the Sovereign on turn 1 with five
+# sources (Island, four moxen); on turn 3 it attacks, and Bot2's Memnite (no flying, cast on turn 2) is refused as a blocker. The
+# Sovereign's 4 damage gets through, so Bot2 goes to 16.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Serum Sovereign
+Forest x20
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Serum Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Serum Sovereign > Bot2)
+! Bot2.Block(Memnite > Serum Sovereign)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
