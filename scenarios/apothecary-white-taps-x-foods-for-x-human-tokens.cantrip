@@ -1,0 +1,46 @@
+# Apothecary White: "{W}, {T}, Tap X untapped Foods you control: Create X 1/1 white Human creature tokens" (CR 107.3a, 118.3). On turn
+# 5 Bot1 has one Food (from its attack); tapping it for X=1 makes one Human and sacrifices nothing (the Food stays, tapped).
+
+[Bot1 Deck]
+Apothecary White
+Mox Pearl
+Mox Sapphire
+Plains
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Apothecary White.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Apothecary White > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Apothecary White.Activate(X: 1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 5
+Bot1.Battlefield.Food Token.Tapped = true
+Bot1.Battlefield = Apothecary White; Food Token; Human Token; Mox Pearl; Mox Sapphire; Plains; Plains
