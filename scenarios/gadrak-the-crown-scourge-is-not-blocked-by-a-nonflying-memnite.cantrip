@@ -1,0 +1,49 @@
+# Gadrak, the Crown-Scourge has flying, so Bot2's Memnite (no flying) cannot block it. Turn 1 Bot1 has four artifacts after Black Lotus pays
+# for Gadrak, as in the attack scenario. Bot2 casts Memnite on turn 2. Turn 3 Gadrak and Bot1's Memnite attack, and Bot2's block of Gadrak is
+# refused. Bot2 takes 5 + 1 (20 to 14). Bot2 does not block Bot1's Memnite, so no creature trades.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus x2
+Memnite
+Gadrak, the Crown-Scourge
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Gadrak, the Crown-Scourge.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Gadrak, the Crown-Scourge; Memnite > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Memnite > Bot1.Battlefield.Gadrak, the Crown-Scourge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 14
+Bot2.Battlefield.Memnite.Power = 1

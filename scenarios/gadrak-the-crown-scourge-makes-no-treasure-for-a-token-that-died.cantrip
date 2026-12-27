@@ -1,0 +1,50 @@
+# Gadrak, the Crown-Scourge counts nontoken creatures that died this turn. On turn 3 Bot1 kills one of Bot2's Goblin tokens with Shock and Bot2's
+# Memnite with Lightning Bolt: one Treasure at Bot1's end step, not two.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x2
+Gadrak, the Crown-Scourge
+Shock
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mountain
+Dragon Fodder
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gadrak, the Crown-Scourge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Goblin Token#2 = (absent)
+? Bot2.Battlefield.Memnite = (absent)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
