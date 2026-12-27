@@ -1,0 +1,6 @@
+{
+  "name": "Crawl from the Cellar",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Return target creature card from your graveyard to your hand. Put a +1/+1 counter on up to one target Zombie you control.\nFlashback {3}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

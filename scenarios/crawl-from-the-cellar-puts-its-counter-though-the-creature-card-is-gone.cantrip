@@ -1,0 +1,54 @@
+# Bot2 exiles the creature card Crawl from the Cellar targets with Coffin Purge. The Zombie is still a legal target, so the
+# spell resolves and does what it can (CR 608.2b): no card returns, and Gravecrawler gets its +1/+1 counter.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Entomb
+Gravecrawler
+Crawl from the Cellar
+Island x9
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Coffin Purge
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Crawl from the Cellar.Cast
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Gravecrawler)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Coffin Purge.Cast(Bot1.Graveyard.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield.Gravecrawler.Power = 3
+Bot1.Hand.Grizzly Bears = (absent)
+Bot1.Graveyard = Crawl from the Cellar; Entomb

@@ -1,0 +1,55 @@
+# Crawl from the Cellar {B} cast from hand on Turn 3. Gravecrawler A (Zombie 2/1) dies to Bot2's Lightning Bolt on Turn 2. On Turn 3 Bot1
+# casts Gravecrawler B, then Crawl: the first target is A in the graveyard (returned to hand), the second is B (gets a +1/+1 counter, 3/2).
+# A Swamp is refused as the first target (not a creature card in your graveyard). Crawl then sits in the graveyard.
+
+[Bot1 Deck]
+Swamp
+Gravecrawler
+Crawl from the Cellar
+Gravecrawler
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Crawl from the Cellar.Cast
+! Bot1.Target(Bot1.Battlefield.Swamp)
+Bot1.Target(Bot1.Graveyard.Gravecrawler)
+Bot1.Target(Bot1.Battlefield.Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Crawl from the Cellar
+Bot1.Battlefield.Gravecrawler.Power = 3
+Bot1.Battlefield.Gravecrawler.Toughness = 2
