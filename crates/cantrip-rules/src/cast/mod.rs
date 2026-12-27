@@ -277,8 +277,9 @@ pub(crate) fn cast(
     let prepared_from = cx.s().obj(card).prepared_from;
     let from = cx.s().obj(card).zone.kind();
     let cast_from = from;
-    // Read before what gives it is used up (Snapcaster Mage's, `use_up_permission`) or stops giving it (CR 400.7).
-    let had_flashback = from == ZoneKind::Graveyard && has_flashback(&*cx, card);
+    // Read before what gives it is used up (Snapcaster Mage's, `use_up_permission`) or stops giving it (CR 400.7). A spell cast for its
+    // flashback cost has flashback, though its card, an Adventurer creature card in the graveyard, has none there (CR 601.3e, 716.3a).
+    let had_flashback = from == ZoneKind::Graveyard && (for_flashback || has_flashback(&*cx, card));
     // "If you cast it any time a sorcery couldn't have been cast" (`CardDef::untimely_cleanup_rider`): whether a sorcery could
     // have been cast now (CR 307.1), read before the spell goes on the stack, and whether the card's own "you may cast this
     // spell as though it had flash" is what lets it be cast (Necromancy's 2022-12-08 ruling). A spell an effect casts as it

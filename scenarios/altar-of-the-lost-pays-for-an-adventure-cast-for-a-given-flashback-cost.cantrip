@@ -1,0 +1,54 @@
+# "Spells with flashback from a graveyard": Bonecrusher Giant is a creature card and has no flashback from Return the Past, but
+# its Adventure Stomp, judged as the instant it would be (CR 601.3e), is cast for a flashback cost, and Altar of the Lost's mana
+# pays for it (CR 106.6).
+
+[Variant]
+Bot1: hand 12; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Altar of the Lost
+Return the Past
+Bonecrusher Giant
+Thoughtseize
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonecrusher Giant)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Altar of the Lost.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Return the Past.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Altar of the Lost.Activate(Colors: R,R)
+Bot1.Graveyard.Bonecrusher Giant.Cast(Bot2; Ability: Stomp: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Bonecrusher Giant

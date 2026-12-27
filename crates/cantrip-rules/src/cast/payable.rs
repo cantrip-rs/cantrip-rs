@@ -924,7 +924,7 @@ fn spell_kind(cx: &Cx, a: &Available, player: PlayerId, card: ObjectId, def: &Ca
     let from = cx.s().obj(card).zone.kind();
     let own_card = cx.s().obj(card).owner == player;
     let commander = cx.s().obj(card).commander && own_card;
-    let flashback = from == ZoneKind::Graveyard && has_flashback(cx, card);
+    let flashback = from == ZoneKind::Graveyard && (cx.casting_for_flashback(card) || has_flashback(cx, card));
     if !a.reads_subtypes_or_colors() {
         return ManaPayment::Spell { types, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary, mana_value, x, from, own_card, commander, card, flashback, face_down, x_cost };
     }

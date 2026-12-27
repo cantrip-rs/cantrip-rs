@@ -742,7 +742,8 @@ pub(crate) struct FlashbackCast {
     /// It is cast for its flashback cost: what a change of "flashback costs" or of a spell "cast this way" asks
     /// (`Query::casting_for_flashback`).
     pub(crate) for_its_cost: bool,
-    /// Its card had flashback in the graveyard it is cast from, whatever cost it is cast for (`ManaPayment::Spell`).
+    /// Its card had flashback in the graveyard it is cast from, whatever cost it is cast for, or the spell is cast for a flashback
+    /// cost, as an Adventure is whose creature card has no flashback itself (`ManaPayment::Spell`).
     pub(crate) had: bool,
 }
 
