@@ -1,0 +1,25 @@
+# Blade Splicer ({2}{W}) with only two mana sources (Mox Pearl and Mox Jet): one short, so it is refused and no Golem is made.
+
+[Bot1 Deck]
+Blade Splicer
+Mox Pearl
+Mox Jet
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Blade Splicer.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Blade Splicer = (absent)
+Bot1.Battlefield.Phyrexian Golem Token = (absent)

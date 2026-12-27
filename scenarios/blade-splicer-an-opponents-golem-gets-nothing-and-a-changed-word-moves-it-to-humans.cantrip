@@ -1,0 +1,65 @@
+# Blade Splicer: "Golems you control have first strike." is about its controller's Golems, so Bot2's Lightning-Core
+# Excavator, a 0/3 Golem, stays as printed. Artificial Evolution then changes Golem to Human in Blade Splicer's text (CR
+# 612.2, 613.1f): the Golem token is not a Human and loses it, and Blade Splicer, a Phyrexian Human Artificer, has it
+# itself.
+
+[Bot1 Deck]
+Blade Splicer
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Lightning-Core Excavator
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning-Core Excavator.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blade Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Battlefield.Phyrexian Golem Token.Keywords = FirstStrike
+? Bot2.Battlefield.Lightning-Core Excavator.Keywords = (absent)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Blade Splicer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Golem)
+Bot1.Modes(Human)
+
+[Expect]
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Keywords = (absent)
+Bot1.Battlefield.Blade Splicer.Power = 1
+Bot1.Battlefield.Blade Splicer.Keywords = FirstStrike
+Bot2.Battlefield.Lightning-Core Excavator.Toughness = 3
+Bot2.Battlefield.Lightning-Core Excavator.Keywords = (absent)
