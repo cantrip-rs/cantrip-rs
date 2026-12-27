@@ -1,0 +1,55 @@
+# Explorer's Scope {1}, Equip {1}: "Whenever equipped creature attacks, look at the top card of your library. If it's a land
+# card, you may put it onto the battlefield tapped." Turn 1 Mox Ruby pays the {1} for the Scope, and Memnite is cast. Turn 3 a
+# Plains pays the exact {1} equip to Memnite, which attacks (no blockers) and hits Bot2 for 1. The top card is an Island (card
+# 9, after the turn-3 draw): Bot1 accepts, and it enters the battlefield tapped.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Memnite
+Explorer's Scope
+Plains
+Plains
+Plains
+Plains
+Island
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Explorer's Scope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Explorer's Scope.Activate(Ability: Equip; Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Explorer's Scope.AttachedTo = Memnite
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Looked = Island
+? Bot1.Battlefield.Island.Tapped = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Explorer's Scope.AttachedTo = Memnite

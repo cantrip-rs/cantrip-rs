@@ -1,0 +1,52 @@
+# Explorer's Scope {1}, Equip {1}: Memnite equipped with the Scope on turn 3 attacks and Bot2 takes 1. The top card is an
+# Island, and Bot1 declines: it is looked at, nothing enters, and the Island stays on top of the library.
+
+[Bot1 Deck]
+Plains
+Mox Ruby
+Memnite
+Explorer's Scope
+Plains
+Plains
+Plains
+Plains
+Island
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Explorer's Scope.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Explorer's Scope.Activate(Ability: Equip; Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Looked = Island
+? Bot1.Library.Top = Island
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Island = (absent)
+Bot1.Library.Top = Island
