@@ -1,0 +1,47 @@
+# With X 0 Conflagrate has no targets and deals no damage. On turn 1 it is cast from hand for {R}. On turn 3 one red and one
+# blue mana don't pay its flashback cost of {R}{R} and discarding X cards. On turn 5 two Mountains pay it with X 0: no card is
+# discarded, and Conflagrate is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Mountain
+Conflagrate
+Island
+Mountain
+Memnite
+Ornithopter
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Conflagrate.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Conflagrate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Graveyard.Conflagrate.Cast(X: 0; Ability: Flashback; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Hand.Count = 5
+Bot1.Graveyard.Conflagrate.Cast(X: 0; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Exile = Conflagrate
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

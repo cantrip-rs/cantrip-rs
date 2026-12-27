@@ -1,0 +1,59 @@
+# Conflagrate: "Conflagrate deals X damage divided as you choose among any number of targets." On turn 3 Bot1 casts it from hand
+# with X 3 for {3}{3}{R}, all seven of its mana, and must divide exactly three: 1 to Bot2 and 2 to Phyrexian Walker (0/3), which
+# lives. On turn 5 the flashback cost is {R}{R} and discarding X cards: X can't be 5 with four cards in hand, and with X 3 two
+# cards are not enough and three are discarded, so one is left. Conflagrate is then exiled (CR 702.34a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Conflagrate
+Memnite
+Ornithopter
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Conflagrate.Cast(X: 3)
+! Bot1.Divide(Bot2: 1; Phyrexian Walker: 1)
+Bot1.Divide(Bot2: 1; Phyrexian Walker: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 19
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+? Bot1.Hand = Memnite; Ornithopter; Swamp
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Conflagrate.Cast(X: 3; Ability: Flashback)
+! Bot1.Graveyard.Conflagrate.Cast(X: 5; Ability: Flashback)
+Bot1.Divide(Bot2: 2; Phyrexian Walker: 1)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite; Ornithopter; Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Phyrexian Walker.Damage = 1
+
+[Expect]
+Turn = 5
+Exile = Conflagrate
+Bot2.Life = 17
+Bot1.Hand = Island
+Bot1.Graveyard = Swamp; Ornithopter; Memnite; Black Lotus; Black Lotus
