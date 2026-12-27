@@ -1,0 +1,56 @@
+# Nested Ghoul ({3}{B}{B}) cast on turn 3 with Swamp and Jet for its two black pips and Pearl, Ruby and Sapphire for the generic {3}
+# (pool checked empty). Lightning Bolt (paid by Mountain) deals 3 damage to it and kills it (CR 120.3), and the damage trigger still
+# makes one 2/2 black Phyrexian Zombie creature token (CR 603.2, 111.1), as the Ghoul has left the battlefield by the time it resolves.
+
+[Bot1 Deck]
+Nested Ghoul
+Lightning Bolt
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp
+Mountain
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nested Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nested Ghoul.Power = 4
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nested Ghoul)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nested Ghoul = (absent)
+Bot1.Battlefield.Phyrexian Zombie Token.Power = 2
+Bot1.Battlefield.Phyrexian Zombie Token.Toughness = 2
+Bot2.Life = 20
+Bot1.Mana =
