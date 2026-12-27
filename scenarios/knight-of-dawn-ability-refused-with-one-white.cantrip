@@ -1,0 +1,50 @@
+# Knight of Dawn ({1}{W}{W}, 2/2 first strike; ability {W}{W}): on turn 5 Bot1 casts the Knight with a Plains, Mox Pearl and Mox Sapphire,
+# leaving a Plains and Mox Ruby untapped: two mana, only one of it white, is not enough for the {W}{W} ability, so it is refused and
+# the Knight gains no protection.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Knight of Dawn
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Knight of Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Knight of Dawn.Activate(Ability: #1; Mana: short)
+? Bot1.Battlefield.Knight of Dawn.ProtectionFrom = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5

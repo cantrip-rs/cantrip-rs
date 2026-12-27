@@ -1,0 +1,57 @@
+# Knight of Dawn (2/2, First strike): Turn 5 Bot1 casts the Knight with three Plains. Turn 6 Bot2's 1/1 Memnite attacks and the Knight
+# blocks. First strike kills the Memnite before it deals damage, so the Knight takes no damage and the Memnite goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Knight of Dawn
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Knight of Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Knight of Dawn > Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.Main2]
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Knight of Dawn.Damage = 0
+? Bot2.Graveyard = Memnite
+
+[Expect]
+Turn = 6
