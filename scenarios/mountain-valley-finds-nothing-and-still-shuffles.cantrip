@@ -1,0 +1,33 @@
+# Mountain Valley: "{T}, Sacrifice this land: Search your library for a Mountain or Forest card, put it onto the battlefield,
+# then shuffle." The library holds no such card: the Swamp is refused. The search finds nothing (CR 701.23b); the land is gone
+# all the same and the library is shuffled.
+
+[Bot1 Deck]
+Mountain Valley
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Swamp
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain Valley.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain Valley.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Swamp)
+Bot1.Search()
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Mountain Valley
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
