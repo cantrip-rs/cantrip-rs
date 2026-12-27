@@ -1,0 +1,26 @@
+# Aether Hub: "When this land enters, you get {E}" (CR 603.6a, 107.14) and "{T}: Add {C}." (CR 605.1a). Bot1 plays it on turn 1; the
+# trigger is on the stack straight after the play, resolves on two passes, and leaves one energy counter. On turn 3 the land taps
+# for {C} by its own ability, which leaves the counter alone (a mana ability with {T} only pays no energy).
+
+[Bot1 Deck]
+Aether Hub
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Aether Hub.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Aether Hub.Activate(Ability: #2)
+? Bot1.Mana = {C}
+? Bot1.Energy = 1
+
+[Expect]
+Turn = 3
+Bot1.Energy = 1
+Bot1.Battlefield.Aether Hub.Tapped = true

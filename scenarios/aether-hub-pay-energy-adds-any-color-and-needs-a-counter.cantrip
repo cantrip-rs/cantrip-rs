@@ -1,0 +1,30 @@
+# Aether Hub: "{T}, Pay {E}: Add one mana of any color." (CR 605.1a, 107.14). With one counter from entering, turn 3 spends it exactly
+# for one Red (Color: Red) and leaves the land tapped. On turn 5 the land is untapped but has no counter, so the ability is refused
+# on its cost alone.
+
+[Bot1 Deck]
+Aether Hub
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Aether Hub.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Aether Hub.Activate(Ability: #3; Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Energy = 0
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Aether Hub.Activate(Ability: #3)
+? Bot1.Mana =
+? Bot1.Battlefield.Aether Hub.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Energy = 0
+Bot1.Battlefield.Aether Hub.Tapped = false
