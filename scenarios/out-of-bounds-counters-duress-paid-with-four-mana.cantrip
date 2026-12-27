@@ -1,0 +1,39 @@
+# Out of Bounds, {3}{U} instant: "Counter target spell." Bot2 casts Duress on turn 2 (paid with a Swamp); Bot1 taps Island and three
+# Moxes (four mana) in response and counters it. Duress goes to Bot2's graveyard; Out of Bounds to Bot1's (CR 701.6a, 608.2b).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Out of Bounds
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Swamp
+Duress
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Out of Bounds.Cast(Duress)
+
+[Expect]
+Turn = 2
+ActivePlayer = Bot2
+Stack.Count = 0
+Bot1.Graveyard = Out of Bounds
+Bot2.Graveyard = Duress
