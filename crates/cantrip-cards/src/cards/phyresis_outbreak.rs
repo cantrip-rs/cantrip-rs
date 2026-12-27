@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, pump};
+use cantrip_mechanics::{effects, poison, pump};
 use cantrip_oracle as oracle;
 
 /// "Each opponent gets a poison counter. Then each creature your opponents control gets -1/-1 until end of turn for each poison
@@ -7,9 +7,7 @@ use cantrip_oracle as oracle;
 /// controller's counters as this resolves, and poison counters are not changed by the pumps. The pumps are one instruction (CR 613.6).
 fn poison_each_opponent_then_shrink_their_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
-    for &opponent in &opponents {
-        g.give_poison(opponent, 1);
-    }
+    poison::each_opponent_gets(g, item.controller, 1);
     g.end_sentence();
     g.one_instruction(&mut |g| {
         for creature in effects::creatures_on_the_battlefield(g) {
