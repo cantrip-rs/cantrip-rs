@@ -1,0 +1,11 @@
+{
+  "name": "Necrogen Rotpriest",
+  "manaCost": "{2}{B}{G}",
+  "type": "Creature — Phyrexian Zombie Cleric",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Toxic 2 (Players dealt combat damage by this creature also get two poison counters.)\nWhenever a creature you control with toxic deals combat damage to a player, that player gets an additional poison counter.\n{1}{B}{G}: Target creature you control with toxic gains deathtouch until end of turn.",
+  "keywords": [
+    "Toxic 2"
+  ]
+}

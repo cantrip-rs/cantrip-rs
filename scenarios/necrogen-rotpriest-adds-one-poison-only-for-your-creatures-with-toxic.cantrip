@@ -1,0 +1,58 @@
+# Necrogen Rotpriest, three players. Bot2's Syphoner hits Bot1 for its own toxic 1 only. Then Myr Convert (toxic 1) hits
+# Bot2, and the Rotpriest (toxic 2) and a Memnite (no toxic) hit Bot3: Bot2 gets 1+1, Bot3 2+1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Necrogen Rotpriest
+Myr Convert
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Pestilent Syphoner
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Necrogen Rotpriest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Myr Convert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Pestilent Syphoner.Cast
+Bot2.Pass
+[T5 Bot2.Main1]
+Bot2.Attack(Pestilent Syphoner > Bot1)
+[T5 Bot2.Main2]
+? Bot1.Poison = 1
+[T7 Bot1.Main1]
+Bot1.Attack(Myr Convert > Bot2; Necrogen Rotpriest > Bot3; Memnite > Bot3)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Poison = 1
+Bot2.Poison = 2
+Bot3.Poison = 3
+Bot3.Life = 18

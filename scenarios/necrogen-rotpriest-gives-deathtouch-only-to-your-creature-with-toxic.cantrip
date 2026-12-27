@@ -1,0 +1,53 @@
+# Necrogen Rotpriest's {1}{B}{G}: only a creature you control with toxic is a target - not Memnite, and not Bot2's Syphoner.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Necrogen Rotpriest
+Myr Convert
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Pestilent Syphoner
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Necrogen Rotpriest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Myr Convert.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Pestilent Syphoner.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Necrogen Rotpriest.Activate(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Necrogen Rotpriest.Activate(Bot2.Battlefield.Pestilent Syphoner)
+Bot1.Battlefield.Necrogen Rotpriest.Activate(Bot1.Battlefield.Myr Convert)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Convert.Keywords = Deathtouch
+Bot1.Mana =
