@@ -1,0 +1,11 @@
+{
+  "name": "Dust Stalker",
+  "manaCost": "{2}{B}{R}",
+  "type": "Creature — Eldrazi",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nHaste\nAt the beginning of each end step, if you control no other colorless creatures, return this creature to its owner's hand.",
+  "keywords": [
+    "Haste"
+  ]
+}
