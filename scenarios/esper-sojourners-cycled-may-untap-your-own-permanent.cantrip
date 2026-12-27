@@ -1,0 +1,36 @@
+# Cycled with an Island, Mox Jet and Mox Pearl, Esper Sojourners' trigger targets Bot1's own tapped Island and Bot1 chooses Untap;
+# the two Moxes stay tapped.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Pearl
+Esper Sojourners
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Esper Sojourners.Activate(Ability: Cycling)
+Bot1.Target(Bot1.Battlefield.Island)
+? Bot1.Battlefield.Island.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Graveyard = Esper Sojourners
