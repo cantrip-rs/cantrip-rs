@@ -1,0 +1,48 @@
+# Vault 21: House Gambit, chapter III, "Reveal up to five nonland cards": Bot1 reveals three cards with mana value 1 and one Divination: three Treasures. The
+# second Divination, kept hidden, is no match for the first. Six cards can't be revealed.
+[Bot1 Deck]
+Gleemox
+Mountain
+Vault 21: House Gambit
+Lightning Bolt
+Shock
+Swords to Plowshares
+Divination
+Divination
+Mountain
+Swords to Plowshares
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vault 21: House Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swords to Plowshares)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Lightning Bolt; Shock; Swords to Plowshares; Divination; Divination; Memnite
+! Bot1.Choose(Lightning Bolt; Shock; Swords to Plowshares; Divination; Divination; Memnite)
+Bot1.Choose(Lightning Bolt; Shock; Swords to Plowshares; Divination)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Revealed = Lightning Bolt; Shock; Swords to Plowshares; Divination
+Bot1.Battlefield = Gleemox; Mountain; Treasure Token; Treasure Token; Treasure Token

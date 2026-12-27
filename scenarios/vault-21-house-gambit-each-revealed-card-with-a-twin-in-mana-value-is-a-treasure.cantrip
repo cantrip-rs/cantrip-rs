@@ -1,0 +1,50 @@
+# Vault 21: House Gambit. I and II: Bot1 discards a card, then draws one. III: Bot1 reveals Lightning Bolt and Shock (mana value 1), Grizzly Bears (2) and two
+# Divinations (3): the two 1s and the two 3s each match another, the Bears don't: four Treasures. The land Island can't be revealed.
+[Bot1 Deck]
+Gleemox
+Mountain
+Vault 21: House Gambit
+Lightning Bolt
+Shock
+Grizzly Bears
+Divination
+Divination
+Mountain
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vault 21: House Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Hand = Lightning Bolt; Shock; Divination; Divination
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+? Bot1.Hand = Lightning Bolt; Shock; Divination; Divination; Grizzly Bears
+? Bot1.Graveyard = Mountain; Grizzly Bears
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Lightning Bolt; Shock; Grizzly Bears; Divination; Divination)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Mountain; Treasure Token; Treasure Token; Treasure Token; Treasure Token
+Bot1.Hand = Lightning Bolt; Shock; Divination; Divination; Grizzly Bears; Island
+Bot1.Graveyard = Vault 21: House Gambit; Mountain; Grizzly Bears
