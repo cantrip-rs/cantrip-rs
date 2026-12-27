@@ -1,0 +1,29 @@
+# Earthbrawn's target is any creature, so Bot1 may aim it at Bot2's Memnite (1/1, cast on turn 2): it becomes 4/4 during turn 2, and
+# is back to 1/1 on turn 3 once the turn has ended. Bot1 pays {1}{G} from the Lotus's green mana on Bot2's turn.
+[Bot1 Deck]
+Black Lotus
+Earthbrawn
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Earthbrawn.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.Power = 4
+? Bot2.Battlefield.Memnite.Toughness = 4
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Memnite.Power = 1
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
