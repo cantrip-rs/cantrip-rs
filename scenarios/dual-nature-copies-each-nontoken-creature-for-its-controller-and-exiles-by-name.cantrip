@@ -1,0 +1,57 @@
+# Dual Nature: Bot1's Memnite and Grizzly Bears and Bot2's Memnite are each copied under their controller; the tokens aren't copied
+# again. When Bot2's nontoken Memnite leaves, every Memnite token of both players is exiled; Bot1's Memnite card and the Bears stay.
+
+[Variant]
+Bot2: hand 4; maximum 9
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x3
+Dual Nature
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Swords to Plowshares x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dual Nature.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Grizzly Bears.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Memnite#2.ManaValue = 0
+? Bot1.Battlefield.Memnite#3 = (absent)
+? Bot1.Battlefield.Grizzly Bears#2.ManaValue = 2
+? Bot1.Battlefield.Grizzly Bears#3 = (absent)
+? Bot1.Battlefield.Memnite#2.Token = true
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Memnite#2.ManaValue = 0
+? Bot2.Battlefield.Memnite#3 = (absent)
+? Bot2.Battlefield.Memnite#2.Token = true
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite#2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.ManaValue = 0
+? Bot1.Battlefield.Memnite.Token = (absent)
+
+[Expect]
+Bot1.Battlefield = Dual Nature; Grizzly Bears; Grizzly Bears; Memnite
+Bot2.Battlefield =
+Exile = Memnite
