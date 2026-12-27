@@ -1,0 +1,52 @@
+# Crossover Collaboration ({2}{R}): "Exile the top two cards of your library. Until the end of your next turn, you may play those cards. If
+# this spell was cast using teamwork, create a Treasure token." With teamwork (two Memnites, power 1 each) one Treasure is made
+# and the top two, Mountain and Lightning Bolt, are exiled. Bot1 plays the Mountain at once and casts the Bolt, for its cost, on turn 3,
+# its next turn. The third card stays in the library until drawn.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Memnite
+Crossover Collaboration
+Island
+Island
+Island
+Mountain
+Lightning Bolt
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crossover Collaboration.Cast
+Bot1.Modes(Teamwork 2)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Memnite; Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Exile = Mountain; Lightning Bolt
+? Bot1.Battlefield = Memnite; Memnite; Treasure Token
+Bot1.Exile.Mountain.Play
+[T3 Bot1.Main1]
+? Bot1.Hand = Island; Island; Island; Hill Giant
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Exile =

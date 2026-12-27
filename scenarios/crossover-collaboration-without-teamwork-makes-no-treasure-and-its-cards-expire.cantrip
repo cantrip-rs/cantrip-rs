@@ -1,0 +1,49 @@
+# Crossover Collaboration cast without teamwork, with two Memnites that could have paid it: no Treasure. The exiled Mox Pearl may still be
+# cast on Bot1's next turn, turn 3; the exiled Mox Jet, left there, may not on turn 5, and stays in exile. The land drop is no matter:
+# a Mox costs nothing.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Memnite
+Crossover Collaboration
+Island
+Island
+Island
+Mox Pearl
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Crossover Collaboration.Cast
+Bot1.Modes(Cast without teamwork)
+Bot1.Pass
+Bot2.Pass
+? Exile = Mox Pearl; Mox Jet
+? Bot1.Battlefield = Memnite; Memnite
+? Bot1.Battlefield.Memnite#1.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Exile.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Memnite; Mox Pearl
+[T5 Bot1.Main1]
+! Bot1.Exile.Mox Jet.Cast
+Bot1.Hand.Island.Play
+
+[Expect]
+Turn = 5
+Exile = Mox Jet
