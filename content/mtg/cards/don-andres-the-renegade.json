@@ -1,0 +1,8 @@
+{
+  "name": "Don Andres, the Renegade",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Creature — Vampire Pirate",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Each creature you control but don't own gets +2/+2, has menace and deathtouch, and is a Pirate in addition to its other types.\nWhenever you cast a noncreature spell you don't own, create two tapped Treasure tokens."
+}
