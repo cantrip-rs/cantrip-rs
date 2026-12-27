@@ -1,0 +1,51 @@
+# Moltensteel Dragon ({4}{R/P}{R/P}; "{R/P}: +1/+0") with one Mountain on the battlefield, tapped for the first red symbol on
+# turn 3. The second red symbol and the pump's red symbol are each paid with 2 life (CR 107.4f) because the only Mountain is
+# tapped. The untapped Swamp (black) cannot pay red. Bot1 goes 20 to 16 and the Dragon becomes 5/4 on Bot2's turn 4.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Moltensteel Dragon
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Moltensteel Dragon.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Moltensteel Dragon.Activate
+Bot1.Modes(1)
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moltensteel Dragon.Power = 5
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Moltensteel Dragon.Power = 5
+Bot1.Battlefield.Mountain.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false

@@ -1,0 +1,57 @@
+# Moltensteel Dragon ({4}{R/P}{R/P}; "{R/P}: +1/+0"): on turn 3 Black Lotus (three black) and Mox Pearl pay the {4}, and the two
+# Mountains pay the two red symbols, so Bot1 stays at 20 life. On turn 5 a Swamp is played, both Mountains are untapped, and the
+# pump's {R/P} is paid with a Mountain: the Swamp (black) stays untapped, the Dragon becomes 5/4.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Moltensteel Dragon
+Mountain
+Mountain
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Moltensteel Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Moltensteel Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Swamp.Tapped = false
+? Bot1.Battlefield.Moltensteel Dragon.Power = 5
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Moltensteel Dragon.Power = 5
+Bot1.Battlefield.Swamp.Tapped = false

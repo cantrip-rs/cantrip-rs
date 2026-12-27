@@ -1,0 +1,71 @@
+# Moltensteel Dragon (4/4 flying, {4}{R/P}{R/P}; "{R/P}: This creature gets +1/+0 until end of turn."). Cast on turn 5 with Black Lotus
+# (red, three) and three Mountains: six red pays the four generic and both {R/P} (CR 107.4f). On turn 7 two red pumps make it 6/4 and
+# it attacks; Bot2's Memnite cannot block a flyer (CR 702.9b). Bot2 goes 20 to 14.
+[Bot1 Deck]
+Black Lotus
+Moltensteel Dragon
+Mountain
+Mountain
+Mountain
+Island
+Island
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Moltensteel Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Moltensteel Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moltensteel Dragon.Power = 5
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Moltensteel Dragon.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moltensteel Dragon.Power = 6
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Moltensteel Dragon > Bot2)
+! Bot2.Block(Memnite > Moltensteel Dragon)
+[T7 Bot1.Main2]
+? Bot2.Life = 14
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Moltensteel Dragon.Toughness = 4
