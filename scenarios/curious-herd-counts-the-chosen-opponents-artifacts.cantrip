@@ -1,0 +1,53 @@
+# Curious Herd: X is the number of artifacts the target opponent controls (CR 608.2h). Bot2 has two, Bot1 has three of its
+# own that do not count; Bot1 cannot be the target. Cast at instant speed in Bot2's upkeep after the artifacts are there.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Curious Herd
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Curious Herd.Cast(Bot1)
+Bot1.Hand.Curious Herd.Cast(Bot2)
+? Bot1.Mana = {G}{G}
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Beast Token#1.Power = 3
+Bot1.Battlefield.Beast Token#2.Toughness = 3
+Bot1.Battlefield.Beast Token#2.Colors = Green
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 2
