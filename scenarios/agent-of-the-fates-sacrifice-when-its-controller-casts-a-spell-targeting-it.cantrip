@@ -1,0 +1,64 @@
+# Agent of the Fates, "whenever you cast a spell that targets this creature, each opponent sacrifices a creature of their choice"
+# (CR 603.2, 601.2c, 701.21a): Bot2's only creature, its Mons's Goblin Raiders, is sacrificed when Bot1 casts Brute Force at the Agent on
+# turn 3. The Agent is 3/2 + 3/3 = 6/5 with the spell, and Bot2 has no creature left.
+
+[Bot1 Deck]
+Agent of the Fates
+Black Lotus
+Brute Force
+Mountain x2
+Swamp x12
+
+[Bot2 Deck]
+Mons's Goblin Raiders
+Mons's Goblin Raiders
+Mox Ruby
+Mountain x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Agent of the Fates.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Agent of the Fates)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Graveyard = Mons's Goblin Raiders
+Bot1.Battlefield.Agent of the Fates.Power = 6
+Bot1.Battlefield.Agent of the Fates.Toughness = 5
+Bot1.Battlefield.Agent of the Fates.Keywords = Deathtouch
