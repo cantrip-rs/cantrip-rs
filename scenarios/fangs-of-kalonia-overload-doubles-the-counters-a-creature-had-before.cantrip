@@ -1,0 +1,50 @@
+# The doubling counts every +1/+1 counter on the creature. A first Fangs of Kalonia ({1}{G}) leaves two on Bot1's Memnite. On turn 3 a
+# second, overloaded ({4}{G}{G}, paid exactly), puts one on each creature Bot1 controls and doubles: Memnite 2 + 1 = 3 becomes 6,
+# Ornithopter 1 becomes 2. Bot2's Memnite gets none.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Memnite
+Ornithopter
+Fangs of Kalonia
+Fangs of Kalonia
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fangs of Kalonia.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fangs of Kalonia.Cast(Ability: Overload)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Power = 1
