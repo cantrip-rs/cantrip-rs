@@ -1,0 +1,44 @@
+# Haunted Cadaver deals combat damage to Bot2 on turn 4 of a three-player game, and Bot1 sacrifices it. Bot2, "that player",
+# discards three cards of its own choice (CR 701.9b). Bot3 discards nothing.
+
+[Bot1 Deck]
+Black Lotus
+Haunted Cadaver
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Plains
+Swamp
+Mountain
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Haunted Cadaver.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Haunted Cadaver > Bot2)
+Bot1.Accept
+Bot2.Choose(Forest; Plains; Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite; Plains; Forest
+Bot2.Hand.Count = 4
+Bot3.Graveyard.Count = 0
+Bot3.Hand.Count = 7
+Bot1.Battlefield.Haunted Cadaver = (absent)

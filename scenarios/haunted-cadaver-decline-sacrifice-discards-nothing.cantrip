@@ -1,0 +1,41 @@
+# Bot2 draws on its turn 2 and discards one card to hand size at its end-of-turn cleanup, so its graveyard starts with one card.
+# Haunted Cadaver cast face up for {3}{B}. On turn 3 it deals 2 combat damage to Bot2, and Bot1 declines the "may" sacrifice:
+# Cadaver stays on the battlefield and Bot2 discards nothing.
+
+[Bot1 Deck]
+Black Lotus
+Haunted Cadaver
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Haunted Cadaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Haunted Cadaver > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+
+[Expect]
+Bot1.Battlefield.Haunted Cadaver.Power = 2
+Bot2.Graveyard.Count = 1
+Bot2.Life = 18
