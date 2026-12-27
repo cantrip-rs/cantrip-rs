@@ -1,0 +1,44 @@
+# Faerie Harbinger, {3}{U} 2/2: "When this creature enters, you may search your library for a Faerie card, reveal it, then shuffle and
+# put that card on top." Paid with an Island and Black Lotus (four blue). Bot1 accepts; Wind Drake, not a Faerie, is refused, and so
+# are two Faerie cards; Animating Faerie, third from the top, is revealed and put on top after the one shuffle (CR 701.23, 701.24b).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Faerie Harbinger
+Island x4
+Island
+Island
+Animating Faerie
+Bitterblossom
+Wind Drake
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Faerie Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Wind Drake)
+! Bot1.Search(Animating Faerie; Bitterblossom)
+Bot1.Search(Animating Faerie)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Faerie Harbinger
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Revealed = Animating Faerie
+Bot1.Library.Top = Animating Faerie
+Bot1.Library.Count = 15
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

@@ -1,0 +1,38 @@
+# Faerie Harbinger has flash (CR 702.8a): Bot1 casts it in Bot2's upkeep. It has flying (CR 702.9b): attacking on turn 3 it can't be
+# blocked by Grizzly Bears, which has neither flying nor reach, and Bot2 goes to 18.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Faerie Harbinger
+Island x4
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Faerie Harbinger.Cast
+Bot1.Decline
+? Turn = 2
+? Step = Upkeep
+? Bot1.Battlefield.Faerie Harbinger.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Faerie Harbinger > Bot2)
+! Bot2.Block(Grizzly Bears > Faerie Harbinger)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears
+Bot2.Life = 18

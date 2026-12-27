@@ -1,0 +1,36 @@
+# Faerie Harbinger looks for "a Faerie card", not a creature card: Bitterblossom, a Kindred Enchantment with the subtype Faerie, is
+# one too (CR 205.3m, 109.2a), and is put on top.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Faerie Harbinger
+Island x4
+Island
+Island
+Bitterblossom
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Faerie Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Bitterblossom)
+
+[Expect]
+Stack.Count = 0
+Bot1.Revealed = Bitterblossom
+Bot1.Library.Top = Bitterblossom
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
