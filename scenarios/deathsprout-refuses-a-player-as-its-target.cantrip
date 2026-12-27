@@ -1,0 +1,24 @@
+# Deathsprout destroys target creature, so a player is refused as its target too: the cast is refused and Deathsprout stays in hand.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Deathsprout
+Island x4
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Deathsprout.Cast(Target: Bot2)
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Hand = Deathsprout; Island; Island; Island; Island
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
