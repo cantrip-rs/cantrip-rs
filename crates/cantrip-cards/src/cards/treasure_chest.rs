@@ -12,14 +12,16 @@ const ARTIFACT_ASK: Question = Question::new(
 
 /// "Search your library for a card. If it's an artifact card, you may put it onto the battlefield. Otherwise, put that card into
 /// your hand. Then shuffle" (CR 701.23): "otherwise" is whenever the card is not put onto the battlefield, an artifact card the player
-/// keeps back included. The card put into the hand is not revealed.
+/// keeps back or one that can't enter included. The card put into the hand is not revealed.
 fn search_for_a_card_artifact_or_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;
     let found = library::search(g, player, player, item.object, SearchDestination::Hand, select::CARD)?;
     if let Some(&card) = found.first() {
         if g.chars(card).is(CardType::Artifact) && effects::ask_may(g, player, item.object, Purpose::Ask(&ARTIFACT_ASK))? {
             g.put_onto_battlefield_by(card, player, false, player)?;
-        } else {
+        }
+        // Still the card found, so it was not put onto the battlefield: declined, no artifact, or unable to enter (Grafdigger's Cage).
+        if g.obj(card).became.is_none() {
             library::put_found_into_hand(g, player, &[card], false);
         }
     }

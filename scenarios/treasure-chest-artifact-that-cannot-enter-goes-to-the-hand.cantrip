@@ -1,0 +1,60 @@
+# Treasure Chest rolls 20 under Grafdigger's Cage: Memnite, a creature card, can't enter from the library, so it is not put onto the
+# battlefield, and "otherwise" it goes to its controller's hand (ruling 2021-07-23, CR 101.2).
+
+[Bot1 Deck]
+Mountain
+Mox Sapphire
+Black Lotus
+Treasure Chest
+Mountain
+Mountain
+Island x20
+Memnite
+
+[Bot2 Deck]
+Grafdigger's Cage
+Mox Emerald
+Island x20
+
+[Dice]
+20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grafdigger's Cage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Treasure Chest.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Treasure Chest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.DiceRolled = d20: 20
+Bot1.Hand = Island; Island; Island; Memnite
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mox Sapphire
