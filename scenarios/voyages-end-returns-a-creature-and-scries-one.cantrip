@@ -1,0 +1,39 @@
+# Voyage's End ({1}{U}, "Return target creature to its owner's hand. Scry 1."): Mox Sapphire and Island pay {1}{U} on turn 3 and return Bot2's
+# Ornithopter (the only creature), which Bot2 then holds again (8 cards). The scry 1 bottoms the Mountain under the top card.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Voyage's End
+Mountain
+Lightning Bolt
+Island
+Mountain
+Island
+Mountain
+Island x11
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Voyage's End.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+
+[Expect]
+Bot1.Hand = Mountain; Lightning Bolt; Island; Mountain; Island
+Bot1.Graveyard = Voyage's End
+Bot1.Battlefield = Island; Mox Sapphire
+Bot2.Battlefield.Count = 0
+Bot2.Hand.Count = 8

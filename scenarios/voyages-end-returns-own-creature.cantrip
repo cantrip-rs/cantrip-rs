@@ -1,0 +1,32 @@
+# Voyage's End returns target CREATURE to its owner's hand; Bot1 may target its own Ornithopter. The Ornithopter returns to Bot1's hand and Voyage's End is in the graveyard.
+[Bot1 Deck]
+Ornithopter
+Voyage's End
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Voyage's End.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Graveyard = Voyage's End
+Bot1.Hand.Count = 5

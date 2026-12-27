@@ -1,0 +1,31 @@
+# Voyage's End needs {U} (CR 118.3, 601.2f): Bot1 has only red sources (Mountain and Mox Ruby), so the cast on Bot2's Ornithopter is refused
+# with the spell still in hand and the Ornithopter still on Bot2's battlefield.
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Voyage's End
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island x12
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Voyage's End.Cast(Bot2.Battlefield.Ornithopter; Mana: short)
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0
