@@ -1,0 +1,8 @@
+{
+  "name": "Recruiter of the Guard",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may search your library for a creature card with toughness 2 or less, reveal it, put it into your hand, then shuffle."
+}
