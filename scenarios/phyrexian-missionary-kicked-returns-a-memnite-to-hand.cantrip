@@ -1,0 +1,59 @@
+# Phyrexian Missionary (2/3 lifelink, {1}{W}; kicker {1}{B}): kicked with Mox Pearl (W) and Black Lotus (black, three) on turn 5 it
+# returns one creature card from Bot1's graveyard to hand (CR 702.33a, 603.4). Bot2 burns Bot1's Memnite on turn 2 and Ornithopter on turn 4,
+# so both are creature cards in the graveyard. A non-creature (Black Lotus) is refused; the Ornithopter is chosen.
+[Bot1 Deck]
+Memnite
+Ornithopter
+Black Lotus
+Mox Pearl
+Phyrexian Missionary
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Missionary.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Missionary.Power = 2
+Bot1.Battlefield.Phyrexian Missionary.Toughness = 3
+Bot1.Battlefield.Phyrexian Missionary.Keywords = Lifelink
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Black Lotus; Memnite
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt

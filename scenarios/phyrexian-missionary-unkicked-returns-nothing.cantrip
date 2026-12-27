@@ -1,0 +1,41 @@
+# Phyrexian Missionary cast for {1}{W} with Mox Pearl and Black Lotus (black): not kicked, so the enters trigger is not put on the
+# stack (CR 603.4). Bot1's Memnite stays in the graveyard. Two black stay in the pool after the cost is paid.
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Pearl
+Phyrexian Missionary
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Missionary.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Memnite
+Bot1.Battlefield.Phyrexian Missionary.Power = 2
+Bot2.Graveyard = Lightning Bolt
