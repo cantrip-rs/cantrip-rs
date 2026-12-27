@@ -1,0 +1,48 @@
+# "Black" in the ability Teroh's Vanguard gives itself is a color word of its text (CR 612.1, 612.2). Sleight of Mind changes it to red
+# while the Vanguard is a spell, and the change stays with the permanent the spell becomes (CR 400.7a): protection from red.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Teroh's Vanguard
+Sleight of Mind
+Black Lotus x7
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Teroh's Vanguard.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Teroh's Vanguard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Teroh's Vanguard.ProtectionFrom = Red
