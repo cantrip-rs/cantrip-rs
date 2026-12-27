@@ -621,6 +621,22 @@ pub(crate) fn subtype_word(view: &dyn LayerQuery, source: ObjectId, n: u16) -> O
     Subtype::ALL.into_iter().find(|&s| s as u16 == n).map(|printed| view.words(source).subtype(printed))
 }
 
+/// "This creature gets +1/+1 for each [subtype] your opponents control" (CR 613.4c, layer 7c), `SUBTYPE` a `Subtype` as `u16`: the
+/// lands of that type, the type a word of the source's own text (CR 612.2), that its controller's opponents control. Crusading Knight
+/// (Swamp) and Marauding Knight (Plains) print it.
+pub fn plus_one_for_each_subtype_your_opponents_control<const SUBTYPE: u16>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let Some(subtype) = subtype_word(view, source, SUBTYPE) else { return };
+    let state = view.state();
+    let controller = state.obj(source).controller;
+    let n = state
+        .battlefield()
+        .iter()
+        .filter(|&&id| state.opponents(controller).any(|opponent| opponent == view.controller(id)) && view.chars(id).has_subtype(subtype))
+        .count() as i32;
+    chars.power = chars.power.map(|v| v + n);
+    chars.toughness = chars.toughness.map(|v| v + n);
+}
+
 /// "[Color] creatures" (CR 613.1f, layer 6/7): every creature, under either controller, that is the color `C` (a `Color` as `u8`)
 /// as the earlier layers made it, the color read through the words of the source's text (CR 612.2). Crusade (white) and
 /// Gauntlet of Might (red) print it.
