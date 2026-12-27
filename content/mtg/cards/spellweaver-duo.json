@@ -1,0 +1,9 @@
+{
+  "name": "Spellweaver Duo",
+  "manaCost": "{6}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Assist (Another player can pay up to {6} of this spell's cost.)\nWhen this creature enters, you may return target tapped creature to its owner's hand.",
+  "assist": true
+}
