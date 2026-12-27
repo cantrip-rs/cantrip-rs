@@ -1,0 +1,36 @@
+# Wren's Run Hydra's "Reinforce X—{X}{G}{G}" (CR 702.77a) with X = 2 from hand, at exactly four mana: Black Lotus's green and a
+# Forest's green pay the two green, and the Lotus's other two green the generic. The card is discarded and Bot1's Mosquito Guard
+# (1/1) gets two counters (3/3). The pool is empty afterwards.
+[Bot1 Deck]
+Plains
+Plains
+Mosquito Guard
+Black Lotus
+Wren's Run Hydra
+Forest
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mosquito Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wren's Run Hydra.Activate(Bot1.Battlefield.Mosquito Guard; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Mosquito Guard.Power = 3
+Bot1.Battlefield.Mosquito Guard.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Wren's Run Hydra = (absent)
+Bot1.Mana =

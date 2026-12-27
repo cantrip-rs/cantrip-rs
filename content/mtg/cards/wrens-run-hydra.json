@@ -1,0 +1,11 @@
+{
+  "name": "Wren's Run Hydra",
+  "manaCost": "{X}{G}",
+  "type": "Creature — Hydra",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Reach\nThis creature enters with X +1/+1 counters on it.\nReinforce X—{X}{G}{G} ({X}{G}{G}, Discard this card: Put X +1/+1 counters on target creature.)",
+  "keywords": [
+    "Reach"
+  ]
+}
