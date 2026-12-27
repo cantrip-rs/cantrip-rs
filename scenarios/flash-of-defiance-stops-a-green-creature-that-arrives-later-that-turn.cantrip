@@ -1,0 +1,58 @@
+# "Green creatures and white creatures can't block this turn" changes no characteristics, so it also holds for a green creature
+# that arrives later that turn (CR 611.2c): Ashcoat Bear, flashed in after Flash of Defiance resolved, can't block, and
+# Phyrexian Walker can. On turn 5 the rule has ended and the Bear blocks.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Memnite
+Flash of Defiance
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Phyrexian Walker
+Ashcoat Bear
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flash of Defiance.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Ashcoat Bear.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ashcoat Bear.LastingRules = Green creatures and white creatures can't block this turn.
+? Bot2.Battlefield.Phyrexian Walker.LastingRules = (absent)
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ashcoat Bear > Memnite)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Ashcoat Bear.LastingRules = (absent)
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ashcoat Bear > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Memnite; Flash of Defiance
+Bot2.Life = 20
