@@ -1583,6 +1583,47 @@ impl GameState {
         self.rechain_merged(id);
     }
 
+    /// Gives `id` the copiable values `values` where they are its own and no copy effect's: what "as this enters or is turned face up,
+    /// it becomes ..." makes of it (CR 707.2). A merged permanent has its topmost component's values (CR 731.2a), so they are that
+    /// component's, kept where `rechain_merged` reads it: another card merging under it, or an earlier copy effect ending, works the
+    /// permanent's values out from them. Under a copy effect later than every merge they last as long as that does, as an unmerged
+    /// permanent's under a copy effect do (`effect_remove`).
+    pub fn set_copiable(&mut self, id: ObjectId, values: Copiable) {
+        let copied: Vec<u32> = self
+            .effects
+            .iter()
+            .filter(|e| e.affected == id && matches!(e.kind, EffectKind::RestoreCopy { .. }))
+            .map(|e| e.timestamp)
+            .collect();
+        let merge = self.merge_of(id).filter(|m| m.parts.last().is_some_and(|last| copied.iter().all(|&t| t < last.timestamp))).cloned();
+        let Some(mut merge) = merge else {
+            self.update_obj(id, |o| o.copy = Some(values));
+            return;
+        };
+        // What a stated characteristic takes from the texts there are now it takes from every component's (CR 707.9d).
+        let excluded = values.merged_excluded_cdas();
+        let own_face = Copiable::of(merge.own_face);
+        let mut placed = false;
+        for at in (0..merge.parts.len()).rev() {
+            // The values just below are the merge's before it, or those a copy effect, or nothing, left there.
+            let stamp = merge.parts[at].timestamp;
+            let lowest = at == 0 || copied.iter().any(|&t| t > merge.parts[at - 1].timestamp && t < stamp);
+            let part = &mut merge.parts[at];
+            if part.on_top && !placed {
+                part.copy = Some(values.unmerged());
+                placed = true;
+            } else {
+                part.copy = Some(part.copy.unwrap_or(Copiable::of(part.face)).exclude_cdas(excluded));
+            }
+            if lowest {
+                let below = part.prior.unwrap_or(own_face);
+                part.prior = Some(if placed { below.exclude_cdas(excluded) } else { Copiable { merged: below.merged, ..values } });
+                break;
+            }
+        }
+        self.set_merge(id, merge);
+    }
+
     /// Works out a merged permanent's copiable values again (CR 613.2a, 613.7, 731.2a): its copy effects and merges, each a
     /// copiable effect, in timestamp order. Each merge applies over the values the one just below it in that order leaves -
     /// the permanent's own face's at the bottom - and a copy effect replaces them all: a merge that put a card on top has that

@@ -3246,7 +3246,8 @@ pub trait Game: Query {
     fn cast_face_down_during_resolution(&mut self, card: ObjectId) -> Result<Option<ObjectId>, Suspend>;
     /// "Damage can't be prevented this turn" (CR 615.12): a rule of the game until the turn ends.
     fn damage_cant_be_prevented(&mut self);
-    /// Makes the object about to enter a copy (CR 707.2).
+    /// Sets the copiable values of the object, as its own and no copy effect's (CR 707.2): of one about to enter, or of a permanent
+    /// being turned face up that "becomes your choice of" a size (Aquamorph Entity); a merged permanent's topmost component's (CR 731.2a).
     fn set_copy(&mut self, object: ObjectId, copy: Copiable);
     /// `player` gets energy counters (CR 107.14), or with a negative `delta` pays them (CR 122.1), which they must have: a
     /// card checks `energy()` first (CR 118.3) - paying more than they have is a bug, not a payment that stops at none.

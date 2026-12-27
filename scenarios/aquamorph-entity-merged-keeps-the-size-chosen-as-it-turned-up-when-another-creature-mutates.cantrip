@@ -1,0 +1,57 @@
+# The size chosen as Aquamorph Entity is turned face up is part of its own copiable values (CR 707.2), and a merged permanent has
+# those of its topmost card (CR 731.2a). Sea-Dasher Octopus mutates under the face-down Entity, which is turned up as a 5/1;
+# Parcelbeast then mutates under it too, and it is a 5/1 still, with the abilities of all three (CR 702.140e).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Aquamorph Entity
+Mox Emerald
+Mox Jet
+Sea-Dasher Octopus
+Parcelbeast
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aquamorph Entity.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sea-Dasher Octopus.Cast(#1; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Modes(5/1)
+? Bot1.Battlefield.Aquamorph Entity.Power = 5
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parcelbeast.Cast(Aquamorph Entity; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Aquamorph Entity.Keywords = Flash; Morph; Mutate
+Bot1.Battlefield.Aquamorph Entity.Power = 5
+Bot1.Battlefield.Aquamorph Entity.Toughness = 1

@@ -1207,3 +1207,31 @@ fn the_components_of_a_merged_permanent_turned_face_down_give_nothing_under_a_fa
         assert_eq!(crate::merge::components(&cx(&mut g), bear).expect("merged").iter().map(|c| c.face_down).collect::<Vec<_>>(), [true, true, false]);
     }
 }
+
+/// CR 707.2, 731.2a: values set as a merged permanent's own ("it becomes your choice of 5/1 or 1/5", as it is turned face up) are its
+/// topmost component's: still there once another card has merged under it, and covered by one put on top.
+#[test]
+fn values_a_merged_permanent_is_given_as_its_own_last_through_the_next_merge() {
+    for (elk_on_top, beast_on_top) in [(false, false), (true, false), (false, true)] {
+        let mut g = game();
+        let bear = put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+        let elk = put(&mut g, &ELK, YOU, Zone::hand(YOU));
+        add(&mut g, Mana::G, 10);
+        cast_mutating(&mut g, elk, bear);
+        resolve_all(&mut g, elk_on_top);
+        let sized = cantrip_api::Query::copiable_values(&cx(&mut g), bear).sized(1, 5);
+        cantrip_api::Game::set_copy(&mut cx(&mut g), bear, sized);
+        let name = if elk_on_top { ELK.name } else { BEAR.name };
+        let c = g.chars(bear);
+        assert_eq!((c.name, c.power, c.toughness), (name, Some(1), Some(5)));
+        assert!(c.has(Keyword::Flying), "the Elk's flying all the same");
+        let beast = put(&mut g, &BEAST, YOU, Zone::hand(YOU));
+        add(&mut g, Mana::G, 2);
+        cast_mutating(&mut g, beast, bear);
+        resolve_all(&mut g, beast_on_top);
+        let c = g.chars(bear);
+        let expected = if beast_on_top { (BEAST.name, Some(5), Some(5)) } else { (name, Some(1), Some(5)) };
+        assert_eq!((c.name, c.power, c.toughness), expected);
+        assert!(c.has(Keyword::Flying) && c.has(Keyword::Trample), "the abilities of all three");
+    }
+}

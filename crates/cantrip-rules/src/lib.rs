@@ -5744,7 +5744,7 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn set_copy(&mut self, object: ObjectId, copy: Copiable) {
-        self.g.state.update_obj(object, |o| o.copy = Some(copy));
+        self.g.state.set_copiable(object, copy);
         if self.cards().statics[copy.card.0 as usize] {
             self.g.state.see_statics();
         }
