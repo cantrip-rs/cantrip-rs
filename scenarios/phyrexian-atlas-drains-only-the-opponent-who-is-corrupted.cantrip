@@ -1,0 +1,70 @@
+# Phyrexian Atlas, three players. Tapped while nobody has three poison counters, it drains no one. Later Bot2 has three
+# (Myr Convert's toxic and two Prologues) and Bot3 two, and tapping it drains Bot2 alone by 1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Black Lotus
+Phyrexian Atlas
+Myr Convert
+Prologue to Phyresis
+Prologue to Phyresis
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phyrexian Atlas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Myr Convert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Phyrexian Atlas.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 20
+[T4 Bot1.Main1]
+Bot1.Attack(Myr Convert > Bot2)
+[T4 Bot1.Main2]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Poison = 3
+? Bot3.Poison = 2
+Bot1.Battlefield.Phyrexian Atlas.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 20
+Bot1.Life = 20

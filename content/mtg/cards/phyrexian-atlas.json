@@ -1,0 +1,6 @@
+{
+  "name": "Phyrexian Atlas",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color.\nCorrupted — Whenever this artifact becomes tapped, each opponent who has three or more poison counters loses 1 life."
+}
