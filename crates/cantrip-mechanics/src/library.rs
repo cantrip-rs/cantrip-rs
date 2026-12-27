@@ -823,6 +823,30 @@ pub fn search_two_one_onto_battlefield_tapped_other_into_hand(g: &mut dyn Game, 
     Ok(())
 }
 
+/// "Search your library for up to two [cards matching `rule`] and reveal them. Put one into your hand and the other into your
+/// graveyard. Then shuffle" (CR 701.23, 701.20, 701.24): the player finds none, one or two. A lone card found goes into the hand; of
+/// two, the player says which one goes into the hand and the other goes into the graveyard. Both move together in one instruction
+/// (CR 101.4, 608.2c). The library is shuffled whether or not anything was found, unless the search could not be made (CR 101.2).
+/// Fork in the Road (basic land cards) and Jarad's Orders (creature cards) print it.
+pub fn search_two_one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    let you = item.controller;
+    let found = search(g, you, you, item.object, SearchDestination::Found, rule)?;
+    g.reveal(you, &found);
+    let to_hand = match found.len() {
+        0 | 1 => found.clone(),
+        _ => crate::choose::select(g, you, item.object, Purpose::PutIntoHand, found.clone(), crate::select::cards(crate::select::exactly(1)))?,
+    };
+    let to_graveyard: Vec<ObjectId> = found.iter().copied().filter(|c| !to_hand.contains(c)).collect();
+    let moves: Vec<(ObjectId, Zone)> = to_hand
+        .iter()
+        .map(|&c| (c, Zone::hand(you)))
+        .chain(to_graveyard.iter().map(|&c| (c, Zone::graveyard(you))))
+        .collect();
+    g.move_together_revealed(&moves, MoveReason::Search);
+    g.shuffle(you);
+    Ok(())
+}
+
 const BIN: Question = Question::new(
     "PutTopIntoGraveyard",
     "put it into your graveyard?",
