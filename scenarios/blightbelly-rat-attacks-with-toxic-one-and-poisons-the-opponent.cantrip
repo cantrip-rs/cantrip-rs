@@ -1,0 +1,25 @@
+# Blightbelly Rat (2/2, toxic 1): unblocked on turn 3 it deals 2 combat damage to Bot2, who goes to 18, and Bot2 gets one poison counter
+# as well (CR 702.164c). The poison comes from toxic alone, since nothing has died and nothing proliferated.
+
+[Bot1 Deck]
+Black Lotus
+Blightbelly Rat
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blightbelly Rat.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Blightbelly Rat > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Poison = 1
+Stack.Count = 0
