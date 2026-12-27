@@ -1,0 +1,70 @@
+# Eldrazi Ravager is cycled on turn one for {2} (CR 702.29), paid with Black Lotus's three black, the Moxen and the rest, and
+# the cycling draw is an Island. Bot1 also casts Warden of Geometries ({4}) that turn. On turn three Bot1 casts Culling Drone
+# ({1}{B}), then activates the Ravager's graveyard ability: the two Eldrazi, Culling Drone and Warden, are sacrificed (CR 118.3,
+# 701.21a), and the Ravager returns to Bot1's hand. The Moxen stay. Bot2 keeps its own Eldrazi Ravager in hand.
+# Hand: seven, minus Lotus, Pearl, Jet, Ruby, Ravager (cycled), Warden (cast), plus the cycling draw, the turn three draw and the
+# Culling Drone cast: Island, Island, and the returned Ravager, three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Eldrazi Ravager
+Culling Drone
+Warden of Geometries
+Island
+Island x20
+
+[Bot2 Deck]
+Eldrazi Ravager
+Island x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Warden of Geometries.Cast
+Bot1.Hand.Eldrazi Ravager.Activate(Ability: Cycling)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Culling Drone.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Graveyard.Eldrazi Ravager.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby
+Bot2.Hand.Count = 7

@@ -1,0 +1,8 @@
+{
+  "name": "Eldrazi Ravager",
+  "manaCost": "{5}{C}",
+  "type": "Creature — Eldrazi",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Annihilator 1 (Whenever this creature attacks, defending player sacrifices a permanent of their choice.)\nSacrifice two Eldrazi: Return this card from your graveyard to your hand.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
