@@ -1,0 +1,42 @@
+# Far Wanderings at exactly seven cards in Bot1's graveyard: six Black Lotuses sacrificed on turn 1, the seventh drawn and
+# sacrificed on turn 3 for {G}{G}{G}. The threshold is read as the spell resolves (CR 608.2c), the graveyard then holds the seven
+# Lotuses (the spell is still on the stack), and the search takes three basic lands: one Forest and two Islands, all tapped.
+# The library keeps the other two Forests and eight Islands; the spell itself goes to the graveyard afterwards (eighth card).
+[Bot1 Deck]
+Far Wanderings
+Black Lotus x7
+Forest x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Far Wanderings.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest; Island; Island; Island)
+Bot1.Search(Forest; Island; Island)
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Island#1.Tapped = true
+Bot1.Battlefield.Island#2.Tapped = true
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 8
