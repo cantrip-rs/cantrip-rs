@@ -1,0 +1,45 @@
+# Merfolk Skydiver {G}{U}: its {3}{G}{U} proliferate ability is refused on Bot1's turn 3 with only the four Moxes' mana (one mana too few, and no
+# Chalice on the battlefield to add mana). With a Forest played and tapped as well, five mana pays it, and Bot1 chooses the Skydiver, which goes from
+# one counter to two.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Merfolk Skydiver
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Merfolk Skydiver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Merfolk Skydiver.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Merfolk Skydiver.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Merfolk Skydiver)
+
+[Expect]
+Bot1.Battlefield.Merfolk Skydiver.Counters.PlusOnePlusOne = 2
+Stack.Count = 0
