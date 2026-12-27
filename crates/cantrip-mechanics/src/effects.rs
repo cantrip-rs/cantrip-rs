@@ -169,6 +169,27 @@ pub fn gain_control_of_target_while_you_control_source(g: &mut dyn Game, item: &
     Ok(())
 }
 
+/// "Gain control of target [permanent] for as long as you control this [permanent] and it remains tapped" (CR 611.2b): the first target,
+/// if it is still legal (CR 608.2b), for the uninterrupted `Duration::WhileSourceTappedAndControlled` interval. If the source has
+/// untapped or changed hands before the ability resolves, the interval is over before it began and nothing happens. Helm of
+/// Possession, Hivis of the Scale, Rubinia Soulsinger, Seasinger and Willow Satyr print it.
+pub fn gain_control_of_target_while_you_control_source_and_it_is_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(object) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.gain_control(item.object, object, item.controller, Duration::WhileSourceTappedAndControlled);
+    Ok(())
+}
+
+/// "Gain control of all [permanents] target player controls" (CR 611.2c, 613.1b): every permanent with a card type of `TYPES`
+/// (`types::..`) the first target player controls as the effect is carried out, all at once (CR 603.2c), with no duration (CR
+/// 611.2a), so one that player gets later stays theirs. Nothing if the player is no longer a legal target (CR 608.2b). Emrakul, the
+/// World Anew (creatures) and Gilt-Leaf Archdruid (lands) print it.
+pub fn gain_control_of_all_target_player_controls<const TYPES: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let theirs: Vec<ObjectId> = g.permanents_of(player).into_iter().filter(|&id| g.chars(id).types.0 & TYPES != 0).collect();
+    g.gain_control_of_all(item.object, &theirs, item.controller, Duration::Indefinite);
+    Ok(())
+}
+
 /// "The player to your right gains control of this artifact" (CR 103.1: turns go clockwise, to each player's left, so the player
 /// to your right is the one before you in turn order; in a duel, the other player). Seats emptied by players who have left the
 /// game are passed over (CR 800.4a). The new control has no end (CR 611.2a, 613.1b). Nothing happens once the artifact is no
@@ -7400,6 +7421,20 @@ pub fn each_gains_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem, pe
             crate::haste_until_end_of_turn(g, item.object, permanent);
         }
     });
+}
+
+/// "Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gains haste and becomes a [creature
+/// type] in addition to its other types." (CR 611.2a, 613.1d, 702.10): `gain_control_and_untap`, then the haste and the added type
+/// `TYPE` (`lands::sub(..)`) in one instruction, as the one sentence says, the type read through the words of the source's text (CR
+/// 612.2). Coercive Recruiter (Pirate) and Loki's Scepter (Villain) print it.
+pub fn gain_control_untap_haste_and_add_type_until_end_of_turn<const TYPE: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = gain_control_and_untap(g, item, Duration::EndOfTurn) else { return Ok(()) };
+    let added = crate::lands::word(g, item.object, TYPE);
+    instruction(g, |g| {
+        g.add_effect(item.object, creature, EffectKind::AddSubtype(added), Duration::EndOfTurn);
+        crate::haste_until_end_of_turn(g, item.object, creature);
+    });
+    Ok(())
 }
 
 /// "You and [`opponent`] each gain control of all creatures the other controls until end of turn" (CR 611.2c, 613.1b): the creatures
