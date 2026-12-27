@@ -1,0 +1,58 @@
+# Void Attendant's processor cost needs a card an OPPONENT owns in exile (CR 118.3, 601.2h). Bot1 exiles its own Adrenaline Jockey with
+# Transgress the Mind (turn 3). On turn 7 Forest and Swamp pay {1}{G} with the mana there, yet the activation is refused: the only card in
+# exile is Bot1's own, which does not serve, and no Scion is created.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Transgress the Mind
+Void Attendant
+Swamp
+Adrenaline Jockey
+Island
+Island x10
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x4
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Transgress the Mind.Cast(Bot1)
+Bot1.Choose(Adrenaline Jockey)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Void Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Void Attendant.Activate(Cost: short)
+? Exile = Adrenaline Jockey
+? Bot1.Mana = {B}{G}
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 7
+? Exile = Adrenaline Jockey
+? Bot1.Battlefield.Eldrazi Scion Token = (absent)

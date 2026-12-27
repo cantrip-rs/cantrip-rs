@@ -1,0 +1,59 @@
+# Void Attendant's {1}{G} is refused with two mana that are not green (Mana: short; CR 106.1, 602.2b): Island and Swamp give {U}{B}, and the
+# opponent's Adrenaline Jockey is in exile as the cost's card. Nothing is spent, and no Scion is created.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Swamp
+Transgress the Mind
+Void Attendant
+Island
+Island
+Lightning Bolt
+Island x10
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Adrenaline Jockey
+Island x4
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Transgress the Mind.Cast(Bot2)
+Bot1.Choose(Adrenaline Jockey)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Void Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Void Attendant.Activate(Mana: short)
+? Exile = Adrenaline Jockey
+? Bot1.Mana = {U}{B}
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 7
+? Exile = Adrenaline Jockey
+? Bot1.Battlefield.Eldrazi Scion Token = (absent)
