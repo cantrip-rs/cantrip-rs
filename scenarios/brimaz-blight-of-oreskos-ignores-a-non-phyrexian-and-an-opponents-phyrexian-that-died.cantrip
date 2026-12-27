@@ -1,0 +1,45 @@
+# Brimaz's second ability asks for a Phyrexian that died under its controller's control (CR 603.4): on turn 3 Bot1's
+# Memnite, a Construct, and Bot2's Phyrexian Walker die, and the end step has no trigger.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Brimaz, Blight of Oreskos
+Memnite
+Shock
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Brimaz, Blight of Oreskos.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Phyrexian Walker
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 4

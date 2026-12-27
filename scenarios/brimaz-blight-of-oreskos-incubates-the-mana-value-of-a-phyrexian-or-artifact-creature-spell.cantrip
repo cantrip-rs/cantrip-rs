@@ -1,0 +1,60 @@
+# Brimaz: "Whenever you cast a Phyrexian creature or artifact creature spell, incubate X, where X is that spell's mana
+# value." Sol Ring, an artifact that is no creature, and Bot2's Phyrexian Walker don't trigger it. Phyrexian Rager, a
+# Phyrexian that is no artifact, makes an Incubator with three counters, and Bronze Sable, an artifact creature that
+# is no Phyrexian, one with two.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Brimaz, Blight of Oreskos
+Phyrexian Rager
+Sol Ring
+Bronze Sable
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Brimaz, Blight of Oreskos.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Phyrexian Rager.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bronze Sable.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Incubator Token#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Incubator Token#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Incubator Token#3 = (absent)

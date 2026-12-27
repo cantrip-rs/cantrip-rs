@@ -1,0 +1,44 @@
+# "A Phyrexian" is any Phyrexian permanent (CR 700.4), a token included: on turn 3 Bot1 transforms the Incubator
+# Glistener Elf's cast made and kills the 1/1 Phyrexian token with Shock. At that turn's end step Brimaz's second
+# ability triggers.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Brimaz, Blight of Oreskos
+Glistener Elf
+Shock
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Brimaz, Blight of Oreskos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Glistener Elf.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Phyrexian Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Token = (absent)
+[T3 Bot1.End]
+? Stack = Brimaz, Blight of Oreskos
+
+[Expect]
+Turn = 3

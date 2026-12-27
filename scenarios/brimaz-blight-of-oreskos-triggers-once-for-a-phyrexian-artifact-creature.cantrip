@@ -1,0 +1,33 @@
+# A Phyrexian artifact creature spell triggers Brimaz's first ability only once (its ruling). Bot1 casts Phyrexian
+# Walker for {0}: one trigger, and one Incubator with no counters, as the spell's mana value is 0 (CR 701.53a).
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Brimaz, Blight of Oreskos
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Brimaz, Blight of Oreskos.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Phyrexian Walker
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = (absent)
