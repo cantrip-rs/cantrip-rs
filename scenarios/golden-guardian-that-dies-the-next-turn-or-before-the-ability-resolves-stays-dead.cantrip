@@ -1,0 +1,75 @@
+# The return lasts "this turn" and is set up as the ability resolves. The first Golden Guardian fights on turn 3 and
+# is destroyed on turn 4: it stays in the graveyard. The second is destroyed in response to its own ability on turn
+# 5, which does nothing for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Golden Guardian
+Golden Guardian
+Ornithopter
+Memnite
+Black Lotus
+Island
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Black Lotus
+Murder
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Golden Guardian.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Golden Guardian.Activate(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Golden Guardian)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mox Jet; Island
+Bot2.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Golden Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Golden Guardian.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Golden Guardian)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; Island
+Bot1.Graveyard.Count = 6
