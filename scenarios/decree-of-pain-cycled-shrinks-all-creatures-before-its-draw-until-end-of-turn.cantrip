@@ -1,0 +1,70 @@
+# Decree of Pain, cycled for {3}{B}{B} (CR 702.29): the "when you cycle this card" trigger goes on top of the cycling ability
+# and resolves before the card is drawn. All creatures get -2/-2: Llanowar Elves (1/1) and Darksteel Myr (0/1, toughness 0
+# whatever its indestructibility) die, and the Baloth (4/5) is 2/3 until the turn ends.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Llanowar Elves
+Decree of Pain
+Island
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Leatherback Baloth
+Darksteel Myr
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Decree of Pain.Activate(Ability: Cycling)
+? Bot1.Mana =
+? Stack.Count = 2
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+? Bot2.Battlefield.Leatherback Baloth.Power = 2
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield = Leatherback Baloth; Mox Jet
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Sapphire
