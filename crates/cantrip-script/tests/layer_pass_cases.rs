@@ -592,6 +592,10 @@ const INERT: &[(&str, &str)] = &[
         "its power effect counts the party of its controller, and the synthetic boards hold no Cleric, Rogue, Warrior or Wizard; its scenarios show +1/+0 for each creature in the party",
     ),
     (
+        "Crown of Skemfar",
+        "its effect counts the Elves its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Elf it controls, as one more arrives, and none for an opponent's Elf",
+    ),
+    (
         "Helm of the Gods",
         "its effect counts the enchantments its controller controls, and the synthetic boards hold none; its scenario shows none, one and two Alms counted for the creature the Helm is on, and an opponent's Alms not counted",
     ),
