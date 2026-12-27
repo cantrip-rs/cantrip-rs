@@ -1,0 +1,60 @@
+# Strike It Rich would create a Treasure. With Anointed Procession and Esix, Bot1 applies Esix first and makes the Treasure a copy of
+# Rograkh, the only creature other than Esix, so nothing is asked about which one; the Procession then makes it two (CR 616.1). The
+# copies are legendary as Rograkh is, so Bot1 keeps one of the three.
+
+[Variant]
+Bot1: hand 15; maximum 40
+
+[Bot1 Deck]
+Gleemox x11
+Esix, Fractal Bloom
+Anointed Procession
+Rograkh, Son of Rohgahh
+Strike It Rich
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Esix, Fractal Bloom.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Hand.Anointed Procession.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Esix, Fractal Bloom)
+Bot1.Accept
+? Bot1.Battlefield.Rograkh, Son of Rohgahh#2.Token = true
+? Bot1.Battlefield.Rograkh, Son of Rohgahh#3.Token = true
+? Bot1.Battlefield.Rograkh, Son of Rohgahh#4 = (absent)
+? Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Choose(Rograkh, Son of Rohgahh#1)
+
+[Expect]
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Token = (absent)
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Power = 0
+Bot1.Battlefield.Rograkh, Son of Rohgahh#2 = (absent)

@@ -1,0 +1,59 @@
+# Hero of Bladehold attacks and would create two Soldiers that are tapped and attacking. With Esix they are copies of the Hero, still
+# tapped and attacking; they were never declared as attackers, so their own abilities do not trigger (CR 508.4). The first
+# Hero's battle cry gives each +1/+0.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Esix, Fractal Bloom
+Hero of Bladehold
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Esix, Fractal Bloom.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Hand.Hero of Bladehold.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hero of Bladehold)
+Bot1.Triggers(battle cry; Soldier)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers.Count = 3
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Hero of Bladehold#2.Token = true
+Bot1.Battlefield.Hero of Bladehold#2.Tapped = true
+Bot1.Battlefield.Hero of Bladehold#3.Tapped = true
+Bot1.Battlefield.Hero of Bladehold#2.Power = 4
+Bot1.Battlefield.Hero of Bladehold#1.Power = 3
+Bot1.Battlefield.Soldier Token = (absent)
