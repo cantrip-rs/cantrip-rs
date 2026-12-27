@@ -1227,7 +1227,7 @@ pub fn rest_of_exiled_to_bottom_in_random_order(g: &mut dyn Game, exiled: &[Obje
 
 /// "Each player mills `count` cards" (CR 701.17a, 101.4): every player in the game mills together, as one instruction, and a
 /// player with fewer cards mills what they have (CR 701.17b). The cards milled, of every player, as they are where they went (a
-/// graveyard, or exile by a replacement effect, CR 701.17c), for "from among the milled cards" and "put into a graveyard this
+/// graveyard, or another public zone by a replacement effect, CR 701.17c), for "from among the milled cards" and "put into a graveyard this
 /// way". Dread Summons (X) and Gyruda, Doom of Depths (four) read them; `effects::each_player_mills` is the sentence alone.
 pub fn each_player_mills(g: &mut dyn Game, count: u32) -> Vec<ObjectId> {
     let mills: Vec<(PlayerId, u32)> = g.state().apnap().map(|p| (p, count)).collect();
@@ -1249,7 +1249,7 @@ pub fn reveal_until_a_land_into_graveyard(g: &mut dyn Game, players: &[PlayerId]
 }
 
 /// "Mill `n` cards, then put [cards] from among them into your hand" (CR 701.17a, 608.2d): the cards the mill moved are the ones
-/// offered, as they are where they went (a graveyard, or exile by a replacement effect); those `rule` allows, as many as its
+/// offered, as they are where they went (a graveyard, or another public zone by a replacement effect, CR 701.17c); those `rule` allows, as many as its
 /// count says (an "up to one" for a "you may"), and nothing is asked when nothing was milled. Thranduil, Sindarin Liege (up to
 /// two land cards), Transwarp Hub (up to two artifact cards), Rickety Gazebo (up to two permanent cards), Smuggler's Surprise (up
 /// to two creature and/or land cards) and Rosheen, Roaring Prophet (a card with {X} in its mana cost) print it.
@@ -1544,8 +1544,8 @@ fn top_take_one_rest_to_graveyard(
 }
 
 /// "If two cards that share [a quality] were milled this way" (CR 608.2c, 701.17c): whether any two of `milled`, the cards a
-/// `Game::mill` returned, are such a pair, `share` judging two of them where they went (a graveyard, or exile by a replacement
-/// effect). It is asked of every card milled, however many that is and not the two the text says to mill: a replacement effect
+/// `Game::mill` returned, are such a pair, `share` judging two of them where they went (a graveyard, or another public zone by a
+/// replacement effect). It is asked of every card milled, however many that is and not the two the text says to mill: a replacement effect
 /// may have made it more (CR 614.1a: The Water Crystal), and a short library fewer (CR 701.17b), one or none being no two
 /// cards. Grindstone (a color) and The Tale of Tamiyo (a card type) print it.
 pub fn two_milled_cards_share(milled: &[ObjectId], share: impl Fn(ObjectId, ObjectId) -> bool) -> bool {
@@ -1562,7 +1562,7 @@ pub fn each_target_player_mills(g: &mut dyn Game, item: &StackItem, cards: u32) 
 }
 
 /// "Mill `count` cards. You may put a [`kind`] card from among them into your hand" (CR 701.17, 701.17c): the cards milled
-/// are the ones it may take from, as they are where they went (a graveyard, or exile by a replacement effect); `wanted`
+/// are the ones it may take from, as they are where they went (a graveyard, or another public zone by a replacement effect); `wanted`
 /// says which of them qualify, `kind` is how the question words it. Nobody is asked when none qualifies, and choosing none
 /// declines. The card put into the hand, as it is there (a replacement may send it elsewhere), is returned for a card that
 /// asks what it was. Six and Town Greeter (a land), Tetzin, Gnome Champion (an artifact), Eerie Gravestone and Barrowgoyf
@@ -1595,7 +1595,7 @@ pub fn mill_then_may_take_land_or_grow(g: &mut dyn Game, item: &StackItem, count
 
 /// "Mill `count` cards. Then put a [`wanted`] card from among the milled cards onto the battlefield" (CR 701.17, 701.17c): the
 /// card is not optional, one is chosen whenever any milled card qualifies, and the milled cards are found where they went (a
-/// graveyard, or exile by a replacement effect). An Aura chooses what it enchants as it enters (CR 303.4f). Fetch Quest
+/// graveyard, or another public zone by a replacement effect). An Aura chooses what it enchants as it enters (CR 303.4f). Fetch Quest
 /// (a creature, enchantment, or land) and Bind to Life (a creature) print it.
 pub fn mill_then_put_onto_battlefield(
     g: &mut dyn Game,
@@ -1962,7 +1962,7 @@ pub fn exile_top_two_play_this_turn(g: &mut dyn Game, item: &StackItem) -> Resul
 }
 
 /// "Mill a card. You may play that card this turn" as a resolving ability's whole effect (CR 701.17, 601.3, 305.1): the card the
-/// mill put into the graveyard is the object that may be played, a land under the ordinary land-play rules, until the cleanup
+/// mill moved, in the public zone it went to (CR 701.17c), is the object that may be played, a land under the ordinary land-play rules, until the cleanup
 /// step (CR 514.2); with an empty library nothing is milled and nothing is granted. Tablet of Discovery and Ark of Hunger print it.
 pub fn mill_a_card_and_play_it_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     for card in g.mill(item.controller, 1) {

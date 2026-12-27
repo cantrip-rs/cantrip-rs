@@ -1,0 +1,61 @@
+# "If two cards that share a color were milled this way" counts the commander. T1: Bot1 counters its own commander,
+# Progenitus, with Memory Lapse and leaves it on top of its library. Grindstone mills Bot1 Progenitus and Counterspell.
+# Progenitus would be shuffled into the library instead of being put into the graveyard, and Bot1 puts it into the command
+# zone instead of that (CR 903.9b), a public zone, where a milled card is found (CR 701.17c): it shares blue with
+# Counterspell, and the process is repeated once, with two Islands.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Commander]
+Progenitus
+
+[Bot1 Deck]
+Black Lotus x6
+Memory Lapse
+Black Lotus x2
+Grindstone
+Counterspell
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Command.Progenitus.Cast
+Bot1.Hand.Memory Lapse.Cast(Stack.Progenitus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Command.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grindstone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Grindstone.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Command = Progenitus
+Bot1.Graveyard.Count = 12

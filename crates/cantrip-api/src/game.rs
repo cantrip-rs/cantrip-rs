@@ -1597,8 +1597,8 @@ pub trait Game: Query {
         self.discard_together(&hand)
     }
     /// Mills `count` cards (CR 701.17): the top cards of the library together. The new objects, in order, of the cards
-    /// that were put into a graveyard or, by a replacement effect, into exile instead (CR 701.17c): the cards "from among
-    /// them" an effect looks at.
+    /// that were put into a public zone (CR 701.17c, 400.2) - a graveyard or, by replacement effects, exile or the command zone
+    /// instead (a commander, CR 903.9b): the cards "from among them" an effect looks at, each in the zone it moved to.
     fn mill(&mut self, player: PlayerId, count: u32) -> Vec<ObjectId>;
     /// Mills as `mill` does, returning the cards and the number the instruction became once replacement effects changed it
     /// (CR 614.1a): "mill N cards. When you do" asks whether the instruction as replaced was carried out in full.

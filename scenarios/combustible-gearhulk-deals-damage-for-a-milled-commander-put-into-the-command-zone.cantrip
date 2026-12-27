@@ -1,0 +1,60 @@
+# "The total mana value of those cards" counts the commander. T1: Bot1 counters its own commander, Progenitus, with Memory
+# Lapse and leaves it on top of its library. Bot2 declines Combustible Gearhulk's draw, and Bot1 mills Progenitus and two
+# Islands. Progenitus would be shuffled into the library instead of being put into the graveyard, and Bot1 puts it into the
+# command zone instead of that (CR 903.9b), a public zone, where a milled card is found (CR 701.17c): the Gearhulk deals 10
+# damage to Bot2.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 10
+
+[Bot1 Commander]
+Progenitus
+
+[Bot1 Deck]
+Black Lotus x6
+Memory Lapse
+Black Lotus x2
+Combustible Gearhulk
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Command.Progenitus.Cast
+Bot1.Hand.Memory Lapse.Cast(Stack.Progenitus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Command.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Combustible Gearhulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Command = Progenitus
+Bot2.Life = 30

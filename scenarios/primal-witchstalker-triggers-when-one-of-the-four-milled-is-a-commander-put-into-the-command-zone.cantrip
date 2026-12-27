@@ -1,0 +1,61 @@
+# "Mill four cards. When you do" counts the commander. T1: Bot1 counters its own commander, Progenitus, with Memory Lapse and
+# leaves it on top of its library. Primal Witchstalker mills it with three Islands. Progenitus would be shuffled into the
+# library instead of being put into the graveyard, and Bot1 puts it into the command zone instead of that (CR 903.9b), a
+# public zone, where a milled card is found (CR 701.17c): all four cards were milled, and the reflexive ability returns an
+# Island (CR 603.12).
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Commander]
+Progenitus
+
+[Bot1 Deck]
+Black Lotus x6
+Memory Lapse
+Black Lotus
+Primal Witchstalker
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Command.Progenitus.Cast
+Bot1.Hand.Memory Lapse.Cast(Stack.Progenitus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Command.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Witchstalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Command = Progenitus
+? Bot1.Graveyard.Count = 11
+Bot1.Target(Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Primal Witchstalker; Island

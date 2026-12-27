@@ -1,0 +1,72 @@
+# A commander milled by radiation counts. T1: Bot1 counters its own commander, Progenitus, with Memory Lapse and leaves it on
+# top of its library. Sensei's Divining Top puts an Island over it, and Nuclear Fallout gives each player a rad counter. T3:
+# Bot1 has drawn the Island and its rad counter mills Progenitus, which would be shuffled into the library instead of being
+# put into the graveyard, and Bot1 puts it into the command zone instead of that (CR 903.9b), a public zone, where a milled
+# card is found (CR 701.17c): a nonland card milled this way, so Bot1 loses 1 life and the rad counter (CR 729.1).
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 11
+
+[Bot1 Commander]
+Progenitus
+
+[Bot1 Deck]
+Black Lotus x6
+Memory Lapse
+Black Lotus x2
+Sensei's Divining Top
+Nuclear Fallout
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Command.Progenitus.Cast
+Bot1.Hand.Memory Lapse.Cast(Stack.Progenitus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Command.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sensei's Divining Top.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sensei's Divining Top.Activate(Ability: Look)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Progenitus; Island)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nuclear Fallout.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 1
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Command = Progenitus
+
+[Expect]
+Turn = 3
+Bot1.Life = 39
+Bot1.Rad = (absent)
+Bot2.Life = 40
+Bot2.Rad = 1

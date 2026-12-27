@@ -6065,7 +6065,8 @@ pub fn mill_together(cx: &mut Cx, mills: &[(PlayerId, u32)]) -> Vec<ObjectId> {
     mill_counted(cx, &counts)
 }
 
-/// The mill itself, each number already replaced: the cards that went to a graveyard, or to exile instead (CR 701.17c).
+/// The mill itself, each number already replaced: the cards that went to a public zone, where a milled card is found (CR
+/// 701.17c, 400.2): a graveyard, or where replacement effects sent them instead - exile, the command zone (CR 903.9b).
 fn mill_counted(cx: &mut Cx, counts: &[(PlayerId, u32)]) -> Vec<ObjectId> {
     let mut moves: Vec<Moving> = Vec::new();
     for &(player, count) in counts {
@@ -6074,7 +6075,7 @@ fn mill_counted(cx: &mut Cx, counts: &[(PlayerId, u32)]) -> Vec<ObjectId> {
     }
     move_together(cx, &moves, ZoneReason::Mill)
         .into_iter()
-        .filter(|&n| cx.s().obj(n).zone.is(ZoneKind::Graveyard) || cx.s().obj(n).zone.is(ZoneKind::Exile))
+        .filter(|&n| !cx.s().obj(n).zone.kind().is_hidden())
         .collect()
 }
 

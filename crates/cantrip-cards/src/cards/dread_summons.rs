@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// "Each player mills X cards. For each creature card put into a graveyard this way, you create a tapped 2/2 black Zombie creature
 /// token." (CR 701.17a, 101.4, 111.1): every player mills X together; `library::each_player_mills` returns the cards that went to a graveyard or,
-/// by a replacement, to exile instead (CR 701.17c), so only those now in a graveyard and creature cards count, whoever's they are.
+/// by a replacement, to another public zone instead (CR 701.17c), so only those now in a graveyard and creature cards count, whoever's they are.
 /// The tokens are created by the spell's controller, all tapped, together (CR 101.4).
 fn each_player_mills_x_then_a_tapped_zombie_per_creature_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let milled = library::each_player_mills(g, item.x as u32);

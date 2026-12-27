@@ -20,7 +20,7 @@ static PAY_QUESTION: Question = Question::new(
 
 /// "For each opponent, you mill a card, then return that card from your graveyard to your hand unless that player pays 3 life":
 /// the whole of it for one opponent, in turn order, before the next one's card is milled (ruling 2022-06-10; CR 118.12a). A card
-/// that is not in the graveyard, a replacement effect having exiled it, can't be returned, and nobody is asked to pay for it.
+/// that is not in the graveyard, a replacement effect having sent it elsewhere, can't be returned, and nobody is asked to pay for it.
 fn mill_and_return_for_each_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| g.state().opponents(you).any(|o| o == p)).collect();

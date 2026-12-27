@@ -4,7 +4,7 @@ use cantrip_mechanics::{choose, library, select};
 use cantrip_oracle as oracle;
 
 /// "Mill four cards, then put an instant or sorcery card from among them into your hand." (CR 701.17a, 701.17c): the cards
-/// milled are the ones it takes from, as they are where they went (a graveyard, or exile by a replacement effect); the card is
+/// milled are the ones it takes from, as they are where they went (a graveyard, or another public zone by a replacement effect); the card is
 /// not optional, so one is chosen whenever any milled card is an instant or sorcery, and none is asked when none is.
 fn speak_secrets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;

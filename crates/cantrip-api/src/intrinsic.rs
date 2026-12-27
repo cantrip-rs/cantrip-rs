@@ -288,9 +288,9 @@ fn has_rad_counters(q: &dyn Query, asker: &Asker) -> bool {
 /// "That player mills a number of cards equal to the number of rad counters they have. For each nonland card milled this
 /// way, that player loses 1 life and removes one rad counter from themselves." (CR 729.1) The number is read as it resolves,
 /// and the mill is the rules' mill (CR 701.17), so what replaces a mill or triggers on one sees it; a library with fewer cards
-/// mills them all (CR 701.17b). "Milled this way" are the cards the mill put into a graveyard, or into exile instead by a
-/// replacement effect (CR 701.17c: a milled card is found in the public zone it moved to), each judged there; a land among
-/// them counts for nothing. The life loss is one loss of that much, "from radiation" (CR 729.1a), and with it the counters
+/// mills them all (CR 701.17b). "Milled this way" are the cards the mill put into a graveyard, or into another public
+/// zone instead by a replacement effect (CR 701.17c: exile, or the command zone for a commander, CR 903.9b), each judged
+/// there; a land among them counts for nothing. The life loss is one loss of that much, "from radiation" (CR 729.1a), and with it the counters
 /// come off - as many as there are, should a replacement have milled more nonland cards than the player had counters.
 fn radiation(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let player = item.controller;

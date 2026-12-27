@@ -85,3 +85,50 @@ fn a_mill_mills_the_cards_under_the_token() {
     assert_eq!(game.state.obj(library[1]).became.map(|n| game.state.obj(n).zone), Some(Zone::graveyard(P0)));
     assert_eq!(game.state.zone(Zone::library(P0)), &[token, library[2]], "the token stays, the third card under it");
 }
+
+fn a_card_would_be_binned(_: &dyn Query, _: &Asker, p: &Proposal) -> bool {
+    matches!(p, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Graveyard))
+}
+
+fn sent_to<const KIND: u8>(q: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = p {
+        let owner = q.obj(z.object).owner;
+        z.to = [Zone::exile(owner), Zone::COMMAND, Zone::hand(owner), Zone::library(owner)][KIND as usize];
+    }
+}
+
+const fn sends(name: &'static str, replacements: &'static [ReplacementDef]) -> CardDef {
+    CardDef { name, types: TypeSet::of(&[CardType::Enchantment]), replacements, ..CardDef::BLANK }
+}
+
+const fn sent<const KIND: u8>() -> ReplacementDef {
+    replacement(ReplacementKind::ZoneChange, a_card_would_be_binned, sent_to::<KIND>, "sent elsewhere")
+}
+
+static TO_EXILE: CardDef = sends("Library cards to exile", &[sent::<0>()]);
+static TO_COMMAND: CardDef = sends("Library cards to the command zone", &[sent::<1>()]);
+static TO_HAND: CardDef = sends("Library cards to a hand", &[sent::<2>()]);
+static TO_LIBRARY: CardDef = sends("Library cards to a library", &[sent::<3>()]);
+
+/// A milled card is found in the zone it moved to if that zone is public (CR 701.17c, 400.2), whichever it is.
+#[test]
+fn a_mill_returns_the_cards_that_went_to_a_public_zone() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CARD, &TO_EXILE, &TO_COMMAND, &TO_HAND, &TO_LIBRARY])));
+    let cases: [(Option<&'static CardDef>, Option<Zone>); 5] = [
+        (None, Some(Zone::graveyard(P0))),
+        (Some(&TO_EXILE), Some(Zone::exile(P0))),
+        (Some(&TO_COMMAND), Some(Zone::COMMAND)),
+        (Some(&TO_HAND), None),
+        (Some(&TO_LIBRARY), None),
+    ];
+    for (sender, found) in cases {
+        let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        for (def, zone) in [(Some(&CARD), Zone::library(P0)), (sender, Zone::BATTLEFIELD)] {
+            let Some(def) = def else { continue };
+            let id = game.state.push_obj(Obj::new(table.id_of(def), P0, zone));
+            game.state.zone_push(zone, id);
+        }
+        let milled = cx(&mut game).mill(P0, 1);
+        assert_eq!(milled.iter().map(|&id| game.state.obj(id).zone).collect::<Vec<_>>(), Vec::from_iter(found), "{:?}", sender.map(|s| s.name));
+    }
+}

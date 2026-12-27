@@ -14,7 +14,7 @@ fn instants_and_sorceries_cost_the_equipped_creatures_power_less(q: &dyn Query, 
 }
 
 /// "Mill six cards, then put all instant and sorcery cards from among them into your hand." (CR 701.17a, 701.17c, 608.2c): the
-/// cards milled are the ones it takes from, as they are where they went (a graveyard, or exile by a replacement effect), every
+/// cards milled are the ones it takes from, as they are where they went (a graveyard, or another public zone by a replacement effect), every
 /// instant and sorcery card of them, together.
 fn gleam_of_death(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let milled = g.mill(item.controller, 6);

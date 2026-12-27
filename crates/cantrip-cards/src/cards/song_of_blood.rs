@@ -12,7 +12,7 @@ fn pump_attacker(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// "Mill four cards" (CR 701.17a). The creature cards that were put into your graveyard this way are counted, not one a replacement
-/// effect sent to exile; the delayed ability watches for attackers this turn (CR 603.7b), carrying the number, 0 included.
+/// effect sent to another zone; the delayed ability watches for attackers this turn (CR 603.7b), carrying the number, 0 included.
 fn mill_four(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let milled = g.mill(item.controller, 4);
     let creatures = milled.into_iter().filter(|&card| g.obj(card).zone.is(ZoneKind::Graveyard) && g.chars(card).is(CardType::Creature)).count();
