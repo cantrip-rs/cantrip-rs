@@ -1,0 +1,60 @@
+# Shivan Gorge, "each opponent": the opponents of the ability's controller, not of the card's owner (CR 109.5). Bot1 gives
+# the Gorge to Bot2 with Harmless Offering in a game of three; Bot2 activates it, and Bot1 and Bot3 take 1 each while Bot2 takes
+# none.
+
+[Bot1 Deck]
+Shivan Gorge
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Harmless Offering
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Shivan Gorge.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Shivan Gorge)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Shivan Gorge
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Shivan Gorge.Activate(Ability: deals 1 damage)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+? Bot2.Mana =
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot3.Life = 19
+Bot2.Battlefield.Shivan Gorge.Tapped = true

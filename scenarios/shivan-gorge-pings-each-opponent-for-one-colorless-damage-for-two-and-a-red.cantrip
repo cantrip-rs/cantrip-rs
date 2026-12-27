@@ -1,0 +1,97 @@
+# Shivan Gorge: "{T}: Add {C}. / {2}{R}, {T}: Shivan Gorge deals 1 damage to each opponent." In a three-player game the cost is
+# refused with three mana and no red ({W}{U}{B} from Moxen) and with {R} and one other (the Gorge can't pay for its own {T}), then
+# paid with exactly {2}{R}. Bot2 and Bot3 take 1 each and Bot1 none. Bot2's Jace keeps its 3 loyalty and its 0/1 Kobolds live:
+# only players are dealt damage (CR 120.3). Bot3's Sphere of Law would prevent 2 of a red source's damage, but the damage is the
+# land's and has no color (ruling 2004-10-04, CR 105.2c), so Bot3 takes it.
+
+[Bot1 Deck]
+Shivan Gorge
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Jace Beleren
+Crimson Kobolds
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot3 Deck]
+Sphere of Law
+Mox Pearl
+Mox Emerald
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Shivan Gorge.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Shivan Gorge.Activate(Ability: deals 1 damage; Mana: short)
+Bot1.Battlefield.Shivan Gorge.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Island.Activate
+Bot3.Battlefield.Mox Pearl.Activate
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Sphere of Law.Cast
+Bot3.Pass
+[T4 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Shivan Gorge.Activate(Ability: deals 1 damage; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Shivan Gorge.Activate(Ability: deals 1 damage)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
+Bot1.Battlefield.Shivan Gorge.Tapped = true
+Bot1.Battlefield.Shivan Gorge.Types = Land
+Bot1.Battlefield.Shivan Gorge.Supertypes = Legendary
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot2.Battlefield.Crimson Kobolds.Toughness = 1
+Bot3.Battlefield.Sphere of Law.Types = Enchantment
