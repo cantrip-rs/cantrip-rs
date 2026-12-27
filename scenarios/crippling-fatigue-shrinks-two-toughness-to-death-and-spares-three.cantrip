@@ -1,0 +1,63 @@
+# Turn 1: Hill Giant (3/3) is cast with Swamp and three Moxes. Turn 3: Wastes pays for Grizzly Bears (2/2, {1}{G}, Mox Emerald for G).
+# Turn 5: Crippling Fatigue is cast from hand for {1}{B}{B} (two Swamps, Wastes; no coloured source for the generic) on Hill Giant: -2/-2 leaves it 1/1 and alive.
+# Turn 7: the flashback {1}{B} with 3 life (20 to 17) is paid by Swamp and Wastes and kills Grizzly Bears, which has toughness exactly 2.
+
+[Bot1 Deck]
+Swamp
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Hill Giant
+Crippling Fatigue
+Grizzly Bears
+Wastes
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Crippling Fatigue.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Toughness = 1
+? Bot1.Battlefield.Hill Giant.Power = 1
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Graveyard.Crippling Fatigue.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 17
+? Bot1.Battlefield.Hill Giant.Power = 3
+
+[Expect]
+Exile = Crippling Fatigue
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Life = 17
