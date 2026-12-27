@@ -1,0 +1,90 @@
+# Jareth, Leonine Titan ("Whenever Jareth blocks, it gets +7/+7 until end of turn." CR 603.1, 611.2a): Jareth is cast on Turn 9 for six
+# mana (Plains x4 and two Mox Pearls, WWW plus three generic). On Turn 10 Bot2's black Bog Rats attacks and Jareth blocks: the trigger
+# makes Jareth 11/14 for the turn, and the Rats (1 power) die. Jareth takes 1 damage (no protection). On Turn 11 Jareth is 4/7 again.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Jareth, Leonine Titan
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jareth, Leonine Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Jareth, Leonine Titan > Bog Rats)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T10 Bot2.Main2]
+? Bot1.Battlefield.Jareth, Leonine Titan.Power = 11
+? Bot1.Battlefield.Jareth, Leonine Titan.Toughness = 14
+? Bot2.Battlefield.Bog Rats = (absent)
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Jareth, Leonine Titan.Power = 4
+? Bot1.Battlefield.Jareth, Leonine Titan.Toughness = 7
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Jareth, Leonine Titan.Damage = 0

@@ -1,0 +1,97 @@
+# Jareth, Leonine Titan ({W}: protection from the color of your choice until end of turn, CR 702.16a, 608.2d). Jareth is cast on Turn 9.
+# On Turn 10 (Bot2's turn) Bot1 pays {W} with the untapped Plains and chooses Black. Bot2's black Bog Rats attacks and Jareth blocks: the
+# Rats' 1 damage to Jareth is prevented because Jareth has protection from black, and the Rats (1 toughness, 11 power from the block
+# trigger) die.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Jareth, Leonine Titan
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jareth, Leonine Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Jareth, Leonine Titan.Activate(Ability: #2)
+Bot1.Colors(Black)
+? Bot1.Battlefield.Jareth, Leonine Titan.ProtectionFrom = Black
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Jareth, Leonine Titan > Bog Rats)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T10 Bot2.Main2]
+? Bot1.Battlefield.Jareth, Leonine Titan.Power = 11
+? Bot2.Battlefield.Bog Rats = (absent)
+
+[Expect]
+Turn = 10
+Bot1.Battlefield.Jareth, Leonine Titan.Damage = 0
+Prevented = 1 Bog Rats > Jareth, Leonine Titan by Jareth, Leonine Titan
