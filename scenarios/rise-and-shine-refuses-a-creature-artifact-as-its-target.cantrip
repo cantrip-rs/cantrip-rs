@@ -1,0 +1,35 @@
+# Rise and Shine targets a noncreature artifact you control (CR 115.1). Memnite is an artifact creature, so it is not a legal target:
+# the cast is refused. Mox Ruby, the noncreature artifact, is then the target and becomes a 4/4; Memnite keeps its 1/1.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Memnite
+Rise and Shine
+Island x4
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Rise and Shine.Cast(Memnite)
+Bot1.Hand.Rise and Shine.Cast(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Power = 4
+Bot1.Battlefield.Memnite.Power = 1
+Stack.Count = 0

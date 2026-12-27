@@ -1,0 +1,50 @@
+# Overloaded Rise and Shine ({4}{U}{U}) makes each noncreature artifact Bot1 controls a 0/0 artifact creature with four +1/+1
+# counters (CR 702.96a, 611.2c): Mox Ruby and Mox Pearl become 4/4s. Memnite is already a creature, so it is not affected and keeps
+# its 1/1. The overload is paid by Black Lotus (three blue), Island, Island#2 and Mox Ruby: six mana.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Memnite
+Rise and Shine
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rise and Shine.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Power = 4
+Bot1.Battlefield.Mox Ruby.Toughness = 4
+Bot1.Battlefield.Mox Pearl.Power = 4
+Bot1.Battlefield.Mox Pearl.Toughness = 4
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard.Count = 2
+Stack.Count = 0
