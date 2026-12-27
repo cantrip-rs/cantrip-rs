@@ -1,0 +1,70 @@
+# Kotori, Pilot Prodigy: "Vehicles you control have crew 2." Consulate Dreadnought (crew 6) takes a Grizzly Bears alone
+# (power 2) to crew with Kotori's ability. At Bot1's beginning of combat the now artifact-creature Dreadnought gains lifelink
+# and vigilance (CR 613.1f, 702.122a). Its printed crew 6 stays beside the crew 2: on turn 5 Kotori, the Bears and Nettle
+# Sentinel (power 6 together) crew it by that one. Bot2's Dreadnought gets no crew 2, so its Grizzly can't crew it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Kotori, Pilot Prodigy
+Consulate Dreadnought
+Grizzly Bears
+Nettle Sentinel
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Jet
+Mox Emerald
+Consulate Dreadnought
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kotori, Pilot Prodigy.Cast
+Bot1.Hand.Consulate Dreadnought.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Nettle Sentinel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Consulate Dreadnought.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+! Bot2.Battlefield.Consulate Dreadnought.Activate(Ability: Crew 2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Consulate Dreadnought.Activate(Ability: Crew 2)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Consulate Dreadnought.Keywords = Lifelink; Vigilance
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Battlefield.Kotori, Pilot Prodigy.Tapped = false
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Consulate Dreadnought.Types = Artifact
+Bot1.Battlefield.Consulate Dreadnought.Activate(Ability: Crew 6)
+Bot1.Choose(Grizzly Bears; Kotori, Pilot Prodigy; Nettle Sentinel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Consulate Dreadnought.Types = Artifact; Creature
+Bot1.Battlefield.Consulate Dreadnought.Keywords = (absent)
