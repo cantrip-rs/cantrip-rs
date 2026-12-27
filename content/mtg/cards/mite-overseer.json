@@ -1,0 +1,11 @@
+{
+  "name": "Mite Overseer",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Phyrexian Soldier",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "First strike\nDuring your turn, creature tokens you control get +1/+0 and have first strike.\n{3}{W/P}: Create a 1/1 colorless Phyrexian Mite artifact creature token with toxic 1 and \"This token can't block.\" (Players dealt combat damage by it also get a poison counter. {W/P} can be paid with either {W} or 2 life.)",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

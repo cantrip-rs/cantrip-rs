@@ -1,0 +1,33 @@
+# Mite Overseer ({3}{W}) with four untapped sources that make no white mana: Moxen of Ruby, Jet and Sapphire and an Island. Pearl stays
+# in hand, so there is no white source on the battlefield, and the cast is refused (Mana: short). Nothing is cast.
+
+[Bot1 Deck]
+Mite Overseer
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+! Bot1.Hand.Mite Overseer.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Mite Overseer = (absent)
+Bot1.Battlefield.Phyrexian Mite Token = (absent)
