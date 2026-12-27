@@ -1,0 +1,44 @@
+# Bilbo's Burglaring costs {4}{U}{U} (CR 601.2h, 601.2f): with five Islands Bot1 has five mana, one short, so the spell is refused and
+# stays in hand even though Bot2 has an artifact that is a legal target. Sol Ring and Llanowar Elves are left with Bot2.
+
+[Bot1 Deck]
+Island x5
+Bilbo's Burglaring
+Island x13
+
+[Bot2 Deck]
+Forest
+Sol Ring
+Llanowar Elves
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Bilbo's Burglaring.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Island
+Bot2.Battlefield = Forest; Forest; Sol Ring; Llanowar Elves
+Bot2.Life = 20
+Bot1.Life = 20

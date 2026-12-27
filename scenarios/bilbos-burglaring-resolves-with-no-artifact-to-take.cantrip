@@ -1,0 +1,47 @@
+# Bilbo's Burglaring's slot is "up to one" (CR 115.1d): with no artifact on Bot2's side, Bot1 casts it with no target chosen and it
+# resolves (CR 608.2b) without taking anything. Bot2 keeps its Llanowar Elves and its Forests.
+
+[Bot1 Deck]
+Island x6
+Bilbo's Burglaring
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bilbo's Burglaring.Cast()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Bilbo's Burglaring
+Bot1.Battlefield = Island; Island; Island; Island; Island; Island
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 20
+Bot1.Life = 20
