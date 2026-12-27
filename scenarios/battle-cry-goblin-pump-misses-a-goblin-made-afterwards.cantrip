@@ -1,0 +1,41 @@
+# Battle Cry Goblin (the 2021-07-23 ruling, CR 611.2c): the pump is activated before the attack, and the token pack tactics
+# makes afterwards gets neither +1/+0 nor haste. Craw Wurm's 6 power makes the total.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Battle Cry Goblin
+Craw Wurm
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Battle Cry Goblin.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Battle Cry Goblin.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battle Cry Goblin > Bot2; Craw Wurm > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battle Cry Goblin.Power = 3
+? Bot1.Battlefield.Goblin Token.Power = 1
+? Bot1.Battlefield.Goblin Token.Keywords = (absent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10

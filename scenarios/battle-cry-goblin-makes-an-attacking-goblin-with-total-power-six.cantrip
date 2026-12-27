@@ -1,0 +1,55 @@
+# Battle Cry Goblin's pack tactics (CR 207.2c, 508.4): attacking with total power 4 does nothing; with 6 it makes a 1/1
+# Goblin tapped and attacking. Then "{1}{R}: Goblins you control get +1/+0 and gain haste until end of turn": both Goblins,
+# the token too; Grizzly Bears is no Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Battle Cry Goblin
+Grizzly Bears
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Battle Cry Goblin.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears#1.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Battle Cry Goblin > Bot2; Grizzly Bears > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Battle Cry Goblin > Bot2; Grizzly Bears#1 > Bot2; Grizzly Bears#2 > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token.Tapped = true
+? Bot2.Life = 16
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Battle Cry Goblin.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token.Power = 2
+? Bot1.Battlefield.Battle Cry Goblin.Power = 3
+? Bot1.Battlefield.Goblin Token.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears#1.Power = 2
+? Combat.Attackers.Count = 4
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 7
