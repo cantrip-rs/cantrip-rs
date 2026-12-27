@@ -1,0 +1,31 @@
+# "Up to two": Bot1 chooses none though Bot2 controls Memnite, and no token is created.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 3; maximum 8
+
+[Bot1 Deck]
+Black Lotus x2
+Hate Mirage
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hate Mirage.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Hate Mirage; Black Lotus; Black Lotus
+
+[Expect]
+Bot1.Battlefield =

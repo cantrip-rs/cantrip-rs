@@ -1,0 +1,51 @@
+# Bot2 exiles Memnite in response: only Ornithopter is copied (the card's ruling). Cackling Counterpart then copies that token: the copy
+# has no haste and isn't exiled.
+
+[Variant]
+Bot2: hand 4; maximum 9
+Bot1: hand 5; maximum 10
+
+[Bot1 Deck]
+Black Lotus x3
+Hate Mirage
+Cackling Counterpart
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Swords to Plowshares
+Mox Pearl
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hate Mirage.Cast
+Bot1.Target(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Battlefield = Ornithopter
+Bot1.Hand.Cackling Counterpart.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Keywords = Flying; Haste
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Ornithopter
