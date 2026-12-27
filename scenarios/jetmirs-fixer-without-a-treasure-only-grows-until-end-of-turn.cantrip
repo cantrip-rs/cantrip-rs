@@ -1,0 +1,39 @@
+# Jetmir's Fixer: {R}{G} from a Black Lotus and a Mox while a Treasure stays on the battlefield. It gets +1/+1 until end
+# of turn and no counter; on the next turn it is a 2/2 again. {R}{R} doesn't pay its cost {R}{G}.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Strike It Rich
+Jetmir's Fixer
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Jetmir's Fixer.Cast(Mana: short)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jetmir's Fixer.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Jetmir's Fixer.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Jetmir's Fixer.Power = 3
+? Bot1.Battlefield.Jetmir's Fixer.Toughness = 3
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Jetmir's Fixer.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Jetmir's Fixer.Power = 2
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)

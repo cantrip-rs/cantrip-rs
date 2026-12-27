@@ -1,0 +1,8 @@
+{
+  "name": "Jetmir's Fixer",
+  "manaCost": "{R}{G}",
+  "type": "Creature — Cat Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}{G}: This creature gets +1/+1 until end of turn. If mana from a Treasure was spent to activate this ability, put a +1/+1 counter on this creature instead."
+}

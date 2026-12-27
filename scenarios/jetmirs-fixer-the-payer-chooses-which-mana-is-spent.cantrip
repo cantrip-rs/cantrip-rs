@@ -1,0 +1,47 @@
+# Jetmir's Fixer: Bot1 has {R}{R} from a Black Lotus, {R} from a Treasure and {G}{G} from two Mox Emeralds. The first
+# activation is paid without the Treasure's {R} (CR 601.2h by way of 602.2b): +1/+1 until end of turn. The second is
+# paid with it: a +1/+1 counter instead.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Black Lotus
+Strike It Rich
+Jetmir's Fixer
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jetmir's Fixer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Battlefield.Jetmir's Fixer.Activate(Spend: R NonTreasure, G)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jetmir's Fixer.Power = 3
+? Bot1.Battlefield.Jetmir's Fixer.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Jetmir's Fixer.Activate(Spend: R Treasure, G)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Jetmir's Fixer.Power = 4
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Jetmir's Fixer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Jetmir's Fixer.Power = 3
