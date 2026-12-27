@@ -1,0 +1,80 @@
+# Creeping Renaissance, flashback {5}{G}{G}: cast from hand on T3 with five mana and choose artifact (nothing to return, Grizzly Bears and
+# Lightning Bolt stay in the graveyard). On T5 Bot1 has six mana (refused as short). On T7 Mox Jet makes seven, and Bot1 chooses creature:
+# Grizzly Bears returns to hand, and the card is exiled instead of going to the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Forest
+Forest
+Grizzly Bears
+Lightning Bolt
+Creeping Renaissance
+Mox Sapphire
+Mountain
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Graveyard.Count = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Creeping Renaissance.Cast
+Bot1.Modes(artifact)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Creeping Renaissance.Cast(Ability: Flashback; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Creeping Renaissance.Cast(Ability: Flashback)
+Bot1.Modes(creature)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 1
+
+[Expect]
+Stack.Count = 0
+Exile = Creeping Renaissance
+Bot1.Graveyard = Lightning Bolt
+Bot1.Life = 20
+Bot2.Life = 20
