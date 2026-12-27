@@ -1,0 +1,64 @@
+# The Desert sacrificed is the one named Desert: the Quarry stays, tapped. The token of Tarmogoyf doesn't keep the ability that defines its
+# size: it is 4/4 with an instant and a land in the graveyards. Clone copies the token and is a black Zombie 4/4 too (the ruling).
+
+[Variant]
+Bot1: hand 13; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Lazotep Quarry
+Desert
+Entomb
+Clone
+Tarmogoyf
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Desert.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Tarmogoyf)
+[T3 Bot1.Main1]
+Bot1.Hand.Lazotep Quarry.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Lazotep Quarry.Activate(Ability: {X}{2}; X: 2; Sacrifice: Desert)
+Bot1.Target(Bot1.Graveyard.Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lazotep Quarry.Tapped = true
+? Bot1.Battlefield.Desert = (absent)
+? Bot1.Battlefield.Tarmogoyf.Power = 4
+? Bot1.Battlefield.Tarmogoyf.Toughness = 4
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Tarmogoyf#2.Token = (absent)
+Bot1.Battlefield.Tarmogoyf#2.Subtypes = Zombie
+Bot1.Battlefield.Tarmogoyf#2.Colors = Black
+Bot1.Battlefield.Tarmogoyf#2.Power = 4
+Bot1.Battlefield.Tarmogoyf#2.Toughness = 4

@@ -1,0 +1,49 @@
+# {X}{2}, {T}, sacrifice a Desert, the Quarry itself: Elvish Visionary (mana value 2, a green Elf Shaman 1/1) is exiled from the graveyard
+# and the token is a Zombie instead of an Elf Shaman, black instead of green and 4/4. It keeps "when this creature enters, draw a card".
+
+[Bot1 Deck]
+Gleemox x5
+Lazotep Quarry
+Entomb
+Elvish Visionary
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Lazotep Quarry.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elvish Visionary)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Lazotep Quarry.Activate(Ability: {X}{2}; X: 2)
+Bot1.Target(Bot1.Graveyard.Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Visionary.Token = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Elvish Visionary
+Bot1.Graveyard = Lazotep Quarry; Entomb
+Bot1.Hand.Count = 1
+Bot1.Mana =
+Bot1.Battlefield.Elvish Visionary.Types = Creature
+Bot1.Battlefield.Elvish Visionary.Subtypes = Zombie
+Bot1.Battlefield.Elvish Visionary.Colors = Black
+Bot1.Battlefield.Elvish Visionary.Power = 4
+Bot1.Battlefield.Elvish Visionary.Toughness = 4
