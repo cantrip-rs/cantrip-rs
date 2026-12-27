@@ -1,0 +1,50 @@
+# Rotten Reunion hand-cast by Bot1 on Turn 1 and by Bot2 on Turn 2, both with no target. On Turn 3 Bot1 flashes back its copy {1}{B}
+# at Bot2's copy in Bot2's graveyard (a battlefield Swamp is refused as a target). Both copies are exiled and Bot1 makes a second Zombie.
+
+[Bot1 Deck]
+Swamp
+Rotten Reunion
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Swamp
+Rotten Reunion
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rotten Reunion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Rotten Reunion.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Graveyard.Rotten Reunion.Cast(Bot1.Battlefield.Swamp; Ability: Flashback)
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Graveyard.Rotten Reunion.Cast(Bot2.Graveyard.Rotten Reunion; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Rotten Reunion; Rotten Reunion
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Count = 4
