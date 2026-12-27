@@ -1,0 +1,66 @@
+# Gorgon Flail, equipped to Bot1's Grizzly Bears for {2} on turn 3 (two Moxes, exactly), makes them 3/3 with deathtouch. The Bears
+# attack, Bot2's Ornithopter (0/2) blocks and dies, and Bot2 takes no damage (no trample): Bot2 stays at 20 with one card in the
+# graveyard. Turn 1 casts the Bears and the Flail with four Moxes' mana (2 and 2). Deathtouch is checked as a keyword (CR 702.2).
+# On turn 1, with one mana too few left, the equip is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Gorgon Flail
+Grizzly Bears
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Gorgon Flail.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gorgon Flail.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gorgon Flail.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Gorgon Flail.AttachedTo = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Deathtouch
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+? Bot2.Graveyard.Count = 1
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Battlefield.Gorgon Flail.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = Deathtouch
+Bot2.Life = 20
+Bot2.Graveyard.Count = 1
