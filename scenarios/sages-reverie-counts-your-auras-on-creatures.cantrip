@@ -1,0 +1,62 @@
+# Sage's Reverie draws and pumps by the number of Auras its controller has attached to creatures (the 2014-11-24 rulings):
+# Bot1 has Stoneskin on its own Memnite and Bot2 has its own Stoneskin on its Memnite, which counts for nobody but Bot2.
+# Bot1's Wild Growth on a Forest is on no creature, so it does not count.
+# Reverie on Bot1's Memnite makes two of Bot1's Auras on creatures: it draws 2 and the Memnite gets +2/+2 more.
+
+[Bot1 Deck]
+Sage's Reverie
+Stoneskin
+Memnite
+Black Lotus
+Black Lotus
+Mox Pearl
+Forest
+Wild Growth
+Island x20
+
+[Bot2 Deck]
+Stoneskin
+Memnite
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stoneskin.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Stoneskin.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sage's Reverie.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+# Hand: the two cards Reverie drew.
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 13
