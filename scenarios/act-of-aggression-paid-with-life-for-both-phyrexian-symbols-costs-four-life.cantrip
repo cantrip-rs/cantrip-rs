@@ -1,0 +1,58 @@
+# Act of Aggression's {R/P}{R/P} are each paid with 2 life (CR 107.4f, 119.4): Bot1 announces both symbols for life with
+# Modes(1; 2) and pays the {3} with the three mana sources it has (Mox Ruby, Mox Emerald, a Mountain). Bot1 goes 20 to 16, takes
+# Bot2's tapped Llanowar Elves, and the Elves attacks Bot2 for 1 with the haste Act of Aggression gives it (CR 302.6, 702.10).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mountain
+Mountain
+Act of Aggression
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Act of Aggression.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Modes(1; 2)
+? Bot1.Life = 16
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Act of Aggression
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 19
+Bot1.Life = 16
