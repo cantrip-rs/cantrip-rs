@@ -1,0 +1,28 @@
+# Pirate's Prize ({3}{U}, sorcery): "Draw two cards. Create a Treasure token." Black Lotus and an Island pay for it; Bot1 draws
+# exactly two more cards and makes one untapped Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Pirate's Prize
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pirate's Prize.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Pirate's Prize; Black Lotus
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Count = 2
+Bot1.Hand.Count = 7
