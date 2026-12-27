@@ -1,0 +1,33 @@
+# Dress Down takes away the ability that defines its power, and the star is worth 0 (CR 208.5). The toughness 5 is
+# printed.
+
+[Bot1 Deck]
+Black Lotus
+Vile Aggregate
+Black Lotus
+Dress Down
+Memnite
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vile Aggregate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vile Aggregate.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vile Aggregate.Power = 0
+Bot1.Battlefield.Vile Aggregate.Toughness = 5
