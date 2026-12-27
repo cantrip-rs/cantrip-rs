@@ -1,0 +1,78 @@
+# Altaïr attacks: of the graveyards, Bot1's Grizzly Bears (no Assassin) and Bot2's Royal Assassin (not Bot1's) are refused, and Bot1's
+# Royal Assassin is exiled with a memory counter. A tapped and attacking token that is a copy of it is created, and exiled at end of
+# combat. On turn 5 there is no target, and the card in exile is copied again; the Grizzly Bears card, which Tormod's Crypt exiled
+# without a memory counter, is not.
+
+[Variant]
+Bot1: hand 10; maximum 40
+
+[Bot1 Deck]
+Gleemox x6
+Altaïr Ibn-La'Ahad
+Entomb x2
+Tormod's Crypt
+Island x6
+Royal Assassin
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Entomb
+Island x5
+Island x6
+Royal Assassin
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Altaïr Ibn-La'Ahad.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Royal Assassin)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Royal Assassin)
+[T3 Bot1.Main1]
+Bot1.Attack(Altaïr Ibn-La'Ahad > Bot2)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot2.Graveyard.Royal Assassin)
+Bot1.Target(Bot1.Graveyard.Royal Assassin)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Altaïr Ibn-La'Ahad > Bot2; Royal Assassin > Bot2
+? Bot1.Battlefield.Royal Assassin.Token = true
+? Bot1.Battlefield.Royal Assassin.Tapped = true
+? Bot1.Exile.Royal Assassin.Counters.Memory = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Royal Assassin = (absent)
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard =
+[T5 Bot1.Main1]
+Bot1.Attack(Altaïr Ibn-La'Ahad > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Altaïr Ibn-La'Ahad > Bot2; Royal Assassin > Bot2
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Altaïr Ibn-La'Ahad.Keywords = FirstStrike
+Bot1.Battlefield.Royal Assassin = (absent)

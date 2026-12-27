@@ -1,0 +1,74 @@
+# The Animus exiled Isamaru with a memory counter, and Altaïr's attack exiles Royal Assassin: a token of each is created, and the
+# controller chooses for each of them what it attacks (the ruling): Isamaru's token attacks Liliana of the Veil, Royal Assassin's Bot2.
+
+[Variant]
+Bot1: hand 16; maximum 40
+
+[Bot1 Deck]
+Gleemox x12
+Altaïr Ibn-La'Ahad
+Entomb x2
+The Animus
+Island x6
+Royal Assassin
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Liliana of the Veil
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Altaïr Ibn-La'Ahad.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.The Animus.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Isamaru, Hound of Konda)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Royal Assassin)
+[T1 Bot1.End]
+Bot1.Target(Bot1.Graveyard.Isamaru, Hound of Konda)
+[T2 Bot2.Main1]
+? Bot1.Exile.Isamaru, Hound of Konda.Counters.Memory = 1
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Altaïr Ibn-La'Ahad > Bot2)
+Bot1.Target(Bot1.Graveyard.Royal Assassin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Liliana of the Veil)
+Bot1.Target(Bot2)
+? Combat.Attackers = Altaïr Ibn-La'Ahad > Bot2; Isamaru, Hound of Konda > Liliana of the Veil; Royal Assassin > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1
+Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot1.Battlefield.Royal Assassin = (absent)

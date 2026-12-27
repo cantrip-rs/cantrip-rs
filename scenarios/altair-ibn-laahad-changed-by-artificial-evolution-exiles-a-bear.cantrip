@@ -1,0 +1,55 @@
+# "Assassin" in Altaïr's attack trigger is a word Artificial Evolution changes (CR 612.1): made Bear, it refuses Royal Assassin and
+# exiles Grizzly Bears, which is copied.
+
+[Variant]
+Bot1: hand 11; maximum 40
+
+[Bot1 Deck]
+Gleemox x7
+Altaïr Ibn-La'Ahad
+Entomb x2
+Artificial Evolution
+Island x6
+Royal Assassin
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Altaïr Ibn-La'Ahad.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Royal Assassin)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Altaïr Ibn-La'Ahad)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Altaïr Ibn-La'Ahad > Bot2)
+! Bot1.Target(Bot1.Graveyard.Royal Assassin)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Altaïr Ibn-La'Ahad > Bot2; Grizzly Bears > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
