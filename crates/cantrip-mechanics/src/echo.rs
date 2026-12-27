@@ -13,8 +13,7 @@
 //! (CR 603.4): the last time the permanent entered the battlefield or changed hands to its controller, against the last
 //! upkeep that controller's began before this one. A permanent that came under your control during that upkeep or after it
 //! counts, one that came under it before it does not, so a permanent that has been kept through one upkeep is not asked again.
-//! The trigger is checked again as it resolves (CR 603.4): the permanent must still
-//! be the same one, under the same controller.
+//! As the ability resolves that is still so (CR 603.4), whatever has become of the permanent; see `resolve`.
 
 use cantrip_api::*;
 
@@ -71,26 +70,30 @@ fn your_upkeep(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> 
     }
 }
 
-/// The ability's resolution (CR 702.30a), for a card that does nothing more with it: `pay_or_sacrifice`, its answer unused.
+/// The ability's resolution (CR 702.30a): its controller may pay `cost`, and sacrifices the permanent if they don't (CR 118.12a).
+/// What the ability checks again as it resolves (CR 603.4) is that the permanent came under their control since their last upkeep,
+/// which nothing since can undo: they may still pay when another player has taken it or it has left the battlefield, and
+/// then not paying does nothing (CR 701.21a). `question` is what the payer is asked. A cost paid, {0} by saying so (CR 118.5), is told
+/// (`Event::EchoPaid`), for `THIS_ECHO_COST_IS_PAID`.
 pub fn resolve(g: &mut dyn Game, item: &StackItem, cost: Cost, question: &'static Question) -> Result<(), Suspend> {
-    pay_or_sacrifice(g, item, cost, question).map(drop)
-}
-
-/// The ability's resolution (CR 702.30a): its controller pays `cost`, or sacrifices the permanent. Nothing happens if it is
-/// no longer on the battlefield as the same object under that controller (CR 603.4, 400.7). `question` is what the payer is
-/// asked. Returns whether the echo cost was paid (a cost of {0} is paid only by saying so, CR 118.5), which "when this creature's
-/// echo cost is paid" asks (Shah of Naar Isle).
-pub fn pay_or_sacrifice(g: &mut dyn Game, item: &StackItem, cost: Cost, question: &'static Question) -> Result<bool, Suspend> {
     let this = item.object;
-    if !g.is_on_battlefield(this) || g.obj(this).became.is_some() || g.controller(this) != item.controller {
-        return Ok(false);
-    }
-    let paid = g.may_pay(g.item_asker(item, item.controller), this, cost, question)?;
-    if !paid {
+    if g.may_pay(g.item_asker(item, item.controller), this, cost, question)? {
+        g.echo_paid(this, item.controller);
+    } else {
         g.sacrifice(item.controller, &[this]);
     }
-    Ok(paid)
+    Ok(())
 }
+
+fn this_echo_cost_is_paid(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::EchoPaid { permanent, .. } if *permanent == source => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// "When this creature's echo cost is paid" (CR 603.2, 702.30a): whoever paid it. Shah of Naar Isle prints it.
+pub const THIS_ECHO_COST_IS_PAID: Trigger = when(EventMask::ECHO_PAID, this_echo_cost_is_paid);
 
 /// The triggered ability of echo, its effect `pay` being the card's `resolve` with its cost. Use `echo!`.
 pub const fn ability(pay: Effect, text: &'static str) -> AbilityDef {

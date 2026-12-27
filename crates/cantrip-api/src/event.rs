@@ -519,6 +519,9 @@ pub enum Event {
     /// before the permanent is sacrificed. For "whenever this creature's cumulative upkeep is paid" and "when a player doesn't
     /// pay this enchantment's cumulative upkeep".
     CumulativeUpkeep { permanent: ObjectId, player: PlayerId, paid: bool },
+    /// `player`, the controller of an echo ability of `permanent`, paid its echo cost as that ability resolved (CR 702.30a), {0}
+    /// included (CR 118.5), whoever controls the permanent by then and wherever it is. For "when this creature's echo cost is paid".
+    EchoPaid { permanent: ObjectId, player: PlayerId },
     /// A permanent transformed (CR 701.27a): its other face is up now.
     Transformed { object: ObjectId },
     /// A permanent converted (CR 701.28a): its other face is up now. What "transforms into" a face triggers on it too (CR
@@ -994,6 +997,7 @@ impl Event {
             | Event::Discovered { player, .. }
             | Event::Clashed { player, .. }
             | Event::CumulativeUpkeep { player, .. }
+            | Event::EchoPaid { player, .. }
             | Event::Proliferated { player }
             | Event::Bent { player, .. }
             | Event::Foraged { player, .. }
@@ -1095,7 +1099,7 @@ impl Event {
             Event::SpentOnX { on, .. } => on == object,
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,
             Event::Fought { creature, other } => creature == object || other == object,
-            Event::CumulativeUpkeep { permanent, .. } => permanent == object,
+            Event::CumulativeUpkeep { permanent, .. } | Event::EchoPaid { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
             Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
@@ -1246,6 +1250,8 @@ impl EventMask {
     pub const PLAYER_COUNTERS: EventMask = EventMask(1 << 82);
     /// A cumulative upkeep cost was paid, or was not (CR 702.24a).
     pub const CUMULATIVE_UPKEEP: EventMask = EventMask(1 << 92);
+    /// An echo cost was paid (CR 702.30a).
+    pub const ECHO_PAID: EventMask = EventMask(1 << 98);
     /// A card a player would have drawn and didn't (`Event::WouldHaveDrawn`): recorded only, for the history.
     pub const WOULD_HAVE_DRAWN: EventMask = EventMask(1 << 93);
     /// A creature fought (CR 701.14a).
@@ -1362,6 +1368,7 @@ impl EventMask {
             Event::CountersPut { .. } | Event::CountersRemoved { .. } => EventMask::COUNTERS,
             Event::PlayerCountersPut { .. } => EventMask::PLAYER_COUNTERS,
             Event::CumulativeUpkeep { .. } => EventMask::CUMULATIVE_UPKEEP,
+            Event::EchoPaid { .. } => EventMask::ECHO_PAID,
             Event::Transformed { .. } => EventMask::TRANSFORMED,
             Event::Converted { .. } => EventMask::CONVERTED,
             Event::Mutated { .. } => EventMask::MUTATED,

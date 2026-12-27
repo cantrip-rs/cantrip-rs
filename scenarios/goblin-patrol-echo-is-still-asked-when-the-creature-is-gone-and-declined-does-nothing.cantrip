@@ -1,6 +1,6 @@
 # Goblin Patrol: "Echo {R}" (CR 702.30a). The echo ability triggers at Bot1's upkeep on turn 3 and is on the stack when Bot2
-# kills Goblin Patrol with Lightning Bolt. The ability resolves with nothing to sacrifice and nothing to pay for: Bot1 is not
-# asked for {R} (CR 603.4, 400.7), and the Mox Ruby that could have paid is untouched.
+# kills Goblin Patrol with Lightning Bolt. The ability still resolves (CR 113.7a, 603.4) and Bot1 may still pay {R} (CR 118.12a);
+# Bot1 declines, there is nothing to sacrifice (CR 701.21a), and the Mox Ruby that could have paid is untouched.
 
 [Bot1 Deck]
 Goblin Patrol
@@ -31,7 +31,7 @@ Bot1.Pass
 ? Stack.Count = 1
 Bot1.Pass
 Bot2.Pass
-! Bot1.Decline
+Bot1.Decline
 [T3 Bot1.Main1]
 
 [Expect]

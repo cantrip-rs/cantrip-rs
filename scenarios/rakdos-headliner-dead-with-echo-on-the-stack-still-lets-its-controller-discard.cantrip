@@ -1,0 +1,44 @@
+# "Sacrifice it unless you pay [cost]" is "you may pay [cost]. If you don't, sacrifice it" (CR 118.12a), and what echo asks as it resolves is whether the
+# creature came under your control since your last upkeep (CR 603.4, 702.30a), which it did. So when Bot2's Lightning Bolt kills Rakdos Headliner with echo on
+# the stack, Bot1 may still discard a card to it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Rakdos Headliner
+Fiery Temper
+Mountain x16
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rakdos Headliner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rakdos Headliner)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Choose(Mountain)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Mountain; Rakdos Headliner
+Bot1.Hand.Count = 3

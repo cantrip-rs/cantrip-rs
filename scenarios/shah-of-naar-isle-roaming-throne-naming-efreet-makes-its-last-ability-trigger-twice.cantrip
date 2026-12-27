@@ -1,0 +1,59 @@
+# "When this creature's echo cost is paid" is a triggered ability Shah of Naar Isle has, not one its echo ability creates (CR 603.2, 603.12), so a Roaming
+# Throne that named Efreet makes it trigger an additional time (CR 603.2d), as it does echo. At Bot1's turn 3 upkeep two echo abilities trigger. The cost of
+# {0} is paid for the first: two abilities go above the second echo ability, and Bot2 draws three for each (7 + 1 - the Island played + 6 = 13). The second is
+# declined: the Shah is sacrificed and nobody draws.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mox Jet
+Mountain
+Shah of Naar Isle
+Roaming Throne
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shah of Naar Isle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Roaming Throne.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Efreet)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Upkeep]
+Bot1.Triggers(Shah of Naar Isle; Shah of Naar Isle)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Triggers(Shah of Naar Isle; Shah of Naar Isle)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot2.Number(3)
+Bot1.Pass
+Bot2.Pass
+Bot2.Number(3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Shah of Naar Isle; Black Lotus; Black Lotus
+Bot2.Hand.Count = 13

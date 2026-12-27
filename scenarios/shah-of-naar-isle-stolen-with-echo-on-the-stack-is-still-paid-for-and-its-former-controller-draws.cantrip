@@ -1,0 +1,61 @@
+# Bot2 takes Shah of Naar Isle with Ray of Command while its echo ability is on the stack. The Shah did come under Bot1's control since their last upkeep, so the
+# ability still resolves (CR 603.4, 702.30a), and Bot1, who controls it (CR 603.3a), may pay {0} (CR 118.5, 118.12a). The last ability triggers under the
+# control of Bot2, who controls the Shah as the cost is paid, so "each opponent" is Bot1, who draws three (7 - 5 = 2, then 5). Bot2 draws nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Shah of Naar Isle
+Mountain x15
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Ray of Command
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shah of Naar Isle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Shah of Naar Isle)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Shah of Naar Isle.Power = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(3)
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 3
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Shah of Naar Isle.Power = 6

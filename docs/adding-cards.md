@@ -138,6 +138,7 @@ abilities: &[
   "Whenever this creature's cumulative upkeep is paid" and "when a player doesn't pay" it
   (`cumulative_upkeep::A_PLAYER_DOESNT_PAY_THIS`) listen to `EventMask::CUMULATIVE_UPKEEP`: the keyword's resolution records `Event::CumulativeUpkeep { permanent, player, paid }` once, before the permanent of a cost not paid is
   sacrificed (CR 702.24a).
+  "When this creature's echo cost is paid" is `echo::THIS_ECHO_COST_IS_PAID`, on `EventMask::ECHO_PAID` (CR 702.30a).
   "Whenever ... activate(s) an ability" listens to `EventMask::ABILITY_ACTIVATED` and reads the event with
   `triggers::activation` (the object, the activating player, the `ActivatedDef`: `is_loyalty_ability()`,
   `is_mana_ability()`, `from`); only abilities that use the stack are activations a trigger sees - a mana ability's is
