@@ -1,0 +1,8 @@
+{
+  "name": "Clown Car",
+  "manaCost": "{X}",
+  "type": "Artifact — Vehicle",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this Vehicle enters, roll X six-sided dice. For each odd result, create a 1/1 white Clown Robot artifact creature token. For each even result, put a +1/+1 counter on this Vehicle.\nCrew 2"
+}

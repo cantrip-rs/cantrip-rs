@@ -1,0 +1,44 @@
+# Clown Car's three dice show 1, 4 and 1. Monitor Monitor's one {1} rerolls any number of them (the ruling of 2022-10-07): Bot1 rerolls
+# both that show 1 and keeps the 4. They come up 2 and 6, so all three are even: three +1/+1 counters, no Robot.
+
+[Bot1 Deck]
+Black Lotus x3
+Monitor Monitor
+Clown Car
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 4; 1; 2; 6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Monitor Monitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clown Car.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Number(2)
+Bot1.Number(0)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+
+[Expect]
+Bot1.DiceRolled = d6: 2; d6: 4; d6: 6
+Bot1.Battlefield.Clown Car.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Clown Robot Token = (absent)
+Bot1.Battlefield.Mox Sapphire.Tapped = true

@@ -1,0 +1,46 @@
+# Two Night Shifts of the Living Dead. The first Clown Car's 1 is made 0, an even result: a +1/+1 counter and no Robot. On turn 3 the
+# second Car's 6 is made 7, an odd one: a Robot and no counter (CR 706.2, the ruling of 2022-10-07 on 0 and 7).
+
+[Bot1 Deck]
+Black Lotus x3
+Swamp
+Night Shift of the Living Dead x2
+Clown Car x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 6
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Hand.Clown Car.Cast(X: 1)
+Bot1.Modes(to make it 0)
+Bot1.Modes(Keep the result 0)
+[Bot1.Main2]
+? Bot1.DiceRolled = d6: 0 (natural 1)
+? Bot1.Battlefield.Clown Car.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Clown Robot Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Clown Car.Cast(X: 1)
+Bot1.Modes(to make it 7)
+Bot1.Modes(Keep the result 7)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d6: 7 (natural 6); d6: 0 (natural 1)
+Bot1.Battlefield.Clown Car#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Clown Car#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Clown Robot Token.Power = 1

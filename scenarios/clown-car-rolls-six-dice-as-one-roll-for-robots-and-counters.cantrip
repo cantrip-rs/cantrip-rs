@@ -1,0 +1,49 @@
+# Clown Car with X 6 rolls six dice as one roll (CR 706.1): 1, 3 and 5 make three 1/1 white Clown Robots, 2, 4 and 6 put three +1/+1
+# counters on the Car. Vexing Puzzlebox, "whenever you roll one or more dice", triggers once, for all six: 21 charge counters.
+# Two Robots crew it (CR 702.122a), a 4/4.
+
+[Bot1 Deck]
+Black Lotus x3
+Vexing Puzzlebox
+Clown Car
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 2; 3; 4; 5; 6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vexing Puzzlebox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Clown Car.Cast(X: 6)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.DiceRolled = d6: 1; d6: 2; d6: 3; d6: 4; d6: 5; d6: 6
+? Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Clown Car.Activate(Ability: Crew 2)
+Bot1.Choose(Bot1.Battlefield.Clown Robot Token#1; Bot1.Battlefield.Clown Robot Token#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 21
+Bot1.Battlefield.Clown Car.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Clown Car.Types = Artifact; Creature
+Bot1.Battlefield.Clown Car.Power = 4
+Bot1.Battlefield.Clown Car.Toughness = 4
+Bot1.Battlefield.Clown Robot Token#3.Types = Artifact; Creature
+Bot1.Battlefield.Clown Robot Token#3.Colors = White
+Bot1.Battlefield.Clown Robot Token#3.Power = 1
+Bot1.Battlefield.Clown Robot Token#4 = (absent)
