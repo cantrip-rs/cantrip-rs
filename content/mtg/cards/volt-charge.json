@@ -1,0 +1,6 @@
+{
+  "name": "Volt Charge",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Volt Charge deals 3 damage to any target. Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}
