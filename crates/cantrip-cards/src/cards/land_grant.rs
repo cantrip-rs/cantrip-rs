@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, reveal_cost, select};
+use cantrip_mechanics::{library, select};
 use cantrip_oracle as oracle;
 
 /// "If you have no land cards in hand" (CR 118.9): asked as the spell is cast, of every card in its caster's hand.
@@ -16,6 +16,6 @@ fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     spell: spell(&[], search),
-    ways: &[way(reveal_cost::REVEAL_YOUR_HAND, ZoneKind::Hand, "Reveal your hand").condition(no_land_cards_in_hand)],
+    ways: &[way(REVEAL_HAND, ZoneKind::Hand, "Reveal your hand").condition(no_land_cards_in_hand)],
     ..oracle::LAND_GRANT
 };

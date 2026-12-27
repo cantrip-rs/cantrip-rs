@@ -4,7 +4,7 @@
 //! hand") as an optional cost. "Reveal X red cards from your hand" (Martyr of Ashes and the other Coldsnap Martyrs) shows as many as
 //! the X announced. Beholding (`behold`) also takes a permanent, which this never does.
 
-use cantrip_api::pay::{chosen, Act, Does, PayPart, PayParts, PayRule, Take, What, Zones};
+use cantrip_api::pay::{chosen, Act, Does, PayPart, PayParts, PayRule, Take, Zones};
 use cantrip_api::*;
 use crate::select;
 
@@ -51,25 +51,3 @@ pub const fn reveal_cards_together(n: u32, rule: &'static select::Part) -> Cost 
     let part = PayPart { together: Some(rule), called: "cards", ..PayPart::new(&REVEAL_FROM_HAND, n) };
     Cost { parts: PayParts::of(part), ..Cost::NONE }
 }
-
-/// Reveals every card of the payer's hand, the spell being cast apart (CR 601.2a), with nothing asked; paid with an empty hand, and
-/// with a hand that is already revealed. The cards stay in the hand (CR 701.20b) and are the part's receipt.
-static REVEAL_HAND: PayRule = PayRule {
-    does: Does { what: What::All, ..Does::new(Act::Nothing, Zones::HAND, Zones::NONE) },
-    takes: |q, p| {
-        let from = p.hand(q);
-        let rule = Selection::new(Count::Exactly(from.len() as u32));
-        Take { from, rule, slots: Vec::new() }
-    },
-    pay: |g, p, chosen| {
-        g.reveal(p.payer(), chosen);
-        Ok(Some(chosen.to_vec()))
-    },
-    words: |_, _| "Reveal your hand".into(),
-    told: Some((CostPaymentKind::Reveal, Purpose::Reveal)),
-    ..PayRule::NOTHING
-};
-
-/// "Reveal your hand" as a cost (CR 118.3, 701.20a). Land Grant prints it as an alternative cost, Sasaya, Orochi Ascendant as an
-/// activation cost.
-pub const REVEAL_YOUR_HAND: Cost = Cost { parts: PayParts::of(PayPart::new(&REVEAL_HAND, 1)), ..Cost::NONE };
