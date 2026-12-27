@@ -1,0 +1,44 @@
+# Disruptive Pitmage's counter is "unless its controller pays {1}" (CR 118.12). Bot2 has one Mountain, which pays the Bolt's {R},
+# so it has no {1} left: it cannot pay, the PayCost is refused, and it declines. The Bolt is countered and Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Disruptive Pitmage
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Disruptive Pitmage.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Disruptive Pitmage.Activate(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost
+Bot2.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Disruptive Pitmage.Tapped = true
