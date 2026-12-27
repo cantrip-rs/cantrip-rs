@@ -1,0 +1,82 @@
+# Vihaan, Goldwaker {R}{W}{B} 3/3: at the beginning of combat Bot1's Treasure becomes a 3/3 Construct Assassin artifact
+# creature and stays a Treasure. As an Assassin it is an outlaw (CR 700.12) with vigilance and haste, like the Rogue Ali
+# Baba; Vihaan and Memnite have neither. It attacks untapped, is still sacrificed for mana, and Bot2's Treasure stays
+# asleep. A Treasure created after that isn't changed (CR 611.2c). {R}{B}{U} doesn't cast Vihaan.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Vihaan, Goldwaker
+Ali Baba
+Strike It Rich
+Mox Ruby
+Strike It Rich
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Strike It Rich
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Vihaan, Goldwaker.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vihaan, Goldwaker.Cast(Spend: R, W, B)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Strike It Rich.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Strike It Rich#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Ali Baba.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ali Baba.Keywords = Haste; Vigilance
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Vihaan, Goldwaker.Keywords = (absent)
+? Bot1.Battlefield.Treasure Token.Types = Artifact
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Treasure Token.Types = Artifact; Creature
+? Bot1.Battlefield.Treasure Token.Subtypes = Assassin; Construct; Treasure
+? Bot1.Battlefield.Treasure Token.Power = 3
+? Bot1.Battlefield.Treasure Token.Toughness = 3
+? Bot1.Battlefield.Treasure Token.Keywords = Haste; Vigilance
+? Bot2.Battlefield.Treasure Token.Types = Artifact
+Bot1.Attack(Treasure Token)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
