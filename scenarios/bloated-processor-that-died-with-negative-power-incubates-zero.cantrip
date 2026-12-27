@@ -1,0 +1,29 @@
+# Bloated Processor incubates X, its power as it last was on the battlefield. Grasp of Darkness makes the 3/2 a -1/-2,
+# and it dies: X is 0 (CR 107.1b), so Bot1 creates an Incubator with no counter.
+
+[Bot1 Deck]
+Black Lotus
+Bloated Processor
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Grasp of Darkness
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloated Processor.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Grasp of Darkness.Cast(Bot1.Battlefield.Bloated Processor)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Bloated Processor; Black Lotus
+Bot1.Battlefield = Incubator Token
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = (absent)

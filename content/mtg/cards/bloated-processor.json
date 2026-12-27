@@ -1,0 +1,8 @@
+{
+  "name": "Bloated Processor",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Phyrexian",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Sacrifice another Phyrexian: Put a +1/+1 counter on this creature.\nWhen this creature dies, incubate X, where X is its power. (Create an Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)"
+}
