@@ -1,0 +1,59 @@
+# Bot2 takes Accursed Witch with Act of Treason and sacrifices it: "under your control" and "target opponent" are
+# Bot2's (CR 109.5), so Bot2 controls the Curse and it is attached to Bot1, who owns the card. While Bot2 controls
+# the Witch Bot1 is the opponent who pays less.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Accursed Witch
+Lightning Strike
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Carrion Feeder
+Act of Treason
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Accursed Witch.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Accursed Witch)
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2.Battlefield.Accursed Witch)
+Bot2.Battlefield.Carrion Feeder.Activate
+Bot2.Choose(Accursed Witch)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Infectious Curse.AttachedTo = Bot1
+? Bot1.Battlefield = Mox Jet; Mox Ruby
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 21
