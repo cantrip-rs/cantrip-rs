@@ -1,0 +1,8 @@
+{
+  "name": "Giant Harbinger",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Giant Shaman",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may search your library for a Giant card, reveal it, then shuffle and put that card on top."
+}
