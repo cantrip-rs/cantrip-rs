@@ -1,0 +1,6 @@
+{
+  "name": "Countervailing Winds",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller pays {1} for each card in your graveyard.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

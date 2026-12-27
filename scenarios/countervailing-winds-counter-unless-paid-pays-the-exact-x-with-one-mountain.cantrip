@@ -1,0 +1,51 @@
+# Countervailing Winds counters Bot2's Memnite unless Bot2 pays {1} for each card in Bot1's graveyard. That is one card (Flame Blitz), and Bot2 pays
+# it with the Mountain it played on turn 2, so the Memnite resolves and is a 1/1. A version that asks for one more mana cannot be paid.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Flame Blitz
+Countervailing Winds
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Flame Blitz.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Countervailing Winds.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard =
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Graveyard = Countervailing Winds; Flame Blitz
