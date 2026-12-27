@@ -1,0 +1,6 @@
+{
+  "name": "Frenzied Fugue",
+  "manaCost": "{3}{R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant permanent\nWhen this Aura enters and at the beginning of your upkeep, gain control of enchanted permanent until end of turn. Untap that permanent. It gains haste until end of turn."
+}

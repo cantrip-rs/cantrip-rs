@@ -1,0 +1,58 @@
+# Frenzied Fugue can enchant any permanent, here Bot2's tapped Island, and Bot1 has its mana. {3}{R} needs red: four
+# blue mana can't pay it. At Bot1's next upkeep Bot2 destroys the Aura with the ability on the stack: the Island it last
+# enchanted (CR 608.2h) still changes control.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Frenzied Fugue
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Pearl
+Disenchant
+Mox Jet
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Frenzied Fugue.Cast(Bot2.Battlefield.Island; Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Frenzied Fugue.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}{U}{U}{U}{U}
+[T5 Bot1.Upkeep]
+? Bot2.Battlefield.Island.Tapped = false
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Frenzied Fugue)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Frenzied Fugue; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Island.Tapped = false
