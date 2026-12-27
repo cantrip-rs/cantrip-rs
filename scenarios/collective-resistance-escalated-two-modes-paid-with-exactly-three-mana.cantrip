@@ -1,0 +1,38 @@
+# Collective Resistance with modes 1 and 3 costs {1}{G} plus escalate {G}: three mana. Black Lotus (Color: Green) pays exactly that. Mode
+# 1 destroys Bot2's Memnite; mode 3 gives Bot1's Ornithopter hexproof and indestructible until end of turn.
+
+[Bot1 Deck]
+Collective Resistance
+Black Lotus
+Ornithopter
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Collective Resistance.Cast
+Bot1.Modes(1; 3)
+Bot1.Target(Memnite)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof; Indestructible
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Graveyard = Collective Resistance; Black Lotus
