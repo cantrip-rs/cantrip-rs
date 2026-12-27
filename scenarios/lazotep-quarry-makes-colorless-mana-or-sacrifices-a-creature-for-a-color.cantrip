@@ -1,0 +1,42 @@
+# {T}: {C} on turn 1. On turn 3 {T} and sacrificing Memnite, the only creature, makes blue mana, which pays for Fugitive Wizard. On turn 5
+# the Wizard has been sacrificed the same way; on turn 7 Bot1 controls no creature and only {C} is left to make.
+
+[Bot1 Deck]
+Lazotep Quarry
+Memnite
+Fugitive Wizard
+Lightning Bolt
+Island x3
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Lazotep Quarry.Play
+Bot1.Battlefield.Lazotep Quarry.Activate(Ability: {T}: Add)
+? Bot1.Mana = {C}
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lazotep Quarry.Activate(Ability: Sacrifice a creature; Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Graveyard = Memnite
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lazotep Quarry.Activate(Ability: Sacrifice a creature; Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Lazotep Quarry.Activate(Ability: Sacrifice a creature; Color: Blue)
+Bot1.Battlefield.Lazotep Quarry.Activate(Ability: {T}: Add)
+
+[Expect]
+Bot1.Mana = {C}
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Fugitive Wizard; Memnite

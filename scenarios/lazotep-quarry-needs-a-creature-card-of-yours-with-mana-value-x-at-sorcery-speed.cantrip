@@ -1,0 +1,92 @@
+# With X 2 Bot1 may take Elvish Visionary or Walking Corpse. Refused: Memnite (mana value 0), Hill Giant (4), Counterspell (2, but no
+# creature card) and Bot2's Grizzly Bears (2, in Bot2's graveyard). On Bot2's turn the ability can't be activated at all.
+
+[Variant]
+Bot1: hand 17; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Lazotep Quarry
+Entomb x5
+Lightning Bolt
+Elvish Visionary
+Walking Corpse
+Memnite
+Hill Giant
+Counterspell
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Lazotep Quarry.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Elvish Visionary)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Counterspell)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Lazotep Quarry.Activate(Ability: {X}{2}; X: 2)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Lazotep Quarry.Activate(Ability: {X}{2}; X: 2)
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+! Bot1.Target(Bot1.Graveyard.Counterspell)
+! Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Walking Corpse
+Bot1.Battlefield.Walking Corpse.Token = true
+Bot1.Graveyard.Count = 11

@@ -1,0 +1,5 @@
+{
+  "name": "Lazotep Quarry",
+  "type": "Land — Desert",
+  "oracleText": "{T}: Add {C}.\n{T}, Sacrifice a creature: Add one mana of any color.\n{X}{2}, {T}, Sacrifice a Desert: Exile target creature card with mana value X from your graveyard. Create a token that's a copy of it, except it's a 4/4 black Zombie. Activate only as a sorcery."
+}
