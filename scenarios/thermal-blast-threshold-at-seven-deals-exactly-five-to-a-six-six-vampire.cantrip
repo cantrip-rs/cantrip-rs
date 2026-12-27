@@ -1,0 +1,54 @@
+# Thermal Blast at exactly seven cards in Bot1's graveyard deals 5 damage (CR 120.3, 608.2c), not 6. Bot1's Treacherous Vampire is 4/4
+# and gets +2/+2 with threshold, so at resolution it is a 6/6 that survives 5 damage with Damage = 5.
+# Bot1 casts five Lotuses and sacrifices two on turn 1 to cast the Vampire, then the turn-3 and turn-5 Lotuses; on turn 5 it sacrifices
+# five more for red mana: graveyard 2 + 5 = 7 when Thermal Blast is cast, and Thermal Blast goes to the graveyard afterwards (eighth card).
+[Bot1 Deck]
+Treacherous Vampire
+Thermal Blast
+Black Lotus x7
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Treacherous Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Treacherous Vampire.Toughness = 6
+Bot1.Hand.Thermal Blast.Cast(Bot1.Battlefield.Treacherous Vampire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Treacherous Vampire.Damage = 5
+Bot1.Graveyard.Count = 8
+Bot1.Life = 20
