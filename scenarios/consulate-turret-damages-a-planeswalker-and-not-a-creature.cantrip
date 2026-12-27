@@ -1,0 +1,55 @@
+# Consulate Turret: "This artifact deals 2 damage to target player or planeswalker." (CR 115.1, 120.3c). With three counters on turn 7, the
+# ability may not target Bot2's Ornithopter, a creature, but may target Gideon of the Trials: three loyalty counters become one.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Consulate Turret
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Gideon of the Trials
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Consulate Turret.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #1)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Gideon of the Trials.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #1)
+[T7 Bot1.Main1]
+? Bot1.Energy = 3
+? Bot2.Battlefield.Gideon of the Trials.Counters.Loyalty = 3
+! Bot1.Battlefield.Consulate Turret.Activate(Ability: #2; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Consulate Turret.Activate(Ability: #2; Bot2.Battlefield.Gideon of the Trials)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Energy = 0
+Bot2.Battlefield.Gideon of the Trials.Counters.Loyalty = 1
+Bot2.Life = 20
