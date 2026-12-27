@@ -1,0 +1,100 @@
+# The subtypes that stay and the ones that go. Bot1 enchants its own Smuggler's Copter (crewed by Memnite), Lizard Blades and a
+# Gideon that has made himself a creature. The Copter stays a Vehicle and the Blades an Equipment (artifact types, the ruling)
+# while their creature types go (Lizard), and Gideon loses the planeswalker card type and the Gideon subtype. All three are
+# still 0/1 Insect artifact creatures on later turns, when the Copter's crewing and Gideon's animation are over, because of
+# the Aura. Flying, double strike, crew, reconfigure and the loyalty abilities are gone; Gideon keeps his loyalty counters and
+# his legendary supertype.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Sol Ring
+Lizard Blades
+Smuggler's Copter
+Memnite
+Darksteel Mutation
+Darksteel Mutation
+Gideon, Ally of Zendikar
+Darksteel Mutation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lizard Blades.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Darksteel Mutation.Cast(Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Darksteel Mutation.Cast(Lizard Blades)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lizard Blades.Subtypes = Equipment; Insect
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Gideon, Ally of Zendikar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gideon, Ally of Zendikar.Activate(Ability: becomes a 5/5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon, Ally of Zendikar.Power = 5
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gideon, Ally of Zendikar.Activate(Ability: becomes a 5/5)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Darksteel Mutation.Cast(Gideon, Ally of Zendikar)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+! Bot1.Battlefield.Gideon, Ally of Zendikar.Activate
+! Bot1.Battlefield.Smuggler's Copter.Activate
+! Bot1.Battlefield.Lizard Blades.Activate
+
+[Expect]
+Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+Bot1.Battlefield.Smuggler's Copter.Subtypes = Insect; Vehicle
+Bot1.Battlefield.Smuggler's Copter.Power = 0
+Bot1.Battlefield.Smuggler's Copter.Toughness = 1
+Bot1.Battlefield.Smuggler's Copter.Keywords = Indestructible
+Bot1.Battlefield.Lizard Blades.Types = Artifact; Creature
+Bot1.Battlefield.Lizard Blades.Subtypes = Equipment; Insect
+Bot1.Battlefield.Lizard Blades.Keywords = Indestructible
+Bot1.Battlefield.Gideon, Ally of Zendikar.Types = Artifact; Creature
+Bot1.Battlefield.Gideon, Ally of Zendikar.Subtypes = Insect
+Bot1.Battlefield.Gideon, Ally of Zendikar.Supertypes = Legendary
+Bot1.Battlefield.Gideon, Ally of Zendikar.Colors = White
+Bot1.Battlefield.Gideon, Ally of Zendikar.Power = 0
+Bot1.Battlefield.Gideon, Ally of Zendikar.Counters.Loyalty = 6

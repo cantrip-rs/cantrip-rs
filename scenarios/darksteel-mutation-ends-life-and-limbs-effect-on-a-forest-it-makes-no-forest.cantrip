@@ -1,0 +1,45 @@
+# Dependency in layer 4 (CR 613.8a). Life and Limb makes every Forest a green 1/1 Saproling creature. Darksteel Mutation, the
+# later effect, takes the land card type and with it Forest, so Life and Limb depends on it and no longer applies to the
+# enchanted Forest at all: not even its green, which layer 5 would give. It is a colorless 0/1 Insect artifact creature with no
+# mana ability, while the other Forest stays a green Saproling.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Pearl
+Mox Jet
+Life and Limb
+Forest
+Darksteel Mutation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Life and Limb.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Forest#1.Colors = Green
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darksteel Mutation.Cast(Forest#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest#1.Types = Artifact; Creature
+Bot1.Battlefield.Forest#1.Subtypes = Insect
+Bot1.Battlefield.Forest#1.Colors = (absent)
+Bot1.Battlefield.Forest#1.Power = 0
+Bot1.Battlefield.Forest#1.Toughness = 1
+Bot1.Battlefield.Forest#2.Colors = Green
+Bot1.Battlefield.Forest#2.Subtypes = Forest; Saproling

@@ -1,0 +1,90 @@
+# Bot1's Tarmogoyf, its power set by a characteristic-defining ability, gets a +1/+1 counter (Revitalizing Repast) and is made a
+# blue 1/1 Frog (Turn to Frog) before Darksteel Mutation. The Aura's base 0/1 overwrites both (the rulings), and it stays
+# blue, the color it had (the ruling). Glorious Anthem, the counter and Giant Growth still apply: 0+1+1+3 = 5 power, 6
+# toughness. A Turn to Frog cast after the Aura is later (CR 613.7): the creature is a Frog 1/1 with no indestructible, still
+# an artifact creature, until end of turn, then an Insect 0/1 with indestructible again, green.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Tarmogoyf
+Revitalizing Repast
+Plains
+Turn to Frog
+Darksteel Mutation
+Glorious Anthem
+Giant Growth
+Turn to Frog
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tarmogoyf.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Revitalizing Repast.Cast(Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Turn to Frog.Cast(Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tarmogoyf.Power = 2
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darksteel Mutation.Cast(Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tarmogoyf.Power = 1
+? Bot1.Battlefield.Tarmogoyf.Toughness = 2
+? Bot1.Battlefield.Tarmogoyf.Colors = Blue
+? Bot1.Battlefield.Tarmogoyf.Subtypes = Insect
+? Bot1.Battlefield.Tarmogoyf.Keywords = Indestructible
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tarmogoyf.Power = 5
+? Bot1.Battlefield.Tarmogoyf.Toughness = 6
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Turn to Frog.Cast(Tarmogoyf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tarmogoyf.Power = 3
+? Bot1.Battlefield.Tarmogoyf.Toughness = 3
+? Bot1.Battlefield.Tarmogoyf.Keywords = (absent)
+? Bot1.Battlefield.Tarmogoyf.Subtypes = Frog
+? Bot1.Battlefield.Tarmogoyf.Types = Creature; Artifact
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Tarmogoyf.Power = 2
+Bot1.Battlefield.Tarmogoyf.Toughness = 3
+Bot1.Battlefield.Tarmogoyf.Keywords = Indestructible
+Bot1.Battlefield.Tarmogoyf.Subtypes = Insect
+Bot1.Battlefield.Tarmogoyf.Colors = Green

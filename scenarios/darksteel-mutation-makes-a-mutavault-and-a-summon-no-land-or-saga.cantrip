@@ -1,0 +1,72 @@
+# Darksteel Mutation is not offered on Mutavault while it is only a land (Enchant creature). Bot1 activates it and enchants it:
+# it loses the land card type (and so its mana ability and animation) and its creature types, and is still a creature on the
+# next turn because of the Aura. Summon: Choco/Mog, an enchantment creature Saga, loses the enchantment card type and Saga with
+# it (the ruling: a subtype that is neither an artifact nor a creature type goes): its lore counters stay, no other is added
+# after the draw step, and it is not sacrificed.
+
+[Bot1 Deck]
+Mutavault
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Summon: Choco/Mog
+Black Lotus
+Darksteel Mutation
+Darksteel Mutation
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mutavault.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Summon: Choco/Mog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Summon: Choco/Mog.Counters.Lore = 1
+[T3 Bot1.Main1]
+! Bot1.Hand.Darksteel Mutation.Cast(Mutavault)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Darksteel Mutation.Cast(Summon: Choco/Mog)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Summon: Choco/Mog.Subtypes = Insect
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes a 2/2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mutavault.Power = 2
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Darksteel Mutation.Cast(Mutavault)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Mutavault.Activate
+
+[Expect]
+Bot1.Battlefield.Summon: Choco/Mog.Types = Creature; Artifact
+Bot1.Battlefield.Summon: Choco/Mog.Subtypes = Insect
+Bot1.Battlefield.Summon: Choco/Mog.Counters.Lore = 2
+Bot1.Battlefield.Summon: Choco/Mog.Keywords = Indestructible
+Bot1.Battlefield.Mutavault.Types = Artifact; Creature
+Bot1.Battlefield.Mutavault.Subtypes = Insect
+Bot1.Battlefield.Mutavault.Power = 0
+Bot1.Battlefield.Mutavault.Toughness = 1
+Bot1.Battlefield.Mutavault.Keywords = Indestructible

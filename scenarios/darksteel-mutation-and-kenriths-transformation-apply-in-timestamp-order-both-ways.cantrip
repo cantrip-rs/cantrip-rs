@@ -1,0 +1,81 @@
+# Two Auras that make a creature something else, by timestamp (CR 613.7). Darksteel Mutation on Transguild Courier (all colors,
+# by an ability that applies in layer 5, before the Aura takes it in layer 6: CR 613.1e-f), then Kenrith's Transformation: the Courier is a green
+# 3/3 Elk creature, no artifact and not indestructible. Kenrith's Transformation on Isamaru, then Darksteel Mutation: Isamaru is
+# an Insect artifact creature 0/1 with indestructible, still green, and legendary.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Isamaru, Hound of Konda
+Transguild Courier
+Darksteel Mutation
+Kenrith's Transformation
+Kenrith's Transformation
+Darksteel Mutation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Transguild Courier.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darksteel Mutation.Cast(Transguild Courier)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Transguild Courier.Colors = Black; Blue; Green; Red; White
+? Bot1.Battlefield.Transguild Courier.Subtypes = Insect
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kenrith's Transformation.Cast(Transguild Courier)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kenrith's Transformation.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Darksteel Mutation.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Transguild Courier.Types = Creature
+Bot1.Battlefield.Transguild Courier.Subtypes = Elk
+Bot1.Battlefield.Transguild Courier.Colors = Green
+Bot1.Battlefield.Transguild Courier.Power = 3
+Bot1.Battlefield.Transguild Courier.Keywords = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda.Types = Creature; Artifact
+Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Insect
+Bot1.Battlefield.Isamaru, Hound of Konda.Colors = Green
+Bot1.Battlefield.Isamaru, Hound of Konda.Supertypes = Legendary
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 0
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 1
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
