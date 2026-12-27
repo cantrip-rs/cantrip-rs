@@ -1735,6 +1735,13 @@ pub const fn plus_tokens(applies: ReplacementApplies, plus: ReplacementPlus, hin
     ReplacementDef { hint, kind: ReplacementKind::TokenCreation, applies, plus: Some(plus), ..ReplacementDef::BLANK }
 }
 
+/// A replacement effect of a static ability that has its "you" choose an object as it applies to a token creation, and makes
+/// of the event what that object says (CR 614.1a): "choose a creature ... and create that many tokens that are copies of that
+/// creature" (`ReplacementDef::chosen`).
+pub const fn chosen_tokens(applies: ReplacementApplies, chosen: crate::ReplacementChosen, hint: &'static str) -> ReplacementDef {
+    ReplacementDef { hint, kind: ReplacementKind::TokenCreation, applies, chosen: Some(chosen), ..ReplacementDef::BLANK }
+}
+
 /// One mana replacement choosing among source-dependent output types while retaining the amount.
 /// The callback returns no types if the replacement doesn't apply and cannot inspect the amount, so
 /// mana capability analysis can use the same rule without missing an amount-dependent condition.

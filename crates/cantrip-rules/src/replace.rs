@@ -485,6 +485,7 @@ static NO_REPLACEMENT: ReplacementDef = ReplacementDef {
     wins: false,
     damage: None,
     plus: None,
+    chosen: None,
     optional: None,
     in_graveyard: false,
     by_rule: false,
@@ -1486,7 +1487,7 @@ fn stackable_probe(cx: &Cx, parts: &[Proposal], c: Candidate) -> Option<Vec<Prop
     }
     let def = printed_replacement(cx, c.source, c.index);
     if def.optional.is_some() || def.mana_types.is_some() || def.then.is_some()
-        || def.damage.is_some() || def.plus.is_some() || def.in_graveyard
+        || def.damage.is_some() || def.plus.is_some() || def.chosen.is_some() || def.in_graveyard
     {
         return None;
     }
@@ -3140,6 +3141,44 @@ fn apply_to_parts(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec<Opt
     cx.instruction(|cx| cx.own_text(false, |cx| apply_to_each_part(cx, parts, made_for)), |_| true);
 }
 
+/// The object a static ability's effect's "you" chooses as the effect applies to a token creation (`ReplacementDef::chosen`), with what
+/// the choice is asked as: `part` is the first group of the event it applies to. Asked of no one when there is one object to
+/// choose, and None when there is none. When the question has no answer yet the run goes on with the first and is replayed
+/// with the answer, as a "you may" is (`takes`).
+fn chosen_for(cx: &mut Cx, c: Candidate, part: &Proposal) -> Option<(Asker, cantrip_api::ReplacementChosen, ObjectId)> {
+    let chosen = static_replacement(cx, c).chosen?;
+    let you = static_controller(cx, c, part);
+    let asker = static_asker(cx, c, you)?;
+    let among = {
+        let _text = static_text(cx, c);
+        (chosen.among)(&*cx, &asker)
+    };
+    let first = *among.first()?;
+    if among.len() == 1 {
+        return Some((asker, chosen, first));
+    }
+    let ask = RequestKind::ChooseTarget {
+        replacing: None,
+        ability: None,
+        label: "",
+        slot_player: None,
+        together: None,
+        source: c.source,
+        purpose: Purpose::CopyWhich,
+        candidates: among.iter().copied().map(Target::Object).collect(),
+        optional: false,
+        least: 1,
+        count: 1,
+        any_number: false,
+    };
+    let publishes = if cx.publishes_choices_of(you) { crate::publishes(cx.s(), &ask) } else { None };
+    let object = match cx.ask_publishing(you, ask, publishes) {
+        Ok(Answer::Targets(t)) => t.first().and_then(|t| t.object()).unwrap_or(first),
+        _ => first,
+    };
+    Some((asker, chosen, object))
+}
+
 /// What a static ability's effect that has just applied to a group of a token creation adds to the event (`ReplacementDef::plus`),
 /// asked of the group as the effect left it, with the "you" `apply` had: a group for each `PlusCount::ForTheGroup`, made
 /// for what this group is made for, into `added`; and the tokens for the event (`PlusCount::OneForTheEvent`) into `once`,
@@ -3263,8 +3302,13 @@ fn apply_to_each_part(cx: &mut Cx, parts: &mut Vec<Proposal>, made_for: &mut Vec
                     apply_as_one_number(cx, parts, |cx, whole| apply_static(cx, whole, chosen, &applied, &mut Vec::new()));
                     continue;
                 }
+                let theirs = chosen_for(cx, chosen, &parts[at]);
                 let (mut added, mut once) = (Vec::new(), None);
                 for j in (0..parts.len()).filter(|&j| meets(j)) {
+                    if let (Some((asker, choice, object)), Proposal::TokenCreation(t)) = (&theirs, &mut parts[j]) {
+                        let _text = static_text(cx, chosen);
+                        (choice.apply)(&*cx, asker, *object, t);
+                    }
                     let mut damage = Vec::new();
                     // Only a damage replacement adds damage (`ReplacementDef::with_damage`); these are no damage.
                     apply_static(cx, &mut parts[j], chosen, &applied, &mut damage);
