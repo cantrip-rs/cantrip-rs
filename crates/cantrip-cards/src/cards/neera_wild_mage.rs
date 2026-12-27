@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, library, triggers};
+use cantrip_mechanics::{effects, library, triggers};
 use cantrip_oracle as oracle;
 
 const PUT_ON_BOTTOM: Question = Question::new(
@@ -21,14 +21,7 @@ fn bottom_the_spell_and_cast_the_first_nonland_card(g: &mut dyn Game, item: &Sta
         return Ok(());
     }
     g.remove_spell(spell, CounterTo::LibraryBottom);
-    let (found, rest) = library::reveal_until(g, you, &|q, card| !q.chars(card).is(CardType::Land));
-    if let Some(card) = found {
-        choose::cast_up_to_free(g, you, item.object, &[card], 1)?;
-    }
-    let mut revealed = rest;
-    revealed.extend(found);
-    library::rest_to_bottom_in_random_order(g, you, &revealed);
-    Ok(())
+    library::reveal_until_nonland_cast_it_free_rest_to_bottom(g, item, &|_, _| true)
 }
 
 pub static CARD: CardDef = CardDef {
