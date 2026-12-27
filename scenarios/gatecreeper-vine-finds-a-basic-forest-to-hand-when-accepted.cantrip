@@ -1,0 +1,36 @@
+# Gatecreeper Vine, {1}{G} 0/2 Defender: "When this creature enters, you may search your library for a basic land card or a Gate card,
+# reveal it, put it into your hand, then shuffle." (CR 603.6a, 701.23). Paid with Mox Emerald and Mox Pearl (exactly {1}{G}). Bot1
+# accepts; the Tropical Island is refused, and the basic Forest is found.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Gatecreeper Vine
+Plains x4
+Forest
+Tropical Island
+Azorius Guildgate
+Island
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gatecreeper Vine.Cast
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Tropical Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Gatecreeper Vine
+Bot1.Hand = Plains; Plains; Plains; Plains; Forest
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Forest

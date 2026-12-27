@@ -1,0 +1,11 @@
+{
+  "name": "Gatecreeper Vine",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Plant",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Defender\nWhen this creature enters, you may search your library for a basic land card or a Gate card, reveal it, put it into your hand, then shuffle.",
+  "keywords": [
+    "Defender"
+  ]
+}

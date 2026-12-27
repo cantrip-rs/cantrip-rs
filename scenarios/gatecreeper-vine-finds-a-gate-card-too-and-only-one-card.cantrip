@@ -1,0 +1,39 @@
+# Gatecreeper Vine searches for "a basic land card or a Gate card": one card that is either. Forest and Azorius Guildgate together are
+# refused, and so is Grizzly Bears; Azorius Guildgate alone is found, revealed and put into the hand.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Gatecreeper Vine
+Plains x4
+Forest
+Azorius Guildgate
+Grizzly Bears
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gatecreeper Vine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Forest; Azorius Guildgate)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Azorius Guildgate)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Gatecreeper Vine
+Bot1.Hand = Azorius Guildgate; Plains; Plains; Plains; Plains
+Bot1.Revealed = Azorius Guildgate
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1

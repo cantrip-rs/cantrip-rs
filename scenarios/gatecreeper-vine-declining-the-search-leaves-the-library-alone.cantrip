@@ -1,0 +1,30 @@
+# Gatecreeper Vine: Bot1 declines the "may" search, so nothing is found and the library is not shuffled (CR 701.23).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Gatecreeper Vine
+Plains x4
+Forest
+Tropical Island
+Azorius Guildgate
+Island
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gatecreeper Vine.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Gatecreeper Vine
+Bot1.Hand = Plains; Plains; Plains; Plains
+Bot1.Library.Count = 9
+Bot1.Shuffles = 0
