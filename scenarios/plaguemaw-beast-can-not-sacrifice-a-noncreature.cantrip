@@ -1,0 +1,52 @@
+# Plaguemaw Beast: "{T}, Sacrifice a creature". On turn 5 Bot1 can't sacrifice Mox Ruby, an artifact that is not a creature, for the
+# cost; Grizzly Bears pays it, and the Chalice goes from one to two.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Everflowing Chalice
+Black Lotus
+Black Lotus
+Plaguemaw Beast
+Mox Jet
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Plaguemaw Beast.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plaguemaw Beast.Activate
+! Bot1.Choose(Mox Ruby)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Plaguemaw Beast.Tapped = true
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Stack.Count = 0
