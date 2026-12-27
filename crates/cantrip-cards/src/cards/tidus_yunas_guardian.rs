@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects::{ask_may, may_draw};
+use cantrip_mechanics::effects::{ask_may, ask_may_draw};
 use cantrip_mechanics::history::done_this_turn;
 use cantrip_mechanics::triggers::{creature_you_control_with_a_counter_deals_combat_damage_to_player, BEGINNING_OF_YOUR_COMBAT};
 use cantrip_mechanics::{counters, targets};
@@ -52,11 +52,12 @@ fn creature_with_a_counter_hits_unless_done(q: &dyn Query, me: &Asker, event: &E
 /// 2024-03-08 on the same "do this only once each turn"), so a draw something replaced (Notion Thief) spends it too: the
 /// proliferate still happens (CR 608.2c). A second trigger already waiting finds it done and asks nothing.
 fn may_draw_and_proliferate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if g.history().done_by(item) || !may_draw(g, item.controller, item.object, 1, &DRAW_AND_PROLIFERATE)? {
+    if g.history().done_by(item) || !ask_may_draw(g, item.controller, item.object, 1, &DRAW_AND_PROLIFERATE)? {
         return Ok(());
     }
-    g.proliferate(item.controller, item.object)?;
     g.note_done(item);
+    g.draw(item.controller, 1);
+    g.proliferate(item.controller, item.object)?;
     Ok(())
 }
 
