@@ -1,0 +1,60 @@
+# Immolating Souleater (1/1 for {2}, "{R/P}: This creature gets +1/+0 until end of turn.") is cast on turn 3 with two Mountains.
+# On turn 5 one Mountain pays the {R/P} (CR 107.4f: the red symbol takes red mana): power 1 becomes 2, then a second pump makes 3.
+# Bot1 keeps all its life, and the pool is empty after each payment (checked after the first pass, when the cost is paid).
+# The pump is +1/+0 only: while the pumps last, toughness stays 1 (checked mid-turn, when a +1/+1 mutant would show 2).
+[Bot1 Deck]
+Immolating Souleater
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Immolating Souleater.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Immolating Souleater.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Immolating Souleater.Power = 2
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Immolating Souleater.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Immolating Souleater.Power = 3
+? Bot1.Battlefield.Immolating Souleater.Toughness = 1
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Immolating Souleater.Power = 1
+Bot1.Battlefield.Immolating Souleater.Toughness = 1
+Bot1.Life = 20
