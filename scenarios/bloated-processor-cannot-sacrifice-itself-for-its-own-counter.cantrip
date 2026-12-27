@@ -1,0 +1,31 @@
+# Bloated Processor's ability sacrifices "another Phyrexian": with the Processor the only Phyrexian on the battlefield, its ability has no
+# legal sacrifice and cannot be activated (CR 118.3, 602.2b). Turn 1 Black Lotus pays for the Processor; the Processor stays 3/2 with no counter.
+
+[Bot1 Deck]
+Black Lotus
+Bloated Processor
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloated Processor.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bloated Processor.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Bloated Processor
+Bot1.Battlefield.Bloated Processor.Power = 3
+Bot1.Battlefield.Bloated Processor.Toughness = 2
