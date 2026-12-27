@@ -1,0 +1,58 @@
+# Game Plan, {5}{U}, three players: Bot2 pays {3} with Black Lotus through assist (CR 702.132a) and Bot1 pays the rest
+# with its own. Each player, not only Bot1 and its helper, shuffles hand and graveyard into the library and draws
+# seven cards: Bot3's Lotus, used on turn 3, leaves its graveyard too. Game Plan exiles itself (CR 608.2n puts it in
+# the graveyard only if it is still on the stack).
+
+[Bot1 Deck]
+Black Lotus
+Game Plan
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot3.Graveyard = Black Lotus
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Game Plan.Cast
+Bot1.Accept
+Bot1.ChoosePlayer(Bot2)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.PayCost(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Game Plan
+Bot1.Graveyard =
+Bot2.Graveyard =
+Bot3.Graveyard =
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 7
+Bot1.Library.Count = 14
+Bot2.Library.Count = 14
+Bot3.Library.Count = 14
+Bot3.Shuffles = 1
