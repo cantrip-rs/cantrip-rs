@@ -1,0 +1,53 @@
+# Bot2 controls Bot1's Memnite through Control Magic, and Strangling Grasp is attached to it. "That permanent's
+# controller" is Bot2, not its owner Bot1: Bot2 sacrifices a nonland permanent and loses 1 life (CR 109.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Vengeful Strangler
+Memnite
+Lightning Bolt
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vengeful Strangler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vengeful Strangler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Strangling Grasp.AttachedTo = Memnite
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mox Sapphire)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot2.Graveyard = Mox Sapphire; Black Lotus

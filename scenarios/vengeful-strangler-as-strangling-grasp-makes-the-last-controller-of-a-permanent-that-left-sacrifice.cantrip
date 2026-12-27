@@ -1,0 +1,61 @@
+# Strangling Grasp on a planeswalker, Jace, the Mind Sculptor. With its ability on the stack Bot2 returns Jace to
+# hand with Boomerang and the Aura goes to its owner's graveyard; the ability still finds who controlled Jace (CR
+# 608.2h), and Bot2 sacrifices Mox Sapphire and loses 1 life.
+
+[Bot1 Deck]
+Black Lotus
+Vengeful Strangler
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Jace, the Mind Sculptor
+Boomerang
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vengeful Strangler.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vengeful Strangler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Strangling Grasp.AttachedTo = Jace, the Mind Sculptor
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Boomerang.Cast(Bot2.Battlefield.Jace, the Mind Sculptor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Island
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 3
