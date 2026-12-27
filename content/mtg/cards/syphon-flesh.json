@@ -1,0 +1,6 @@
+{
+  "name": "Syphon Flesh",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each other player sacrifices a creature of their choice. You create a 2/2 black Zombie creature token for each creature sacrificed this way."
+}

@@ -1,0 +1,70 @@
+# Syphon Flesh under Bot1's Rest in Peace: Bot2 chooses the Ornithopter, then concedes while Bot3 is asked. Bot2's creatures
+# leave with Bot2 and none is sacrificed (CR 800.4a), so only Bot3's Memnite counts: one Zombie, for a creature sacrificed
+# though it was exiled instead of going to a graveyard (CR 701.21a, 614.6).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Rest in Peace
+Syphon Flesh
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Shield Sphere
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Shield Sphere.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Syphon Flesh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+Bot2.Concede
+Bot3.Choose(Memnite)
+
+[Expect]
+Bot3.Battlefield = Shield Sphere
+Bot3.Graveyard =
+Bot1.Battlefield = Mox Pearl; Rest in Peace; Zombie Token
