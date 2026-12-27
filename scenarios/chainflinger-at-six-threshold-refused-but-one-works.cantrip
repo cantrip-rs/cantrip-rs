@@ -1,0 +1,59 @@
+# Chainflinger with six cards in Bot1's graveyard on turn 5: its threshold ability {2}{R}, {T} cannot be activated, though Bot1 has
+# three red mana from a Lotus. The first ability, {1}{R}, {T}: 1 damage to any target, needs no threshold and still works: Bot2 goes
+# from 20 to 19 (CR 602.5, 602.2b).
+
+[Bot1 Deck]
+Chainflinger
+Black Lotus x5
+Mountain
+Mountain
+Black Lotus
+Forest x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Chainflinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 6
+! Bot1.Battlefield.Chainflinger.Activate(Ability: {2}{R}, {T}; Bot2)
+Bot1.Battlefield.Chainflinger.Activate(Ability: {1}{R}, {T}; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Chainflinger.Tapped = true
+Bot1.Graveyard.Count = 6
