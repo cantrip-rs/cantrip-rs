@@ -182,12 +182,15 @@ fn discard_them(g: &mut dyn crate::Game, p: &Payment, chosen: &[ObjectId]) -> Re
 }
 
 /// "Discard N cards", or "Discard N [kind of] cards" with a filter (CR 701.9): that many of the payer's hand, the source apart.
-/// None a resolving spell can't cause them to discard (the core's, from `does`).
+/// None a resolving spell can't cause them to discard (the core's, from `does`). "Discard X cards" (`discard_x_cards`) is this with X
+/// as its number, X up to the cards there are to discard (`most`).
 pub static DISCARD: PayRule = PayRule {
     does: Does::new(Act::Remove, Zones::HAND, Zones::GRAVEYARD).counting().adding(),
     takes: of_hand,
     pay: discard_them,
     words: |_, p| format!("Discard {}", cards_words(p.n)),
+    governs: "the number of cards you discard",
+    most: PayRule::COUNTS,
     ..PayRule::NOTHING
 };
 
