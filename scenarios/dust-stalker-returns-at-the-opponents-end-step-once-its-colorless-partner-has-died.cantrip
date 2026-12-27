@@ -1,0 +1,39 @@
+# "At the beginning of each end step" is also the opponent's. At Bot1's own end step Memnite is another colorless creature, so Dust
+# Stalker stays; Bot2 kills Memnite with Lightning Bolt on its own turn, and at Bot2's end step the Stalker goes back to Bot1's hand.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Ruby
+Dust Stalker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dust Stalker.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Dust Stalker.Power = 5
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite; Black Lotus
+? Bot1.Battlefield.Dust Stalker.Power = 5
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dust Stalker = (absent)
+? Bot1.Hand.Dust Stalker.Power = 5
