@@ -119,6 +119,13 @@ pub fn target_creature_gets_its_block_rule_this_turn(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "This creature can't be blocked by creatures with greater power" (CR 509.1b), as a `CardDef::block_rules` entry: of a possible
+/// block, the blocker's power against the source's, both as they are as blockers are declared; a block that has been made stands
+/// if powers change afterwards (the rulings). Prehistoric Pet and Locke, Treasure Hunter print it.
+pub fn greater_power_cant_block_this(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
+    attacker != source || q.chars(blocker).power <= q.chars(source).power
+}
+
 /// "Can't be blocked by creatures with power 2 or less" (CR 509.1b): asked of each possible block while the effect lasts, the blocker's
 /// power as blockers are declared; a block already made stands if powers change afterwards (the rulings), and a creature with no power
 /// can't block it either. Cavern Stomper and Verdant Outrider print it.
