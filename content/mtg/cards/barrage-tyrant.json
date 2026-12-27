@@ -1,0 +1,8 @@
+{
+  "name": "Barrage Tyrant",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Eldrazi",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\n{2}{R}, Sacrifice another colorless creature: This creature deals damage equal to the sacrificed creature's power to any target."
+}

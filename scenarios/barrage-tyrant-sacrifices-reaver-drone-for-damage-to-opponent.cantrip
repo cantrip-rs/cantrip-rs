@@ -1,0 +1,55 @@
+# Barrage Tyrant ({2}{R} plus sacrifice another colorless creature, CR 602.2b, 701.21): Reaver Drone (devoid, colorless, power 2) is
+# sacrificed to deal 2 damage to Bot2. Black Lotus pays {R}{R}{R} for the {4}{R} cast on turn 3; the activation on turn 7 pays {2}{R}
+# with Mountain, Swamp and Swamp. Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mountain
+Barrage Tyrant
+Reaver Drone
+Swamp
+Mountain
+Mountain x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Hand.Barrage Tyrant.Colors =
+Bot1.Hand.Barrage Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Reaver Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Barrage Tyrant.Activate(Bot2; Sacrifice: Reaver Drone)
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 7
+? Bot2.Life = 18
+? Bot1.Graveyard = Reaver Drone; Black Lotus
+? Bot1.Battlefield.Barrage Tyrant.Power = 5
+? Stack.Count = 0

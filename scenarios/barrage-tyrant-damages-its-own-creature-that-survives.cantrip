@@ -1,0 +1,53 @@
+# Barrage Tyrant's damage goes to ANY target (CR 115.4): Reaver Drone (power 2) is sacrificed and the Tyrant itself is the target. The Tyrant
+# has 3 toughness, so 2 damage is marked on it and it survives (CR 120.3, 704.5g); Bot2 is untouched.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mountain
+Barrage Tyrant
+Reaver Drone
+Swamp
+Mountain
+Mountain x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Barrage Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Reaver Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Barrage Tyrant.Activate(Bot1.Battlefield.Barrage Tyrant; Sacrifice: Reaver Drone)
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 7
+? Bot2.Life = 20
+? Bot1.Battlefield.Barrage Tyrant.Damage = 2
+? Bot1.Battlefield.Barrage Tyrant.Power = 5
+? Bot1.Graveyard = Reaver Drone; Black Lotus
