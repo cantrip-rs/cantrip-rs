@@ -1,0 +1,63 @@
+# Capenna Express ({3}{G}, 6/6 Vehicle): "Sacrifice a Treasure: This Vehicle becomes an artifact creature until end of turn." With Mox
+# Emerald, an artifact but no Treasure, and Bot2's Treasure on the battlefield, Bot1 can't pay; with the Treasure of its own Strike It Rich it
+# can, and attacks for 6 on turn 3. On turn 5 the Express is an artifact again and nothing else.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Capenna Express
+Mox Ruby
+Strike It Rich
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Strike It Rich
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Capenna Express.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Capenna Express.Types = Artifact
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Ruby; Treasure Token
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Capenna Express.Activate(Ability: Sacrifice a Treasure; Cost: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Capenna Express.Activate(Ability: Sacrifice a Treasure)
+Bot1.Pass
+? Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Pass
+? Bot1.Battlefield.Capenna Express.Types = Artifact; Creature
+? Bot1.Battlefield.Capenna Express.Power = 6
+Bot1.Attack(Capenna Express > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Capenna Express.Types = Artifact
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
