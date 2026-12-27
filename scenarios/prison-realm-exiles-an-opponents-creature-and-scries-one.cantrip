@@ -1,0 +1,42 @@
+# Prison Realm ({2}{W}) on Bot1's turn 3: its two enters-the-battlefield triggers go on the stack. Bot2's Ornithopter is the only
+# legal target, so the engine chooses it without a prompt, and the exile lasts until the enchantment leaves. The scry 1 sees Island
+# (the top card after turn 3's draw of Forest) and bottoms it.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Prison Realm
+Mountain
+Lightning Bolt
+Forest
+Island x12
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prison Realm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T3 Bot1.Main2]
+[Expect]
+Exile = Ornithopter
+Bot1.Hand = Mountain; Lightning Bolt; Forest
+Bot1.Battlefield = Plains; Mox Pearl; Mox Ruby; Mox Jet; Prison Realm
