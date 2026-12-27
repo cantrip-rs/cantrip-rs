@@ -1,0 +1,60 @@
+# Inquisitor Eisenhorn beside Primitive Etchings, which reveals each turn's first card drawn anyway. Turn 3: Bot1 is asked about the revealed Lightning Bolt all the same (CR 701.20c)
+# and declines: Etchings' reveal isn't "this way" (CR 607.2h), and nothing triggers. Turn 5: it reveals Shock for Eisenhorn, and creates Cherubael.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Gleemox
+Inquisitor Eisenhorn
+Primitive Etchings
+Island
+Lightning Bolt
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Inquisitor Eisenhorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Primitive Etchings.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Inquisitor Eisenhorn; Primitive Etchings
+? Turn = 1
+Bot1.Decline
+? Turn = 3
+? Bot1.Hand = Island; Lightning Bolt
+? Bot1.Revealed = Lightning Bolt
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Gleemox; Gleemox; Inquisitor Eisenhorn; Primitive Etchings
+Bot1.Accept
+? Turn = 5
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Hand = Island; Lightning Bolt; Shock
+Bot1.Battlefield = Gleemox; Gleemox; Inquisitor Eisenhorn; Primitive Etchings; Cherubael
