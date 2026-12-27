@@ -1,0 +1,8 @@
+{
+  "name": "Wavecrash Triton",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, tap target creature an opponent controls. That creature doesn't untap during its controller's next untap step."
+}
