@@ -1,0 +1,11 @@
+{
+  "name": "Abomination of Gudul",
+  "manaCost": "{3}{B}{G}{U}",
+  "type": "Creature — Horror",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, you may draw a card. If you do, discard a card.\nMorph {2}{B}{G}{U} (You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its morph cost.)",
+  "keywords": [
+    "Flying"
+  ]
+}

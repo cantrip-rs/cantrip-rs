@@ -1,0 +1,48 @@
+# Abomination of Gudul (Morph {2}{B}{G}{U}, CR 702.37a): Black Lotus pays {3} for the face-down 2/2 on turn 1. On turn 3 Island
+# plus three moxen is one source short of {2}{B}{G}{U} (refused, CR 702.37e); a fifth source, Mox Pearl, pays it and it is a 3/4
+# with flying.
+
+[Bot1 Deck]
+Black Lotus
+Abomination of Gudul
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Abomination of Gudul.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Abomination of Gudul.Power = 3
+Bot1.Battlefield.Abomination of Gudul.Toughness = 4

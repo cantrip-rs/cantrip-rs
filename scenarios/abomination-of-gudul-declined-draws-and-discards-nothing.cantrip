@@ -1,0 +1,40 @@
+# Abomination of Gudul deals 3 combat damage to Bot2 on turn 3 and Bot1 declines the "may draw a card": nothing is drawn, and with
+# no draw there is no discard (CR 118.12). The library keeps its 9 cards and the Memnite stays in hand.
+
+[Bot1 Deck]
+Black Lotus
+Abomination of Gudul
+Black Lotus
+Mox Sapphire
+Mox Jet
+Memnite
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Abomination of Gudul.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = 
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Abomination of Gudul > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 9
+Bot1.Hand = Island; Island; Memnite
+Bot1.Graveyard = Black Lotus; Black Lotus
