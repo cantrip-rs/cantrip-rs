@@ -216,3 +216,20 @@ fn a_permanent_melded_with_nothing_to_attack_is_tapped_and_a_plain_meld_is_untap
     let whole = ops::meld(&mut cx(&mut game), first, second, YOU).unwrap().expect("they meld");
     assert!(!game.state.obj(whole).tapped && game.state.attackers.is_empty());
 }
+
+/// CR 508.4, 110.5b: "put it onto the battlefield attacking" says nothing of tapped, so it enters untapped, attacking what the
+/// instruction names and never declared as an attacker; with nothing to attack it only enters. Senu, Keen-Eyed Protector.
+#[test]
+fn a_creature_put_there_attacking_and_not_tapped_enters_untapped() {
+    for (defender, attacked) in [(Target::Player(THEM), vec![Target::Player(THEM)]), (Target::None, Vec::new())] {
+        let (mut game, _, hand) = game(&FOOTMAN);
+        // Without the Firebrand, whose replacement taps what arrives.
+        let firebrand = game.state.battlefield()[0];
+        cantrip_api::Game::exile(&mut cx(&mut game), firebrand);
+        let made = ops::put_onto_battlefield_untapped_and_attacking(&mut cx(&mut game), hand, YOU, defender).expect("nothing is asked");
+        assert!(game.state.obj(made).zone.is(ZoneKind::Battlefield) && !game.state.obj(made).tapped);
+        let attacks: Vec<Target> = game.state.attackers.iter().filter(|a| a.id == made).map(|a| a.target).collect();
+        assert_eq!(attacks, attacked);
+        assert!(!game.history().all().iter().any(|r| matches!(r.event, Event::Attacks { attacker, .. } if attacker == made)));
+    }
+}

@@ -4475,6 +4475,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::put_onto_battlefield_attacking(self, object, controller, defender, counters).map_err(|_| Suspend)
     }
 
+    fn put_onto_battlefield_untapped_and_attacking(&mut self, object: ObjectId, controller: PlayerId, defender: Target) -> Result<ObjectId, Suspend> {
+        ops::put_onto_battlefield_untapped_and_attacking(self, object, controller, defender).map_err(|_| Suspend)
+    }
+
     fn put_all_onto_battlefield_attacking(&mut self, objects: &[(ObjectId, Target)], controller: PlayerId) -> Result<Vec<ObjectId>, Suspend> {
         ops::put_all_onto_battlefield_attacking(self, objects, controller, &[]).map_err(|_| Suspend)
     }

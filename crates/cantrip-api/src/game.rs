@@ -1811,6 +1811,9 @@ pub trait Game: Query {
     /// tapped. The object enters with `counters` as well (CR 122.6, 614.1c: Grim Reaper's finality counter), none for most.
     /// Returns the new object.
     fn put_onto_battlefield_attacking(&mut self, object: ObjectId, controller: PlayerId, defender: Target, counters: &[(CounterKind, i32)]) -> Result<ObjectId, Suspend>;
+    /// Puts an object onto the battlefield untapped and attacking `defender` (CR 508.4): `put_onto_battlefield_attacking` for "put it
+    /// onto the battlefield attacking", which says nothing of tapped (CR 110.5b). Senu, Keen-Eyed Protector. Returns the new object.
+    fn put_onto_battlefield_untapped_and_attacking(&mut self, object: ObjectId, controller: PlayerId, defender: Target) -> Result<ObjectId, Suspend>;
     /// `put_onto_battlefield_attacking` for several objects at once (CR 101.4), each tapped and attacking what it is paired
     /// with (`Target::None`: nothing to attack, it is only tapped): the cards of a merged permanent The Neutrinos return
     /// (CR 731.3c). The permanents that entered.

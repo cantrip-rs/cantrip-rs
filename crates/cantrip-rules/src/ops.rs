@@ -8035,6 +8035,13 @@ pub fn put_onto_battlefield_attacking(cx: &mut Cx, object: ObjectId, controller:
     Ok(put_all_onto_battlefield_attacking(cx, &[(object, defender)], controller, counters)?.first().copied().unwrap_or(object))
 }
 
+/// Puts a card onto the battlefield untapped and attacking `defender` (CR 508.4): "put it onto the battlefield attacking", with no
+/// "tapped" (Senu, Keen-Eyed Protector). Outside combat, or with nothing to attack, it only enters.
+pub fn put_onto_battlefield_untapped_and_attacking(cx: &mut Cx, object: ObjectId, controller: PlayerId, defender: Target) -> R<ObjectId> {
+    let entered = put_onto_battlefield_into(cx, Vec::new(), &[(object, controller, false)], ZoneReason::Other, &[], None, None, &[(object, defender)], &[])?;
+    Ok(entered.first().copied().unwrap_or(object))
+}
+
 /// `put_onto_battlefield_attacking` for several objects at once (CR 101.4), each tapped and attacking its own defender: The
 /// Neutrinos' creature, when it was a merged permanent (CR 731.3c). Each is attacking before its arrival is observed (CR
 /// 603.6a, 508.4). The permanents that entered.
