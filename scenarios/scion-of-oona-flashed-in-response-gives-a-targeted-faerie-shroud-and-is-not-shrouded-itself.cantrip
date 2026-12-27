@@ -1,0 +1,74 @@
+# Scion of Oona has flash (CR 702.8a): cast in response to Shock on Bot1's Faerie Miscreant, it gives the Miscreant shroud,
+# so Shock's only target is illegal as it resolves (CR 608.2b, 702.18a) and the Miscreant lives, a 2/2 (CR 613.4c). The Scion
+# costs {2}{U} (three white mana are refused). "Other": the Scion has no shroud of its own and stays a 1/1, so a second
+# Shock kills it, and the Miscreant is then a 1/1 without shroud.
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Faerie Miscreant
+Scion of Oona
+Island x20
+
+[Bot2 Deck]
+Shock
+Shock
+Mountain
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+! Bot1.Hand.Scion of Oona.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Faerie Miscreant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Faerie Miscreant)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Scion of Oona.Cast
+? Bot1.Mana = {W}
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Faerie Miscreant.Keywords = Flying; Shroud
+? Bot1.Battlefield.Faerie Miscreant.Power = 2
+? Bot1.Battlefield.Scion of Oona.Keywords = Flash; Flying
+? Bot1.Battlefield.Scion of Oona.Power = 1
+? Bot1.Battlefield.Scion of Oona.Toughness = 1
+? Bot1.Battlefield.Scion of Oona.Subtypes = Faerie; Soldier
+? Bot1.Battlefield.Scion of Oona.Colors = Blue
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Faerie Miscreant.Power = 2
+? Stack.Count = 0
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Faerie Miscreant)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Scion of Oona)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Scion of Oona = (absent)
+Bot1.Battlefield.Faerie Miscreant.Power = 1
+Bot1.Battlefield.Faerie Miscreant.Toughness = 1
+Bot1.Battlefield.Faerie Miscreant.Keywords = Flying

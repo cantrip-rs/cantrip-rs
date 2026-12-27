@@ -1,0 +1,97 @@
+# "Other Faeries you control" is any permanent that is a Faerie (CR 205.3m): Bitterblossom, a Kindred Enchantment - Faerie,
+# has shroud as Bot1's Faerie creatures do, against its controller too. The Faerie Rogue token and the Miscreant are 2/2
+# (CR 613.4c). Bot1's Memnite (no Faerie) and Bot2's Faerie Miscreant ("you control") get nothing and can be targeted, and
+# the Scion flies (CR 702.9b).
+[Bot1 Deck]
+Island
+Mox Jet
+Bitterblossom
+Faerie Miscreant
+Memnite
+Scion of Oona
+Black Lotus
+Island
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island
+Faerie Miscreant
+Plains
+Memnite
+Disenchant
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Faerie Miscreant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Faerie Miscreant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scion of Oona.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Faerie Miscreant.Power = 1
+? Bot2.Battlefield.Faerie Miscreant.Toughness = 1
+? Bot2.Battlefield.Faerie Miscreant.Keywords = Flying
+
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Bitterblossom)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+! Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Faerie Miscreant)
+! Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Faerie Rogue Token#1)
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Faerie Miscreant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Scion of Oona > Bot2)
+! Bot2.Block(Memnite > Scion of Oona)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 18
+Bot1.Battlefield.Bitterblossom.Keywords = Shroud
+Bot1.Battlefield.Faerie Miscreant.Power = 2
+Bot1.Battlefield.Faerie Miscreant.Toughness = 2
+Bot1.Battlefield.Faerie Miscreant.Keywords = Flying; Shroud
+Bot1.Battlefield.Faerie Rogue Token#1.Power = 2
+Bot1.Battlefield.Faerie Rogue Token#1.Toughness = 2
+Bot1.Battlefield.Faerie Rogue Token#1.Keywords = Flying; Shroud
+Bot1.Battlefield.Scion of Oona.Power = 1

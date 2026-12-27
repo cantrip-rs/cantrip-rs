@@ -1,0 +1,65 @@
+# "You control" is the Scion's controller: Bot2 takes it with Act of Treason, so Bot2's Faerie Miscreant is 2/2 with shroud
+# and Bot1's is a 1/1 without it; when control ends at end of turn (CR 514.2) it is the other way around again.
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Faerie Miscreant
+Scion of Oona
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Faerie Miscreant
+Act of Treason
+Mountain
+Mox Ruby
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Faerie Miscreant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Battlefield.Mox Sapphire#4.Activate
+Bot1.Hand.Scion of Oona.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Faerie Miscreant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Scion of Oona)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Faerie Miscreant.Power = 2
+? Bot2.Battlefield.Faerie Miscreant.Keywords = Flying; Shroud
+? Bot1.Battlefield.Faerie Miscreant.Power = 1
+? Bot1.Battlefield.Faerie Miscreant.Keywords = Flying
+
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Faerie Miscreant.Power = 2
+Bot1.Battlefield.Faerie Miscreant.Keywords = Flying; Shroud
+Bot2.Battlefield.Faerie Miscreant.Power = 1
+Bot2.Battlefield.Faerie Miscreant.Keywords = Flying
