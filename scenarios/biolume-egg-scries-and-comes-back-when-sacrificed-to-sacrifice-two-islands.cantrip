@@ -1,0 +1,82 @@
+# Biolume Egg scries 2 as it enters. Sacrificed on turn 1, it waits in the graveyard and returns as Biolume Serpent,
+# a 4/4, at the beginning of that turn's end step (CR 603.7b, 712.11a). Its ability needs two Islands, not an Island
+# and a Forest; with it active Memnite can't block, and on turn 7, without it, Memnite can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Biolume Egg
+Carrion Feeder
+Island
+Forest
+Island
+Ornithopter
+Island
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Biolume Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Ornithopter)
+? Bot1.Battlefield.Biolume Egg.Power = 0
+? Bot1.Battlefield.Biolume Egg.Toughness = 4
+? Bot1.Battlefield.Biolume Egg.Keywords = Defender
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Biolume Egg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Biolume Egg; Black Lotus
+? Bot1.Battlefield.Count = 2
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Biolume Serpent.Power = 4
+? Bot1.Battlefield.Biolume Serpent.Toughness = 4
+? Bot1.Battlefield.Biolume Serpent.Transformed = true
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Biolume Serpent.Activate(Cost: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Biolume Serpent.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Island; Island; Black Lotus
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Biolume Serpent)
+! Bot2.Block(Memnite > Biolume Serpent)
+[T8 Bot2.Main1]
+? Bot2.Life = 16
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Biolume Serpent)
+Bot2.Block(Memnite > Biolume Serpent)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Memnite; Island; Island; Island
+Bot1.Battlefield = Carrion Feeder; Mox Jet; Forest; Biolume Serpent
