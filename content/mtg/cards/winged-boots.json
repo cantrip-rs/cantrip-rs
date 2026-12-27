@@ -1,0 +1,6 @@
+{
+  "name": "Winged Boots",
+  "manaCost": "{1}{U}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has flying and ward {4}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {4}.)\nEquip {1}"
+}
