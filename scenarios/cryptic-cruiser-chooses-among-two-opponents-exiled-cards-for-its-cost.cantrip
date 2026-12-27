@@ -1,0 +1,51 @@
+# "Put a card an opponent owns from exile into that player's graveyard" (CR 118.3, 602.2b) with cards of two opponents in exile: Bot1
+# chooses Bot3's Serra Angel, which goes to Bot3's graveyard. Bot2's Adrenaline Jockey stays in exile. The ability taps the Cruiser itself.
+# The Mountain and the Plains in the graveyards were discarded at cleanup.
+
+[Bot1 Deck]
+Swamp
+Black Lotus x2
+Transgress the Mind x2
+Cryptic Cruiser
+Island x20
+
+[Bot2 Deck]
+Adrenaline Jockey
+Mountain x20
+
+[Bot3 Deck]
+Serra Angel
+Plains x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Transgress the Mind.Cast(Bot2)
+Bot1.Choose(Adrenaline Jockey)
+Bot1.Hand.Transgress the Mind.Cast(Bot3)
+Bot1.Choose(Serra Angel)
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cryptic Cruiser.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+? Exile.Count = 2
+Bot1.Battlefield.Cryptic Cruiser.Activate(Bot1.Battlefield.Cryptic Cruiser)
+Bot1.Choose(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+? Turn = 7
+? Exile = Adrenaline Jockey
+? Bot2.Graveyard = Mountain
+? Bot3.Graveyard = Serra Angel; Plains
+? Bot1.Battlefield.Cryptic Cruiser.Tapped = true
