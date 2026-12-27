@@ -1,0 +1,38 @@
+# Wingsteed Rider (CR 603.2, 601.2c): Bot1 casts Mighty Leap (+2/+2) at its own 2/2 Rider. The counter resolves first: 2 + 1 + 2 = 5 power and toughness.
+
+[Bot1 Deck]
+Wingsteed Rider
+Mighty Leap
+Mox Pearl
+Black Lotus
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wingsteed Rider.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wingsteed Rider.Keywords = Flying
+Bot1.Hand.Mighty Leap.Cast(Bot1.Battlefield.Wingsteed Rider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Wingsteed Rider.Power = 5
+Bot1.Battlefield.Wingsteed Rider.Toughness = 5
