@@ -1,0 +1,11 @@
+{
+  "name": "Aura Thief",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Illusion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature dies, you gain control of all enchantments. (You don't get to move Auras.)",
+  "keywords": [
+    "Flying"
+  ]
+}
