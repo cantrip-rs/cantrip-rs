@@ -1,0 +1,6 @@
+{
+  "name": "Eldrazi Conscription",
+  "manaCost": "{8}",
+  "type": "Kindred Enchantment — Eldrazi Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +10/+10 and has trample and annihilator 2. (Whenever it attacks, defending player sacrifices two permanents of their choice.)"
+}

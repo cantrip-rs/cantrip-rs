@@ -1,0 +1,62 @@
+# Eldrazi Conscription enchants a creature (CR 303.4a): Sol Ring is refused. While it is attached Memnite is 11/11 with trample;
+# once Disenchant destroys it, Memnite is 1/1 without trample, and as it attacks no annihilator triggers: Bot2 keeps Ornithopter
+# and takes 1.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Sol Ring
+Eldrazi Conscription
+Disenchant
+Mass Hysteria
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Eldrazi Conscription.Cast(Bot1.Battlefield.Sol Ring; Ability: Without paying)
+Bot1.Hand.Eldrazi Conscription.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 11
+? Bot1.Battlefield.Memnite.Toughness = 11
+? Bot1.Battlefield.Memnite.Keywords = Trample
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Eldrazi Conscription; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Mass Hysteria.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Life = 19
+Bot2.Battlefield = Ornithopter
