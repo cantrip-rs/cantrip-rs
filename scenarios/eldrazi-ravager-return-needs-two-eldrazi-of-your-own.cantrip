@@ -1,0 +1,64 @@
+# Eldrazi Ravager's "Sacrifice two Eldrazi" (CR 118.3, 701.21a): with only Idol of False Gods, an Eldrazi that is no creature, the
+# cost can't be paid; neither Bot1's Memnite nor Bot2's Kozilek's Channeler can help. With a Channeler of its own Bot1 sacrifices
+# it and the Idol, whose own ability sees the Channeler die with it (CR 603.10a) and finds nothing to put a counter on; the
+# Ravager goes from the graveyard to the hand.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sol Ring
+Eldrazi Ravager
+Idol of False Gods
+Kozilek's Channeler
+Memnite
+Island x20
+
+[Bot2 Deck]
+Kozilek's Channeler
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Kozilek's Channeler)
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Eldrazi Ravager.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Eldrazi Ravager; Show and Tell; Black Lotus
+Bot1.Hand.Idol of False Gods.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Eldrazi Ravager.Activate(Cost: short)
+Bot1.Hand.Kozilek's Channeler.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Eldrazi Ravager.Activate
+Bot1.Pass
+? Stack.Count = 2
+? Bot1.Battlefield = Omniscience; Sol Ring; Memnite
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Kozilek's Channeler; Idol of False Gods; Show and Tell; Black Lotus
+Bot1.Hand = Eldrazi Ravager; Island
+Bot2.Battlefield = Kozilek's Channeler

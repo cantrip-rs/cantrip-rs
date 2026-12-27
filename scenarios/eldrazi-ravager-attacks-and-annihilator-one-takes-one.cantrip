@@ -1,0 +1,69 @@
+# Eldrazi Ravager (6/6, {5}{C}) is cast on turn one with Eldrazi Temple's {C} and five moxen. On turn three it attacks: its
+# annihilator 1 (CR 702.86a) makes Bot2 sacrifice one permanent of its choice, and Bot2 keeps the Island. The unblocked 6 damage
+# takes Bot2 from 20 to 14.
+
+[Bot1 Deck]
+Eldrazi Temple
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Eldrazi Ravager
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: Add {C}.)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eldrazi Ravager.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Eldrazi Ravager > Bot2)
+Bot2.Choose(Mox Sapphire)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot2.Battlefield = Island
+Bot1.Battlefield.Eldrazi Ravager.Power = 6

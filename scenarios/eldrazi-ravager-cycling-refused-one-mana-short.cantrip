@@ -1,0 +1,26 @@
+# Eldrazi Ravager's cycling costs {2}: with one white mana floating, the cycling activation is refused, and the Ravager stays in
+# hand with nothing drawn. The pool keeps its one white mana (CR 602.2, 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Eldrazi Ravager
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Eldrazi Ravager.Activate(Ability: Cycling; Mana: short)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Mox Pearl
