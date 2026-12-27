@@ -1,0 +1,94 @@
+# Glaive of the Guildpact on Isamaru (legendary 2/2): with no Gate yet, Isamaru is 2/2 with menace and vigilance (no power
+# change). On turn 5 Bot1 plays its Azorius Guildgate (one Gate: Isamaru 3/2) and moves the Glaive to the Ornithopter (drawn on
+# turn 3, cast for nothing). The Ornithopter is 1/2 flying, menace and vigilance, since the bonus and keywords do not depend on
+# the bearer being legendary; Isamaru is back to 2/2 with no keywords. The Ornithopter attacks an empty board and stays
+# untapped: Bot2 goes 20 to 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Glaive of the Guildpact
+Isamaru, Hound of Konda
+Ornithopter
+Azorius Guildgate
+Plains x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Glaive of the Guildpact.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Glaive of the Guildpact.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip {3})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Glaive of the Guildpact.AttachedTo = Isamaru, Hound of Konda
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Menace; Vigilance
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Glaive of the Guildpact.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {3})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Glaive of the Guildpact.AttachedTo = Ornithopter
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Menace; Vigilance
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Attack(Ornithopter > Bot2)
+? Bot1.Battlefield.Ornithopter.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+
+[Expect]
+Bot1.Battlefield.Glaive of the Guildpact.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Menace; Vigilance
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot2.Life = 19
