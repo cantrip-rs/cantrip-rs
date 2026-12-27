@@ -1,0 +1,11 @@
+{
+  "name": "Void Beckoner",
+  "manaCost": "{6}{B}{B}",
+  "type": "Creature — Nightmare Horror",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Deathtouch\nCycling {2}{B} ({2}{B}, Discard this card: Draw a card.)\nWhen you cycle this card, put a deathtouch counter on target creature you control.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
