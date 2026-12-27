@@ -1,0 +1,54 @@
+# Fall to Earth ({4}{W}) exiles Bot2's Grizzly Bears on Bot1's turn 5 and each player gains 3 life. Bot1 has four moxes cast on
+# turn 1 and three Plains by turn 5, so five mana is available; Bot2 casts the Bears on turn 4 with two Forests.
+
+[Bot1 Deck]
+Fall to Earth
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains x3
+Plains x10
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+4 Forest
+10 Forest
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fall to Earth.Cast(Bot2.Battlefield.Grizzly Bears)
+
+[Expect]
+Bot1.Graveyard = Fall to Earth
+Bot2.Battlefield = Forest; Forest
+Bot2.Graveyard.Count = 0
+Bot1.Life = 23
+Bot2.Life = 23

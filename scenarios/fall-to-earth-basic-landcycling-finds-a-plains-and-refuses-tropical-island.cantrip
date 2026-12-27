@@ -1,0 +1,33 @@
+# Fall to Earth's basic landcycling (CR 702.29e): a basic land card is found; Tropical Island has basic land types but is not a basic land (CR 205.4c), so it is refused.
+
+[Bot1 Deck]
+Fall to Earth
+Plains x2
+Island x4
+Plains
+Tropical Island
+Plains x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Fall to Earth.Activate(Ability: Basic landcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Fall to Earth.Activate(Ability: Basic landcycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Graveyard = Fall to Earth
+Bot1.Hand = Island; Island; Island; Island; Plains; Plains
+Bot1.Shuffles = 1
+Bot1.Searches = 1
