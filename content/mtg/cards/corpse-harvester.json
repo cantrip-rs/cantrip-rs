@@ -1,0 +1,8 @@
+{
+  "name": "Corpse Harvester",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{B}, {T}, Sacrifice a creature: Search your library for a Zombie card and a Swamp card, reveal them, put them into your hand, then shuffle."
+}

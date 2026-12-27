@@ -1,0 +1,61 @@
+# "Zombie" and "Swamp" are words in Corpse Harvester's text (CR 612.2): Artificial Evolution makes the one Elf and Magical Hack the
+# other Island. On turn 3 it is sacrificed for its own ability, which still searches by the changed words (CR 608.2h): Gravedigger and
+# Swamp are refused, Llanowar Elves and Island found.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Corpse Harvester
+Artificial Evolution
+Magical Hack
+Mox Jet
+Swamp
+Gravedigger
+Llanowar Elves
+Swamp
+Island
+Plains x8
+
+[Bot2 Deck]
+Opt x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Corpse Harvester.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Corpse Harvester; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Corpse Harvester; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Hand.Mox Jet.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Corpse Harvester.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Gravedigger)
+! Bot1.Search(Swamp)
+Bot1.Search(Llanowar Elves; Island)
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Omniscience
+Bot1.Hand = Island; Llanowar Elves
+Bot1.Revealed = Island; Llanowar Elves
+Bot1.Shuffles = 1

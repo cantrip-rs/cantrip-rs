@@ -1,0 +1,49 @@
+# Corpse Harvester's search with no Zombie card in the library: the rule allows a Zombie card to be left unfound (CR 701.23b), so only the
+# Swamp is found, and the library is still shuffled. Same turns as the first scenario; Ornithopter is the second creature.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Black Lotus
+Corpse Harvester
+Ornithopter
+Forest
+Island
+Island
+Swamp
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp#1.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Corpse Harvester.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Corpse Harvester.Activate
+Bot1.Choose(Corpse Harvester)
+Bot1.Search(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Ornithopter; Swamp
+Bot1.Graveyard = Corpse Harvester; Black Lotus
+Bot1.Hand = Forest; Island; Swamp
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
