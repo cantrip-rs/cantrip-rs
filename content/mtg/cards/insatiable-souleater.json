@@ -1,0 +1,8 @@
+{
+  "name": "Insatiable Souleater",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Phyrexian Beast",
+  "power": 5,
+  "toughness": 1,
+  "oracleText": "{G/P}: This creature gains trample until end of turn. ({G/P} can be paid with either {G} or 2 life.)"
+}

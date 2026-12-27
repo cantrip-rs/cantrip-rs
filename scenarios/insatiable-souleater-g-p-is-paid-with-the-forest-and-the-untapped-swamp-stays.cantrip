@@ -1,0 +1,41 @@
+# Insatiable Souleater's {G/P} with a Forest and an untapped Swamp both on the battlefield (turn 3): the green symbol is paid with
+# the Forest, and the Swamp (black) stays untapped. Turn 1 pays the {4} with Black Lotus (three black), and a Swamp for the fourth.
+# Bot1 stays at 20 life and the Souleater gains trample.
+
+[Bot1 Deck]
+Black Lotus
+Insatiable Souleater
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Insatiable Souleater.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Insatiable Souleater.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Insatiable Souleater.Keywords = Trample
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Swamp.Tapped = false
