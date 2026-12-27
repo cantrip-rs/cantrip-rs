@@ -1,0 +1,6 @@
+{
+  "name": "Unnatural Aggression",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nTarget creature you control fights target creature an opponent controls. If the creature an opponent controls would die this turn, exile it instead."
+}
