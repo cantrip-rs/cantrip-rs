@@ -1,0 +1,6 @@
+{
+  "name": "Thirsting Roots",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\n• Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}

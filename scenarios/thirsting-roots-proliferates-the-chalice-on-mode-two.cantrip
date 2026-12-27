@@ -1,0 +1,39 @@
+# Thirsting Roots ({G}) on Bot1's turn 3, choosing mode two: proliferate. Bot1 chooses the Everflowing Chalice (charge 1 to 2).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Everflowing Chalice
+Forest
+Thirsting Roots
+Island x20
+
+[Bot2 Deck]
+Forest x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thirsting Roots.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot1.Graveyard = Thirsting Roots
+Stack.Count = 0

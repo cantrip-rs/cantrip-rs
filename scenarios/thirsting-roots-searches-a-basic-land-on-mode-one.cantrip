@@ -1,0 +1,34 @@
+# Thirsting Roots ({G}) on Bot1's turn 1, choosing mode one: Bot1 searches the library for a basic land card and puts an
+# Island into its hand. The Chalice is still in hand, so the hand holds two cards and the library loses one Island.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Everflowing Chalice
+Forest
+Thirsting Roots
+Island x20
+
+[Bot2 Deck]
+Forest x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thirsting Roots.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 19
+Bot1.Graveyard = Thirsting Roots
+Stack.Count = 0
