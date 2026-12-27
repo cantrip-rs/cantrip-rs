@@ -1,0 +1,33 @@
+# Deadeye Quartermaster: Bot1 accepts the search and finds nothing although Bone Sabres is there (CR 701.23b); nothing is revealed and
+# the library is still shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Deadeye Quartermaster
+Island x4
+Bone Sabres
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Deadeye Quartermaster.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 9
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
