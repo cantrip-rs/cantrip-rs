@@ -1,0 +1,46 @@
+# Borrowed Grace with both modes, {2}{W} and one escalate of {1}{W}, paid exactly on turn 3: Bot1's Memnite and Ornithopter get +2/+2 and
+# Bot2's Memnite nothing. On turn 4 both modes are over (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Memnite
+Ornithopter
+Borrowed Grace
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Borrowed Grace.Cast
+Bot1.Modes(1; 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
