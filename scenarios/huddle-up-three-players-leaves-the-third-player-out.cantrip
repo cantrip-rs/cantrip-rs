@@ -1,0 +1,50 @@
+# Three players. Huddle Up targets Bot2 and Bot3 only. Bot2 and Bot3 each draw one (CR 115.3, 121.1): 7 + 1 = 8 each.
+# Bot1 (the caster, not a target) draws nothing from it. It holds 4: 7 cards, plus the card of its turn-1 draw step, which only a
+# two-player game skips (CR 103.8a, 103.8c), minus the 4 it cast.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Huddle Up
+Island
+Island
+Island
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Huddle Up.Cast
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot1; Bot2; Bot3)
+Bot1.Target(Bot2; Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot3.Hand.Count = 8
+Bot1.Graveyard = Huddle Up
+Bot1.Hand.Count = 4
