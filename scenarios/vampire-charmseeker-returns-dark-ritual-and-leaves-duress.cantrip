@@ -1,0 +1,58 @@
+# Vampire Charmseeker, {6}{U}{B} 3/4 Flying: when it enters, return target instant, sorcery, or creature card from a graveyard to its
+# owner's hand. Bot2 casts Dark Ritual (instant) and then Duress (sorcery) on turn 2 from one Swamp; both are in Bot2's graveyard, and
+# Duress is cast on an empty Bot1 hand. Bot1 pays eight (five Moxes, Black Lotus for three Blue) on turn 3 and the trigger has two legal
+# targets; Bot1 names Dark Ritual, the instant, and Duress stays in the graveyard (CR 400.7, 603.1).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Island
+Vampire Charmseeker
+Island x10
+
+[Bot2 Deck]
+Swamp
+Duress
+Dark Ritual
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dark Ritual.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vampire Charmseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Dark Ritual)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Duress
+Exile.Count = 0
+Bot1.Battlefield.Vampire Charmseeker.Power = 3
+Bot1.Battlefield.Vampire Charmseeker.Keywords = Flying

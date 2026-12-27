@@ -1,0 +1,55 @@
+# Vampire Charmseeker's ETB trigger takes a creature card, not an artifact: Llanowar Elves (a green creature that is not an artifact) dies to
+# Bot2's Lightning Bolt on turn 2, so it is in Bot1's graveyard next to the Bolt in Bot2's graveyard (an instant, also a legal target). Bot1
+# pays eight on turn 3 and names Llanowar Elves, which returns to hand (CR 603.1, 608.2b). Under an Artifact-only filter Elves cannot be
+# named, so the Target action fails.
+
+[Bot1 Deck]
+Llanowar Elves
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Vampire Charmseeker
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Target: Llanowar Elves)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vampire Charmseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Lightning Bolt
+Exile.Count = 0
+Bot1.Battlefield.Vampire Charmseeker.Power = 3
+Bot1.Battlefield.Vampire Charmseeker.Keywords = Flying
