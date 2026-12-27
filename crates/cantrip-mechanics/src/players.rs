@@ -151,6 +151,15 @@ pub fn each_opponent_loses_life_unless_sacrifices_or_discards(g: &mut dyn Game, 
     Ok(())
 }
 
+/// Whether `player` controls an artifact named `name` (CR 109.4, 201.2), as the layers have them now. The Crown, Scepter and Throne
+/// of Empires each ask it of the other two names.
+pub fn controls_artifact_named(q: &dyn Query, player: PlayerId, name: &str) -> bool {
+    q.permanents_of(player).into_iter().any(|id| {
+        let chars = q.chars(id);
+        chars.is(CardType::Artifact) && chars.is_named(name)
+    })
+}
+
 /// "Each opponent may sacrifice a permanent (`sacrifice`) of their choice or discard a card" as a sentence of its own, the next one
 /// doing something to "each opponent who didn't" (Osseous Sticktwister's "Then this creature deals damage equal to its power to each
 /// opponent who didn't sacrifice a permanent or discard a card this way"; Zoyowa Lava-Tongue's "Zoyowa deals 3 damage to each opponent
