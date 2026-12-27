@@ -1,0 +1,40 @@
+# Akroan Crusader, heroic: a spell you control that targets it makes a 1/1 red Soldier token with haste (CR 603.2). Brute Force on the 1/1 Crusader:
+# it becomes 4/4 and the token is a second creature.
+
+[Bot1 Deck]
+Akroan Crusader
+Mox Ruby
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Akroan Crusader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Akroan Crusader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Akroan Crusader.Power = 4
+Bot1.Battlefield.Akroan Crusader.Toughness = 4
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Soldier Token.Keywords = Haste
+Bot1.Battlefield.Soldier Token.Colors = Red
+Bot1.Battlefield.Soldier Token.Types = Creature
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Tapped = false
