@@ -5260,15 +5260,15 @@ const MAY_DRAW_THAT_MANY_ONCE: Question = Question::new("Draw", "draw that many 
 
 /// "You may draw that many cards. Do this only once each turn." (CR 603.2h, 121.3): the effect of a triggered ability whose
 /// `item.data[0]` is the number of +1/+1 counters just put, so it offers to draw that many. Asked only while its source has
-/// not drawn with this ability this turn, and spent only once a card was actually drawn, not by a yes whose draws a
-/// replacement took (CR 614.6, 603.2h); not offered to a player who can't draw that many (CR 121.3,
-/// 121.2b). Terrasymbiosis (counters put on a creature you control) and Chekov and McCoy (on itself) print it.
+/// not drawn with this ability this turn. Choosing to draw is what is done once (Screeching Scorchbeast's 2024-03-08 ruling: "Once
+/// you choose to do so, the ability will no longer trigger for the rest of the turn"), so a yes whose draws a replacement took
+/// uses it up too, and a refusal doesn't; not offered to a player who can't draw that many (CR 121.3, 121.2b).
+/// Terrasymbiosis (counters put on a creature you control) and Chekov and McCoy (on itself) print it.
 pub fn may_draw_that_many_once_each_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if item.data[0] == 0 || g.history().done_by(item) {
         return Ok(());
     }
-    let before = g.history().drawn(item.controller);
-    if may_draw(g, item.controller, item.object, item.data[0], &MAY_DRAW_THAT_MANY_ONCE)? && g.history().drawn(item.controller) > before {
+    if may_draw(g, item.controller, item.object, item.data[0], &MAY_DRAW_THAT_MANY_ONCE)? {
         g.note_done(item);
     }
     Ok(())

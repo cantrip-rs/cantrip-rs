@@ -1,6 +1,6 @@
-# Probe: Chekov and McCoy's "Do this only once each turn" (CR 603.2h) is spent only by a draw that happened. Bot2's Notion Thief
-# replaces Bot1's draw (CR 614.6: Bot1 skips it and Bot2 draws instead), so Bot1 has not drawn with the ability, and a second
-# Requisition Raid the same turn triggers it again.
+# Chekov and McCoy's "Do this only once each turn" (CR 603.2h) is used up by choosing to draw (Screeching Scorchbeast's
+# 2024-03-08 ruling), also when Bot2's Notion Thief replaces the draw (CR 614.6: Bot2 draws instead). A second Requisition
+# Raid the same turn puts another counter on him and nothing triggers: Bot2 draws no more.
 [Bot1 Deck]
 Forest
 Mox Emerald
@@ -45,10 +45,9 @@ Bot1.Battlefield.Forest.Activate
 Bot1.Hand.Requisition Raid.Cast
 Bot1.Modes(3)
 Bot1.Target(Bot1)
-Bot1.Accept
 [T3 Bot1.Main2]
 
 [Expect]
 Bot1.Battlefield.Chekov and McCoy.Power = 5
 Bot1.Hand.Count = 0
-Bot2.Hand.Count = 7
+Bot2.Hand.Count = 6
