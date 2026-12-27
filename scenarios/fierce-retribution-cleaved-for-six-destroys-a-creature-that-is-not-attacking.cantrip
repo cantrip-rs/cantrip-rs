@@ -1,0 +1,40 @@
+# Fierce Retribution's cleave cost is {5}{W}, and the cleaved spell has no "attacking" (CR 702.148a): in its own main
+# phase Bot1 can't cast it for its mana cost at Bot2's Memnite, nor cleaved with six blue mana; with a Plains for the
+# {W} it can, one blue mana is left over, and Memnite is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Fierce Retribution
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Fierce Retribution.Cast(Ability: Cleave; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Fierce Retribution.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Fierce Retribution.Cast(Ability: Cleave)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Fierce Retribution; Black Lotus
