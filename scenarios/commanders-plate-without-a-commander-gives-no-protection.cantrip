@@ -1,0 +1,35 @@
+# Commander's Plate with no commander (the 2020-11-10 ruling): +3/+3 and no protection at all.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Commander's Plate
+Mox Pearl
+Island x16
+
+[Bot2 Deck]
+
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Commander's Plate.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Commander's Plate.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+Bot1.Battlefield.Memnite.Power = 4

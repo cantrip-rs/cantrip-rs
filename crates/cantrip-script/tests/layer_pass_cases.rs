@@ -600,6 +600,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the enchantments its controller controls, and the synthetic boards hold none; its scenario shows none, one and two Alms counted for the creature the Helm is on, and an opponent's Alms not counted",
     ),
     (
+        "Commander's Plate",
+        "its protection effect reads its controller's commanders' color identity, and no synthetic object is a commander; its scenarios show the colors outside a white commander's identity and two partners', and none with no commander",
+    ),
+    (
         "Tangleweave Armor",
         "its effect reads the mana values of its controller's commanders, and no synthetic object is a commander; its scenarios show the greatest among them in any zone, none of an opponent's, not a phased-out one, and +0/+0 with none",
     ),

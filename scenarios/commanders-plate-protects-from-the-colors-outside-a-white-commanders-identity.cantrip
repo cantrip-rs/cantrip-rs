@@ -1,0 +1,62 @@
+# Commander's Plate: "+3/+3 and protection from each color that's not in your commander's color identity. Equip commander {3},
+# Equip {5}" (CR 903.4, 702.16a). With a white commander: Blue, Black, Red, Green. Equip commander takes only Isamaru, a
+# commander, for {3}; the Memnite takes it only for {5}. Bot2's commander doesn't change what Bot1's Plate gives.
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot2 Commander]
+Happy Hogan, Dauntless Driver
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Black Lotus
+Black Lotus
+Memnite
+Commander's Plate
+Island x16
+
+[Bot2 Deck]
+
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Commander's Plate.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+! Bot1.Battlefield.Commander's Plate.Activate(Memnite; Ability: commander)
+Bot1.Battlefield.Commander's Plate.Activate(Isamaru, Hound of Konda; Ability: commander)
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.ProtectionFrom = Black; Blue; Green; Red
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Commander's Plate.Activate(Memnite; Ability: Equip {5})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Commander's Plate.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.ProtectionFrom = Black; Blue; Green; Red
+Bot1.Battlefield.Memnite.Power = 4

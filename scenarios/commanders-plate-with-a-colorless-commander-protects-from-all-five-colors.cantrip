@@ -1,0 +1,40 @@
+# Commander's Plate with a commander that has no colors in its identity (the 2020-11-10 ruling): Hope of Ghirapur gives
+# protection from each of the five colors, unlike having no commander.
+
+[Format]
+Commander
+[Bot1 Commander]
+Hope of Ghirapur
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Commander's Plate
+Mox Pearl
+Island x16
+
+[Bot2 Deck]
+
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Commander's Plate.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Commander's Plate.Activate(Memnite; Ability: Equip {5})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.ProtectionFrom = Black; Blue; Green; Red; White
+Bot1.Battlefield.Memnite.Power = 4
