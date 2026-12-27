@@ -1,0 +1,38 @@
+# Elemental Masterpiece's "{U/R}{U/R}, Discard this card: Create a Treasure token." With {R}{W} in the pool it is refused for want of
+# mana (one blue or red short, though two mana are there); with {U} added it is activated, the card is discarded as the cost, before
+# the ability resolves, and {W} is left. One Treasure and no Elemental is made.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Elemental Masterpiece
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Elemental Masterpiece.Activate(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Elemental Masterpiece.Activate
+Bot1.Pass
+? Bot1.Graveyard = Elemental Masterpiece
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Sapphire; Treasure Token
+Bot1.Battlefield.Treasure Token.Tapped = false
