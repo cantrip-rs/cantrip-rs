@@ -1,0 +1,40 @@
+# "Up to one target creature": with X = 1 Bot2 is the player who draws, no creature is chosen and there is no token. With X = 0 nobody
+# draws, and Memnite, mana value 0, is copied.
+
+[Variant]
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Here Comes a New Hero! x2
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Here Comes a New Hero!.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 8
+? Bot1.Battlefield.Memnite.ManaValue = 0
+Bot1.Hand.Here Comes a New Hero!.Cast(X: 0)
+Bot1.Target(Bot1)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+
+[Expect]
+Bot1.Battlefield = Memnite; Memnite; Mox Sapphire
