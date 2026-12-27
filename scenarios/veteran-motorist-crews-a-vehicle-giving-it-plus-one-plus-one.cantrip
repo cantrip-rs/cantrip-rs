@@ -1,0 +1,55 @@
+# Veteran Motorist crews Funeral Longboat (a 3/3 Vehicle with crew 1) on turn 5. Its "Whenever this creature crews a Vehicle" trigger gives the
+# Longboat +1/+1 until end of turn, so it is a 4/4 creature. Crewing taps Veteran Motorist. A Longboat that stays 3/3 would fail the Power check.
+
+[Bot1 Deck]
+Mountain
+Plains
+Veteran Motorist
+Funeral Longboat
+Island x3
+Swamp
+Forest
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Veteran Motorist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Island)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Funeral Longboat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Funeral Longboat.Activate(Ability: Crew)
+Bot1.Choose(Veteran Motorist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Funeral Longboat.Power = 4
+Bot1.Battlefield.Funeral Longboat.Toughness = 4
+Bot1.Battlefield.Veteran Motorist.Tapped = true

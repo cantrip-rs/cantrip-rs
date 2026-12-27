@@ -1,0 +1,39 @@
+# Veteran Motorist enters on turn 3 and its "When this creature enters, scry 2" looks at the two cards under the turn-3 draw (Swamp, then Forest).
+# Bot1 keeps Forest on top and puts Swamp on the bottom. A scry 1 would reveal only Swamp, so the two-card Arrange would be refused.
+
+[Bot1 Deck]
+Mountain
+Plains
+Veteran Motorist
+Island x4
+Lightning Bolt
+Swamp
+Forest
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Veteran Motorist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Swamp)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Veteran Motorist.Power = 3
+Bot1.Battlefield.Veteran Motorist.Toughness = 1
+Bot1.Library.Count = 19
