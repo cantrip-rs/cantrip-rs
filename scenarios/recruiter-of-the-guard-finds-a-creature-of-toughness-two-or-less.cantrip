@@ -1,0 +1,47 @@
+# Recruiter of the Guard: "When this creature enters, you may search your library for a creature card with toughness 2 or
+# less, reveal it, put it into your hand, then shuffle." Bot1 accepts. Hill Giant is refused: its toughness is 3. Pacifism is
+# refused: it is not a creature card. Ball Lightning is a creature card with toughness 1 (power 6 does not matter), so it is
+# found. The search is for one card: Ball Lightning and Grizzly Bears together are refused. It is revealed and put into the
+# hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Recruiter of the Guard
+Island
+Island
+Island
+Hill Giant
+Pacifism
+Ball Lightning
+Grizzly Bears
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Recruiter of the Guard.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Hill Giant)
+! Bot1.Search(Pacifism)
+! Bot1.Search(Ball Lightning; Grizzly Bears)
+Bot1.Search(Ball Lightning)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Ball Lightning
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mox Ruby; Recruiter of the Guard
+Bot1.Revealed = Ball Lightning
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
