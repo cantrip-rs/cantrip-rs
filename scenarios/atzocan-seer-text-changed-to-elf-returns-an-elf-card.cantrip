@@ -1,0 +1,53 @@
+# "Dinosaur" is a word of the ability's text (CR 612.2): Artificial Evolution makes it Elf. The ability then refuses Raptor
+# Hatchling and returns Llanowar Elves, and still reads the changed word as it resolves with the sacrificed Seer gone
+# (CR 113.7a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Atzocan Seer
+One with Nothing
+Raptor Hatchling
+Llanowar Elves
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Atzocan Seer.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Atzocan Seer)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot1.Modes(Dinosaur)
+Bot1.Modes(Elf)
+! Bot1.Battlefield.Atzocan Seer.Activate(Bot1.Graveyard.Raptor Hatchling; Ability: Return)
+Bot1.Battlefield.Atzocan Seer.Activate(Bot1.Graveyard.Llanowar Elves; Ability: Return)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Llanowar Elves
+Bot1.Graveyard.Raptor Hatchling.Power = 1
+Bot1.Graveyard.Atzocan Seer.Power = 2

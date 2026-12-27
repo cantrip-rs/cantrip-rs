@@ -1,0 +1,8 @@
+{
+  "name": "Atzocan Seer",
+  "manaCost": "{1}{G}{W}",
+  "type": "Creature — Human Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}: Add one mana of any color.\nSacrifice this creature: Return target Dinosaur card from your graveyard to your hand."
+}

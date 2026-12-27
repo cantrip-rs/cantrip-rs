@@ -1,0 +1,75 @@
+# Atzocan Seer's second ability (CR 602.1a, 115.1): with only Bot2's Colossal Dreadmaw in a graveyard it has no legal target and
+# cannot be activated. Later, on Bot2's turn and in response to a Lightning Bolt, Bot1 taps the Seer for mana and then
+# sacrifices it, tapped (ruling 2018-01-19). Grizzly Bears (not a Dinosaur) and Bot2's Dreadmaw are refused; the choice is
+# between Raptor Hatchling and Crib Swap, a Kindred instant with changeling: a Dinosaur card that is no creature card.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Atzocan Seer
+One with Nothing
+Raptor Hatchling
+Grizzly Bears
+Crib Swap
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+One with Nothing
+Colossal Dreadmaw
+Island
+Island
+Island
+Island
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Atzocan Seer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Colossal Dreadmaw.Power = 6
+! Bot1.Battlefield.Atzocan Seer.Activate(Ability: Return)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Atzocan Seer)
+Bot2.Pass
+Bot1.Battlefield.Atzocan Seer.Activate(Ability: {T}; Color: Green)
+? Bot1.Battlefield.Atzocan Seer.Tapped = true
+! Bot1.Battlefield.Atzocan Seer.Activate(Bot1.Graveyard.Grizzly Bears; Ability: Return)
+! Bot1.Battlefield.Atzocan Seer.Activate(Bot2.Graveyard.Colossal Dreadmaw; Ability: Return)
+Bot1.Battlefield.Atzocan Seer.Activate(Bot1.Graveyard.Crib Swap; Ability: Return)
+? Turn = 4
+? Stack.Count = 2
+? Bot1.Battlefield.Atzocan Seer = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Crib Swap
+Bot1.Graveyard.Atzocan Seer.Power = 2
+Bot1.Graveyard.Raptor Hatchling.Power = 1
+Bot2.Graveyard.Colossal Dreadmaw.Power = 6

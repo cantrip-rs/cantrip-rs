@@ -1,0 +1,68 @@
+# "Your graveyard" and "your hand" are those of the ability's controller, not the Seer's owner (CR 109.5, 602.2a). Bot2 takes
+# Bot1's Atzocan Seer with Act of Treason and sacrifices it: Bot1's Raptor Hatchling is refused, Bot2's Colossal Dreadmaw
+# returns to Bot2's hand, and the Seer goes to its owner's graveyard (CR 701.21a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Atzocan Seer
+One with Nothing
+Raptor Hatchling
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+One with Nothing
+Colossal Dreadmaw
+Raptor Hatchling
+Island
+Island
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Atzocan Seer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Atzocan Seer)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Atzocan Seer.Activate(Bot1.Graveyard.Raptor Hatchling; Ability: Return)
+Bot2.Battlefield.Atzocan Seer.Activate(Bot2.Graveyard.Colossal Dreadmaw; Ability: Return)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand = Colossal Dreadmaw
+Bot2.Graveyard.Raptor Hatchling.Power = 1
+Bot1.Graveyard.Atzocan Seer.Power = 2
+Bot1.Graveyard.Raptor Hatchling.Power = 1

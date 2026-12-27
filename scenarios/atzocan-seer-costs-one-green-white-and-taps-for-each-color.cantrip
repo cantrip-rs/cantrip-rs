@@ -1,0 +1,68 @@
+# Atzocan Seer: a {1}{G}{W} 2/3 green and white Human Druid creature. Refused with {U}{R}{W} (no green) and with {U}{R}{G} (no
+# white), then cast off exactly {W}{R}{G}. "{T}: Add one mana of any color." is a mana ability with a {T} cost on a creature
+# (CR 302.6, 605.3b): refused the turn it came, then taken on five turns for each color, using no stack and leaving it tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Atzocan Seer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Atzocan Seer.Cast(Mana: short)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Atzocan Seer.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Atzocan Seer.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Battlefield.Atzocan Seer.Activate
+? Bot1.Battlefield.Atzocan Seer.Types = Creature
+? Bot1.Battlefield.Atzocan Seer.Subtypes = Druid; Human
+? Bot1.Battlefield.Atzocan Seer.Colors = Green; White
+? Bot1.Battlefield.Atzocan Seer.Power = 2
+? Bot1.Battlefield.Atzocan Seer.Toughness = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Atzocan Seer.Activate(Color: White)
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Atzocan Seer.Tapped = true
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Atzocan Seer.Activate(Color: Blue)
+? Bot1.Mana = {U}
+[T11 Bot1.Main1]
+Bot1.Battlefield.Atzocan Seer.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T13 Bot1.Main1]
+Bot1.Battlefield.Atzocan Seer.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T15 Bot1.Main1]
+Bot1.Battlefield.Atzocan Seer.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Atzocan Seer.Tapped = true
