@@ -1,0 +1,53 @@
+# Tempted by the Oriq: the target must be a creature or planeswalker an opponent controls with mana value 3 or less (CR 115.1, 202.3,
+# 608.2b). On turn 8 Bot2 casts Aurochs (mana value 4), and on turn 9 Bot1 has five Islands for the {1}{U}{U}{U} cost but may not
+# target Aurochs, so the spell is not offered for it and stays in hand.
+
+[Bot1 Deck]
+Island x5
+Tempted by the Oriq
+Mountain x20
+
+[Bot2 Deck]
+Forest x6
+Ambush Wolf
+Aurochs
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Aurochs.Cast()
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Tempted by the Oriq.Cast(Bot2.Battlefield.Aurochs)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Forest; Forest; Forest; Forest; Aurochs
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Island
+Bot2.Battlefield = Forest; Forest; Forest; Forest; Aurochs
+Bot2.Life = 20
+Bot1.Life = 20

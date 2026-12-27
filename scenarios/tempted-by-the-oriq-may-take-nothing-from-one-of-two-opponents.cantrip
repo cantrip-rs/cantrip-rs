@@ -1,0 +1,43 @@
+# Tempted by the Oriq: "up to one target" lets Bot1 name nothing for Bot2 and still take Bot3's Memnite (CR 115.1).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Tempted by the Oriq
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tempted by the Oriq.Cast()
+Bot1.Target()
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Mox Sapphire; Mox Jet; Memnite
+Bot2.Battlefield = Memnite
+Bot3.Battlefield =
