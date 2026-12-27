@@ -1,0 +1,49 @@
+# Kaya, Bane of the Dead: hexproof from a color is a hexproof ability too (CR 702.11e). In response to her -3 on the Memnite Bot2 casts Veil of
+# Summer, which gives Bot2 and its permanents hexproof from blue and from black: the white and black Kaya exiles the Memnite all the same, and the
+# black Duress may still target Bot2.
+
+[Bot1 Deck]
+Black Lotus x2
+Kaya, Bane of the Dead
+Swamp
+Duress
+Island x20
+
+[Bot2 Deck]
+Forest
+Veil of Summer
+Memnite
+Mind Stone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Bane of the Dead.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Bane of the Dead.Activate(Memnite; Ability: Exile target creature)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Veil of Summer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile = Memnite
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mind Stone)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Memnite
+Bot2.Graveyard = Mind Stone; Veil of Summer
