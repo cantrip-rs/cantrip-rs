@@ -1,0 +1,6 @@
+{
+  "name": "Cloud's Limit Break",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Tiered (Choose one additional cost.)\n• Cross-Slash — {0} — Destroy target tapped creature.\n• Blade Beam — {1} — Destroy any number of target tapped creatures with different controllers.\n• Omnislash — {3}{W} — Destroy all tapped creatures."
+}
