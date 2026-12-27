@@ -1,0 +1,42 @@
+# Lay of the Land: "Search your library for a basic land card, reveal it, put it into your hand, then shuffle." Taiga is
+# refused: it is a land, but not basic. Grizzly Bears is refused: it is not a land. Mountain is a basic land card, so it is
+# found. The search is for one card: Mountain and Wastes together are refused. It is revealed and put into the hand, and the
+# library is shuffled.
+
+[Bot1 Deck]
+Forest
+Lay of the Land
+Air Elemental
+Air Elemental
+Air Elemental
+Air Elemental
+Air Elemental
+Taiga
+Grizzly Bears
+Mountain
+Wastes
+Air Elemental x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lay of the Land.Cast
+? Bot1.Mana =
+! Bot1.Search(Taiga)
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Mountain; Wastes)
+Bot1.Search(Mountain)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Air Elemental; Air Elemental; Air Elemental; Air Elemental; Air Elemental; Mountain
+Bot1.Battlefield = Forest
+Bot1.Graveyard = Lay of the Land
+Bot1.Revealed = Mountain
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
