@@ -1,0 +1,90 @@
+# What does not make Jin-Gitaxias draw: Hill Giant, a creature spell with mana value 4, and Fireball with X = 1,
+# mana value 2. With X = 2 it is 3 (CR 202.3e) and does. Bot2's Shock at Jin-Gitaxias is countered for want of
+# ward's {2}, with only {B} to pay, and an opponent's Divination draws Bot1 nothing.
+
+[Bot1 Deck]
+Black Lotus
+Jin-Gitaxias
+Mox Sapphire
+Mox Ruby
+Mountain
+Black Lotus
+Hill Giant
+Fireball
+Fireball
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Divination
+Mox Jet
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jin-Gitaxias.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 1
+Bot1.Hand.Hill Giant.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Jin-Gitaxias)
+? Bot2.Mana = {B}
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+Bot2.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Jin-Gitaxias.Damage = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+? Stack = Divination
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Life = 19
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fireball.Cast(X: 2)
+Bot1.Target(Bot2)
+? Stack = Jin-Gitaxias; Fireball
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Divination; Black Lotus; Shock

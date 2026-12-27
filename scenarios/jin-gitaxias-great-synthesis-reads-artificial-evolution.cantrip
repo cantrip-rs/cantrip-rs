@@ -1,0 +1,68 @@
+# The Great Synthesis with its "Phyrexian" made "Goblin" by Artificial Evolution (CR 612.2) returns all non-Goblin
+# creatures: the Phyrexian Walker leaves and Goblin Piker stays.
+
+[Bot1 Deck]
+Black Lotus
+Jin-Gitaxias
+Mox Sapphire
+Mox Jet
+Island
+Artificial Evolution
+Island
+Island x12
+Island x12
+
+[Bot2 Deck]
+Phyrexian Walker
+Mountain
+Mox Ruby
+Goblin Piker
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jin-Gitaxias.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T15 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jin-Gitaxias.Activate(Ability: Exile Jin-Gitaxias)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Artificial Evolution.Cast(The Great Synthesis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Phyrexian)
+Bot1.Modes(Goblin)
+[T17 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mountain; Mox Ruby; Goblin Piker
+
+[Expect]
+Bot2.Hand.Phyrexian Walker.Colors.Count = 0

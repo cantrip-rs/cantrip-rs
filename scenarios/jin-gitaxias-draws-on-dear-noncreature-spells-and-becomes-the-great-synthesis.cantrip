@@ -1,0 +1,109 @@
+# Jin-Gitaxias draws for Divination, mana value 3. With six cards in hand its last ability is refused, with seven it
+# returns as The Great Synthesis: I draws seven, and with no maximum hand size Bot1 keeps them all; II returns every
+# creature but the Phyrexian Walker, both players'; III casts Craw Wurm and Fireball, X being 0, for nothing, and
+# Jin-Gitaxias is back, front face up, before either resolves.
+
+[Bot1 Deck]
+Black Lotus
+Jin-Gitaxias
+Mox Sapphire
+Mox Jet
+Island
+Divination
+Craw Wurm
+Island
+Fireball
+Ornithopter
+Island x12
+Island x12
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jin-Gitaxias.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jin-Gitaxias.Transformed = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Divination.Cast
+? Stack = Jin-Gitaxias; Divination
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Jin-Gitaxias.Activate(Ability: Exile Jin-Gitaxias)
+[T9 Bot1.Main1]
+? Bot1.Hand.Count = 7
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jin-Gitaxias.Activate(Ability: Exile Jin-Gitaxias)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Great Synthesis.Transformed = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 14
+Bot1.Hand.Ornithopter.Cast
+[T10 Bot2.Main1]
+? Bot1.Hand.Count = 13
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Island; Mox Sapphire; Mox Jet; The Great Synthesis
+? Bot2.Battlefield = Phyrexian Walker
+? Bot1.Hand.Ornithopter.Colors.Count = 0
+? Bot2.Hand.Memnite.Colors.Count = 0
+? Bot1.Hand.Count = 15
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Craw Wurm)
+Bot1.Choose(Fireball)
+Bot1.Target(Bot2)
+Bot1.Choose()
+? Bot1.Battlefield.Jin-Gitaxias.Transformed = (absent)
+? Bot1.Battlefield.The Great Synthesis = (absent)
+? Stack = Fireball; Craw Wurm
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Craw Wurm.Power = 6
+Bot1.Hand.Count = 14
+Bot1.Graveyard = Fireball; Divination; Black Lotus
+Stack.Count = 0
