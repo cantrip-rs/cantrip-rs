@@ -1,0 +1,50 @@
+# Treacherous Vampire, "sacrifice it unless you exile a card from your graveyard" (CR 603.2, 118.12, 701.21a): on turn 3 it attacks and
+# Bot1 declines to exile a card, so the Vampire is sacrificed before blockers. Bot2 takes no damage, and the graveyard keeps its five
+# Lotuses plus the Vampire (six cards, under threshold, so no life is lost).
+
+[Bot1 Deck]
+Treacherous Vampire
+Black Lotus x7
+Swamp x20
+
+[Bot2 Deck]
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Treacherous Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Treacherous Vampire)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Treacherous Vampire = (absent)

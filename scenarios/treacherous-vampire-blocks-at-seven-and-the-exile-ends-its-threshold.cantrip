@@ -1,0 +1,56 @@
+# Treacherous Vampire is 6/6 with seven cards in Bot1's graveyard. "Attacks or blocks": as it blocks Memnite, Bot1 exiles a card to keep
+# it (CR 118.12a), which leaves six, so it is 4/4.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Treacherous Vampire
+Black Lotus x7
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Treacherous Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Treacherous Vampire > Memnite)
+? Bot1.Battlefield.Treacherous Vampire.Power = 6
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.PayCost
+Bot1.Choose(Black Lotus)
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Treacherous Vampire.Power = 4
+? Bot1.Battlefield.Treacherous Vampire.Toughness = 4
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Treacherous Vampire.Damage = 1

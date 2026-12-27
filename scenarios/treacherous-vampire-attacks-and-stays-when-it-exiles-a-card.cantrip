@@ -1,0 +1,52 @@
+# Treacherous Vampire, "Whenever this creature attacks or blocks, sacrifice it unless you exile a card from your graveyard" (CR 603.2,
+# 118.12): Bot1 casts it on turn 1 after five Black Lotuses are sacrificed (five cards in the graveyard, under threshold). On turn 3 it
+# attacks; Bot1 pays by exiling a card from the graveyard, so it stays. Bot2's Elvish Mystic has no flying and cannot block it, so 4 gets through.
+
+[Bot1 Deck]
+Treacherous Vampire
+Black Lotus x7
+Swamp x20
+
+[Bot2 Deck]
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Treacherous Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Treacherous Vampire)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Elvish Mystic > Treacherous Vampire)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Treacherous Vampire.Tapped = true
