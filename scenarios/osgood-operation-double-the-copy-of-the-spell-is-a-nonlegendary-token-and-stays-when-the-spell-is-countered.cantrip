@@ -1,0 +1,52 @@
+# Osgood, Operation Double: "When you cast this spell, create a token that's a copy of it, except it isn't legendary." The trigger resolves first, with the
+# spell still on the stack: the token is a 2/2 Osgood without the legendary supertype. Bot2 then counters the spell, and the token stays.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Osgood, Operation Double
+Forest x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Counterspell
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Osgood, Operation Double.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Gleemox; Osgood, Operation Double
+? Bot1.Battlefield.Osgood, Operation Double.Token = true
+? Bot1.Battlefield.Osgood, Operation Double.Supertypes = (absent)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Osgood, Operation Double)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Osgood, Operation Double.Power = 2
+Bot1.Battlefield.Osgood, Operation Double.Subtypes = Alien; Human; Shapeshifter
+Bot1.Battlefield = Gleemox; Osgood, Operation Double
+Bot1.Graveyard = Osgood, Operation Double; Black Lotus
