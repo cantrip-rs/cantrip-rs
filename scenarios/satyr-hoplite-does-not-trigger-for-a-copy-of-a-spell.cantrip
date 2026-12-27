@@ -1,0 +1,46 @@
+# A copy of a spell is put on the stack, not cast (CR 707.10), so it triggers no heroic ability. Bot1's Brute Force
+# targets Memnite; Fork copies it and the copy's new target is Satyr Hoplite. The Hoplite gets +3/+3 and no counter.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Satyr Hoplite
+Memnite
+Brute Force
+Fork
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Satyr Hoplite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Fork.Cast(Stack.Brute Force)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Satyr Hoplite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Satyr Hoplite.Power = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Satyr Hoplite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Satyr Hoplite.Power = 4
+Bot1.Battlefield.Memnite.Power = 4

@@ -1,0 +1,45 @@
+# "Heroic" is an ability word with no rules meaning (CR 207.2c); the ability triggers on casting a spell that targets
+# the creature. Seeds of Strength targets Satyr Hoplite with each of its three sentences and is one spell cast, so one
+# trigger goes on the stack (CR 603.2c) and resolves before the spell.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Satyr Hoplite
+Mox Pearl
+Seeds of Strength
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Satyr Hoplite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Seeds of Strength.Cast
+Bot1.Target(Bot1.Battlefield.Satyr Hoplite)
+Bot1.Target(Bot1.Battlefield.Satyr Hoplite)
+Bot1.Target(Bot1.Battlefield.Satyr Hoplite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Satyr Hoplite.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Satyr Hoplite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Satyr Hoplite.Power = 5
