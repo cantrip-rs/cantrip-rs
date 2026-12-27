@@ -1,0 +1,28 @@
+# Littjara Mirrorlake's {T} adds {U}, which pays for Twiddle on turn 3.
+
+[Variant]
+Bot1: hand 3; maximum 8
+
+[Bot1 Deck]
+Littjara Mirrorlake
+Twiddle
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Littjara Mirrorlake.Play
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Hand.Twiddle.Cast(Mox Pearl)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Littjara Mirrorlake.Activate(Ability: Add)
+? Bot1.Mana = {U}
+Bot1.Hand.Twiddle.Cast(Mox Pearl)
+Bot1.Modes(Tap)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Pearl.Tapped = true
