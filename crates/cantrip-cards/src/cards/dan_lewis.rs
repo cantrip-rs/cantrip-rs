@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::attach::{attached_object, equip};
-use cantrip_mechanics::statics;
+use cantrip_mechanics::{lands, statics};
 use cantrip_oracle as oracle;
 
 const ARTIFACTS_ARE_EQUIPMENT: &str =
@@ -10,11 +10,6 @@ const ARTIFACTS_ARE_EQUIPMENT: &str =
 /// each object.
 fn your_other_artifacts(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     statics::your_artifacts(q, source, affected, so_far) && !so_far.is(CardType::Creature) && !so_far.has_subtype(Subtype::Equipment)
-}
-
-/// Layer 4 (CR 613.1d): the artifact type Equipment added; they keep every type and ability they have.
-fn equipment_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.subtypes = chars.subtypes.with(Subtype::Equipment);
 }
 
 /// Layer 6 (CR 613.1f): both abilities, this card's `delayed` ones, in their printed order.
@@ -33,7 +28,8 @@ pub static CARD: CardDef = CardDef {
         equip(mana("{1}"), "Equip {1}"),
     ],
     statics: &[
-        static_ability(Layer::Type, your_other_artifacts, equipment_too, ARTIFACTS_ARE_EQUIPMENT),
+        // Layer 4 (CR 613.1d): they keep every type and ability they have.
+        static_ability(Layer::Type, your_other_artifacts, statics::also_a::<{ lands::sub(Subtype::Equipment) }>, ARTIFACTS_ARE_EQUIPMENT),
         // CR 613.6: the effect that began in layer 4 applies to the same artifacts in layer 6.
         static_ability(Layer::Ability, statics::itself, grant_both, ARTIFACTS_ARE_EQUIPMENT).continues(),
     ],

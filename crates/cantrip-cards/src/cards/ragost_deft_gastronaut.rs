@@ -1,17 +1,11 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::{self, grant_delayed_ability};
 use cantrip_mechanics::triggers::EACH_END_STEP;
-use cantrip_mechanics::{effects, history, targets};
+use cantrip_mechanics::{effects, history, lands, targets};
 use cantrip_oracle as oracle;
 
 const ARTIFACTS_ARE_FOODS: &str =
     "Artifacts you control are Foods in addition to their other types and have \"{2}, {T}, Sacrifice this artifact: You gain 3 life.\"";
-
-/// Layer 4 (CR 613.1d, 205.3g): "are Foods in addition to their other types" - the artifact type Food added; the artifacts keep
-/// every type, subtype and ability they have (the ruling).
-fn foods_too(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.subtypes = chars.subtypes.with(Subtype::Food);
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
@@ -31,7 +25,8 @@ pub static CARD: CardDef = CardDef {
         "{2}, {T}, Sacrifice this artifact: You gain 3 life.",
     )],
     statics: &[
-        static_ability(Layer::Type, statics::your_artifacts, foods_too, ARTIFACTS_ARE_FOODS),
+        // Layer 4 (CR 613.1d, 205.3g): the artifacts keep every type, subtype and ability they have (the ruling).
+        static_ability(Layer::Type, statics::your_artifacts, statics::also_a::<{ lands::sub(Subtype::Food) }>, ARTIFACTS_ARE_FOODS),
         // CR 613.6: the effect that began in layer 4 applies to the same artifacts in layer 6.
         static_ability(Layer::Ability, statics::itself, grant_delayed_ability, ARTIFACTS_ARE_FOODS).continues(),
     ],

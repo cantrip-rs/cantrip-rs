@@ -573,7 +573,8 @@ pub fn has_delayed_ability<const INDEX: u8>(view: &dyn LayerQuery, source: Objec
 
 /// "... is a [subtype] in addition to its other types" (layer 4) as a static ability's `StaticDef::apply`, `SUBTYPE` a
 /// `Subtype` as `u16` (`lands::sub`). The subtype is a word of the source's text (CR 612.2). Astrologian's Planisphere
-/// (Wizard), Dark Knight's Greatsword (Knight), Samurai's Katana (Samurai) and Laughing Jasper Flint (Mercenary) print it.
+/// (Wizard), Dark Knight's Greatsword (Knight), Samurai's Katana (Samurai) and Laughing Jasper Flint (Mercenary) print it, and with an artifact type,
+/// which no text-changing effect changes, Ragost, Deft Gastronaut (Food), Dan Lewis (Equipment) and Senator Peacock (Clue).
 pub fn also_a<const SUBTYPE: u16>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     if let Some(word) = subtype_word(view, source, SUBTYPE) {
         chars.subtypes = chars.subtypes.with(word);
