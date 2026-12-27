@@ -1,0 +1,35 @@
+# Bot2 pays {1} and its Memnite resolves after the Coatl (CR 118.12a).
+
+[Bot1 Deck]
+Black Lotus
+Hope-Ender Coatl
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hope-Ender Coatl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.PayCost
+? Stack.Count = 2
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Memnite; Mox Jet
+Bot1.Battlefield = Hope-Ender Coatl
