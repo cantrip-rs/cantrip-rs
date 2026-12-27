@@ -1,0 +1,72 @@
+# Space Marine Devastator: "destroy up to one target artifact or enchantment." On turn 3 Bot2's Llanowar Elves is
+# refused, naming Mox Emerald and Glorious Anthem together is refused, and the Anthem is destroyed. A second
+# Devastator, cast the same turn, names nothing, and Mox Emerald stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Jet
+Space Marine Devastator
+Space Marine Devastator
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Black Lotus
+Glorious Anthem
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Space Marine Devastator.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Llanowar Elves)
+! Bot1.Target(Mox Emerald; Glorious Anthem)
+Bot1.Target(Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Space Marine Devastator.Cast(Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Llanowar Elves; Mox Emerald
+Bot2.Graveyard = Glorious Anthem; Black Lotus
+Bot1.Battlefield.Count = 4
