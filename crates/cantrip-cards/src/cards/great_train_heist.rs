@@ -31,10 +31,6 @@ fn creature_you_control_deals_combat_damage_to_that_player(q: &dyn Query, me: &A
     (fired.subject == q.event_subject()).then_some(fired)
 }
 
-fn create_a_tapped_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_tapped_treasure(g, item.controller)
-}
-
 const MODES: &[ModeDef] = &[
     mode(
         untap_and_extra_combat,
@@ -61,7 +57,7 @@ pub static CARD: CardDef = CardDef {
     modal: Some(&MODAL),
     delayed: &[triggered(
         when_asked(EventMask::DAMAGE, creature_you_control_deals_combat_damage_to_that_player),
-        create_a_tapped_treasure,
+        tokens::create_a_tapped_treasure,
         "Whenever a creature you control deals combat damage to that player this turn, create a tapped Treasure token.",
     )],
     ..oracle::GREAT_TRAIN_HEIST

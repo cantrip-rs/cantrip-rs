@@ -361,6 +361,19 @@ pub fn create_tapped_treasure(g: &mut dyn Game, controller: PlayerId) -> Result<
     Ok(())
 }
 
+/// "Create a tapped Treasure token" as a whole effect, under `item`'s controller. Green Goblin, Nemesis, Ognis, the Dragon's
+/// Lash and Great Train Heist print it.
+pub fn create_a_tapped_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_tapped_treasure(g, item.controller)
+}
+
+/// "Create that many Treasure tokens" (CR 111.10a, 510.2): as many as the combat damage dealt, `data[0]` of a trigger that fires for
+/// one creature and its amount. Ant-Man, Elusive Avenger and Old Gnawbone make them.
+pub fn create_that_many_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_by_rule(g, item.controller, &TREASURE, item.data[0], false)?;
+    Ok(())
+}
+
 /// A colorless Powerstone artifact token with "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell."
 /// (CR 111.10h, 106.6). Cityscape Leveler, Excavation Explosion, Fallaji Excavation and Thran Spider make it.
 pub static POWERSTONE: CardDef = CardDef {
@@ -1561,6 +1574,12 @@ pub static CITIZEN: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Citizen)
 };
+
+/// "Create two 1/1 green and white Citizen creature tokens" (CR 111.4). Caldaia Guardian and Prosperous Partnership make them.
+pub fn create_two_citizens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &CITIZEN, 2)?;
+    Ok(())
+}
 
 /// The 1/1 green and white Kithkin creature token. Clachan Festival and Kinbinding make it.
 pub static KITHKIN: CardDef = CardDef {

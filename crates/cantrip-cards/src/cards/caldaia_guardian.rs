@@ -12,16 +12,11 @@ fn this_or_another_with_mana_value_4_or_greater_dies(q: &dyn Query, me: &Asker, 
     }
 }
 
-fn create_two_citizens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::CITIZEN, 2)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::ZONE_CHANGE, this_or_another_with_mana_value_4_or_greater_dies),
-            create_two_citizens,
+            tokens::create_two_citizens,
             "Whenever this creature or another creature you control with mana value 4 or greater dies, create two 1/1 green and white Citizen creature tokens.",
         ),
     ],
