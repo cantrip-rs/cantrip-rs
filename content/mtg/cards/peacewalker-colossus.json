@@ -1,0 +1,8 @@
+{
+  "name": "Peacewalker Colossus",
+  "manaCost": "{3}",
+  "type": "Artifact — Vehicle",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "{1}{W}: Another target Vehicle you control becomes an artifact creature until end of turn.\nCrew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)"
+}

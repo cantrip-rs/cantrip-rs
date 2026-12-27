@@ -1,0 +1,50 @@
+# {1}{W}: another Vehicle of yours becomes an artifact creature until end of turn (CR 301.7b). Not the Colossus itself and
+# not Bot2's Copter. That is no crewing: Mobilizer Mech does not trigger (its ruling). It ends at the turn's end.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Peacewalker Colossus
+Mobilizer Mech
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Smuggler's Copter
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Peacewalker Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Smuggler's Copter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mobilizer Mech.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Peacewalker Colossus.Activate(Bot1.Battlefield.Peacewalker Colossus)
+! Bot1.Battlefield.Peacewalker Colossus.Activate(Bot2.Battlefield.Smuggler's Copter)
+Bot1.Battlefield.Peacewalker Colossus.Activate(Bot1.Battlefield.Mobilizer Mech)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mobilizer Mech.Types = Artifact; Creature
+? Bot1.Battlefield.Peacewalker Colossus.Types = Artifact
+? Bot1.Mana =
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mobilizer Mech.Types = Artifact
