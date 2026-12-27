@@ -1,0 +1,44 @@
+# Stew the Coneys ({2}{G}): Bot1's Grizzly Bears (2 power) deals 2 damage to Bot2's Ornithopter (0/2). The Ornithopter dies,
+# the Bears take no damage, and Bot1 makes one Food. Its two targets are answered once the mana is paid.
+
+[Bot1 Deck]
+Stew the Coneys
+Grizzly Bears
+Mox Emerald
+Plains
+Forest
+Forest x6
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stew the Coneys.Cast
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Grizzly Bears; Mox Emerald; Plains
+Bot1.Graveyard = Stew the Coneys
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Ornithopter
