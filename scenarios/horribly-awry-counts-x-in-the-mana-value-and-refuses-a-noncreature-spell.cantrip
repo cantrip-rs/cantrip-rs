@@ -1,0 +1,57 @@
+# On the stack X is the number chosen (CR 202.3e): Walking Ballista ({X}{X}) cast with X = 3 has mana value 6 and is no target for
+# Horribly Awry; with X = 2 it has mana value 4 and is countered and exiled. Bot2's Mox Pearl, a noncreature spell with mana value 0, is
+# no target either.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Horribly Awry
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Walking Ballista
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+? Stack = Mox Pearl
+! Bot1.Hand.Horribly Awry.Cast(Stack.Mox Pearl)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 3)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Stack = Walking Ballista
+! Bot1.Hand.Horribly Awry.Cast(Stack.Walking Ballista)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Walking Ballista.Power = 3
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Horribly Awry.Cast(Stack.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Exile = Walking Ballista
+? Bot2.Battlefield.Walking Ballista.Power = 3
