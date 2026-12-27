@@ -1,0 +1,26 @@
+# Heliod's Pilgrim: Bot1 declines the "may" search, so no Aura is searched and the library is not shuffled (CR 701.23).
+
+[Bot1 Deck]
+Black Lotus
+Heliod's Pilgrim
+Plains x5
+Absolute Grace
+Pacifism
+Island
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Heliod's Pilgrim.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Heliod's Pilgrim
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains
+Bot1.Library.Count = 8
+Bot1.Shuffles = 0
