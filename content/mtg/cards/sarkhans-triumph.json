@@ -1,0 +1,6 @@
+{
+  "name": "Sarkhan's Triumph",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Search your library for a Dragon creature card, reveal it, put it into your hand, then shuffle."
+}
