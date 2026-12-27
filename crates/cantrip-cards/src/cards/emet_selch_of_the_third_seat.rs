@@ -15,15 +15,16 @@ fn opponent_loses_life_unless_done(q: &dyn Query, me: &Asker, event: &Event) -> 
 /// "You may cast target instant or sorcery card from your graveyard. If that spell would be put into your graveyard, exile it
 /// instead. Do this only once each turn." (CR 603.2h, 608.2g): the limit is spent by the cast, not by the triggering - a "no",
 /// or a cast that cannot be completed, leaves the turn unspent, and a triggering that waited while another was done finds it
-/// spent.
+/// spent. Once made, it is spent from the choice to cast on: life lost as it was paid for triggers nothing (`Game::note_cast_done`).
 fn may_cast_exiling_once_each_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.history().done_by(item) {
         return Ok(());
     }
+    let waiting = g.state().triggers.len();
     let before = g.history().casts_by(item.controller).count();
     effects::may_cast_first_target_exiling_it_paying_costs(g, item)?;
     if g.history().casts_by(item.controller).count() > before {
-        g.note_done(item);
+        g.note_cast_done(item, waiting);
     }
     Ok(())
 }

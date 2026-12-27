@@ -1,0 +1,53 @@
+# Corruption of Towashi: "Do this only once each turn" (CR 603.2h) is used up as Bot1 chooses to draw, before the draw (its
+# 2023-04-14 ruling: "Once you've chosen to draw a card ..., that ability will stop triggering for the duration of that turn").
+# Night falls on turn 6 and Shady Traveler transforms; Bot1 accepts the draw, the library is empty, and Out of the Tombs returns
+# another Shady Traveler instead (CR 614.6), which enters transformed as it is night (CR 702.145b) and triggers nothing.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Sol Ring
+Out of the Tombs
+Corruption of Towashi
+Shady Traveler
+Shady Traveler
+Island
+Shady Traveler
+Shady Traveler
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Out of the Tombs.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Corruption of Towashi.Cast
+[T5 Bot1.Main1]
+? Bot1.Library.Count = 0
+? Bot1.Battlefield.Shady Traveler.Power = 2
+[T6 Bot2.Upkeep]
+? Bot1.Battlefield.Stalking Predator.Power = 4
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Shady Traveler)
+? Stack.Count = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Corruption of Towashi; Incubator Token; Mox Emerald; Mox Jet; Mox Sapphire; Out of the Tombs; Sol Ring; Stalking Predator; Stalking Predator
+Bot1.Hand = Island

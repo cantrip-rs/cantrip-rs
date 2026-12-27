@@ -397,14 +397,25 @@ const FETCH_PLAINS_TAPPED: Question = Question::new(
 );
 
 /// "You may search your library for a Plains card, put it onto the battlefield tapped, then shuffle" (CR 701.23): asked first, and
-/// declining skips the search and the shuffle. Whether the player searched. Flagstones of Trokair, Cartographer's Hawk and Deep Gnome
-/// Terramancer print it.
+/// declining skips the search and the shuffle. Whether the player searched. Flagstones of Trokair and Cartographer's Hawk print it;
+/// Deep Gnome Terramancer, which may do it only once each turn, asks and searches by its two halves.
 pub fn may_search_for_a_plains_tapped(g: &mut dyn Game, item: &StackItem) -> Result<bool, Suspend> {
-    let searches = ask_may_search(g, item.controller, item.object, &FETCH_PLAINS_TAPPED)?;
+    let searches = ask_may_search_for_a_plains_tapped(g, item)?;
     if searches {
-        find_to_battlefield(g, item.controller, item.object, select::PLAINS_CARD, true)?;
+        search_for_a_plains_tapped(g, item)?;
     }
     Ok(searches)
+}
+
+/// Whether the ability's controller chooses the search of `may_search_for_a_plains_tapped`; the search is the caller's.
+pub fn ask_may_search_for_a_plains_tapped(g: &mut dyn Game, item: &StackItem) -> Result<bool, Suspend> {
+    ask_may_search(g, item.controller, item.object, &FETCH_PLAINS_TAPPED)
+}
+
+/// The search of `may_search_for_a_plains_tapped`, once chosen (CR 701.23).
+pub fn search_for_a_plains_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    find_to_battlefield(g, item.controller, item.object, select::PLAINS_CARD, true)?;
+    Ok(())
 }
 
 /// "Search your library for a basic land card, put it onto the battlefield [tapped], then shuffle" (CR 701.23): the search

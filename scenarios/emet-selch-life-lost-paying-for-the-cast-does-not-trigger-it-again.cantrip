@@ -1,0 +1,62 @@
+# Emet-Selch of the Third Seat: "Do this only once each turn" (CR 603.2h) is used up from the choice to cast on (Planetarium of
+# Wan Shi Tong's 2025-10-02 ruling, of the same words: "Once you choose to cast ..., [the] ability won't trigger again that turn").
+# Lightning Bolt triggers it and Bot1 casts the other Bolt from the graveyard with Grove of the Burnwillows: under Tainted Remedy
+# Bot2 loses the 1 life it would gain (CR 614.6) as the Bolt is paid for, and nothing triggers, though a Bolt is there to target.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Black Lotus
+Grove of the Burnwillows
+Lightning Bolt
+Emet-Selch of the Third Seat
+Tainted Remedy
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Grove of the Burnwillows.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Emet-Selch of the Third Seat.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tainted Remedy.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Battlefield.Grove of the Burnwillows.Activate(Ability: {T}: Add {R} or {G}; Color: Red)
+? Bot2.Life = 13
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 10
+? Stack.Count = 0
+[Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 10
+Exile = Lightning Bolt

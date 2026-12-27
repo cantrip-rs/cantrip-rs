@@ -16,15 +16,15 @@ fn you_scry_while_tapped_once_each_turn(q: &dyn Query, me: &Asker, event: &Event
 static UNTAP_QUESTION: Question = Question::new("UntapLegolas", "untap Legolas?", "", "Untap it", "Leave it tapped");
 
 /// "You may untap it" (CR 603.2h, 603.4, 701.26b): the intervening "if" is checked again as it resolves, and the controller is asked
-/// only then. Untapping it is what counts as this turn's use (the rulings: a declined untap leaves the ability free to trigger again
-/// the next time the condition is met), so the use is recorded only once it untaps.
+/// only then. Choosing to untap it is what counts as this turn's use (the ruling: "once you choose to do so, the ability will no longer
+/// trigger for the rest of the turn"); a declined untap leaves the ability free to trigger again the next time the condition is met.
 fn may_untap_once_each_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !g.obj(item.object).tapped || g.history().done_by(item) {
         return Ok(());
     }
     if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&UNTAP_QUESTION))? {
-        g.untap(item.object);
         g.note_done(item);
+        g.untap(item.object);
     }
     Ok(())
 }

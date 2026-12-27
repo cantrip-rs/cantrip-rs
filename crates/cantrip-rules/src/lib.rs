@@ -5317,6 +5317,16 @@ impl cantrip_api::Game for Cx<'_> {
         self.record_by(Event::Done { source: item.object, ability: item.ability, player: item.controller }, item.instance);
     }
 
+    fn note_cast_done(&mut self, item: &StackItem, waiting: usize) {
+        self.note_done(item);
+        for at in (waiting..self.g.state.triggers.len()).rev() {
+            let trigger = &self.g.state.triggers[at];
+            if trigger.source == item.object && trigger.asked() == item.asked() && trigger.controller == item.controller {
+                self.g.state.trigger_remove(at);
+            }
+        }
+    }
+
     fn add_mana_until_end_of_combat(&mut self, player: PlayerId, mana: Mana, amount: u32) {
         self.add_mana_with(player, mana, amount, None, ManaLasts::Combat);
     }

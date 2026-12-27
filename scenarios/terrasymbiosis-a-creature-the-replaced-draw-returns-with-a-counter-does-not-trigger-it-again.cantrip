@@ -1,0 +1,55 @@
+# Terrasymbiosis: "Do this only once each turn" (CR 603.2h) is used up as Bot1 chooses to draw, before the draw (Screeching
+# Scorchbeast's 2024-03-08 ruling, of the same words: "Once you choose to do so, the ability will no longer trigger for the rest
+# of the turn"). Servant of the Scale enters with a +1/+1 counter and Bot1 accepts the draw; the library is empty, so Out of the
+# Tombs returns another Servant instead (CR 614.6), whose counter triggers nothing.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Out of the Tombs
+Terrasymbiosis
+Servant of the Scale
+Servant of the Scale
+Servant of the Scale
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Out of the Tombs.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 0
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Terrasymbiosis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Servant of the Scale)
+? Stack.Count = 0
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Sapphire; Out of the Tombs; Servant of the Scale; Servant of the Scale; Terrasymbiosis
+Bot1.Life = 20

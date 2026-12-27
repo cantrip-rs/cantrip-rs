@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::history::done_this_turn;
-use cantrip_mechanics::lands::may_search_for_a_plains_tapped;
+use cantrip_mechanics::lands::{ask_may_search_for_a_plains_tapped, search_for_a_plains_tapped};
 use cantrip_oracle as oracle;
 
 /// "Whenever one or more lands enter under an opponent's control without being played" (CR 603.2c, 603.6a, 305.1): a land that enters
@@ -21,11 +21,12 @@ fn an_opponents_land_enters_unplayed(q: &dyn Query, me: &Asker, event: &Event) -
     }
 }
 
-/// "You may search ... Do this only once each turn" (CR 603.2h): searching uses the turn up, a "no" does not, and an ability that
+/// "You may search ... Do this only once each turn" (CR 603.2h): choosing to search uses the turn up, a "no" does not, and an ability that
 /// waited while another one searched does nothing.
 fn may_search_once_each_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !g.history().done_by(item) && may_search_for_a_plains_tapped(g, item)? {
+    if !g.history().done_by(item) && ask_may_search_for_a_plains_tapped(g, item)? {
         g.note_done(item);
+        search_for_a_plains_tapped(g, item)?;
     }
     Ok(())
 }

@@ -21,11 +21,12 @@ fn yours_transforms_or_enters_transformed(q: &dyn Query, me: &Asker, event: &Eve
 }
 
 /// "You may draw a card. Do this only once each turn" (CR 603.2h, 121.3). Choosing to draw is what is done once, by the ruling, so
-/// it is used up even if a replacement (dredge) takes the draw, and not by a refusal. An instance that was already waiting when
+/// it is used up before the draw, even if a replacement (dredge, Out of the Tombs) takes it, and not by a refusal. An instance that was already waiting when
 /// another was accepted does nothing.
 fn may_draw_once_each_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if !g.history().done_by(item) && effects::may_draw(g, item.controller, item.object, 1, &MAY_DRAW_ONCE_EACH_TURN)? {
+    if !g.history().done_by(item) && effects::ask_may_draw(g, item.controller, item.object, 1, &MAY_DRAW_ONCE_EACH_TURN)? {
         g.note_done(item);
+        g.draw(item.controller, 1);
     }
     Ok(())
 }

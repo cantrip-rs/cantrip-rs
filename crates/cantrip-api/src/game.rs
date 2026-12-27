@@ -2091,8 +2091,14 @@ pub trait Game: Query {
     fn become_day(&mut self) -> Result<(), Suspend>;
     fn become_night(&mut self) -> Result<(), Suspend>;
     /// Records that the controller of `item`, the triggered ability resolving, did what it lets them do only once each turn (CR
-    /// 603.2h), for `History::done`.
+    /// 603.2h), for `History::done`. Noted as they choose to and before it is done: "once you choose to do so, the ability will no
+    /// longer trigger for the rest of the turn" (Screeching Scorchbeast's ruling), so nothing the action itself causes triggers it.
     fn note_done(&mut self, item: &StackItem);
+    /// `note_done` of a cast made as `item` resolves, which counts only once it is made, as one given up is reversed (CR 734.1), but
+    /// from the choice to cast on ("once you choose to cast ..., [the] ability won't trigger again that turn", Planetarium of Wan Shi
+    /// Tong's ruling): what paying for it caused (Grove of the Burnwillows under Tainted Remedy) did not trigger the ability.
+    /// `waiting` is how many triggered abilities waited to be put on the stack (`GameState::triggers`) before the cast.
+    fn note_cast_done(&mut self, item: &StackItem, waiting: usize);
     /// Marks a permanent to be exiled instead if it would leave the battlefield, for as long as it is that object (CR 400.7):
     /// the replacement effect "if it would leave the battlefield, exile it instead of putting it anywhere else" (CR 614.1a),
     /// unearth's (CR 702.84a) and any effect's worded so - From the Catacombs' creature, Storm Herald's Auras. Applied among

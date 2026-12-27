@@ -27,8 +27,9 @@ fn look_and_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.history().done_by(item) {
         return Ok(());
     }
+    let waiting = g.state().triggers.len();
     if ask_may(g, you, top, Purpose::CastFree)? && g.cast_during_resolution(top, Some(ManaCost::ZERO))? {
-        g.note_done(item);
+        g.note_cast_done(item, waiting);
     }
     Ok(())
 }

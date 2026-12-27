@@ -5,7 +5,7 @@ use cantrip_mechanics::triggers::you_put_plus_one_counters_on_a_creature_you_con
 use cantrip_oracle as oracle;
 
 /// "Whenever you put one or more +1/+1 counters on a creature you control" (`you_put_plus_one_counters_on_a_creature_you_control`):
-/// not at all once its controller has drawn with it this turn (CR 603.2h). The counters put at once carry as the number to draw.
+/// not at all once its controller has chosen to draw with it this turn (CR 603.2h). The counters put at once carry as the number to draw.
 fn you_put_plus_one_counters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     you_put_plus_one_counters_on_a_creature_you_control(q, me, event).filter(|_| !done_this_turn(q, me))
 }

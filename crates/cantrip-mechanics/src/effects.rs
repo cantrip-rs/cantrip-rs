@@ -5237,11 +5237,18 @@ pub fn may_cast_without_paying(g: &mut dyn Game, player: PlayerId, card: ObjectI
 /// `question`, and the cards drawn on a yes. Whether they chose to draw. Leovold, Emissary of Trest, Consecrated Sphinx and
 /// Sylvan Library print it.
 pub fn may_draw(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32, question: &'static Question) -> Result<bool, Suspend> {
-    if g.cant_draw(player, n) || !ask_may(g, player, source, Purpose::Ask(question))? {
-        return Ok(false);
+    let draws = ask_may_draw(g, player, source, n, question)?;
+    if draws {
+        g.draw(player, n);
     }
-    g.draw(player, n);
-    Ok(true)
+    Ok(draws)
+}
+
+/// Whether `player` chooses to draw the `n` cards of `may_draw`, not asked and false when they can't; the draw is the caller's. "You may
+/// draw ... Do this only once each turn" asks it, for the choice to be noted before the draw (`Game::note_done`):
+/// `may_draw_that_many_once_each_turn` and Corruption of Towashi.
+pub fn ask_may_draw(g: &mut dyn Game, player: PlayerId, source: ObjectId, n: u32, question: &'static Question) -> Result<bool, Suspend> {
+    Ok(!g.cant_draw(player, n) && ask_may(g, player, source, Purpose::Ask(question))?)
 }
 
 /// "[Player] may draw up to `n` cards" (CR 121.2b, 121.3): `player` chooses how many, from none to `n`, as the
@@ -5260,7 +5267,7 @@ const MAY_DRAW_THAT_MANY_ONCE: Question = Question::new("Draw", "draw that many 
 
 /// "You may draw that many cards. Do this only once each turn." (CR 603.2h, 121.3): the effect of a triggered ability whose
 /// `item.data[0]` is the number of +1/+1 counters just put, so it offers to draw that many. Asked only while its source has
-/// not drawn with this ability this turn. Choosing to draw is what is done once (Screeching Scorchbeast's 2024-03-08 ruling: "Once
+/// not chosen to draw with this ability this turn. Choosing to draw is what is done once (Screeching Scorchbeast's 2024-03-08 ruling: "Once
 /// you choose to do so, the ability will no longer trigger for the rest of the turn"), so a yes whose draws a replacement took
 /// uses it up too, and a refusal doesn't; not offered to a player who can't draw that many (CR 121.3, 121.2b).
 /// Terrasymbiosis (counters put on a creature you control) and Chekov and McCoy (on itself) print it.
@@ -5268,8 +5275,9 @@ pub fn may_draw_that_many_once_each_turn(g: &mut dyn Game, item: &StackItem) -> 
     if item.data[0] == 0 || g.history().done_by(item) {
         return Ok(());
     }
-    if may_draw(g, item.controller, item.object, item.data[0], &MAY_DRAW_THAT_MANY_ONCE)? {
+    if ask_may_draw(g, item.controller, item.object, item.data[0], &MAY_DRAW_THAT_MANY_ONCE)? {
         g.note_done(item);
+        g.draw(item.controller, item.data[0]);
     }
     Ok(())
 }
