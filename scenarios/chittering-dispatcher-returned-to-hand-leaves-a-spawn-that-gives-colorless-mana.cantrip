@@ -1,0 +1,41 @@
+# "Leaves the battlefield" is not only dying (CR 603.6c): Unsummon returns Chittering Dispatcher to its owner's hand and
+# a Spawn is created, whose sacrifice adds {C}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Chittering Dispatcher
+Unsummon
+Mox Sapphire
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Chittering Dispatcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Chittering Dispatcher)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Hand = Chittering Dispatcher; Forest
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Pearl; Mox Sapphire

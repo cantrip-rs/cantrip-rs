@@ -1,0 +1,45 @@
+# Chittering Dispatcher costs {2}{G}: refused with {W}{W}{W}, and {W} is left over. Attacking Bot2 it makes a tapped and
+# attacking copy for Bot3 (CR 702.116a). The copy is exiled at end of combat: it leaves the battlefield, so its
+# controller creates a Spawn, while the first Dispatcher stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Chittering Dispatcher
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Bot3 Deck]
+Island x20
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Chittering Dispatcher.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Chittering Dispatcher.Cast
+? Bot1.Mana = {W}
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Chittering Dispatcher > Bot2)
+Bot1.Target(Bot3)
+[T4 Bot1.CombatDamage]
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Chittering Dispatcher; Eldrazi Spawn Token; Mox Emerald
+Bot1.Battlefield.Chittering Dispatcher.Token = (absent)
+Bot1.Battlefield.Chittering Dispatcher.Colors = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token.Colors = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 1
