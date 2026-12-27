@@ -1,0 +1,33 @@
+# Alseid of Life's Bounty (1/1, Lifelink, {W}): Turn 1 a Plains pays {W} for Alseid. Turn 3 Alseid attacks Bot2, which has no creature,
+# so its lifelink gains Bot1 one life (20 -> 21) and Bot2 takes one damage (20 -> 19).
+
+[Bot1 Deck]
+Plains
+Alseid of Life's Bounty
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alseid of Life's Bounty.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Alseid of Life's Bounty > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Life = 19

@@ -1,0 +1,61 @@
+# Alseid of Life's Bounty, "target creature or enchantment you control" (CR 115.1): on turn 3 Bot1 may not aim the ability at Bot2's
+# Exploration, and aims it at its own Intangible Virtue, an enchantment that is no creature, choosing green. Bot2's green Naturalize can't
+# target the Virtue that turn (CR 702.16b); it can target Bot2's own Exploration, which it destroys.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Alseid of Life's Bounty
+Intangible Virtue
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Exploration
+Naturalize
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Alseid of Life's Bounty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Intangible Virtue.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Alseid of Life's Bounty.Activate(Bot2.Battlefield.Exploration)
+Bot1.Battlefield.Alseid of Life's Bounty.Activate(Bot1.Battlefield.Intangible Virtue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+? Bot1.Battlefield.Intangible Virtue.ProtectionFrom = Green
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Naturalize.Cast(Bot1.Battlefield.Intangible Virtue)
+Bot2.Hand.Naturalize.Cast(Bot2.Battlefield.Exploration)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Alseid of Life's Bounty
+Bot2.Graveyard = Naturalize; Exploration
