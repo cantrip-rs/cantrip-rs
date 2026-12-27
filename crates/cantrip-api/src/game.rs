@@ -162,6 +162,8 @@ pub struct CastTerms {
     pub any_type: bool,
     /// Mana may be spent as though it were mana of any color for it (CR 609.4b): a {C} symbol still takes colorless mana.
     pub any_color: bool,
+    /// Colorless mana may be spent as though it were mana of any color for it (CR 609.4b, `PlayGrant::colorless_as_any_color`).
+    pub colorless_as_any_color: bool,
     /// Generic mana added to its cost (CR 601.2f).
     pub more: u32,
     /// Mana added to its cost beside `more`, its colors included (CR 118.8, 601.2f): "by paying {R}{R} in addition to its other

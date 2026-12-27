@@ -116,7 +116,8 @@ impl Available {
         }
         // The restricted mana that may pay for it (CR 106.6) is counted as mana of no restriction, by its type.
         let how = Spending::of(Some(*payment));
-        if !self.restricted.iter().any(|&(r, ..)| how.admits(Some(r))) && self.snow.iter().all(|s| s.restriction.is_none()) {
+        let as_though = self.as_though_for(Some(payment));
+        if as_though == self.as_though && !self.restricted.iter().any(|&(r, ..)| how.admits(Some(r))) && self.snow.iter().all(|s| s.restriction.is_none()) {
             return self.taps_left(cost, &mut |left| self.covers_left(left));
         }
         let mut with = Available {
@@ -130,7 +131,8 @@ impl Available {
             restricted: Vec::new(),
             any: AnyMana::No,
             spenders: Vec::new(),
-            as_though: self.as_though,
+            as_though,
+            colorless_casts: false,
             linked: self.linked.clone(),
             complex: Vec::new(),
             spent: Vec::new(),
@@ -243,9 +245,10 @@ impl Available {
             named |= cost.x_mana.types;
         }
         // A type the player may spend as though it were a named one is asked for too (CR 609.4b).
-        let as_though = self.as_though != [0; 6];
+        let for_cost = self.as_though_for(payment);
+        let as_though = for_cost != [0; 6];
         if as_though {
-            named |= named_as_though(&self.as_though, named);
+            named |= named_as_though(&for_cost, named);
         }
         // The choices of one ability: the type of its chosen mana.
         let expand = |a: &Alternative, out: &mut Vec<Option<(Alternative, Option<usize>)>>| {
@@ -332,6 +335,7 @@ impl Available {
             costed,
             filters,
             as_though: self.as_though,
+            for_cost,
             reach,
             later: Vec::new(),
             each: Vec::new(),
@@ -402,6 +406,7 @@ impl Available {
             any: self.any,
             spenders: Vec::new(),
             as_though: self.as_though,
+            colorless_casts: self.colorless_casts,
             linked: self.linked.clone(),
             complex: Vec::new(),
             spent: Vec::new(),
@@ -582,6 +587,8 @@ struct Search<'a> {
     /// The abilities that turn mana into other mana (`Filter`), and what mana may be spent as though it were (CR 609.4b).
     filters: &'a [Filter],
     as_though: [u8; 6],
+    /// The same for the cost alone, with what the permission a spell is cast by says of colorless mana (`Available::as_though_for`).
+    for_cost: [u8; 6],
     /// Whether all the mana pays for the cost and for each activation alike (`Available::unrestricted`), by its own type.
     unrestricted: bool,
     /// For each set of types, the types a mana of which is one of them or may be turned into one (`turned`): what `within` and
@@ -919,8 +926,11 @@ impl Search<'_> {
         // What each unit may be turned into first by the abilities that do only that (`Filter`), activated whenever it is there.
         let turned: Vec<[u8; 2]> =
             if self.filters.is_empty() { Vec::new() } else { supply.iter().map(|s| turned(self.filters, &Spending::as_though(self.as_though), s)).collect() };
+        // The cost is paid as `for_cost` says, by a unit turned into colorless mana too.
+        let paid = Spending::as_though(self.for_cost).for_payment(self.payment.copied());
+        let colorless = |types: u8| if types & 1 << Mana::C as u8 != 0 { types | self.for_cost[Mana::C as usize] } else { types };
+        let turned: Vec<[u8; 2]> = if self.for_cost == self.as_though { turned } else { turned.into_iter().map(|made| made.map(colorless)).collect() };
         // X's part that only some mana may pay (CR 107.3, 601.2h): paid in one of the shapes it could be (`x_shapes`).
-        let how = board.for_payment(self.payment.copied());
         demand.retain(|d| d.n > 0);
         let activations = demand.len();
         let flows = |demand: &[Demand]| {
@@ -934,11 +944,11 @@ impl Search<'_> {
             }
             if owed.x_part() == 0 {
                 demand.truncate(activations);
-                Demand::of(owed, u32::MAX, &how, &mut demand);
+                Demand::of(owed, u32::MAX, &paid, &mut demand);
                 demand.retain(|d| d.n > 0);
                 return flows(&demand);
             }
-            Demand::shapes(owed, u32::MAX, &how).into_iter().any(|shape| {
+            Demand::shapes(owed, u32::MAX, &paid).into_iter().any(|shape| {
                 demand.truncate(activations);
                 demand.extend(shape.into_iter().filter(|d| d.n > 0));
                 flows(&demand)

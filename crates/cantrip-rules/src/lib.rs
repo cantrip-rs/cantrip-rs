@@ -764,6 +764,9 @@ pub(crate) struct FlashbackCast {
 pub(crate) struct Casting {
     pub player: PlayerId,
     pub spell: ObjectId,
+    /// Its caster may spend colorless mana as though it were mana of any color to cast it (`CastTerms::colorless_as_any_color`):
+    /// kept while it is being cast, for each payment of it and each judgment of what could pay for it.
+    pub colorless_as_any_color: bool,
 }
 
 /// An immediate mana ability's own declaration, final {T} cost and resolution boundaries (CR 605.3, 611.2b).

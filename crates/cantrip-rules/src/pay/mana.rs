@@ -1401,7 +1401,9 @@ pub(crate) fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers
     let spenders = static_rules::any_mana_spenders(cx);
     let any = given.max(static_rules::lets_spend_any_mana(cx, &spenders, &SpendingAsked { player, source: Some(source), purpose: spending_for(cx, source, helpers.purpose) }));
     let as_though = if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, player) };
-    spending(cx, player, source, helpers.purpose, any, as_though)
+    // The permission a spell is being cast by may say it of colorless mana, for that spell and its caster alone.
+    let by_cast = cx.g.casting.is_some_and(|c| c.colorless_as_any_color && c.player == player && c.spell == source);
+    spending(cx, player, source, helpers.purpose, any, static_rules::colorless_as_any_color(as_though, by_cast))
 }
 
 /// `uncovered`, where `how` lets the payer spend some mana as though it were another type (CR 609.4b): as a flow. `owed` is the
