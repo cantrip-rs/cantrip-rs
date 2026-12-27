@@ -1,0 +1,46 @@
+# Aethergeode Miner: "Pay {E}{E}: Exile this creature, then return it to the battlefield under its owner's control" (CR 701.13, 400.7). It
+# attacks on turn 5 and its attack trigger leaves two counters. It is tapped by the attack (no vigilance). In the main phase after combat,
+# Bot1 pays the two and the Miner returns as a new object: it is untapped, the energy is spent, and the blink really happened.
+
+[Bot1 Deck]
+Aethergeode Miner
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aethergeode Miner.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aethergeode Miner > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Aethergeode Miner.Tapped = true
+Bot1.Battlefield.Aethergeode Miner.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Aethergeode Miner.Tapped = false
+
+[Expect]
+Turn = 5
+Bot1.Energy = 0
+Bot1.Battlefield.Aethergeode Miner.Tapped = false
+Bot2.Life = 17

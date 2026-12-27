@@ -1,0 +1,38 @@
+# Aethergeode Miner: "Pay {E}{E}" is a cost that one energy counter cannot pay (CR 107.14, 118.3). Cast on turn 3 and never attacked;
+# on turn 5 Galvanic Discharge gives Bot1 three counters and it pays two of them. With one left the blink is refused and the Miner stays.
+
+[Bot1 Deck]
+Aethergeode Miner
+Mox Ruby
+Galvanic Discharge
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aethergeode Miner.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(2)
+? Bot1.Energy = 1
+! Bot1.Battlefield.Aethergeode Miner.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 1
+? Bot1.Battlefield.Aethergeode Miner.Power = 3
+
+[Expect]
+Turn = 5
+Bot1.Energy = 1
