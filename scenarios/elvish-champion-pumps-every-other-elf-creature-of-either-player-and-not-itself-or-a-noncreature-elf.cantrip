@@ -1,0 +1,88 @@
+# Elvish Champion ("Other Elf creatures get +1/+1 and have forestwalk.", {1}{G}{G}). The cost is refused with {U}{U}{G} in the
+# pool (three mana, one green) and paid with {U}{U}{G}{G}, leaving {U}. Alone it is a 2/2 green Elf that gives itself nothing
+# (ruling 2005-08-01). Then Bot1's Llanowar Elves, Grizzly Bears and Firdoch Core (changeling: a noncreature Elf) and Bot2's
+# Elvish Mystic: the Elf creatures of both players get +1/+1 and forestwalk (ruling 2004-10-04); the Bears, which are no Elf,
+# and the Core, which is no creature, get nothing (CR 702.14, 613.1f). Bot2 then casts its own Champion: each is the other's
+# "other Elf creature" (a 3/3 with forestwalk), and the other Elves get both bonuses.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Emerald
+Island
+Elvish Champion
+Llanowar Elves
+Grizzly Bears
+Black Lotus
+Firdoch Core
+Island x13
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Elvish Mystic
+Elvish Champion
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Elvish Champion.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Elvish Champion.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Champion.Power = 2
+? Bot1.Battlefield.Elvish Champion.Toughness = 2
+? Bot1.Battlefield.Elvish Champion.Keywords = (absent)
+? Bot1.Battlefield.Elvish Champion.Subtypes = Elf
+? Bot1.Battlefield.Elvish Champion.Colors = Green
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Elvish Mystic.Power = 2
+? Bot2.Battlefield.Elvish Mystic.Toughness = 2
+? Bot2.Battlefield.Elvish Mystic.Keywords = Forestwalk
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = Forestwalk
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling
+[T8 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Champion.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Champion.Power = 3
+Bot1.Battlefield.Elvish Champion.Toughness = 3
+Bot1.Battlefield.Elvish Champion.Keywords = Forestwalk
+Bot2.Battlefield.Elvish Champion.Power = 3
+Bot2.Battlefield.Elvish Champion.Toughness = 3
+Bot2.Battlefield.Elvish Champion.Keywords = Forestwalk
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot2.Battlefield.Elvish Mystic.Power = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Firdoch Core.Keywords = Changeling

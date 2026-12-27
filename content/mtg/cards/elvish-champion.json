@@ -1,0 +1,8 @@
+{
+  "name": "Elvish Champion",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Elf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Elf creatures get +1/+1 and have forestwalk. (They can't be blocked as long as defending player controls a Forest.)"
+}

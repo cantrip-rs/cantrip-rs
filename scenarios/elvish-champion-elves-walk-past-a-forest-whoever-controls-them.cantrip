@@ -1,0 +1,55 @@
+# Elvish Champion's forestwalk (CR 702.14c). Both players have a Forest. On turn 5 Bot1 attacks with Llanowar Elves and the
+# Champion: Bot2's Wall of Wood can't block the Elves but may block the Champion, which gives itself nothing. On turn 6 Bot2's
+# Elvish Mystic attacks: it has forestwalk from Bot1's Champion (ruling 2004-10-04: every player's Elves), so Bot1, with a
+# Forest and untapped Grizzly Bears, can't block it.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Elvish Champion
+Llanowar Elves
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Elvish Mystic
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Champion.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Hand.Wall of Wood.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2; Elvish Champion > Bot2)
+! Bot2.Block(Wall of Wood > Llanowar Elves)
+Bot2.Block(Wall of Wood > Elvish Champion)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Elvish Mystic > Bot1)
+! Bot1.Block(Grizzly Bears > Elvish Mystic)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot2.Life = 18
+Bot1.Life = 18

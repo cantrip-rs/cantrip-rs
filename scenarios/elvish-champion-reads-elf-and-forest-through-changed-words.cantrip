@@ -1,0 +1,77 @@
+# "Other Elf creatures get +1/+1 and have forestwalk." reads Elf and Forest as its text has them now (CR 612.2), and reads
+# creature types through the layers. On turn 1 Artificial Evolution makes Grizzly Bears an Elf, and it gets both bonuses. On
+# turn 5 a second one changes Elf to Goblin on the Champion: Goblin Balloon Brigade gets them and the Bears no longer do. On
+# turn 7 Magical Hack changes Forest to Island: the Brigade has islandwalk.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Elvish Champion
+Grizzly Bears
+Mox Ruby
+Artificial Evolution
+Goblin Balloon Brigade
+Artificial Evolution
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Elf
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Forestwalk
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Balloon Brigade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Balloon Brigade.Power = 1
+? Bot1.Battlefield.Goblin Balloon Brigade.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Elvish Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Goblin Balloon Brigade.Power = 2
+? Bot1.Battlefield.Goblin Balloon Brigade.Keywords = Forestwalk
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Elvish Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+
+[Expect]
+Bot1.Battlefield.Goblin Balloon Brigade.Power = 2
+Bot1.Battlefield.Goblin Balloon Brigade.Toughness = 2
+Bot1.Battlefield.Goblin Balloon Brigade.Keywords = Islandwalk
+Bot1.Battlefield.Elvish Champion.Power = 2
+Bot1.Battlefield.Elvish Champion.Keywords = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
