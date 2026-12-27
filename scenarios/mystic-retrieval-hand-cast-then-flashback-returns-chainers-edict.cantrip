@@ -1,0 +1,72 @@
+# Mystic Retrieval is refused on turn 5 with three lands for {3}{U}, and refused when aimed at a creature card in Bot2's graveyard. On turn 7
+# four lands pay it exactly and return Chainer's Edict from Bot1's graveyard to hand. On turn 9 Chainer's Edict kills Bot2's second
+# Memnite, then three lands pay the flashback {2}{R} exactly, returning Chainer's Edict to hand again. Mystic Retrieval is then exiled
+# (CR 702.34a), and a refused Chainer's Edict in hand with no mana shows the card is back in hand.
+
+[Bot1 Deck]
+Swamp
+Chainer's Edict
+Mystic Retrieval
+Island
+Island
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Chainer's Edict.Cast(Bot2; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer's Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Mystic Retrieval.Cast(Bot1.Graveyard.Chainer's Edict; Mana: short)
+! Bot1.Hand.Mystic Retrieval.Cast(Bot2.Graveyard.Memnite)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mystic Retrieval.Cast(Bot1.Graveyard.Chainer's Edict)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer's Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Mystic Retrieval.Cast(Bot1.Graveyard.Chainer's Edict; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main2]
+! Bot1.Hand.Chainer's Edict.Cast(Bot2; Mana: short)
+
+[Expect]
+Exile = Mystic Retrieval
+Bot2.Battlefield.Memnite = (absent)
