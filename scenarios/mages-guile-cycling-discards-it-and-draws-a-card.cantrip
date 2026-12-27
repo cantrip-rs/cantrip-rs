@@ -1,0 +1,28 @@
+# Mage's Guile's cycling ({U}, discard: draw a card) discards it to the graveyard and draws one card. Bot1 pays {U} with Mox Sapphire.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Mage's Guile
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mage's Guile.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Mage's Guile
+Bot1.Library.Count = 19
