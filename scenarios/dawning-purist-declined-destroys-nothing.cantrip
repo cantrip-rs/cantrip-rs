@@ -1,0 +1,28 @@
+# Dawning Purist's trigger targets Bot2's Fastbond, and Bot1 declines the "may" as it resolves (CR 608.2d): the Fastbond stays.
+
+[Bot1 Deck]
+Black Lotus
+Dawning Purist
+Island x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dawning Purist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dawning Purist > Bot2)
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Fastbond; Forest

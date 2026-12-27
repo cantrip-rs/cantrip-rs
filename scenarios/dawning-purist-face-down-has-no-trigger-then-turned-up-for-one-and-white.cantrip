@@ -1,0 +1,43 @@
+# A face-down Dawning Purist has no abilities (CR 708.2a): it deals 2 combat damage to Bot2 on turn 3 and Bot2 keeps its Fastbond,
+# with nothing asked of Bot1. After combat an Island and a Mox Pearl pay exactly {1}{W} to turn it face up (CR 702.37e), a 2/2 of
+# its own name.
+
+[Bot1 Deck]
+Black Lotus
+Dawning Purist
+Island
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dawning Purist.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+! Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = 
+? Turn = 3
+
+[Expect]
+Bot2.Battlefield = Fastbond; Forest
+Bot1.Battlefield.Dawning Purist.Power = 2
+Bot1.Battlefield.Dawning Purist.Toughness = 2
