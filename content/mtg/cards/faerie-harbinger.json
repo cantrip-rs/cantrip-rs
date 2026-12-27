@@ -1,0 +1,12 @@
+{
+  "name": "Faerie Harbinger",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, you may search your library for a Faerie card, reveal it, then shuffle and put that card on top.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
