@@ -1,0 +1,32 @@
+# Grizzly Fate's flashback costs {5}{G}{G} (CR 702.34a): Bot1 is refused it with the six mana of its last two Black Lotuses, then plays a
+# Forest and pays it with seven.
+[Bot1 Deck]
+Grizzly Fate
+Black Lotus x4
+Forest x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Fate.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Graveyard.Grizzly Fate.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Grizzly Fate.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 5
+Exile = Grizzly Fate
