@@ -1,0 +1,35 @@
+# Hoard Robber: "Whenever this creature deals combat damage to a player, create a Treasure token." Assault Strobe gives it double strike, so it
+# deals combat damage twice to Bot2 on turn 3 (1 + 1, 20 to 18). Each hit makes a Treasure: two, not one (CR 510.4, 702.4). A version that
+# triggers only on first-time damage would make one.
+
+[Bot1 Deck]
+Black Lotus
+Hoard Robber
+Assault Strobe
+Mountain
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hoard Robber.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Assault Strobe.Cast(Bot1.Battlefield.Hoard Robber)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hoard Robber > Bot2)
+[T3 Bot1.CombatDamage]
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)

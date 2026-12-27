@@ -1,0 +1,8 @@
+{
+  "name": "Hoard Robber",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Tiefling Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Whenever this creature deals combat damage to a player, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
