@@ -1,0 +1,74 @@
+# Voice of All (CR 702.16a, 702.16e, 614.12): Turn 7 Bot1 casts it with four Plains and chooses black.
+# Turn 8: Bot2's black Bog Rats attacks and the flying Voice of All blocks. The Rats' 1 damage is prevented because it is black, so
+# the 2/2 Voice of All takes no damage, and its 2 damage kills the 1/1 Rats.
+
+[Bot1 Deck]
+Plains
+Voice of All
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Voice of All.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Stack.Count = 0
+? Bot1.Battlefield.Voice of All.ProtectionFrom = Black
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Voice of All > Bog Rats)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Voice of All.Damage = 0
+Bot2.Graveyard = Bog Rats
+Prevented = 1 Bog Rats > Voice of All by Voice of All
