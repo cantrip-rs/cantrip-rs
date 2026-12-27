@@ -1,0 +1,42 @@
+# Die Young: {E}{E} gained, then both counters paid: Grizzly Bears gets -1/-1 for each, which is 0/0, so it dies (CR 704.5f).
+# Bot1 has no counters left and is not asked again.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Die Young
+Swamp x4
+Swamp x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Die Young.Cast(Grizzly Bears)
+Bot1.Number(2)
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Graveyard = Grizzly Bears
+Bot1.Graveyard = Die Young
