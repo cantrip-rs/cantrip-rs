@@ -1,0 +1,57 @@
+# Charge of the Mites, mode 1: "target creature or planeswalker". Bot2's Ajani Resolute (loyalty 2) is a legal target and Bot1 controls one creature
+# (Ornithopter), so 1 damage leaves Ajani at 1 loyalty. Mox Ruby is an artifact that is neither, and is refused as a target.
+
+[Bot1 Deck]
+Ornithopter
+Charge of the Mites
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Island x20
+
+[Bot2 Deck]
+Ajani Resolute
+Mox Pearl
+Plains
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ajani Resolute.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Charge of the Mites.Cast
+Bot1.Modes(Charge of the Mites deals damage)
+! Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Ajani Resolute)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1
+
+[Expect]
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1
