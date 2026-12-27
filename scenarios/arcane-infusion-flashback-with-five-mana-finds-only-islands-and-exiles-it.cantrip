@@ -1,0 +1,54 @@
+# Arcane Infusion cast from hand on Turn 1 (Bot1 declines the look: the top four go to the bottom in a random order, so the top
+# becomes Islands). Turn 3 draws an Island. On Turn 5 four mana is refused for the flashback {3}{U}{R}, then on Turn 7 five sources
+# pay it exactly: Mox Ruby (R), Mox Sapphire (U), Island, Mountain and a second Island. The look finds four Islands: no instant or
+# sorcery, so Bot1 is not asked and nothing goes to hand. The spell is then exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Arcane Infusion
+Island
+Mountain
+Island
+Grizzly Bears
+Lightning Bolt
+Memnite
+Serra Angel
+Hill Giant
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcane Infusion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Arcane Infusion.Cast(Ability: Flashback; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Arcane Infusion.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Exile = Arcane Infusion
+Bot1.Graveyard.Count = 0
