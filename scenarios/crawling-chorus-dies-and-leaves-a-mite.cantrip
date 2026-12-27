@@ -1,0 +1,38 @@
+# Crawling Chorus ({W}, 1/1, toxic 1): Gut Shot (paid with Mox Ruby's {R}) kills it, and "When this creature dies, create a 1/1 colorless
+# Phyrexian Mite artifact creature token with toxic 1 and 'This token can't block.'" (CR 700.4, 603.10a) leaves the Mite.
+
+[Bot1 Deck]
+Crawling Chorus
+Gut Shot
+Mox Pearl
+Mox Ruby
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crawling Chorus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gut Shot.Cast(Bot1.Battlefield.Crawling Chorus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crawling Chorus = (absent)
+Bot1.Battlefield.Phyrexian Mite Token.Power = 1
+Bot1.Battlefield.Phyrexian Mite Token.Keywords = CantBlock
+Bot1.Battlefield.Phyrexian Mite Token.Toxic = 1
