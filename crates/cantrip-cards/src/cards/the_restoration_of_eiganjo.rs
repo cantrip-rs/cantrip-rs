@@ -2,17 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, exile_this_then_return_it_transformed, lands, library, select, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever this creature attacks or blocks, create a 1/1 colorless Spirit creature token." (CR 111.1).
-fn create_1_1_colorless_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::SPIRIT_1_1_COLORLESS, 1)?;
-    Ok(())
-}
-
 pub static BACK: CardDef = CardDef {
     abilities: &[
         triggered(
             triggers::THIS_ATTACKS_OR_BLOCKS,
-            create_1_1_colorless_spirit,
+            tokens::create_a_colorless_spirit,
             "Whenever this creature attacks or blocks, create a 1/1 colorless Spirit creature token.",
         ),
     ],

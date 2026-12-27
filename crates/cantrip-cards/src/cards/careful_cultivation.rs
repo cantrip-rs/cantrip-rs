@@ -9,17 +9,11 @@ fn enchanted_permanent_if_creature(q: &dyn LayerQuery, source: ObjectId, affecte
     attach::attached_object(q, source, affected, so_far) && so_far.is(CardType::Creature)
 }
 
-/// "Channel — {1}{G}, Discard this card: Create a 1/1 green Human Monk creature token with "{T}: Add {G}."" (CR 111.1).
-fn create_1_1_green_human_monk(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &tokens::HUMAN_MONK, 1)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
             cost("{1}{G}").and(DISCARD_THIS),
-            create_1_1_green_human_monk,
+            tokens::create_a_human_monk,
             "Channel — {1}{G}, Discard this card: Create a 1/1 green Human Monk creature token with \"{T}: Add {G}.\"",
         )
         .from(ZoneKind::Hand),
