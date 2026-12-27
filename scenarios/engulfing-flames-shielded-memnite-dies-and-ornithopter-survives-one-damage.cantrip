@@ -1,0 +1,67 @@
+# Engulfing Flames deals 1 damage and "can't be regenerated this turn" (CR 701.19c). Turn 5: Bot2 has Memnite (1/1) and
+# Ornithopter (0/2) on the battlefield and Yavimaya Hollow. Bot1 hand-casts Engulfing Flames on the Memnite; in response Bot2
+# pays {G} with its Forest and activates the Hollow's regeneration shield on the Memnite. The shield resolves first, then
+# Engulfing Flames: the Memnite cannot regenerate, so it dies (CR 701.19c). Turn 7: the flashback {3}{R} (four lands: two
+# Islands, two Mountains) deals 1 damage to the 0/2 Ornithopter, which survives with toughness 2.
+
+[Bot1 Deck]
+Island
+Mountain
+Engulfing Flames
+Island
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Ornithopter
+Yavimaya Hollow
+Forest
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Yavimaya Hollow.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Engulfing Flames.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Yavimaya Hollow.Activate(Bot2.Battlefield.Memnite; Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Engulfing Flames.Cast(Bot2.Battlefield.Ornithopter; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Exile = Engulfing Flames
+Bot2.Graveyard = Memnite

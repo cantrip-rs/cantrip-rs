@@ -1,0 +1,6 @@
+{
+  "name": "Engulfing Flames",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Engulfing Flames deals 1 damage to target creature. It can't be regenerated this turn.\nFlashback {3}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
