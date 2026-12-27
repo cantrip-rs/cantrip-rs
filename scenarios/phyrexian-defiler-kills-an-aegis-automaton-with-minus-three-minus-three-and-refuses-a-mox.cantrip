@@ -1,0 +1,45 @@
+# Phyrexian Defiler's -3/-3 on Bot2's Aegis Automaton (0/3, cast on turn 2 with Mox Pearl and an Island): toughness 3 minus 3 is 0, so the
+# Automaton dies (CR 704.5f). Bot2's Mox Pearl, a noncreature permanent, is refused as the target. The Defiler is sacrificed as the cost.
+
+[Bot1 Deck]
+Black Lotus
+Phyrexian Defiler
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Aegis Automaton
+Island x25
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Phyrexian Defiler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Phyrexian Defiler.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Phyrexian Defiler.Activate(Bot2.Battlefield.Aegis Automaton)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Aegis Automaton = (absent)
+Bot2.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Phyrexian Defiler = (absent)
