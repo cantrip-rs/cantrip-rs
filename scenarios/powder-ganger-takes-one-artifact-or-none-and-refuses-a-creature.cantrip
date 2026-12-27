@@ -1,0 +1,59 @@
+# Powder Ganger: "destroy up to one target artifact." Squad is paid once, so two Gangers enter and each has the
+# trigger. For the first, Bot2's Llanowar Elves (not an artifact) is refused, two artifacts are refused, and Mox Ruby
+# is destroyed. For the second, Bot1 names nothing though Mox Pearl is there, and nothing is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Powder Ganger
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Llanowar Elves
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Powder Ganger.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Llanowar Elves)
+! Bot1.Target(Mox Ruby; Mox Pearl)
+Bot1.Target(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Ruby
+Bot2.Battlefield = Llanowar Elves; Mox Emerald; Mox Pearl
+Bot1.Battlefield = Powder Ganger; Powder Ganger
