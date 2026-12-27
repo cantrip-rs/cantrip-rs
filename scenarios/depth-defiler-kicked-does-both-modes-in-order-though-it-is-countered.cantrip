@@ -1,0 +1,60 @@
+# Kicker {C} is refused with six blue mana. Kicked, it does both: Memnite goes back to Bot2's hand and Bot1 draws two
+# cards and discards one, though Bot2 counters the spell in response (CR 702.33d, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wastes
+Depth Defiler
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Depth Defiler.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Depth Defiler.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Bot1.Stack.Depth Defiler)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Ornithopter; Mox Sapphire; Mox Sapphire
+? Bot1.Hand.Count = 6
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Hand.Count = 5
+Stack.Count = 0

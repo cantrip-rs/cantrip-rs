@@ -1,0 +1,37 @@
+# Kicked, both modes must be chosen, and with no creature on the battlefield the first has no legal target: the ability is
+# removed from the stack with no effect, and nobody draws (CR 603.3c, 700.2b). Depth Defiler resolves all the same.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wastes
+Depth Defiler
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Depth Defiler.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {U}
+? Stack = Depth Defiler
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Depth Defiler; Wastes
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
+Stack.Count = 0
