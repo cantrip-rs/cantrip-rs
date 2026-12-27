@@ -1,0 +1,51 @@
+# Act of Aggression targets "creature an opponent controls" (CR 115.1). On turn 5 Bot1 has five mana in the pool, three of it red: all of
+# {3}{R/P}{R/P}. It is refused its own Llanowar Elves and Bot2's Forest. The same mana then pays for the spell on
+# Bot2's Memnite, so only the targets were wrong.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Forest
+Llanowar Elves
+Act of Aggression
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Act of Aggression.Cast(Bot1.Battlefield.Llanowar Elves)
+! Bot1.Hand.Act of Aggression.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Act of Aggression.Cast(Bot2.Battlefield.Memnite)
+Bot1.Modes()
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Emerald; Forest; Mountain; Mountain; Llanowar Elves; Memnite
+Bot1.Battlefield.Memnite.Keywords = Haste
+Bot2.Battlefield = Forest
+Bot1.Life = 20
