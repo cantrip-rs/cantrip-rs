@@ -1,0 +1,40 @@
+# Blessed Alliance's sacrifice mode on Bot2's turn 4 of a game of two: Bot2 attacks with Memnite and keeps Ornithopter home. Bot1 is
+# refused as the "target opponent", and Bot2, the one there is, sacrifices Memnite without a choice: Ornithopter does not attack.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Blessed Alliance
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blessed Alliance.Cast
+Bot1.Modes(3)
+! Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield = Ornithopter
+Bot1.Life = 20

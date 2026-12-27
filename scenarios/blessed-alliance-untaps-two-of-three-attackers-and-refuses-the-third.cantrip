@@ -1,0 +1,47 @@
+# Blessed Alliance's untap mode: "up to two target creatures". Bot1 attacks with three Ornithopters on turn 3, so all three are
+# tapped; three targets are refused (CR 601.2c), and the two it chooses untap while the third stays tapped.
+
+[Bot1 Deck]
+Plains
+Plains
+Blessed Alliance
+Ornithopter
+Ornithopter
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter#1; Ornithopter#2; Ornithopter#3 > Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Blessed Alliance.Cast
+Bot1.Modes(2)
+! Bot1.Target(Ornithopter#1; Ornithopter#2; Ornithopter#3)
+Bot1.Target(Ornithopter#1; Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter#1.Tapped = false
+Bot1.Battlefield.Ornithopter#2.Tapped = false
+Bot1.Battlefield.Ornithopter#3.Tapped = true
+Bot2.Life = 20
+Bot1.Graveyard = Blessed Alliance
