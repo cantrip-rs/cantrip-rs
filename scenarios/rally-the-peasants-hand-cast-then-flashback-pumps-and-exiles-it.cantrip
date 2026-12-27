@@ -1,0 +1,58 @@
+# Rally the Peasants is cast from hand for {2}{W} on turn 3 and gives Bot1's Memnite +2/+0 until end of turn. Plains and Mox Pearl are
+# one mana short of the cost, so it is refused first; Mox Ruby, Mox Pearl and Plains then pay it exactly. Bot2's Memnite stays at power 1.
+# On turn 5 Rally is flashed back for {2}{R} with Mountain, Mox Ruby and Plains (exactly three mana), the Memnite is pumped again, and
+# Rally is exiled (CR 702.34a), so it cannot be cast from exile.
+
+[Bot1 Deck]
+Memnite
+Plains
+Mountain
+Mox Pearl
+Mox Ruby
+Rally the Peasants
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Rally the Peasants.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Rally the Peasants.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Rally the Peasants.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+[T5 Bot1.Main2]
+! Bot1.Exile.Rally the Peasants.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Rally the Peasants
+Bot1.Battlefield = Plains; Mountain; Mox Pearl; Mox Ruby; Memnite; Island
+Bot2.Battlefield.Memnite.Power = 1
