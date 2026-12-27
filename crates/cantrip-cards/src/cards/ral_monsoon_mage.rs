@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{cost_reduction, effects, exile_and_return_transformed, history, targets, top_of_library, triggers};
+use cantrip_mechanics::{cost_reduction, effects, exile_and_return_transformed, history, library, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Whenever you cast an instant or sorcery spell during your turn" (CR 603.2, 102.1).
@@ -64,22 +64,13 @@ fn minus_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// "−8: Exile the top eight cards of your library. You may cast instant and sorcery spells from among them this turn without paying
-/// their mana costs." (CR 406.2, 118.9): each at the time it could normally be cast (the ruling). A card that is neither but whose
-/// Adventure is one may be cast as that Adventure alone (CR 716.3a). A card whose Omen or whose back face alone is one is not offered:
-/// `PlayGrant` can limit a permission to the Adventure, but not to another face.
+/// their mana costs." (CR 406.2, 118.9): each at the time it could normally be cast (the ruling). The spell a card would be cast as is
+/// judged, not the card (CR 601.3e): an Adventure (CR 716.3a), an Omen (CR 721.3a), a half (CR 709.3a) or a back face (CR 712.8b) that is
+/// an instant or sorcery may be cast, and the creature it is a part of may not.
 fn minus_eight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let instant_or_sorcery = |types: TypeSet| types.has(CardType::Instant) || types.has(CardType::Sorcery);
-    let cards = top_of_library(g, item.controller, 8);
-    let exiled = g.exile_all(&cards);
-    g.end_sentence();
-    for card in exiled {
-        let as_itself = instant_or_sorcery(g.chars(card).types);
-        let as_adventure = g.card(g.obj(card).card).adventure.is_some_and(|adventure| instant_or_sorcery(adventure.types));
-        if as_itself || as_adventure {
-            let grant = PlayGrant { instead: Some(ManaCost::ZERO), expiry: Expiry::EndOfTurn, adventure_only: !as_itself, ..PlayGrant::CAST };
-            g.allow_play(card, item.controller, grant);
-        }
-    }
+    let you = item.controller;
+    let free = PlayGrant { instead: Some(ManaCost::ZERO), expiry: Expiry::EndOfTurn, spells: SpellsAllowed::InstantOrSorcery, ..PlayGrant::CAST };
+    library::exile_top_may_play(g, you, 8, you, free);
     Ok(())
 }
 

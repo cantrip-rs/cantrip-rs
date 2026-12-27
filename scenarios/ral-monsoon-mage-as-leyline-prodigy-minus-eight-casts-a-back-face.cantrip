@@ -1,0 +1,45 @@
+# The -8 judges the spell a card would be cast as (CR 601.3e, 712.8b): of Augmenter Pugilist, a creature card, Bot1 may cast its back face,
+# Echoing Equation, a sorcery, for nothing, but not the Troll. Jwari Disruption's back face is a land, which can't be cast or played.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Ral, Monsoon Mage
+Lightning Bolt
+Memnite
+Augmenter Pugilist
+Jwari Disruption
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ral, Monsoon Mage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Accept
+Bot1.Battlefield.Ral, Leyline Prodigy.Activate(Ability: Exile the top eight)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 8
+! Bot1.Exile.Augmenter Pugilist.Cast(Ability: #1)
+! Bot1.Exile.Jwari Disruption.Play
+Bot1.Exile.Augmenter Pugilist.Cast(Bot1.Battlefield.Memnite; Ability: back face)
+
+[Expect]
+Turn = 1
+Exile.Count = 7
+Bot1.Graveyard = Augmenter Pugilist; Ral, Monsoon Mage; Lightning Bolt; Show and Tell; Black Lotus

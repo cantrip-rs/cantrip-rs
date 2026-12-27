@@ -1,0 +1,42 @@
+# The -8 judges the spell a card would be cast as (CR 601.3e, 716.3a): of Bonecrusher Giant, a creature card, Bot1 may cast its Adventure,
+# Stomp, an instant, for nothing, but not the Giant. Lightning Bolt and Stomp deal Bot2 5 damage.
+
+[Dice]
+1
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Doubling Season
+Ral, Monsoon Mage
+Lightning Bolt
+Memnite
+Bonecrusher Giant
+Swamp x30
+
+[Bot2 Deck]
+Swamp x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ral, Monsoon Mage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Ability: Without paying)
+Bot1.Accept
+Bot1.Battlefield.Ral, Leyline Prodigy.Activate(Ability: Exile the top eight)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 8
+! Bot1.Exile.Bonecrusher Giant.Cast(Ability: #1)
+Bot1.Exile.Bonecrusher Giant.Cast(Bot2; Ability: Adventure)
+
+[Expect]
+Turn = 1
+Bot2.Life = 15
