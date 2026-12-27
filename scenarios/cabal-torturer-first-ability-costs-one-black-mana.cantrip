@@ -1,0 +1,31 @@
+# Cabal Torturer's first ability costs {B} (CR 602.2b): Bot1 is refused it with no mana, then pays it with its one Swamp and Bot2's
+# Ornithopter is a -1/1 until the end of the turn.
+[Bot1 Deck]
+Cabal Torturer
+Black Lotus
+Swamp x18
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Torturer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Cabal Torturer.Activate(Ability: {B}, {T}; Bot2.Battlefield.Ornithopter; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Cabal Torturer.Activate(Ability: {B}, {T}; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ornithopter.Power = -1
+Bot2.Battlefield.Ornithopter.Toughness = 1
