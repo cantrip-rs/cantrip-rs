@@ -1516,6 +1516,13 @@ fn artifact_or_land_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && (q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Land)))
 }
 
+/// "Target artifact, enchantment, or land" (CR 115.1): a permanent that is any of the three. World Breaker and Dire-Strain Rampage
+/// print it.
+pub const ARTIFACT_ENCHANTMENT_OR_LAND: TargetSpec = target(artifact_enchantment_or_land_filter);
+fn artifact_enchantment_or_land_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    artifact_or_land_filter(q, asker, t) || artifact_or_enchantment_filter(q, asker, t)
+}
+
 fn other_artifact_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     artifact_filter(q, asker, t) && t != Target::Object(asker.source)
 }
