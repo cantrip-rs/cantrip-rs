@@ -1,0 +1,45 @@
+# Indoctrination Attendant ({3}{W}) cast on turn 1 with four Moxen (Pearl pays {W}). Its enters trigger is a "may" (CR 603.6a, 608.2d):
+# Bot1 may choose only another permanent, so Attendant herself is refused. Choosing Mox Jet returns it to hand, and only then is a
+# 1/1 Phyrexian Mite made (CR 111.1). The Attendant is 3/4 and the battlefield holds Pearl, Ruby, Sapphire, the Attendant and the Mite.
+
+[Bot1 Deck]
+Indoctrination Attendant
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Indoctrination Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Indoctrination Attendant)
+Bot1.Choose(Mox Jet)
+? Bot1.Battlefield.Phyrexian Mite Token.Power = 1
+? Bot1.Battlefield.Indoctrination Attendant.Power = 3
+? Bot1.Battlefield.Indoctrination Attendant.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Mox Jet = (absent)
+Bot1.Battlefield.Count = 5
+Bot1.Mana =
