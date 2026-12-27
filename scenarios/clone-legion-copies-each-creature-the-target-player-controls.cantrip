@@ -1,0 +1,46 @@
+# Clone Legion on Bot2, who controls Grizzly Bears and Elvish Visionary: Bot1 creates a copy of each, and the Visionary's own ability draws
+# Bot1 a card. Bot1's Ornithopter and Bot2's Mox are not copied.
+
+[Variant]
+Bot2: hand 4; maximum 9
+Bot1: hand 5; maximum 10
+
+[Bot1 Deck]
+Black Lotus x3
+Clone Legion
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Elvish Visionary
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Elvish Visionary.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone Legion.Cast(Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears.Token = true
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Elvish Visionary.Token = true
+? Bot1.Library.Count = 18
+
+[Expect]
+Bot1.Battlefield = Elvish Visionary; Grizzly Bears; Ornithopter
+Bot2.Battlefield = Elvish Visionary; Grizzly Bears; Mox Emerald
