@@ -1,0 +1,53 @@
+# Field-Tested Frying Pan: entering, it makes a Food and a Halfling already wearing it. Eating the Food gains 3 life, and the
+# Halfling's granted ability gives +3/+3 until end of turn (CR 611.2a). Equip {2} moves it to a Memnite, which has the
+# ability then and the Halfling does not.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Field-Tested Frying Pan
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Field-Tested Frying Pan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Field-Tested Frying Pan.AttachedTo = Halfling Token
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Halfling Token.Power = 4
+? Bot1.Battlefield.Halfling Token.Toughness = 4
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Halfling Token.Power = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Field-Tested Frying Pan.Activate(Memnite)
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Field-Tested Frying Pan.AttachedTo = Memnite
+Bot1.Battlefield.Halfling Token.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
