@@ -1,0 +1,71 @@
+# Conspicuous Snoop: "your library" is its controller's (CR 109.5). Bot1 casts it on turn 1. On turn 2 Bot2 takes it with
+# Act of Treason: Bot2's Goblin Balloon Brigade is revealed, Snoop has its {R} ability for Bot2, who casts it off the
+# top; Bot1's top is hidden again. Turn 3: Snoop is Bot1's again and reads Bot1's top, Goblin Fireslinger: "{T}: this
+# creature deals 1 damage to target player or planeswalker".
+
+[Bot1 Deck]
+Black Lotus
+Conspicuous Snoop
+Island
+Island
+Island
+Island
+Island
+Island
+Goblin Fireslinger
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Act of Treason
+Mox Ruby
+Island
+Island
+Island
+Island
+Goblin Balloon Brigade
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Conspicuous Snoop.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Sees.Bot2.LibraryTop = (hidden)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Conspicuous Snoop)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Sees.Bot2.LibraryTop = Goblin Balloon Brigade
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Conspicuous Snoop.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Conspicuous Snoop.Keywords = Flying; Haste
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Library.Goblin Balloon Brigade.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Goblin Fireslinger
+Bot1.Battlefield.Conspicuous Snoop.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot2.Battlefield.Goblin Balloon Brigade.Power = 1
+Bot1.Battlefield.Conspicuous Snoop.Tapped = true
+Bot1.Library.Top = Goblin Fireslinger

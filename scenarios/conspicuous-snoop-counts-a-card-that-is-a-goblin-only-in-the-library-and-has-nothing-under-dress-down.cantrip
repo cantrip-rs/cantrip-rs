@@ -1,0 +1,82 @@
+# Conspicuous Snoop: the top card is judged as it is in the library, not as printed. Maskwood Nexus makes the creature
+# cards Bot1 owns every creature type (CR 613.1d), so Llanowar Elves on top is a Goblin card: Bot1 casts one off the top on
+# turn 1. Turn 3: Dress Down takes Snoop's abilities (CR 613.1f, 613.8a), and while Bot2's Field of Dreams keeps
+# the next Elves revealed, Snoop neither has their mana ability nor lets Bot1 cast them. Turn 5: Dress Down is
+# gone, and Snoop taps for {G}.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Maskwood Nexus
+Conspicuous Snoop
+Llanowar Elves
+Island
+Llanowar Elves
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Field of Dreams
+Dress Down
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Conspicuous Snoop.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Llanowar Elves
+! Bot1.Library.Llanowar Elves.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Maskwood Nexus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Library.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Field of Dreams.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Dress Down.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Sees.Bot1.LibraryTop = Llanowar Elves
+! Bot1.Battlefield.Conspicuous Snoop.Activate
+! Bot1.Library.Llanowar Elves.Cast
+[T5 Bot1.Main1]
+? Bot1.Library.Top = Llanowar Elves
+Bot1.Battlefield.Conspicuous Snoop.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Conspicuous Snoop.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Library.Top = Llanowar Elves

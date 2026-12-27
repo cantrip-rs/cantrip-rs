@@ -536,6 +536,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect copies the activated abilities of the artifact or creature card on top of its controller's library, and the synthetic libraries hold no such card with an activated ability; its scenarios show the mana ability of a creature and of an artifact on top, the ability of the top card of its controller's library when its owner is another player, and none for a land on top",
     ),
     (
+        "Conspicuous Snoop",
+        "its effect copies the activated abilities of the Goblin card on top of its controller's library, and the synthetic libraries hold no such card with an activated ability; its scenarios show a Goblin creature's and a changeling artifact's abilities, the abilities of the new controller's top card, none of the opponent's and none of a card that is no Goblin",
+    ),
+    (
         "Marvin, Murderous Mimic",
         "its effect copies the activated abilities of the other creatures its controller controls, and the synthetic boards hold no creature with an activated ability; its scenarios show the abilities of its controller's creatures (a granted one too), none of an opponent's, and none from a creature with its own name",
     ),

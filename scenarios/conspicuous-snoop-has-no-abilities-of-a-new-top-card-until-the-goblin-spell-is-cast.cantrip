@@ -1,0 +1,67 @@
+# Conspicuous Snoop, CR 401.5 and its ruling: a new top card is not revealed until the spell is cast, and until then Snoop
+# has none of its abilities. Turn 3: Goblin Piker is on top with Skirk Prospector ("Sacrifice a Goblin: Add {R}") under
+# it, and only {G}{U} can be had: while the Piker is being cast Snoop has no ability to make {R} with, and the cast is
+# cancelled. With Mox Ruby the Piker is cast. Now Skirk Prospector is on top and Snoop has its ability - but not while
+# the Prospector itself is being cast off the top. Before it is cast, Snoop sacrifices the Piker, of the two Goblins,
+# for the {R} that casts it.
+
+[Bot1 Deck]
+Conspicuous Snoop
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Island
+Goblin Piker
+Skirk Prospector
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Conspicuous Snoop.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Goblin Piker
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Library.Goblin Piker.Cast(Mana: short)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Library.Top = Goblin Piker
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}
+? Bot1.Library.Top = Skirk Prospector
+Bot1.Library.Skirk Prospector.Cast
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+? Bot1.Library.Top = Skirk Prospector
+Bot1.Battlefield.Conspicuous Snoop.Activate(Sacrifice: Goblin Piker)
+? Bot1.Mana = {R}{G}
+Bot1.Library.Skirk Prospector.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Goblin Piker; Black Lotus
+Bot1.Battlefield.Skirk Prospector.Power = 1
+Bot1.Battlefield.Conspicuous Snoop.Power = 2
+Bot1.Library.Top = Island

@@ -1,0 +1,74 @@
+# Conspicuous Snoop {R}{R}: Creature — Goblin Rogue 2/2. Play with the top card of your library revealed. You may cast
+# Goblin spells from the top of your library. As long as the top card of your library is a Goblin card, it has all
+# activated abilities of that card (CR 401.5, 601.3, 613.1f).
+# Turn 1: with one red source (and three other colours besides) Snoop's {R}{R} can't be paid; Black Lotus pays it. Bot1's top is
+# Goblin Balloon Brigade, which Bot2 sees: Snoop has "{R}: this creature gains flying" as its own, so it is Snoop that
+# flies. Bot1 casts the Brigade off the top. The Island under it is no Goblin. Turn 3: the Island is drawn and Llanowar
+# Elves is on top: no Goblin, so it is neither cast, with {G} to pay, nor does Snoop tap for mana. Bot2's top is Goblin
+# Fireslinger all along, which gives Snoop nothing and stays where it is.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Conspicuous Snoop
+Mox Emerald
+Mox Jet
+Goblin Balloon Brigade
+Island
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x7
+Goblin Fireslinger
+Goblin Fireslinger
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Conspicuous Snoop.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Conspicuous Snoop.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Goblin Balloon Brigade
+? Bot1.Sees.Bot2.LibraryTop = (hidden)
+Bot1.Battlefield.Conspicuous Snoop.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Conspicuous Snoop.Keywords = Flying
+? Bot1.Library.Top = Goblin Balloon Brigade
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Goblin Balloon Brigade.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Island
+! Bot1.Battlefield.Conspicuous Snoop.Activate
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Llanowar Elves
+! Bot1.Library.Llanowar Elves.Cast
+! Bot1.Battlefield.Conspicuous Snoop.Activate
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Conspicuous Snoop.Power = 2
+Bot1.Battlefield.Conspicuous Snoop.Toughness = 2
+Bot1.Battlefield.Conspicuous Snoop.Types = Creature
+Bot1.Battlefield.Conspicuous Snoop.Subtypes = Goblin; Rogue
+Bot1.Battlefield.Conspicuous Snoop.Colors = Red
+Bot1.Battlefield.Goblin Balloon Brigade.Power = 1
+Bot1.Library.Top = Llanowar Elves
+Bot2.Library.Top = Goblin Fireslinger

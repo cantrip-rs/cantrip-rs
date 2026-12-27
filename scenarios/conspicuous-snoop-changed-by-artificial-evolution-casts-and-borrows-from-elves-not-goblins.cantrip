@@ -1,0 +1,54 @@
+# Conspicuous Snoop: "Goblin" is a word of its text (CR 612.1, 612.2). Artificial Evolution makes it "Elf": Llanowar Elves
+# on top is cast from there, the Goblin Balloon Brigade under it is neither cast, with the Ruby untapped, nor does Snoop
+# have its {R} ability. Turn 3: the Brigade is drawn, a second Llanowar Elves is on top, and Snoop taps for {G} as it.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Conspicuous Snoop
+Artificial Evolution
+Island
+Llanowar Elves
+Goblin Balloon Brigade
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Conspicuous Snoop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Conspicuous Snoop)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Conspicuous Snoop.Subtypes = Elf; Rogue
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Library.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Goblin Balloon Brigade
+! Bot1.Library.Goblin Balloon Brigade.Cast
+! Bot1.Battlefield.Conspicuous Snoop.Activate
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Llanowar Elves
+Bot1.Battlefield.Conspicuous Snoop.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Conspicuous Snoop.Tapped = true
+Bot1.Library.Top = Llanowar Elves

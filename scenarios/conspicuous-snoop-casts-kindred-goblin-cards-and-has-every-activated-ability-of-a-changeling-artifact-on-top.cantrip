@@ -1,0 +1,83 @@
+# Conspicuous Snoop: "Goblin spells" and "a Goblin card", not creature ones. Turn 2, Bot2's turn: Tarfire (Kindred Instant -
+# Goblin) on top is cast as an instant may be. Turn 3: Firdoch Core (Kindred Artifact, changeling, so a Goblin card) is
+# on top, and Snoop has both its abilities (CR 613.1f): "{4}: this artifact becomes a 4/4 artifact creature", paid with
+# Black Lotus and Mox Jet, and "{T}: Add one mana of any color", which with two Moxen casts the Core off the top. Turn
+# 4: Goblin Balloon Brigade is on top; with the Ruby untapped it is not cast on Bot2's turn (the card's ruling: normal
+# timing), but Snoop's copy of its {R} ability is used then.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Black Lotus
+Conspicuous Snoop
+Black Lotus
+Mox Pearl
+Tarfire
+Island
+Firdoch Core
+Goblin Balloon Brigade
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Conspicuous Snoop.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Library.Tarfire.Cast(Bot2)
+? Turn = 2
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Firdoch Core
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Conspicuous Snoop.Activate(Ability: {4})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Conspicuous Snoop.Power = 4
+? Bot1.Battlefield.Conspicuous Snoop.Types = Creature; Artifact
+Bot1.Battlefield.Conspicuous Snoop.Activate(Ability: {T}; Color: Green)
+? Bot1.Mana = {G}
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Library.Firdoch Core.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+? Bot1.Library.Top = Goblin Balloon Brigade
+! Bot1.Library.Goblin Balloon Brigade.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Conspicuous Snoop.Activate
+? Turn = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
+Bot1.Battlefield.Firdoch Core.Tapped = false
+Bot1.Battlefield.Conspicuous Snoop.Power = 2
+Bot1.Battlefield.Conspicuous Snoop.Keywords = Flying
+Bot1.Library.Top = Goblin Balloon Brigade
