@@ -1,0 +1,77 @@
+# Bring the Ending: with Bot2 at two poison counters its Memnite survives because it pays {2} (CR 118.12); then
+# Bring the Ending is cast on the next Memnite with Bot2 still at two, and a Prologue in response makes it three: the counters are
+# read as the spell resolves (CR 608.2h), so Memnite is countered outright though Bot2 could pay, and Bot2 is never asked.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Bring the Ending
+Prologue to Phyresis
+Prologue to Phyresis
+Bring the Ending
+Black Lotus
+Prologue to Phyresis
+Island x14
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bring the Ending.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Memnite; Mox Pearl; Mox Ruby
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Poison = 2
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bring the Ending.Cast(Stack.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Poison = 3
+Bot1.Pass
+Bot2.Pass
+! Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite; Mox Pearl; Mox Ruby
+Bot2.Graveyard = Memnite
