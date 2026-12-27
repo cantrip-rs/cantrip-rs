@@ -1,0 +1,31 @@
+# Eye of Ugin makes only spells "you cast" cost less: with Bot1's Eye on the battlefield, Bot2's Kozilek's Channeler still costs {5},
+# refused with three and four mana and cast with five.
+
+[Bot1 Deck]
+Eye of Ugin
+Plains x16
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Island
+Kozilek's Channeler
+Island x16
+
+[Actions]
+Bot1.Hand.Eye of Ugin.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+! Bot2.Hand.Kozilek's Channeler.Cast(Mana: short)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+! Bot2.Hand.Kozilek's Channeler.Cast(Mana: short)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Kozilek's Channeler.Cast
+? Bot2.Mana =
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Island; Kozilek's Channeler; Mox Jet

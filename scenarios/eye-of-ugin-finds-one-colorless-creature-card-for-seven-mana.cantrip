@@ -1,0 +1,49 @@
+# Eye of Ugin: "{7}, {T}: Search your library for a colorless creature card, reveal it, put it into your hand, then shuffle." Refused
+# with six mana, taken with seven. Grizzly Bears is green, Bonesplitter is colorless but no creature, and two cards are one too many:
+# all refused. Culling Drone, colorless by devoid in the library too (CR 702.114a), is found.
+
+[Bot1 Deck]
+Eye of Ugin
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Bonesplitter
+Culling Drone
+Memnite
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Eye of Ugin.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Eye of Ugin.Activate(Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Eye of Ugin.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Eye of Ugin.Tapped = true
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Bonesplitter)
+! Bot1.Search(Culling Drone; Memnite)
+Bot1.Search(Culling Drone)
+
+[Expect]
+Bot1.Hand = Culling Drone; Mox Sapphire
+Bot1.Revealed = Culling Drone
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1

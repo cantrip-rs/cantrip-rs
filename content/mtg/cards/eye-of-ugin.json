@@ -1,0 +1,5 @@
+{
+  "name": "Eye of Ugin",
+  "type": "Legendary Land",
+  "oracleText": "Colorless Eldrazi spells you cast cost {2} less to cast.\n{7}, {T}: Search your library for a colorless creature card, reveal it, put it into your hand, then shuffle."
+}

@@ -1,0 +1,27 @@
+# Eye of Ugin takes {2} off Kozilek's Channeler ({5}, cast for {3}) and off Universal Automaton ({1}), which is every creature type
+# and colorless (CR 702.73a); a cost can't be less than {0} (CR 601.2f), so the Automaton is free.
+
+[Bot1 Deck]
+Eye of Ugin
+Black Lotus
+Kozilek's Channeler
+Universal Automaton
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Eye of Ugin.Play
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kozilek's Channeler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Eye of Ugin; Kozilek's Channeler; Universal Automaton
