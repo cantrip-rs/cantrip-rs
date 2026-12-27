@@ -1,0 +1,70 @@
+# Grip of Phyresis makes one Germ. Soul Warden ({W}, "whenever another creature enters the battlefield, you gain 1 life") is cast
+# on turn 1 with Mox Pearl. Its one Germ entering gives Bot1 one life (20 to 21). A second Germ, if one were made, would enter and
+# gain a second life. The Germ is 2/2 with the Conqueror's Flail attached (the Flail is Bot2's, taken by Grip): the Flail gives +1/+1
+# for each colour among Bot1's permanents, and Soul Warden is white as well as the black Germ.
+[Bot1 Deck]
+Grip of Phyresis
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Island
+Soul Warden
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Conqueror's Flail
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Conqueror's Flail.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grip of Phyresis.Cast(Bot2.Battlefield.Conqueror's Flail)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Conqueror's Flail.AttachedTo = Phyrexian Germ Token
+Bot2.Battlefield.Conqueror's Flail = (absent)
+Bot1.Battlefield.Phyrexian Germ Token.Power = 2
+Bot1.Battlefield.Phyrexian Germ Token.Toughness = 2
+Bot1.Battlefield.Phyrexian Germ Token#2 = (absent)
+Bot1.Mana =

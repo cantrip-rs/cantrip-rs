@@ -1,0 +1,62 @@
+# Grip of Phyresis ({2}{U}) is refused with three untapped Moxen that make no blue mana (Pearl, Jet, Ruby) and paid exactly by Mox Sapphire (U), Mox Jet
+# and Mox Pearl, with the pool empty afterwards. It takes Bot2's Conqueror's Flail for Bot1, and a 0/0 black Phyrexian Germ is made with the Flail
+# attached. The Moxen are colorless artifacts, so the only colour among Bot1's permanents is the Germ's black: the Flail gives +1/+1 and the Germ is 1/1.
+# One Germ is made, not two: no second Germ token is on the battlefield.
+
+[Bot1 Deck]
+Grip of Phyresis
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Island
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Conqueror's Flail
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Conqueror's Flail.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Grip of Phyresis.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grip of Phyresis.Cast(Bot2.Battlefield.Conqueror's Flail)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Conqueror's Flail.Types = Artifact
+Bot1.Battlefield.Conqueror's Flail.AttachedTo = Phyrexian Germ Token
+Bot2.Battlefield.Conqueror's Flail = (absent)
+Bot1.Battlefield.Phyrexian Germ Token.Power = 1
+Bot1.Battlefield.Phyrexian Germ Token.Toughness = 1
+Bot1.Battlefield.Phyrexian Germ Token.Types = Creature
+Bot1.Battlefield.Phyrexian Germ Token#1 = (absent)
+Bot1.Battlefield.Phyrexian Germ Token#2 = (absent)
+Bot1.Mana =
