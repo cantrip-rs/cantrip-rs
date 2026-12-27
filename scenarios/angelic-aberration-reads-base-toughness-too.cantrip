@@ -1,0 +1,58 @@
+# The base numbers decide, either of the two (CR 208.4b): with Unholy Strength on them, Deathrite Shaman is a 3/3 of
+# base power 1 and Voidpouncer a 5/2 of base toughness 1, and both can be sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Unholy Strength
+Unholy Strength
+Voidpouncer
+Deathrite Shaman
+Angelic Aberration
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deathrite Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Voidpouncer.Cast
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Voidpouncer)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Deathrite Shaman)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Angelic Aberration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deathrite Shaman.Power = 3
+? Bot1.Battlefield.Voidpouncer.Toughness = 2
+Bot1.Choose(Deathrite Shaman; Voidpouncer)
+
+[Expect]
+Bot1.Battlefield = Angelic Aberration; Eldrazi Angel Token; Eldrazi Angel Token; Mox Jet; Mox Ruby

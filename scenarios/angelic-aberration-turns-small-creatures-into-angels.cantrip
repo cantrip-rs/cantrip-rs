@@ -1,0 +1,51 @@
+# Angelic Aberration costs {5}{W}: refused with six mana of which none is white. As it enters, Bot1 may sacrifice
+# Memnite (1/1) and Phyrexian Walker (0/3) but not the 4/4 itself, and gets two colorless 4/4 Eldrazi Angels with flying
+# and vigilance (CR 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Mana Crypt
+Mox Jet
+Mox Pearl
+Angelic Aberration
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+! Bot1.Hand.Angelic Aberration.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angelic Aberration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Angelic Aberration)
+Bot1.Choose(Memnite; Phyrexian Walker)
+
+[Expect]
+Bot1.Battlefield = Angelic Aberration; Eldrazi Angel Token; Eldrazi Angel Token; Mana Crypt; Mox Jet; Mox Pearl
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Angelic Aberration.Keywords = Flying; Vigilance
+Bot1.Battlefield.Eldrazi Angel Token#1.Power = 4
+Bot1.Battlefield.Eldrazi Angel Token#1.Toughness = 4
+Bot1.Battlefield.Eldrazi Angel Token#1.Keywords = Flying; Vigilance
+Bot1.Battlefield.Eldrazi Angel Token#1.Colors = (absent)
+Bot1.Battlefield.Eldrazi Angel Token#1.Subtypes = Angel; Eldrazi
+Bot1.Battlefield.Angelic Aberration.Colors = (absent)
