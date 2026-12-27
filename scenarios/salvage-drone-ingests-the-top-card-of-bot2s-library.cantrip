@@ -1,0 +1,33 @@
+# Salvage Drone (1/1 devoid, {U}): "Ingest" (CR 702.115a). Bot1 plays an Island and casts the Drone on turn 1; on turn 3
+# it attacks Bot2 with no blocker. The unblocked 1 damage hits, and the top card of Bot2's library (Lightning Bolt, the 9th card)
+# is exiled. Bot2 goes from 20 to 19. (Bot2 draws the 8th card on turn 2, so the Bolt is the 9th: the top card on turn 3.)
+
+[Bot1 Deck]
+Salvage Drone
+Island x20
+
+[Bot2 Deck]
+Island x8
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+? Bot1.Hand.Salvage Drone.Colors =
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Salvage Drone > Bot2)
+[T3 Bot1.Main2]
+
+
+[Expect]
+Bot2.Life = 19
+Exile = Lightning Bolt

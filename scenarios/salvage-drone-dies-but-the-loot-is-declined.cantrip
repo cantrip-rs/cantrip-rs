@@ -1,0 +1,37 @@
+# Same as the accepted case: Salvage Drone dies to Shock, and Bot1 declines "you may draw a card". Nothing is drawn and nothing is
+# discarded: the hand stays Plains; Plains and the library is not touched (the Island stays on top).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Salvage Drone
+Shock
+Plains
+Plains
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Salvage Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Salvage Drone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Salvage Drone; Shock
+Bot1.Hand = Plains; Plains
