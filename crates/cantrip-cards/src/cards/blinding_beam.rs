@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, entwine, targets};
+use cantrip_mechanics::{effects, entwine, lasting_rules, targets};
 use cantrip_oracle as oracle;
-
-/// "Creatures don't untap during target player's next untap step" (CR 502.3, 611.2c): a rule about every creature, whoever
-/// controls it, in that player's next untap step alone (the same form as Exhaustion, for creatures alone).
-fn creatures_dont_untap(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature)
-}
 
 /// Mode two's effect: the rule is read from the target player as the spell resolves, and a target no longer legal does nothing
 /// (CR 608.2b).
@@ -33,7 +27,7 @@ pub static CARD: CardDef = CardDef {
     lasting_rules: &[LastingRule {
         text: "Creatures don't untap during target player's next untap step.",
         rule: LastingRuleKind::DoesntUntap,
-        applies: creatures_dont_untap,
+        applies: lasting_rules::every_creature,
     }],
     ..oracle::BLINDING_BEAM
 };

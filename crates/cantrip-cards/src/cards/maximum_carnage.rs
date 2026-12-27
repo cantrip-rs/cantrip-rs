@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{effects, lasting_rules};
 use cantrip_oracle as oracle;
-
-/// "Each creature" (CR 611.2c): every creature on the battlefield as the rule is read, whoever controls it and whenever it
-/// arrived (the rulings).
-fn each_creature(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature)
-}
 
 /// I - "Until your next turn, each creature attacks each combat if able and attacks a player other than you if able." A rule
 /// about an open set (CR 611.2c), with goad's requirements but no creature goaded (the rulings).
@@ -31,7 +25,7 @@ pub static CARD: CardDef = CardDef {
     lasting_rules: &[LastingRule {
         text: "Until your next turn, each creature attacks each combat if able and attacks a player other than you if able.",
         rule: LastingRuleKind::MustAttackPlayerOtherThanYou,
-        applies: each_creature,
+        applies: lasting_rules::every_creature,
     }],
     ..oracle::MAXIMUM_CARNAGE
 };

@@ -993,6 +993,19 @@ pub fn creatures_you_control_where_gain(g: &mut dyn Game, item: &StackItem, keyw
     permanents_you_control_where_gain(g, item, keywords, |g, id| g.chars(id).is(CardType::Creature) && wanted(g, id));
 }
 
+/// "Creatures you control [that `wanted`] gain protection from [colors] until end of turn" (CR 611.2c, 702.16a): one instruction on the
+/// creatures `item`'s controller controls and `wanted` accepts as `item` resolves, no creature that enters later gaining it. Aven
+/// Warcraft and Borg Incursion (its artifact creatures) print it with a chosen color, Teroh's Vanguard with black.
+pub fn creatures_you_control_where_gain_protection(g: &mut dyn Game, item: &StackItem, colors: ColorSet, wanted: impl Fn(&dyn Game, ObjectId) -> bool) {
+    let creatures: Vec<ObjectId> =
+        g.permanents_of(item.controller).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && wanted(&*g, id)).collect();
+    instruction(g, |g| {
+        for id in creatures {
+            g.add_effect(item.object, id, EffectKind::Protection(colors), Duration::EndOfTurn);
+        }
+    });
+}
+
 /// "Permanents you control [that `wanted`] gain [keywords] until end of turn" (CR 109.2, 611.2c, 702): the permanents of any
 /// type `wanted` accepts as `item` resolves, none that enters or comes to qualify later gaining anything. Basri, Tomorrow's
 /// Champion's "Cats you control" (a Kindred Artifact with changeling is one) and Synchronized Charge's creatures print it.
@@ -2777,6 +2790,14 @@ pub const fn attacks_gain_life<const N: i32>(text: &'static str) -> AbilityDef {
 /// they die, Shopkeeper's Bane when it attacks, Cautious Survivor at the beginning of your second main phase.
 pub fn gain_life_amount<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     gain_life(g, item, N)
+}
+
+/// "You lose N life" as an effect function (CR 119.3), for abilities that do nothing else: the ability's controller, who is "you" even
+/// when the source has died or changed hands. Foul Imp and Eviscerator lose it when they enter, Treacherous Vampire and Treacherous
+/// Werewolf when they die, Embargo and Herald of Torment at the beginning of your upkeep.
+pub fn you_lose_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.lose_life(item.controller, N);
+    Ok(())
 }
 
 /// "You gain N life" (CR 119.3). Zuran Orb and Inventor's Fair print it (two and one).

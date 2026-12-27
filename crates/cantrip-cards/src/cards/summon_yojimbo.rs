@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, tokens};
+use cantrip_mechanics::{effects, lasting_rules, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// I: "target artifact, enchantment, or tapped creature an opponent controls" (CR 115.1, 608.2b): a permanent another player
@@ -20,11 +20,6 @@ fn creatures_cant_attack_you_unless_paid(g: &mut dyn Game, item: &StackItem) -> 
     let you = item.controller;
     g.add_lasting_rule(item, 0, Target::Player(you), Duration::UntilNextTurnOf(you));
     Ok(())
-}
-
-/// "Creatures": every creature, whoever controls it, as the rule is read (CR 611.2c).
-fn every_creature(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature)
 }
 
 /// IV: "Create X Treasure tokens, where X is the number of opponents who control a creature with power 4 or greater"
@@ -57,7 +52,7 @@ pub static CARD: CardDef = CardDef {
     lasting_rules: &[LastingRule {
         text: "Until your next turn, creatures can't attack you unless their controller pays {2} for each of those creatures.",
         rule: LastingRuleKind::AttackingYouCosts(mana("{2}")),
-        applies: every_creature,
+        applies: lasting_rules::every_creature,
     }],
     ..oracle::SUMMON_YOJIMBO
 };

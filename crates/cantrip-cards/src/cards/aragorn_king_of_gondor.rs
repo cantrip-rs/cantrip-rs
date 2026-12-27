@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, triggers::THIS_ENTERS, triggers};
+use cantrip_mechanics::{effects, lasting_rules, targets, triggers::THIS_ENTERS, triggers};
 use cantrip_oracle as oracle;
 
 /// Up to one target creature can't block this turn. If you're the monarch, creatures can't block this turn: a rule about
@@ -13,17 +13,12 @@ fn cant_block(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Creatures" (CR 611.2c): each creature, asked as the rule is read.
-fn creatures(q: &dyn Query, _: &Asker, _: Target, id: ObjectId) -> bool {
-    q.chars(id).is(CardType::Creature)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(THIS_ENTERS, cantrip_mechanics::effects::become_monarch, "When Aragorn enters, you become the monarch."),
         triggered(triggers::THIS_ATTACKS, cant_block, "Whenever Aragorn attacks, up to one target creature can't block this turn. If you're the monarch, creatures can't block this turn.")
             .targets(&[targets::CREATURE.optional()]),
     ],
-    lasting_rules: &[LastingRule { text: "Creatures can't block this turn.", rule: LastingRuleKind::CantBlock, applies: creatures }],
+    lasting_rules: &[LastingRule { text: "Creatures can't block this turn.", rule: LastingRuleKind::CantBlock, applies: lasting_rules::every_creature }],
     ..oracle::ARAGORN_KING_OF_GONDOR
 };
