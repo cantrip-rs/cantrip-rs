@@ -1,0 +1,6 @@
+{
+  "name": "Unquestioned Authority",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature has protection from creatures."
+}

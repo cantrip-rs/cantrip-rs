@@ -1,0 +1,66 @@
+# Unquestioned Authority, "protection from creatures" (CR 702.16b, 702.16f): the enchanted Memnite attacks on turn 3 beside an
+# Ornithopter. Bot2's Ornithopter may not block the Memnite, and blocks the other attacker instead. On turn 4 the ability of Bot2's
+# Prodigal Sorcerer (a creature) can't target the Memnite, though it can target the Ornithopter; Bot2's Unsummon, no creature, targets the
+# Memnite and returns it, and the Aura goes to the graveyard (CR 704.5m).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Ornithopter
+Unquestioned Authority
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Ornithopter
+Prodigal Sorcerer
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Unquestioned Authority.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block(Ornithopter > Memnite)
+Bot2.Block(Ornithopter > Ornithopter)
+[T4 Bot2.Main1]
+? Bot2.Life = 19
+! Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Unquestioned Authority; Black Lotus
