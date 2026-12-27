@@ -5,9 +5,10 @@ use cantrip_oracle as oracle;
 
 const STATIC_TEXT: &str = "As long as this artifact has eight or more +1/+1 counters on it, it's a 0/0 creature in addition to its other types and it has annihilator 2.";
 
-/// The creature type (CR 205.1b, 613.1d) and the granted annihilator 2 (the card's delayed ability 0, CR 613.1f): one ability applied
-/// in layers 4 and 6, the second part applying wherever the first did (CR 613.6), so only the first counts the counters. The artifact has no printed power or toughness, so as a creature it is 0/0
-/// (an absent base reads as 0) and the +1/+1 counters, applied after the base (CR 613.4c), make it 8/8 at eight.
+/// The creature type (CR 205.1b, 613.1d), the granted annihilator 2 (the card's delayed ability 0, CR 613.1f) and the base power and
+/// toughness 0/0 (CR 613.4b): one ability applied in layers 4, 6 and 7b, the later parts applying wherever the first did (CR 613.6),
+/// so only the first counts the counters. The 0/0 is set in timestamp order with other effects that set it (CR 613.7), such as
+/// Humility's 1/1, and the +1/+1 counters are applied after it (CR 613.4c).
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
@@ -25,6 +26,7 @@ pub static CARD: CardDef = CardDef {
     statics: &[
         static_ability(Layer::Type, statics::itself_with_plus_one_counters::<8>, statics::creature_too, STATIC_TEXT),
         static_ability(Layer::Ability, statics::itself, statics::grant_delayed_ability, STATIC_TEXT).continues(),
+        static_ability(Layer::PtSet, statics::itself, statics::base_pt::<0, 0>, STATIC_TEXT).continues(),
     ],
     ..oracle::IDOL_OF_FALSE_GODS
 };

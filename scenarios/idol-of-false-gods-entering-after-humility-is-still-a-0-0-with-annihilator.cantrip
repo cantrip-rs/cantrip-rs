@@ -1,0 +1,86 @@
+# "It's a 0/0 creature" sets Idol of False Gods' base power and toughness (CR 613.4b) in timestamp order with Humility's 1/1 (CR
+# 613.7). Humility is there first, so the Idol's own later effect wins: once ten Eldrazi Spawns have died to Damnation it has ten
+# +1/+1 counters and is 10/10, not 11/11. It has annihilator 2 too, given after Humility took the abilities: Bot2 sacrifices
+# Sol Ring and Mox Jet and takes 10.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Humility
+Idol of False Gods
+Skittering Invasion
+Skittering Invasion
+Damnation
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sol Ring)
+Bot1.Hand.Humility.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Idol of False Gods.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Skittering Invasion.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Skittering Invasion.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Damnation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Idol of False Gods.Counters.PlusOnePlusOne = 10
+? Bot1.Battlefield.Idol of False Gods.Power = 10
+? Bot1.Battlefield.Idol of False Gods.Toughness = 10
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Idol of False Gods > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot2.Graveyard = Mox Jet; Sol Ring
+Bot2.Battlefield.Count = 0
