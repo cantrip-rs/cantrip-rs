@@ -1,0 +1,58 @@
+# Longtusk Cub: "Pay {E}{E}: Put a +1/+1 counter on this creature." (CR 122.1a, 107.14). The attack on turn 5 leaves two counters; on
+# turn 7 they pay for one +1/+1 counter, making the 2/2 Cub 3/3. Galvanic Discharge then gives three and Bot1 pays two: with one
+# energy, one short, a second activation is refused and the Cub stays 3/3, also on turn 9 (the counter does not end with the turn).
+
+[Bot1 Deck]
+Longtusk Cub
+Mox Ruby
+Galvanic Discharge
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Longtusk Cub.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Longtusk Cub > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Longtusk Cub.Activate(Ability: #2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Longtusk Cub.Power = 3
+? Bot1.Battlefield.Longtusk Cub.Toughness = 3
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(2)
+? Bot1.Energy = 1
+! Bot1.Battlefield.Longtusk Cub.Activate(Ability: #2; Cost: short)
+? Bot1.Battlefield.Longtusk Cub.Power = 3
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Longtusk Cub.Power = 3
+
+[Expect]
+Turn = 9
+Bot1.Energy = 1
+Bot1.Battlefield.Longtusk Cub.Power = 3
+Bot1.Battlefield.Longtusk Cub.Toughness = 3
