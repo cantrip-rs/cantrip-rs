@@ -1,0 +1,25 @@
+# Elvish Clancaller's ability costs {4}{G}{G} and {T}: with only four mana and the Clancaller just cast, it is refused (Cost: short).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Elvish Clancaller
+Island x4
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Clancaller.Cast
+Bot1.Pass
+! Bot1.Battlefield.Elvish Clancaller.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Forest; Elvish Clancaller
+Bot1.Hand = Island; Island; Island; Island
+Bot2.Shuffles = 0
