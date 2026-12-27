@@ -1,0 +1,9 @@
+{
+  "name": "Dueling Rapier",
+  "manaCost": "{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Flash\nWhen this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+0.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+  "keywords": [
+    "Flash"
+  ]
+}

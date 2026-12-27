@@ -1,0 +1,43 @@
+# Dueling Rapier has flash (CR 702.8): Bot1 casts it in Bot2's upkeep for {R} from Mox Ruby, which was never tapped on turn one.
+# Its ETB attaches it to the Ornithopter (0/2 flying), making it 2/2 (CR 603.1). Opening hand: Mox Ruby, Mox Sapphire,
+# Ornithopter, Dueling Rapier, Island, Plains, Plains. Turn one: both moxes cast, Island played, Sapphire and Island pay the
+# Ornithopter ({2}). Hand: 7 - 4 = 3, then the Rapier cast = 2. Library 20 - 7 = 13.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Dueling Rapier
+Island
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dueling Rapier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Dueling Rapier.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 13

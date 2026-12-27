@@ -1,0 +1,45 @@
+# Dueling Rapier, Equip {4}: the same flash attach on turn two, then on turn three only three sources are untapped (Mox Ruby,
+# Mox Sapphire, Island; no land is played). The equip onto the Ornithopter is refused one mana short of four (CR 702.6a,
+# 601.2h), and the Rapier stays attached with its +2/+0. Hand: 2 after turn two, +1 draw = 3. Library 20 - 7 - 1 = 12.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Dueling Rapier
+Island
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dueling Rapier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Dueling Rapier.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Dueling Rapier.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12
