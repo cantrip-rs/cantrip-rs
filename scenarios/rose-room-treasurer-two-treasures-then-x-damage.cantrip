@@ -1,0 +1,71 @@
+# Rose Room Treasurer {3}{R} 4/3: the first two creatures that enter for Bot1 this turn make a Treasure each. For the
+# third Bot1 pays {X} with X = 2 and 2 damage goes to Bot2, a target chosen after paying (CR 603.12). Bot2's own Memnite
+# triggered nothing. {W}{W}{W}{B} doesn't cast it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Rose Room Treasurer
+Memnite
+Ornithopter
+Phyrexian Walker
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Rose Room Treasurer.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rose Room Treasurer.Cast(Spend: W, W, W)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Treasure Token = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Treasure Token#1.Tapped = false
+? Bot1.Battlefield.Treasure Token#2.Tapped = false
+? Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Treasure Token#1.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 2)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Battlefield.Treasure Token = (absent)
