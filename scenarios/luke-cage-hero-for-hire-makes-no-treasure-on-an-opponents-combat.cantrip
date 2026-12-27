@@ -1,0 +1,25 @@
+# Luke Cage's trigger is "on your turn": turn 1's combat makes one Treasure (Luke is already on the battlefield), and turn 2,
+# Bot2's combat, makes none for Bot1. Battlefield after turn 2 is Luke plus that one Treasure: Count = 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Luke Cage, Hero for Hire
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luke Cage, Hero for Hire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.BeginCombat]
+Bot2.Pass
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Count = 2

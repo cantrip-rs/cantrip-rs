@@ -1,0 +1,40 @@
+# Luke Cage, Hero for Hire has trample. Two Black Lotuses pay its cost on turn 1. On turn 3 Luke (4/4) attacks and Bot2's Memnite (1/1) blocks.
+# Trample assigns 1 to the Memnite and 3 to Bot2, which goes from 20 to 17, and the Memnite dies. A Luke without trample would deal nothing.
+
+[Bot1 Deck]
+Black Lotus x2
+Luke Cage, Hero for Hire
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luke Cage, Hero for Hire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Luke Cage, Hero for Hire > Bot2)
+Bot2.Block(Memnite > Bot1.Battlefield.Luke Cage, Hero for Hire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot2.Battlefield.Memnite = (absent)
