@@ -1,0 +1,8 @@
+{
+  "name": "Master Thief",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, gain control of target artifact for as long as you control this creature."
+}
