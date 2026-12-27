@@ -584,6 +584,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the lands its controller controls but does not own, and on the synthetic boards everyone owns what they control; its scenarios show +1/+1 for each land it took, and none for a land its controller owns",
     ),
     (
+        "Crusading Knight",
+        "its power and toughness effect counts the Swamps its controller's opponents control, and the synthetic boards hold none; its scenarios show +1/+1 for each Swamp of the opponent, and none for a Swamp of its controller",
+    ),
+    (
         "Lashwrithe",
         "its effect counts the Swamps its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Swamp, basic or not, none for an opponent's, and the land type its text is changed to",
     ),
