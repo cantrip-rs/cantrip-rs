@@ -965,6 +965,12 @@ pub fn have_shroud(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Shroud);
 }
 
+/// "... has intimidate" (CR 702.13, layer 6) as a static ability's `StaticDef::apply`. Cavern Lampad's enchanted creature and
+/// Nuka-Nuke Launcher's equipped creature print it.
+pub fn have_intimidate(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Intimidate);
+}
+
 /// "[These] have split second" (CR 702.61a, layer 6): `StaticDef::apply` for a static ability that grants it, with
 /// `your_spells_of_types` as its `affects`. Samut, Tyrant of Naktamun prints it.
 pub fn have_split_second(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
