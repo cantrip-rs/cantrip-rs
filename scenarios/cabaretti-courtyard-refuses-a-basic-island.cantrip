@@ -1,0 +1,27 @@
+# Cabaretti Courtyard searches only for a basic Mountain, Forest, or Plains: a basic Island and the nonbasic Savannah (Forest
+# Plains) are refused, so are two basics together, and Forest is found.
+
+[Bot1 Deck]
+Cabaretti Courtyard
+Island x6
+Forest
+Savannah
+Mountain
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cabaretti Courtyard.Play
+! Bot1.Search(Island)
+! Bot1.Search(Savannah)
+! Bot1.Search(Forest; Mountain)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand = Island; Island; Island; Island; Island; Island
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

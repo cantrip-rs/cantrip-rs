@@ -1,0 +1,22 @@
+# Cabaretti Courtyard: "then shuffle and you gain 1 life" does not depend on a card being found (CR 701.23b). Bot1 finds nothing
+# although Forest is there; the library is shuffled and Bot1 gains 1 life.
+
+[Bot1 Deck]
+Cabaretti Courtyard
+Island x6
+Forest
+Island x4
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cabaretti Courtyard.Play
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Cabaretti Courtyard
+Bot1.Life = 21
+Bot1.Library.Count = 5
+Bot1.Shuffles = 1
