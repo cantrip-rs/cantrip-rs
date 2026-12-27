@@ -1,0 +1,42 @@
+# Dredging Claw: Death Cultist is cast from hand onto the battlefield while Dredging Claw is in play. It does not enter from a
+# graveyard, so there is no attach offer: the later Bot1.Accept is refused because no decision is pending, and the Cultist stays
+# unequipped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Dredging Claw
+Death Cultist
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dredging Claw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+? Stack.Count = 0
+? Bot1.Battlefield.Death Cultist.Power = 1
+? Bot1.Battlefield.Death Cultist.Keywords = (absent)
