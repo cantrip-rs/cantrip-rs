@@ -738,7 +738,8 @@ fn each_keeps(
 /// sacrificed, and then the choices are sacrificed at once (CR 101.4, 701.21a). Each choice is told to every player as it
 /// is made (`players::each_in_turn`), so a later player chooses knowing the earlier choices (CR 101.4b); one the rules make
 /// for a player (no more permanents than they must sacrifice) asks nothing and is seen in the board. Returns the choices
-/// with who made them.
+/// that were sacrificed, with who made them: what a player chose who left the game while a later one was asked left with
+/// them, and was not sacrificed (CR 800.4a).
 fn sacrifice_together(
     g: &mut dyn Game,
     players: &[PlayerId],
@@ -752,7 +753,8 @@ fn sacrifice_together(
         chosen.extend(chosen_to_sacrifice(g, who, source, count, eligible)?.into_iter().map(|id| (who, id)));
         Ok(())
     })?;
-    g.sacrifice_each(&chosen);
+    let left = g.sacrifice_each(&chosen);
+    chosen.retain(|(_, id)| left.permanents().contains(id));
     Ok(chosen)
 }
 
