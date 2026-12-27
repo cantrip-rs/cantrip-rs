@@ -20,3 +20,19 @@ pub fn affected(g: &mut dyn Game, item: &StackItem, fits: impl Fn(&Chars, Player
         Vec::new()
     }
 }
+
+/// "Target creature you control" or, overloaded, "each creature you control" (CR 702.96a): the creatures the spell
+/// affects, read as the spell resolves. Corporeal Projection, Dynacharge, Dragonshift, Mizzium Skin, Stirring Address,
+/// Teleportal and Weapon Surge print it.
+pub fn creatures_you_control(g: &mut dyn Game, item: &StackItem) -> Vec<ObjectId> {
+    let you = item.controller;
+    affected(g, item, |chars, controller| chars.is(CardType::Creature) && controller == you)
+}
+
+/// "Target creature you don't control" or, overloaded, "each creature you don't control" (CR 702.96a): the creatures the spell
+/// affects, read as the spell resolves. Blustersquall, Chemister's Trick, Downsize, Electrickery and Mizzium
+/// Mortars print it.
+pub fn creatures_you_dont_control(g: &mut dyn Game, item: &StackItem) -> Vec<ObjectId> {
+    let you = item.controller;
+    affected(g, item, |chars, controller| chars.is(CardType::Creature) && controller != you)
+}
