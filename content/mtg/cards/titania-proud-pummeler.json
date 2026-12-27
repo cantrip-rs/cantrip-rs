@@ -1,0 +1,11 @@
+{
+  "name": "Titania, Proud Pummeler",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Villain",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "First strike\nMelee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nOther creatures you control have melee.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
