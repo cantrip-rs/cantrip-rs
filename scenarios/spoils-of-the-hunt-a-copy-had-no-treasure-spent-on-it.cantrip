@@ -1,0 +1,59 @@
+# Spoils of the Hunt paid with one Treasure among other mana, and copied by Fork. No mana was spent on the copy (CR
+# 707.10), so it gives no power and Memnite deals 1; then the original gives +1/+0 and Memnite deals 2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Memnite
+Strike It Rich
+Spoils of the Hunt
+Fork
+Mountain x20
+
+[Bot2 Deck]
+Caelorna, Coral Tyrant
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Treasure Token.Activate(Color: White)
+Bot1.Hand.Spoils of the Hunt.Cast
+! Bot1.Target(Caelorna, Coral Tyrant)
+Bot1.Target(Memnite)
+! Bot1.Target(Memnite)
+Bot1.Target(Caelorna, Coral Tyrant)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fork.Cast(Stack.Spoils of the Hunt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 3

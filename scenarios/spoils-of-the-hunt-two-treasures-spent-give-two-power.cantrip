@@ -1,0 +1,52 @@
+# Spoils of the Hunt {2}{G} paid with a Forest and two Treasures: Memnite gets +1/+0 for each mana from a Treasure, two
+# in all, and then deals damage equal to its power, 3, to Caelorna (CR 120.3). Each target has its own side of the
+# table. The +2/+0 ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Strike It Rich
+Strike It Rich
+Spoils of the Hunt
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Caelorna, Coral Tyrant
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Strike It Rich#1.Cast
+Bot1.Hand.Strike It Rich.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+Bot1.Battlefield.Treasure Token#1.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Spoils of the Hunt.Cast
+! Bot1.Target(Caelorna, Coral Tyrant)
+Bot1.Target(Memnite)
+! Bot1.Target(Memnite)
+Bot1.Target(Caelorna, Coral Tyrant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Memnite.Power = 1
