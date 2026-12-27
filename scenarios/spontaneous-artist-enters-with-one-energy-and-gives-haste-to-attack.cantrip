@@ -1,0 +1,49 @@
+# Spontaneous Artist: "When this creature enters, you get {E}" (CR 603.6a, 107.14) and "Pay {E}: Target creature gains haste until end
+# of turn." (CR 602.2, 611.2a). Cast on turn 7 with four Mountains, it leaves one counter. Paying it gives the Artist haste, so it
+# attacks the turn it came in: 3 damage, Bot2 from 20 to 17, and the counter is spent.
+
+[Bot1 Deck]
+Spontaneous Artist
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spontaneous Artist.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Battlefield.Spontaneous Artist.Activate(Ability: #2; Bot1.Battlefield.Spontaneous Artist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Spontaneous Artist.Keywords = Haste
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Spontaneous Artist > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Life = 17
