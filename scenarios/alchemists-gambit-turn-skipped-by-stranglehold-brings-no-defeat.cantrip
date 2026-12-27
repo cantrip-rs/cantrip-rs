@@ -1,0 +1,47 @@
+# Alchemist's Gambit, cast on turn 3 for {1}{R}{R}: "Take an extra turn after this one. ... At the beginning of that
+# turn's end step, you lose the game." Bot2's Stranglehold: "If an opponent would begin an extra turn, that player skips
+# that turn instead." The extra turn never begins (CR 500.11), so it has no end step: turn 4 is Bot2's, turn 5 is Bot1's
+# own, and Bot1 loses at neither end step.
+
+[Bot1 Deck]
+Gleemox x3
+Alchemist's Gambit
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Stranglehold
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Stranglehold.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Stranglehold
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Alchemist's Gambit.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Alchemist's Gambit
+[T4 Bot2.Upkeep]
+? ActivePlayer = Bot2
+[T5 Bot1.Upkeep]
+? ActivePlayer = Bot1
+[T6 Bot2.Upkeep]
+
+[Expect]
+Turn = 6
+Result = InProgress

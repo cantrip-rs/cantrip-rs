@@ -1,0 +1,57 @@
+# Alchemist's Gambit, cast on turn 3 for {1}{R}{R}: "Take an extra turn after this one. During that turn, damage can't
+# be prevented. [At the beginning of that turn's end step, you lose the game.]" (CR 500.7, 615.12, 603.7). On turn 3
+# itself Bot2's Holy Day still prevents Memnite's damage. On turn 4, Bot1's extra turn, Holy Day prevents nothing and
+# Bot2 is at 19; at that turn's end step Bot1 loses. The spell exiled itself as it resolved.
+
+[Bot1 Deck]
+Memnite
+Gleemox x3
+Alchemist's Gambit
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Holy Day x2
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Alchemist's Gambit.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile = Alchemist's Gambit
+? Delayed = Alchemist's Gambit
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Holy Day.Cast
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+[T4 Bot1.Upkeep]
+? ActivePlayer = Bot1
+? Result = InProgress
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Holy Day.Cast
+[T4 Bot1.Main2]
+? Bot2.Life = 19
+[T4 Bot1.End]
+? Stack = Alchemist's Gambit
+? Result = InProgress
+
+[Expect]
+Turn = 4
+Result = Bot2 won
+Bot1.LostTo = Effect
