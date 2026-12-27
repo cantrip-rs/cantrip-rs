@@ -346,6 +346,23 @@ pub fn enchanted_creature_gains_until_end_of_turn(g: &mut dyn Game, item: &Stack
     }
 }
 
+/// "At the beginning of your upkeep, put a +1/+1 counter on equipped creature if it's [color]." (CR 608.2c, 608.2h): an "if"
+/// that follows the effect, so no intervening "if" (CR 603.4) - the colour is asked as the ability resolves, of the creature
+/// the Equipment is attached to then, or, if the Equipment has left the battlefield, the one it was attached to as it left.
+/// Nothing for a creature that has left (CR 400.7) or an Equipment attached to nothing. `COLOR` is `Color::Red as u8` and so
+/// on, the word read through the Equipment's text (CR 612.2). Ring of Valkas (red), Ring of Evos Isle (blue) and Ring of
+/// Xathrid (black) print it.
+pub fn plus_one_counter_on_equipped_creature_if_it_is<const COLOR: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let color = g.words(item.object).color(Color::ALL[COLOR as usize]);
+    if let Some(creature) = g.last_attached_to(item.object)
+        && targets::permanent(g, creature)
+        && g.chars(creature).colors.has(color)
+    {
+        g.add_counters(creature, CounterKind::PlusOne, 1);
+    }
+    Ok(())
+}
+
 /// A static ability's `affects` for "equipped creature" and "enchanted creature" (CR 301.5, 303.4): exactly the
 /// permanent the source is attached to.
 pub fn attached_object(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
