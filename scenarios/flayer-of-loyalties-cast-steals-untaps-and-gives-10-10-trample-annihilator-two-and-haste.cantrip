@@ -1,0 +1,108 @@
+# Flayer of Loyalties: "When you cast this spell, gain control of target creature until end of turn. Untap that creature. Until
+# end of turn, it has base power and toughness 10/10 and gains trample, annihilator 2, and haste." Bot2's Llanowar Elves attacked
+# on turn 4, so it is still tapped on turn 5. Bot1 pays {8}{C}{C} exactly: Eldrazi Temple's {C}{C}, Black Lotus's three red, four
+# Moxes and an Island. An Island is refused as the target (not a creature); the Elves is taken, untapped, and is a 10/10. On turn
+# 5 it attacks with haste: annihilator 2 makes Bot2 sacrifice its Forest and Island, and Memnite blocks, so nine of the ten
+# trample damage reaches Bot2. Turn 6: the Elves is Bot2's again, a 1/1 with none of the granted abilities. Turn 7: Flayer itself
+# attacks; its printed annihilator 2 makes Bot2 sacrifice its Elves and its Forest (its only permanents), and the 10 damage lands.
+
+[Bot1 Deck]
+Eldrazi Temple
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Flayer of Loyalties
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Island
+Forest
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Attack(Llanowar Elves > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flayer of Loyalties.Cast
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Power = 10
+? Bot1.Battlefield.Llanowar Elves.Toughness = 10
+? Bot1.Battlefield.Flayer of Loyalties.Power = 10
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot2.Choose(Forest; Island)
+Bot2.Block(Memnite > Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+? Bot2.Graveyard = Memnite; Island; Forest
+[T7 Bot1.Main1]
+Bot1.Attack(Flayer of Loyalties > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 1
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Forest = (absent)
+Bot1.Battlefield.Flayer of Loyalties.Power = 10
