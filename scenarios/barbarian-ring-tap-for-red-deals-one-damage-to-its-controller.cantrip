@@ -1,0 +1,24 @@
+# Barbarian Ring's first ability (no threshold) adds {R} and deals one damage to its controller as the mana ability
+# resolves (CR 605.1a, 120.3a). The graveyard is empty here, so this shows the mana ability alone.
+[Bot1 Deck]
+Barbarian Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Barbarian Ring.Play
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Barbarian Ring.Activate(Ability: #1)
+? Bot1.Mana = {R}
+? Bot1.Life = 19
+? Bot2.Life = 20
+? Bot1.Battlefield.Barbarian Ring.Tapped = true
+? Stack.Count = 0
+[Expect]
+Bot1.Mana = {R}
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Barbarian Ring.Tapped = true

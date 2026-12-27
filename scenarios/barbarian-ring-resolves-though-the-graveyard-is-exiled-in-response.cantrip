@@ -1,0 +1,55 @@
+# Barbarian Ring's threshold is a condition for activating (CR 602.5): once the ability is on the stack it deals its 2 damage though Bot2
+# has exiled Bot1's graveyard in response (CR 113.7a). The {R} came from a Mox, so the Ring dealt Bot1 no damage.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Barbarian Ring
+Black Lotus x7
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Barbarian Ring.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Barbarian Ring.Activate(Bot2; Ability: Threshold)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Count = 0
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Barbarian Ring = (absent)
