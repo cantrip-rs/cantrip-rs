@@ -1,0 +1,78 @@
+# Scorching Missile is refused on turn 1 with three sources for {3}{R}, and refused when aimed at Mox Jet, which is neither a player nor a
+# planeswalker. On turn 1 Mountain, Mox Ruby, Mox Jet and Mox Pearl pay {3}{R} exactly and Bot2 goes to 16. On turn 7 nine sources are short
+# of the flashback {9}{R}. On turn 9 ten sources pay it exactly and Bot2 goes to 12. Scorching Missile is then exiled (CR 702.34a).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Scorching Missile
+Island
+Island
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Scorching Missile.Cast(Bot2; Mana: short)
+! Bot1.Hand.Scorching Missile.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scorching Missile.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 16
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Scorching Missile.Cast(Bot2; Ability: Flashback; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Scorching Missile.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T9 Bot1.Main2]
+! Bot1.Exile.Scorching Missile.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Scorching Missile
+Bot2.Life = 12
