@@ -1,0 +1,36 @@
+# Startling Development makes Bot2's Memnite a blue 4/4 Serpent, no longer a Construct (CR 205.1a), and still an artifact
+# creature. On turn 4 it is a colorless 1/1 Construct again.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Startling Development
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Startling Development.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+? Bot2.Battlefield.Memnite.Toughness = 4
+? Bot2.Battlefield.Memnite.Colors = Blue
+? Bot2.Battlefield.Memnite.Subtypes = Serpent
+? Bot2.Battlefield.Memnite.Types = Artifact; Creature
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Colors = (absent)
+Bot2.Battlefield.Memnite.Subtypes = Construct
