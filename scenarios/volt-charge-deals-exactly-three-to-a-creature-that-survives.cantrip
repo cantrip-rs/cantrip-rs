@@ -1,0 +1,43 @@
+# Volt Charge {2}{R}: "any target" can be a creature. It deals 3 damage to Bot2's Acridian (2/4), which survives with 3 damage marked,
+# and Bot1 proliferates its Chalice from one to two.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Everflowing Chalice
+Black Lotus
+Volt Charge
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Acridian
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Acridian.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Volt Charge.Cast(Bot2.Battlefield.Acridian)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Bot2.Battlefield.Acridian.Damage = 3
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Stack.Count = 0
