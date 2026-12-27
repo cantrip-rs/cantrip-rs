@@ -1,0 +1,6 @@
+{
+  "name": "Buy Your Silence",
+  "manaCost": "{4}{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile target nonland permanent. Its controller creates a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
