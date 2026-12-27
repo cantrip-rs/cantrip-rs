@@ -2,29 +2,12 @@ use cantrip_api::*;
 use cantrip_mechanics::{compleated, effects, greatest_power, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// The 3/3 green Phyrexian Beast creature token with toxic 1 (CR 702.164a).
-static PHYREXIAN_BEAST: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Green)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(3),
-    toughness: Some(3),
-    toxic: 1,
-    text: "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
-    ..token!(Phyrexian Beast)
-};
-
 /// +1: "Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures." (CR 106.6): a loyalty
 /// ability uses the stack though it adds mana (CR 605.1a).
 fn add_mana_for_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     for mana in [Mana::R, Mana::G] {
         g.add_restricted_mana(item.controller, mana, 1, ManaRestriction::CREATURE_SPELLS_OR_ABILITIES_OF_CREATURES);
     }
-    Ok(())
-}
-
-/// −1: "Create a 3/3 green Phyrexian Beast creature token with toxic 1." (CR 111.1.)
-fn create_a_beast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &PHYREXIAN_BEAST, 1)?;
     Ok(())
 }
 
@@ -43,7 +26,7 @@ pub static CARD: CardDef = CardDef {
             "+1: Add {R}{G}. Spend this mana only to cast creature spells or activate abilities of creatures.",
         )
         .produces_mana(),
-        ability(loyalty(-1), create_a_beast, "\u{2212}1: Create a 3/3 green Phyrexian Beast creature token with toxic 1."),
+        ability(loyalty(-1), tokens::create_phyrexian_beasts::<1>, "\u{2212}1: Create a 3/3 green Phyrexian Beast creature token with toxic 1."),
         ability(
             loyalty(-4),
             effects::damage_divided_among_targets,
@@ -55,4 +38,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::LUKKA_BOUND_TO_RUIN
 };
 
-pub static EXTRA: &[&CardDef] = &[&PHYREXIAN_BEAST];
+pub static EXTRA: &[&CardDef] = &[&tokens::PHYREXIAN_BEAST];

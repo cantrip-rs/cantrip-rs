@@ -2739,6 +2739,67 @@ pub static PHYREXIAN_MITE: CardDef = CardDef {
     ..token!(Phyrexian Mite)
 };
 
+/// The 3/3 green Phyrexian Beast creature token with toxic 1 (CR 111.4, 702.164a). Goliath Hatchery and
+/// Lukka, Bound to Ruin make it.
+pub static PHYREXIAN_BEAST: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Green)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    toxic: 1,
+    text: "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
+    ..token!(Phyrexian Beast)
+};
+
+/// The 2/2 black Phyrexian Zombie creature token (CR 111.4). Nested Ghoul makes one when a source deals it damage.
+pub static PHYREXIAN_ZOMBIE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Phyrexian Zombie)
+};
+
+/// The 1/1 colorless Phyrexian Myr artifact creature token (CR 111.4). Myr Sire and Parasitic
+/// Implant make it.
+pub static PHYREXIAN_MYR: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Phyrexian Myr)
+};
+
+/// "Create [COUNT] 1/1 colorless Phyrexian Mite artifact creature tokens with toxic 1 and 'This token can't block'" (CR 111.1) as an
+/// ability's or spell's whole effect: all made at once under the controller of the resolving object, the card file listing
+/// `PHYREXIAN_MITE` in its `EXTRA`. Crawling Chorus, Infested Fleshcutter, Mirrex and Mite Overseer make one; Basilica Shepherd and
+/// Charge of the Mites two.
+pub fn create_phyrexian_mites<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &PHYREXIAN_MITE, COUNT)?;
+    Ok(())
+}
+
+/// "Create [COUNT] 1/1 red Phyrexian Goblin creature tokens" (CR 111.1) as an ability's whole effect, made as `create_phyrexian_mites`
+/// makes its tokens (`PHYREXIAN_GOBLIN`). Charforger, Chimney Rabble and Churning Reservoir make one.
+pub fn create_phyrexian_goblins<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &PHYREXIAN_GOBLIN, COUNT)?;
+    Ok(())
+}
+
+/// "Create [COUNT] 3/3 colorless Phyrexian Golem artifact creature tokens" (CR 111.1) as an ability's or spell's whole effect, made as
+/// `create_phyrexian_mites` makes its tokens (`PHYREXIAN_GOLEM`). Blade Splicer, Master Splicer, Malcator, Purity Overseer and
+/// Splicer's Skill make one, Maul Splicer two and Phyrexian Triniform three.
+pub fn create_phyrexian_golems<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &PHYREXIAN_GOLEM, COUNT)?;
+    Ok(())
+}
+
+/// "Create [COUNT] 3/3 green Phyrexian Beast creature tokens with toxic 1" (CR 111.1) as an ability's whole effect, made as
+/// `create_phyrexian_mites` makes its tokens (`PHYREXIAN_BEAST`). Lukka, Bound to Ruin makes one and Goliath Hatchery two.
+pub fn create_phyrexian_beasts<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &PHYREXIAN_BEAST, COUNT)?;
+    Ok(())
+}
+
 /// "This token can't block or be blocked by non-Spirit creatures" (CR 509.1b): of any possible block it is in, the other
 /// creature must be a Spirit, read through the token's words (CR 612).
 fn spirit_blocking(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
