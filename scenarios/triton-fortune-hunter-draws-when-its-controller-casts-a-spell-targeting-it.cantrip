@@ -1,0 +1,33 @@
+# Triton Fortune Hunter, "whenever you cast a spell that targets this creature, draw a card" (CR 603.2, 601.2c): Bot1 casts Lightning Bolt at its
+# own Triton, and the trigger draws before the Bolt resolves. Library 8 -> 7; the Bolt then kills the 2/2.
+
+[Bot1 Deck]
+Triton Fortune Hunter
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Triton Fortune Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Triton Fortune Hunter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 7
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Graveyard = Triton Fortune Hunter; Lightning Bolt; Black Lotus
+Bot1.Library.Count = 7
