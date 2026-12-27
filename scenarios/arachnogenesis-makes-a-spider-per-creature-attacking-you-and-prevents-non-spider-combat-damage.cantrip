@@ -1,0 +1,72 @@
+# Arachnogenesis (CR 508.1b, 615.1): Bot2 attacks Bot1 with the Bears and the Baloth and Jace with the Elves. X is 2 - the
+# attacker on Jace isn't attacking Bot1. The non-Spiders' combat damage is prevented (Bot1 stays at 20, Jace at 3 loyalty);
+# a Spider token's own damage is not (the blocked Bears take 1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Jace Beleren
+Arachnogenesis
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Grizzly Bears
+Llanowar Elves
+Leatherback Baloth
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1; Leatherback Baloth > Bot1; Llanowar Elves > Jace Beleren)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Arachnogenesis.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spider Token#2.Power = 1
+? Bot1.Battlefield.Spider Token#2.Toughness = 2
+? Bot1.Battlefield.Spider Token#2.Keywords = Reach
+? Bot1.Battlefield.Spider Token#2.Colors = Green
+Bot1.Block(Spider Token#1 > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot1.Battlefield = Jace Beleren; Mox Emerald; Mox Pearl; Mox Ruby; Spider Token; Spider Token
+Bot2.Battlefield.Grizzly Bears.Damage = 1
