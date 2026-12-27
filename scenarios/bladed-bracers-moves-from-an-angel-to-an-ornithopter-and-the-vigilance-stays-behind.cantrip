@@ -1,0 +1,77 @@
+# Bladed Bracers goes on Bot1's Dazzling Angel (an Angel, 2/3 flying) on turn 1 (Bracers cast with the Angel's leftover mana).
+# On turn 3 the Angel is 3/4 with flying and vigilance. Equip {2} moves the Bracers to the Ornithopter (not a Human or an
+# Angel): the Ornithopter is 1/3 with only its own flying, and the Angel is back to 2/3 flying. The Angel attacks an empty
+# board: Bot2 goes 20 to 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Plains
+Bladed Bracers
+Dazzling Angel
+Mox Jet
+Ornithopter
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dazzling Angel.Cast
+Bot1.Hand.Bladed Bracers.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bladed Bracers.Activate(Bot1.Battlefield.Dazzling Angel; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Bladed Bracers.AttachedTo = Dazzling Angel
+? Bot1.Battlefield.Dazzling Angel.Power = 3
+? Bot1.Battlefield.Dazzling Angel.Toughness = 4
+? Bot1.Battlefield.Dazzling Angel.Keywords = Flying; Vigilance
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Bladed Bracers.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Bladed Bracers.AttachedTo = Ornithopter
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Dazzling Angel.Power = 2
+? Bot1.Battlefield.Dazzling Angel.Toughness = 3
+? Bot1.Battlefield.Dazzling Angel.Keywords = Flying
+Bot1.Attack(Dazzling Angel > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Bladed Bracers.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Dazzling Angel.Keywords = Flying
+Bot2.Life = 18

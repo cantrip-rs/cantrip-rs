@@ -1,0 +1,44 @@
+# Artificial Evolution replaces "Angel" with "Construct" in Bladed Bracers' text (CR 612.1). Memnite, a Construct, has no
+# vigilance while it is neither a Human nor an Angel, and has it after the change.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Plains
+Bladed Bracers
+Memnite
+Artificial Evolution
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bladed Bracers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bladed Bracers.Activate(Bot1.Battlefield.Memnite; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bladed Bracers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Angel)
+Bot1.Modes(Construct)
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = Vigilance
+Bot1.Battlefield.Memnite.Power = 2
