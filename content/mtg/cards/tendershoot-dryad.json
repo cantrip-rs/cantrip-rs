@@ -1,0 +1,8 @@
+{
+  "name": "Tendershoot Dryad",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Dryad",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Ascend (If you control ten or more permanents, you get the city's blessing for the rest of the game.)\nAt the beginning of each upkeep, create a 1/1 green Saproling creature token.\nSaprolings you control get +2/+2 as long as you have the city's blessing."
+}

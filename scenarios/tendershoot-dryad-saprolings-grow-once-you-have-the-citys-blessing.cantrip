@@ -1,0 +1,47 @@
+# Tendershoot Dryad: ascend, a Saproling at each upkeep, "Saprolings you control get +2/+2 as long as you have the city's
+# blessing." Turn 1: the Dryad and five Moxen are 6 permanents. Saprolings come on turns 2, 3 and 4 (each upkeep), and a
+# Forest played on turn 3 makes 9 then, and the turn 4 Saproling is the tenth: the blessing, and every Saproling is 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Tendershoot Dryad
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tendershoot Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Saproling Token.Power = 1
+? Bot1.Battlefield.Count = 7
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+? Bot1.Battlefield.Count = 9
+? Bot1.Battlefield.Saproling Token#1.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Saproling Token#1.Power = 3
+Bot1.Battlefield.Saproling Token#1.Toughness = 3
+Bot1.Battlefield.Saproling Token#3.Power = 3
+Bot2.Battlefield.Count = 0
