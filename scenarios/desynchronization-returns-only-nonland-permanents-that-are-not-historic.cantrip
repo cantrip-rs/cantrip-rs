@@ -1,0 +1,70 @@
+# Desynchronization (CR 700.6): Bot1's and Bot2's creatures that aren't historic, and Bot2's Glorious Anthem, return to their
+# owners' hands, the Goblin Shaman token of Bot2's Saga among them (it ceases to exist, CR 111.7). The artifacts (the Moxen), the
+# legendary Isamaru, the Saga and Bot1's Island stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Island
+Llanowar Elves
+Desynchronization
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Grizzly Bears
+Isamaru, Hound of Konda
+Glorious Anthem
+Fable of the Mirror-Breaker
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fable of the Mirror-Breaker.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Desynchronization.Cast
+? Bot1.Mana =
+? Bot2.Battlefield.Goblin Shaman Token.Power = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Mox Emerald; Mox Sapphire
+Bot2.Battlefield = Fable of the Mirror-Breaker; Isamaru, Hound of Konda; Mox Pearl
+Bot2.Hand = Glorious Anthem; Grizzly Bears
