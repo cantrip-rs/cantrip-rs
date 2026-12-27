@@ -1,0 +1,34 @@
+# Thirsting Roots {G}, mode one: "a basic land card". The search refuses Tropical Island, a land that is not basic, and Grizzly Bears,
+# and finds the Forest.
+
+[Bot1 Deck]
+Black Lotus
+Thirsting Roots
+Island
+Island
+Island
+Island
+Island
+Tropical Island
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Thirsting Roots.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Forest
+Bot1.Graveyard = Thirsting Roots; Black Lotus
+Stack.Count = 0
