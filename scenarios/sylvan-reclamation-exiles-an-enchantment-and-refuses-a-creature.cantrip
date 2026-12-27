@@ -1,0 +1,34 @@
+# Sylvan Reclamation: "Exile up to two target artifacts and/or enchantments." Bot2's Grizzly Bears are neither and are refused;
+# the enchantment Omniscience and the artifact Memnite are exiled together.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sylvan Reclamation
+Memnite
+Mox Pearl
+Island
+Island x10
+
+[Bot2 Deck]
+Grizzly Bears
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sylvan Reclamation.Cast(Ability: Without paying)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Omniscience)
+
+[Expect]
+Turn = 1
+Exile.Count = 2
+Bot1.Battlefield = Mox Pearl
+Bot2.Battlefield = Grizzly Bears
