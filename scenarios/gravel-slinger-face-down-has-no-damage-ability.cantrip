@@ -1,0 +1,31 @@
+# A face-down Gravel Slinger is a 2/2 with no abilities (CR 708.2a): when Bot2's Memnite attacks on turn 4 there is no damage
+# ability to activate, and the Memnite deals its 1 damage to Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Gravel Slinger
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gravel Slinger.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Turn = 4
+! Bot1.Battlefield.#1.Activate(Ability: deals 1 damage)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2
