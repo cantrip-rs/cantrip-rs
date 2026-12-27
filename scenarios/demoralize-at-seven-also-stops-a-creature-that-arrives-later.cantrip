@@ -1,0 +1,70 @@
+# "Creatures can't block this turn" is a rule for the rest of the turn, so it holds for Bot2's Briarpack Alpha, which enters after
+# Demoralize resolved; "all creatures gain menace" is not, so the Alpha has only its flash (CR 611.2c). Two turns later both are over: Memnite,
+# which had menace, is blocked by the Alpha alone.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Memnite
+Demoralize
+Black Lotus x7
+Island x20
+
+[Bot2 Deck]
+Briarpack Alpha
+Black Lotus x2
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Demoralize.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Menace
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Briarpack Alpha.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Briarpack Alpha)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Briarpack Alpha.Power = 5
+? Bot2.Battlefield.Briarpack Alpha.Keywords = Flash
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Briarpack Alpha > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Briarpack Alpha > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Memnite = (absent)
