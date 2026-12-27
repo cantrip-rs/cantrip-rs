@@ -1,0 +1,6 @@
+{
+  "name": "Tel-Jilad Defiance",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature gains protection from artifacts until end of turn.\nDraw a card."
+}
