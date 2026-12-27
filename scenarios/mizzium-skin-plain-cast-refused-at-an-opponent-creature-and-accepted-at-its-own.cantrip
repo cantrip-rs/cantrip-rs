@@ -1,0 +1,50 @@
+# Mizzium Skin, plain cast for {U}: "target creature you control" can't target Bot2's Llanowar Elves (`!`: not a creature you control).
+# The same spell is accepted at Bot1's Ornithopter (0/2 flying), which becomes 0/3 with flying and hexproof until end of turn. The Elves,
+# Bot2's, is untouched (1/1, no keyword).
+
+[Bot1 Deck]
+Island
+Ornithopter
+Mizzium Skin
+Island
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Mizzium Skin.Cast(Llanowar Elves)
+Bot1.Hand.Mizzium Skin.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
