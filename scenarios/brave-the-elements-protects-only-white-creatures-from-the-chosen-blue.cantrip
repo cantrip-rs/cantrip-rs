@@ -1,0 +1,53 @@
+# Brave the Elements: "Choose a color. White creatures you control gain protection from the chosen color until end of turn."
+# Turn 3: Bot1 casts it on its turn and names blue. Its white Benevolent Bodyguard gains
+# protection from blue; its colorless Ornithopter does not. So Bot2's Unsummon (blue) is refused for the Bodyguard but
+# bounces the Ornithopter.
+
+[Bot1 Deck]
+Plains
+Benevolent Bodyguard
+Ornithopter
+Plains
+Plains
+Plains
+Brave the Elements
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Benevolent Bodyguard.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Brave the Elements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Benevolent Bodyguard.ProtectionFrom = Blue
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = (absent)
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Benevolent Bodyguard)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Brave the Elements
+Bot2.Graveyard = Unsummon
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Ornithopter
