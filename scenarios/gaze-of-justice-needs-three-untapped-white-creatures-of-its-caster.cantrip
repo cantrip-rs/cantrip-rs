@@ -1,0 +1,74 @@
+# The additional cost of Gaze of Justice taps three untapped white creatures its caster controls: two of them with the colorless
+# Memnite are not enough, nor two and one that is tapped from attacking. On turn 5 there are four untapped: neither Memnite, nor
+# Bot2's Savannah Lions, nor only two may be chosen, and three pay it, one of them cast that same turn: it isn't a {T} ability
+# (CR 302.6).
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Savannah Lions x4
+Memnite
+Gaze of Justice
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Savannah Lions
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Gaze of Justice.Cast(Bot2.Battlefield.Savannah Lions; Tap: Bot1.Battlefield.Savannah Lions#1; Tap: Bot1.Battlefield.Savannah Lions#2; Tap: Memnite; Cost: short)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Gaze of Justice.Cast(Bot2.Battlefield.Savannah Lions; Tap: Bot1.Battlefield.Savannah Lions#1; Tap: Bot1.Battlefield.Savannah Lions#2; Tap: Bot1.Battlefield.Savannah Lions#3; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gaze of Justice.Cast(Bot2.Battlefield.Savannah Lions)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Bot2.Battlefield.Savannah Lions)
+! Bot1.Choose(Bot1.Battlefield.Savannah Lions#1; Bot1.Battlefield.Savannah Lions#2)
+Bot1.Choose(Bot1.Battlefield.Savannah Lions#1; Bot1.Battlefield.Savannah Lions#2; Bot1.Battlefield.Savannah Lions#4)
+? Bot1.Battlefield.Savannah Lions#3.Tapped = false
+? Bot1.Battlefield.Savannah Lions#4.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Savannah Lions
+Bot2.Battlefield = Gleemox
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard = Gaze of Justice

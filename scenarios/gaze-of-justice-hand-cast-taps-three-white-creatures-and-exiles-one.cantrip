@@ -1,0 +1,53 @@
+# Gaze of Justice {W} hand-cast on Turn 3. Turn 1: Black Lotus gives three white mana for three Akrasan Squires (1/1 white).
+# Turn 2 Bot2 casts an Akrasan Squire. Turn 3: a Plains pays {W}. A Plains is refused as the target (it is no creature); then
+# the cast taps all three Squires for the additional cost and exiles Bot2's Squire.
+
+[Bot1 Deck]
+Black Lotus
+Akrasan Squire
+Akrasan Squire
+Akrasan Squire
+Gaze of Justice
+Plains
+Plains
+Plains
+Island x14
+
+[Bot2 Deck]
+Plains
+Akrasan Squire
+Akrasan Squire
+Island x5
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Akrasan Squire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Gaze of Justice.Cast(Bot1.Battlefield.Plains; Tap: Akrasan Squire; Tap: Akrasan Squire#2; Tap: Akrasan Squire#3)
+Bot1.Hand.Gaze of Justice.Cast(Bot2.Battlefield.Akrasan Squire; Tap: Akrasan Squire; Tap: Akrasan Squire#2; Tap: Akrasan Squire#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Akrasan Squire
+Bot1.Graveyard = Gaze of Justice; Black Lotus
+Bot1.Battlefield.Akrasan Squire#1.Tapped = true
+Bot1.Battlefield.Akrasan Squire#2.Tapped = true
+Bot1.Battlefield.Akrasan Squire#3.Tapped = true
+Bot2.Battlefield.Count = 1
