@@ -1,0 +1,9 @@
+{
+  "name": "Stoneskin",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nEnchanted creature gets +0/+10.",
+  "keywords": [
+    "Flash"
+  ]
+}

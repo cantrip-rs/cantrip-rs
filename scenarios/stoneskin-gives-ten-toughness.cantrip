@@ -1,0 +1,30 @@
+# Stoneskin has flash: cast on Bot2's turn onto Bot1's Memnite (1/1), it gives +0/+10, so 1/11 (CR 702.8a, 613.4c).
+
+[Bot1 Deck]
+Stoneskin
+Memnite
+Mox Pearl
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stoneskin.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 11
