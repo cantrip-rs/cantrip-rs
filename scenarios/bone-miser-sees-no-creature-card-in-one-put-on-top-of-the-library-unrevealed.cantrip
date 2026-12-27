@@ -1,0 +1,56 @@
+# A card discarded into a hidden zone without being revealed has no characteristics (CR 701.9c). Faithless Looting discards
+# Grizzly Bears and Lightning Bolt; Library of Leng puts the Bears on top of the library. They are no creature card: no Zombie.
+# The Bolt goes to the graveyard and draws a card - the Bears back again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Mox Jet
+Bone Miser
+Library of Leng
+Faithless Looting
+Grizzly Bears
+Lightning Bolt
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bone Miser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Library of Leng.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Lightning Bolt)
+Bot1.Accept
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Graveyard = Faithless Looting; Lightning Bolt; Black Lotus
+Bot1.Battlefield.Count = 5

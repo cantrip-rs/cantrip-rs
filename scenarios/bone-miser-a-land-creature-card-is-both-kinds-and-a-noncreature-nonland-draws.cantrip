@@ -1,0 +1,69 @@
+# Bone Miser's three abilities on a discard made while a spell resolves (CR 701.9a, 603.2c). Faithless Looting discards Dryad Arbor
+# and Lightning Bolt at once. The Arbor is a creature card and a land card: a 2/2 black Zombie and {B}{B}, no draw. The Bolt is a
+# noncreature, nonland card: one draw, no Zombie or mana. The three triggers wait until Looting has finished resolving (ruling of
+# 2025-02-07), and "add {B}{B}" uses the stack (not a mana ability).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Mox Jet
+Bone Miser
+Faithless Looting
+Dryad Arbor
+Lightning Bolt
+Memnite
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bone Miser.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dryad Arbor; Lightning Bolt)
+Bot1.Triggers(noncreature; land card; creature card)
+? Stack.Count = 3
+? Bot1.Hand.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Memnite
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Bone Miser.Power = 4
+Bot1.Battlefield.Bone Miser.Toughness = 4
+Bot1.Battlefield.Bone Miser.Subtypes = Wizard; Zombie
+Bot1.Battlefield.Bone Miser.Colors = Black
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Zombie Token.Subtypes = Zombie

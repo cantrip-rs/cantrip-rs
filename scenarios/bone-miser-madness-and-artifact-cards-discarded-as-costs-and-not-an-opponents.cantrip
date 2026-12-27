@@ -1,0 +1,94 @@
+# Bone Miser and discards paid as costs to Cabal Initiate's "Discard a card". Basking Rootwalla has madness, so the discard sends
+# it to exile (CR 702.35a): still a creature card discarded, a Zombie. Ornithopter, an artifact creature card, makes a Zombie and
+# draws nothing; Mox Pearl, an artifact card that is no creature or land, draws one card and makes no Zombie. Then Bot2 discards
+# Dryad Arbor and Lightning Bolt: "you" is Bone Miser's controller, so nothing triggers.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Mox Jet
+Bone Miser
+Cabal Initiate
+Basking Rootwalla
+Ornithopter
+Mox Pearl
+Memnite
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Dryad Arbor
+Lightning Bolt
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bone Miser.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cabal Initiate.Activate
+Bot1.Choose(Basking Rootwalla)
+Bot1.Triggers(Basking Rootwalla; Bone Miser)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Cabal Initiate.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Cabal Initiate.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Dryad Arbor; Lightning Bolt)
+? Stack.Count = 0
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Basking Rootwalla.Power = 1
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Zombie Token#2.Power = 2
+Bot1.Battlefield.Count = 7
+Bot1.Hand = Memnite
