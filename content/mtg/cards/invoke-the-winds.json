@@ -1,0 +1,6 @@
+{
+  "name": "Invoke the Winds",
+  "manaCost": "{1}{U}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of target artifact or creature. Untap it."
+}

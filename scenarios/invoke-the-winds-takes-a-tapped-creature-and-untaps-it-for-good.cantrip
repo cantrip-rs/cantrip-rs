@@ -1,0 +1,62 @@
+# Invoke the Winds: "Gain control of target artifact or creature. Untap it." (CR 613.1b, 611.2a, 701.26). On turn 9 Bot1 pays {1}{U}{U}{U}{U}
+# with five Islands (CR 601.2h) and takes Bot2's Llanowar Elves, which Bot2 tapped on turn 8. The Elves untaps under Bot1's control (CR 701.26a),
+# and control has no duration (CR 611.2a), so Bot1 still controls it on turn 10 and Bot2 keeps Alpine Grizzly.
+# A land is refused first, with the same mana in the pool that then pays for the legal cast (CR 115.1).
+
+[Bot1 Deck]
+Island x4
+Invoke the Winds
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Alpine Grizzly
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Invoke the Winds.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Invoke the Winds.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Pass
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Invoke the Winds
+Bot1.Battlefield = Island; Island; Island; Island; Island; Llanowar Elves
+Bot2.Battlefield = Forest; Forest; Alpine Grizzly

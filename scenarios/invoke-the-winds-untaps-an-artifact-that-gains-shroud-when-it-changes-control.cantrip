@@ -1,0 +1,45 @@
+# Invoke the Winds: "Gain control of target artifact or creature. Untap it." Bot1's Indomitable Archangel gives its artifacts shroud, so
+# the moment Bot2's tapped Mox Jet is Bot1's it could no longer be a target (CR 702.18a). Targets are judged once, as the spell starts
+# to resolve (CR 608.2b), so the Mox is untapped all the same.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Indomitable Archangel
+Invoke the Winds
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Indomitable Archangel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+? Bot2.Battlefield.Mox Jet.Tapped = true
+Bot1.Hand.Invoke the Winds.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Jet.Keywords = Shroud
