@@ -1,0 +1,6 @@
+{
+  "name": "Blatant Thievery",
+  "manaCost": "{4}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "For each opponent, gain control of target permanent that player controls."
+}
