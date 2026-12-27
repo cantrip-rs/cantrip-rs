@@ -1,0 +1,62 @@
+# Megaton's Fate, Detonate: 8 damage to each creature, Bot1's Memnite and Bot2's Tree of Redemption (0/13) alike, and "Each player gets four rad
+# counters": the two players, Bot1 too. No player is dealt damage, and there is no Treasure.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Black Lotus
+Mountain
+Megaton's Fate
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Gleemox
+Black Lotus
+Tree of Redemption
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Tree of Redemption.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Megaton's Fate.Cast
+Bot1.Modes(Detonate)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Tree of Redemption.Damage = 8
+? Bot1.Battlefield = Gleemox; Gleemox; Mountain
+
+[Expect]
+Turn = 3
+Bot1.Rad = 4
+Bot2.Rad = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Memnite; Megaton's Fate; Black Lotus
