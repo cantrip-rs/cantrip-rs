@@ -1,0 +1,45 @@
+# Arcane Infusion {U}{R} cast from hand on Turn 1 with Mox Sapphire (U) and Mox Ruby (R). It looks at the top four cards: Memnite,
+# Serra Angel, Shock and Lightning Bolt (fourth). Shock and Lightning Bolt are both instants, so Bot1 may choose only one: choosing both
+# is refused, and Bot1 reveals Lightning Bolt and puts it into hand. Thought Scour (also an instant) is fifth, so a break that looks at
+# five cards offers it and the refusal of Choose(Thought Scour) fails. The other three looked-at cards go to the bottom in a random order.
+# The library goes from 13 to 12, and Arcane Infusion is in the graveyard.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Arcane Infusion
+Island
+Mountain
+Island
+Grizzly Bears
+Memnite
+Serra Angel
+Shock
+Lightning Bolt
+Thought Scour
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcane Infusion.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt; Shock)
+! Bot1.Choose(Thought Scour)
+Bot1.Choose(Lightning Bolt)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Revealed = Lightning Bolt
+Bot1.Hand = Island; Mountain; Island; Grizzly Bears; Lightning Bolt
+Bot1.Library.Count = 12
+Bot1.Graveyard = Arcane Infusion

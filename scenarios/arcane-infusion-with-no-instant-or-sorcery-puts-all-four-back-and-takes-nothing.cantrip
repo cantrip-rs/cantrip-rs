@@ -1,0 +1,37 @@
+# Arcane Infusion {U}{R} cast from hand on Turn 1 with Mox Sapphire (U) and Mox Ruby (R). The top four cards are Memnite, Serra Angel,
+# Hill Giant and Island: none is an instant or sorcery, so there is nothing to reveal. All four go back into the library (it stays at
+# 13) and Arcane Infusion is in the graveyard. Hand keeps the two lands and Grizzly Bears; no card is added to hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Arcane Infusion
+Island
+Mountain
+Island
+Grizzly Bears
+Memnite
+Serra Angel
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcane Infusion.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand = Island; Mountain; Island; Grizzly Bears
+Bot1.Library.Count = 13
+Bot1.Graveyard = Arcane Infusion
