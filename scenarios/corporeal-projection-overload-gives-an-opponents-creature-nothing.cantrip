@@ -1,0 +1,67 @@
+# Overloaded Corporeal Projection gives myriad to each creature Bot1 controls as it resolves and to no other (CR 702.96a, 611.2c). Bot1
+# then takes Bot2's Memnite with Act of Treason and attacks Bot2 with it and Ornithopter: only Ornithopter makes a copy.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Ornithopter
+Corporeal Projection
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Corporeal Projection.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Act of Treason.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Bot1.Battlefield.Ornithopter#2.Token = true
+? Bot1.Battlefield.Memnite#2 = (absent)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot3.Life = 20
