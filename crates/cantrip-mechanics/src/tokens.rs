@@ -535,6 +535,20 @@ pub fn create_a_food_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
     create_food(g, item.controller)
 }
 
+/// "Create two Food tokens" (CR 111.10b, 111.1) as an effect: the resolving object's controller makes both together, one event.
+/// Bristlebud Farmer, Bill the Pony, Orchard Strider and Treebeard, Gracious Host print it on their enters trigger.
+pub fn create_two_food_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &FOOD, 2)?;
+    Ok(())
+}
+
+/// "Create three Food tokens" (CR 111.10b, 111.1) as an effect: the resolving object's controller makes all three together, one
+/// event. Bag End Banquet, Giant Opportunity and Taste of Death print it.
+pub fn create_three_food_tokens(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &FOOD, 3)?;
+    Ok(())
+}
+
 /// A 2/2 white Samurai creature token with vigilance. The Wandering Emperor's -1 and Experimental Synthesizer's sacrifice
 /// ability make it.
 pub static SAMURAI: CardDef = CardDef {
