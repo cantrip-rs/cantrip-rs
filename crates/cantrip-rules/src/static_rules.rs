@@ -1988,26 +1988,6 @@ pub fn waits(q: &dyn Query, e: &ContinuousEffect) -> bool {
     }
 }
 
-/// Whether a resolved rule names the only creatures that can attack (`LastingRuleKind::OnlyTheNamedCanAttack`, CR 508.1c), and
-/// `creature` is none of them. The words of one spell or ability are one restriction, however many creatures they name: it is one
-/// effect for each creature, all of the same source and duration, and a creature any of them names may attack.
-pub fn only_others_can_attack(q: &dyn Query, cards: &CardTable, creature: ObjectId) -> bool {
-    let named = |e: &ContinuousEffect| match e.kind {
-        EffectKind::LastingRule { card, index, about, .. } => {
-            let rule = cards.get(card).lasting_rules.get(index as usize)?;
-            (rule.rule == LastingRuleKind::OnlyTheNamedCanAttack && !waits(q, e)).then(|| {
-                let reads = WithWords::effect(q, e);
-                (rule.applies)(&reads, &lasting_asker(q, e, RuleList::LastingRules, card, usize::from(index)), about, creature)
-            })
-        }
-        _ => None,
-    };
-    let effects = &q.state().effects;
-    effects.iter().any(|e| {
-        named(e) == Some(false) && !effects.iter().any(|o| o.source == e.source && o.duration == e.duration && named(o) == Some(true))
-    })
-}
-
 /// The rules about an open set of objects that resolved spells and abilities made (CR 611.2c, `EffectKind::LastingRule`) that
 /// say `rule` of the object `id` now (a permanent, or a card for a rule about cards): one for each such effect whose set takes in `id` as it is now, asked as the effect's
 /// source and controller with what its words named (`OpenSet`). A rule of the game, not an ability of `id` or of the source,

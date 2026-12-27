@@ -29,8 +29,7 @@ pub fn lasting_rule_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), 
 /// permanent that leaves and returns is a new object the rule never names (CR 400.7). Whippoorwill's "damage that would be
 /// dealt to that creature this turn can't be prevented or dealt instead to another permanent or player", Howlsquad Heavy's
 /// "that token attacks this combat if able", and Nettling Imp's, Norritt's and Arcum's Whistle's "that creature attacks this
-/// turn if able" (`combat::MUST_ATTACK_THIS_TURN`), Last Night Together's "only the chosen creatures can attack during that combat
-/// phase", and Illusionist's Gambit's "each of those creatures attacks that combat if able".
+/// turn if able" (`combat::MUST_ATTACK_THIS_TURN`), and Illusionist's Gambit's "each of those creatures attacks that combat if able".
 pub fn the_object_named(_: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
     about == Target::Object(id)
 }
@@ -54,8 +53,8 @@ pub fn about_target_player_this_turn(g: &mut dyn Game, item: &StackItem) -> Resu
 
 /// The rules about creatures `player` chose and those they didn't, as one instruction (CR 611.2c): the rule of number `rules[0]` of the
 /// card's `lasting_rules` about the player, then the one of number `rules[1]` about each creature chosen, in that order, which is what
-/// `choices_made_by` reads them back by. None chosen is a choice too. Oracle en-Vec and Fight or Flight ("only creatures in the pile
-/// of their choice") make them.
+/// `choices_made_by` reads them back by. None chosen is a choice too. Oracle en-Vec, Fight or Flight ("only creatures in the pile
+/// of their choice") and Last Night Together ("only the chosen creatures", its targets) make them.
 pub fn about_a_choice(g: &mut dyn Game, item: &StackItem, player: PlayerId, chosen: &[ObjectId], rules: [u8; 2], duration: Duration) {
     instruction(g, |g| {
         g.add_lasting_rule(item, rules[0], Target::Player(player), duration);
@@ -66,7 +65,7 @@ pub fn about_a_choice(g: &mut dyn Game, item: &StackItem, player: PlayerId, chos
 }
 
 /// The choices `source`'s ability, as `card`'s, made that still last (`about_a_choice`): each the player who chose and the creatures
-/// they chose. A creature belongs to the last player named before it. Oracle en-Vec and Fight or Flight read them.
+/// they chose. A creature belongs to the last player named before it. Oracle en-Vec, Fight or Flight and Last Night Together read them.
 pub fn choices_made_by(q: &dyn Query, source: ObjectId, card: &'static CardDef) -> Vec<(PlayerId, Vec<ObjectId>)> {
     let card = q.card_id(card);
     let mut choices: Vec<(PlayerId, Vec<ObjectId>)> = Vec::new();

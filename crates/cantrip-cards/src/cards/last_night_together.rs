@@ -23,25 +23,29 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !g.state().turn.step().is_main() {
         return Ok(());
     }
-    let chosen = g.state().targets(item).to_vec();
+    let chosen: Vec<ObjectId> = g.state().targets(item).iter().filter_map(|t| t.object()).collect();
     let phases = g.add_phases(PhaseAnchor::Current, &[PhaseSpec::Whole(Phase::Combat)]);
     g.end_sentence();
     if let Some(&phase) = phases.first() {
-        instruction(g, |g| {
-            for &creature in &chosen {
-                g.add_lasting_rule(item, 0, creature, Duration::DuringCombatPhase(phase));
-            }
-        });
+        lasting_rules::about_a_choice(g, item, item.controller, &chosen, [0, 0], Duration::DuringCombatPhase(phase));
     }
     Ok(())
+}
+
+/// "Only the chosen creatures can attack" (CR 508.1c, 611.2c), as the set of creatures that can't: every one this spell didn't
+/// choose, whoever controls it and one that arrives later included.
+fn not_chosen(q: &dyn Query, asker: &Asker, about: Target, id: ObjectId) -> bool {
+    about == Target::Player(asker.controller)
+        && q.chars(id).is(CardType::Creature)
+        && lasting_rules::choices_made_by(q, asker.source, &CARD).iter().any(|(_, chosen)| !chosen.contains(&id))
 }
 
 pub static CARD: CardDef = CardDef {
     spell: spell(&[targets::CREATURE.between(2, 2)], effect),
     lasting_rules: &[LastingRule {
         text: "Only the chosen creatures can attack during that combat phase.",
-        rule: LastingRuleKind::OnlyTheNamedCanAttack,
-        applies: lasting_rules::the_object_named,
+        rule: LastingRuleKind::CantAttack,
+        applies: not_chosen,
     }],
     ..oracle::LAST_NIGHT_TOGETHER
 };

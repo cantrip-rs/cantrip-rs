@@ -2777,7 +2777,7 @@ pub enum Duration {
     /// only, the one with this id (`Turn::phase_id`, as `Game::add_phases` returned it). It applies to nothing before that phase
     /// begins, and ends as that combat phase ends, or with the turn if the phase never comes (CR 514.2). Only a reader that asks
     /// whether that phase is the current one (`static_rules::waits`) makes the effect wait for it, so only an effect such a reader
-    /// reads may last so: a rule `static_rules::lasting_rules_on` or `only_others_can_attack` reads, and
+    /// reads may last so: a rule `static_rules::lasting_rules_on` reads, and
     /// `EffectKind::CantAttackPlayer`. Bumi, Unleashed's "only land creatures can attack during that combat phase", Last Night
     /// Together, Illusionist's Gambit.
     DuringCombatPhase(u32),
