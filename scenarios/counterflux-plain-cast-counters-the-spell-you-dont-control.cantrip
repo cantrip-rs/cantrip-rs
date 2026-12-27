@@ -1,0 +1,36 @@
+# Counterflux ({U}{U}{R}, paid exactly by Mox Sapphire, an Island and Mox Ruby) counters the spell Bot2 casts in its turn two, Ornithopter
+# (CR 115.1, 109.5). Bot1 holds priority after Bot2 casts it and taps its three sources, so the Ornithopter goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Counterflux
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Counterflux.Cast(Ornithopter)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Counterflux
+Bot2.Battlefield = Island
