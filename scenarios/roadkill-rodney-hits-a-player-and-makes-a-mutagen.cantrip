@@ -1,0 +1,31 @@
+# Roadkill Rodney, {2} 2/1 artifact creature: "Whenever this creature deals combat damage to a player, create a Mutagen token."
+# Cast on turn 3 with two Islands, it attacks on turn 5 with Bot2 holding no creature, and the damage makes one Mutagen (CR 111.10).
+
+[Bot1 Deck]
+Island x5
+Roadkill Rodney
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Roadkill Rodney.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Roadkill Rodney#1 > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Island; Island; Island; Roadkill Rodney; Mutagen Token
+Bot1.Battlefield.Roadkill Rodney.Keywords = Deathtouch
