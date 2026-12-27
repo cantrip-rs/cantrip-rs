@@ -1,0 +1,51 @@
+# Windswift Slice makes Bot1's Hill Giant (3/3) deal 3 damage to Bot2's Grizzly Bears (2/2): 1 is excess (CR 120.10), so one
+# Elf Warrior is made. The Bears deal nothing back.
+
+[Bot1 Deck]
+Windswift Slice
+Black Lotus
+Mox Ruby
+Hill Giant
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Windswift Slice.Cast
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elf Warrior Token.Power = 1
+Bot1.Battlefield.Elf Warrior Token.Toughness = 1
+Bot1.Battlefield.Elf Warrior Token.Colors = Green
+Bot1.Battlefield.Hill Giant.Damage = 0
+Bot2.Graveyard = Grizzly Bears; Black Lotus

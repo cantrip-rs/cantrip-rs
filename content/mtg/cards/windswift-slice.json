@@ -1,0 +1,6 @@
+{
+  "name": "Windswift Slice",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature you control deals damage equal to its power to target creature you don't control. Create a number of 1/1 green Elf Warrior creature tokens equal to the amount of excess damage dealt this way."
+}

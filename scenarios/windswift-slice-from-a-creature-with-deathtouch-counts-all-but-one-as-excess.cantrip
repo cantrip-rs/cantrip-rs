@@ -1,0 +1,55 @@
+# Typhoid Rats, 4/4 after Giant Growth, deals 4 damage to Bot2's Hill Giant (3/3).
+# From a source with deathtouch 1 is lethal, so 3 are excess and three Elf Warriors are made (CR 120.10, the ruling of 2023-06-16).
+
+[Bot1 Deck]
+Windswift Slice
+Typhoid Rats
+Giant Growth
+Swamp
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Typhoid Rats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Typhoid Rats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Windswift Slice.Cast
+Bot1.Target(Bot1.Battlefield.Typhoid Rats)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Battlefield = Elf Warrior Token; Elf Warrior Token; Elf Warrior Token; Mox Emerald; Mox Emerald; Mox Ruby; Swamp; Typhoid Rats

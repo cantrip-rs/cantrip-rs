@@ -1,0 +1,68 @@
+# Windswift Slice has Craw Wurm deal 6 damage to Bot2's Hill Giant (3/3); Harm's Way has 2 of it dealt to Bot2's Memnite (1/1) instead
+# (CR 614.9). The Giant is dealt 4 and the Memnite 2, one of each excess, so two Elf Warriors are made: "excess damage dealt this
+# way" is all of it (CR 120.10).
+
+[Bot1 Deck]
+Windswift Slice
+Black Lotus
+Black Lotus
+Craw Wurm
+Mox Emerald
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Hill Giant
+Memnite
+Mox Pearl
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Craw Wurm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Windswift Slice.Cast
+Bot1.Target(Bot1.Battlefield.Craw Wurm)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Harm's Way.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot1.Battlefield.Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mountain; Mox Pearl
+Bot1.Battlefield = Craw Wurm; Elf Warrior Token; Elf Warrior Token; Forest; Mox Emerald; Mox Ruby
