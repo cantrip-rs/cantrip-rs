@@ -1,0 +1,49 @@
+# Self-Assembler reads the creature type from its own text (CR 612.2): Artificial Evolution changes "Assembly-Worker" to "Elf"
+# in the spell on the stack, and the creature it becomes keeps the change (CR 400.7a). The search is now for Elf: Self-
+# Assembler is refused and Llanowar Elves is found.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Mox Ruby
+Mox Jet
+Self-Assembler
+Artificial Evolution
+Plains
+Self-Assembler
+Llanowar Elves
+Plains x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Self-Assembler.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Self-Assembler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assembly-Worker)
+Bot1.Modes(Elf)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Self-Assembler)
+Bot1.Search(Llanowar Elves)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Plains; Llanowar Elves
+Bot1.Revealed = Llanowar Elves
+Bot1.Shuffles = 1
