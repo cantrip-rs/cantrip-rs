@@ -1,0 +1,6 @@
+{
+  "name": "Croaking Counterpart",
+  "manaCost": "{1}{G}{U}",
+  "type": "Sorcery",
+  "oracleText": "Create a token that's a copy of target non-Frog creature, except it's a 1/1 green Frog.\nFlashback {3}{G}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
