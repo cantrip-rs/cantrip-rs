@@ -1,0 +1,61 @@
+# Visions of Dominance {2}{G} puts a +1/+1 counter on Grizzly Bears and doubles it: two counters, 4/4. With Juggernaut (mana
+# value 4) in the command zone the flashback {8}{G}{G} costs {4}{G}{G} (CR 601.2f): refused with five mana, cast with six. The
+# Bears' two counters become three and then six, 8/8, and the spell is exiled.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Commander]
+Juggernaut
+
+[Bot1 Deck]
+Gleemox x5
+Grizzly Bears
+Visions of Dominance
+Gleemox
+Island x40
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Visions of Dominance.Cast(Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Visions of Dominance.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Flashback; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Visions of Dominance.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Visions of Dominance
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Grizzly Bears.Toughness = 8
