@@ -1,0 +1,67 @@
+# Ich-Tekik triggers for any artifact put into a graveyard from the battlefield. Lightning Bolt kills Bot2's Memnite, an
+# artifact Bot1 never controlled: Ich-Tekik is 2/2 and Bot1's Golem 4/4. Bot2's Lightning-Core Excavator, a 0/3 Golem
+# Bot1 does not control, gets no counter (CR 603.2, 122.1).
+
+[Bot1 Deck]
+Ich-Tekik, Salvage Splicer
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Lightning-Core Excavator
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ich-Tekik, Salvage Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning-Core Excavator.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ich-Tekik, Salvage Splicer.Power = 2
+Bot1.Battlefield.Ich-Tekik, Salvage Splicer.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phyrexian Golem Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 4
+Bot2.Battlefield.Lightning-Core Excavator.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Lightning-Core Excavator.Toughness = 3
