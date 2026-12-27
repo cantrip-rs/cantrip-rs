@@ -1,0 +1,38 @@
+# Mary Read and Anne Bonny: "Whenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token." Island and Black Lotus
+# pay for her on turn 1, and her loot (haste) draws a Plains and discards Dockside Extortionist, a Goblin Pirate that is not a Vehicle. The
+# Treasure is tapped (CR 111.10a, 701.9a). A version that stops counting Pirates would make no Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Mary Read and Anne Bonny
+Dockside Extortionist
+Island
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mary Read and Anne Bonny.Cast
+Bot1.Battlefield.Mary Read and Anne Bonny.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Dockside Extortionist)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Mary Read and Anne Bonny.Tapped = true
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Hand = Plains; Plains; Plains; Plains
+Bot1.Graveyard = Dockside Extortionist; Black Lotus
