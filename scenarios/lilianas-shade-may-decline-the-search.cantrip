@@ -1,0 +1,39 @@
+# Liliana's Shade: "you may search your library". Swamp is in the library, but Bot1 declines: nothing is searched for or
+# found, and the library is not shuffled (the shuffle is part of the search).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Liliana's Shade
+Island
+Island
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Liliana's Shade.Cast
+? Bot1.Mana =
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island
+Bot1.Battlefield = Swamp; Mox Jet; Mox Sapphire; Mox Ruby; Liliana's Shade
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 13
+Bot1.Shuffles = 0
+Bot1.Searches = 0

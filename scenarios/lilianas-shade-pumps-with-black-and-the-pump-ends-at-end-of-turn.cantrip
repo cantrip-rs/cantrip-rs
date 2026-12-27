@@ -1,0 +1,47 @@
+# Liliana's Shade's "{B}: This creature gets +1/+1 until end of turn." (CR 611.2a): on turn 3 Bot1 pays {B} from Mox Jet, the 1/1 Shade is a 2/2
+# and hits Bot2 for 2. On turn 5 it is a 1/1 again. The search is declined on turn 1, so the Swamp stays in the library.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Swamp
+Liliana's Shade
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Liliana's Shade.Cast
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Liliana's Shade.Activate(Ability: {B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana's Shade.Power = 2
+? Bot1.Battlefield.Liliana's Shade.Toughness = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Liliana's Shade > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Liliana's Shade.Power = 2
+? Bot1.Battlefield.Liliana's Shade.Toughness = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Liliana's Shade.Power = 1
+? Bot1.Battlefield.Liliana's Shade.Toughness = 1
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Count = 5
