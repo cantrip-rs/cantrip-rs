@@ -1,0 +1,35 @@
+# Cloud Key reads the types of the spell as it is being cast (CR 601.2a, 716.3b). With Instant chosen, Bonecrusher Giant's
+# Adventure, Stomp ({1}{R}, an instant), costs {R}: cast from {R}{R}, one {R} is left. The same card as a creature spell
+# ({2}{R}) is refused with two red mana.
+
+[Bot1 Deck]
+Black Lotus
+Cloud Key
+Mox Ruby
+Mox Ruby
+Bonecrusher Giant
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloud Key.Cast
+Bot1.Name(Instant)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Hand.Bonecrusher Giant.Cast(Ability: #1; Mana: short)
+Bot1.Hand.Bonecrusher Giant.Cast(Bot2; Ability: Adventure)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Bonecrusher Giant

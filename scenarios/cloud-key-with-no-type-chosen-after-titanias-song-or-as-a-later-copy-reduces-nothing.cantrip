@@ -1,0 +1,87 @@
+# A Cloud Key nobody chose a type for reduces nothing (CR 607.5a). The first enters under Titania's Song with no abilities, so
+# there is no choice (CR 614.12); with Song destroyed and its effect ended it has them back, and Divination ({2}{U}) takes
+# three mana. The Mycosynth Gardens then becomes a copy of a second Key, on Sorcery: it didn't enter as one, and the choice
+# isn't copied (CR 707.6). Of the three Keys only the second counts: Divination costs {1}{U}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Gleemox
+Titania's Song
+Cloud Key
+Disenchant
+Divination
+Plains
+Plains
+Island
+Cloud Key
+The Mycosynth Gardens
+Divination
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Titania's Song.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cloud Key.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cloud Key.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Titania's Song)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Cloud Key.Types = Artifact
+? Bot1.Battlefield.Cloud Key.ChosenOption = (absent)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.The Mycosynth Gardens.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cloud Key.Cast
+Bot1.Name(Sorcery)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.The Mycosynth Gardens.Activate(Ability: becomes; X: 3)
+Bot1.Target(Bot1.Battlefield.Cloud Key#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Cloud Key; Cloud Key; Cloud Key; Island; Plains; Plains
+[T13 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 13
+Bot1.Graveyard = Divination; Divination; Disenchant; Titania's Song; Gleemox; Black Lotus; Black Lotus

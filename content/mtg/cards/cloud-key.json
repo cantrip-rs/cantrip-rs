@@ -1,0 +1,6 @@
+{
+  "name": "Cloud Key",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "As this artifact enters, choose artifact, creature, enchantment, instant, or sorcery.\nSpells you cast of the chosen type cost {1} less to cast."
+}

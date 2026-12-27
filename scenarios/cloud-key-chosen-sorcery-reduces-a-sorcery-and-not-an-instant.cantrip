@@ -1,0 +1,49 @@
+# Cloud Key itself costs {3}: refused with two mana. On Sorcery, Think Twice ({1}{U}), an instant, takes both mana of
+# {U}{B}, and Divination ({2}{U}) costs {1}{U}, paid from exactly two.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Cloud Key
+Think Twice
+Divination
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Cloud Key.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloud Key.Cast
+Bot1.Name(Sorcery)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Think Twice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cloud Key.Types = Artifact
+Bot1.Battlefield.Cloud Key.ChosenOption = Sorcery
+Bot1.Graveyard = Divination; Think Twice; Black Lotus

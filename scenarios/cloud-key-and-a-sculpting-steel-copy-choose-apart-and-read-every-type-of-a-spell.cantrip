@@ -1,0 +1,75 @@
+# Cloud Key on Creature, and Bot1's Sculpting Steel entering as a copy of it makes its own choice, Enchantment (CR 707.6,
+# 607.2d). Llanowar Elves ({G}) has no generic mana and still costs {G}. Solemn Simulacrum, an artifact creature, is a
+# creature spell: {3}. Nimbus Naiad cast for bestow is an Aura spell, no creature spell (CR 702.103b): only the Enchantment
+# Key counts, {3}{U}. Cast as printed it is an enchantment creature spell, of both types: {U}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cloud Key
+Sculpting Steel
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Llanowar Elves
+Solemn Simulacrum
+Nimbus Naiad
+Nimbus Naiad
+Island x12
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloud Key.Cast
+Bot1.Name(Creature)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Accept
+Bot1.Name(Enchantment)
+? Bot1.Battlefield.Cloud Key#1.ChosenOption = Creature
+? Bot1.Battlefield.Cloud Key#2.ChosenOption = Enchantment
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+? Bot1.Mana =
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Solemn Simulacrum.Cast
+? Bot1.Mana =
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nimbus Naiad.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Bestow)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Nimbus Naiad.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 15
+Bot1.Battlefield.Llanowar Elves.Power = 3

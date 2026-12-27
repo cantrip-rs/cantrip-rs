@@ -1,0 +1,81 @@
+# Cloud Key, both rulings of 2021-03-19 with Instant chosen. Only generic mana is taken off: Burst Lightning ({R}) still costs
+# {R}. Increases and alternative costs come first (CR 601.2f): kicked it costs {3}{R} of {4}{R}, and Think Twice's flashback
+# {1}{U} of {2}{U}. Its mana value stays 2 while cast for {U}: Spell Snare counters it. Only its controller's spells: Bot2's
+# Think Twice still costs {1}{U}, refused with one blue mana.
+
+[Bot1 Deck]
+Black Lotus
+Cloud Key
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Burst Lightning
+Burst Lightning
+Think Twice
+Island x12
+
+[Bot2 Deck]
+Mox Sapphire
+Think Twice
+Spell Snare
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cloud Key.Cast
+Bot1.Name(Instant)
+? Bot1.Battlefield.Cloud Key.ChosenOption = Instant
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Think Twice.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+? Bot1.Mana = {U}{R}{R}{R}
+Bot1.Hand.Burst Lightning.Cast(Bot2; Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Burst Lightning.Cast(Bot2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Think Twice.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Spell Snare.Cast(Stack.Think Twice)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 14
+Exile = Think Twice
