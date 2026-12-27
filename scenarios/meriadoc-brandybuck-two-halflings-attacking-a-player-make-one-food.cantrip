@@ -1,0 +1,33 @@
+# Meriadoc Brandybuck: "Whenever one or more Halflings you control attack a player, create a Food token." Delighted Halfling
+# (cast on turn 1 for {G}) and Meriadoc (cast on turn 3 with two Forests) attack Bot2 together on turn 5: one trigger for the
+# batch, so one Food (CR 508.1, 603.2c). Bot2 takes 1 + 2 = 3 and is at 17.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Delighted Halfling
+Meriadoc Brandybuck
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Delighted Halfling.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Meriadoc Brandybuck.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Delighted Halfling > Bot2; Meriadoc Brandybuck > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Forest; Forest; Delighted Halfling; Meriadoc Brandybuck; Food Token
