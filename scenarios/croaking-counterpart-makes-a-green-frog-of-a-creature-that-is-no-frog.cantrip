@@ -1,0 +1,67 @@
+# Croaking Counterpart: Pond Prophet is a Frog and can't be the target; Bot2's Vampire Nighthawk can. The token is a 1/1 green Frog,
+# not black and no Vampire Shaman, and keeps flying, deathtouch and lifelink (CR 707.9b, 707.9d). By flashback, {3}{G}{U}, Walking
+# Corpse is copied; the Frog token is refused.
+
+[Variant]
+Bot2: hand 2; maximum 7
+Bot1: hand 10; maximum 15
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Black Lotus
+Mox Emerald
+Mox Ruby
+Croaking Counterpart
+Pond Prophet
+Walking Corpse
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Vampire Nighthawk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pond Prophet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Croaking Counterpart.Cast(Pond Prophet)
+Bot1.Hand.Croaking Counterpart.Cast(Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Nighthawk.Power = 1
+? Bot1.Battlefield.Vampire Nighthawk.Toughness = 1
+? Bot1.Battlefield.Vampire Nighthawk.Colors = Green
+? Bot1.Battlefield.Vampire Nighthawk.Subtypes = Frog
+? Bot1.Battlefield.Vampire Nighthawk.Keywords = Deathtouch; Flying; Lifelink
+? Bot1.Battlefield.Vampire Nighthawk.Token = true
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Battlefield.Walking Corpse.Token = (absent)
+! Bot1.Graveyard.Croaking Counterpart.Cast(Bot1.Battlefield.Vampire Nighthawk; Ability: Flashback)
+Bot1.Graveyard.Croaking Counterpart.Cast(Walking Corpse; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse#2.Colors = Green
+? Bot1.Battlefield.Walking Corpse#2.Subtypes = Frog
+
+[Expect]
+Exile = Croaking Counterpart
