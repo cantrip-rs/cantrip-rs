@@ -1,0 +1,59 @@
+# Triton Cavalry: "you may return target enchantment to its owner's hand." Bot1 declines the first time and its
+# Exploration stays (CR 603.5). The second time it returns Bot2's enchantment creature, which goes to Bot2's hand (CR
+# 400.3). The Cavalry, no enchantment, is no target.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Triton Cavalry
+Exploration
+Brute Force x2
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Nyxborn Triton
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Hand.Triton Cavalry.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Nyxborn Triton.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Triton Cavalry)
+! Bot1.Target(Bot1.Battlefield.Triton Cavalry)
+Bot1.Target(Bot1.Battlefield.Exploration)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Exploration.Tapped = false
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Triton Cavalry)
+Bot1.Target(Bot2.Battlefield.Nyxborn Triton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Exploration.Tapped = false
+Bot2.Battlefield.Nyxborn Triton = (absent)
+Bot2.Hand.Nyxborn Triton.Power = 2
+Bot2.Graveyard = Black Lotus
