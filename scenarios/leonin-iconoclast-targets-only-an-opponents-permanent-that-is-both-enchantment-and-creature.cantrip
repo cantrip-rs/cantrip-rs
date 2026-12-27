@@ -1,0 +1,63 @@
+# Leonin Iconoclast: "destroy target enchantment creature an opponent controls." Bot1's own Nyxborn Courser, Bot2's
+# Exploration (no creature) and Bot2's Memnite (no enchantment) are no targets. Bot1 picks Nyxborn Triton from Bot2's
+# two enchantment creatures (CR 115.1, 701.8a).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Leonin Iconoclast
+Nyxborn Courser
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Black Lotus x3
+Nyxborn Courser
+Nyxborn Triton
+Exploration
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nyxborn Courser.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Leonin Iconoclast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Nyxborn Courser.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Nyxborn Triton.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Exploration.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Leonin Iconoclast)
+! Bot1.Target(Bot1.Battlefield.Nyxborn Courser)
+! Bot1.Target(Bot2.Battlefield.Exploration)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Nyxborn Triton)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Nyxborn Triton; Black Lotus; Black Lotus; Black Lotus
+Bot2.Battlefield.Nyxborn Courser.Tapped = false

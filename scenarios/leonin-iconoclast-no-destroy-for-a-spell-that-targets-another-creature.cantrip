@@ -1,0 +1,66 @@
+# Leonin Iconoclast's heroic trigger does not happen for Bot1's Brute Force on Bot2's Eidolon of Philosophy: the spell targets another
+# creature, not the Iconoclast, so the Eidolon survives. The Eidolon is 1/2 + 3/3 = 4/5 until end of turn; the Iconoclast stays 3/2
+# (CR 603.2, 601.2c, 115.1).
+
+[Bot1 Deck]
+Leonin Iconoclast
+Brute Force
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Eidolon of Philosophy
+Island
+Giant Growth
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Eidolon of Philosophy.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Leonin Iconoclast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot2.Battlefield.Eidolon of Philosophy)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Eidolon of Philosophy.Power = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Eidolon of Philosophy.Power = 4
+Bot2.Battlefield.Eidolon of Philosophy.Toughness = 5
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Leonin Iconoclast.Power = 3
+Bot1.Battlefield.Leonin Iconoclast.Toughness = 2
