@@ -618,6 +618,19 @@ mod tests {
         }
     }
 
+    /// "You may cast this spell as though it had flash if it targets ..." (`CardDef::flash_if_targets`) narrows the targets offered
+    /// with the cast, which are the first target's alone: a spell that prints it has one target, its Aura's or its text's.
+    #[test]
+    fn a_flash_permission_for_a_target_is_of_a_spell_with_one() {
+        for def in cards().cards.iter().filter(|def| def.flash_if_targets.is_some()) {
+            let one = match def.enchant {
+                Some(_) => def.spell.is_none(),
+                None => def.spell.is_some_and(|spell| matches!(spell.targets, [slot] if slot.min == 1 && slot.max == 1)),
+            };
+            assert!(one && def.modal.is_none(), "{}: a flash permission for what it targets needs one target announced with the cast", def.name);
+        }
+    }
+
     /// Craft's materials (CR 702.167a) are exiled by activating an ability, which exiles its source with them: no way of
     /// casting a spell pays them, so a card whose spell costs carry them, or whose craft ability does not exile itself, is
     /// refused here.

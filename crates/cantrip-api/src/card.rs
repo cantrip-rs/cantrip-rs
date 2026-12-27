@@ -1932,6 +1932,7 @@ pub fn fused_half_unbuilt(half: &CardDef) -> Option<&'static str> {
         (half.pay_with.any(), "convoke, delve or improvise"),
         (half.cast_as_though_flash, "a cast as though it had flash"),
         (half.flash_if.is_some(), "a conditional cast as though it had flash"),
+        (half.flash_if_targets.is_some(), "a cast as though it had flash for what it targets"),
         (half.paradigm.is_some(), "paradigm"),
         (half.rebound, "rebound"),
         (half.splice.is_some(), "splice"),
@@ -5061,6 +5062,12 @@ pub struct CardDef {
     /// Company ("if you control a Human"), Illusion Spinners ("a Faerie") and Scarring Memories ("an attacking legendary
     /// creature") print it.
     pub flash_if: Option<Condition>,
+    /// "You may cast this spell as though it had flash if it targets [quality]" (CR 307.5, 601.3b, 702.8): the same permission
+    /// for a cast whose target is one the filter takes, asked as a target slot's is. A cast nothing else allows at that time is
+    /// offered with those targets alone, as the choice of target is what makes it legal to begin (CR 601.3b); whenever it may
+    /// be cast anyway, every legal target is offered. Only for a spell whose one target is announced with the cast. Timely Ward
+    /// ("a commander") and Flash Photography ("a permanent you control") print it.
+    pub flash_if_targets: Option<TargetFilter>,
     /// Ascend (CR 702.131): while a permanent of this card is on the battlefield and its controller controls ten or more
     /// permanents, they get the city's blessing.
     pub ascend: bool,
@@ -5532,6 +5539,7 @@ impl CardDef {
         becomes_aura_enchant: None,
         cast_as_though_flash: false,
         flash_if: None,
+        flash_if_targets: None,
         ascend: false,
         storied: false,
         start_your_engines: false,

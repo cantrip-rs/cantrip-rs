@@ -21,6 +21,7 @@ use crate::pay::offer::{
 use crate::pay::offer::{granter_pays, measured_most, source_counter_x_cost};
 use crate::pay::bans::payable_life_for;
 use crate::pay::window::{mana_activation_window, ManaWindow};
+use crate::cast::ways::flash_for_some_target;
 use crate::permissions::{cast_barred, cast_only_if_met, flash_if_met};
 use crate::resolve::announced_x;
 use crate::targets::{
@@ -295,6 +296,7 @@ pub(crate) fn activated_options(cx: &Cx, player: PlayerId, options: &mut Vec<Act
                             || chars.has(Keyword::Flash)
                             || cx.card(cx.s().obj(id).card).cast_as_though_flash
                             || flash_if_met(cx, cx.card(cx.s().obj(id).card), id, player)
+                            || flash_for_some_target(cx, cx.card(cx.s().obj(id).card), id, player)
                             || sorcery_timing(cx, player)
                             || as_though_flash(cx, id, None)) =>
                 {

@@ -198,6 +198,8 @@ struct Ways<'a> {
     /// As an effect resolves, what each face of the card would be as the spell on the stack (`chars_as_cast_now`, by its way
     /// number), where an alternative cost another object gives may read it; with priority the offer's `SpellsAsCast` says.
     spells: Vec<(u8, Option<Chars>)>,
+    /// Whether a card looked at may be cast as though it had flash for what it targets (`CardDef::flash_if_targets`).
+    flash_by_target: std::cell::Cell<bool>,
 }
 
 impl<'a> Ways<'a> {
@@ -220,6 +222,14 @@ impl<'a> Ways<'a> {
             exile_casts: std::cell::OnceCell::new(),
             alternatives: std::cell::OnceCell::new(),
             spells,
+            flash_by_target: std::cell::Cell::new(false),
+        }
+    }
+
+    /// Notes a card whose own permission reads its target, for the pass that offers it by that (`casts_by_target`).
+    fn note_flash_by_target(&self, def: &CardDef) {
+        if def.flash_if_targets.is_some() {
+            self.flash_by_target.set(true);
         }
     }
 
@@ -348,6 +358,7 @@ impl<'a> Ways<'a> {
     /// those that name no zone (Force of Will's, web-slinging, sneak; not warp, CR 702.185a).
     fn offer_ways(&self, card: ObjectId, def: &'static CardDef, route: &Route, open: impl Fn(&WayDef) -> bool, out: &mut dyn FnMut(Way)) {
         let (cx, player) = (self.cx, self.player);
+        self.note_flash_by_target(def);
         // Asked only of a way that is open and goes at the card's speed.
         let speed = std::cell::OnceCell::new();
         let instant = || *speed.get_or_init(|| self.speed(card).whole(def) && !route.terms.sorcery_speed);
@@ -402,6 +413,7 @@ impl<'a> Ways<'a> {
     /// `ways` opens. What the permission names instead is the one alternative cost (CR 118.9a).
     fn by_route(&self, card: ObjectId, def: &'static CardDef, route: &Route, ways: impl Fn(&WayDef) -> bool, out: &mut dyn FnMut(Way)) {
         let (cx, player) = (self.cx, self.player);
+        self.note_flash_by_target(def);
         let land = def.is(CardType::Land);
         let speed = self.speed(card);
         let mut whole_allowed = false;
@@ -676,6 +688,7 @@ impl<'a> Ways<'a> {
         if !ways.iter().any(open) {
             return;
         }
+        self.note_flash_by_target(def);
         let land = def.is(CardType::Land);
         let speed = self.speed(card);
         // A land card is played, never cast (CR 305.1, 305.9); an aftermath half is cast only from a graveyard (CR 702.127a).
@@ -717,12 +730,49 @@ impl<'a> Ways<'a> {
 /// their graveyard, any player's exile and the top of their library, each by everything that lets it be cast from there
 /// (CR 601.3), every permission an option of its own.
 /// A cast a static ability forbids for the qualities of its spell is left out after (`casts_forbidden_on_the_stack`).
-pub(crate) fn castable_ways(cx: &Cx, player: PlayerId, instants: bool, options: &mut Vec<ActionOption>) {
+/// Whether a card among them may be cast as though it had flash for what it targets, which `casts_by_target` offers.
+pub(crate) fn castable_ways(cx: &Cx, player: PlayerId, instants: bool, options: &mut Vec<ActionOption>) -> bool {
     each_way(cx, player, instants, &mut |card, way| {
         if let Some(option) = begun(cx, player, card, &way) {
             options.push(option);
         }
+    })
+}
+
+/// The casts `player` may begin, at a time no sorcery could be cast, only because "you may cast this spell as though it had flash
+/// if it targets [quality]" (`CardDef::flash_if_targets`): the ways that go at sorcery speed, which nothing else lets be cast
+/// now, each with the targets that permission takes alone (CR 601.3b). A permission that says "only any time you could cast a
+/// sorcery" is no way to cast it now, whatever it targets.
+pub(crate) fn casts_by_target(cx: &Cx, player: PlayerId, options: &mut Vec<ActionOption>) {
+    each_way(cx, player, false, &mut |card, way| {
+        let sorcery_speed = matches!(&way.by, By::Route(route) if route.terms.sorcery_speed);
+        if !sorcery_speed
+            && let Some(option) = begun(cx, player, card, &way)
+            && let Some(option) = targeting_for_flash(cx, player, way.face, option)
+        {
+            options.push(option);
+        }
     });
+}
+
+/// `option`, a cast of a card as `face`, with the targets alone for which the card may be cast as though it had flash
+/// (`CardDef::flash_if_targets`); none where it prints no such permission or there is no such target.
+fn targeting_for_flash(cx: &Cx, player: PlayerId, face: &'static CardDef, mut option: ActionOption) -> Option<ActionOption> {
+    let (permits, card) = (face.flash_if_targets?, option.source?);
+    let asker = Asker::spell(card, player);
+    option.target_candidates.retain(|&target| permits(cx, &asker, target));
+    option.targets_optional = false;
+    (!option.target_candidates.is_empty()).then_some(option)
+}
+
+/// Whether `player` could begin to cast `card` as though it had flash for some target it could have now
+/// (`CardDef::flash_if_targets`).
+pub(crate) fn flash_for_some_target(cx: &Cx, def: &'static CardDef, card: ObjectId, player: PlayerId) -> bool {
+    if def.flash_if_targets.is_none() {
+        return false;
+    }
+    let mut option = ActionOption::on(ActionKind::CastSpell, card, 0);
+    offer_begun(cx, &Asker::spell(card, player), def, &mut option) && targeting_for_flash(cx, player, def, option).is_some()
 }
 
 /// The action that casts `card` by `way` with priority, where its modes and targets could be announced (CR 601.2b-c,
@@ -749,11 +799,12 @@ fn face_may_be_cast(cx: &Cx, whole: &'static CardDef, face_index: u8, asker: &As
 /// Each way `player` could cast a card on this pass (`instants`: the instant-speed one or the sorcery-speed one), with the
 /// card, given to `f` as it is judged as the spell it would be cast that way (`judging_cast`): from their hand, their
 /// graveyard, any player's exile, outside the game and the top of their library, each by everything that lets it be cast
-/// from there (CR 601.3), every permission a way of its own.
-fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectId, Way)) {
+/// from there (CR 601.3), every permission a way of its own. Whether one of the cards may be cast as though it had flash for
+/// what it targets (`Ways::flash_by_target`).
+fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectId, Way)) -> bool {
     let barred = cast_barred(cx, player);
     if barred.everywhere(cx.s()) {
-        return;
+        return false;
     }
     let ways = Ways::new(cx, player, When::Priority { instants }, Vec::new());
     for zone in cast_zones(cx, player, barred) {
@@ -793,6 +844,7 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
             }
         }
     }
+    ways.flash_by_target.get()
 }
 
 /// The zones `player` may cast from other than a library (CR 601.3): any player's exile, for a card a permission lets them

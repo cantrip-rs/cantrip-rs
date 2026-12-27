@@ -138,6 +138,24 @@ fn no_bears(q: &dyn Query, asker: &Asker, caster: PlayerId, spell: ObjectId) -> 
     caster == asker.controller || q.chars(spell).power != Some(2)
 }
 
+fn a_permanent(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if q.is_on_battlefield(id))
+}
+
+fn a_permanent_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    a_permanent(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
+}
+
+/// "You may cast this spell as though it had flash if it targets a permanent you control" (Flash Photography's), a Spirit.
+static PHOTO: CardDef = CardDef {
+    name: "Cast As Spell Test Photo",
+    types: TypeSet::of(&[CardType::Sorcery]),
+    subtypes: SubtypeSet::of(&[Subtype::Spirit]),
+    spell: spell(&[target(a_permanent)], nothing),
+    flash_if_targets: Some(a_permanent_you_control),
+    ..CardDef::BLANK
+};
+
 /// A game with the bear in your hand and `permanents` of yours on the battlefield, in a main phase of `active`'s with you
 /// holding priority.
 fn game(permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
@@ -147,7 +165,7 @@ fn game(permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
 /// `game` with `hand` in your hand for the bear.
 fn game_with(hand: &'static CardDef, permanents: &[&'static CardDef], active: PlayerId) -> (Game, ObjectId) {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
-        &BANNER, &FLASHER, &WARDEN, &BEAR, &CUB, &FREEDOM, &HORN, &CASTER, &LOW_WARDEN, &ROLLER, &MOUNTAIN, &GENEROSITY, &EMBLEM,
+        &BANNER, &FLASHER, &WARDEN, &BEAR, &CUB, &FREEDOM, &HORN, &CASTER, &LOW_WARDEN, &ROLLER, &MOUNTAIN, &GENEROSITY, &EMBLEM, &PHOTO,
     ])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let put = |game: &mut Game, def: &'static CardDef, zone: Zone| {
@@ -273,4 +291,30 @@ fn an_x_that_could_lift_a_ban_lets_an_effect_cast_the_spell() {
     let four = [&LOW_WARDEN, &MOUNTAIN, &MOUNTAIN, &MOUNTAIN, &MOUNTAIN];
     assert!(castable_during_resolution_with(&ROLLER, &four, true));
     assert!(!castable_during_resolution_with(&ROLLER, &four, false));
+}
+
+/// CR 601.3b, 307.5: "You may cast this spell as though it had flash if it targets a permanent you control" offers the photo on the
+/// opponent's turn for your permanent and not for theirs, once; whenever it may be cast anyway - in your own main phase, or by
+/// another permission - every legal target is offered, once; and with nothing of yours to target it is not offered then.
+#[test]
+fn a_flash_permission_for_what_the_spell_targets_offers_those_targets_alone() {
+    // The controllers of the bears each offer to cast the photo may target, with a bear of yours if `yours` and one of theirs.
+    let offers = |yours: bool, others: &[&'static CardDef], active: PlayerId| -> Vec<Vec<PlayerId>> {
+        let (mut game, photo) = game_with(&PHOTO, others, active);
+        let bear = game.cards.id_of(&BEAR);
+        for player in [YOU, PlayerId(1)].into_iter().skip(usize::from(!yours)) {
+            let id = game.state.push_obj(Obj::new(bear, player, Zone::BATTLEFIELD));
+            game.state.zone_push(Zone::BATTLEFIELD, id);
+        }
+        let options = payable_options(&mut cx(&mut game), YOU);
+        let controllers = |o: &ActionOption| {
+            o.target_candidates.iter().filter_map(|t| t.object()).map(|id| game.state.obj(id)).filter(|o| o.card == bear).map(|o| o.controller).collect()
+        };
+        options.iter().filter(|o| o.kind == ActionKind::CastSpell && o.source == Some(photo)).map(controllers).collect()
+    };
+    let (them, both) = (PlayerId(1), vec![YOU, PlayerId(1)]);
+    assert_eq!(offers(true, &[], them), [vec![YOU]], "on their turn, for your permanent alone");
+    assert!(offers(false, &[], them).is_empty(), "nothing it may target then");
+    assert_eq!(offers(true, &[], YOU), std::slice::from_ref(&both), "at sorcery speed, for any");
+    assert_eq!(offers(true, &[&FLASHER], them), [both], "by another permission, for any");
 }
