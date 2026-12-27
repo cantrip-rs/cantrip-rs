@@ -1,0 +1,43 @@
+# Hungry for More ({B}{R}, sorcery): "Create a 3/1 black and red Vampire creature token with trample, lifelink, and haste. Sacrifice it at
+# the beginning of the next end step." Turn 1, Bot1 (Mox Jet and Mox Ruby) casts it from hand. The Vampire has haste, attacks Bot2 for 3
+# with lifelink (20 -> 23 for Bot1, 20 -> 17 for Bot2), is still there in the second main phase, and is gone at the end step (CR 603.7c).
+# The card goes to the graveyard, not exile.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Hungry for More
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hungry for More.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Token.Power = 3
+? Bot1.Battlefield.Vampire Token.Toughness = 1
+? Bot1.Battlefield.Vampire Token.Colors = Black; Red
+? Bot1.Battlefield.Vampire Token.Keywords = Haste; Lifelink; Trample
+[T1 Bot1.Attackers]
+Bot1.Attack(Vampire Token > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Life = 23
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 2
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Ruby
+Bot1.Graveyard = Hungry for More
+Bot1.Life = 23
+Bot2.Life = 17
