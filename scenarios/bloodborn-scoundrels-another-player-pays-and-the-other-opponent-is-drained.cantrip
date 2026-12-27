@@ -1,0 +1,46 @@
+# Bloodborn Scoundrels, {5}{B}, three players: Bot2 pays {3} with Black Lotus through assist (CR 702.132a), chosen
+# among two possible helpers, and Bot1 pays the rest with its own Lotus. The trigger targets an opponent, so Bot1 is
+# refused; Bot1 names Bot3, who loses 2 while Bot1 gains 2. Bot2 loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Bloodborn Scoundrels
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Island x15
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Bloodborn Scoundrels.Cast
+Bot1.Accept
+Bot1.ChoosePlayer(Bot2)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.PayCost(X: 3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot3.Life = 18
