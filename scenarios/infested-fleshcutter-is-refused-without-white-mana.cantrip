@@ -1,0 +1,28 @@
+# Infested Fleshcutter ({1}{W}) with two activated sources of the wrong colour (Moxen of Ruby and Sapphire): the {W} is missing, not the
+# amount (Mana: short). Pearl stays in hand, so no white source is on the battlefield, and nothing is made.
+
+[Bot1 Deck]
+Infested Fleshcutter
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Infested Fleshcutter.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Infested Fleshcutter = (absent)
+Bot1.Battlefield.Phyrexian Mite Token = (absent)

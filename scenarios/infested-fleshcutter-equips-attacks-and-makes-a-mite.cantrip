@@ -1,0 +1,62 @@
+# Infested Fleshcutter ({1}{W}) cast on turn 1 with Pearl and Jet; its equip {2}{W} on turn 3 is paid exactly with Pearl, Ruby and
+# Sapphire (pool checked empty). The equipped Ornithopter (0/2) is 2/2 (CR 613.4c), attacks for 2, and its attack trigger makes a
+# 1/1 Phyrexian Mite token that is not attacking (CR 603.2).
+
+[Bot1 Deck]
+Infested Fleshcutter
+Ornithopter
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Infested Fleshcutter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Infested Fleshcutter.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Attached = Infested Fleshcutter > Ornithopter
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Phyrexian Mite Token.Power = 1
+Bot1.Battlefield.Phyrexian Mite Token.Toughness = 1
+Bot2.Life = 18
+Bot1.Mana =
