@@ -1,0 +1,8 @@
+{
+  "name": "Grixis Sojourners",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Creature — Zombie Ogre",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When you cycle this card and when this creature dies, you may exile target card from a graveyard.\nCycling {2}{B} ({2}{B}, Discard this card: Draw a card.)"
+}

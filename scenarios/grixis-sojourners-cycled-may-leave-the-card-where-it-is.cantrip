@@ -1,0 +1,38 @@
+# The exile is a "may": Bot1 targets the Lotus Petal in Bot2's graveyard, declines, and nothing is exiled.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Mox Jet
+Grixis Sojourners
+Island x20
+
+[Bot2 Deck]
+Lotus Petal
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grixis Sojourners.Activate(Ability: Cycling)
+Bot1.Target(Bot2.Graveyard.Lotus Petal)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Lotus Petal
+Exile.Count = 0
+Bot1.Graveyard = Grixis Sojourners
