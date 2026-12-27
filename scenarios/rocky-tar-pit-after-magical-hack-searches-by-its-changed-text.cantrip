@@ -1,0 +1,38 @@
+# Rocky Tar Pit reads the land types from its own text (CR 612.2): Magical Hack changes "Swamp" to "Plains" on the land, so
+# the ability refuses the Swamp and finds the Plains.
+
+[Bot1 Deck]
+Rocky Tar Pit
+Mox Sapphire
+Magical Hack
+Island
+Island
+Island
+Island
+Island
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rocky Tar Pit.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Rocky Tar Pit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Plains)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Rocky Tar Pit.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Swamp)
+Bot1.Search(Plains)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Plains
+Bot1.Shuffles = 1
