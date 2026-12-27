@@ -1,0 +1,60 @@
+# Spellweaver Duo, {6}{U}: Bot2 pays {4} through assist (CR 702.132a) with Black Lotus and Llanowar Elves, and Bot1
+# pays the rest with its own Lotus. The Elves is now tapped, and so is Bot1's Memnite, which attacked on turn 5. The
+# untapped Ornithopter is refused; the Elves is named and goes to its owner Bot2's hand, not Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Spellweaver Duo
+Memnite
+Ornithopter
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spellweaver Duo.Cast
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.PayCost(X: 4)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Ornithopter)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Accept
+
+[Expect]
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Llanowar Elves
+Bot2.Battlefield = Mox Emerald
+Bot1.Battlefield = Memnite; Ornithopter; Spellweaver Duo

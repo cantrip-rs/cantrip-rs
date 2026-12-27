@@ -1,0 +1,56 @@
+# Spellweaver Duo, {6}{U} 4/4: when it enters, you may return target tapped creature to its owner's hand. Turn 3 Bot1 pays seven with
+# Forest, Llanowar Elves and Elvish Mystic (both tap for mana), and four Moxes. Both mana creatures are then tapped, so the trigger has
+# two legal targets and Bot1 names the Elves. The untapped Duo itself is refused (CR 115.1, 603.1); Bot1 chooses to return the Elves.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Elvish Mystic
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Spellweaver Duo
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Elvish Mystic.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Spellweaver Duo.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Spellweaver Duo)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Hand = Llanowar Elves
+Bot1.Battlefield.Spellweaver Duo.Power = 4
