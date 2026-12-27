@@ -1,0 +1,42 @@
+# Cabal Pit's threshold ability at exactly seven cards in Bot1's graveyard: six Black Lotuses sacrificed on turn 1, the seventh
+# drawn and sacrificed on turn 3 for {B}. Bot2's Ornithopter (0/2) gets -2/-2 as the ability resolves and dies; Cabal Pit is
+# sacrificed as a cost, so it is not among the seven that count (CR 602.2, 602.5, 611.2a, 704.5f).
+[Bot1 Deck]
+Cabal Pit
+Black Lotus x6
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Cabal Pit.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+? Bot1.Mana = {B}{B}{B}
+Bot1.Battlefield.Cabal Pit.Activate(Bot2.Battlefield.Ornithopter; Ability: Threshold)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard.Count = 8

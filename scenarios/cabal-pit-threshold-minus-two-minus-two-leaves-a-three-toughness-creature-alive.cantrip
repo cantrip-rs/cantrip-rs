@@ -1,0 +1,61 @@
+# Cabal Pit's threshold ability at seven cards in Bot1's graveyard gives -2/-2 to Bot2's Wall of Wood (0/3). The Wall survives as a
+# -2/1 with toughness 1: -2/-2 is exactly -2 toughness (CR 611.2a, 613.4c). On turn 5 Bot1 has seven cards: six Lotuses sacrificed by
+# turn 3 and the kept Lotus sacrificed for {B}. The Pit is sacrificed as a cost, so it is not among the seven that count.
+
+[Bot1 Deck]
+Cabal Pit
+Black Lotus x6
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Wall of Wood
+Forest x20
+
+[Actions]
+Bot1.Hand.Cabal Pit.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+? Bot1.Mana = {B}{B}{B}
+Bot1.Battlefield.Cabal Pit.Activate(Bot2.Battlefield.Wall of Wood; Ability: Threshold)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Wall of Wood.Power = -2
+Bot2.Battlefield.Wall of Wood.Toughness = 1
+Bot1.Graveyard.Count = 8
