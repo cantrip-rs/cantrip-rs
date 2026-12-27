@@ -1,0 +1,61 @@
+# Every counter on Gavel of the Righteous counts, the +1/+1 counters Earthen Arms puts on it too: one of them pays for an
+# equip, and one with three charge counters makes the four that give double strike. Equip may be paid with {3} while there
+# are counters on it, and then they stay.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Gavel of the Righteous
+Earthen Arms
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gavel of the Righteous.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Earthen Arms.Cast(Gavel of the Righteous)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gavel of the Righteous.Activate(Memnite)
+Bot1.Modes(Remove a counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gavel of the Righteous.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Memnite.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Gavel of the Righteous.Activate(Ornithopter)
+Bot1.Modes(Pay)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Memnite.Power = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Gavel of the Righteous.Counters.Charge = 3
+Bot1.Battlefield.Gavel of the Righteous.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot1.Battlefield.Ornithopter.Keywords = DoubleStrike; Flying

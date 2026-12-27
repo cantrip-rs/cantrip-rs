@@ -1,0 +1,6 @@
+{
+  "name": "Gavel of the Righteous",
+  "manaCost": "{2}",
+  "type": "Artifact — Equipment",
+  "oracleText": "At the beginning of combat on your turn, put a charge counter on this Equipment.\nEquipped creature gets +1/+1 for each counter on this Equipment.\nAs long as this Equipment has four or more counters on it, equipped creature has double strike.\nEquip—Pay {3} or remove a counter from this Equipment."
+}

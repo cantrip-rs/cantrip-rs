@@ -1,0 +1,56 @@
+# Gavel of the Righteous gets a counter at each of your combats; the wearer gets +1/+1 for each and double strike from four.
+# Equip is paid with {3} or by removing a counter, which here takes it from four back to three.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Gavel of the Righteous
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gavel of the Righteous.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Gavel of the Righteous.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Gavel of the Righteous.Counters.Charge = 1
+? Bot1.Battlefield.Memnite.Power = 2
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gavel of the Righteous.Activate(Ornithopter)
+Bot1.Modes(Remove a counter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gavel of the Righteous.Counters.Charge = 3
+Bot1.Battlefield.Gavel of the Righteous.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Ornithopter.Toughness = 5
+Bot1.Battlefield.Ornithopter.Keywords = Flying
