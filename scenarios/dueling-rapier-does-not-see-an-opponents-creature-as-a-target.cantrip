@@ -1,0 +1,31 @@
+# "Attach it to target creature you control": Bot2 has a Memnite, but Bot1's Ornithopter is the only legal target, so the
+# trigger takes it without a choice.
+
+[Bot1 Deck]
+Mox Ruby
+Ornithopter
+Dueling Rapier
+Mountain x17
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dueling Rapier.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dueling Rapier.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
