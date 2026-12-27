@@ -1,0 +1,50 @@
+# Bot1's creature is gone before Unnatural Aggression resolves, so nothing fights; Bot2's creature is still a legal
+# target, and dying later that turn it is exiled (CR 608.2b, 701.14b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Unnatural Aggression
+Memnite
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Mox Jet
+Fatal Push
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Unnatural Aggression.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fatal Push.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Phyrexian Walker.Damage = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Phyrexian Walker
+Bot2.Graveyard = Fatal Push
