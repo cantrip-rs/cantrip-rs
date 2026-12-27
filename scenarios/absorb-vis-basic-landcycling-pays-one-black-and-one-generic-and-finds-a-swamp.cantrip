@@ -1,0 +1,37 @@
+# Absorb Vis's basic landcycling {1}{B} (CR 702.29e): on turn 1 Bot1 has one Swamp, one mana short, so the ability is not offered
+# (Mana: short). On turn 3, with two Swamps, paying {1}{B} discards Absorb Vis and finds a basic land: Bot1 searches for a Swamp,
+# and Tropical Island, which has basic land types but is not a basic land (CR 205.4c), is refused though it is in the library.
+# The library is shuffled once.
+
+[Bot1 Deck]
+Absorb Vis
+Swamp x2
+Island x4
+Swamp
+Tropical Island
+Swamp x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Absorb Vis.Activate(Ability: Basic landcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Absorb Vis.Activate(Ability: Basic landcycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search(Swamp)
+
+[Expect]
+Bot1.Graveyard = Absorb Vis
+Bot1.Hand = Island; Island; Island; Island; Swamp; Swamp
+Bot1.Shuffles = 1
+Bot1.Searches = 1
+Bot1.Life = 20

@@ -1,0 +1,56 @@
+# Absorb Vis (CR 119.3, 119.4): a sorcery for {6}{B}. Bot1 plays a Swamp on each of its turns 1-13 (seven lands by turn 13),
+# then taps all seven for the cast. Bot2 goes 20 -> 16 and Bot1 20 -> 24. Absorb Vis goes to the graveyard.
+
+[Bot1 Deck]
+Absorb Vis
+Swamp x6
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Battlefield.Swamp#7.Activate
+Bot1.Hand.Absorb Vis.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 16
+? Bot1.Life = 24
+
+[Expect]
+Bot1.Graveyard = Absorb Vis
+Bot2.Life = 16
+Bot1.Life = 24
+Bot1.Battlefield.Count = 7
