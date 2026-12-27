@@ -1,0 +1,19 @@
+# Witherbloom Campus enters tapped (CR 614.1d). On turn 3 it taps for {B} or {G} (CR 605.1a): the colour chosen as it is activated is
+# Green, and Red is refused as not one of its colours.
+[Bot1 Deck]
+Witherbloom Campus
+Island x19
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Witherbloom Campus.Play
+? Bot1.Battlefield.Witherbloom Campus.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Witherbloom Campus.Activate(Ability: {B} or {G}; Color: Red)
+Bot1.Battlefield.Witherbloom Campus.Activate(Ability: {B} or {G}; Color: Green)
+? Bot1.Mana = {G}
+[Expect]
+Turn = 3
+Bot1.Battlefield.Witherbloom Campus.Tapped = true
+Bot1.Battlefield.Witherbloom Campus.Types = Land
+Bot1.Battlefield.Witherbloom Campus.Supertypes = (absent)

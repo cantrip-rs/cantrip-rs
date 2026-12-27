@@ -1,0 +1,15 @@
+# {T}: Add {B} or {G}, with black chosen.
+[Bot1 Deck]
+Witherbloom Campus
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Witherbloom Campus.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Witherbloom Campus.Activate(Ability: {B} or {G}; Color: Black)
+
+[Expect]
+Bot1.Mana = {B}
