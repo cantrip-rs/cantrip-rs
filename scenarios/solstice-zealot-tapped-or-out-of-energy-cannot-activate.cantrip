@@ -1,0 +1,54 @@
+# Solstice Zealot: "{T}, Pay {E}" needs the Zealot untapped and one energy counter. On turn 7 it is refused while tapped with a
+# counter left and a legal target there. On turn 9 it untaps and spends the last counter. On turn 11 it is refused with no
+# counter, an untapped Zealot and an untapped Elves (which untapped in Bot2's untap step of turn 10).
+
+[Bot1 Deck]
+Solstice Zealot
+Plains x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Solstice Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Solstice Zealot.Activate(Ability: {T}, Pay {E}; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+! Bot1.Battlefield.Solstice Zealot.Activate(Ability: {T}, Pay {E}; Bot2.Battlefield.Llanowar Elves; Cost: short)
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Solstice Zealot.Activate(Ability: {T}, Pay {E}; Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T11 Bot1.Main1]
+! Bot1.Battlefield.Solstice Zealot.Activate(Ability: {T}, Pay {E}; Bot2.Battlefield.Llanowar Elves; Cost: short)
+? Stack.Count = 0
+? Bot1.Battlefield.Solstice Zealot.Tapped = false
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield.Solstice Zealot.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Tapped = false
