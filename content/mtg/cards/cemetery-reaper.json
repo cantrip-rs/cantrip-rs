@@ -1,0 +1,8 @@
+{
+  "name": "Cemetery Reaper",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Zombie creatures you control get +1/+1.\n{2}{B}, {T}: Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token."
+}

@@ -1,0 +1,62 @@
+# Cemetery Reaper: "Other Zombie creatures you control get +1/+1." and "{2}{B}, {T}: Exile target creature card from a
+# graveyard. Create a 2/2 black Zombie creature token." The card in Bot2's graveyard is exiled; the Zombie made is 3/3, Bot1's
+# Walking Corpse 3/3, Bot2's stays 2/2 and the Reaper itself 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Cemetery Reaper
+Walking Corpse
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Emerald
+Walking Corpse
+Grizzly Bears
+Mox Jet
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cemetery Reaper.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Cemetery Reaper.Activate(Bot2.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Grizzly Bears
+Bot1.Battlefield.Zombie Token.Power = 3
+Bot1.Battlefield.Zombie Token.Toughness = 3
+Bot1.Battlefield.Walking Corpse.Power = 3
+Bot2.Battlefield.Walking Corpse.Power = 2
+Bot1.Battlefield.Cemetery Reaper.Power = 2
