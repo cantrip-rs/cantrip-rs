@@ -1,0 +1,47 @@
+# Back from the Brink: the cost is the exiled card's own mana cost. With only {G}{G}{G} in the pool Elvish Visionary's {1}{G} can be
+# paid and Hill Giant's {3}{R} can't. The token is a copy of the card, so its "enters" ability draws a card. Only creature cards of
+# Bot1's graveyard can be exiled.
+
+[Variant]
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x4
+Back from the Brink
+Buried Alive
+Island
+Elvish Visionary
+Hill Giant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Back from the Brink.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Elvish Visionary; Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Back from the Brink.Activate
+! Bot1.Choose(Buried Alive)
+Bot1.Choose(Hill Giant)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Battlefield.Back from the Brink.Activate
+Bot1.Choose(Elvish Visionary)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Elvish Visionary.Token = true
+? Bot1.Mana =
+? Bot1.Library.Count = 21
+
+[Expect]
+Exile = Elvish Visionary
+Bot1.Battlefield = Back from the Brink; Elvish Visionary
