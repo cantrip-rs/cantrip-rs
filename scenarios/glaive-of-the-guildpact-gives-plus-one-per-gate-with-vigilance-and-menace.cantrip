@@ -1,0 +1,80 @@
+# Glaive of the Guildpact, equipped on turn 3 for {3} to Isamaru (legendary 2/2) with one Gate of Bot1's own (Azorius Guildgate,
+# drawn on turn 3 and played tapped, still counted): Isamaru is 3/2 with menace and vigilance. On turn 5 Isamaru attacks and
+# stays untapped (vigilance). Bot2's only creature is one Coral Eel, which cannot block alone (menace), so the Eel's block is
+# refused: Bot2 goes 20 to 17. On turn 1, with one mana too few left, the equip is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Glaive of the Guildpact
+Isamaru, Hound of Konda
+Azorius Guildgate
+Plains x8
+
+[Bot2 Deck]
+Island x2
+Coral Eel
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Glaive of the Guildpact.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Glaive of the Guildpact.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip {3}; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Azorius Guildgate.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Glaive of the Guildpact.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip {3})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Glaive of the Guildpact.AttachedTo = Isamaru, Hound of Konda
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Menace; Vigilance
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Coral Eel.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+! Bot2.Block(Coral Eel > Isamaru, Hound of Konda)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Glaive of the Guildpact.AttachedTo = Isamaru, Hound of Konda
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Menace; Vigilance
+Bot2.Life = 17
