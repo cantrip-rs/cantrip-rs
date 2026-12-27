@@ -1,0 +1,8 @@
+{
+  "name": "Pheres-Band Thunderhoof",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Centaur Warrior",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, put two +1/+1 counters on this creature."
+}
