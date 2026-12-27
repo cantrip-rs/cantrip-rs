@@ -1,0 +1,96 @@
+# Breaker of Creation: "When you cast this spell, you gain 1 life for each colorless permanent you control." On turn 5 Bot1 has six
+# colorless permanents when the trigger resolves (Eldrazi Temple, Memnite, and the four Moxen; Black Lotus is sacrificed to pay) and
+# a green Llanowar Elves, cast on turn 1 with Mox Emerald's spare green, which is not counted. Bot2's colorless Memnite is not Bot1's,
+# so it is not counted either: Bot1 goes from 20 to 26. On turn 7 Breaker attacks: its annihilator 2 makes Bot2 sacrifice its Forest
+# and an Island, and Bot2 takes the 8.
+
+[Bot1 Deck]
+Eldrazi Temple
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Llanowar Elves
+Memnite
+Breaker of Creation
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Hand.Breaker of Creation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 26
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Attack(Breaker of Creation > Bot2)
+Bot2.Choose(Forest; Island)
+Bot2.Block(Count: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Breaker of Creation.Power = 8
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Forest = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 12

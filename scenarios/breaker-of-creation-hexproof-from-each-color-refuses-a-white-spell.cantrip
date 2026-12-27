@@ -1,0 +1,75 @@
+# Breaker of Creation: "Hexproof from each color" (CR 702.11d). Bot2's white Swords to Plowshares cannot target it, and Bot2 exiles
+# Bot1's Memnite, a colorless creature. Breaker is untouched.
+
+[Bot1 Deck]
+Eldrazi Temple
+Memnite
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Breaker of Creation
+Island x20
+
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Memnite
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Eldrazi Temple.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Eldrazi Temple.Activate(Ability: {C}{C})
+Bot1.Hand.Breaker of Creation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Breaker of Creation)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Breaker of Creation.Power = 8
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Breaker of Creation.Tapped = false

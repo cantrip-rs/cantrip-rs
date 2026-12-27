@@ -1,0 +1,9 @@
+{
+  "name": "Breaker of Creation",
+  "manaCost": "{6}{C}{C}",
+  "type": "Creature — Eldrazi",
+  "power": 8,
+  "toughness": 4,
+  "oracleText": "When you cast this spell, you gain 1 life for each colorless permanent you control.\nHexproof from each color\nAnnihilator 2 (Whenever this creature attacks, defending player sacrifices two permanents of their choice.)",
+  "keywords": []
+}

@@ -1,0 +1,53 @@
+# Breaker of Creation has hexproof from each color (CR 702.11d, 702.11f). Its controller's green Giant Growth may target it.
+# Bot2's black Murder, blue Unsummon and green Giant Growth can't; the ability of Bot2's colorless Meteor Golem can, and destroys
+# it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Breaker of Creation
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Murder
+Unsummon
+Giant Growth
+Meteor Golem
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Breaker of Creation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Breaker of Creation; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Breaker of Creation.Power = 11
+[T2 Bot2.Main1]
+! Bot2.Hand.Murder.Cast(Bot1.Battlefield.Breaker of Creation; Ability: Without paying)
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Breaker of Creation; Ability: Without paying)
+! Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Breaker of Creation; Ability: Without paying)
+Bot2.Hand.Meteor Golem.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot1.Battlefield.Breaker of Creation)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Breaker of Creation; Giant Growth; Show and Tell; Black Lotus
