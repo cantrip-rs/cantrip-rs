@@ -1,0 +1,6 @@
+{
+  "name": "Conflagrate",
+  "manaCost": "{X}{X}{R}",
+  "type": "Sorcery",
+  "oracleText": "Conflagrate deals X damage divided as you choose among any number of targets.\nFlashback—{R}{R}, Discard X cards. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

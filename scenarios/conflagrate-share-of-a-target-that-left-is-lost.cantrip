@@ -1,0 +1,52 @@
+# Conflagrate's damage is divided as it is cast (CR 601.2d). Bot1 divides two between Memnite and Phyrexian Walker; Bot2 kills
+# the Memnite in response, and the Walker still takes only its 1 (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Conflagrate
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Phyrexian Walker
+Lightning Bolt
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Conflagrate.Cast(X: 2)
+Bot1.Divide(Memnite: 1; Phyrexian Walker: 1)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Memnite; Lightning Bolt
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 1
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard = Conflagrate; Black Lotus

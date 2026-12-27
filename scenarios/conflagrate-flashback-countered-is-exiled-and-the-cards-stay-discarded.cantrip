@@ -1,0 +1,53 @@
+# On turn 3 Conflagrate is in Bot1's hand with {R}{R} available, and its flashback cost can't be used from there; it is cast for
+# its mana cost with X 0. On turn 5 the flashback with X 2 discards two cards. Bot2 counters it: no damage is dealt, Conflagrate
+# is exiled instead of going to the graveyard (CR 702.34a), and the two cards stay discarded.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Conflagrate
+Memnite
+Ornithopter
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Conflagrate.Cast(X: 1; Ability: Flashback)
+Bot1.Hand.Conflagrate.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Conflagrate.Cast(X: 2; Ability: Flashback)
+Bot1.Divide(Bot2: 2)
+Bot1.Choose(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Conflagrate)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Exile = Conflagrate
+Bot2.Life = 20
+Bot1.Graveyard = Ornithopter; Memnite
+Bot2.Graveyard = Counterspell
