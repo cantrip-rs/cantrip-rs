@@ -1,0 +1,50 @@
+# Felhide Spiritbinder is tapped and untapped by Twiddle: tapping makes nothing trigger, untapping does. The target is another creature.
+# {1}{R} is paid: the Grizzly Bears token is an enchantment creature, has haste and attacks, and is exiled at the next end step.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 10; maximum 15
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Black Lotus x2
+Felhide Spiritbinder
+Grizzly Bears
+Twiddle x2
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Felhide Spiritbinder.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Twiddle.Cast(Felhide Spiritbinder)
+Bot1.Modes(Tap)
+Bot1.Hand.Black Lotus.Cast
+? Stack = Black Lotus
+Bot1.Hand.Twiddle.Cast(Felhide Spiritbinder)
+Bot1.Modes(Untap)
+Bot1.PayCost
+Bot1.Hand.Ornithopter.Cast
+? Bot1.Mana =
+? Bot1.Battlefield.Grizzly Bears#2.Types = Creature; Enchantment
+? Bot1.Battlefield.Grizzly Bears#2.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears#2.Token = true
+[T1 Bot1.Attackers]
+Bot1.Attack(Grizzly Bears#2 > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.ManaValue = 2
