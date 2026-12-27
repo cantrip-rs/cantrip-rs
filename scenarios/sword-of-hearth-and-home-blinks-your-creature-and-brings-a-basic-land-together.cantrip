@@ -1,0 +1,70 @@
+# Sword of Hearth and Home: the equipped Memnite (3/3, protection from green and white) hits, so the Steppe Lynx is exiled and a
+# Plains is searched for; both enter together, so the Lynx sees the land enter (CR 603.6a), and the library is shuffled (CR 701.23, 701.24). Bot2's
+# green and white creatures can't block it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sword of Hearth and Home
+Memnite
+Steppe Lynx
+Island
+Island
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Grizzly Bears
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sword of Hearth and Home.Cast
+Bot1.Battlefield.Sword of Hearth and Home.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFrom = Green; White
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steppe Lynx.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Savannah Lions > Memnite)
+[T5 Bot1.CombatDamage]
+Bot1.Target(Steppe Lynx)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Steppe Lynx.Power = 2
+Bot1.Battlefield.Memnite.Power = 3
+Exile =
+Bot1.Shuffles = 1

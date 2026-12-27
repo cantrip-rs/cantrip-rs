@@ -1,0 +1,63 @@
+# "Creature you own": Bot1's Ornithopter, which Bot2 controls with Control Magic, is a legal target and Bot2's own Memnite
+# is not (CR 108.3). It comes back under Bot1's control though Bot1 finds no land (CR 701.23b), and the library is shuffled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Sword of Hearth and Home
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sword of Hearth and Home.Cast
+Bot1.Battlefield.Sword of Hearth and Home.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Ornithopter)
+[T5 Bot1.DeclareAttackers]
+? Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter = (absent)
+Bot2.Graveyard = Control Magic; Black Lotus; Island
+Exile =
+Bot1.Shuffles = 1

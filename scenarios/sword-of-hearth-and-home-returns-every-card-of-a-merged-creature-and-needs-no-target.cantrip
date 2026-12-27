@@ -1,0 +1,73 @@
+# A creature with Cubwarden mutated onto it is exiled as two cards, and the effect puts both onto the battlefield with the
+# land (CR 731.3c). On the next hit no creature is chosen ("up to one"), and a land is still found.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Sword of Hearth and Home
+Memnite
+Ornithopter
+Cubwarden
+Island
+Plains
+Mox Emerald
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sword of Hearth and Home.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cubwarden.Cast(Ornithopter; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sword of Hearth and Home.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Cubwarden)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Plains)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Cubwarden.Power = 3
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Plains.Tapped = false
+? Exile =
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swamp)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Swamp.Tapped = false
+Exile =
+Bot1.Shuffles = 2
