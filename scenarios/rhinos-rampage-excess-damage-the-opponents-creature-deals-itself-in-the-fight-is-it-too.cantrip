@@ -1,0 +1,56 @@
+# Rhino's Rampage: Bot1's Memnite (2/2 with the +1/+0) fights Bot2's Savannah Lions (2/1). Bot2's Harm's Way has the Memnite's
+# 2 damage dealt to Bot1, and Bot1's has the Lions' own 2 dealt to the Lions (CR 614.9): one more than lethal. That is excess
+# damage dealt to the creature an opponent controls this way (CR 120.10), whichever of them dealt it, so Bot1 destroys Bot2's
+# Mox Pearl.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Memnite
+Rhino's Rampage
+Harm's Way
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Memnite
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rhino's Rampage.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Harm's Way.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Battlefield = Plains

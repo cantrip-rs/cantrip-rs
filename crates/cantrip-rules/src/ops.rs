@@ -6082,16 +6082,35 @@ fn mill_counted(cx: &mut Cx, counts: &[(PlayerId, u32)]) -> Vec<ObjectId> {
 /// Deals damage (CR 120): marked on a creature, removed as loyalty from a planeswalker, lost as life by a player.
 /// Protection prevents damage from sources of its colors (CR 702.16e).
 pub fn damage(cx: &mut Cx, source: ObjectId, target: Target, amount: u32, combat: bool) -> u32 {
-    cx.instruction(|cx| damage_result_event(cx, source, target, amount, combat), |_| true).amount
+    cx.instruction(|cx| damage_batch(cx, &[(source, target, amount)], combat).0.remove(0).amount, |_| true)
 }
 
-/// Damage's final recipient and actual excess (CR 120.10), not the amount proposed before prevention or redirection.
-pub fn damage_result(cx: &mut Cx, source: ObjectId, target: Target, amount: u32, combat: bool) -> Option<DamageResult> {
-    cx.instruction(|cx| damage_result_event(cx, source, target, amount, combat), |_| true).result
+/// Damage's final recipients and actual excess (CR 120.10), not the amount proposed before prevention or redirection.
+pub fn damage_result(cx: &mut Cx, source: ObjectId, target: Target, amount: u32, combat: bool) -> DamageResult {
+    damage_together_result(cx, &[(source, target, amount)], combat)
 }
 
-fn damage_result_event(cx: &mut Cx, source: ObjectId, target: Target, amount: u32, combat: bool) -> DamageOutcome {
-    damage_batch(cx, &[(source, target, amount)], combat).0.remove(0)
+/// `damage_together`, telling what each recipient was dealt by all of `hits`, each recipient once. What a replacement effect added
+/// from another source (Eye for an Eye) is not theirs, but was dealt at the same time, so it counts toward lethal damage first
+/// (CR 120.4a): their part of the recipient's excess is at most what they dealt it.
+fn damage_together_result(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: bool) -> DamageResult {
+    cx.instruction(|cx| {
+        let (outcomes, events, _) = damage_batch(cx, hits, combat);
+        let mut dealt: Vec<DamageTo> = Vec::new();
+        for (at, amount) in outcomes.into_iter().flat_map(|o| o.parts) {
+            let Event::Damage { target, recipient_excess, kind, .. } = events[at] else { unreachable!("the original assignment's damage") };
+            let to = match dealt.iter().position(|to| to.target == target) {
+                Some(i) => &mut dealt[i],
+                None => {
+                    dealt.push(DamageTo { target, amount: 0, excess: 0, creature: kind.dealt_to_creature() });
+                    dealt.last_mut().expect("just pushed")
+                }
+            };
+            to.amount += amount;
+            to.excess = recipient_excess.min(to.amount);
+        }
+        DamageResult { dealt }
+    }, |_| true)
 }
 
 /// Deals damage to several recipients at once (CR 120.2, 603.2c): announced as one batch, as combat damage is. How much
@@ -6108,7 +6127,8 @@ fn damage_together_event(cx: &mut Cx, hits: &[(ObjectId, Target, u32)]) -> Vec<u
 /// any damage into results (CR 120.4b-d). Combat and spells share this procedure.
 /// Each original assignment retains its own return value; added components are
 /// announced in the same batch, with their own source and damage characteristics.
-pub(crate) struct DamageOutcome { pub amount: u32, pub result: Option<DamageResult> }
+/// `parts`: the events that dealt an assignment's damage, by index, and how much of each is its own.
+pub(crate) struct DamageOutcome { pub amount: u32, pub parts: Vec<(usize, u32)> }
 
 pub(crate) fn damage_batch(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: bool) -> (Vec<DamageOutcome>, Vec<Event>, DamageBatch) {
     // CR 120.8: zero damage is not an event, and none can be dealt to an object that is not a battle, a creature or a
@@ -6119,13 +6139,13 @@ pub(crate) fn damage_batch(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat
         let dealing: Vec<bool> = hits.iter().map(|hit| deals(cx, hit)).collect();
         let nonzero: Vec<_> = hits.iter().zip(&dealing).filter(|&(_, &deals)| deals).map(|(&hit, _)| hit).collect();
         if nonzero.is_empty() {
-            return (hits.iter().map(|_| DamageOutcome { amount: 0, result: None }).collect(), Vec::new(), DamageBatch::default());
+            return (hits.iter().map(|_| DamageOutcome { amount: 0, parts: Vec::new() }).collect(), Vec::new(), DamageBatch::default());
         }
         let (results, events, batch) = damage_batch_nonzero(cx, &nonzero, combat);
         let mut results = results.into_iter();
         let restored = dealing.iter().map(|&deals| {
             if deals { results.next().expect("each damage assignment dealt has a result") }
-            else { DamageOutcome { amount: 0, result: None } }
+            else { DamageOutcome { amount: 0, parts: Vec::new() } }
         }).collect();
         return (restored, events, batch);
     }
@@ -6158,15 +6178,7 @@ fn damage_batch_nonzero(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: b
         }
         (slots, events, batch)
     }));
-    let results = slots.into_iter().map(|slots| {
-        let mut outcome = DamageOutcome { amount: 0, result: None };
-        for (at, attributed) in slots {
-            let Event::Damage { target, recipient_excess, .. } = events[at] else { unreachable!("the original assignment's damage") };
-            outcome.amount += attributed;
-            outcome.result.get_or_insert(DamageResult { target, amount: attributed, excess: recipient_excess });
-        }
-        outcome
-    }).collect();
+    let results = slots.into_iter().map(|parts| DamageOutcome { amount: parts.iter().map(|&(_, amount)| amount).sum(), parts }).collect();
     (results, events, batch)
 }
 
@@ -8028,24 +8040,23 @@ pub fn unsuspect(cx: &mut Cx, id: ObjectId) {
 /// not combat damage, CR 701.14d). A creature that fights itself deals damage to itself equal to twice its power (CR
 /// 701.14c). Nothing happens unless both are creatures on the battlefield (CR 701.14b). That each of them fought is told first
 /// (`Event::Fought`), while both are still there.
-pub fn fight(cx: &mut Cx, first: ObjectId, second: ObjectId) {
+pub fn fight(cx: &mut Cx, first: ObjectId, second: ObjectId) -> DamageResult {
     let fights = |cx: &Cx, id: ObjectId| {
         live(cx.s(), id)
             && cx.s().obj(id).zone.is(ZoneKind::Battlefield)
             && layers::chars(cx.cards(), cx.s(), &cx.g.log, id).is(CardType::Creature)
     };
     if !fights(cx, first) || !fights(cx, second) {
-        return;
+        return DamageResult::default();
     }
     let power = |cx: &Cx, id: ObjectId| layers::chars(cx.cards(), cx.s(), &cx.g.log, id).power.unwrap_or(0).max(0) as u32;
     let (a, b) = (power(cx, first), power(cx, second));
     if first == second {
         cx.emit(Event::Fought { creature: first, other: first });
-        damage(cx, first, Target::Object(first), a.saturating_mul(2), false);
-        return;
+        return damage_result(cx, first, Target::Object(first), a.saturating_mul(2), false);
     }
     cx.emit_batch(&[Event::Fought { creature: first, other: second }, Event::Fought { creature: second, other: first }], None);
-    damage_together(cx, &[(first, Target::Object(second), a), (second, Target::Object(first), b)]);
+    damage_together_result(cx, &[(first, Target::Object(second), a), (second, Target::Object(first), b)], false)
 }
 
 /// Creates tokens attacking, tapped when `tapped` (CR 508.4): they enter together attacking `defender` without

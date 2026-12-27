@@ -1,0 +1,45 @@
+# Razor Rings deals 4 damage to Bot2's attacking Savannah Lions (2/1); Harm's Way has 2 of it dealt to Bot2's Memnite (1/1)
+# instead (CR 614.9). Each is dealt one more than lethal: the excess damage dealt this way is 2 (CR 120.10), so Bot1 ends on
+# 22.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Razor Rings
+Island x14
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Memnite
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Razor Rings.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Harm's Way.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Stack.Razor Rings)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Battlefield = Mox Pearl; Plains

@@ -9,11 +9,9 @@ use cantrip_oracle as oracle;
 /// it (prevented, or dealt elsewhere instead) there is no excess and no token. X is zero for a copy (CR 107.3), so nothing happens.
 fn damage_then_goblins_equal_to_excess(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let target = item.target(0);
-    let Some(result) = g.damage_result(item.object, target, item.x as u32) else { return Ok(()) };
+    let excess = g.damage_result(item.object, target, item.x as u32).excess_to(target);
     g.end_sentence();
-    if result.target == target {
-        tokens::create(g, item.controller, &tokens::GOBLIN, result.excess)?;
-    }
+    tokens::create(g, item.controller, &tokens::GOBLIN, excess)?;
     Ok(())
 }
 

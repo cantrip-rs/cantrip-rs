@@ -1625,12 +1625,11 @@ pub trait Game: Query {
     /// was prevented or the target is gone. Original damage split among recipients
     /// by a redirection is totalled; damage introduced by an additional component is not, even if its source is the same.
     fn damage(&mut self, source: ObjectId, target: Target, amount: u32) -> u32;
-    /// Deals damage as `damage` does, returning its actual recipient, amount and excess (CR 120.10), or none if no
-    /// damage was dealt. Violent Echoes reads the excess after dealing damage; damage triggers such as Toralf's and
-    /// Aegar's can read the same rules information from `Event::Damage::recipient_excess`.
-    /// If replacement splits the original damage, this reports its first actual
-    /// component; `damage` totals the original components and history records each.
-    fn damage_result(&mut self, source: ObjectId, target: Target, amount: u32) -> Option<DamageResult>;
+    /// Deals damage as `damage` does, returning what each recipient was really dealt and its excess (CR 120.10): the one place
+    /// "excess damage dealt this way" is read from, where a redirection of a part leaves several recipients (CR 614.9). Damage a
+    /// replacement effect adds from another source is not dealt this way. A trigger about a permanent being dealt excess
+    /// damage reads `Event::Damage::recipient_excess`.
+    fn damage_result(&mut self, source: ObjectId, target: Target, amount: u32) -> DamageResult;
     /// Deals damage to several recipients at once (CR 120.2, 603.2c): "N damage to each creature and each opponent" is one
     /// event, so "whenever this deals damage" triggers once. Each entry is a source, a recipient and an amount; an effect
     /// that heals the damage already marked does not heal what the event itself dealt. How much each was dealt, in order.
@@ -2555,8 +2554,8 @@ pub trait Game: Query {
     fn the_ring_tempts(&mut self, player: PlayerId, bearer: Option<ObjectId>);
     /// Two creatures fight (CR 701.14a): each deals damage equal to its power to the other, at once; one that fights
     /// itself deals twice its power to itself (CR 701.14c). Nothing happens unless both are creatures on the battlefield
-    /// (CR 701.14b).
-    fn fight(&mut self, first: ObjectId, second: ObjectId);
+    /// (CR 701.14b). The damage both dealt, as `damage_result` tells it: "excess damage dealt this way" is of both sources.
+    fn fight(&mut self, first: ObjectId, second: ObjectId) -> DamageResult;
     /// Creates tokens that enter attacking `defender` (CR 508.4), tapped when `tapped` ("tapped and attacking"; otherwise they enter untapped): attacking, but never declared as
     /// attackers, so nothing that watches attackers being declared sees them. They are put onto the battlefield
     /// together, as one instruction. Outside combat they are just tokens, tapped or not as `tapped` says.

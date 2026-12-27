@@ -33,6 +33,20 @@ static REDIRECTOR: CardDef = CardDef {
     replacements: &[replacement(ReplacementKind::Damage, to_another, redirect, "redirect to this")],
     ..BEAR
 };
+/// Harm's Way's shape: 2 of the damage is dealt to a planeswalker instead.
+fn all_but_two(_: &dyn Query, _: &Asker, p: &mut Proposal) {
+    if let Proposal::Damage(d) = p {
+        d.amount -= 2;
+    }
+}
+fn two_to_this(_: &dyn Query, a: &Asker, _: &DamageEvent, _: &DamageEvent) -> Vec<DamageComponent> {
+    vec![DamageComponent::Redirected { target: Target::Object(a.source), amount: 2 }]
+}
+static PART_TAKER: CardDef = CardDef {
+    name: "Excess Part Taker",
+    replacements: &[replacement(ReplacementKind::Damage, to_another, all_but_two, "two of it to this").with_damage(two_to_this)],
+    ..WALKER
+};
 fn to_self_proposed(_: &dyn Query, a: &Asker, p: &Proposal) -> bool {
     matches!(p, Proposal::Damage(d) if d.target == Target::Object(a.source))
 }
@@ -98,6 +112,7 @@ fn game(defs: &[&'static CardDef]) -> (Game, Vec<ObjectId>) {
         &SHIELDED,
         &IMMUNE,
         &REDIRECTOR,
+        &PART_TAKER,
         &DOUBLER,
         &ASCENDANT,
         &REDIRECTING_ASCENDANT,
@@ -129,8 +144,11 @@ fn cx(g: &mut Game) -> Cx<'_> {
         producing: None, reached: None,
     }
 }
-fn hit(g: &mut Game, source: ObjectId, target: ObjectId, amount: u32) -> Option<DamageResult> {
+fn hit(g: &mut Game, source: ObjectId, target: ObjectId, amount: u32) -> DamageResult {
     cantrip_api::Game::damage_result(&mut cx(g), source, Target::Object(target), amount)
+}
+fn to(target: Target, amount: u32, excess: u32) -> DamageTo {
+    DamageTo { target, amount, excess, creature: matches!(target, Target::Object(_)) }
 }
 fn recorded(g: &Game) -> Vec<(Target, u32, u32)> {
     g.log
@@ -146,7 +164,7 @@ fn excess_damage_uses_toughness_and_preexisting_marks_and_exact_lethal() {
     for (marks, amount, excess) in [(0, 4, 0), (0, 6, 2), (2, 6, 4), (4, 1, 1)] {
         let (mut g, ids) = game(&[&BEAR, &BEAR]);
         g.state.update_obj(ids[1], |o| o.damage = marks);
-        assert_eq!(hit(&mut g, ids[0], ids[1], amount), Some(DamageResult { target: Target::Object(ids[1]), amount, excess }));
+        assert_eq!(hit(&mut g, ids[0], ids[1], amount), DamageResult { dealt: vec![to(Target::Object(ids[1]), amount, excess)] });
         assert_eq!(recorded(&g), [(Target::Object(ids[1]), amount, excess)]);
     }
 }
@@ -156,42 +174,56 @@ fn excess_damage_uses_loyalty_defense_and_greatest_of_multiple_types() {
         let (mut g, ids) = game(&[&BEAR, def]);
         crate::counters::put(&mut cx(&mut g), ids[1], CounterKind::Loyalty, loyalty, YOU, crate::counters::How::Effect);
         crate::counters::put(&mut cx(&mut g), ids[1], CounterKind::Defense, defense, YOU, crate::counters::How::Effect);
-        assert_eq!(hit(&mut g, ids[0], ids[1], 6).unwrap().excess, excess);
+        assert_eq!(hit(&mut g, ids[0], ids[1], 6).excess(), excess);
     }
 }
 #[test]
 fn excess_damage_is_based_on_actual_prevented_and_replaced_amounts() {
     let (mut g, ids) = game(&[&BEAR, &SHIELDED]);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 7), Some(DamageResult { target: Target::Object(ids[1]), amount: 5, excess: 1 }));
+    assert_eq!(hit(&mut g, ids[0], ids[1], 7), DamageResult { dealt: vec![to(Target::Object(ids[1]), 5, 1)] });
     let (mut g, ids) = game(&[&BEAR, &IMMUNE]);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 7), None);
+    assert_eq!(hit(&mut g, ids[0], ids[1], 7), DamageResult::default());
     assert!(recorded(&g).is_empty());
     let (mut g, ids) = game(&[&BEAR, &BEAR, &DOUBLER]);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 3), Some(DamageResult { target: Target::Object(ids[1]), amount: 6, excess: 2 }));
+    assert_eq!(hit(&mut g, ids[0], ids[1], 3), DamageResult { dealt: vec![to(Target::Object(ids[1]), 6, 2)] });
 }
 #[test]
 fn excess_damage_names_the_redirected_recipient_and_players_have_none() {
     let (mut g, ids) = game(&[&BEAR, &BEAR, &REDIRECTOR]);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 6), Some(DamageResult { target: Target::Object(ids[2]), amount: 6, excess: 2 }));
+    assert_eq!(hit(&mut g, ids[0], ids[1], 6), DamageResult { dealt: vec![to(Target::Object(ids[2]), 6, 2)] });
     assert_eq!(g.state.obj(ids[1]).damage, 0);
     let (mut g, ids) = game(&[&BEAR]);
     assert_eq!(
         cantrip_api::Game::damage_result(&mut cx(&mut g), ids[0], Target::Player(PlayerId(1)), 6),
-        Some(DamageResult { target: Target::Player(PlayerId(1)), amount: 6, excess: 0 })
+        DamageResult { dealt: vec![to(Target::Player(PlayerId(1)), 6, 0)] }
     );
+}
+/// A redirection of a part (CR 614.9) leaves two recipients, each with an excess of its own (CR 120.10): all of it, one's own or a
+/// creature's is what a card's words ask for.
+#[test]
+fn excess_damage_of_a_part_dealt_elsewhere_is_each_recipients_own() {
+    for (amount, on_bear) in [(7, 1), (6, 0)] {
+        let (mut g, ids) = game(&[&BEAR, &BEAR, &PART_TAKER]);
+        crate::counters::put(&mut cx(&mut g), ids[2], CounterKind::Loyalty, 1, YOU, crate::counters::How::Effect);
+        let result = hit(&mut g, ids[0], ids[1], amount);
+        assert_eq!(result.excess(), on_bear + 1);
+        assert_eq!(result.excess_to(Target::Object(ids[1])), on_bear);
+        assert_eq!(result.excess_to(Target::Object(ids[2])), 1);
+        assert_eq!(result.excess_to_a_creature(), on_bear > 0, "a planeswalker's excess is no creature's");
+    }
 }
 /// CR 120.4a: damage beyond 1 from a source with deathtouch is excess, noncombat damage as much as combat.
 #[test]
 fn excess_damage_noncombat_deathtouch_counts_one_as_lethal() {
     let (mut g, ids) = game(&[&TOUCH, &BEAR]);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 6).unwrap().excess, 5);
+    assert_eq!(hit(&mut g, ids[0], ids[1], 6).excess(), 5);
 }
 /// A creature already marked with lethal damage takes no further damage as lethal, deathtouch or not (CR 120.4a, 120.6).
 #[test]
 fn excess_damage_deathtouch_to_a_creature_already_marked_lethal_is_all_excess() {
     let (mut g, ids) = game(&[&TOUCH, &BEAR]);
     g.state.update_obj(ids[1], |o| o.damage = 4);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 6).unwrap().excess, 6);
+    assert_eq!(hit(&mut g, ids[0], ids[1], 6).excess(), 6);
 }
 #[test]
 fn excess_damage_sums_a_simultaneous_event_and_preserves_predamage_loyalty() {
@@ -214,18 +246,18 @@ fn excess_damage_uses_toughness_before_simultaneous_infect_counters() {
 #[test]
 fn excess_damage_zero_or_a_missing_recipient_deals_nothing() {
     let (mut g, ids) = game(&[&BEAR, &BEAR]);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 0), None);
+    assert_eq!(hit(&mut g, ids[0], ids[1], 0), DamageResult::default());
     g.state.zone_remove(Zone::BATTLEFIELD, ids[1]);
     g.state.update_obj(ids[1], |o| o.zone = Zone::graveyard(YOU));
     g.state.zone_push(Zone::graveyard(YOU), ids[1]);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 6), None);
+    assert_eq!(hit(&mut g, ids[0], ids[1], 6), DamageResult::default());
 }
 
 /// CR 702.2c's one-damage lethal exception is for combat damage assigned.
 #[test]
 fn excess_damage_combat_deathtouch_counts_one_as_lethal() {
     let (mut g, ids) = game(&[&TOUCH, &BEAR]);
-    assert_eq!(ops::damage_result(&mut cx(&mut g), ids[0], Target::Object(ids[1]), 6, true).unwrap().excess, 5);
+    assert_eq!(ops::damage_result(&mut cx(&mut g), ids[0], Target::Object(ids[1]), 6, true).excess(), 5);
 }
 
 /// Damage to an earlier recipient must not lower the pre-event toughness used by a later one (CR 120.10).
@@ -262,7 +294,7 @@ fn excess_damage_combat_snapshots_recipients_before_any_assignment() {
 fn excess_damage_heals_the_marks_its_replacement_heals() {
     let (mut g, ids) = game(&[&BEAR, &HEALER]);
     g.state.update_obj(ids[1], |o| o.damage = 2);
-    assert_eq!(hit(&mut g, ids[0], ids[1], 6).unwrap().excess, 2);
+    assert_eq!(hit(&mut g, ids[0], ids[1], 6).excess(), 2);
     assert_eq!(g.state.obj(ids[1]).damage, 6);
 }
 

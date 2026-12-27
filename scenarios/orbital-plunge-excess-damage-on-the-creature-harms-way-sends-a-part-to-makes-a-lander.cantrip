@@ -1,0 +1,49 @@
+# Orbital Plunge deals 6 damage to Bot2's Yoked Ox (0/4); Harm's Way has 2 of it dealt to Bot2's Memnite (1/1) instead (CR
+# 614.9). The Ox is dealt 4, exactly lethal, and the Memnite 2, one of it excess: "if excess damage was dealt this way" asks
+# about all the damage dealt (CR 120.10), so Bot1 creates a Lander token.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Orbital Plunge
+Island x21
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Yoked Ox
+Memnite
+Harm's Way
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Orbital Plunge.Cast(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Harm's Way.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Stack.Orbital Plunge)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Plains
+Bot1.Battlefield.Lander Token.Subtypes = Lander

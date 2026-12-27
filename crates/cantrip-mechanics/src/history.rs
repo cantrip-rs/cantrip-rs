@@ -1112,26 +1112,6 @@ pub fn permanents_dealt_damage_by(history: History, source: ObjectId, since: usi
     dealt
 }
 
-/// "The amount of excess damage dealt this way" (CR 120.10, 614.9): all the excess `source` dealt in the records from index
-/// `since` on (`history().head()` noted before the one instruction that deals the damage), on whatever permanents it really went to. A
-/// redirection of a part (Harm's Way) leaves two recipients, each with an excess of its own, and both count; `Game::damage_result` alone
-/// reports the first of them. Windswift Slice and Contest of Claws print it.
-pub fn excess_dealt_by(history: History, source: ObjectId, since: usize) -> u32 {
-    let mut recipients: Vec<Target> = Vec::new();
-    let mut total = 0;
-    for r in &history.all()[since..] {
-        // The excess is the recipient's, repeated on each of the event's records for it: counted once.
-        if let Event::Damage { source: s, target, recipient_excess, .. } = r.event
-            && s == source
-            && !recipients.contains(&target)
-        {
-            recipients.push(target);
-            total += recipient_excess;
-        }
-    }
-    total
-}
-
 /// The players `source` dealt damage to (CR 120.3) in the records from index `since` on (`history().head()` noted before the
 /// damage), each once, in the order dealt: read from the damage events, so damage that was prevented names none and a
 /// redirection (CR 614.9) names the player the damage was dealt to, not the one aimed at. Screaming Nemesis and Sonic Shrieker

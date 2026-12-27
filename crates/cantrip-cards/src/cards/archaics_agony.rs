@@ -10,11 +10,9 @@ use cantrip_oracle as oracle;
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let target = item.target(0);
     let x = sunburst::colors_spent(g, item.object) as u32;
-    if let Some(result) = g.damage_result(item.object, target, x)
-        && result.target == target
-        && result.excess > 0
-    {
-        library::exile_top_play_until_end_of_next_turn(g, item.controller, result.excess as usize);
+    let excess = g.damage_result(item.object, target, x).excess_to(target);
+    if excess > 0 {
+        library::exile_top_play_until_end_of_next_turn(g, item.controller, excess as usize);
     }
     Ok(())
 }

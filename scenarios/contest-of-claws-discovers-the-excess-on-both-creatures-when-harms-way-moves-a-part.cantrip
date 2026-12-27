@@ -1,0 +1,59 @@
+# Contest of Claws has Alpine Grizzly deal 4 damage to Bot2's Savannah Lions (2/1); Harm's Way has 2 of it dealt to Bot2's
+# Memnite (1/1) instead (CR 614.9). Each is dealt one more than lethal, so the excess damage is 2 (CR 120.10) and Bot1
+# discovers 2: past Hill Giant, Grizzly Bears (mana value 2) is cast for free.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Alpine Grizzly
+Contest of Claws
+Island x3
+Hill Giant
+Grizzly Bears
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Memnite
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Contest of Claws.Cast
+Bot1.Target(Bot1.Battlefield.Alpine Grizzly)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Harm's Way.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot1.Battlefield.Alpine Grizzly)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Plains
+Bot1.Battlefield.Grizzly Bears.Power = 2

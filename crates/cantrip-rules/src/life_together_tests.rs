@@ -749,7 +749,7 @@ fn single_damage_keeps_loss_and_lifelink_separate_even_at_unchanged_life() {
     let pridemate = put(&mut g, &PRIDEMATE, FIRST);
     let source = put(&mut g, &LIFELINKER, FIRST);
     assert_eq!(cantrip_api::Game::damage_result(&mut cx(&mut g), source, Target::Player(FIRST), 1),
-        Some(DamageResult { target: Target::Player(FIRST), amount: 1, excess: 0 }));
+        DamageResult { dealt: vec![DamageTo { target: Target::Player(FIRST), amount: 1, excess: 0, creature: false }] });
     assert_eq!(life(&g), vec![20; 4]);
     assert_eq!(changes(&g), vec![(FIRST, -1), (FIRST, 1)], "do not net a loss against a gain");
     assert_eq!(trigger_count(&g, watcher, 0), 1);

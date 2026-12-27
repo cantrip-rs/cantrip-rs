@@ -1,0 +1,62 @@
+# Vikya, trained to 3/5, deals 3 damage to Bot2; Harm's Way has 2 of it dealt to Bot2's Memnite (1/1) instead (CR 614.9). Bot2
+# is dealt 1, and a player has no excess damage, but the Memnite is dealt one more than lethal: excess damage was dealt to a
+# creature this way (CR 120.10), so Bot1 draws a card.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Mox Sapphire
+Sol Ring
+Vikya, Scorching Stalwart
+Hill Giant
+Swamp
+Mountain
+Forest
+Island x14
+
+[Bot2 Deck]
+Plains
+Memnite
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Vikya, Scorching Stalwart.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Vikya, Scorching Stalwart; Hill Giant)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Vikya, Scorching Stalwart)
+[T5 Bot1.Main2]
+? Bot2.Life = 11
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Vikya, Scorching Stalwart.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Harm's Way.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot1.Battlefield.Vikya, Scorching Stalwart)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot2.Graveyard = Memnite; Harm's Way
+Bot1.Hand = Forest

@@ -1367,7 +1367,7 @@ fn recombined_original_fragments_form_one_precise_damage_result() {
     let source = put(&mut g, &SOURCE, YOU);
     put(&mut g, &SAME_TARGET_REDIRECT, YOU);
     let mut cx = cx(&mut g, source);
-    assert_eq!(cx.damage_result(source, Target::Player(YOU), 5), Some(DamageResult { target: Target::Player(YOU), amount: 5, excess: 0 }));
+    assert_eq!(cx.damage_result(source, Target::Player(YOU), 5), DamageResult { dealt: vec![DamageTo { target: Target::Player(YOU), amount: 5, excess: 0, creature: false }] });
     assert_eq!(cx.state().player(YOU).life, 15);
     assert_eq!(cx.g.log.iter().filter(|r| matches!(r.event, Event::Damage { amount: 5, .. })).count(), 1);
 }
@@ -2167,7 +2167,7 @@ fn all_zero_damage_has_no_result_event_or_replacement_question() {
     let (outcomes, events, batch) = crate::ops::damage_batch(&mut cx,
         &[(source, Target::Player(THEM), 0), (source, Target::Object(bear), 0)], false);
     assert_eq!(outcomes.iter().map(|o| o.amount).collect::<Vec<_>>(), [0, 0]);
-    assert!(outcomes.iter().all(|o| o.result.is_none()));
+    assert!(outcomes.iter().all(|o| o.parts.is_empty()));
     assert!(events.is_empty());
     assert_eq!(batch.snapshot_count(), 0);
     assert!(cx.g.pending().is_none());

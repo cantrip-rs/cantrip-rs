@@ -1,0 +1,71 @@
+# Windswift Slice has Craw Wurm deal 6 damage to Bot2's Savannah Lions (2/1). Bot2's Harm's Way has 2 of it dealt to Bot2
+# instead, so Bot2's Eye for an Eye deals 2 to Bot1, which Bot1's Harm's Way has dealt to the Lions at the same time. All of
+# the Wurm's 4 are in excess, Eye for an Eye's 2 being lethal already (CR 120.4a), but Eye for an Eye's damage isn't dealt by
+# Windswift Slice: four Elf Warriors.
+
+[Bot1 Deck]
+Windswift Slice
+Black Lotus x2
+Craw Wurm
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Harm's Way
+Forest x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Eye for an Eye
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Craw Wurm.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Windswift Slice.Cast
+Bot1.Target(Bot1.Battlefield.Craw Wurm)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Eye for an Eye.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot1.Battlefield.Craw Wurm)
+Bot1.Pass
+Bot2.Hand.Harm's Way.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot1.Battlefield.Craw Wurm)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Eye for an Eye)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Plains
+Bot1.Battlefield = Craw Wurm; Elf Warrior Token; Elf Warrior Token; Elf Warrior Token; Elf Warrior Token; Forest; Mox Emerald; Mox Pearl; Mox Ruby

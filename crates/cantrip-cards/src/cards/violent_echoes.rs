@@ -7,10 +7,9 @@ use cantrip_oracle as oracle;
 /// replacement and prevention (CR 120.10). Empower Jace uses the shared keyword action (CR 701.71a).
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let target = item.target(0);
-    if let Some(result) = g.damage_result(item.object, target, 6)
-        && result.target == target && result.excess > 0
-    {
-        empower::jace(g, item.controller, item.object, result.excess as i32)?;
+    let excess = g.damage_result(item.object, target, 6).excess_to(target);
+    if excess > 0 {
+        empower::jace(g, item.controller, item.object, excess as i32)?;
     }
     Ok(())
 }

@@ -8,11 +8,9 @@ use cantrip_oracle as oracle;
 /// not resolve (CR 608.2b); with no damage dealt to it there is no excess and no token. X is the value announced as it was cast (CR 107.3a).
 fn damage_then_tapped_treasures_equal_to_excess(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let target = item.target(0);
-    let Some(result) = g.damage_result(item.object, target, item.x as u32) else { return Ok(()) };
+    let excess = g.damage_result(item.object, target, item.x as u32).excess_to(target);
     g.end_sentence();
-    if result.target == target {
-        tokens::create_by_rule(g, item.controller, &tokens::TREASURE, result.excess, true)?;
-    }
+    tokens::create_by_rule(g, item.controller, &tokens::TREASURE, excess, true)?;
     Ok(())
 }
 

@@ -4,12 +4,11 @@ use cantrip_oracle as oracle;
 
 /// "Vikya, Scorching Stalwart deals damage equal to its power to any target. If excess damage was dealt to a creature this way,
 /// draw a card." Its power as the ability resolves, or as it last existed if it has left (CR 608.2h). The excess (CR 120.10)
-/// counts where the damage really went after any redirection, and only on a creature: a planeswalker's or a battle's draws nothing.
+/// counts wherever the damage really went after any redirection, of a part too, and only on a creature: a planeswalker's or a
+/// battle's draws nothing.
 fn burn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let power = g.chars(item.object).power.unwrap_or(0).max(0) as u32;
-    if let Some(DamageResult { target: Target::Object(hurt), excess: 1.., .. }) = g.damage_result(item.object, item.target(0), power)
-        && g.chars(hurt).is(CardType::Creature)
-    {
+    if g.damage_result(item.object, item.target(0), power).excess_to_a_creature() {
         g.end_sentence();
         effects::draw(g, item, 1)?;
     }

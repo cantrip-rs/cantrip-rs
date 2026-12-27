@@ -66,14 +66,42 @@ impl DamageKind {
     }
 }
 
-/// A single source's damage after replacement and prevention (CR 120.3, 120.10).
-/// `target` is the actual recipient, including redirection; `excess` is damage actually dealt above lethal damage,
-/// or the recipient's loyalty or defense before the damage. Players have no excess damage.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// The damage one instruction dealt - its "damage dealt this way" - after replacement and prevention (CR 120.4b, 120.10): what
+/// each recipient was really dealt, each once, a redirection of a part (CR 614.9: Harm's Way) making more than one. Empty when no
+/// damage was dealt. What a card counts of the excess is what its words name: all of it (`excess`), one permanent's (`excess_to`)
+/// or any creature's (`excess_to_a_creature`).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct DamageResult {
+    pub dealt: Vec<DamageTo>,
+}
+
+/// What one instruction dealt to one recipient ([`DamageResult`]). `excess` is how much of `amount` was above lethal damage, or above
+/// the recipient's loyalty or defense before the damage, what other sources dealt it at the same time counted first (CR 120.4a,
+/// 120.10). Players have no excess damage. `creature`: it was a creature as it was dealt the damage.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct DamageTo {
     pub target: Target,
     pub amount: u32,
     pub excess: u32,
+    pub creature: bool,
+}
+
+impl DamageResult {
+    /// "The excess damage dealt this way" (CR 120.10): all of it, on whatever permanents the damage was really dealt to.
+    pub fn excess(&self) -> u32 {
+        self.dealt.iter().map(|to| to.excess).sum()
+    }
+
+    /// "The excess damage dealt to that creature this way", "to that permanent": `permanent`'s alone, none if the damage was dealt
+    /// to something else instead.
+    pub fn excess_to(&self, permanent: Target) -> u32 {
+        self.dealt.iter().find(|to| to.target == permanent).map_or(0, |to| to.excess)
+    }
+
+    /// "If excess damage was dealt to a creature this way": to any permanent that was a creature as it was dealt the damage.
+    pub fn excess_to_a_creature(&self) -> bool {
+        self.dealt.iter().any(|to| to.creature && to.excess > 0)
+    }
 }
 
 pub use cantrip_state::{CostOrigin, CostPart};

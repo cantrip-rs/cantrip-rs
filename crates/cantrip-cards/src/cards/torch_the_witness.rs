@@ -8,13 +8,10 @@ use cantrip_oracle as oracle;
 /// Clue when the creature is gone or the damage was prevented (CR 608.2b).
 fn torch(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let target = item.target(0);
-    if let Some(result) = g.damage_result(item.object, target, u32::from(item.x) * 2)
-        && result.target == target
-    {
-        g.end_sentence();
-        if result.excess > 0 {
-            tokens::investigate(g, item.controller)?;
-        }
+    let excess = g.damage_result(item.object, target, u32::from(item.x) * 2).excess_to(target);
+    g.end_sentence();
+    if excess > 0 {
+        tokens::investigate(g, item.controller)?;
     }
     Ok(())
 }

@@ -1,0 +1,53 @@
+# The Last Agni Kai: Grizzly Bears (2/2) fights Bot2's Savannah Lions (2/1), and Bot1's Harm's Way has the Lions' own 2 damage
+# dealt to the Lions instead (CR 614.9). Together they are dealt 4 damage, 3 more than lethal; the excess is the creature's,
+# not each source's (CR 120.10), so Bot1 adds {R}{R}{R}.
+
+[Bot1 Deck]
+Mox Emerald x2
+Grizzly Bears
+The Last Agni Kai
+Harm's Way
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Savannah Lions
+Memnite
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.The Last Agni Kai.Cast
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana = {R}{R}{R}
+Bot1.Battlefield.Grizzly Bears.Damage = 0
+Bot2.Battlefield = Memnite; Mox Pearl; Plains

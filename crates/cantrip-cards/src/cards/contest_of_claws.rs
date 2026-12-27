@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{discover, fight, history, targets};
+use cantrip_mechanics::{discover, fight, targets};
 use cantrip_oracle as oracle;
 
 /// "Target creature you control deals damage equal to its power to another target creature. If excess damage was dealt this way,
@@ -10,9 +10,8 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (Some(creature), Some(victim)) = (targets::object(g, item, 0), targets::object(g, item, 1)) else {
         return Ok(());
     };
-    let before = g.history().head() as usize;
-    fight::bite(g, creature, victim);
-    let excess = history::excess_dealt_by(g.history(), creature, before);
+    let power = fight::damage_equal_to_power(g, creature);
+    let excess = g.damage_result(creature, Target::Object(victim), power).excess();
     if excess > 0 {
         discover::discover(g, item.controller, excess)?;
     }

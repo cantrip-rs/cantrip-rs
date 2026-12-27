@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{fight, history, targets, tokens};
+use cantrip_mechanics::{fight, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Target creature you control deals damage equal to its power to target creature you don't control. Create a number of 1/1 green
@@ -8,9 +8,8 @@ use cantrip_oracle as oracle;
 /// already marked and deathtouch were applied, on whatever it was dealt to, both parts when some was redirected; with none there is no token.
 fn bite_then_elves_equal_to_excess(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (Some(creature), Some(victim)) = (targets::object(g, item, 0), targets::object(g, item, 1)) else { return Ok(()) };
-    let before = g.history().head() as usize;
-    fight::bite(g, creature, victim);
-    let excess = history::excess_dealt_by(g.history(), creature, before);
+    let power = fight::damage_equal_to_power(g, creature);
+    let excess = g.damage_result(creature, Target::Object(victim), power).excess();
     g.end_sentence();
     tokens::create(g, item.controller, &tokens::ELF_WARRIOR, excess)?;
     Ok(())

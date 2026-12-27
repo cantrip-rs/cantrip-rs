@@ -1420,7 +1420,7 @@ already applied to its parent (CR 614.5), and a newly
 introduced source can be chosen for a remaining limited prevention shield (CR 615.7). Original sibling components
 and additions finish replacement/prevention before any have results; source/controller characteristics and
 life-dependent infect are read before those simultaneous results. `damage` and `damage_together` total the original
-fragments, excluding additions; the existing singular `damage_result` returns the first actual original component.
+fragments, excluding additions; `damage_result` tells what each recipient was dealt of them.
 Eye's added damage is noncombat: CR120.2a defines the creature's assigned combat damage, while Eye is the
 spell source specified by its effect (CR120.2b; its2009-02-01 source ruling). Sharing the modified event does not
 change that source or classification. All components are recorded and announced together. Prevention's additional effects (`PreventionThen`) still happen
@@ -1907,8 +1907,11 @@ effects applied so far have left it, so it outlives its source and holds whateve
 
 ### Excess damage
 
-`Game::damage_result` returns damage's actual recipient, amount and excess after replacement and prevention
-(CR 120.10). `damage` retains its amount-only result. `ops::DamageBatch` keeps each recipient's pre-damage
+`Game::damage_result` returns what an instruction's damage really dealt each recipient, its amount and excess, after replacement
+and prevention (CR 120.10): a redirection of a part (CR 614.9) leaves several, and a card reads all the excess, one permanent's
+or a creature's, as its words say (`DamageResult::excess`, `excess_to`, `excess_to_a_creature`). `Game::fight` returns the same of
+both creatures' damage. Damage added from another source (Eye for an Eye) is not the instruction's, but counts toward lethal
+damage first (CR 120.4a). `damage` retains its amount-only result. `ops::DamageBatch` keeps each recipient's pre-damage
 creature toughness and marked damage, loyalty and defense alongside its existing marked-damage accounting.
 Excess uses the greatest amount among its creature, planeswalker and battle types; damage beyond 1 dealt to a creature by a
 source with deathtouch, combat or noncombat, is excess (CR 120.4a). The batch finishes this calculation over all its sources before damage triggers are collected,
