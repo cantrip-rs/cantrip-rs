@@ -1,0 +1,8 @@
+{
+  "name": "Deadeye Plunderers",
+  "manaCost": "{3}{U}{B}",
+  "type": "Creature — Human Pirate",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature gets +1/+1 for each artifact you control.\n{2}{U}{B}: Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
