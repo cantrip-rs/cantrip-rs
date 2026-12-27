@@ -1,0 +1,62 @@
+# Infantry Shield: "Equipped creature has menace and mobilize X, where X is its power. Equip {2}" (CR 702.181a, 608.2h). The
+# equipped Bears attacks and Giant Growth in response makes it 5 power: five Warriors, tapped and attacking, sacrificed at the
+# end step. A lone Memnite can't block the menacing Bears.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Black Lotus
+Black Lotus
+Grizzly Bears
+Infantry Shield
+Giant Growth
+Island x16
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Infantry Shield.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Infantry Shield.Activate(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Menace
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+! Bot2.Block(Memnite > Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot2.Life = 10
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Infantry Shield; Mox Emerald; Mox Pearl; Mox Ruby
