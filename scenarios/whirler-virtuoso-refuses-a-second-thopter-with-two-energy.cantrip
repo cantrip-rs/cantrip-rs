@@ -1,0 +1,55 @@
+# Whirler Virtuoso: "Pay {E}{E}{E}: Create a 1/1 colorless Thopter artifact creature token with flying." (CR 111.1, 602.2). One
+# activation on turn 7 spends the three counters. On turn 9 Galvanic Discharge gives three and Bot1 pays one: with two counters, one
+# short, the second activation is refused and the battlefield holds the Virtuoso, three lands, one Thopter and the Mox.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Galvanic Discharge
+Whirler Virtuoso
+Mountain
+Island x4
+Mountain x6
+Island x6
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Whirler Virtuoso.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Whirler Virtuoso.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(1)
+? Bot1.Energy = 2
+! Bot1.Battlefield.Whirler Virtuoso.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 2
+? Bot1.Battlefield.Count = 6
+
+[Expect]
+Turn = 9
+Bot1.Energy = 2
+Bot1.Battlefield.Count = 6
