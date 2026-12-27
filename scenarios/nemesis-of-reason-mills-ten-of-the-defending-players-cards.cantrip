@@ -1,0 +1,37 @@
+# Nemesis of Reason, three players: attacking Bot2 mills ten of Bot2's cards and none of Bot3's (CR 508.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Nemesis of Reason
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nemesis of Reason.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Nemesis of Reason > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 12
+Bot3.Library.Count = 22
+Bot1.Graveyard = Black Lotus

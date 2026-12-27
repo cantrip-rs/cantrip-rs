@@ -1,0 +1,8 @@
+{
+  "name": "Nemesis of Reason",
+  "manaCost": "{3}{U}{B}",
+  "type": "Creature — Leviathan Horror",
+  "power": 3,
+  "toughness": 7,
+  "oracleText": "Whenever this creature attacks, defending player mills ten cards."
+}

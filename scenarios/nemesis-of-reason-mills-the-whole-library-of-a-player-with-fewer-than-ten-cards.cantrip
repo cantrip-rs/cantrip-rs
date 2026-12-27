@@ -1,0 +1,34 @@
+# Nemesis of Reason: a defending player with fewer than ten cards mills them all (the 2009 ruling, CR 701.17b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Nemesis of Reason
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nemesis of Reason.Cast
+[T3 Bot1.Main1]
+? Bot2.Library.Count = 4
+Bot1.Attack(Nemesis of Reason > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 0
+Bot2.Graveyard.Count = 5
