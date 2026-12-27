@@ -1,0 +1,51 @@
+# Artificial Evolution changes Goblin to Bear in Goblin Taskmaster's text (CR 612.2). Its ability then refuses Bot2's Raging
+# Goblin and gives Bot2's Grizzly Bears, a Bear, +1/+0.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Taskmaster
+Mountain
+Mox Ruby
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Taskmaster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Goblin Taskmaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Bear)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Goblin Taskmaster.Activate(Target: Bot2.Battlefield.Raging Goblin)
+Bot1.Battlefield.Goblin Taskmaster.Activate(Target: Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 3
+Bot2.Battlefield.Raging Goblin.Power = 1
