@@ -1,0 +1,48 @@
+# Writhing Chrysalis costs {2}{R}{G}: refused with {W}{W}{W}{R}, and {W} is left over. Two Spawns are created before it
+# resolves, so sacrificing one then adds no counter; each Eldrazi sacrificed once it is on the battlefield puts a +1/+1
+# counter on it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Writhing Chrysalis
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Writhing Chrysalis.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Writhing Chrysalis.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Eldrazi Spawn Token; Eldrazi Spawn Token; Mox Emerald; Mox Ruby
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Power = 0
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Toughness = 1
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Colors = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Writhing Chrysalis.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {W}{C}{C}
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Writhing Chrysalis.Power = 3
+Bot1.Battlefield.Writhing Chrysalis.Toughness = 4
+Bot1.Battlefield.Writhing Chrysalis.Keywords = Reach
+Bot1.Battlefield.Writhing Chrysalis.Colors = (absent)

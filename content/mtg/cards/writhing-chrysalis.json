@@ -1,0 +1,11 @@
+{
+  "name": "Writhing Chrysalis",
+  "manaCost": "{2}{R}{G}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nWhen you cast this spell, create two 0/1 colorless Eldrazi Spawn creature tokens with \"Sacrifice this token: Add {C}.\"\nReach\nWhenever you sacrifice another Eldrazi, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Reach"
+  ]
+}
