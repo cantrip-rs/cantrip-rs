@@ -1,0 +1,40 @@
+# Bot1 borrows Roil Elemental with Act of Treason, plays a land and has the ability target Roil Elemental itself: Bot1
+# then controls it for as long as Bot1 controls it, so it doesn't go back at end of turn (the ruling, CR 611.2b, 613.7).
+
+[Bot1 Deck]
+Black Lotus
+Act of Treason
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus x2
+Roil Elemental
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Roil Elemental.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Roil Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot1.Battlefield.Roil Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Roil Elemental.Power = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Roil Elemental.Power = 3
+Bot2.Battlefield.Roil Elemental = (absent)
