@@ -1,0 +1,48 @@
+# Atarka Efreet (Megamorph {2}{R}, CR 702.37b): Black Lotus pays {3} for the face-down 2/2 on turn 1. On turn 3 three moxen pay
+# {2}{R} to turn it up (Ruby pays the R); it gets a +1/+1 counter and its trigger deals 1 damage to Bot2's Memnite (CR 702.37e),
+# which dies. 5/1 printed, so 6/2.
+
+[Bot1 Deck]
+Black Lotus
+Atarka Efreet
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Atarka Efreet.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana = 
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Atarka Efreet.Power = 6
+Bot1.Battlefield.Atarka Efreet.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite = (absent)
