@@ -1,0 +1,78 @@
+# Gimli's Axe, cast on turn 1 for {2}{R} and equipped on turn 3 for {2} to Isamaru, a legendary 2/2 cast for {W}: Isamaru is 5/2
+# with menace. Bot2's only creature is one Coral Eel, which cannot block alone (menace), so Bot2 keeps its life: the Eel's block
+# is refused. Isamaru's attack on turn 5 deals 5 and Bot2 goes 20 to 15.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Gimli's Axe
+Isamaru, Hound of Konda
+Ornithopter
+Plains x9
+
+[Bot2 Deck]
+Island x2
+Coral Eel
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Gimli's Axe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gimli's Axe.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Gimli's Axe.AttachedTo = Isamaru, Hound of Konda
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Menace
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Coral Eel.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+! Bot2.Block(Coral Eel > Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+
+[Expect]
+Bot1.Battlefield.Gimli's Axe.AttachedTo = Isamaru, Hound of Konda
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Menace
+Bot2.Life = 15

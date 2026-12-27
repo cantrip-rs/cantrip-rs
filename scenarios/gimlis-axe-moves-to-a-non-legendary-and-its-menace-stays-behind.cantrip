@@ -1,0 +1,84 @@
+# Gimli's Axe, equipped on turn 3 to Isamaru (legendary, 2/2): Isamaru is 5/2 with menace. On turn 5 the Axe moves to Bot1's
+# Ornithopter (drawn on turn 3, cast for nothing): the Ornithopter is 3/2 with flying but no menace, since it is not legendary,
+# and Isamaru is back to 2/2 with no keywords. The Ornithopter attacks an empty board: Bot2 goes 20 to 17 (CR 301.5a, 613.1f).
+# On turn 1, with one mana too few left, the equip is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Gimli's Axe
+Isamaru, Hound of Konda
+Ornithopter
+Plains x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Gimli's Axe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gimli's Axe.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip {2}; Mana: short)
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gimli's Axe.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 5
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Menace
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Gimli's Axe.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Gimli's Axe.AttachedTo = Ornithopter
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Bot1.Battlefield.Gimli's Axe.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 3
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot2.Life = 17
