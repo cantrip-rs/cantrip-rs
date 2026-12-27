@@ -1,0 +1,40 @@
+# Tide Drifter (0/5, devoid, {1}{U}): "Other colorless creatures you control get +0/+1." Turn 1 Bot1 casts an Ornithopter (0/2) and then
+# the Drifter, paid with Mox Sapphire and Mox Jet. The Ornithopter becomes 0/3; the Drifter, colorless itself, is not "other" and stays 0/5.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Ornithopter
+Tide Drifter
+Island x15
+
+[Bot2 Deck]
+Swamp x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Tide Drifter.Colors =
+Bot1.Hand.Tide Drifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Tide Drifter.Toughness = 5

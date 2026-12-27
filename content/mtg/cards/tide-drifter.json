@@ -1,0 +1,8 @@
+{
+  "name": "Tide Drifter",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Devoid (This card has no color.)\nOther colorless creatures you control get +0/+1."
+}

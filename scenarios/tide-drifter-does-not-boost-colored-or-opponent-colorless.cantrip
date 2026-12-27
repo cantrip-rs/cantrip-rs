@@ -1,0 +1,50 @@
+# Tide Drifter's +0/+1 reaches only "other colorless creatures you control" (CR 613.1g). Bot1's green Balduvian Bears stays 2/2 (toughness 2),
+# and Bot2's colorless Ornithopter stays 0/2. The Drifter is cast on turn 3 with Island (blue), Mox Emerald and Mox Jet.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Balduvian Bears
+Tide Drifter
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Swamp x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Balduvian Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tide Drifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Balduvian Bears.Toughness = 2
+Bot1.Battlefield.Tide Drifter.Toughness = 5
+Bot2.Battlefield.Ornithopter.Toughness = 2
