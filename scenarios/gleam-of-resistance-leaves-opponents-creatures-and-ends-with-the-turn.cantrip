@@ -1,0 +1,39 @@
+# Gleam of Resistance: "Creatures you control get +1/+2 until end of turn. Untap those creatures." Bot2's Memnite stays 1/1, and
+# on turn 2 Bot1's Memnite is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gleam of Resistance
+Memnite
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleam of Resistance.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1

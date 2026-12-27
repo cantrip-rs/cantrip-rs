@@ -1,0 +1,50 @@
+# Gleam of Resistance ({4}{W}) gives creatures Bot1 controls +1/+2 and untaps them. Memnite (1/1) attacks on turn 3 and is tapped; postcombat
+# Gleam is cast with five mana (Mox Pearl's {W} and four more), so Memnite is 2/3 and untapped. Its attack lands for 1 (Bot2 to 19).
+
+[Bot1 Deck]
+Gleam of Resistance
+Memnite
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains x2
+Plains x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gleam of Resistance.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot1.Graveyard = Gleam of Resistance
+Bot2.Life = 19
