@@ -1,0 +1,34 @@
+# Beneath the Sands' cycling ({2}, discard: draw a card) discards it to the graveyard and draws one card. Bot1 pays {2} with
+# Mox Emerald and Mox Sapphire, and the library count shows the draw.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Mox Sapphire
+Beneath the Sands
+Island x3
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Beneath the Sands.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Beneath the Sands
+Bot1.Library.Count = 20
