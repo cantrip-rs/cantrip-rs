@@ -1101,6 +1101,12 @@ pub fn have_vigilance(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Vigilance);
 }
 
+/// "... has toxic N" (CR 702.164a, 702.164b, layer 6) as a static ability's `StaticDef::apply`: one more instance of toxic, its
+/// `N` added to the permanent's total toxic value. Necrogen Communion prints it (toxic 2).
+pub fn have_toxic<const N: u16>(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.toxic += N;
+}
+
 /// "Each artifact you control" counted for a static ability (CR 613.4c): the permanents under the controller of `source` that
 /// the earlier layers made artifacts, `source` itself among them if it is one. "+1/+1 for each artifact you control"
 /// (below, Adaptive Omnitool and others) and Improvised Arsenal's "+1/+0 for each artifact you control" both count them.

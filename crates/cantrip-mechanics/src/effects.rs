@@ -3105,13 +3105,19 @@ pub fn this_deals_that_much_damage_to_target(g: &mut dyn Game, item: &StackItem)
 /// opponent hit (`.damage_amount()`): the source deals the amount to every opponent of its controller except that one, all at
 /// once. U.S.S. Prometheus Prototype, Amarant Coral, Hydra Omnivore and Vincent, Vengeful Atoner print it.
 pub fn this_deals_that_much_damage_to_each_other_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    deals_that_much_damage_to_each_other_opponent(g, item, item.object)
+}
+
+/// `this_deals_that_much_damage_to_each_other_opponent` with `source` as the object that deals it, as it last existed if it has
+/// left (CR 608.2h): Super State's "it" is the creature the Aura enchants, not the Aura.
+pub fn deals_that_much_damage_to_each_other_opponent(g: &mut dyn Game, item: &StackItem, source: ObjectId) -> Result<(), Suspend> {
     let Target::Player(hit) = item.subject else { return Ok(()) };
     let amount = item.matched_damage_amount();
     let hits: Vec<(ObjectId, Target, u32)> = g
         .state()
         .opponents(item.controller)
         .filter(|&opponent| opponent != hit)
-        .map(|opponent| (item.object, Target::Player(opponent), amount))
+        .map(|opponent| (source, Target::Player(opponent), amount))
         .collect();
     g.damage_together(&hits);
     Ok(())

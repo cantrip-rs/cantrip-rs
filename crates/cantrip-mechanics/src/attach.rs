@@ -152,7 +152,9 @@ pub fn may_attach_that_equipment(g: &mut dyn Game, item: &StackItem) -> Result<(
 
 /// "You may attach this Equipment to it" (CR 701.3a) for an `equipment` and the `creature` the ability is about: the choice is
 /// made as the ability resolves, and nothing is asked when the Equipment or the creature has left the battlefield (a new
-/// object, CR 400.7) or the creature is no longer a creature, since it could not be attached (CR 301.5c, 701.3b). `purpose`
+/// object, CR 400.7) or the creature is no longer a creature, since it could not be attached (CR 301.5c, 701.3b). An Aura is
+/// attached the same way: Shielded by Faith's "you may attach this Aura to that creature" (one that can't legally enchant it
+/// stays where it is, CR 701.3b). `purpose`
 /// words the question. Doc Ock's Tentacles and Cori-Steel Cutter print it.
 pub fn may_attach_to(g: &mut dyn Game, player: PlayerId, equipment: ObjectId, creature: ObjectId, purpose: Purpose) -> Result<(), Suspend> {
     if is_live(g, equipment)
@@ -441,7 +443,7 @@ pub fn attached_creature_of_color<const C: u8>(view: &dyn LayerQuery, source: Ob
 }
 
 /// The permanent the rule's source is attached to: what a `TargetingRule` of "enchanted [permanent]" names.
-fn attached_to_source(view: &dyn LayerQuery, source: ObjectId, subject: ObjectId) -> bool {
+pub fn attached_to_source(view: &dyn LayerQuery, source: ObjectId, subject: ObjectId) -> bool {
     view.state().obj(source).attached_to == Some(subject)
 }
 
