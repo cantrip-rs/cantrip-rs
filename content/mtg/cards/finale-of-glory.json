@@ -1,0 +1,6 @@
+{
+  "name": "Finale of Glory",
+  "manaCost": "{X}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create X 2/2 white Soldier creature tokens with vigilance. If X is 10 or more, also create X 4/4 white Angel creature tokens with flying and vigilance."
+}

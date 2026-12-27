@@ -1,0 +1,44 @@
+# Finale of Glory with X = 10, "10 or more": ten 2/2 white vigilant Soldiers and ten 4/4 flying vigilant Angels (CR 111.1).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Finale of Glory
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Finale of Glory.Cast(X: 10)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 20
+Bot1.Battlefield.Soldier Token#10.Power = 2
+Bot1.Battlefield.Soldier Token#10.Toughness = 2
+Bot1.Battlefield.Soldier Token#1.Keywords = Vigilance
+Bot1.Battlefield.Soldier Token#1.Colors = White
+Bot1.Battlefield.Angel Token#10.Power = 4
+Bot1.Battlefield.Angel Token#1.Keywords = Flying; Vigilance
