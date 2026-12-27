@@ -1,0 +1,8 @@
+{
+  "name": "Vile Manifestation",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Horror",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "This creature gets +1/+0 for each card with cycling in your graveyard.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

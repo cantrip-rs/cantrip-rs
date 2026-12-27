@@ -1,0 +1,51 @@
+# Four cards are in Bot1's graveyard: Yoked Plowbeast (cycling) and Rampaging Spiketail (swampcycling, a cycling ability by CR
+# 702.29f) count; One with Nothing and Black Lotus do not, so Vile Manifestation is 2/4. Bot2 then cycles its own Plowbeast, which
+# is in Bot2's graveyard and adds nothing.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Vile Manifestation
+One with Nothing
+Yoked Plowbeast
+Rampaging Spiketail
+Island x20
+
+[Bot2 Deck]
+Island
+Sol Ring
+Yoked Plowbeast
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vile Manifestation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Bot1.Battlefield.Vile Manifestation.Power = 2
+[T2 Bot2.Main1]
+
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Yoked Plowbeast.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Yoked Plowbeast
+Bot1.Battlefield.Vile Manifestation.Power = 2
+Bot1.Battlefield.Vile Manifestation.Toughness = 4

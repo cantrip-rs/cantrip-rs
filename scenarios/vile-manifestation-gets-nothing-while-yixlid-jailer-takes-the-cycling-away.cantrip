@@ -1,0 +1,47 @@
+# A card "with cycling" is one that has the ability now: Yixlid Jailer makes cards in graveyards lose all abilities, so the two
+# cards with cycling in Bot1's graveyard no longer count and Vile Manifestation falls from 2/4 to 0/4 (CR 613.1f before 613.4c).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Vile Manifestation
+One with Nothing
+Yoked Plowbeast
+Rampaging Spiketail
+Yixlid Jailer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vile Manifestation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+? Bot1.Battlefield.Vile Manifestation.Power = 2
+[T2 Bot2.Main1]
+
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Vile Manifestation.Power = 2
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Yixlid Jailer.Power = 2
+Bot1.Battlefield.Vile Manifestation.Power = 0
+Bot1.Battlefield.Vile Manifestation.Toughness = 4

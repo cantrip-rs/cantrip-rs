@@ -1,0 +1,32 @@
+# Vile Manifestation: "This creature gets +1/+0 for each card with cycling in your graveyard" (CR 613.4c). With an empty graveyard
+# (Swamp and Mox Ruby pay its {1}{B} cast on turn 1), the creature is its printed 0/4.
+
+[Bot1 Deck]
+Swamp
+Mox Ruby
+Vile Manifestation
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vile Manifestation.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Battlefield.Vile Manifestation.Power = 0
+Bot1.Battlefield.Vile Manifestation.Toughness = 4
