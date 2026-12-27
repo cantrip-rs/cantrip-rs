@@ -1,0 +1,62 @@
+# Skyhunter Strike Force, lieutenant (CR 903.3d): "As long as you control your commander". On turn 3 Bot1 controls its
+# commander, Elvish Mystic, so Memnite has melee: Bot2 takes 3 + 2 (40 to 35). On turn 4 Bot2 takes the Mystic with
+# Control Magic: Bot1 still owns it, but no longer controls it. The same attack on turn 5 deals 3 + 1 (35 to 31).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Elvish Mystic
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Skyhunter Strike Force
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Control Magic
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Skyhunter Strike Force.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skyhunter Strike Force > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 35
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Elvish Mystic)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Control Magic; Elvish Mystic; Island
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skyhunter Strike Force > Bot2; Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 31

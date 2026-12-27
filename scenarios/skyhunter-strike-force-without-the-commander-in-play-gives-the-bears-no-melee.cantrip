@@ -1,0 +1,66 @@
+# Skyhunter Strike Force, lieutenant condition false (CR 903.3d): the same board as the commander scenario, but Llanowar Elves stays in the
+# command zone, so Bot1 does not control its commander. Skyhunter has its own melee (3/3 attacking); the Bears has no melee and attacks as a
+# 2/2. Bot2 takes 3 + 2 = 5 (40 to 35). A commander in the command zone does not count (CR 903.3d: "control").
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Llanowar Elves
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Skyhunter Strike Force
+Forest
+Plains
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skyhunter Strike Force.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skyhunter Strike Force > Bot2; Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 35
+Bot1.Battlefield.Grizzly Bears.Power = 2
