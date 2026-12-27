@@ -1,0 +1,48 @@
+# Belltoll Dragon (Megamorph {5}{U}{U}, CR 702.37b): turned up on turn 3 for exactly its cost, paid by Black Lotus (blue) and four
+# moxen that make no black. The two blue come from Black Lotus, so the turn-up needs no black source. A {5}{U}{B} version of the
+# cost would be refused for lack of black.
+
+[Bot1 Deck]
+Black Lotus
+Belltoll Dragon
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Belltoll Dragon.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Belltoll Dragon.Power = 4
+Bot1.Battlefield.Belltoll Dragon.Toughness = 4
