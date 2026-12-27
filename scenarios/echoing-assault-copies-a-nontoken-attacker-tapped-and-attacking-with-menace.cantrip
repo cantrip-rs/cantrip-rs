@@ -1,0 +1,65 @@
+# Echoing Assault: Hill Giant and a Goblin token attack Bot2; the token and the Grizzly Bears that stay home are no targets. The copy of
+# the Giant is a 1/1, enters tapped and attacking Bot2, and as a creature token has menace: Memnite alone can't block it. It is
+# sacrificed at the beginning of the next end step.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 12; maximum 17
+
+[Bot1 Deck]
+Black Lotus x7
+Echoing Assault
+Hill Giant x2
+Grizzly Bears
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Echoing Assault.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Hill Giant#1 > Bot2; Hill Giant#2 > Bot2; Goblin Token#1 > Bot2)
+! Bot1.Target(Goblin Token#1)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Hill Giant#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant#3.ManaValue = 4
+? Bot1.Battlefield.Hill Giant#4 = (absent)
+? Bot1.Battlefield.Hill Giant#3.Power = 1
+? Bot1.Battlefield.Hill Giant#3.Toughness = 1
+? Bot1.Battlefield.Hill Giant#3.Tapped = true
+? Bot1.Battlefield.Hill Giant#3.Keywords = Menace
+? Bot1.Battlefield.Hill Giant#1.Keywords = (absent)
+? Combat.Attackers.Count = 4
+[T3 Bot1.Blockers]
+! Bot2.Block(Memnite > Hill Giant#3)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Hill Giant#2.ManaValue = 4
+? Bot1.Battlefield.Hill Giant#3 = (absent)
