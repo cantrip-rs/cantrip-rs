@@ -1,0 +1,53 @@
+# Titania, Proud Pummeler attacks on turn 3, melee makes her 4/4 though she is blocked (CR 702.121a), and her first
+# strike kills Bot2's Terrain Elemental (3/2) before it deals damage (CR 702.7b), so nothing is marked on her. On turn
+# 4 Bot2's Memnite attacks without melee: "Other creatures you control" are Bot1's. Bot1 goes from 20 to 19.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Titania, Proud Pummeler
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Terrain Elemental
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Titania, Proud Pummeler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Terrain Elemental.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Titania, Proud Pummeler > Bot2)
+Bot2.Block(Terrain Elemental > Titania, Proud Pummeler)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Titania, Proud Pummeler.Power = 4
+? Bot1.Battlefield.Titania, Proud Pummeler.Damage = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot2.Graveyard = Terrain Elemental; Black Lotus
