@@ -1,0 +1,67 @@
+# Aura Thief flies over Grizzly Bears. Bolted by its owner's opponent, it dies and Bot1 gains control of every
+# enchantment: Exploration, and Wild Growth, which stays on Bot2's Forest (CR 701.3a), so Bot2 still gets the additional
+# {G}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Aura Thief
+Honor of the Pure
+Mox Pearl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Wild Growth
+Mox Ruby
+Exploration
+Lightning Bolt
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Aura Thief.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Exploration.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Honor of the Pure.Cast
+Bot1.Attack(Aura Thief > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Aura Thief)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Exploration.Types = Enchantment
+? Bot1.Battlefield.Honor of the Pure.Types = Enchantment
+? Bot1.Battlefield.Wild Growth.Types = Enchantment
+Bot2.Battlefield.Forest.Activate
+? Bot2.Mana = {G}{G}
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Wild Growth.Types = Enchantment
+Bot2.Battlefield.Exploration = (absent)
+Bot1.Graveyard.Count = 2
