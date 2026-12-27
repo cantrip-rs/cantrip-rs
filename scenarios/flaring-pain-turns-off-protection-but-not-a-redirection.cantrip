@@ -1,0 +1,61 @@
+# Flaring Pain: "Damage can't be prevented this turn." What protection does to damage is prevention (CR 702.16e, 615.12), so
+# Pyroclasm's 2 damage destroys Bot2's Silver Knight (2/2, protection from red). A redirection prevents nothing (CR 614.9; the
+# card's ruling of 2004-10-04): Bot2's Harm's Way, cast after it, still moves 2 of Lightning Bolt's 3 damage to Bot1.
+
+[Bot1 Deck]
+Mox Ruby x4
+Mountain
+Flaring Pain
+Pyroclasm
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Pearl x3
+Silver Knight
+Harm's Way
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Silver Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flaring Pain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Silver Knight
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Harm's Way.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 19
