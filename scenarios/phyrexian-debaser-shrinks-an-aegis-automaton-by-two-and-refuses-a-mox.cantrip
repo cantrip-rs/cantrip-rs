@@ -1,0 +1,47 @@
+# Phyrexian Debaser's "{T}, Sacrifice this creature: Target creature gets -2/-2" on turn 3 targets Bot2's Aegis Automaton (0/3, cast on turn 2
+# with Mox Pearl and an Island). The Automaton survives as -2/1 (CR 611.2), so its power is -2, not -3. Mox Pearl, a noncreature
+# permanent, is refused as the target. The Debaser is sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Phyrexian Debaser
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Aegis Automaton
+Island x25
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Phyrexian Debaser.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Phyrexian Debaser.Activate(Bot2.Battlefield.Mox Pearl)
+Bot1.Battlefield.Phyrexian Debaser.Activate(Bot2.Battlefield.Aegis Automaton)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Aegis Automaton.Power = -2
+Bot2.Battlefield.Aegis Automaton.Toughness = 1
+Bot2.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Phyrexian Debaser = (absent)
