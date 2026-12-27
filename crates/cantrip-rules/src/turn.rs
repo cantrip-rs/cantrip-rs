@@ -1959,7 +1959,8 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
             return false;
         }
     }
-    !a.protected_from_by(&b, || cantrip_api::mana_value_of(&|c| cx.card(c), cx.s(), blocker, &b), cx.s().obj(blocker).controller)
+    !layers::cast_this_turn_barred(&a, cx.s(), || cx.history(), blocker)
+        && !a.protected_from_by(&b, || cantrip_api::mana_value_of(&|c| cx.card(c), cx.s(), blocker, &b), cx.s().obj(blocker).controller)
 }
 
 /// Whether a static ability lets `blocker` block `attacker` as though it had reach (CR 609.4, 702.9b;

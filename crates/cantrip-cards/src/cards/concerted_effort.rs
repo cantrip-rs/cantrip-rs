@@ -47,6 +47,9 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let ring_bearers = creatures.iter().any(|&id| g.chars(id).protection_ring_bearers);
     // Protection from spells of a card type (Devoted Caretaker's instant spells and sorcery spells) is one more quality.
     let spell_types = TypeSet(creatures.iter().fold(0, |types, &id| types | g.chars(id).protection_spell_types.0));
+    // And from spells and from permanents that were cast this turn (Emrakul, the World Anew).
+    let spells = creatures.iter().any(|&id| g.chars(id).protection_spells);
+    let cast_this_turn = creatures.iter().any(|&id| g.chars(id).protection_cast_this_turn);
     let protected_players: Vec<PlayerId> = g.state().seats().filter(|p| players & (1 << p.0) != 0).collect();
     instruction(g, |g| {
         effects::creatures_you_control_gain_keywords_they_have(g, item, &keywords());
@@ -68,6 +71,12 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             }
             if ring_bearers {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromRingBearers, Duration::EndOfTurn);
+            }
+            if spells {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromSpells, Duration::EndOfTurn);
+            }
+            if cast_this_turn {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromCastThisTurn, Duration::EndOfTurn);
             }
             if types != TypeSet::NONE {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromTypes(types), Duration::EndOfTurn);

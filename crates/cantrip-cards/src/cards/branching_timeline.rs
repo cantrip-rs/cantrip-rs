@@ -116,6 +116,8 @@ mod tests {
                 protection_corrupted: false,
                 ring_bearer: false,
                 protection_ring_bearers: false,
+                protection_spells: false,
+                protection_cast_this_turn: false,
                 protection_everything: false,
                 hexproof_from: HexproofFrom::NONE,
                 must_attack: 0,

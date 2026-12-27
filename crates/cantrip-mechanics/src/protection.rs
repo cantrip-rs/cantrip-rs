@@ -40,6 +40,8 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_snow |= theirs.protection_snow;
     chars.protection_corrupted |= theirs.protection_corrupted;
     chars.protection_ring_bearers |= theirs.protection_ring_bearers;
+    chars.protection_spells |= theirs.protection_spells;
+    chars.protection_cast_this_turn |= theirs.protection_cast_this_turn;
     chars.protection_multicolored |= theirs.protection_multicolored;
     chars.protection_everything |= theirs.protection_everything;
     chars.protect_from_mana_values(theirs.protection_mana_values);

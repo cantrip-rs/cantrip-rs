@@ -28,6 +28,23 @@ pub fn source_chars(cards: &CardTable, state: &GameState, log: &[Record], id: Ob
     }
 }
 
+/// Whether `protected`'s protection from permanents that were cast this turn (CR 702.16a) covers `source`: a permanent, or one as it last
+/// was (CR 608.2h), that a spell cast this turn became (CR 608.3), or the spell itself, judged as the permanent it is about to be. A
+/// permanent put onto the battlefield, a token a copy of a spell became (CR 707.10), a card a spell became elsewhere and the
+/// creature a mutating spell merged with, which is the object it was (CR 731.2c), were not cast.
+/// The history is read only for a protection that asks. Beside `Chars::protected_from`, wherever the rules judge a source by it.
+pub(crate) fn cast_this_turn_barred<'a>(protected: &Chars, state: &GameState, history: impl FnOnce() -> History<'a>, source: ObjectId) -> bool {
+    protected.protection_cast_this_turn && {
+        let zone = state.obj(source).zone.kind();
+        let permanent = matches!(zone, ZoneKind::Battlefield | ZoneKind::PhasedOut);
+        let history = history();
+        // What a mutating spell became part of links it as a permanent links the spell it was.
+        let merged = |spell: ObjectId| history.this_turn().iter().any(|r| matches!(r.event, Event::Mutated { spell: s, .. } if s == spell));
+        let is_source = |spell: ObjectId| spell == source || permanent && state.obj(spell).became == Some(source) && !merged(spell);
+        history.casts().any(|cast| is_source(cast.spell))
+    }
+}
+
 /// How many threads are working out an object's abilities' givers now (`ability_givers`): read first, so the layers pay one
 /// relaxed load per entry for the watching the rest of the time.
 static WATCHING: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
@@ -1978,6 +1995,8 @@ fn initial(cards: &CardTable, card: CardId, copy: Option<&Copiable>) -> Chars {
         protection_corrupted: false,
         ring_bearer: false,
         protection_ring_bearers: false,
+        protection_spells: false,
+        protection_cast_this_turn: false,
         protection_everything: false,
         hexproof_from: worded_hexproof(def.hexproof_from, words),
         must_attack: 0,
@@ -3436,6 +3455,8 @@ fn fields(c: &Chars) -> [(&'static str, Field); 25] {
                     | u64::from(c.protection_colored_spells) << 1
                     | u64::from(c.protection_everything) << 2
                     | u64::from(c.protection_multicolored) << 3
+                    | u64::from(c.protection_spells) << 4
+                    | u64::from(c.protection_cast_this_turn) << 5
                     | u64::from(c.protection_spell_types.0) << 16,
             ),
         ),
@@ -3600,6 +3621,8 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection_snow = true);
     vary(&|c| c.protection_corrupted = true);
     vary(&|c| c.protection_ring_bearers = true);
+    vary(&|c| c.protection_spells = true);
+    vary(&|c| c.protection_cast_this_turn = true);
     vary(&|c| c.protection_everything = !c.protection_everything);
     vary(&|c| c.must_attack += 1);
     vary(&|c| c.toxic += 1);
@@ -4243,6 +4266,8 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::ProtectionFromSnow
         | EffectKind::ProtectionFromCorrupted
         | EffectKind::ProtectionFromRingBearers
+        | EffectKind::ProtectionFromSpells
+        | EffectKind::ProtectionFromCastThisTurn
         | EffectKind::GainRiot
         | EffectKind::HexproofFrom(_)
         | EffectKind::ProtectionFromEverything
@@ -4428,6 +4453,8 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::ProtectionFromSnow) => chars.protection_snow = true,
             (Layer::Ability, EffectKind::ProtectionFromCorrupted) => chars.protection_corrupted = true,
             (Layer::Ability, EffectKind::ProtectionFromRingBearers) => chars.protection_ring_bearers = true,
+            (Layer::Ability, EffectKind::ProtectionFromSpells) => chars.protection_spells = true,
+            (Layer::Ability, EffectKind::ProtectionFromCastThisTurn) => chars.protection_cast_this_turn = true,
             (Layer::Ability, EffectKind::GainRiot) => chars.riot += 1,
             (Layer::Ability, EffectKind::HexproofFrom(qualities)) => chars.hexproof_from = chars.hexproof_from.and(qualities),
             (Layer::Ability, EffectKind::ProtectionFromEverything) => chars.protection_everything = true,
@@ -4704,7 +4731,9 @@ pub fn can_target_with_x(cards: &'static CardTable, state: &GameState, log: &[Re
                 {
                     return false;
                 }
-                if target_chars.protected_from_by(&source_chars, || source_mana_value(cards, state, asker.source, &source_chars, x), asker.controller) {
+                if target_chars.protected_from_by(&source_chars, || source_mana_value(cards, state, asker.source, &source_chars, x), asker.controller)
+                    || cast_this_turn_barred(target_chars, state, || History::new(log, state.turn.number), asker.source)
+                {
                     return false;
                 }
                 // A resolved rule that no spell of some colors may (Autumn's Veil's "can't be the targets of blue or black spells"):
@@ -5247,6 +5276,8 @@ mod tests {
             protection_corrupted: false,
             ring_bearer: false,
             protection_ring_bearers: false,
+            protection_spells: false,
+            protection_cast_this_turn: false,
             protection_everything: false,
             hexproof_from: HexproofFrom::NONE,
             must_attack: 0,

@@ -2278,6 +2278,11 @@ pub enum EffectKind {
     /// Protection from Ring-bearers (CR 702.16a, 701.54b), in layer 6 (`Chars::protection_ring_bearers`): what Concerted Effort gives
     /// where a creature has it (a Wraith beside Lord of the Nazgûl).
     ProtectionFromRingBearers,
+    /// Protection from spells (CR 702.16a), in layer 6 (`Chars::protection_spells`): what Concerted Effort gives where a creature has it
+    /// (Emrakul, the World Anew).
+    ProtectionFromSpells,
+    /// Protection from permanents that were cast this turn (CR 702.16a), in layer 6 (`Chars::protection_cast_this_turn`): the other half.
+    ProtectionFromCastThisTurn,
     /// Gains riot (CR 702.136a), in layer 6 (`Chars::riot`), one instance each (CR 702.136b): what mana does to the creature spell it is
     /// spent on (`MANA_GIVES_RIOT`), and so to the permanent that becomes (CR 400.7a).
     GainRiot,
@@ -3965,6 +3970,9 @@ pub struct LastKnown {
     /// Whether it was a Ring-bearer (`Chars::ring_bearer`, CR 701.54b), and its protection from those.
     pub ring_bearer: bool,
     pub protection_ring_bearers: bool,
+    /// Its protection from spells and from permanents that were cast this turn (`Chars`).
+    pub protection_spells: bool,
+    pub protection_cast_this_turn: bool,
     pub protection_everything: bool,
     pub hexproof_from: HexproofFrom,
     pub must_attack: u32,

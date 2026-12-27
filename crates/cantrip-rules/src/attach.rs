@@ -5,7 +5,7 @@
 use cantrip_api::*;
 
 use crate::cast::as_cast::WithWords;
-use crate::layers::live;
+use crate::layers::{cast_this_turn_barred, live};
 use crate::{Cx, R, ops};
 
 /// Whether `attachment` could be attached to `host` right now (CR 701.3a-b): the host is still the object it was,
@@ -63,7 +63,7 @@ pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, it: Judged, co
     } else {
         hc.protected_from_by(ac, mana_value, controller)
     };
-    if protected {
+    if protected || q.is_on_battlefield(host) && cast_this_turn_barred(&hc, q.state(), || q.history(), attachment) {
         return false;
     }
     kinds_allow(q, it, attachment, controller, Target::Object(host), attaching)

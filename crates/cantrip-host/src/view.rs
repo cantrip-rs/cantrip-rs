@@ -1641,6 +1641,8 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromSnow => given.protection_snow = true,
                     EffectKind::ProtectionFromCorrupted => given.protection_corrupted = true,
                     EffectKind::ProtectionFromRingBearers => given.protection_ring_bearers = true,
+                    EffectKind::ProtectionFromSpells => given.protection_spells = true,
+                    EffectKind::ProtectionFromCastThisTurn => given.protection_cast_this_turn = true,
                     EffectKind::ProtectionFromEverything => given.protection_everything = true,
                     EffectKind::ProtectionFromPlayer(p) => given.protection_players |= 1 << p.0,
                     // What was given before it is lost with the printed one (CR 613.7).
@@ -2585,6 +2587,12 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     }
     if c.protection_ring_bearers {
         words.push("Ring-bearers".to_string());
+    }
+    if c.protection_spells {
+        words.push("spells".to_string());
+    }
+    if c.protection_cast_this_turn {
+        words.push("permanents that were cast this turn".to_string());
     }
     for p in 0..8u8 {
         if c.protection_players & (1 << p) != 0 {
@@ -3669,6 +3677,10 @@ mod tests {
         c.protection_corrupted = false;
         c.protection_ring_bearers = true;
         assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from Ring-bearers"));
+        c.protection_ring_bearers = false;
+        c.protection_spells = true;
+        c.protection_cast_this_turn = true;
+        assert_eq!(protection_words(&c, &[]).as_deref(), Some("Protection from spells and from permanents that were cast this turn"));
     }
 
     /// The creature type chosen at cast (Celestial Reunion's behold) is shown on the spell on the stack, so the opponent can

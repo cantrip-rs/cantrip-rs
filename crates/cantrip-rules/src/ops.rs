@@ -4547,6 +4547,8 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         protection_corrupted: c.protection_corrupted,
         ring_bearer: c.ring_bearer,
         protection_ring_bearers: c.protection_ring_bearers,
+        protection_spells: c.protection_spells,
+        protection_cast_this_turn: c.protection_cast_this_turn,
         protection_everything: c.protection_everything,
         hexproof_from: c.hexproof_from,
         must_attack: c.must_attack,
@@ -7082,7 +7084,9 @@ pub(crate) fn protection_prevents(cx: &Cx, source: ObjectId, target: Target, com
                 return None;
             }
             let (source_chars, mana_value) = read();
-            if !target_chars.protected_from_by(&source_chars, || mana_value, cx.controller(source)) {
+            if !target_chars.protected_from_by(&source_chars, || mana_value, cx.controller(source))
+                && !layers::cast_this_turn_barred(&target_chars, cx.s(), || cx.history(), source)
+            {
                 return None;
             }
             id
@@ -7104,7 +7108,11 @@ pub(crate) fn protections_prevent(cx: &Cx, source: ObjectId, target: Target, com
         Target::Player(p) => layers::player_protections(cx.cards(), cx.s(), &cx.g.log, p, cx.controller(source), &chars, mana_value),
         Target::Object(id) => {
             let protected = layers::chars(cx.cards(), cx.s(), &cx.g.log, id);
-            protected.protections_from(&chars, mana_value, cx.controller(source)).into_iter().map(|quality| (id, quality)).collect()
+            let mut qualities = protected.protections_from(&chars, mana_value, cx.controller(source));
+            if layers::cast_this_turn_barred(&protected, cx.s(), || cx.history(), source) {
+                qualities.push(ProtectionQuality::CastThisTurn);
+            }
+            qualities.into_iter().map(|quality| (id, quality)).collect()
         }
         _ => Vec::new(),
     }

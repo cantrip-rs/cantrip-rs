@@ -560,6 +560,8 @@ searches only the values those players have. An activated ability's defined X is
   Protection from permanents with corruption counters on them (`protection_corrupted`: Geyadrone Dihada) reads `Chars::corrupted`,
   a fact of the object that the layers fill in from its counters, so that it is kept as last known information too; protection from
   Ring-bearers (`protection_ring_bearers`: Lord of the Nazgûl) reads `Chars::ring_bearer`, filled in from the designation the same way.
+  Protection from spells (`protection_spells`: Emrakul, the World Anew) reads `Chars::spell`; from permanents that were cast this turn
+  (`protection_cast_this_turn`) reads the turn's history, by `layers::cast_this_turn_barred` beside `protected_from_by` at each of those sites.
   Protection whose effect "doesn't remove this Aura" or "doesn't
   remove Auras" (702.16n: Black Ward, Cho-Manno's Blessing, Tattoo Ward, Spectra Ward) is `Chars::protection_spared`
   (`Chars::protect_sparing`, `Spares`), from colors and card types, kept apart from `protection`: it is protection everywhere

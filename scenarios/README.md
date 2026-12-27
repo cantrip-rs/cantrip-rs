@@ -905,7 +905,8 @@ kind, place it where the action could otherwise be taken, with a wait or `BotN.P
   of its "protection from [type] spells" (Devoted Caretaker), absent when it has none
 - `BotN.Battlefield.<Name>.Monstrous`, `true` for a monstrous permanent (CR 701.37b) and absent otherwise
 - `BotN.Battlefield.<Name>.ProtectionFromMulticolored`, `true` for protection from multicolored (Soldier of the Pantheon) and
-  absent otherwise
+  absent otherwise; `ProtectionFromSpells` and `ProtectionFromCastThisTurn`, `true` for protection from spells and from permanents
+  that were cast this turn (Emrakul, the World Anew)
 - `BotN.Battlefield.<Name>.Solved`, `true` for a solved permanent (a Case, CR 720.3b) and absent otherwise
 - `BotN.Battlefield.<Name>.Renowned`, `true` for a renowned permanent (CR 702.112b) and absent otherwise
 - `BotN.Battlefield.<Name>.Suspected`, `true` for a suspected permanent (CR 701.60b) and absent otherwise
