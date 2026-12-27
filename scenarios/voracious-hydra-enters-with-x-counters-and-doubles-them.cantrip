@@ -1,0 +1,35 @@
+# Voracious Hydra cast with X = 2 off Black Lotus and Mox Emerald enters with two +1/+1 counters (CR 107.3m, 614.1c); the
+# first mode doubles them to four (CR 701.10e). Bot2 has no creature, so only the first mode can be chosen (CR 700.2a).
+
+[Bot1 Deck]
+Voracious Hydra
+Black Lotus
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Voracious Hydra.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Voracious Hydra.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voracious Hydra.Types = Creature
+Bot1.Battlefield.Voracious Hydra.Subtypes = Hydra
+Bot1.Battlefield.Voracious Hydra.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Voracious Hydra.Power = 4
+Bot1.Battlefield.Voracious Hydra.Toughness = 5
+Bot1.Battlefield.Voracious Hydra.Keywords = Trample
