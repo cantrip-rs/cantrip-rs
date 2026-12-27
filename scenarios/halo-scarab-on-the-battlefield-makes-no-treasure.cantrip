@@ -1,0 +1,24 @@
+# Halo Scarab's ability works only from a graveyard. Cast with a Black Lotus on turn 1, it is a 2/1 artifact creature on the battlefield.
+# With three mana from a second Black Lotus the ability is still refused there (CR 113.6m), and no Treasure is made.
+
+[Bot1 Deck]
+Black Lotus x2
+Halo Scarab
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Halo Scarab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Halo Scarab.Activate
+
+[Expect]
+Bot1.Battlefield.Halo Scarab.Power = 2
+Bot1.Battlefield.Treasure Token = (absent)
