@@ -1,0 +1,63 @@
+# Stitch Together below threshold (CR 207.2c): Bot1's Treacherous Vampire attacks on turn 3 with Bot1 declining to exile a card, so it is
+# sacrificed and the graveyard holds five Lotuses and the Vampire (six cards). On turn 5 Bot1 casts Stitch Together ({B}{B}, from two
+# Swamps) and returns the Vampire to its hand (CR 400.3, 608.2c): threshold is off, so it does not come back to the battlefield.
+
+[Bot1 Deck]
+Treacherous Vampire
+Stitch Together
+Black Lotus x5
+Swamp x20
+
+[Bot2 Deck]
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Treacherous Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Treacherous Vampire)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Stitch Together.Cast(Bot1.Graveyard.Treacherous Vampire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand = Treacherous Vampire
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Treacherous Vampire = (absent)

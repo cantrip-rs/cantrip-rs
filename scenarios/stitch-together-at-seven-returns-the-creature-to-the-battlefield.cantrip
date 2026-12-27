@@ -1,0 +1,63 @@
+# Stitch Together at seven cards (CR 207.2c, 608.2c): on turn 5 the graveyard has six Lotuses-and-Vampire cards plus the sixth Lotus, sacrificed
+# for mana, so seven. Stitch Together returns the Vampire from the graveyard to the battlefield under Bot1's control (CR 110.2a) instead of
+# to its hand. The Vampire is then 6/6 (threshold still holds: six Lotuses and the Stitch Together are seven cards in the graveyard).
+
+[Bot1 Deck]
+Treacherous Vampire
+Stitch Together
+Black Lotus x6
+Swamp x20
+
+[Bot2 Deck]
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Treacherous Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Treacherous Vampire)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Stitch Together.Cast(Bot1.Graveyard.Treacherous Vampire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treacherous Vampire.Power = 6
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Treacherous Vampire.Power = 6
+Bot1.Graveyard.Count = 7
+Bot1.Hand.Count = 0

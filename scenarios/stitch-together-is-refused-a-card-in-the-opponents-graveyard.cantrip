@@ -1,0 +1,40 @@
+# Stitch Together targets a creature card in its controller's own graveyard (CR 115.1a): Bot1 is refused the Memnite in Bot2's graveyard,
+# then returns its own Memnite, which leaves Bot2's where it is.
+[Bot1 Deck]
+Stitch Together
+Memnite
+Lightning Bolt x2
+Black Lotus x2
+Swamp x15
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Stitch Together.Cast(Bot2.Graveyard.Memnite)
+Bot1.Hand.Stitch Together.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Memnite = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard = Memnite
