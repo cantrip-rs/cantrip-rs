@@ -1,0 +1,73 @@
+# Skrelv's Hive: at each of your upkeeps you lose 1 life and make a Mite. With Bot2 at two poison counters (two Prologues to
+# Phyresis) nothing has lifelink; with three, your Mites and Myr Convert - each with toxic - do, a creature without
+# toxic does not, and neither does the opponent's toxic creature (CR 207.2c, 613.1f).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Skrelv's Hive
+Prologue to Phyresis
+Prologue to Phyresis
+Mox Jet
+Memnite
+Island
+Myr Convert
+Prologue to Phyresis
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Pestilent Syphoner
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Skrelv's Hive.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Pestilent Syphoner.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Poison = 2
+? Bot1.Battlefield.Phyrexian Mite Token.Keywords = CantBlock
+[T5 Bot1.Main1]
+? Bot1.Life = 18
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Myr Convert.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Poison = 3
+Bot1.Life = 17
+Bot1.Battlefield.Phyrexian Mite Token#1.Keywords = CantBlock; Lifelink
+Bot1.Battlefield.Phyrexian Mite Token#3.Keywords = CantBlock; Lifelink
+Bot1.Battlefield.Myr Convert.Keywords = Lifelink
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Pestilent Syphoner.Keywords = Flying
