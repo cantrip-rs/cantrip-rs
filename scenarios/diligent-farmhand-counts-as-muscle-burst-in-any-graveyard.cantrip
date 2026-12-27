@@ -1,0 +1,57 @@
+# Diligent Farmhand: "If this card is in a graveyard, effects from spells named Muscle Burst count it as a card named Muscle
+# Burst." Thoughtseize puts Bot2's Farmhand into its graveyard while Bot1's is on the battlefield and doesn't count: the first
+# Muscle Burst gives +4/+4. On turn 3 Bot1's own Farmhand is in its graveyard as well: with the first Muscle Burst and both
+# Farmhands the second gives +6/+6.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Diligent Farmhand
+Memnite
+Muscle Burst
+Thoughtseize
+Muscle Burst
+Island x10
+
+[Bot2 Deck]
+Diligent Farmhand
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Thoughtseize.Cast(Bot2; Ability: Without paying)
+Bot1.Choose(Diligent Farmhand)
+Bot1.Hand.Diligent Farmhand.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Muscle Burst.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Diligent Farmhand
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Diligent Farmhand)
+[T3 Bot1.Main1]
+Bot1.Hand.Muscle Burst.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 7
+Bot1.Battlefield.Memnite.Toughness = 7
