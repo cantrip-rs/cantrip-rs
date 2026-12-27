@@ -600,6 +600,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the Elves its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each Elf it controls, as one more arrives, and none for an opponent's Elf",
     ),
     (
+        "Marauding Knight",
+        "its power and toughness effect counts the Plains its controller's opponents control, and the synthetic boards hold none; its scenarios show +1/+1 for each Plains of the opponent, and none for a Plains of its controller",
+    ),
+    (
         "Helm of the Gods",
         "its effect counts the enchantments its controller controls, and the synthetic boards hold none; its scenario shows none, one and two Alms counted for the creature the Helm is on, and an opponent's Alms not counted",
     ),
