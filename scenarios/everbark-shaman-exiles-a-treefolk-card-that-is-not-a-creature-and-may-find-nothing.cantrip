@@ -1,0 +1,47 @@
+# Everbark Shaman's cost takes "a Treefolk card" of any card type (CR 109.2a): Lignify, a Kindred Enchantment with the subtype
+# Treefolk, is exiled for it. Bot1 then finds nothing although Forest is there (CR 701.23b), and the library is still shuffled.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Everbark Shaman
+Mox Jet
+Entomb
+Island
+Island
+Lignify
+Forest
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Everbark Shaman.Cast
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Black Lotus
+! Bot1.Battlefield.Everbark Shaman.Activate(Cost: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lignify)
+Bot1.Battlefield.Everbark Shaman.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Everbark Shaman
+Exile = Lignify
+Bot1.Searches = 2
+Bot1.Shuffles = 2

@@ -1,0 +1,59 @@
+# Everbark Shaman, {4}{G} 3/5: "{T}, Exile a Treefolk card from your graveyard: Search your library for up to two Forest cards, put
+# them onto the battlefield tapped, then shuffle." With only Black Lotus in the graveyard the cost can't be paid; Entomb puts Rowan
+# Treefolk there. Three Forest cards are refused, and so is Plains; a basic Forest and Breeding Pool, a nonbasic Forest (CR 205.3i),
+# enter tapped. The two shuffles are Entomb's and the Shaman's.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Black Lotus
+Everbark Shaman
+Mox Jet
+Entomb
+Island
+Island
+Rowan Treefolk
+Forest
+Forest
+Breeding Pool
+Plains
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Everbark Shaman.Cast
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Black Lotus
+! Bot1.Battlefield.Everbark Shaman.Activate(Cost: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Rowan Treefolk)
+Bot1.Battlefield.Everbark Shaman.Activate
+? Bot1.Battlefield.Everbark Shaman.Tapped = true
+Bot1.Pass
+? Exile = Rowan Treefolk
+Bot2.Pass
+! Bot1.Search(Forest#1; Forest#2; Breeding Pool)
+! Bot1.Search(Plains)
+Bot1.Search(Forest#1; Breeding Pool)
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Everbark Shaman; Forest; Breeding Pool
+Bot1.Battlefield.Forest#2.Tapped = true
+Bot1.Battlefield.Breeding Pool.Tapped = true
+Bot1.Graveyard = Entomb; Black Lotus
+Bot1.Life = 20
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 2
