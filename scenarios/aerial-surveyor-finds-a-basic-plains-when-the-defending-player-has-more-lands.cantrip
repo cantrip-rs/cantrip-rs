@@ -1,0 +1,55 @@
+# On turn 3 Bot2 has a land and Bot1 none, so attacking Bot2 searches for a basic Plains, which enters tapped (CR 508.5,
+# 603.4). Tundra, a nonbasic Plains, is not found. On turn 5 Bot1 has as many lands as Bot2 and nothing triggers.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Aerial Surveyor
+Memnite x2
+Island x3
+Tundra
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aerial Surveyor.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Aerial Surveyor.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aerial Surveyor > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tundra)
+Bot1.Search(Plains)
+? Bot1.Battlefield.Plains.Tapped = true
+[T5 Bot1.BeginCombat]
+Bot1.Battlefield.Aerial Surveyor.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aerial Surveyor > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Battlefield.Aerial Surveyor.Keywords = Flying
+Bot1.Shuffles = 1
+Bot2.Life = 14
