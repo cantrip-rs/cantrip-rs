@@ -1,0 +1,53 @@
+# Peema Aether-Seer's "Pay {E}{E}{E}: Target creature blocks this turn if able." (CR 602.2, 509.1c). On turn 3 Bot1 pays the three counters
+# of the enters trigger and targets Bot2's Memnite (1/1); Bot2 may then not leave Peema unblocked, so Memnite blocks, and Bot2
+# stays at 20. After combat Galvanic Discharge gives three and Bot1 pays one: with two counters, one short, the ability is refused.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Peema Aether-Seer
+Galvanic Discharge
+Island x25
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Peema Aether-Seer.Cast
+[T2 Bot2.Main1]
+? Bot1.Energy = 3
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Peema Aether-Seer.Activate(Ability: #2; Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Peema Aether-Seer > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Memnite > Peema Aether-Seer)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Memnite
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(1)
+? Bot1.Energy = 2
+! Bot1.Battlefield.Peema Aether-Seer.Activate(Ability: #2; Target: Bot2.Battlefield.Ornithopter; Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Energy = 2
+Bot2.Life = 20

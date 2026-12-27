@@ -1,0 +1,8 @@
+{
+  "name": "Peema Aether-Seer",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you get an amount of {E} (energy counters) equal to the greatest power among creatures you control.\nPay {E}{E}{E}: Target creature blocks this turn if able."
+}
