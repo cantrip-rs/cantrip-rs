@@ -1,0 +1,36 @@
+# Serum Visions costs {U}. Bot1's first land is a Mountain: the cast is refused for want of blue mana (CR 601.2f, 118.3). On turn 3
+# an Island is played, the spell is cast, the draw is Forest and the scry 2 bottoms both cards (Plains, Island).
+[Bot1 Deck]
+Serum Visions
+Mountain
+Island
+Lightning Bolt
+Island
+Island
+Island
+Mox Ruby
+Forest
+Plains
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Serum Visions.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Serum Visions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Plains; Island)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Serum Visions
+Bot1.Hand = Island; Island; Island; Lightning Bolt; Mox Ruby; Forest
+Bot1.Library.Count = 11

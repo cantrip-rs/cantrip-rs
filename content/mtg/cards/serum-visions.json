@@ -1,0 +1,6 @@
+{
+  "name": "Serum Visions",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card. Scry 2."
+}
