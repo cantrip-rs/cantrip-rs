@@ -1,0 +1,68 @@
+# {U}{U}, {T}: gain control of target legendary permanent. Memnite is not legendary. {W}{U} can't pay {U}{U}; {U}{U} out
+# of {W}{U}{U} leaves {W}. Bot1 takes Rograkh, a creature, and then Karakas, a land, and keeps both after Empress Galina
+# dies. Tapped, she can't be activated a second time, though {U}{U}{U} remains.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Empress Galina
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Rograkh, Son of Rohgahh
+Memnite
+Karakas
+Mox Ruby
+Lightning Bolt
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Empress Galina.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Rograkh, Son of Rohgahh.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Karakas.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Empress Galina.Activate(Bot2.Battlefield.Rograkh, Son of Rohgahh; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Empress Galina.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Empress Galina.Activate(Bot2.Battlefield.Rograkh, Son of Rohgahh)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rograkh, Son of Rohgahh.Power = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Empress Galina.Activate(Bot2.Battlefield.Karakas)
+! Bot1.Battlefield.Empress Galina.Activate(Bot2.Battlefield.Karakas; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Empress Galina)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Empress Galina; Black Lotus; Black Lotus
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Rograkh, Son of Rohgahh.Power = 0
+Bot1.Battlefield.Karakas.Tapped = false
+Bot2.Battlefield.Memnite.Power = 1
