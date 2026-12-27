@@ -1,0 +1,57 @@
+# Kilo, Apogee Mind: "becomes tapped" is any tapping (CR 603.2e), not only attacking. On turn 1 Bot1 taps Kilo to pay for Springleaf
+# Drum's mana, and the proliferate takes the Chalice from one to two. On turn 3 Kilo untaps, which triggers nothing, and Twiddle taps it
+# again: the Chalice goes to three.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Everflowing Chalice
+Springleaf Drum
+Kilo, Apogee Mind
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Springleaf Drum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kilo, Apogee Mind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Springleaf Drum.Activate(Tap: Kilo, Apogee Mind; Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Kilo, Apogee Mind.Tapped = false
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Kilo, Apogee Mind)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot1.Battlefield.Kilo, Apogee Mind.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 3
+Stack.Count = 0
