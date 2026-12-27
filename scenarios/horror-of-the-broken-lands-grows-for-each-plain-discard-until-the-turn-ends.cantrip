@@ -1,0 +1,61 @@
+# A plain discard triggers it too: Faithless Looting discards two Islands and the Horror gets +2/+1 twice, 8/6. An opponent's
+# cycling the same turn adds nothing, and on turn 4 it is 4/4 again.
+
+[Bot1 Deck]
+Island
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Horror of the Broken Lands
+Faithless Looting
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Djeru's Resolve
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Horror of the Broken Lands.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horror of the Broken Lands.Power = 8
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Djeru's Resolve.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Djeru's Resolve
+? Bot1.Battlefield.Horror of the Broken Lands.Power = 8
+? Bot1.Battlefield.Horror of the Broken Lands.Toughness = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Horror of the Broken Lands.Power = 4
+Bot1.Battlefield.Horror of the Broken Lands.Toughness = 4

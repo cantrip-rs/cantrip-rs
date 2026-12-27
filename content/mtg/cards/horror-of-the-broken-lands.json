@@ -1,0 +1,8 @@
+{
+  "name": "Horror of the Broken Lands",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever you cycle or discard another card, this creature gets +2/+1 until end of turn.\nCycling {B} ({B}, Discard this card: Draw a card.)"
+}
