@@ -1,0 +1,43 @@
+# Seton's Scout, a 2/1 with reach: "Threshold — This creature gets +2/+2 as long as there are seven or more cards in your graveyard"
+# (CR 207.2c, 604.1). Six Black Lotuses are sacrificed on turn 1 for {G} each, then the Scout is cast: six cards, so it is still
+# 2/1 (the ? lines). Turn 3 draws the seventh Lotus, sacrificed for {G}: seven cards, so it is 4/3.
+
+[Bot1 Deck]
+Seton's Scout
+Black Lotus x7
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Seton's Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Seton's Scout.Power = 2
+? Bot1.Battlefield.Seton's Scout.Toughness = 1
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Seton's Scout.Power = 4
+? Bot1.Battlefield.Seton's Scout.Toughness = 3
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Seton's Scout.Power = 4
+Bot1.Battlefield.Seton's Scout.Toughness = 3
