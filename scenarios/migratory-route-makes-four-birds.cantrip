@@ -1,0 +1,42 @@
+# Migratory Route ({3}{W}{U}) creates four 1/1 white Flying Birds. On turn 5 Bot1 has three Plains and two moxes: Mox Pearl pays
+# the {W} and Mox Sapphire the {U}, with the Plains paying the rest. Its four moxes and three Plains and four Birds make eleven permanents.
+
+[Bot1 Deck]
+Migratory Route
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Plains x3
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Migratory Route.Cast
+
+[Expect]
+Bot1.Graveyard = Migratory Route
+Bot1.Battlefield.Count = 11
+Bot1.Battlefield.Bird Token#1.Power = 1
+Bot1.Battlefield.Bird Token#4.Toughness = 1
+Bot1.Battlefield.Bird Token#4.Keywords = Flying
