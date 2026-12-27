@@ -1,0 +1,75 @@
+# Angelic Armaments, cast on turn 1 with Grizzly Bears. Bot2 has its own Elite Vanguard (2/1, cast on turn 2 with its Plains).
+# On turn 3 Bot1's Equip {4} is refused for the Vanguard (the target must be a creature you control), and the pool is not spent.
+# Bot1 then equips its own Bears for {4}: they are 4/4 with flying, and the Vanguard stays 2/1 with no keywords. The Bears fly
+# over the Vanguard for 4: Bot2 goes 20 to 16.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Angelic Armaments
+Grizzly Bears
+Plains x9
+
+[Bot2 Deck]
+Elite Vanguard
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Angelic Armaments.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Angelic Armaments.Activate(Bot2.Battlefield.Elite Vanguard; Ability: Equip {4})
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Angelic Armaments.Activate(Bot1.Battlefield.Grizzly Bears; Ability: Equip {4})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Angelic Armaments.AttachedTo = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot2.Battlefield.Elite Vanguard.Power = 2
+? Bot2.Battlefield.Elite Vanguard.Toughness = 1
+? Bot2.Battlefield.Elite Vanguard.Keywords = (absent)
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Battlefield.Angelic Armaments.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+Bot2.Battlefield.Elite Vanguard.Power = 2
+Bot2.Battlefield.Elite Vanguard.Keywords = (absent)
+Bot2.Life = 16
