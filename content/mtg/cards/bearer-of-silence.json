@@ -1,0 +1,11 @@
+{
+  "name": "Bearer of Silence",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Eldrazi",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nWhen you cast this spell, you may pay {1}{C}. If you do, target opponent sacrifices a creature. ({C} represents colorless mana.)\nFlying\nThis creature can't block.",
+  "keywords": [
+    "Flying"
+  ]
+}
