@@ -1,0 +1,11 @@
+{
+  "name": "Roil Elemental",
+  "manaCost": "{3}{U}{U}{U}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Flying\nLandfall — Whenever a land you control enters, you may gain control of target creature for as long as you control this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
