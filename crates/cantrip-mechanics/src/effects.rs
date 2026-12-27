@@ -5014,6 +5014,26 @@ pub fn ask_may(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Pu
     Ok(g.ask(player, RequestKind::May { source, purpose })? == Answer::Yes)
 }
 
+/// "You may pay any amount of {E}" (CR 107.14, 608.2d): the resolving item's controller chooses how many of their energy counters to
+/// pay, from none to all they have then, and pays that many at once. How many were paid; none is not paying. Galvanic Discharge,
+/// Die Young and Aether Spike print it, and Territorial Aetherkite as "one or more {E}".
+pub fn pay_any_energy(g: &mut dyn Game, item: &StackItem) -> Result<u32, Suspend> {
+    let you = item.controller;
+    let most = g.state().player(you).energy();
+    let paid = crate::choose::number(g, you, item.object, 0, most, "Pay energy")?;
+    g.pay_energy(you, paid);
+    Ok(paid)
+}
+
+/// "You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. [This spell] deals that much damage to that
+/// [target]" (CR 107.14, 608.2d, 120.3): the first target. Galvanic Discharge and Harnessed Lightning print it.
+pub fn get_three_energy_then_pay_any_for_damage_to_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    you_get_energy::<3>(g, item)?;
+    let paid = pay_any_energy(g, item)?;
+    crate::damage_target(g, item, 0, paid);
+    Ok(())
+}
+
 const MAY_GET_MINUS_ONE: Question =
     Question::new("GetMinusOneMinusOne", "have the targeted creature get -1/-1 until end of turn?", "Chosen as the ability resolves", "Get -1/-1", "Don't");
 const MAY_GET_MINUS_TWO: Question =
