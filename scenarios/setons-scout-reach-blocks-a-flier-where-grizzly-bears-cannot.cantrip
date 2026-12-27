@@ -1,0 +1,49 @@
+# Seton's Scout has reach, so it may block Bot2's Ornithopter (flying, 0/2) on turn 4; Grizzly Bears has no reach and the block
+# is refused. Two Black Lotuses on turn 1 pay for the Bears and the Scout. The Scout has only two cards in its controller's
+# graveyard (the Lotuses), so it is still 2/1 and the threshold does not apply here.
+# Bot2 draws on turn 4 and has eight cards at its cleanup, so it discards an Island after the Ornithopter dies: the Island is on top.
+
+[Bot1 Deck]
+Seton's Scout
+Grizzly Bears
+Black Lotus x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Seton's Scout.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Seton's Scout.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+! Bot1.Block(Grizzly Bears > Ornithopter)
+Bot1.Block(Seton's Scout > Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Island; Ornithopter
+Bot1.Battlefield.Seton's Scout.Power = 2
+Bot1.Battlefield.Seton's Scout.Toughness = 1
+Bot1.Life = 20
