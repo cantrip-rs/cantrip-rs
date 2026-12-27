@@ -1,0 +1,34 @@
+# Grim Hireling: "Whenever one or more creatures you control deal combat damage to a player, create two Treasure tokens." In a game of three,
+# the Hireling hits Bot2 and Memnite hits Bot3 at the same time (CR 510.2): each player was dealt combat damage by one or more of Bot1's
+# creatures, so the ability triggers twice and makes four Treasures (CR 603.2c).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Grim Hireling
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grim Hireling.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Grim Hireling > Bot2; Memnite > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
+Bot3.Life = 19
+Bot1.Battlefield.Treasure Token#4.Tapped = false
+Bot1.Battlefield.Treasure Token#5 = (absent)

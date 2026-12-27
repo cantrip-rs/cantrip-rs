@@ -1,0 +1,46 @@
+# Grim Hireling: "{B}, Sacrifice X Treasures: Target creature gets -X/-X until end of turn. Activate only as a sorcery." Turn 1 Hireling is cast
+# off Black Lotus and a Swamp, and Memnite is cast too. Turn 3 Hireling attacks and deals combat damage, which makes two Treasures. In the
+# second main phase Bot1 sacrifices one Treasure (X = 1) and targets its own Memnite (0/1): it gets -1/-1 and dies. The sorcery-speed ability
+# is used in main phase two, and the other Treasure stays.
+
+[Bot1 Deck]
+Swamp x4
+Black Lotus
+Grim Hireling
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grim Hireling.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Grim Hireling > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Grim Hireling.Activate(Bot1.Battlefield.Memnite; X: 1)
+Bot1.Choose(Treasure Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Treasure Token.Tapped = false

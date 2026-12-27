@@ -1,0 +1,52 @@
+# Grim Hireling: "{B}, Sacrifice X Treasures: Target creature gets -X/-X until end of turn." Turn 3 Hireling attacks for 3 and makes two
+# Treasures. In main phase two Bot1 sacrifices one Treasure (X = 1) and targets Bot2's Grizzly Bears, a 2/2: it becomes 1/1 and survives.
+# A version that gives -2/-2 would kill it, and the Bears' power would be absent. Bot2 does not block the Hireling, so it deals 3 (20 to 17).
+
+[Bot1 Deck]
+Swamp x4
+Black Lotus
+Grim Hireling
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grim Hireling.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Grim Hireling > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Grim Hireling.Activate(Bot2.Battlefield.Grizzly Bears; X: 1)
+Bot1.Choose(Treasure Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Battlefield.Treasure Token.Tapped = false

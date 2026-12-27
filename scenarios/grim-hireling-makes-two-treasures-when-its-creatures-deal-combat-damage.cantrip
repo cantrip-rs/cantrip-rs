@@ -1,0 +1,42 @@
+# Grim Hireling ({3}{B}, 3/2): "Whenever one or more creatures you control deal combat damage to a player, create two Treasure tokens."
+# Turn 1 Black Lotus pays three black and a Swamp the fourth. On turn 3 Hireling attacks an empty board and deals 3 combat damage to Bot2:
+# one trigger, so two Treasures and not four (CR 603.2c, "one or more" triggers once per batch). Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Swamp x5
+Black Lotus
+Grim Hireling
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grim Hireling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Grim Hireling > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Count = 5
