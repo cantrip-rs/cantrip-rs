@@ -1,0 +1,61 @@
+# Burakos, Party Leader {3}{B} 2/4 is an Orc and "also a Cleric, Rogue, Warrior, and Wizard" (CR 604.3). With Acolyte of
+# Xathrid (Cleric), Ali Baba (Rogue), Faerie Miscreant (a second Rogue) and Memnite, the party is Burakos and one
+# creature for each of two other roles: 3 (CR 700.8a). Attacking Bot3, only Bot3 loses 3 life, then 2 more by the
+# damage, and Bot1 creates three Treasures.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Burakos, Party Leader
+Acolyte of Xathrid
+Ali Baba
+Mox Ruby
+Memnite
+Faerie Miscreant
+Mox Sapphire
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Burakos, Party Leader.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burakos, Party Leader.Cast
+[T4 Bot1.Main1]
+? Bot1.Battlefield.Burakos, Party Leader.Subtypes = Cleric; Orc; Rogue; Warrior; Wizard
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ali Baba.Cast
+Bot1.Hand.Acolyte of Xathrid.Cast
+Bot1.Hand.Faerie Miscreant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Burakos, Party Leader > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 17
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot3.Life = 15
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Battlefield.Treasure Token#4 = (absent)

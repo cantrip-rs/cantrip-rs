@@ -1,0 +1,35 @@
+# Burakos, Party Leader and Popular Entertainer, a Background, command one deck: "Choose a Background" (CR 702.124k).
+# Cast from the command zone for {3}{B}, Burakos is the whole party on its own the next turn: Bot2 loses 1 life and 2 by
+# the damage, and Bot1 creates one Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Burakos, Party Leader
+Popular Entertainer
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Command.Burakos, Party Leader.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Command = Popular Entertainer
+Bot1.Attack(Burakos, Party Leader)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 37
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
