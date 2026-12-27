@@ -1,0 +1,67 @@
+# Cabal Executioner (Morph {3}{B}{B}, CR 702.37a): cast face down on turn 1 with Black Lotus's three black, turned up on turn 3
+# for exactly {3}{B}{B} (Swamp and Mox Jet give the two black). It attacks unblocked and deals combat damage; Bot2 then sacrifices
+# exactly one creature of its choice (CR 701.21a), so the Memnite goes and the Ornithopter stays. Two sacrifices would leave Bot2
+# with no creatures.
+
+[Bot1 Deck]
+Black Lotus
+Cabal Executioner
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Executioner.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cabal Executioner > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Cabal Executioner.Power = 2

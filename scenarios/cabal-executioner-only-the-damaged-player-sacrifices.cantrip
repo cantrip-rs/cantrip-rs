@@ -1,0 +1,38 @@
+# Cabal Executioner deals combat damage to Bot2 in a three-player game, so Bot2, "that player", sacrifices its Memnite (CR
+# 701.21a). Bot3's Memnite and Bot1's Ornithopter stay.
+
+[Bot1 Deck]
+Black Lotus
+Cabal Executioner
+Mox Jet
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cabal Executioner.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Cabal Executioner > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Memnite
+Bot3.Battlefield = Memnite
+Bot1.Battlefield.Ornithopter.Power = 0

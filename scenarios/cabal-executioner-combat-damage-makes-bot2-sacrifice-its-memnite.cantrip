@@ -1,0 +1,35 @@
+# Cabal Executioner cast face up for {2}{B}{B} (Black Lotus and a Swamp) on turn 1. On turn 3 it attacks Bot2, which has one Memnite
+# and does not block: the combat damage (2) takes Bot2 from 20 to 18, and that player sacrifices a creature of their choice - the
+# Memnite, the only one, so it is not asked.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Cabal Executioner
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cabal Executioner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cabal Executioner > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Memnite = (absent)

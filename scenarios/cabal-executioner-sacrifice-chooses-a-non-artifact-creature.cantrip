@@ -1,0 +1,71 @@
+# Cabal Executioner (CR 701.21a): the damaged player sacrifices a creature of their choice, and that choice is any creature, not
+# only an artifact. Bot2 has a Memnite and an Ornithopter (both artifact creatures) and a Llanowar Elves ({G}, not an artifact).
+# Bot2 chooses the Elves and it goes; the two artifacts stay. The turn-up and attack are as in the Memnite scenario.
+
+[Bot1 Deck]
+Black Lotus
+Cabal Executioner
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Swamp x10
+
+[Bot2 Deck]
+Llanowar Elves
+Memnite
+Ornithopter
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Executioner.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cabal Executioner > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Llanowar Elves)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Memnite; Ornithopter; Forest
+Bot1.Battlefield.Cabal Executioner.Power = 2
