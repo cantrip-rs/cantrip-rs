@@ -1,0 +1,6 @@
+{
+  "name": "Corrosive Gale",
+  "manaCost": "{X}{G/P}",
+  "type": "Sorcery",
+  "oracleText": "({G/P} can be paid with either {G} or 2 life.)\nCorrosive Gale deals X damage to each creature with flying."
+}

@@ -1,0 +1,36 @@
+# Corrosive Gale ({X}{G/P}), X = 1: it deals exactly 1 damage to each creature with flying. Bot1's Ornithopter (0/2 flying) has 2 toughness,
+# so it survives with 1 damage; a Gale that dealt X+1 would kill it. The {G/P} is paid with Mox Emerald's {G}, so Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Ornithopter
+Corrosive Gale
+Mox Emerald
+Mox Jet
+Mox Ruby
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Corrosive Gale.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Life = 20
