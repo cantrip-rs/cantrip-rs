@@ -1,0 +1,30 @@
+# Monstrosity of the Lake's islandcycling (CR 702.29e): no Island card is left in the library (Taiga is not one), so nothing is found; the card is still discarded for its cost and the library is still shuffled.
+
+[Bot1 Deck]
+Monstrosity of the Lake
+Island x2
+Grizzly Bears x4
+Taiga x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Monstrosity of the Lake.Activate(Ability: Islandcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Monstrosity of the Lake.Activate(Ability: Islandcycling)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = Monstrosity of the Lake
+Bot1.Hand = Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears; Taiga
+Bot1.Shuffles = 1
+Bot1.Searches = 1

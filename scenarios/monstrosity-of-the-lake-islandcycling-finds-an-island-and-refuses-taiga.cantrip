@@ -1,0 +1,33 @@
+# Monstrosity of the Lake's islandcycling (CR 702.29e): an Island card is found and put into the hand. Taiga is a nonbasic Forest Mountain with no Island type, so it is refused.
+
+[Bot1 Deck]
+Monstrosity of the Lake
+Island x2
+Grizzly Bears x4
+Island
+Taiga
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Monstrosity of the Lake.Activate(Ability: Islandcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Monstrosity of the Lake.Activate(Ability: Islandcycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Taiga)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Monstrosity of the Lake
+Bot1.Hand = Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears; Island; Island
+Bot1.Shuffles = 1
+Bot1.Searches = 1

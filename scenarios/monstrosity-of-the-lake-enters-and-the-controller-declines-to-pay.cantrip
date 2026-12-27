@@ -1,0 +1,45 @@
+# Monstrosity of the Lake ({4}{U}): "When this creature enters, you may pay {5}." Bot1 has no mana left, so paying is refused; it
+# declines, and the Monstrosity is an untapped 4/6.
+
+[Bot1 Deck]
+Monstrosity of the Lake
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monstrosity of the Lake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Monstrosity of the Lake.Power = 4
+Bot1.Battlefield.Monstrosity of the Lake.Toughness = 6
+Bot1.Battlefield.Monstrosity of the Lake.Tapped = false
+Bot1.Hand = Island

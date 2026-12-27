@@ -1,0 +1,78 @@
+# Monstrosity of the Lake: "When this creature enters, you may pay {5}. If you do, tap all creatures your opponents control, then
+# put a stun counter on each of those creatures." On turn 9 Bot1 has ten mana, five for the spell and five for the trigger.
+# Bot2's Shield Sphere, an artifact creature, and Aegis Turtle, which is no artifact, are both tapped and stunned.
+
+[Bot1 Deck]
+Monstrosity of the Lake
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island
+Island x14
+
+[Bot2 Deck]
+Shield Sphere
+Aegis Turtle
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Monstrosity of the Lake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#5.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Monstrosity of the Lake.Power = 4
+Bot1.Battlefield.Monstrosity of the Lake.Tapped = false
+Bot2.Battlefield.Shield Sphere.Tapped = true
+Bot2.Battlefield.Shield Sphere.Counters.Stun = 1
+Bot2.Battlefield.Aegis Turtle.Tapped = true
+Bot2.Battlefield.Aegis Turtle.Counters.Stun = 1
+Bot1.Life = 20
+Bot2.Life = 20

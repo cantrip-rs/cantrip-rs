@@ -1,0 +1,54 @@
+# Monstrosity of the Lake with three players: "tap all creatures your opponents control, then put a stun counter on each of those
+# creatures." Twiddle has tapped Bot2's Memnite already, and it gets its stun counter all the same, as does Bot3's Phyrexian
+# Walker. Bot1's own Memnite and Monstrosity are left alone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Show and Tell
+Omniscience
+Monstrosity of the Lake
+Twiddle
+Memnite
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Bot3 Deck]
+Phyrexian Walker
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#3.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot3.Choose(Phyrexian Walker)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Modes(Tap)
+Bot1.Hand.Monstrosity of the Lake.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot3.Battlefield.Phyrexian Walker.Tapped = false
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.PayCost
+
+[Expect]
+Turn = 1
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Battlefield.Memnite.Counters.Stun = 1
+Bot3.Battlefield.Phyrexian Walker.Tapped = true
+Bot3.Battlefield.Phyrexian Walker.Counters.Stun = 1
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Memnite.Counters.Stun = (absent)
+Bot1.Battlefield.Monstrosity of the Lake.Tapped = false
