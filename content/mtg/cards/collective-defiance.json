@@ -1,0 +1,6 @@
+{
+  "name": "Collective Defiance",
+  "manaCost": "{1}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Escalate {1} (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target player discards all the cards in their hand, then draws that many cards.\n• Collective Defiance deals 4 damage to target creature.\n• Collective Defiance deals 3 damage to target opponent or planeswalker."
+}

@@ -1,0 +1,29 @@
+# Collective Defiance cast with only its discard mode costs {1}{R}{R}, three mana, paid by Black Lotus (Color: Red). Bot2 holds only
+# Islands, so the discard puts every Island into its graveyard and it draws the same number back.
+
+[Bot1 Deck]
+Collective Defiance
+Black Lotus
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Collective Defiance.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Island; Island; Island; Island; Island; Island; Island; Island
+Bot1.Graveyard = Collective Defiance; Black Lotus

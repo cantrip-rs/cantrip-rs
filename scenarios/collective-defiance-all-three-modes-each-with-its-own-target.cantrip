@@ -1,0 +1,50 @@
+# Collective Defiance with all three modes costs {1}{R}{R} and two escalates of {1}: five mana, paid exactly. Bot1 discards its two
+# Islands and draws two, Bot2's Shield Sphere is dealt 4, and Bot2 is dealt 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Collective Defiance
+Island
+Island
+Mox Pearl
+Swamp
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Collective Defiance.Cast
+Bot1.Modes(1; 2; 3)
+Bot1.Target(Bot1)
+Bot1.Target(Shield Sphere)
+Bot1.Target(Bot2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Forest
+Bot1.Graveyard = Collective Defiance; Island; Island; Black Lotus
+Bot2.Battlefield.Shield Sphere.Damage = 4
+Bot2.Life = 17
