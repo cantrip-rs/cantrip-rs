@@ -1,0 +1,49 @@
+# Biowaste Blob: "Oozes you control get +1/+1" counts the Blob itself, a 1/1. Turn 3: Isamaru is still in the command zone, so the
+# ability doesn't trigger. It is then cast; not in Bot2's upkeep, but in Bot1's on turn 5 a token is made, and the two Blobs, each
+# giving +1/+1 to both, are 2/2. Memnite, no Ooze, stays 1/1.
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Variant]
+Bot1: hand 5; maximum 10
+
+[Bot1 Deck]
+Black Lotus x2
+Biowaste Blob
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Biowaste Blob.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Biowaste Blob.Power = 1
+? Bot1.Battlefield.Biowaste Blob.Toughness = 1
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Biowaste Blob.ManaValue = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Biowaste Blob.ManaValue = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Biowaste Blob#2.ManaValue = 4
+? Bot1.Battlefield.Biowaste Blob#3 = (absent)
+? Bot1.Battlefield.Biowaste Blob#2.Token = true
+? Bot1.Battlefield.Biowaste Blob#2.Power = 2
+? Bot1.Battlefield.Biowaste Blob#1.Toughness = 2
