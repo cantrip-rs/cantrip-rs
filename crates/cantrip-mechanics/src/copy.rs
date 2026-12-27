@@ -260,6 +260,15 @@ pub fn create_token_copy_exiled_at_next_end_step(g: &mut dyn Game, item: &StackI
     Ok(())
 }
 
+/// "Create a token that's a copy of [this], except it isn't legendary" (CR 707.2, 707.9b, 111.1) as a whole effect: the copiable values
+/// of the ability's own source, a permanent or a spell, as they are or as they last were (CR 608.2h). A token the ability makes and no
+/// copy of a spell, so nothing is cast; a copy of the token isn't legendary either. Ran and Shaw and Osgood, Operation Double print it.
+pub fn create_a_nonlegendary_copy_of_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let values = g.copiable_values(item.object).nonlegendary();
+    g.create_token_copies_of(values, item.controller, 1)?;
+    Ok(())
+}
+
 /// "Create a token that's a copy of [a card], except it's a [subtype] in addition to its other types" (CR 707.2, 707.9b, 111.1) for
 /// `controller`: the copiable values of `card` (an exiled card is copied as it was printed), with the creature type `subtype` as a
 /// word of `source`'s text (CR 612) added, and with "it isn't legendary" too when `nonlegendary`. A copy of the token has the
