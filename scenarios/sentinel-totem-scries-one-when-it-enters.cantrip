@@ -1,0 +1,26 @@
+# Sentinel Totem ({1}, "When this artifact enters, scry 1."): Island pays for it on turn 1. The scry sees Island, which goes to the
+# bottom; the hand keeps Plains, Forest, Swamp, Lightning Bolt and Mountain.
+[Bot1 Deck]
+Island
+Sentinel Totem
+Plains
+Forest
+Swamp
+Lightning Bolt
+Mountain
+Island
+Mountain
+Plains
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sentinel Totem.Cast
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Plains; Forest; Swamp; Lightning Bolt; Mountain
+Bot1.Battlefield = Island; Sentinel Totem

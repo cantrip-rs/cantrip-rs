@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel Totem",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, scry 1. (Look at the top card of your library. You may put that card on the bottom.)\n{T}, Exile this artifact: Exile all graveyards."
+}
