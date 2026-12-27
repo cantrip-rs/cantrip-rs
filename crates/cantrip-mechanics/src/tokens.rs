@@ -1215,6 +1215,19 @@ pub fn each_opponent_creates(g: &mut dyn Game, item: &StackItem, def: &'static C
     g.create_tokens_together(&tokens)
 }
 
+/// "You and [another player] each create a [token]", once for each of `others` (CR 111.1, 101.4): one `def` for `you` and one for
+/// that player each time, in turn order starting with the active player, all made together as one event. Bloodroot Apothecary
+/// (you and target opponent) and Master of Ceremonies ("for each player who chose money, you and that player ...") print it.
+pub fn you_and_each_create(g: &mut dyn Game, def: &'static CardDef, you: PlayerId, others: &[PlayerId]) -> Result<Vec<ObjectId>, Suspend> {
+    let def = g.card_id(def);
+    let mut tokens: Vec<(CardId, PlayerId)> = Vec::new();
+    for player in g.state().apnap() {
+        let count = if player == you { others.len() } else { others.iter().filter(|&&other| other == player).count() };
+        tokens.extend(std::iter::repeat_n((def, player), count));
+    }
+    g.create_tokens_together(&tokens)
+}
+
 /// "Create `count` 2/1 red Klingon Warrior creature tokens with haste" (CR 111.1): the KLINGON token, made together as one
 /// event (CR 101.4). Boarding Action, Cha'DIch Investigator, The Duras Sisters and Sins of the Father make it.
 pub fn create_klingons(g: &mut dyn Game, controller: PlayerId, count: u32) -> Result<(), Suspend> {
