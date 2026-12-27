@@ -4219,6 +4219,15 @@ pub fn another_creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
+/// "Whenever another colorless creature you control enters" (CR 603.6a, 105.2c): `another_creature_you_control_enters`, of a
+/// creature with no color as it stands on the battlefield (`Chars.colors` empty, a colored one being no match). The trigger's
+/// subject is the entering creature. Flayer Drone and Glaring Fleshraker print it.
+pub fn another_colorless_creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = another_creature_you_control_enters(q, me, event)?;
+    let Event::ZoneChange { new, .. } = event else { return None };
+    if q.chars(*new).colors.is_empty() { Some(fired) } else { None }
+}
+
 /// "Whenever a creature you control with flying enters" (CR 603.6a, 702.9): a creature under your control as it enters, the source
 /// included, that has flying as it enters (the layers give it, CR 603.6a), about that creature. A source that something else gives
 /// flying to sees its own entry. Dragon Tempest and Waterkin Shaman print it.
