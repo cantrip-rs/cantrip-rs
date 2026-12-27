@@ -1,0 +1,41 @@
+# Ultramarines Honour Guard, {3}{W} 2/2, with squad {2} (CR 702.157a) paid once on turn 11 with six Plains: a token copy enters,
+# and each Guard gives the other +1/+1 (CR 613.4c), so both are 3/3. Bot2 has only Islands and no creature.
+
+[Bot1 Deck]
+Plains x5
+Ultramarines Honour Guard
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Hand.Ultramarines Honour Guard.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ultramarines Honour Guard#1.Power = 3
+Bot1.Battlefield.Ultramarines Honour Guard#2.Power = 3
+Bot1.Battlefield.Ultramarines Honour Guard#1.Toughness = 3
+Bot1.Battlefield.Ultramarines Honour Guard#2.Toughness = 3
+Bot1.Battlefield.Count = 8
