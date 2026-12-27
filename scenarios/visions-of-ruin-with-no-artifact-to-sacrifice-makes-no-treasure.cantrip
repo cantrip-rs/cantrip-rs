@@ -1,0 +1,38 @@
+# No opponent controls an artifact as Visions of Ruin resolves, so no Treasure is made. Bot1 has no commander, and nine mana is
+# not enough for the flashback {8}{R}{R}.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Visions of Ruin
+Island x40
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Visions of Ruin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Visions of Ruin.Cast(Ability: Flashback; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Count = 9
+Bot1.Graveyard = Visions of Ruin
