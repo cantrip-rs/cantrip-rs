@@ -1,0 +1,73 @@
+# Mite Overseer ({3}{W}) cast on turn 1 with four Moxen (Pearl pays {W}). On turn 3 its {3}{W/P} ability is paid from the four
+# Moxen (the {W/P} from Pearl's white), and the Phyrexian Mite it makes is 2/1 with first strike on Bot1's turn (CR 604.1, 613.1f).
+# On Bot2's turn 4 the same token is 1/1 again. On turn 5 it attacks as 2/1 and deals 2 to Bot2. The nontoken Ornithopter (0/2) is
+# not buffed on turn 3, and Mite Overseer itself stays 4/2.
+
+[Bot1 Deck]
+Mite Overseer
+Ornithopter
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mite Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mite Overseer.Power = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mite Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Mite Token.Power = 2
+? Bot1.Battlefield.Phyrexian Mite Token.Toughness = 1
+? Bot1.Battlefield.Phyrexian Mite Token.Keywords = CantBlock; FirstStrike
+? Bot1.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Phyrexian Mite Token.Power = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Phyrexian Mite Token.Power = 2
+Bot1.Attack(Phyrexian Mite Token > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Battlefield.Mite Overseer.Power = 4
+Bot1.Battlefield.Mite Overseer.Keywords = FirstStrike
+Bot1.Mana =
