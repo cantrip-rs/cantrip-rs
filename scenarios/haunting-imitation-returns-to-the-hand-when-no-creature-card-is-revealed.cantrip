@@ -1,0 +1,23 @@
+# Both players reveal an Island: no token, and Haunting Imitation returns to Bot1's hand.
+
+[Variant]
+Bot1: hand 2; maximum 7
+
+[Bot1 Deck]
+Black Lotus
+Haunting Imitation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Haunting Imitation.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Haunting Imitation
+Bot1.Battlefield =

@@ -1,0 +1,36 @@
+# Haunting Imitation: Bot1 reveals Hill Giant and Bot2 Memnite. Bot1 creates both tokens, 1/1 Spirits with flying besides what the cards
+# are. The cards stay on top of the libraries: Bot2 draws Memnite on turn 2. The spell isn't returned to the hand.
+
+[Variant]
+Bot1: hand 2; maximum 7
+
+[Bot1 Deck]
+Black Lotus
+Haunting Imitation
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Haunting Imitation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 1
+? Bot1.Battlefield.Hill Giant.Toughness = 1
+? Bot1.Battlefield.Hill Giant.Subtypes = Giant; Spirit
+? Bot1.Battlefield.Hill Giant.Keywords = Flying
+? Bot1.Battlefield.Memnite.Types = Artifact; Creature
+? Bot1.Battlefield.Memnite.Subtypes = Construct; Spirit
+? Bot1.Hand.Count = 0
+? Bot1.Library.Count = 21
+[T2 Bot2.Main1]
+? Bot2.Hand.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield = Hill Giant; Memnite
