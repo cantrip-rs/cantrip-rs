@@ -1,0 +1,78 @@
+# Lara Croft, Tomb Raider exiles Mox Amber on turn 3, and Bot1 leaves it. On turn 5 her ability targets Mox Opal, which Bot2 exiles with Tormod's Crypt in response: with its one target
+# illegal the ability doesn't resolve (CR 608.2b), so Mox Amber isn't playable after combat though it has its counter. On turn 7 she attacks with nothing to target, and it is.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lara Croft, Tomb Raider
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Faithless Looting
+Mox Amber
+Mox Opal
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Lara Croft, Tomb Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Mox Amber; Mox Opal)
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lara Croft, Tomb Raider > Bot2)
+Bot1.Target(Bot2.Graveyard.Mox Amber)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Mox Amber.Counters.Discovery = 1
+[T5 Bot1.Main1]
+Bot1.Attack(Lara Croft, Tomb Raider > Bot2)
+Bot1.Target(Bot2.Graveyard.Mox Opal)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Exile = Mox Amber; Mox Opal; Faithless Looting; Tormod's Crypt
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Stack.Count = 0
+? Bot2.Exile.Mox Amber.Counters.Discovery = 1
+! Bot1.Exile.Mox Amber.Cast
+[T7 Bot1.Main1]
+Bot1.Attack(Lara Croft, Tomb Raider > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Exile.Mox Amber.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile = Mox Opal; Faithless Looting; Tormod's Crypt
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Lara Croft, Tomb Raider; Treasure Token; Treasure Token; Treasure Token; Mox Amber

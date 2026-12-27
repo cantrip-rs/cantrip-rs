@@ -1,0 +1,12 @@
+{
+  "name": "Lara Croft, Tomb Raider",
+  "manaCost": "{G}{U}{R}",
+  "type": "Legendary Creature — Human Ranger",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "First strike, reach\nWhenever Lara Croft attacks, exile up to one target legendary artifact card or legendary land card from a graveyard and put a discovery counter on it. You may play a card from exile with a discovery counter on it this turn.\nRaid — At end of combat on your turn, if you attacked this turn, create a Treasure token.",
+  "keywords": [
+    "FirstStrike",
+    "Reach"
+  ]
+}
