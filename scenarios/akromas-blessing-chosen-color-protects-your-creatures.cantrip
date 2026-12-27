@@ -1,0 +1,40 @@
+# Akroma's Blessing ({2}{W} instant): choose a color; creatures you control gain protection from it until end of turn. Bot1 pays
+# with Mox Pearl, Mox Sapphire and Island, chooses Blue, and its Memnite has protection from blue after the spell resolves.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Memnite
+Akroma's Blessing
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Akroma's Blessing.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.ProtectionFrom = Blue
+Bot1.Graveyard = Akroma's Blessing

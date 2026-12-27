@@ -1,0 +1,56 @@
+# Akroma's Blessing ({2}{W}) gives protection from the chosen colour to every creature Bot1 controls. Bot1 chooses Blue with Pegasus Courser on the
+# battlefield: the Courser is not an artifact, so a version that protects only artifact creatures leaves it unprotected. Memnite (an artifact creature) is protected too.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Memnite
+Pegasus Courser
+Akroma's Blessing
+Island x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pegasus Courser.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Akroma's Blessing.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Pegasus Courser.ProtectionFrom = Blue
+Bot1.Battlefield.Memnite.ProtectionFrom = Blue
+Bot1.Graveyard = Akroma's Blessing
