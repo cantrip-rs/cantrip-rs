@@ -1,0 +1,55 @@
+# Aven Warcraft ({2}{W}) at exactly seven cards in Bot1's graveyard: creatures Bot1 controls get +0/+2, and the color Bot1 chooses
+# (blue) is protection for each of them until end of turn (CR 611.2c, 608.2c, 702.16). Memnite is the only creature; it is 1/1 before
+# the spell, so toughness 3 and protection from blue are the two things the spell adds. Five Black Lotuses are sacrificed on turn 1;
+# on turn 5 two more are cast and sacrificed for white mana, which pays {2}{W} and makes the seventh card in the graveyard.
+
+[Bot1 Deck]
+Aven Warcraft
+Memnite
+Black Lotus x7
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Aven Warcraft.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 8
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.ProtectionFrom = Blue

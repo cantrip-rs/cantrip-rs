@@ -1,0 +1,6 @@
+{
+  "name": "Aven Warcraft",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +0/+2 until end of turn.\nThreshold — If there are seven or more cards in your graveyard, choose a color. Creatures you control also gain protection from the chosen color until end of turn."
+}

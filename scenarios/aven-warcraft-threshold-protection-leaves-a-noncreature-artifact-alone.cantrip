@@ -1,0 +1,63 @@
+# Aven Warcraft ({2}{W}) at exactly seven cards in Bot1's graveyard: creatures Bot1 controls get +0/+2 and protection from the chosen
+# colour (black). Only creatures get the protection (CR 702.16, 611.2c). Black Lotus #7 stays on the battlefield, unactivated, when
+# the Warcraft resolves, and it is not a creature, so it has no protection from black. Memnite is a creature and does have it.
+# Lotuses 1-5 are sacrificed on turn 1, Lotus 6 on turn 3, and Lotus 8 on turn 7 for white mana that pays {2}{W}.
+
+[Bot1 Deck]
+Aven Warcraft
+Memnite
+Black Lotus x8
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: White)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Aven Warcraft.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+
+[Expect]
+Turn = 7
+Bot1.Graveyard.Count = 8
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.ProtectionFrom = Black
+Bot1.Battlefield.Black Lotus.ProtectionFrom = (absent)
