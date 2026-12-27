@@ -1,0 +1,61 @@
+# Kozilek's Return costs {2}{R}: refused with {G}{G}{G}, and {G} is left over. It deals 2 damage to each creature. Cast
+# later, the Eldrazi creature Drowner of Truth (mana value 7) lets Bot1 exile it from the graveyard for 5 damage to each
+# creature before the Drowner resolves (CR 113.6m).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Kozilek's Return
+Drowner of Truth
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Shield Sphere
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Kozilek's Return.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kozilek's Return.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Bot2.Battlefield.Shield Sphere.Damage = 2
+? Bot1.Graveyard.Kozilek's Return.Colors =
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Drowner of Truth.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Kozilek's Return
+? Stack.Count = 1
+? Bot2.Battlefield.Shield Sphere.Damage = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Shield Sphere
+Bot2.Graveyard = Phyrexian Walker; Memnite
+Bot1.Battlefield.Drowner of Truth.Damage = 0
+Exile = Kozilek's Return
