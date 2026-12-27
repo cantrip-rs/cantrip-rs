@@ -1,0 +1,57 @@
+# Mass Diminish on a creature that is no artifact: Bot2's Savannah Lions (2/1) is 1/1 after the cast from hand on turn 3 and 2/1 again on
+# turn 5. On turn 7 the flashback {3}{U} is paid by exactly four Islands: the Lions is 1/1 again and Mass Diminish is exiled.
+
+[Bot1 Deck]
+Island
+Island
+Mass Diminish
+Memnite
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mass Diminish.Cast(Bot2)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Savannah Lions.Power = 1
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Graveyard.Mass Diminish.Cast(Bot2; Ability: Flashback)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Savannah Lions.Power = 1
+
+[Expect]
+Exile = Mass Diminish
+Bot2.Life = 20
