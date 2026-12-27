@@ -1,0 +1,45 @@
+# Baru, Fist of Krosa's grandeur: "Discard another card named Baru, Fist of Krosa: Create an X/X green Wurm creature token, where X is the
+# number of lands you control." Turn 1 Forest and Black Lotus; turn 3 a second Forest, then Black Lotus (GGG) and the two Forests pay
+# for one Baru. Grandeur discards the second Baru from hand while the two Forests are the lands Bot1 controls: a 2/2 green Wurm. The
+# Black Lotus is sacrificed for its mana, so the graveyard holds Black Lotus and the discarded Baru. With no
+# other Baru in hand the ability can't be activated again.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Baru, Fist of Krosa
+Baru, Fist of Krosa
+Forest
+Forest
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Baru, Fist of Krosa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Baru, Fist of Krosa.Activate(Ability: Grandeur)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Baru, Fist of Krosa.Activate(Ability: Grandeur; Cost: short)
+? Turn = 3
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Wurm Token.Power = 2
+Bot1.Battlefield.Wurm Token.Toughness = 2
+Bot1.Battlefield.Wurm Token.Colors = Green
+Bot1.Hand.Baru, Fist of Krosa = (absent)
+Bot1.Graveyard.Count = 2

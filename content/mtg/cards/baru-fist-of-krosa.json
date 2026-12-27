@@ -1,0 +1,8 @@
+{
+  "name": "Baru, Fist of Krosa",
+  "manaCost": "{3}{G}{G}",
+  "type": "Legendary Creature — Human Druid",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever a Forest enters, green creatures you control get +1/+1 and gain trample until end of turn.\nGrandeur — Discard another card named Baru, Fist of Krosa: Create an X/X green Wurm creature token, where X is the number of lands you control."
+}

@@ -1,0 +1,41 @@
+# Baru, Fist of Krosa: "Whenever a Forest enters, green creatures you control get +1/+1 and gain trample until end of
+# turn." On turn 3 Bot1's Forest makes Baru 5/5 with trample; Bot2's green Glistener Elf stays 1/1. On turn 4 Baru has
+# no trample.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Baru, Fist of Krosa
+Forest
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Glistener Elf
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Baru, Fist of Krosa.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Glistener Elf.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Baru, Fist of Krosa.Power = 5
+? Bot1.Battlefield.Baru, Fist of Krosa.Keywords = Trample
+? Bot2.Battlefield.Glistener Elf.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Baru, Fist of Krosa.Power = 4
+Bot1.Battlefield.Baru, Fist of Krosa.Keywords = (absent)
