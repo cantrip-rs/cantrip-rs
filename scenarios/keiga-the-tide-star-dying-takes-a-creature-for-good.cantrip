@@ -1,0 +1,51 @@
+# Keiga flies over Grizzly Bears for 5. Sacrificed to Viscera Seer, it dies and Bot1 gains control of Grizzly Bears,
+# with no duration (CR 611.2a): it is still Bot1's on Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus x2
+Keiga, the Tide Star
+Mox Jet
+Viscera Seer
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Keiga, the Tide Star.Cast
+? Bot1.Mana =
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Keiga, the Tide Star > Bot2)
+! Bot2.Block(Grizzly Bears > Keiga, the Tide Star)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Keiga, the Tide Star)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
