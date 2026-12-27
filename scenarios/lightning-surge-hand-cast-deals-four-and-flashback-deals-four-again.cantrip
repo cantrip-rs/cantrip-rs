@@ -1,0 +1,54 @@
+# Lightning Surge {3}{R}{R} cast from hand on Turn 1 with five Moxen (fewer than seven cards in the graveyard, so no threshold): 4 damage
+# to Bot2. On Turn 3 the flashback {5}{R}{R} is refused with six sources (mana short), then paid with seven (two Moxen of red, three of
+# white, two Mountains) for another 4, and the spell is exiled.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Lightning Surge
+Mountain x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Lightning Surge.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Lightning Surge.Cast(Bot2; Ability: Flashback; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Graveyard.Lightning Surge.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Lightning Surge
+Bot2.Life = 12
+Bot1.Graveyard.Count = 0
