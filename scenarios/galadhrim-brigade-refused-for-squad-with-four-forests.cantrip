@@ -1,0 +1,31 @@
+# Galadhrim Brigade, squad {1}{G} (CR 702.157a): kicked it costs five, so four Forests on turn 7 refuse the cast for the mana
+# (CR 601.2f, 118.3). The Brigade stays in hand.
+
+[Bot1 Deck]
+Forest x5
+Galadhrim Brigade
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Galadhrim Brigade.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
