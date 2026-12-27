@@ -102,6 +102,15 @@ pub fn gain_control_of_target_spell_and_choose_new_targets(g: &mut dyn Game, ite
     g.choose_new_targets(Target::Object(spell), item.controller)
 }
 
+/// "Gain control of target [permanent] ..." for each of several targets, with no duration (CR 611.2a, 613.1b): every target still
+/// legal is taken, all at once (CR 608.2b), and the control lasts until the end of the game. Bilbo's Burglaring, Blatant Thievery
+/// and Tempted by the Oriq print it with a slot for each opponent, Mass Manipulation with X targets.
+pub fn gain_control_of_targets_for_good(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let permanents = crate::targets::legal_objects(g, item);
+    g.gain_control_of_all(item.object, &permanents, item.controller, Duration::Indefinite);
+    Ok(())
+}
+
 /// "Gain control of target creature. It becomes a [creature type] in addition to its other types." Two sentences, two
 /// continuous effects: the control change (layer 2, CR 613.1b) and then, at a later timestamp, the added type `TYPE`
 /// (`lands::sub(..)`; layer 4, CR 613.1d, 205.1b), read through the words of the source's text (CR 612.2). Neither has a
@@ -6904,14 +6913,22 @@ pub fn each_ones_controller_draws(g: &mut dyn Game, permanents: &[ObjectId], exi
 /// "Gain control of [permanents] until end of turn. Untap them. They gain haste until end of turn." (CR 613.1b, 611.2a, 611.2c,
 /// 702.10): `permanents`, fixed as `item` begins this, change hands at once (CR 603.2c), untap together, and each gains haste.
 /// Three sentences, so state triggers are judged between them (CR 603.8, 608.2c). One already untapped, or already its
-/// controller's, gets the rest all the same. Broadcast Takeover, Call for Aid, Harness by Force,
-/// In the Darkness Bind Them and Mutinous Massacre print it.
+/// controller's, gets the rest all the same. Broadcast Takeover, Call for Aid, In the Darkness Bind
+/// Them and Mutinous Massacre print it; `gain_control_untap_and_haste_of_targets_until_end_of_turn` is it for a spell's targets.
 pub fn gain_control_untap_and_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem, permanents: &[ObjectId]) {
     g.gain_control_of_all(item.object, permanents, item.controller, Duration::EndOfTurn);
     g.end_sentence();
     g.untap_together(permanents);
     g.end_sentence();
     each_gains_haste_until_end_of_turn(g, item, permanents);
+}
+
+/// `gain_control_untap_and_haste_until_end_of_turn` for every target of `item` still legal as it begins to resolve (CR 608.2b), as a whole
+/// effect. Harness by Force (any number of target creatures) and Mass Mutiny (a slot for each opponent) print it.
+pub fn gain_control_untap_and_haste_of_targets_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let permanents = crate::targets::legal_objects(g, item);
+    gain_control_untap_and_haste_until_end_of_turn(g, item, &permanents);
+    Ok(())
 }
 
 /// "The total number of creatures those players control" / "creatures those opponents control" (CR 608.2b, 608.2h): the
@@ -6975,7 +6992,7 @@ pub fn exile_all_graveyards(g: &mut dyn Game) {
 
 /// "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn." (CR 613.1b,
 /// 611.2a, 702.10): the resolving spell's first target, if it is still legal (CR 608.2b), which it returns. Act of Treason
-/// and Vengeful Possession print it (Threaten, Traitorous Blood with trample too); one the caster already controls is
+/// and Vengeful Possession print it (Threaten untaps first: `untap_gain_control_and_haste`); one the caster already controls is
 /// untapped and given haste all the same (Act of Treason's ruling).
 pub fn gain_control_untap_haste(g: &mut dyn Game, item: &StackItem) -> Option<ObjectId> {
     gain_control_untap_haste_for(g, item, Duration::EndOfTurn)
@@ -6985,6 +7002,68 @@ pub fn gain_control_untap_haste(g: &mut dyn Game, item: &StackItem) -> Option<Ob
 /// Claim the Firstborn print it of a creature, Infernal Captor of an artifact or creature.
 pub fn gain_control_untap_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     gain_control_untap_haste(g, item);
+    Ok(())
+}
+
+/// "Gain control of target [permanent] ... Untap it.", the first two sentences of a text whose next one gives it more than haste alone
+/// (CR 613.1b, 611.2a, 701.26b): the first target, if it is still legal (CR 608.2b), taken for `duration`, then untapped. It returns the
+/// permanent for the sentences after it, which must not ask for the target again: legality is judged once, as the resolution
+/// begins (CR 608.2b), and a permanent that now has its new controller's protection or shroud is the same "it" (CR 608.2c). Ends the
+/// second sentence too. Furnace Reins, Invoke the Winds and Momo's Heist print it.
+pub fn gain_control_and_untap(g: &mut dyn Game, item: &StackItem, duration: Duration) -> Option<ObjectId> {
+    let it = crate::targets::object(g, item, 0)?;
+    g.gain_control(item.object, it, item.controller, duration);
+    g.end_sentence();
+    g.untap(it);
+    g.end_sentence();
+    Some(it)
+}
+
+/// "Gain control of target creature until end of turn. Untap it. It gains [keyword] and haste until end of turn." (CR 611.2a, 702.10):
+/// `gain_control_and_untap`, then `KEYWORDS`, haste among them, by one effect, as the one sentence says. Lose Calm and The Beast,
+/// Deathless Prince (menace and haste) and Traitorous Blood (trample and haste) print it.
+pub fn gain_control_untap_and_give_keywords_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = gain_control_and_untap(g, item, Duration::EndOfTurn) else { return Ok(()) };
+    g.add_effect(item.object, creature, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "Gain control of target creature until end of turn. Untap that creature. It gets +N/+0 and gains haste until end of turn." (CR
+/// 611.2a, 613.4c, 702.10): `gain_control_and_untap`, then the pump and the haste in one instruction, as the one sentence says.
+/// Unwilling Recruit prints it with X; `gain_control_untap_pump_and_haste_until_end_of_turn` is the fixed number's.
+pub fn gain_control_untap_pump_and_haste(g: &mut dyn Game, item: &StackItem, power: i32) {
+    let Some(creature) = gain_control_and_untap(g, item, Duration::EndOfTurn) else { return };
+    instruction(g, |g| {
+        crate::pump(g, item.object, creature, power, 0);
+        crate::haste_until_end_of_turn(g, item.object, creature);
+    });
+}
+
+/// `gain_control_untap_pump_and_haste` with a printed number, as a whole effect: Malevolent Whispers, Mascot Interception and
+/// Traitorous Instinct print it with +2/+0.
+pub fn gain_control_untap_pump_and_haste_until_end_of_turn<const POWER: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    gain_control_untap_pump_and_haste(g, item, POWER);
+    Ok(())
+}
+
+/// "Untap target [permanent] and gain control of it until end of turn. It gains haste until end of turn." (CR 608.2c, 611.2a, 702.10):
+/// the first target, if it is still legal (CR 608.2b), untapped first, while its old controller still controls it, and taken in the same
+/// instruction, then given haste. It returns the permanent, for the sentences after it. Flash Conscription prints it, and
+/// `untap_gain_control_and_haste_until_end_of_turn` is the cards' whose text ends there.
+pub fn untap_gain_control_and_haste(g: &mut dyn Game, item: &StackItem) -> Option<ObjectId> {
+    let it = crate::targets::object(g, item, 0)?;
+    instruction(g, |g| {
+        g.untap(it);
+        g.gain_control(item.object, it, item.controller, Duration::EndOfTurn);
+    });
+    g.end_sentence();
+    crate::haste_until_end_of_turn(g, item.object, it);
+    Some(it)
+}
+
+/// `untap_gain_control_and_haste` as a whole effect: Temporary Insanity, Threaten and Word of Seizing print it.
+pub fn untap_gain_control_and_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    untap_gain_control_and_haste(g, item);
     Ok(())
 }
 
@@ -7047,13 +7126,7 @@ pub fn you_and_opponent_swap_creatures_until_end_of_turn(g: &mut dyn Game, item:
 /// and taken in one instruction, then given haste, then watched by the card's delayed ability 0 (`triggers::YOU_LOSE_CONTROL_OF_THIS`
 /// into `tap_subject`). Ray of Command (a creature) and Magus of the Unseen (an artifact) print it; the target filter is theirs.
 pub fn untap_and_borrow_tapping_it_when_lost(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(it) = crate::targets::object(g, item, 0) else { return Ok(()) };
-    instruction(g, |g| {
-        g.untap(it);
-        g.gain_control(item.object, it, item.controller, Duration::EndOfTurn);
-    });
-    g.end_sentence();
-    crate::haste_until_end_of_turn(g, item.object, it);
+    let Some(it) = untap_gain_control_and_haste(g, item) else { return Ok(()) };
     g.end_sentence();
     g.delayed_trigger(DelayedWhen::WhenEvent, item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::Object(it));
     Ok(())
