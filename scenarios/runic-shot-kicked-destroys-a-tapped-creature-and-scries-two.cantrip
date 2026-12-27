@@ -1,0 +1,39 @@
+# Runic Shot ({W}, kicker {U}, "Destroy target tapped creature. If kicked, scry 2."): Bot1's Ornithopter attacks on turn 3 and stays tapped.
+# Plains and Mox Sapphire pay the kicked cost {W}{U}; the Ornithopter is destroyed and scry 2 bottoms the Island and the Mountain.
+[Bot1 Deck]
+Plains
+Ornithopter
+Mox Sapphire
+Runic Shot
+Lightning Bolt
+Island
+Mountain
+Island
+Island
+Mountain
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Ornithopter > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Runic Shot.Cast(Bot1.Battlefield.Ornithopter; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island; Mountain)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield = Plains; Mox Sapphire
+Bot1.Hand = Lightning Bolt; Island; Mountain; Island
