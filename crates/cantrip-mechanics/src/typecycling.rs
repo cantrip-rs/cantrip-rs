@@ -2,7 +2,7 @@
 //! [type] card, reveal it, put it into your hand. Then shuffle." Eagles of the North (Plainscycling), Generous Ent
 //! (Forestcycling), L\u{f3}rien Revealed (Islandcycling), Oliphaunt (Mountaincycling), Troll of Khazad-d\u{fb}m
 //! (Swampcycling), Hobbit Hole (Halflingcycling), Homing Sliver (Slivercycling) and Vedalken Aethermage (Wizardcycling) print it. Plain cycling (CR 702.29a) is `triggers::cycling`; basic landcycling, whose type is the
-//! basic supertype, is `basic_landcycling`.
+//! basic supertype, is `basic_landcycling`, and artifact landcycling, whose type is two card types, is `artifact_landcycling`.
 //!
 //! A card with typecycling lists `ability(subtype, cost, text)` among its `abilities`; `subtype` is the basic land type
 //! (or, for Halflingcycling, Slivercycling and Wizardcycling, the creature type) it searches for, a word of the text of the
@@ -67,4 +67,20 @@ fn search_basic_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
 /// Undulating Witness and Vinelasher Adept print it.
 pub const fn basic_landcycling(mana: ManaCost, text: &'static str) -> AbilityDef {
     cantrip_api::ability(crate::cycling::cost(mana), search_basic_land, text).from(ZoneKind::Hand).cycling()
+}
+
+/// Artifact landcycling (CR 702.29e): "Search your library for an artifact land card, reveal it, put it into your hand, then
+/// shuffle": a card that is both an artifact and a land (CR 205.2b).
+fn search_artifact_land(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let artifact_land = |q: &dyn Query, card: ObjectId| {
+        let chars = q.chars(card);
+        chars.is(CardType::Artifact) && chars.is(CardType::Land)
+    };
+    crate::library::search_to_hand(g, item.controller, item.object, crate::library::Find::ONE.revealed(), artifact_land)?;
+    Ok(())
+}
+
+/// The artifact landcycling ability, from the hand (CR 702.29e). Sojourner's Companion prints it.
+pub const fn artifact_landcycling(mana: ManaCost, text: &'static str) -> AbilityDef {
+    cantrip_api::ability(crate::cycling::cost(mana), search_artifact_land, text).from(ZoneKind::Hand).cycling()
 }

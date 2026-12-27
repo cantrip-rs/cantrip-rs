@@ -38,7 +38,7 @@ pub fn the_object_named(_: &dyn Query, _: &Asker, about: Target, id: ObjectId) -
 /// "Creatures [that player] controls" (CR 611.2c), asked as the rule is read: whoever controls them now, so a creature that
 /// comes under the named player's control later in the turn is taken in and one that leaves it is let go. For a rule of the game,
 /// which changes no characteristics or control. Headliner Scarlett ("can't block"), Instigator
-/// ("attack if able"), Oriss, Samite Guardian and Peace in Our Time ("can't attack") print it.
+/// ("attack if able"), Imaginary Threats (that and "don't untap"), Oriss, Samite Guardian and Peace in Our Time ("can't attack") print it.
 pub fn creatures_that_player_controls(q: &dyn Query, _: &Asker, about: Target, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && about.player() == Some(q.controller(id))
 }
