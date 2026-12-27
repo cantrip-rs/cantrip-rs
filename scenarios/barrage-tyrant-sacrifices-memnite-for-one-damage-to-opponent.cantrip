@@ -1,0 +1,56 @@
+# Barrage Tyrant's damage equals the sacrificed creature's power (CR 608.2h). Memnite (colorless, power 1) is sacrificed to the
+# ability on turn 7: 1 damage to Bot2, which goes from 20 to 19. Memnite goes to Bot1's graveyard. A break that deals damage only when
+# the power is above one would leave Bot2 at 20.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mountain
+Barrage Tyrant
+Memnite
+Mountain
+Island
+Mountain x10
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Barrage Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Barrage Tyrant.Activate(Bot2; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 7
+? Bot2.Life = 19
+? Bot1.Graveyard = Memnite; Black Lotus
+? Bot1.Battlefield.Barrage Tyrant.Power = 5
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Memnite; Black Lotus

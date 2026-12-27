@@ -1,0 +1,54 @@
+# Barrage Tyrant's {2}{R} is refused with three black mana (Mana: short, CR 106.1, 602.2b) even though a colorless creature (Reaver Drone)
+# is there to sacrifice. No red source is ever played: the Tyrant is cast on turn 3 with Black Lotus's {R}{R}{R} plus two Swamps. Nothing is
+# sacrificed and Bot2 stays at 20; the three Swamps' mana stays in the pool.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mountain
+Barrage Tyrant
+Reaver Drone
+Swamp
+Swamp
+Mountain x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Barrage Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Reaver Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+! Bot1.Battlefield.Barrage Tyrant.Activate(Bot2; Mana: short)
+? Bot1.Mana = {B}{B}{B}
+? Bot2.Life = 20
+? Bot1.Battlefield.Reaver Drone.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 7
+? Bot2.Life = 20
+? Bot1.Battlefield.Reaver Drone.Power = 2
