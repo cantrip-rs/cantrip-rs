@@ -1,0 +1,48 @@
+# A creature card in Bot2's graveyard is no target. Bot2 exiles Bot1's graveyard with Tormod's Crypt in response to Hour of Eternity with
+# X = 1: no legal target, no token.
+
+[Variant]
+Bot2: hand 3; maximum 8
+Bot1: hand 5; maximum 10
+
+[Bot1 Deck]
+Black Lotus x3
+Hour of Eternity
+Entomb
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Tormod's Crypt
+Entomb
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Entomb.Cast
+Bot2.Search(Memnite)
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hour of Eternity.Cast(X: 1)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield =

@@ -1,0 +1,6 @@
+{
+  "name": "Hour of Eternity",
+  "manaCost": "{X}{X}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Exile X target creature cards from your graveyard. For each card exiled this way, create a token that's a copy of that card, except it's a 4/4 black Zombie."
+}
