@@ -1,0 +1,54 @@
+# Pilgrim's Eye (Flying, 1/1): cast on turn 1 for {3} with three Moxen; the "may" search is declined. On turn 3 it attacks and Bot2's
+# Grizzly Bears cannot block it: flying (CR 702.9b). Bot2 takes 1 (20 -> 19).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Pilgrim's Eye
+Island
+Island
+Island
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Swamp x4
+Swamp x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pilgrim's Eye.Cast
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pilgrim's Eye > Bot2)
+! Bot2.Block(Grizzly Bears > Pilgrim's Eye)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
