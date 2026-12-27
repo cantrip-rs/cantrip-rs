@@ -1,0 +1,42 @@
+# Scheming Symmetry (CR 701.23, 701.24b): both target players search; each one's card ends on top of their own library. Bot1, the
+# active player, finds first though it was targeted second (CR 101.4); "a card" must be found (CR 701.23d); nothing is revealed
+# (CR 701.23e). The one Bot2 found is Bot2's draw on turn 4.
+
+[Bot1 Deck]
+Mox Jet
+Scheming Symmetry
+Island x6
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x12
+Hill Giant
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scheming Symmetry.Cast
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2; Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search()
+Bot1.Search(Grizzly Bears)
+! Bot2.Search()
+Bot2.Search(Hill Giant)
+? Bot1.Library.Top = Grizzly Bears
+? Bot2.Library.Top = Hill Giant
+? Bot1.Revealed = (absent)
+? Bot2.Revealed = (absent)
+? Bot1.Shuffles = 1
+? Bot2.Shuffles = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Hand.Hill Giant.Colors = Red
+Bot1.Library.Top = Grizzly Bears

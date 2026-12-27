@@ -1,0 +1,6 @@
+{
+  "name": "Scheming Symmetry",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose two target players. Each of them searches their library for a card, then shuffles and puts that card on top."
+}
