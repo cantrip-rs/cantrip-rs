@@ -1,0 +1,8 @@
+{
+  "name": "Plaguemaw Beast",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Phyrexian Beast",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice a creature: Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}
