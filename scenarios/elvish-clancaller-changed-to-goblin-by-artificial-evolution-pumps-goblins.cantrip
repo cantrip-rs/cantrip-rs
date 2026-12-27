@@ -1,0 +1,48 @@
+# "Elves" is a creature type word in Elvish Clancaller's text (CR 612.2): after Artificial Evolution changes it to Goblin, Goblin
+# Piker (2/1) is 3/2 and Llanowar Elves is 1/1. The card named Elvish Clancaller is still what the search looks for, a name being no
+# such word.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elvish Clancaller
+Artificial Evolution
+Goblin Piker
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Opt x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Elvish Clancaller.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goblin Piker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Elvish Clancaller; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot1.Battlefield.Goblin Piker.Power = 3
+Bot1.Battlefield.Goblin Piker.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

@@ -1,0 +1,47 @@
+# Elvish Clancaller, {G}{G} creature: "{4}{G}{G}, {T}: Search your library for a card named Elvish Clancaller, put it onto the battlefield,
+# then shuffle." Cast on turn 1 with Black Lotus (green). On turn 3 five mana sources are tapped (Forest, Mox Emerald, Mox Sapphire,
+# Mox Jet, Mox Ruby) and the ability is refused: it needs six. The turn-3 draw, an Island, is played for the sixth and the ability is taken.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Elvish Clancaller
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Clancaller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Elvish Clancaller.Activate(Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Elvish Clancaller.Activate
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Elvish Clancaller.Tapped = True
+Bot2.Shuffles = 0

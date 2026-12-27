@@ -1,0 +1,27 @@
+# Elvish Clancaller pumps only Elves "you control": Bot2's Llanowar Elves stays 1/1.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Elvish Clancaller
+Island x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Clancaller.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Elvish Clancaller.Power = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1

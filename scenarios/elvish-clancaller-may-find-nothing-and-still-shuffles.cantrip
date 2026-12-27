@@ -1,0 +1,50 @@
+# Elvish Clancaller's ability: Bot1 finds nothing although copies are there (CR 701.23b); the library is still shuffled, and the lone
+# Clancaller stays 1/1, being no "other" Elf to itself.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Elvish Clancaller
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Elvish Clancaller
+Elvish Clancaller
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Elvish Clancaller.Cast
+? Bot1.Mana = {G}
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Elvish Clancaller.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Elvish Clancaller.Power = 1
+Bot1.Battlefield.Elvish Clancaller.Toughness = 1
+Bot1.Library.Count = 13
+Bot1.Searches = 1
+Bot1.Shuffles = 1
