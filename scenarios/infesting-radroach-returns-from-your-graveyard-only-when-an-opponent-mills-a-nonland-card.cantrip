@@ -1,0 +1,70 @@
+# Raul mills Infesting Radroach and Bot2's Grizzly Bears at once: the Radroach sees it (the 2024 ruling) and Bot1 declines. On turn 5
+# Bot2 mills an Island and Bot1 a nonland card: nothing triggers. On turn 7 Bot2 mills a nonland card and Bot1 takes it back.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Raul, Trouble Shooter
+Island
+Island
+Island
+Island
+Infesting Radroach
+Island
+Grizzly Bears
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island
+Island
+Island
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Raul, Trouble Shooter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Raul, Trouble Shooter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Infesting Radroach; Black Lotus
+[T5 Bot1.Main1]
+Bot1.Battlefield.Raul, Trouble Shooter.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Raul, Trouble Shooter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Island; Grizzly Bears; Black Lotus
+Bot1.Hand.Infesting Radroach.Colors = Black

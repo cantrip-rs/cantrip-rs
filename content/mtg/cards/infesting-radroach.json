@@ -1,0 +1,11 @@
+{
+  "name": "Infesting Radroach",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Insect Mutant",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nThis creature can't block.\nWhenever this creature deals combat damage to a player, they get that many rad counters.\nWhenever an opponent mills a nonland card, if this creature is in your graveyard, you may return it to your hand.",
+  "keywords": [
+    "Flying"
+  ]
+}
