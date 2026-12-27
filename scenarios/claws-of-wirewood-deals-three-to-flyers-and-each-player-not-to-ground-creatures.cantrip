@@ -1,0 +1,65 @@
+# Claws of Wirewood ({3}{G}) deals 3 damage to each creature with flying and each player. Bot1 taps Mox Emerald and three Forests
+# for exactly four green before casting. Bot2's Wind Drake (2/3, flying) dies; Bot2's Grizzly Bears (no flying) is not damaged;
+# both players go from 20 to 17.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Forest
+Forest
+Claws of Wirewood
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Wind Drake
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Claws of Wirewood.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Graveyard = Wind Drake
+Bot1.Graveyard = Claws of Wirewood
