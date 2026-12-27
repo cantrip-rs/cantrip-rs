@@ -1,0 +1,41 @@
+# Daru Healer (Morph {W}, CR 702.37a): face down on turn 1 by Black Lotus. On turn 3 a Plains turns it up (1/2), then its {T} ability
+# targets Bot1 and taps the Healer. What the shield does is in the other scenarios.
+
+[Bot1 Deck]
+Black Lotus
+Daru Healer
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daru Healer.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = 
+Bot1.Battlefield.Daru Healer.Activate(Target: Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Daru Healer.Power = 1
+Bot1.Battlefield.Daru Healer.Toughness = 2
+Bot1.Battlefield.Daru Healer.Tapped = true

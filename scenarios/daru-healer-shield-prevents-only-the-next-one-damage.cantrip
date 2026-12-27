@@ -1,0 +1,42 @@
+# Daru Healer shields Bot1 on turn 3 (CR 615.7). Bot2's first Lightning Bolt that turn deals 2 instead of 3, from 20 to 18; the
+# shield is then used up, and the second Bolt deals all 3.
+
+[Bot1 Deck]
+Black Lotus
+Daru Healer
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daru Healer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Daru Healer.Activate(Target: Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Life = 15
+Bot1.Battlefield.Daru Healer.Tapped = true

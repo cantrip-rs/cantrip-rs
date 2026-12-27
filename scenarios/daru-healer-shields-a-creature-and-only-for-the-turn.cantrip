@@ -1,0 +1,52 @@
+# Daru Healer shields Bot1's Grizzly Bears on turn 3: Bot1's own Shock deals 1 instead of 2 to them and they live (CR 615.7). On
+# turn 5 it shields them again, unused; on turn 6 that shield is gone (CR 514.2) and Bot2's Shock destroys them.
+
+[Bot1 Deck]
+Black Lotus
+Daru Healer
+Forest
+Mox Emerald
+Grizzly Bears
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daru Healer.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Daru Healer.Activate(Target: Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Grizzly Bears.Damage = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Daru Healer.Activate(Target: Bot1.Battlefield.Grizzly Bears)
+[T6 Bot2.Main1]
+? Turn = 6
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Daru Healer.Tapped = true
