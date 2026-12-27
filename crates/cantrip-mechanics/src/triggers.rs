@@ -5098,18 +5098,22 @@ pub fn you_activate_an_exhaust_ability(q: &dyn Query, me: &Asker, event: &Event)
     if player == me.controller && def.exhaust { Fired::PLAIN } else { None }
 }
 
-/// "Whenever an opponent activates an ability of an artifact, creature, or land [on the battlefield] that isn't a mana
-/// ability, ... to that player" (CR 602.2, 603.2): a permanent's ability (one that functions on the battlefield, not
-/// cycling from a hand or embalm from a graveyard), the permanent an artifact, creature or land as it was when the costs
-/// were paid, a sacrificed one as it last was on the battlefield. The ability is about the activating player. Harsh
-/// Mentor and Immolation Shaman print it.
-pub fn opponent_activates_ability_of_artifact_creature_or_land(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+/// "Whenever an opponent activates an ability of a [permanent of one of `of`] that isn't a mana ability" (CR 602.2, 603.2,
+/// 605.1a): a permanent's ability (one that functions on the battlefield, not cycling from a hand or embalm from a
+/// graveyard), the permanent one of those types as it was when the costs were paid, a sacrificed one as it last was on the
+/// battlefield. The ability is about the activating player. Harsh Mentor and Immolation Shaman (artifact, creature or
+/// land) and Runic Armasaur (creature or land) print it.
+pub fn opponent_activates_ability_of_a(q: &dyn Query, me: &Asker, event: &Event, of: &[CardType]) -> Option<Fired> {
     let (object, player, def) = activation(q, event)?;
     let types = q.chars(object);
-    let permanent = def.from == ZoneKind::Battlefield
-        && (types.is(CardType::Artifact) || types.is(CardType::Creature) || types.is(CardType::Land));
+    let permanent = def.from == ZoneKind::Battlefield && of.iter().any(|&t| types.is(t));
     let opponent = q.state().opponents(me.controller).any(|p| p == player);
     if permanent && opponent && !def.is_mana_ability() { Fired::about(Target::Player(player)) } else { None }
+}
+
+/// `opponent_activates_ability_of_a` artifact, creature, or land (Harsh Mentor, Immolation Shaman).
+pub fn opponent_activates_ability_of_artifact_creature_or_land(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    opponent_activates_ability_of_a(q, me, event, &[CardType::Artifact, CardType::Creature, CardType::Land])
 }
 
 /// The ability an activation put on the stack (CR 602.2a), as a `Target::Ability` naming it there, for "copy that ability"
