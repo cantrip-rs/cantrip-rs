@@ -1,0 +1,47 @@
+# Artificial Evolution changes Cleaver Skaab's text, Zombie to Bear (CR 612.2): Walking Corpse is no sacrifice for it now and Grizzly
+# Bears are, for two copies of them.
+
+[Variant]
+Bot1: hand 10; maximum 15
+
+[Bot1 Deck]
+Black Lotus x5
+Mox Sapphire
+Cleaver Skaab
+Walking Corpse
+Grizzly Bears
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cleaver Skaab.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Cleaver Skaab)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Bear)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Cleaver Skaab.Activate
+! Bot1.Choose(Walking Corpse)
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears#2.Token = true
+? Bot1.Battlefield.Grizzly Bears#3 = (absent)
+? Bot1.Battlefield.Walking Corpse.ManaValue = 2
