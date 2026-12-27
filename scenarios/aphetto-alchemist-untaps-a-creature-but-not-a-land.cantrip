@@ -1,0 +1,39 @@
+# Aphetto Alchemist, "{T}: Untap target artifact or creature" (CR 701.26b). Bot1's Grizzly Bears, no artifact, attack on turn 3
+# and are tapped. After combat the tapped Forest is refused as a target; the Alchemist untaps the Bears and is tapped itself.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Mox Emerald
+Grizzly Bears
+Black Lotus
+Aphetto Alchemist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aphetto Alchemist.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Forest.Activate
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+! Bot1.Battlefield.Aphetto Alchemist.Activate(Target: Bot1.Battlefield.Forest)
+Bot1.Battlefield.Aphetto Alchemist.Activate(Target: Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Aphetto Alchemist.Tapped = true
+Bot1.Battlefield.Forest.Tapped = true
