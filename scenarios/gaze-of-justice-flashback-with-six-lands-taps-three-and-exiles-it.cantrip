@@ -1,0 +1,78 @@
+# Gaze of Justice hand-cast on Turn 3 (see the hand-cast scenario): Bot2's first Squire is exiled, the spell goes to the graveyard.
+# Bot2 casts a second Squire on Turn 4. On Turn 11 flashback {5}{W} is refused with five Plains in play (five mana, short); then the
+# sixth Plains is played, all six are tapped, the three Squires are tapped for the additional cost, Bot2's second Squire is exiled,
+# and the spell itself is exiled after resolution. Exile holds both Squires and the Gaze.
+
+[Bot1 Deck]
+Black Lotus
+Akrasan Squire
+Akrasan Squire
+Akrasan Squire
+Gaze of Justice
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Plains
+Akrasan Squire
+Akrasan Squire
+Island x4
+Plains
+Island x9
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Akrasan Squire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gaze of Justice.Cast(Bot2.Battlefield.Akrasan Squire; Tap: Akrasan Squire; Tap: Akrasan Squire#2; Tap: Akrasan Squire#3)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Akrasan Squire.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+! Bot1.Graveyard.Gaze of Justice.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Graveyard.Gaze of Justice.Cast(Ability: Flashback; Bot2.Battlefield.Akrasan Squire; Tap: Akrasan Squire; Tap: Akrasan Squire#2; Tap: Akrasan Squire#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Exile = Akrasan Squire; Akrasan Squire; Gaze of Justice
+Bot1.Graveyard = Black Lotus
+Bot2.Battlefield.Count = 2
