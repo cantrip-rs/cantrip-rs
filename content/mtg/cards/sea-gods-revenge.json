@@ -1,0 +1,6 @@
+{
+  "name": "Sea God's Revenge",
+  "manaCost": "{5}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return up to three target creatures your opponents control to their owners' hands. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}

@@ -1,0 +1,37 @@
+# Its one target died to Lightning Bolt, so the spell doesn't resolve (CR 608.2b): no scry, and Ornithopter, never a target, stays.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Sea God's Revenge
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea God's Revenge.Cast(Spend: U, U, U, U, U, U)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard = Sea God's Revenge; Lightning Bolt; Black Lotus; Black Lotus
