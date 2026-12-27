@@ -1,0 +1,34 @@
+# A face-down Fledgling Mawcor is a 2/2 with no abilities (CR 708.2a). On turn 3, no longer summoning sick, it has no damage
+# ability to activate, and Bot2's Memnite, which has no flying, blocks it.
+
+[Bot1 Deck]
+Black Lotus
+Fledgling Mawcor
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fledgling Mawcor.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Turn = 3
+! Bot1.Battlefield.#1.Activate(Ability: deals 1 damage)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+Bot2.Block(Memnite > #1)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield..Power = 2
+Bot1.Battlefield..Damage = 1
