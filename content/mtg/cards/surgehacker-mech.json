@@ -1,0 +1,11 @@
+{
+  "name": "Surgehacker Mech",
+  "manaCost": "{4}",
+  "type": "Artifact — Vehicle",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Menace\nWhen this Vehicle enters, it deals damage equal to twice the number of Vehicles you control to target creature or planeswalker an opponent controls.\nCrew 4",
+  "keywords": [
+    "Menace"
+  ]
+}
