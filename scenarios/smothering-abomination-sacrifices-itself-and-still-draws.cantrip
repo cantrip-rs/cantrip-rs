@@ -1,0 +1,63 @@
+# With no other creature, Smothering Abomination's upkeep trigger makes it sacrifice itself (the only creature, so Bot1 is not asked).
+# Its own "whenever you sacrifice a creature, draw a card" still triggers as it leaves, so Bot1 draws one card.
+# The trigger is on the stack in the upkeep, before the draw step. Library: 19 after the opening hand, 16 after the draw steps of
+# turns 3, 5 and 7, and 15 after the trigger.
+
+[Bot1 Deck]
+Island
+Swamp
+Swamp
+Island
+Smothering Abomination
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Smothering Abomination.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Library.Count = 16
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smothering Abomination = (absent)
+? Bot1.Library.Count = 15
+? Stack.Count = 0

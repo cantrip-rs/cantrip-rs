@@ -1,0 +1,11 @@
+{
+  "name": "Smothering Abomination",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Eldrazi",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nFlying\nAt the beginning of your upkeep, sacrifice a creature.\nWhenever you sacrifice a creature, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
