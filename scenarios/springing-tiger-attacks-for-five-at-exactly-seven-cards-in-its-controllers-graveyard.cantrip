@@ -1,0 +1,53 @@
+# Springing Tiger, a 3/3 for {3}{G}: "Threshold — This creature gets +2/+2 as long as there are seven or more cards in your
+# graveyard" (CR 207.2c, 604.1). Turn 1: six Black Lotuses are cast and tapped for {G} (six cards in the graveyard), then the Tiger is
+# cast and resolves (3/3). Turn 3 draws the seventh Lotus, tapped for {G}: seven cards, so the Tiger is 5/5, attacks Bot2 (no
+# blockers) and deals five: Bot2 goes from 20 to 15.
+
+[Bot1 Deck]
+Springing Tiger
+Black Lotus x7
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Springing Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Springing Tiger.Power = 3
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Springing Tiger.Power = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Springing Tiger > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Springing Tiger.Power = 5
+Bot2.Life = 15
