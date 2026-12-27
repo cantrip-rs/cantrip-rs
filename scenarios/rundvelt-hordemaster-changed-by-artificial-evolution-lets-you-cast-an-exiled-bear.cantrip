@@ -1,0 +1,44 @@
+# Goblin is a word of Rundvelt Hordemaster's text (CR 612.2): with Artificial Evolution changing it to Bear, its own death
+# (CR 603.10a) exiles Grizzly Bears from the top of the library, a Bear creature card, which is cast on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rundvelt Hordemaster
+Artificial Evolution
+Lightning Bolt
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rundvelt Hordemaster.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Rundvelt Hordemaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Bear)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rundvelt Hordemaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Grizzly Bears
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile.Count = 0

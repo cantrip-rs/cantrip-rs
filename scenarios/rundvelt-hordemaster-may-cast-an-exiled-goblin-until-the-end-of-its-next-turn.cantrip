@@ -1,0 +1,59 @@
+# Rundvelt Hordemaster: "Other Goblins you control get +1/+1. Whenever this creature or another Goblin you control dies,
+# exile the top card of your library. If it's a Goblin creature card, you may cast that card until the end of your next
+# turn." Turn 1: the bolted Piker (3/2) exiles Goblin Assailant; the bolted Hordemaster exiles Tarfire (a Goblin card that
+# is no creature), which may not be cast. On turn 3 the Assailant is cast from exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rundvelt Hordemaster
+Goblin Piker
+Lightning Bolt
+Lightning Bolt
+Goblin Assailant
+Tarfire
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rundvelt Hordemaster.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piker.Power = 3
+? Bot1.Battlefield.Goblin Piker.Toughness = 2
+? Bot1.Battlefield.Rundvelt Hordemaster.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile = Goblin Assailant
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rundvelt Hordemaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+! Bot1.Exile.Tarfire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Exile.Goblin Assailant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Assailant.Power = 2
+Exile = Tarfire

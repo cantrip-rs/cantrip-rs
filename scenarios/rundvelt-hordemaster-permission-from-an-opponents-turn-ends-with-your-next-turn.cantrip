@@ -1,0 +1,62 @@
+# Rundvelt Hordemaster: "you may cast that card until the end of your next turn" (CR 514.2). On Bot2's turn 2 two Bolts kill the Piker
+# and the Hordemaster, exiling two Goblin creature cards. On turn 3, Bot1's next turn, one is cast; on turn 5 the other may not be.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Rundvelt Hordemaster
+Goblin Piker
+Mountain
+Island
+Island
+Goblin Assailant
+Goblin Cavaliers
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rundvelt Hordemaster.Cast
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Piker)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Goblin Assailant
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rundvelt Hordemaster)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile.Count = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Goblin Assailant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Exile.Goblin Cavaliers.Cast
+
+[Expect]
+Bot1.Battlefield.Goblin Assailant.Power = 2
+Exile = Goblin Cavaliers

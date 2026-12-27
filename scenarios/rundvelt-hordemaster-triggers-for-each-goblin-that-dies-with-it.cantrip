@@ -1,0 +1,38 @@
+# Rundvelt Hordemaster and a Goblin Piker die together to Pyroclasm: its ability triggers once for each (ruling
+# 2022-09-09), exiling two cards. Neither is a Goblin creature card, so neither may be cast.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rundvelt Hordemaster
+Goblin Piker
+Pyroclasm
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Rundvelt Hordemaster.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Rundvelt Hordemaster; Rundvelt Hordemaster)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 2
+Bot1.Battlefield.Count = 0
