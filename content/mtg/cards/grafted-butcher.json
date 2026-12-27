@@ -1,0 +1,8 @@
+{
+  "name": "Grafted Butcher",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Phyrexian Samurai",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, Phyrexians you control gain menace until end of turn.\nOther Phyrexians you control get +1/+1.\n{3}{B}, Sacrifice an artifact or creature: Return this card from your graveyard to the battlefield. Activate only as a sorcery."
+}

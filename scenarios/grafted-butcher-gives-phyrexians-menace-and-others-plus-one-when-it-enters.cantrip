@@ -1,0 +1,64 @@
+# Grafted Butcher ({1}{B}): Blade Splicer ({2}{W}, a Phyrexian Human Artificer) is cast on turn 1 with three moxen and makes a Phyrexian
+# Golem token. On turn 3 Grafted Butcher is paid exactly with Swamp (B) and Island. Its enters trigger gives every Phyrexian the
+# Butcher controls menace until end of turn, and "Other Phyrexians you control get +1/+1" makes the Golem 4/4 and Blade Splicer 2/2
+# (both Phyrexians). On turn 5 the menace is gone and the Golem keeps its +1/+1 and first strike.
+
+[Bot1 Deck]
+Swamp
+Island
+Mox Pearl
+Mox Jet
+Mox Ruby
+Blade Splicer
+Grafted Butcher
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blade Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grafted Butcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Grafted Butcher.Power = 2
+? Bot1.Battlefield.Grafted Butcher.Keywords = Menace
+? Bot1.Battlefield.Phyrexian Golem Token.Power = 4
+? Bot1.Battlefield.Phyrexian Golem Token.Toughness = 4
+? Bot1.Battlefield.Phyrexian Golem Token.Keywords = FirstStrike; Menace
+? Bot1.Battlefield.Blade Splicer.Power = 2
+? Bot1.Battlefield.Blade Splicer.Keywords = Menace
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grafted Butcher.Power = 2
+Bot1.Battlefield.Phyrexian Golem Token.Power = 4
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 4
+Bot1.Battlefield.Phyrexian Golem Token.Keywords = FirstStrike
+Bot1.Battlefield.Blade Splicer.Power = 2
+Bot1.Battlefield.Blade Splicer.Keywords = (absent)
