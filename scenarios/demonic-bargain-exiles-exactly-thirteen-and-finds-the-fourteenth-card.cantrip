@@ -1,0 +1,40 @@
+# Demonic Bargain, {2}{B}: "Exile the top thirteen cards of your library, then search your library for a card. Put that card into your
+# hand, then shuffle." Paid with Black Lotus. Goblin Piker is thirteenth from the top, is exiled face up and can't be found; Llanowar
+# Elves, the fourteenth, stays and is found, unrevealed. Two cards are refused, and so is finding none, "a card" being whatever the
+# library holds (CR 701.23d). Bot2's library is left alone.
+
+[Bot1 Deck]
+Black Lotus
+Demonic Bargain
+Island x5
+Plains x12
+Goblin Piker
+Llanowar Elves
+Forest
+Swamp x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Demonic Bargain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search()
+! Bot1.Search(Llanowar Elves; Forest)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Stack.Count = 0
+Exile = Goblin Piker; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains; Plains
+Exile.FaceDown = (absent)
+Bot1.Hand = Island; Island; Island; Island; Island; Llanowar Elves
+Bot1.Library.Count = 4
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
+Bot1.Graveyard = Demonic Bargain; Black Lotus
+Bot2.Library.Count = 13
+Bot2.Shuffles = 0
