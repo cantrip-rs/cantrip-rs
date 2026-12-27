@@ -1,0 +1,56 @@
+# Cirith Ungol Patrol ({4}{B}, 4/5): {1},{T}, sacrifice another creature: Bot1 draws, then makes one Food. Grizzly Bears is the sacrifice.
+
+[Bot1 Deck]
+Cirith Ungol Patrol
+Grizzly Bears
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Swamp x2
+Plains
+Forest x3
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Cirith Ungol Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Cirith Ungol Patrol.Activate
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Cirith Ungol Patrol; Food Token; Forest; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Swamp; Swamp
+Bot1.Graveyard = Grizzly Bears
+Bot1.Hand = Forest; Forest

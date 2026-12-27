@@ -1,0 +1,34 @@
+# Cirith Ungol Patrol: "Sacrifice another creature" is a cost the Patrol cannot pay with itself (CR 118.3). It is Bot1's only creature,
+# untapped and past summoning sickness, with {1} in the pool: the ability is refused.
+
+[Bot1 Deck]
+Gleemox x4
+Swamp
+Cirith Ungol Patrol
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Cirith Ungol Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana = {B}
+! Bot1.Battlefield.Cirith Ungol Patrol.Activate(Cost: short)
+? Turn = 3
+
+[Expect]
+Bot1.Battlefield = Cirith Ungol Patrol; Gleemox; Gleemox; Gleemox; Gleemox; Swamp
