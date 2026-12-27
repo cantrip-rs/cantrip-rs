@@ -1,0 +1,61 @@
+# Weapon Surge, plain cast for {R} (CR 611.2a, 702.7a): "target creature you control" gets +1/+0 and first strike until end of turn.
+# On Turn 3 Raging Goblin (1/1) becomes 2/1 first strike, attacks, and Llanowar Elves (1/1, Bot2's) blocks: the Elves die to first strike
+# before dealing damage, so the Goblin has no damage. Casting at Bot2's Elves is refused (`!`: not a creature you control). On Turn 4 the
+# Goblin is 1/1 without first strike again.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Raging Goblin
+Weapon Surge
+Goblin Piker
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Weapon Surge.Cast(Llanowar Elves)
+Bot1.Hand.Weapon Surge.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Llanowar Elves > Raging Goblin)
+? Bot1.Battlefield.Raging Goblin.Keywords = FirstStrike; Haste
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Raging Goblin.Toughness = 1
+Bot1.Battlefield.Raging Goblin.Keywords = Haste
+Bot2.Graveyard = Llanowar Elves
+Bot2.Life = 20

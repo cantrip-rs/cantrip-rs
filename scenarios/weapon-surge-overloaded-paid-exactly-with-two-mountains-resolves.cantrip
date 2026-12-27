@@ -1,0 +1,46 @@
+# Weapon Surge's overload costs {1}{R}, exactly two mana: on Turn 3 two Mountains pay for the overloaded cast with nothing left over, and
+# it resolves: Raging Goblin (the only creature Bot1 controls) becomes 2/1 with first strike. Llanowar Elves stays 1/1 with no keyword.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Raging Goblin
+Weapon Surge
+Goblin Piker
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Weapon Surge.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 1
+Bot1.Battlefield.Raging Goblin.Keywords = FirstStrike; Haste
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)

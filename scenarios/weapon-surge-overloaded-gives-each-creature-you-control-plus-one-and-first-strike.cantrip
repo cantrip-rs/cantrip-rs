@@ -1,0 +1,59 @@
+# Weapon Surge overloaded for {1}{R} (CR 702.96a): "each creature you control" gets +1/+0 and first strike until end of turn (CR 611.2c).
+# On Turn 5 Bot1 has Raging Goblin (1/1) and Goblin Piker (2/1): they become 2/1 and 3/1, both with first strike. Llanowar Elves, Bot2's,
+# stays 1/1 with no keyword.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Raging Goblin
+Weapon Surge
+Goblin Piker
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Weapon Surge.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Raging Goblin.Toughness = 1
+Bot1.Battlefield.Raging Goblin.Keywords = FirstStrike; Haste
+Bot1.Battlefield.Goblin Piker.Power = 3
+Bot1.Battlefield.Goblin Piker.Toughness = 1
+Bot1.Battlefield.Goblin Piker.Keywords = FirstStrike
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
