@@ -1,0 +1,48 @@
+# City of Death: chapter I makes a Treasure, each later chapter a copy of a token Bot1 controls. Turn 3: Memnite is no token, and City of
+# Death isn't one. Turn 11 is chapter VI: the City is then sacrificed, and Bot1 has six Treasures.
+
+[Variant]
+Bot1: hand 3; maximum 8
+
+[Bot1 Deck]
+Black Lotus
+City of Death
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.City of Death.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token.ManaValue = 0
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token#2.ManaValue = 0
+? Bot1.Battlefield.Treasure Token#3 = (absent)
+[T5 Bot1.Main1]
+! Bot1.Target(Memnite)
+! Bot1.Target(City of Death)
+Bot1.Target(Treasure Token#1)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token#3.ManaValue = 0
+? Bot1.Battlefield.Treasure Token#4 = (absent)
+[T7 Bot1.Main1]
+Bot1.Target(Treasure Token#1)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token#4.ManaValue = 0
+? Bot1.Battlefield.Treasure Token#5 = (absent)
+[T9 Bot1.Main1]
+Bot1.Target(Treasure Token#1)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token#5.ManaValue = 0
+? Bot1.Battlefield.Treasure Token#6 = (absent)
+[T11 Bot1.Main1]
+Bot1.Target(Treasure Token#1)
+[T11 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Memnite; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token; Treasure Token
