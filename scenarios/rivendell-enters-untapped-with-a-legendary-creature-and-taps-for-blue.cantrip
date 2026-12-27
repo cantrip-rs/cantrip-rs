@@ -1,0 +1,24 @@
+# Rivendell: "Rivendell enters tapped unless you control a legendary creature" (CR 614.12). Rograkh, Son of Rohgahh (a legendary
+# creature Bot1 controls) is on the battlefield when Rivendell is played on turn 1, so Rivendell enters untapped; its
+# "{T}: Add {U}." then adds one blue mana (CR 605.1a). Rivendell is a Legendary Land.
+
+[Bot1 Deck]
+Rograkh, Son of Rohgahh
+Rivendell
+Island x14
+
+[Bot2 Deck]
+Island x17
+
+[Actions]
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot1.Hand.Rivendell.Play
+? Bot1.Battlefield.Rivendell.Tapped = false
+Bot1.Battlefield.Rivendell.Activate
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Rivendell.Types = Land
+Bot1.Battlefield.Rivendell.Supertypes = Legendary
+Bot1.Battlefield.Rivendell.Tapped = true
