@@ -1,0 +1,42 @@
+# Servant of the Conduit: "{T}, Pay {E}" pays one counter per activation (CR 107.14, 602.2). Two counters from entering are spent
+# on turns 5 and 7 (the Servant untaps in Bot1's untap step of turn 7), one Green each, and on turn 9 the ability is refused on its
+# cost alone: the Servant is untapped, with no counter left.
+
+[Bot1 Deck]
+Servant of the Conduit
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Servant of the Conduit.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Servant of the Conduit.Activate(Ability: #2; Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Energy = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Servant of the Conduit.Activate(Ability: #2; Color: Green)
+? Bot1.Mana = {G}
+? Bot1.Energy = 0
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Servant of the Conduit.Activate(Ability: #2)
+? Bot1.Energy = 0
+? Bot1.Battlefield.Servant of the Conduit.Tapped = false
+
+[Expect]
+Turn = 9
+Bot1.Energy = 0
+Bot1.Battlefield.Servant of the Conduit.Tapped = false

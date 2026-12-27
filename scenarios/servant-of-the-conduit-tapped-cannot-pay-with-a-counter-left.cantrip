@@ -1,0 +1,35 @@
+# Servant of the Conduit: the {T} in "{T}, Pay {E}" is part of its cost (CR 602.2, 605.1a). On turn 5 it taps for one Blue with two
+# counters, leaving one; the second activation is refused with a counter in hand, because the Servant is tapped.
+
+[Bot1 Deck]
+Servant of the Conduit
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Servant of the Conduit.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Servant of the Conduit.Activate(Ability: #2; Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Servant of the Conduit.Activate(Ability: #2)
+? Bot1.Mana = {U}
+? Bot1.Energy = 1
+
+[Expect]
+Turn = 5
+Bot1.Energy = 1
+Bot1.Battlefield.Servant of the Conduit.Tapped = true
