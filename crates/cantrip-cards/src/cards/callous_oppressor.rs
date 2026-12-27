@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 /// "As this creature enters, an opponent chooses a creature type." (CR 614.12a, 608.2d): the opponent is one of its controller's
 /// choice; the type is kept on this creature (CR 607.2d). With no opponent left nothing is chosen.
 fn an_opponent_chooses_a_type(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
-    let verb = "chooses a creature type; {source} can't take creatures of that type";
+    let verb = "chooses a creature type; this creature can't take creatures of that type";
     if let Some(opponent) = choose::an_opponent(g, entering.controller, entering.object, verb, 0)? {
         entering.chosen_subtype = Some(chosen_type::creature_type_now(g, opponent, entering.object)?);
     }
