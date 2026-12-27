@@ -1,0 +1,33 @@
+# Fiery Fall's basic landcycling (CR 702.29e): a basic land card is found; Tropical Island has basic land types but is not a basic land (CR 205.4c), so it is refused.
+
+[Bot1 Deck]
+Fiery Fall
+Mountain x2
+Island x4
+Mountain
+Tropical Island
+Mountain x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Fiery Fall.Activate(Ability: Basic landcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Fiery Fall.Activate(Ability: Basic landcycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search(Mountain)
+
+[Expect]
+Bot1.Graveyard = Fiery Fall
+Bot1.Hand = Island; Island; Island; Island; Mountain; Mountain
+Bot1.Shuffles = 1
+Bot1.Searches = 1

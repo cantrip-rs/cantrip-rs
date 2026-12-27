@@ -1,0 +1,6 @@
+{
+  "name": "Fiery Fall",
+  "manaCost": "{5}{R}",
+  "type": "Instant",
+  "oracleText": "Fiery Fall deals 5 damage to target creature.\nBasic landcycling {1}{R} ({1}{R}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)"
+}
