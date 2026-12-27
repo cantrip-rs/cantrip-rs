@@ -1,0 +1,40 @@
+# "Eldrazi" is a creature type word in Eye of Ugin's text (CR 612.2): after Artificial Evolution changes it to Elf, All Is Dust, a
+# colorless Eldrazi, costs its full {7}, refused with five mana, while Universal Automaton, a colorless Elf by changeling, still costs
+# {2} less and is free.
+
+[Bot1 Deck]
+Eye of Ugin
+Mox Sapphire
+Artificial Evolution
+Black Lotus
+Mox Jet
+All Is Dust
+Universal Automaton
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Eye of Ugin.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Eye of Ugin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Elf)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Universal Automaton.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.All Is Dust.Cast(Mana: short)
+
+[Expect]
+Bot1.Mana = {W}{W}{W}{U}{B}

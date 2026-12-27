@@ -1,0 +1,36 @@
+# Eye of Ugin asks for both: Nameless Inversion ({1}{B}) is an Eldrazi by changeling but black, and is refused with {B}; Darksteel Myr
+# ({3}) is colorless but no Eldrazi, and is refused with {R}. Culling Drone ({1}{B}) has devoid and so is a colorless Eldrazi (CR
+# 702.114a), and only its generic mana is taken off (CR 118.7a): {B} pays for it.
+
+[Bot1 Deck]
+Eye of Ugin
+Memnite
+Mox Jet
+Mox Ruby
+Nameless Inversion
+Darksteel Myr
+Culling Drone
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Eye of Ugin.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Nameless Inversion.Cast(Mana: short)
+Bot1.Hand.Culling Drone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Darksteel Myr.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Eye of Ugin; Culling Drone; Memnite; Mox Jet; Mox Ruby
+Bot1.Mana = {R}

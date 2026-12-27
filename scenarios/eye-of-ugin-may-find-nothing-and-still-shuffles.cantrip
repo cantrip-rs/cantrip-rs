@@ -1,0 +1,42 @@
+# Eye of Ugin's ability: Bot1 finds nothing although Memnite, a colorless artifact creature, is there (CR 701.23b); nothing is
+# revealed and the library is still shuffled.
+
+[Bot1 Deck]
+Eye of Ugin
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Memnite
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Eye of Ugin.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Eye of Ugin.Activate(Cost: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Eye of Ugin.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Eye of Ugin.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Hand = Mox Sapphire
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1

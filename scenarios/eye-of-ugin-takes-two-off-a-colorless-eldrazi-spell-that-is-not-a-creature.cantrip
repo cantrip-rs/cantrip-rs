@@ -1,0 +1,31 @@
+# Eye of Ugin: "Colorless Eldrazi spells you cast cost {2} less to cast." All Is Dust, {7}, is a colorless Kindred Sorcery with the
+# subtype Eldrazi, so it costs {5} (CR 601.2f): refused with four mana, cast with five, and the pool is empty.
+
+[Bot1 Deck]
+Eye of Ugin
+Black Lotus
+Mox Jet
+Mox Ruby
+All Is Dust
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Eye of Ugin.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.All Is Dust.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.All Is Dust.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = All Is Dust; Black Lotus
+Bot1.Battlefield = Eye of Ugin; Mox Jet; Mox Ruby
