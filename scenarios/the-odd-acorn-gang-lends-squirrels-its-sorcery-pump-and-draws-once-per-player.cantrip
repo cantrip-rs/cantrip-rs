@@ -1,0 +1,71 @@
+# The Odd Acorn Gang: "Squirrels you control have '{T}: Target Squirrel gets +2/+2 and gains trample until end of turn.
+# Activate only as a sorcery.'" Squirrel Sovereign uses it on the Gang (which it also pumps): 8/8. A Grizzly Bears is no legal
+# target. On Bot2's turn 5 the Gang can't use it (CR 602.5d), and Bot2's changeling, there since turn 2, has no such ability.
+# Then the Gang and a changeling hit Bot2 while the Sovereign hits Bot3: one card for each player hit, two in all (CR 603.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+The Odd Acorn Gang
+Squirrel Sovereign
+Grizzly Bears
+Universal Automaton
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Universal Automaton
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Odd Acorn Gang.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Squirrel Sovereign.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Universal Automaton.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Squirrel Sovereign.Activate(Grizzly Bears)
+Bot1.Battlefield.Squirrel Sovereign.Activate(The Odd Acorn Gang)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.The Odd Acorn Gang.Power = 8
+? Bot1.Battlefield.The Odd Acorn Gang.Keywords = Menace; Reach; Trample
+[T5 Bot2.Main1]
+? Bot1.Battlefield.The Odd Acorn Gang.Power = 6
+! Bot2.Battlefield.Universal Automaton.Activate
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.The Odd Acorn Gang.Activate
+[T7 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 1
+Bot1.Attack(The Odd Acorn Gang > Bot2; Universal Automaton > Bot2; Squirrel Sovereign > Bot3)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot3.Life = 18
+Bot1.Hand.Count = 3
