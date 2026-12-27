@@ -1,0 +1,6 @@
+{
+  "name": "Personal Tutor",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a sorcery card, reveal it, then shuffle and put that card on top."
+}
