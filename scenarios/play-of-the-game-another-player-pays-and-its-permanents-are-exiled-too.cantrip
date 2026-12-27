@@ -1,0 +1,59 @@
+# Play of the Game, {6}{W}{W}: "Exile all nonland permanents." Bot2 pays {3} with Black Lotus through assist (CR
+# 702.132a); Bot1 pays the rest with its own Lotus and two Moxes. Bot2's Memnite (an artifact creature), Glorious
+# Anthem (an enchantment) and Bot1's Moxes are all exiled; both players keep their Islands.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Play of the Game
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Glorious Anthem
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Play of the Game.Cast
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.PayCost(X: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island
+Bot2.Battlefield = Island
+Exile = Glorious Anthem; Memnite; Mox Jet; Mox Pearl

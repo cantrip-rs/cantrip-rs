@@ -1,0 +1,37 @@
+# Play of the Game exiles nonland permanents only. Bot1 plays Plains (one mana) and pays eight with Plains, Black Lotus (three White) and
+# four Moxes. Each Mox is exiled; the Plains stays on the battlefield (CR 701.13a).
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Play of the Game
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Play of the Game.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Plains
+Exile.Count = 4

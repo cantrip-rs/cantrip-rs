@@ -1,0 +1,65 @@
+# Play of the Game: "Exile all nonland permanents." is one instruction, so everything leaves together (CR 608.2c).
+# Nadier's Nightblade ("Whenever a token you control leaves the battlefield, each opponent loses 1 life and you gain 1
+# life.") was on the battlefield before the two Goblin tokens of Dragon Fodder, and is exiled in the same event: it
+# looks back and triggers for both tokens (CR 603.10a). Bot2 goes to 18, Bot1 to 22.
+
+[Bot1 Deck]
+Black Lotus x2
+Nadier's Nightblade
+Dragon Fodder
+Play of the Game
+Mox Ruby
+Mox Jet
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nadier's Nightblade.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Goblin Token; Goblin Token; Mountain; Mountain; Mountain; Mox Jet; Mox Ruby; Nadier's Nightblade
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Play of the Game.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain
+Exile = Mox Jet; Mox Ruby; Nadier's Nightblade
+Bot1.Life = 22
+Bot2.Life = 18
