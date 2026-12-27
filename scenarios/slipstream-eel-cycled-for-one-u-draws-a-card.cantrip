@@ -1,0 +1,34 @@
+# Slipstream Eel's cycling {1}{U} (CR 702.29a): Island and Mox Ruby pay the cost, the Eel goes from hand to the graveyard, and a card
+# is drawn. With one mana the ability is not offered (refused with Mana: short).
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Slipstream Eel
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Slipstream Eel.Activate(Mana: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slipstream Eel.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Graveyard = Slipstream Eel
+Bot1.Hand.Count = 5
