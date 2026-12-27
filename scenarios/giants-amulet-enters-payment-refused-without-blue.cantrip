@@ -1,0 +1,37 @@
+# The {3}{U} of Giant's Amulet's enters trigger needs a blue mana: with {W}{B}{R}{G} in the pool the payment is refused, Bot1
+# declines, and there is no token.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Giant's Amulet
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Giant's Amulet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Giant Wizard Token = (absent)
+Bot1.Battlefield.Giant's Amulet.AttachedTo = (absent)

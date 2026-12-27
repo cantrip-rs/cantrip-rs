@@ -1,0 +1,49 @@
+# Giant's Amulet: cast for {U} with Mox Sapphire on T1, then {3}{U} paid from Mox Jet, Mox Pearl, Mox Ruby and Island when the
+# enters trigger resolves. The 4/4 blue Giant Wizard token is made and the Amulet attaches to it: +0/+1, so 4/5, with hexproof
+# while untapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Island
+Giant's Amulet
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Giant's Amulet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+? Bot1.Battlefield.Giant Wizard Token.Token = true
+? Bot1.Battlefield.Giant Wizard Token.Power = 4
+? Bot1.Battlefield.Giant Wizard Token.Toughness = 5
+? Bot1.Battlefield.Giant Wizard Token.Colors = Blue
+? Bot1.Battlefield.Giant Wizard Token.Subtypes = Giant; Wizard
+? Bot1.Battlefield.Giant Wizard Token.Keywords = Hexproof
+? Bot1.Battlefield.Giant's Amulet.AttachedTo = Giant Wizard Token
