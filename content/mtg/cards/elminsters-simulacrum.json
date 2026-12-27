@@ -1,0 +1,6 @@
+{
+  "name": "Elminster's Simulacrum",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "For each opponent, you create a token that's a copy of up to one target creature that player controls."
+}
