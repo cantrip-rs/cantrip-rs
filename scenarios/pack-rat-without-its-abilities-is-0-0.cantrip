@@ -1,0 +1,54 @@
+# Dress Down takes all abilities from creatures: Pack Rat's power and toughness are no longer defined and are 0/0, so with Glorious Anthem's
+# +1/+1 it is 1/1 beside Ravenous Rats, where it was 3/3.
+
+[Variant]
+Bot1: hand 13; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Pack Rat
+Ravenous Rats
+Glorious Anthem
+Dress Down
+Island x30
+
+[Bot2 Deck]
+Island x7
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Ravenous Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Pack Rat.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pack Rat.Power = 3
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pack Rat.Power = 1
+Bot1.Battlefield.Pack Rat.Toughness = 1

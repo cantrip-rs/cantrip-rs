@@ -1,0 +1,49 @@
+# Bot2 bolts Pack Rat in response to the ability: the token is a copy of it as it last was and is 1/1, the only Rat. On turn 1
+# {R}{R}{R} doesn't pay {2}{B}.
+
+[Bot1 Deck]
+Gleemox x5
+Pack Rat
+Mountain
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Pack Rat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+! Bot1.Battlefield.Pack Rat.Activate(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Pack Rat.Activate
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Pack Rat)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pack Rat = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pack Rat.Token = true
+Bot1.Battlefield.Pack Rat.Power = 1
+Bot1.Battlefield.Pack Rat.Toughness = 1
