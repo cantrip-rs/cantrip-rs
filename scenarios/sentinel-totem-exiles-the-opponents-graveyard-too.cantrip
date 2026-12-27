@@ -1,0 +1,27 @@
+# "Exile all graveyards": Bot1's Black Lotus and Bot2's Black Lotus are both exiled, with the Totem itself, which was exiled as a cost.
+[Bot1 Deck]
+Black Lotus
+Sentinel Totem
+Island x18
+
+[Bot2 Deck]
+Black Lotus
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sentinel Totem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Sentinel Totem.Activate
+? Exile = Sentinel Totem
+? Bot2.Graveyard = Black Lotus
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Exile.Count = 3
