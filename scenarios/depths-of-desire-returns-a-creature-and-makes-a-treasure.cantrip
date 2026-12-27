@@ -1,0 +1,28 @@
+# Depths of Desire ({2}{U}, instant): "Return target creature to its owner's hand. Create a Treasure token." Bot2's Memnite leaves
+# the battlefield for Bot2's hand (it is not in the graveyard), and the Treasure is Bot1's (CR 400.3, 111.10a).
+
+[Bot1 Deck]
+Black Lotus
+Depths of Desire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Depths of Desire.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Depths of Desire; Black Lotus
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Count = 2
