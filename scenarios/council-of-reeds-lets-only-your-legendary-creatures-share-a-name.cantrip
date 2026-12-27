@@ -1,0 +1,43 @@
+# "The 'legend rule' doesn't apply to creatures you control": Bot1's two nontoken Isamarus both stay. Of Bot1's two Mox Opals, no
+# creatures, one goes to the graveyard, and so does one of Bot2's two Isamarus.
+
+[Variant]
+Bot2: hand 3; maximum 8
+
+[Bot1 Deck]
+Black Lotus x2
+Council of Reeds
+Isamaru, Hound of Konda x2
+Mox Opal x2
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Isamaru, Hound of Konda x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Council of Reeds.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Mox Opal.Cast
+Bot1.Hand.Mox Opal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Opal#1)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.ManaValue = 1
+? Bot1.Battlefield.Isamaru, Hound of Konda#3 = (absent)
+? Bot1.Battlefield.Mox Opal.ManaValue = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Choose(Isamaru, Hound of Konda#1)
+[T2 Bot2.Main2]
+? Bot2.Battlefield.Isamaru, Hound of Konda.ManaValue = 1

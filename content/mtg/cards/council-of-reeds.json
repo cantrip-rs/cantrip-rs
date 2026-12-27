@@ -1,0 +1,8 @@
+{
+  "name": "Council of Reeds",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Human Scientist Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "The \"legend rule\" doesn't apply to creatures you control.\nAt the beginning of combat on your turn, if you've cast a noncreature spell this turn, create a token that's a copy of Council of Reeds."
+}
