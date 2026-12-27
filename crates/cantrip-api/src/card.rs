@@ -2696,7 +2696,8 @@ pub struct ModalDef {
     /// it, so the cost is announced first and the modes after it. An optional additional cost (`CardDef::optional_cost`) is
     /// offered only when that many modes could be chosen (CR 700.2a). Only that cost is gated: a kicker is not yet (no card
     /// in content is a kicked modal spell), and gating it is owed with the first one.
-    /// A spell's own: a modal triggered ability (Depth Defiler's) does not read it.
+    /// A modal triggered ability reads it of its source as the ability is put on the stack (CR 603.3c, 702.33d): Depth Defiler's "When you
+    /// cast this spell, choose one. If it was kicked, choose both instead."
     pub when_paid: Option<(u8, u8)>,
     /// A modal spell or ability's maximum number of modes when a condition is true (CR 601.2b, 700.2a-b): "if you control a
     /// Wizard as you cast this spell, you may choose two instead" (Flame of Anor), "if you have no cards in hand, choose one

@@ -865,10 +865,14 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         // target, in printed order. A mode whose required target has no candidate cannot be chosen (CR 700.2a), and with
         // too few left the ability is removed. As many eligible modes as it chooses is no choice, and is not asked.
         // "Choose up to that many" (`ModalDef::COUNTED`, CR 603.12a): as many as the ability's count, read now.
-        let most = modal.most(cx, &asker, trigger_counted(cx, &trigger));
+        // "If it was kicked, choose both instead" (`ModalDef::when_paid`, CR 702.33d), of the source.
+        let (least, most) = match modal.when_paid {
+            Some(range) if cx.s().obj(trigger.source).kicked > 0 => range,
+            _ => (modal.min, modal.most(cx, &asker, trigger_counted(cx, &trigger))),
+        };
         let on = crate::targets::TriggeredOn { subject: trigger.subject, data: trigger.data, text: trigger.words.map(|w| (trigger.source, w)) };
         let eligible = crate::targets::eligible_modes_on(cx, &asker, modal, &on);
-        if eligible.len() < modal.min.max(1) as usize || most == 0 {
+        if eligible.len() < least.max(1) as usize || most == 0 {
             return Ok(None);
         }
         // "You may choose two": all of them or none, asked first. With none it is removed (CR 603.3c), nothing chosen.
@@ -881,7 +885,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
                 return Ok(None);
             }
         }
-        let chosen = if most == modal.min && eligible.len() == modal.min as usize {
+        let chosen = if most == least && eligible.len() == least as usize {
             eligible
         } else if modal.at_random && !modal.at_random_unless.is_some_and(|chooses| chooses(cx, &asker)) {
             vec![eligible[cx.choose_at_random(eligible.len())]]
@@ -893,8 +897,8 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
                 source: trigger.source,
                 modes: (0..modal.modes.len() as u8).map(|i| Label::Mode(trigger.ability, i)).collect(),
                 eligible: eligible.clone(),
-                count: modal.min,
-                at_most: if most > modal.min { most } else { 0 },
+                count: least,
+                at_most: if most > least { most } else { 0 },
                 affordable: Vec::new(),
                 additional_cost: false,
                 repeat: modal.repeat,
