@@ -1,0 +1,70 @@
+# Bot2's Isamaru dies and Bot1's Ratadrabik does nothing. Bot2's Walking Corpse, a Zombie, has no vigilance; Bot1's has. Then Ratadrabik
+# himself dies, and that triggers nothing.
+
+[Variant]
+Bot1: hand 14; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Ratadrabik of Urborg
+Lightning Bolt
+Walking Corpse
+Murder
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Isamaru, Hound of Konda
+Walking Corpse
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Ratadrabik of Urborg.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Walking Corpse.Keywords = Vigilance
+? Bot2.Battlefield.Walking Corpse.Keywords = (absent)
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Isamaru, Hound of Konda
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Ratadrabik of Urborg)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Keywords = (absent)
+Bot1.Battlefield.Ratadrabik of Urborg = (absent)

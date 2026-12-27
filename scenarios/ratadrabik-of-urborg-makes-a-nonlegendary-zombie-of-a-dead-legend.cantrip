@@ -1,0 +1,71 @@
+# Isamaru dies: the token is no legend, 2/2, white and black, a Dog and a Zombie, and has vigilance as another Zombie. When the token dies
+# nothing triggers, for it isn't legendary. Bot1's Grizzly Bears dying trigger nothing either.
+
+[Variant]
+Bot1: hand 16; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Ratadrabik of Urborg
+Isamaru, Hound of Konda
+Grizzly Bears
+Lightning Bolt x3
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Ratadrabik of Urborg.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ratadrabik of Urborg.Keywords = Vigilance
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Token = true
+? Bot1.Battlefield.Isamaru, Hound of Konda.Supertypes = (absent)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Colors = Black; White
+? Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog; Zombie
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Vigilance
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 2
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)

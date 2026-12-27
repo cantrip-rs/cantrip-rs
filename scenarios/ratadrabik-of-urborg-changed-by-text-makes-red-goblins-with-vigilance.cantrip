@@ -1,0 +1,73 @@
+# Artificial Evolution changes Zombie to Goblin and Sleight of Mind black to red (CR 612.1): the token of Isamaru is a red and white Dog
+# Goblin with vigilance, Raging Goblin has vigilance, and Walking Corpse has lost it.
+
+[Variant]
+Bot1: hand 18; maximum 40
+
+[Bot1 Deck]
+Gleemox x11
+Ratadrabik of Urborg
+Isamaru, Hound of Konda
+Raging Goblin
+Walking Corpse
+Artificial Evolution
+Sleight of Mind
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Ratadrabik of Urborg.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Keywords = Vigilance
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Ratadrabik of Urborg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Ratadrabik of Urborg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Colors = Red; White
+Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog; Goblin
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Vigilance
+Bot1.Battlefield.Raging Goblin.Keywords = Haste; Vigilance
+Bot1.Battlefield.Walking Corpse.Keywords = (absent)
