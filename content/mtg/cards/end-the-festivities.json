@@ -1,0 +1,6 @@
+{
+  "name": "End the Festivities",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "End the Festivities deals 1 damage to each opponent and each creature and planeswalker they control."
+}
