@@ -1,0 +1,53 @@
+# {1}{U}{U} makes Grizzly Bears an artifact in addition to its other types, which {3}{U} can then take: before that it
+# is no legal target. Both effects last: on Bot2's next turn it is still an artifact creature of Bot1's.
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Sapphire
+Memnarch
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Memnarch.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Memnarch.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Gain control)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Memnarch.Activate(Bot2.Battlefield.Grizzly Bears; Ability: becomes an artifact)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Types = Creature; Artifact
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Memnarch.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Gain control)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Types = Creature; Artifact
+Bot1.Battlefield.Memnarch.Power = 4
