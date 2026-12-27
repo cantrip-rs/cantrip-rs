@@ -1,0 +1,6 @@
+{
+  "name": "Black Sun's Zenith",
+  "manaCost": "{X}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Put X -1/-1 counters on each creature. Shuffle Black Sun's Zenith into its owner's library."
+}

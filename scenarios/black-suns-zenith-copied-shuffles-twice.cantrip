@@ -1,0 +1,48 @@
+# A copy of Black Sun's Zenith puts its counters too and shuffles its owner's library; the copy itself ceases to exist (CR
+# 707.10, 701.24c). The original then resolves and is shuffled in.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Black Sun's Zenith
+Fork
+Island x20
+
+[Bot2 Deck]
+Looming Altisaur
+Black Lotus
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Looming Altisaur.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Sun's Zenith.Cast(X: 1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fork.Cast(Stack.Black Sun's Zenith)
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Looming Altisaur.Counters.MinusOneMinusOne = 2
+Bot1.Shuffles = 2
+Bot1.Graveyard = Fork; Black Lotus; Black Lotus
+Stack.Count = 0
