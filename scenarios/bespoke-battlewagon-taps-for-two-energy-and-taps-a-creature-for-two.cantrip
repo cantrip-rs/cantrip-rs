@@ -1,0 +1,65 @@
+# Bespoke Battlewagon (CR 107.14, 602.2, 701.26a): "{T}: You get {E}{E}" (ability #1) and "{T}, Pay {E}{E}: Tap target creature"
+# (ability #2). Cast on turn 7 with four Islands, it taps for two energy. On turn 9 its tap ability pays the two energy and taps
+# Bot1's own Memnite; on turn 11 it taps for two energy again, and on turn 13 it pays for a tap on Bot2's Memnite. The target
+# must be a creature, so Bot2's Island is refused while the energy is still there.
+
+[Bot1 Deck]
+Bespoke Battlewagon
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bespoke Battlewagon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+? Bot1.Battlefield.Bespoke Battlewagon.Tapped = true
+[T9 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #2; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Energy = 0
+[T11 Bot1.Main1]
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T13 Bot1.Main1]
+! Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #2; Bot2.Battlefield.Island)
+Bot1.Battlefield.Bespoke Battlewagon.Activate(Ability: #2; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot1.Energy = 0
+
+[Expect]
+Turn = 13
+Bot1.Energy = 0
+Bot2.Battlefield.Memnite.Tapped = true
