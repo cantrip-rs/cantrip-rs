@@ -1,0 +1,36 @@
+# Minister of Inquiries: "When this creature enters, you get {E}{E}" (CR 603.6a, 107.14) and "{T}, Pay {E}: Target player mills three
+# cards." (CR 701.17a, 602.2). Cast on turn 1 with one Island, it leaves two counters. On turn 3 it mills Bot2 three cards (library
+# 20 -> 17, graveyard 0 -> 3), pays exactly one counter and is tapped.
+
+[Bot1 Deck]
+Minister of Inquiries
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Minister of Inquiries.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Minister of Inquiries.Activate(Ability: #2; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+? Bot1.Energy = 1
+? Bot1.Battlefield.Minister of Inquiries.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Energy = 1
+Bot1.Battlefield.Minister of Inquiries.Tapped = true
+Bot2.Graveyard.Count = 3

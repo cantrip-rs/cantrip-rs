@@ -1,0 +1,43 @@
+# Minister of Inquiries: "{T}, Pay {E}" pays one counter per activation (CR 107.14, 602.2). Two counters from entering are spent on turns
+# 3 and 5 (the Minister untaps in Bot1's untap step of turn 5), and on turn 7 it is refused on its cost alone: untapped, no counter.
+# Bot2 is milled three cards on turn 3 (checked there: later its own cleanup discards also reach its graveyard, so they are not counted).
+
+[Bot1 Deck]
+Minister of Inquiries
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Minister of Inquiries.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Minister of Inquiries.Activate(Ability: #2; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+? Bot2.Graveyard.Count = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Minister of Inquiries.Activate(Ability: #2; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Minister of Inquiries.Activate(Ability: #2; Bot2; Cost: short)
+? Bot1.Energy = 0
+? Bot1.Battlefield.Minister of Inquiries.Tapped = false
+
+[Expect]
+Turn = 7
+Bot1.Energy = 0
+

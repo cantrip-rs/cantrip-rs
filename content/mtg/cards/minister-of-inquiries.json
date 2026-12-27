@@ -1,0 +1,8 @@
+{
+  "name": "Minister of Inquiries",
+  "manaCost": "{U}",
+  "type": "Creature — Vedalken Advisor",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\n{T}, Pay {E}: Target player mills three cards."
+}
