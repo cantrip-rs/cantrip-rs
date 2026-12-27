@@ -1,0 +1,45 @@
+# "That creature is a black Zombie in addition to its other colors and types": it enters as one (CR 611.2e), so Metallic Mimic, naming
+# Zombie, gives the Grizzly Bears that Liliana, Death's Majesty returns a +1/+1 counter as it enters.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus x3
+Metallic Mimic
+Liliana, Death's Majesty
+Entomb
+Island x3
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Liliana, Death's Majesty.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liliana, Death's Majesty.Activate(Bot1.Graveyard.Grizzly Bears; Ability: Return target)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Colors = Black; Green
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Stack.Count = 0

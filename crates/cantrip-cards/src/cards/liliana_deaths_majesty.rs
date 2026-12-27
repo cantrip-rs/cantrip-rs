@@ -10,18 +10,15 @@ fn zombie_then_mill(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+/// "That creature is a black Zombie in addition to its other colors and types" (CR 105.3, 205.1b): what it enters as (CR 611.2e,
+/// 614.12), both words read through the text (CR 612.2), for as long as it stays the object it is.
+static AS_A_BLACK_ZOMBIE_TOO: EntersAs = EntersAs { subtypes: &[Subtype::Zombie], adds_colors: ColorSet::of(Color::Black), ..EntersAs::NONE };
+
 /// −3: "Return target creature card from your graveyard to the battlefield. That creature is a black Zombie in addition to its
-/// other colors and types." (CR 105.3, 205.1b): both words of the text (CR 612.2), for as long as it stays the object it is.
+/// other colors and types."
 fn return_as_a_black_zombie(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    let creature = g.put_onto_battlefield(card, item.controller, false)?;
-    let words = g.words(item.object);
-    let zombie = words.subtype(Subtype::Zombie);
-    let black = words.colors(ColorSet::of(Color::Black));
-    instruction(g, |g| {
-        g.add_effect(item.object, creature, EffectKind::AddColors(black), Duration::Indefinite);
-        g.add_effect(item.object, creature, EffectKind::AddSubtype(zombie), Duration::Indefinite);
-    });
+    g.put_onto_battlefield_as(card, item.controller, item, &AS_A_BLACK_ZOMBIE_TOO)?;
     Ok(())
 }
 

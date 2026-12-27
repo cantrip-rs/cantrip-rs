@@ -358,8 +358,8 @@ impl CountersIf {
 /// "It's an Aura enchantment with enchant Forest you control and '...'" (Old-Growth Troll; Harold and Bob, First Numens),
 /// "It's an Aura enchantment with enchant creature you control and '...', and it loses all other abilities" (Bronzehide
 /// Lion). Each part is a continuous effect on the permanent from the moment it enters, for as long as it is that object
-/// (CR 611.2a, 400.7), applied in its layer at the effect's timestamp, in this order: types and subtypes (layer 4), then the abilities
-/// it loses and gains (layer 6). Given by `Game::put_onto_battlefield_as`, which reads the lists below on the card of the
+/// (CR 611.2a, 400.7), applied in its layer at the effect's timestamp, in this order: types and subtypes (layer 4), colors (layer 5),
+/// then the abilities it loses and gains (layer 6). Given by `Game::put_onto_battlefield_as`, which reads the lists below on the card of the
 /// ability doing it (`StackItem::ability`), so a copy's ability gives what the card it copies prints.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EntersAs {
@@ -375,6 +375,9 @@ pub struct EntersAs {
     /// "It's a [subtype] [types]": the subtypes it gains, after the ones it loses (`EffectKind::AddSubtype`). Not read with
     /// `aura`, whose one subtype is Aura.
     pub subtypes: &'static [Subtype],
+    /// "It's a [color] [subtype] in addition to its other colors and types": the colors it gains, keeping its own (CR 105.3,
+    /// 611.2e, `EffectKind::AddColors`). Liliana, Death's Majesty's black Zombie.
+    pub adds_colors: ColorSet,
     /// "It's an Aura enchantment ... with enchant [quality]": an enchantment alone whose one enchantment type is Aura (CR
     /// 205.1a, 303.4), with the enchant ability its effect's card describes (`CardDef::becomes_aura_enchant`,
     /// `EffectKind::Enchant`). Not cast, it chooses what it enchants as it enters, without targeting (CR 303.4f); with
@@ -398,6 +401,7 @@ impl EntersAs {
         adds_types: TypeSet::of(&[]),
         loses_subtypes_of: &[],
         subtypes: &[],
+        adds_colors: ColorSet::NONE,
         aura: false,
         loses_other_abilities: false,
         abilities: &[],
@@ -412,7 +416,7 @@ impl EntersAs {
 pub struct Becomes {
     pub what: &'static EntersAs,
     pub card: CardId,
-    /// The text of the ability putting it onto the battlefield, as it has it now (CR 612.1): a subtype it gives is read through it,
+    /// The text of the ability putting it onto the battlefield, as it has it now (CR 612.1): a subtype or color it gives is read through it,
     /// so "a 1/1 Spirit" is an Elf once Spirit was changed to Elf.
     pub words: Words,
 }

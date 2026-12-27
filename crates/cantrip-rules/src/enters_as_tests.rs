@@ -484,14 +484,15 @@ fn several_cards_enter_together_as_food_artifacts() {
     assert!(g.state.triggers.is_empty(), "none of them entered as a creature");
 }
 
-/// "It's a 3/3 Robot artifact creature with flying": a card enters as that, its power and toughness and keywords from the moment
-/// it enters (CR 614.12, 613.1f, 613.4b), a creature as it enters, so what watches creatures enter sees it.
+/// "It's a 3/3 Robot artifact creature with flying", black besides its own colors: a card enters as that, its power and toughness, colors and keywords from the moment
+/// it enters (CR 611.2e, 614.12, 613.1f, 613.4b), a creature as it enters, so what watches creatures enter sees it.
 #[test]
-fn a_card_enters_with_the_power_toughness_and_keywords_it_is_given() {
+fn a_card_enters_with_the_power_toughness_colors_and_keywords_it_is_given() {
     static AS_ROBOT: EntersAs = EntersAs {
         adds_types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
         loses_subtypes_of: &[CardType::Creature],
         subtypes: &[Subtype::Robot],
+        adds_colors: ColorSet::of(Color::Black),
         power_toughness: Some((3, 3)),
         keywords: Keywords::of(&[Keyword::Flying]),
         ..EntersAs::NONE
@@ -506,6 +507,7 @@ fn a_card_enters_with_the_power_toughness_and_keywords_it_is_given() {
     assert!(chars.is(CardType::Artifact) && chars.is(CardType::Creature) && chars.has_subtype(Subtype::Robot));
     assert_eq!((chars.power, chars.toughness), (Some(3), Some(3)));
     assert!(chars.keywords.has(Keyword::Flying));
+    assert_eq!(chars.colors, g.cards.get(g.state.obj(entered).card).colors.unwrap_or(ColorSet::NONE).with(Color::Black));
 }
 
 /// "It's a 3/3 Robot artifact creature": it keeps every card type it had (CR 205.1b) - a Land stays a Land - and loses its

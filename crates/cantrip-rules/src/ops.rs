@@ -3572,7 +3572,7 @@ fn meld_as_one_event(cx: &mut Cx, first: ObjectId, second: ObjectId, controller:
 }
 
 /// The continuous effects an effect putting `id` onto the battlefield gives it as it enters (`EntersAs`, CR 614.12, 613.1d,
-/// 613.1f): its types (layer 4), then the abilities it loses and gains (layer 6), for as long as it is this object (CR
+/// 613.1f): its types (layer 4) and colors (layer 5), then the abilities it loses and gains (layer 6), for as long as it is this object (CR
 /// 611.2a, 400.7). They are the parts of one effect, at one timestamp (CR 613.7b), applied together in each layer
 /// (`layers::apply_parts`): an effect that depends on its being an Aura or a creature waits for all of it (CR 613.8b). Its source is
 /// the permanent itself, under its controller: none of these reads either.
@@ -3595,6 +3595,9 @@ fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
         // "(They lose all other types and subtypes.)": then the subtypes it gains (CR 205.1a).
         kinds.extend(b.what.loses_subtypes_of.iter().map(|&t| EffectKind::LoseSubtypesOf(t)));
         kinds.extend(b.what.subtypes.iter().map(|&s| EffectKind::AddSubtype(b.words.subtype(s))));
+    }
+    if !b.what.adds_colors.is_empty() {
+        kinds.push(EffectKind::AddColors(b.words.colors(b.what.adds_colors)));
     }
     if b.what.loses_other_abilities {
         kinds.push(EffectKind::LoseAllAbilities);
