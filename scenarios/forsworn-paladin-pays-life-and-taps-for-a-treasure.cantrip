@@ -1,0 +1,46 @@
+# Forsworn Paladin {B} 1/1 menace: "{1}{B}, {T}, Pay 1 life: Create a Treasure token" (CR 602.2b, 119.4). It takes the
+# {B} of a Mox Jet and one more mana; Bot1 goes to 19, the Paladin is tapped and the Treasure is there. It can't be used
+# on the turn it came (CR 302.6).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forsworn Paladin
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Forsworn Paladin.Cast(Mana: short)
+Bot1.Hand.Mox Jet#1.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forsworn Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Forsworn Paladin.Activate(Ability: #1; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forsworn Paladin.Activate(Ability: #1; Spend: R)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {W}
+? Bot1.Life = 19
+? Bot1.Battlefield.Forsworn Paladin.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot1.Battlefield.Forsworn Paladin.Keywords = Menace
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
