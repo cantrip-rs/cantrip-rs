@@ -1,0 +1,8 @@
+{
+  "name": "Master Splicer",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Phyrexian Human Artificer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a 3/3 colorless Phyrexian Golem artifact creature token.\nGolems you control get +1/+1."
+}
