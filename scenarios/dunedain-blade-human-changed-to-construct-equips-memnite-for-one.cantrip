@@ -1,0 +1,52 @@
+# Artificial Evolution replaces "Human" with "Construct" in Dúnedain Blade's text (CR 612.1): the {1} equip then takes Memnite,
+# a Construct, and no longer Elite Vanguard, a Human Soldier.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Elite Vanguard
+Dúnedain Blade
+Artificial Evolution
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Dúnedain Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Dúnedain Blade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Construct)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Dúnedain Blade.Activate(Bot1.Battlefield.Elite Vanguard; Ability: #1)
+Bot1.Battlefield.Dúnedain Blade.Activate(Bot1.Battlefield.Memnite; Ability: #1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dúnedain Blade.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2

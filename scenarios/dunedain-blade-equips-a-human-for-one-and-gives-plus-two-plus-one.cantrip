@@ -1,0 +1,57 @@
+# Dúnedain Blade, equipped to Bot1's Elite Vanguard (a Human Soldier, 2/1) for Equip Human {1} on turn 3 (one Mox, exactly),
+# gets +2/+1: the Vanguard is 4/2 and attacks an empty board, so Bot2 goes 20 to 16. Turn 1 casts the Vanguard ({W}) and the
+# Blade ({1}{W}) with Plains, Mox Pearl and Mox Ruby. The Blade's bonus is the Blade's own, from the PtModify layer (CR 613.4c).
+# On turn 1, with one mana too few left, the equip is refused.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Plains
+Dúnedain Blade
+Elite Vanguard
+Ornithopter
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Dúnedain Blade.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Dúnedain Blade.Activate(Bot1.Battlefield.Elite Vanguard; Ability: Equip {3}; Mana: short)
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Dúnedain Blade.Activate(Bot1.Battlefield.Elite Vanguard; Ability: Equip Human)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Dúnedain Blade.AttachedTo = Elite Vanguard
+? Bot1.Battlefield.Elite Vanguard.Power = 4
+? Bot1.Battlefield.Elite Vanguard.Toughness = 2
+? Bot1.Battlefield.Elite Vanguard.Keywords = (absent)
+Bot1.Attack(Elite Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+
+[Expect]
+Bot1.Battlefield.Dúnedain Blade.AttachedTo = Elite Vanguard
+Bot1.Battlefield.Elite Vanguard.Power = 4
+Bot2.Life = 16
