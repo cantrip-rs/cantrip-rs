@@ -1,0 +1,6 @@
+{
+  "name": "Deadly Allure",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gains deathtouch until end of turn and must be blocked this turn if able.\nFlashback {G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
