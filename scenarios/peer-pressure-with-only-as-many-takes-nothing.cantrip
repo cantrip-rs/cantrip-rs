@@ -1,0 +1,36 @@
+# One Goblin each is not more: nothing changes control.
+
+[Bot1 Deck]
+Mox Ruby
+Raging Goblin
+Black Lotus
+Peer Pressure
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Peer Pressure.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot1.Graveyard = Peer Pressure; Black Lotus
