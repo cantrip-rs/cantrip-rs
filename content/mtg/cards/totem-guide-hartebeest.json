@@ -1,0 +1,8 @@
+{
+  "name": "Totem-Guide Hartebeest",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Antelope",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you may search your library for an Aura card, reveal it, put it into your hand, then shuffle."
+}
