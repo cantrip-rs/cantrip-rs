@@ -28,13 +28,12 @@ const FOR_EACH_OPPONENT: TargetSpec = target(rejected_creature_the_slots_opponen
     .between(0, TargetSpec::EACH_OPPONENT)
     .labelled("Creature {player} controls with a rejection counter on it to put into its owner's library");
 
-/// "That creature's owner puts it on their choice of the top or bottom of their library" (CR 608.2c): each creature still
-/// legal as the ability resolves is put by its own owner, one at a time, so a creature for each opponent may each go either way.
+/// "That creature's owner puts it on their choice of the top or bottom of their library" (CR 608.2b): the creatures still legal as
+/// the ability resolves, all at once (`library::owners_put_each_on_top_or_bottom`). One player may own several, under other players'
+/// control (the ruling).
 fn owner_puts_each_target_on_top_or_bottom(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    for creature in targets::legal_objects(g, item) {
-        library::owner_puts_on_top_or_bottom(g, item.object, creature)?;
-    }
-    Ok(())
+    let creatures = targets::legal_objects(g, item);
+    library::owners_put_each_on_top_or_bottom(g, item.object, &creatures)
 }
 
 pub static CARD: CardDef = CardDef {

@@ -58,7 +58,7 @@ Bot2.Pass
 Bot1.Target(Bot2.Battlefield.Llanowar Elves)
 Bot1.Pass
 Bot2.Pass
-Bot2.Accept
+Bot2.Arrange(Llanowar Elves | )
 
 [Expect]
 Bot2.Library.Top = Llanowar Elves

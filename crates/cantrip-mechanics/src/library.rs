@@ -2402,6 +2402,41 @@ pub fn owner_puts_on_top_or_bottom(g: &mut dyn Game, source: ObjectId, object: O
     Ok(())
 }
 
+/// "For each [of `objects`], its owner puts it on their choice of the top or bottom of their library", all permanents: each owner (CR
+/// 108.3), whoever controls them, chooses for all of theirs, the active player first and then the others in turn order, and then all
+/// move at once (CR 101.4). One question for each owner, the top pile and then the bottom pile, each in the order they want (CR
+/// 401.4). Aetherspouts (attacking creatures) and Tolarian Contempt (its targets) print it.
+pub fn owners_put_each_on_top_or_bottom(g: &mut dyn Game, source: ObjectId, objects: &[ObjectId]) -> Result<(), Suspend> {
+    let owners: Vec<PlayerId> = g.state().apnap().collect();
+    let mut moving = Vec::new();
+    let mut tops = Vec::new();
+    crate::players::each_in_turn(g, &owners, |g, owner| {
+        let theirs: Vec<ObjectId> = objects.iter().copied().filter(|&id| g.obj(id).owner == owner).collect();
+        if theirs.is_empty() {
+            return Ok(());
+        }
+        let pile = |kind| Destination { kind, min: 0, max: u32::MAX, eligible: theirs.clone() };
+        let destinations = vec![pile(DestinationKind::LibraryTop), pile(DestinationKind::LibraryBottom)];
+        let ask = RequestKind::DistributeCards { source, cards: theirs.clone(), destinations, may_shuffle: false };
+        let (top, bottom) = match g.ask(owner, ask)? {
+            Answer::Placements { placements, .. } => (placements[0].clone(), placements[1].clone()),
+            _ => (Vec::new(), theirs),
+        };
+        moving.extend(top.iter().chain(&bottom).copied());
+        tops.push((owner, top));
+        Ok(())
+    })?;
+    g.put_into_library(&moving, LibraryPlace::Bottom);
+    // All of them moved together to the bottom, in the order chosen; those chosen for the top are now lifted there. What a merged
+    // permanent became is each of its cards (CR 731.3c).
+    for (owner, top) in tops {
+        let became: Vec<ObjectId> = top.iter().flat_map(|&id| g.became_all(id)).collect();
+        let lifted: Vec<ObjectId> = g.state().library_cards(owner).filter(|card| became.contains(card)).collect();
+        g.arrange_library(owner, &lifted, &[]);
+    }
+    Ok(())
+}
+
 /// "Target creature's owner puts it on their choice of the top or bottom of their library": the first target's owner
 /// chooses (`owner_puts_on_top_or_bottom`). With its target gone the spell does not resolve (CR 608.2b). Uneasy Partings, Unlucky Drop, Lagoon
 /// Breach (Horned Loch-Whale) and Run Behind print it.

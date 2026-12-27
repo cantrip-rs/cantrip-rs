@@ -1,0 +1,52 @@
+# Tolarian Contempt's ability puts every creature it targets into a library at once (CR 101.4), and an owner of two of them orders those going
+# to the same end (CR 401.4; ruling 2023-05-12). Bot2 owns the Memnite it controls and the Ornithopter Bot3 controls with Control Magic.
+# Asked once for both, Bot2 puts both on top, the Ornithopter highest.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Tolarian Contempt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Hand.Control Magic.Cast(Bot2.Battlefield.Ornithopter)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tolarian Contempt.Cast
+[T4 Bot1.End]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Arrange(Ornithopter; Memnite | )
+
+[Expect]
+Turn = 4
+Bot2.Library = Ornithopter; Memnite; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+Bot3.Battlefield = Mox Sapphire
