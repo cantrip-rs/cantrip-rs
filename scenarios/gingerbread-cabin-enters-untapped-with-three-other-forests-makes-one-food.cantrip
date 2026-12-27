@@ -1,0 +1,24 @@
+# Gingerbread Cabin with three other Forests Bot1 controls enters untapped (CR 614.12), and its "when this land enters untapped"
+# trigger creates exactly one Food for Bot1 (CR 603.2, 111.10b).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Gingerbread Cabin
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Gingerbread Cabin.Play
+
+[Expect]
+Bot1.Battlefield.Gingerbread Cabin.Tapped = false
+Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield = Forest; Forest; Forest; Gingerbread Cabin; Food Token
