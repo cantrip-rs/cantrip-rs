@@ -1,0 +1,47 @@
+# "Target creature with power 3 or greater": Hill Giant (3/3) is a target; Isamaru (2/2) and Smuggler's Copter (3/3, not crewed) are not,
+# nor is a player.
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Smuggler's Copter
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Hill Giant
+Isamaru, Hound of Konda
+Skywhaler's Shot
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Skywhaler's Shot.Cast(Isamaru, Hound of Konda)
+! Bot1.Hand.Skywhaler's Shot.Cast(Smuggler's Copter)
+! Bot1.Hand.Skywhaler's Shot.Cast(Bot2)
+Bot1.Hand.Skywhaler's Shot.Cast(Hill Giant)
+Bot1.Arrange(Swamp | )
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Smuggler's Copter; Mox Pearl; Isamaru, Hound of Konda; Mox Ruby
+Bot1.Library.Top = Swamp

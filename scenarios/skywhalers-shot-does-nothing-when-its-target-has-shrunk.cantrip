@@ -1,0 +1,39 @@
+# Tragic Slip makes Hill Giant 2/2 in response, so the Shot's only target is illegal: nothing is destroyed and Bot1 doesn't scry (CR 608.2b).
+[Variant]
+Bot1: hand 7; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Hill Giant
+Skywhaler's Shot
+Tragic Slip
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Skywhaler's Shot.Cast(Hill Giant)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tragic Slip.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Hill Giant; Mox Jet
+Bot1.Graveyard = Skywhaler's Shot; Tragic Slip; Black Lotus; Black Lotus
