@@ -1,0 +1,48 @@
+# With six cards in Bot1's graveyard Treacherous Werewolf is 2/2 and has no ability. It dies to Shock and is itself the seventh card,
+# but what it had as it last existed counts (CR 603.10a): Bot1 loses no life.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Treacherous Werewolf
+Black Lotus x6
+Island x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Treacherous Werewolf.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treacherous Werewolf.Power = 2
+? Bot1.Battlefield.Treacherous Werewolf.Toughness = 2
+[T2 Bot2.Main1]
+? Bot1.Graveyard.Count = 6
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Treacherous Werewolf)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard.Count = 7
