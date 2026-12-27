@@ -1,0 +1,55 @@
+# Goliath Hatchery ({4}{G}{G}; "When this enchantment enters, create two 3/3 green Phyrexian Beast creature tokens with toxic 1.")
+# is cast on turn 1 from six mana sources: five Moxen (Pearl, Jet, Ruby, Sapphire, Emerald) and one Forest (the second green). Its ETB
+# makes exactly two Beasts, each 3/3, and no third. The pool is checked empty after the payment.
+
+[Bot1 Deck]
+Goliath Hatchery
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goliath Hatchery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Beast Token#1.Power = 3
+? Bot1.Battlefield.Phyrexian Beast Token#2.Toughness = 3
+? Bot1.Battlefield.Phyrexian Beast Token#3 = (absent)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Phyrexian Beast Token#1.Power = 3
+Bot1.Battlefield.Phyrexian Beast Token#2.Toughness = 3
+Bot1.Battlefield.Phyrexian Beast Token#3 = (absent)
+Bot1.Mana =

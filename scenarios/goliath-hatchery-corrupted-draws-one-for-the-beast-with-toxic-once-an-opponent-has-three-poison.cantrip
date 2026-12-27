@@ -1,0 +1,82 @@
+# Goliath Hatchery, Corrupted: "At the beginning of your upkeep, if an opponent has three or more poison counters, choose a creature you
+# control, then draw cards equal to its total toxic value." Cast on turn 1 as in the ETB scenario. Both Beasts (toxic 1 each) attack Bot2 on
+# turn 3 and turn 5: Bot2 has 2 poison after turn 3 and 4 after turn 5. On turn 5's upkeep (2 poison) nothing triggers. On turn 7's upkeep
+# (4 poison) the trigger chooses Phyrexian Beast Token#2 (toxic 1) and Bot1 draws exactly one card from it; the turn-7 draw is the
+# second card, so Bot1 has 4 cards in hand.
+
+[Bot1 Deck]
+Goliath Hatchery
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Goliath Hatchery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Beast Token#1 > Bot2; Phyrexian Beast Token#2 > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Poison = 2
+? Bot2.Life = 14
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Beast Token#1 > Bot2; Phyrexian Beast Token#2 > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Poison = 4
+? Bot2.Life = 8
+[T7 Bot1.Upkeep]
+Bot1.Choose(Phyrexian Beast Token#2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot2.Poison = 4
+Bot2.Life = 8
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Phyrexian Beast Token#2.Power = 3
