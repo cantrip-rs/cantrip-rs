@@ -1,0 +1,54 @@
+# Cartel Aristocrat: the protection from blue is "until end of turn". Turn 3: Bot1 sacrifices its Ornithopter for blue protection on
+# Cartel Aristocrat, so Bot2's Unsummon is refused. Turn 4 (Bot2's turn) the protection has ended, so the same Unsummon bounces it.
+
+[Bot1 Deck]
+Plains
+Swamp
+Ornithopter
+Cartel Aristocrat
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cartel Aristocrat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cartel Aristocrat.Activate
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Cartel Aristocrat.ProtectionFrom = Blue
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Cartel Aristocrat)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Cartel Aristocrat.ProtectionFrom = (absent)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Cartel Aristocrat)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Ornithopter
+Bot2.Graveyard = Unsummon
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Ornithopter

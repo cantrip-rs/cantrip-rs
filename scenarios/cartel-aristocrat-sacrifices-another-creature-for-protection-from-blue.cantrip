@@ -1,0 +1,56 @@
+# Cartel Aristocrat: "Sacrifice another creature: This creature gains protection from the color of your choice until end of turn."
+# Turn 3: Bot1 casts Cartel Aristocrat, then sacrifices its Ornithopter (the other creature) to name blue for it. Bot2's Unsummon
+# (blue) is refused; its Lightning Bolt (red) still targets it and kills the 2/2.
+# With the Ornithopter gone the ability can't be activated again: neither the Aristocrat itself nor Bot2's Ornithopter pays for it.
+
+[Bot1 Deck]
+Plains
+Swamp
+Ornithopter
+Cartel Aristocrat
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cartel Aristocrat.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cartel Aristocrat.Activate
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Cartel Aristocrat.ProtectionFrom = Blue
+? Bot1.Battlefield.Ornithopter = (absent)
+! Bot1.Battlefield.Cartel Aristocrat.Activate(Cost: short)
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Cartel Aristocrat)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cartel Aristocrat)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Cartel Aristocrat = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Cartel Aristocrat; Ornithopter
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Ornithopter
