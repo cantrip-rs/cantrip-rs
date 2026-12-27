@@ -6266,6 +6266,28 @@ pub fn damage_each_opponent_and_each_planeswalker_they_control(g: &mut dyn Game,
     g.damage_together(&hits);
 }
 
+/// "[It] deals `n` damage to each opponent and each creature and planeswalker they control" (CR 608.2c, 120.2): one damage
+/// event for each opponent of the resolving item's controller and each permanent one controls that is a creature or a
+/// planeswalker (one that is both is dealt the damage once), all dealt together. End the Festivities and Goblin Chainwhirler
+/// print it.
+pub fn damage_each_opponent_and_each_creature_and_planeswalker_they_control(g: &mut dyn Game, item: &StackItem, n: u32) {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    let permanents: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| (g.chars(id).is(CardType::Creature) || g.chars(id).is(CardType::Planeswalker)) && opponents.contains(&g.controller(id)))
+        .collect();
+    let hits: Vec<(ObjectId, Target, u32)> = opponents
+        .iter()
+        .map(|&p| Target::Player(p))
+        .chain(permanents.into_iter().map(Target::Object))
+        .map(|target| (item.object, target, n))
+        .collect();
+    g.damage_together(&hits);
+}
+
 /// "[This spell] deals `n` damage to each non-[subtype] creature" (CR 608.2c, 120.2): one damage event for every creature on
 /// the battlefield without `subtype` as the effect is carried out, all dealt together. The caller reads the subtype through
 /// the words of the object whose text names it (`g.words(item.object).subtype(..)`, CR 612). Desolation of Smaug (non-Dragon)
