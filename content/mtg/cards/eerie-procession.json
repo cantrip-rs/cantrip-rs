@@ -1,0 +1,6 @@
+{
+  "name": "Eerie Procession",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Search your library for an Arcane card, reveal that card, put it into your hand, then shuffle."
+}
