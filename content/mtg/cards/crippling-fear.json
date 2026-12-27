@@ -1,0 +1,6 @@
+{
+  "name": "Crippling Fear",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose a creature type. Creatures that aren't of the chosen type get -3/-3 until end of turn."
+}

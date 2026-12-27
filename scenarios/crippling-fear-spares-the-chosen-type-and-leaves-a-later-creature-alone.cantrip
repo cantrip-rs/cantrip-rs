@@ -1,0 +1,67 @@
+# Crippling Fear (CR 608.2d, 611.2c): Elf is chosen as it resolves. Every creature that isn't an Elf gets -3/-3: Bot2's
+# Grizzly Bears die and Leatherback Baloth is a 1/2 (Bot1's Llanowar Elves are spared).
+# Savannah Lions, cast after it resolved, is unaffected, and on the next turn the Baloth is a 4/5 again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Crippling Fear
+Savannah Lions
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Leatherback Baloth
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crippling Fear.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+? Bot2.Battlefield.Leatherback Baloth.Power = 1
+? Bot2.Battlefield.Leatherback Baloth.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Leatherback Baloth
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Graveyard = Grizzly Bears; Black Lotus; Black Lotus
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
