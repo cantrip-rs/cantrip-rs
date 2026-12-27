@@ -1,0 +1,26 @@
+# Far Wanderings with one card in the graveyard (the Black Lotus sacrificed for {G}{G}{G} to pay for it): below seven, so "search
+# your library for a basic land card" is one card, exactly (CR 701.23, 608.2c), and it enters tapped. The Forest found is the only
+# land on the battlefield; the library keeps the other two Forests.
+[Bot1 Deck]
+Far Wanderings
+Black Lotus
+Island x5
+Forest x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Far Wanderings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 2

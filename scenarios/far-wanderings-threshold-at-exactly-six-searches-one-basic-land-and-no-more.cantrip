@@ -1,0 +1,37 @@
+# Far Wanderings at exactly six cards in Bot1's graveyard is not threshold: six Black Lotuses are sacrificed on turn 1, the last
+# one's green mana pays for the spell, and the spell resolves with six cards in the graveyard (CR 608.2c). It searches for one
+# basic land, exactly, and the refusal shows that no second search is asked, so "instead ... up to three" does not apply.
+[Bot1 Deck]
+Far Wanderings
+Black Lotus x6
+Forest x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Far Wanderings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+! Bot1.Search
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 7
