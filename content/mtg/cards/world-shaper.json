@@ -1,0 +1,8 @@
+{
+  "name": "World Shaper",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Merfolk Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature attacks, you may mill three cards.\nWhen this creature dies, return all land cards from your graveyard to the battlefield tapped."
+}
