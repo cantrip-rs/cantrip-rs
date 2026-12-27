@@ -1,0 +1,35 @@
+# Basilica Shepherd ({3}{W}{W}) with only four mana sources (Mox Pearl, Mox Jet, Mox Ruby, Plains): one short of the five, so the cast is
+# refused and no Phyrexian Mite is made.
+
+[Bot1 Deck]
+Basilica Shepherd
+Mox Pearl
+Mox Jet
+Mox Ruby
+Plains
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Basilica Shepherd.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Basilica Shepherd = (absent)
+Bot1.Battlefield.Phyrexian Mite Token = (absent)
+Bot1.Graveyard =
