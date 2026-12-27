@@ -1,0 +1,48 @@
+# Metallic Mastery targets an artifact and nothing else (CR 115.1). Bot2 has a Llanowar Elves (a creature that is not an artifact) and
+# a Forest (a land), both refused with the mana ready. The Ornithopter is an artifact creature, so it is legal and Bot1 takes it. Bot1
+# pays {2}{R} with three Mountains (CR 601.2h), so the pool is empty afterwards. Ornithopter keeps Flying and gains haste ("It gains
+# haste until end of turn").
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Metallic Mastery
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Metallic Mastery.Cast(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Hand.Metallic Mastery.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Metallic Mastery.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+
+[Expect]
+Bot1.Graveyard = Metallic Mastery
+Bot1.Battlefield = Mountain; Mountain; Mountain; Ornithopter
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 20
+Bot1.Life = 20
