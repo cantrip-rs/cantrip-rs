@@ -1,0 +1,8 @@
+{
+  "name": "Reaver Titan",
+  "manaCost": "{7}",
+  "type": "Artifact — Vehicle",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "Void Shields — Protection from mana value 3 or less\nGatling Blaster — Whenever this Vehicle attacks, it deals 5 damage to each opponent.\nCrew 4 (Tap any number of creatures you control with total power 4 or more: This Vehicle becomes an artifact creature until end of turn.)"
+}

@@ -1,0 +1,83 @@
+# Crewed by four Memnites, the Titan attacks and deals 5 damage to each of two opponents. Blockers of mana value 3 or less
+# can't block it (Yotian Soldier, 3), one of mana value 6 can (Obsianus Golem); Boomerang (mana value 2) can't target it
+# (CR 702.16b, 702.16f, 202.3). Enrage ({X}{R}) can't target it with X = 2 and can with X = 3: X counts on the stack
+# (CR 202.3e, the ruling).
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Pearl
+Reaver Titan
+Memnite x2
+Memnite x2
+Island x14
+
+[Bot2 Deck]
+Black Lotus x3
+Obsianus Golem
+Yotian Soldier
+Boomerang
+Enrage
+Black Lotus
+Mox Ruby
+Island x14
+
+[Bot3 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reaver Titan.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot2.Hand.Obsianus Golem.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T5 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Yotian Soldier.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T7 Bot1.BeginCombat]
+Bot1.Battlefield.Reaver Titan.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Reaver Titan > Bot2)
+Bot1.Pass
+! Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Reaver Titan)
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Enrage.Cast(X: 2)
+! Bot2.Target(Reaver Titan)
+Bot2.Cancel
+Bot2.Hand.Enrage.Cast(X: 3)
+Bot2.Target(Reaver Titan)
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+! Bot2.Block(Yotian Soldier > Reaver Titan)
+Bot2.Block(Obsianus Golem > Reaver Titan)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Reaver Titan.Power = 13
+Bot2.Life = 15
+Bot3.Life = 15
+Bot2.Battlefield.Yotian Soldier.Damage = 0
+Bot1.Battlefield.Reaver Titan.ProtectionFromManaValue = mana value 0; mana value 1; mana value 2; mana value 3
