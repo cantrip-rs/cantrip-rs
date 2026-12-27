@@ -1,0 +1,59 @@
+# Both opponents choose silence: Prisoner's Dilemma {3}{R}{R} deals 4 to each of them. On turn 4 both choose snitch for the
+# flashback {5}{R}{R}: 8 to each. Bot1 chooses nothing and is dealt nothing.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Prisoner's Dilemma
+Island x30
+
+[Bot2 Deck]
+Forest x40
+
+[Bot3 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Prisoner's Dilemma.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(silence)
+Bot3.Modes(silence)
+? Bot2.Life = 16
+? Bot3.Life = 16
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Prisoner's Dilemma.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Modes(snitch)
+Bot3.Modes(snitch)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 8
+Bot3.Life = 8
+Exile = Prisoner's Dilemma
