@@ -1,0 +1,44 @@
+# Sea God's Revenge with "up to three" chosen as zero targets (Bot2 has no creature): it still resolves and scries 1. Same six sources on
+# turn 3; scry 1 bottoms Forest and the draw is Plains.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island
+Mountain
+Sea God's Revenge
+Plains
+Forest
+Swamp
+Lightning Bolt
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sea God's Revenge.Cast
+Bot1.Arrange( | Forest)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Plains
+Bot1.Graveyard = Sea God's Revenge
+Bot2.Battlefield.Count = 0

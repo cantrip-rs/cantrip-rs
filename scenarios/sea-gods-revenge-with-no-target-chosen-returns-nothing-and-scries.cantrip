@@ -1,0 +1,30 @@
+# "Up to three": Bot1 may choose none though Bot2 has a creature. The spell resolves and scries 1.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sea God's Revenge
+Island x4
+Plains
+Forest
+Island x11
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sea God's Revenge.Cast
+Bot1.Target()
+Bot1.Arrange( | Forest)
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Library.Top = Island
+Bot1.Graveyard = Sea God's Revenge; Black Lotus; Black Lotus
