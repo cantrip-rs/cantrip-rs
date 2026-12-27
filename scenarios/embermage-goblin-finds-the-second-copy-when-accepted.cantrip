@@ -1,0 +1,30 @@
+# Embermage Goblin, {3}{R} 1/1: "When this creature enters, you may search your library for a card named Embermage Goblin, reveal it,
+# put it into your hand, then shuffle." Paid with a Mountain and Black Lotus (four red). Bot1 accepts and finds the second copy.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Embermage Goblin
+Island x4
+Embermage Goblin
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Embermage Goblin.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Embermage Goblin)
+
+[Expect]
+Bot1.Battlefield = Mountain; Embermage Goblin
+Bot1.Hand = Island; Island; Island; Island; Embermage Goblin
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Embermage Goblin

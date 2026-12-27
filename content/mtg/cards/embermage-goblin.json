@@ -1,0 +1,8 @@
+{
+  "name": "Embermage Goblin",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may search your library for a card named Embermage Goblin, reveal it, put it into your hand, then shuffle.\n{T}: This creature deals 1 damage to any target."
+}

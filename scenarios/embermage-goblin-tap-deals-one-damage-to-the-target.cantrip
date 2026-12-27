@@ -1,0 +1,38 @@
+# Embermage Goblin, {3}{R} 1/1: "{T}: This creature deals 1 damage to any target." Cast on turn 1 with a Mountain and Black Lotus (four red);
+# declined search. On turn 3 it taps to deal 1 damage to Bot2, whose life goes to 19.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Embermage Goblin
+Island x4
+Embermage Goblin
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Embermage Goblin.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Embermage Goblin.Activate(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Embermage Goblin
+Bot1.Battlefield.Embermage Goblin.Tapped = True
+Bot2.Life = 19
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
