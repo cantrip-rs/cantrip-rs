@@ -1933,7 +1933,10 @@ left it (CR 616.1f). There are three kinds besides protection's (CR 702.16e, `re
   the others like a shield, or as much as its permanent has counters of a kind, each used up by 1 damage (Rock Hydra's
   "remove a +1/+1 counter from it and prevent that 1 damage", `PreventionAmount::CounterForEach`). What it does besides (CR
   615.5), its `then`, is done once the damage event has been dealt, once for all the parts it applied to (`replace::event`; The
-  Mindskinner's mill); such an effect still applies to damage that can't be prevented, preventing none, for that (CR 615.12);
+  Mindskinner's mill); such an effect still applies to damage that can't be prevented, preventing none, for that (CR 615.12).
+  A permanent can also be given one as an ability (`AbilityDef::Prevention`, `given_prevention`: Caduceus, Staff of Hermes'
+  "and has ... 'Prevent all damage that would be dealt to this creature'"), found, named and asked as a given replacement
+  effect is (`replace::given_preventions`), each instance an effect of its own;
 - one a resolving spell or ability made (CR 615.3, 611.2), `EffectKind::Prevention { card, index, to, shield }`: of damage to an
   object (which it ends with, CR 400.7), to a player, or to anyone (`Target::None`), and of the damage the making card's
   `granted_preventions[index]` describes (any damage, combat damage: `cantrip_mechanics::prevention::ANY_DAMAGE`,

@@ -65,6 +65,8 @@ pub(crate) enum Origin {
     Protection,
     /// One of its source card's `preventions`, a static ability's prevention effect (CR 615, 604).
     Prevention,
+    /// A prevention effect its source was given as an ability (CR 613.1f, `AbilityDef::Prevention`), named as `Given` is.
+    GivenPrevention(AbilityInstance),
     /// Absorb (CR 702.64a, `AbilityDef::Absorb`), of the creature the damage would be dealt to: the instance numbered by the
     /// candidate's index among those it has (`absorbs`), each a prevention effect of its own (CR 702.64c).
     Absorb,
@@ -506,13 +508,14 @@ fn printed_asker(cx: &Cx, id: ObjectId, index: u8, controller: PlayerId) -> Opti
     printed_replacements(cx, id).nth(index as usize).map(|p| p.asker(cx, id, controller, RuleList::Replacements))
 }
 
-/// A replacement effect `id` was given as an ability (`AbilityDef::Replacement`): its definition, and how `id` has it.
-struct Given {
-    def: &'static ReplacementDef,
+/// A replacement or prevention effect `id` was given as an ability (`AbilityDef::Replacement`, `AbilityDef::Prevention`): its
+/// definition, and how `id` has it.
+struct Given<T: 'static> {
+    def: &'static T,
     held: GivenReplacement,
 }
 
-impl Given {
+impl<T> Given<T> {
     fn asker(&self, source: ObjectId, controller: PlayerId) -> Asker {
         Asker::ability(source, controller, self.held.instance, self.held.by)
     }
@@ -528,24 +531,51 @@ impl Given {
 /// though what `id` prints is not (CR 613.7). A permanent about to enter has those it would have on the battlefield, each
 /// acquired as it would be there (CR 614.12, `ops::WouldExist::replacements`).
 /// Asked only where one might have been given (`layers::replacement_given_possible`).
-fn given_replacements(cx: &Cx, id: ObjectId) -> Vec<Given> {
+fn given_replacements(cx: &Cx, id: ObjectId) -> Vec<Given<ReplacementDef>> {
+    given_effects(cx, id, |ability| match ability {
+        AbilityDef::Replacement(given) => Some(&given.rule),
+        _ => None,
+    })
+}
+
+/// The prevention effects `id`, a permanent, was given as abilities (CR 613.1f, 615.1), as `given_replacements` are.
+fn given_preventions(cx: &Cx, id: ObjectId) -> Vec<Given<PreventionDef>> {
+    given_effects(cx, id, |ability| match ability {
+        AbilityDef::Prevention(given) => Some(&given.rule),
+        _ => None,
+    })
+}
+
+fn given_effects<T>(cx: &Cx, id: ObjectId, of: fn(&'static AbilityDef) -> Option<&'static T>) -> Vec<Given<T>> {
     let cards = cx.cards();
     let held = match &cx.entering {
         Some(w) if w.object == id => w.replacements.to_vec(),
         _ => crate::layers::given_replacements(cards, cx.s(), &cx.g.log, id, &cx.chars_ref(id)),
     };
-    held.into_iter()
-        .filter_map(|held| match cards.ability(held.instance.ability) {
-            AbilityDef::Replacement(given) => Some(Given { def: &given.rule, held }),
-            _ => None,
-        })
-        .collect()
+    held.into_iter().filter_map(|held| of(cards.ability(held.instance.ability)).map(|def| Given { def, held })).collect()
 }
 
 /// The given replacement effect `c` is, if it is one its source still has.
-fn given_replacement(cx: &Cx, c: Candidate) -> Option<Given> {
+fn given_replacement(cx: &Cx, c: Candidate) -> Option<Given<ReplacementDef>> {
     let Origin::Given(instance) = c.origin else { return None };
     given_replacements(cx, c.source).into_iter().find(|given| given.held.instance == instance)
+}
+
+/// The given prevention effect `instance` of `source` is, if it still has it.
+fn given_prevention_held(cx: &Cx, source: ObjectId, instance: AbilityInstance) -> Option<Given<PreventionDef>> {
+    given_preventions(cx, source).into_iter().find(|given| given.held.instance == instance)
+}
+
+/// The definition of the static ability's prevention effect `key` names: printed, or given its source. One the source no longer
+/// has applies to nothing.
+fn static_prevention(cx: &Cx, key: Applied) -> &'static PreventionDef {
+    match key.2 {
+        Origin::GivenPrevention(instance) => match cx.cards().ability(instance.ability) {
+            AbilityDef::Prevention(given) => &given.rule,
+            _ => &NO_PREVENTION,
+        },
+        _ => printed_prevention(cx, key.0, key.1),
+    }
 }
 
 /// The definition of `c`, a replacement effect of a static ability of its source: printed, or given it.
@@ -583,7 +613,7 @@ fn given_possible(cx: &Cx, kind: ReplacementKind) -> bool {
     given_among(cx, 1 << kind as u32, None)
 }
 
-/// Whether an object could now have a replacement effect of one of `kinds` it was given (`layers::replacement_given_possible`),
+/// Whether an object could now have an effect of one of `kinds` (`AbilityDef::given_as`) it was given (`layers::replacement_given_possible`),
 /// the exception of a copy effect over the event's `subject`, or over the permanent it would enter as, among what gives one (CR
 /// 707.9a).
 fn given_among(cx: &Cx, kinds: u32, subject: Option<ObjectId>) -> bool {
@@ -592,7 +622,7 @@ fn given_among(cx: &Cx, kinds: u32, subject: Option<ObjectId>) -> bool {
         && (crate::layers::replacement_given_possible(cards, cx.s(), kinds)
             || subject.is_some_and(|id| cx.s().obj(id).copy.is_some_and(|c| crate::layers::exception_gives_replacement(cards, &c, kinds)))
             || cx.entering.as_ref().is_some_and(|w| {
-                w.replacements.iter().any(|held| matches!(cards.ability(held.instance.ability), AbilityDef::Replacement(given) if given.rule.given_as() & kinds != 0))
+                w.replacements.iter().any(|held| cards.ability(held.instance.ability).given_as() & kinds != 0)
             }))
 }
 
@@ -949,6 +979,14 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     // where it doesn't.
     let given = given_among(cx, 1 << kind as u32, subject);
     let given_in_graveyard = kind == ReplacementKind::Draw && crate::layers::replacement_given_possible(cards, cx.s(), ReplacementDef::GIVEN_IN_GRAVEYARD);
+    // Or a prevention effect (CR 615.1).
+    let given_prevention = kind == ReplacementKind::Damage && given_among(cx, ReplacementDef::GIVEN_PREVENTION, subject);
+    // Whether a static ability's prevention effect meets this damage. One that uses up a counter for each 1 damage has one left
+    // for it; damage that can't be prevented meets only those with more to do, which still applies (CR 615.12).
+    let prevention_meets = |id: ObjectId, def: &PreventionDef| match def.amount {
+        PreventionAmount::CounterForEach(kind) => counters_left(cx, id, kind) > 0,
+        _ => preventable || def.then.is_some(),
+    };
     let mut consider = |id: ObjectId, at: At| {
         // A permanent about to enter is judged as it would exist on the battlefield (CR 614.12): the card its replacements
         // of its own are read from is the one it would have there (a copy's), as its abilities are whether it would have
@@ -956,7 +994,10 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
         // A permanent that has lost all its abilities has no replacement effects (CR 613.1f), but those given it since (CR 613.7).
         let prints = source_text_ids(cx, id).any(|c| cards.replaces[c.0 as usize]) && !cx.lost_all_abilities(id);
         let given = if at == At::Graveyard { given_in_graveyard } else { given };
-        if !prints && !given {
+        // A static ability's prevention effects function only while its permanent is on the battlefield (CR 604.1), an emblem's in
+        // the command zone (CR 114.4).
+        let given_prevention = given_prevention && at == At::Field;
+        if !prints && !given && !given_prevention {
             return;
         }
         // "You" for an ability of a card in a graveyard is its owner (CR 108.4a: it has no controller).
@@ -983,6 +1024,19 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
                 }
             }
         }
+        if given_prevention {
+            for given in given_preventions(cx, id) {
+                let (def, origin) = (given.def, Origin::GivenPrevention(given.held.instance));
+                if !prevention_meets(id, def) || applied.contains(&(id, 0, origin)) {
+                    continue;
+                }
+                let Some(Proposal::Damage(selected)) = select((id, 0, origin)) else { continue };
+                let _text = given.text(cx, id);
+                if (def.applies)(cx, &given.asker(id, controller), &selected) {
+                    found.push(Candidate { source: id, index: 0, origin });
+                }
+            }
+        }
         if !prints {
             return;
         }
@@ -999,20 +1053,12 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
                 found.push(Candidate { source: id, index, origin: Origin::Printed });
             }
         }
-        // Its static abilities' prevention effects function only while it is on the battlefield (CR 604.1), an emblem's
-        // in the command zone (CR 114.4). Damage that can't be prevented meets only those with more to do, which still
-        // applies (CR 615.12).
         if let Proposal::Damage(_) = proposal
             && at == At::Field
         {
             for (index, printed) in printed_preventions(cx, id).enumerate() {
                 let (index, def) = (index as u8, printed.def);
-                // One that uses up a counter for each 1 damage has one left for this damage.
-                let spends = match def.amount {
-                    PreventionAmount::CounterForEach(kind) => Some(counters_left(cx, id, kind) > 0),
-                    _ => None,
-                };
-                if spends.unwrap_or(preventable || def.then.is_some())
+                if prevention_meets(id, def)
                     && !applied.contains(&(id, index, Origin::Prevention))
                     && let Some(Proposal::Damage(selected)) = select((id, index, Origin::Prevention))
                     && (def.applies)(cx, &printed.asker(cx, id, controller, RuleList::Preventions), &selected) {
@@ -1335,6 +1381,10 @@ fn hint_text(cx: &Cx, c: &Candidate) -> Option<(CardId, Words)> {
             Some((instance.ability.card, static_words(cx, *c).unwrap_or_else(|| Query::words(cx, c.source))))
         }
         Origin::Prevention => Some((printed_card(cx, c.source, c.index, |d| d.preventions.len())?, Query::words(cx, c.source))),
+        Origin::GivenPrevention(instance) => {
+            let given = if cx.s().text_changed { given_prevention_held(cx, c.source, instance).and_then(|given| given.held.words) } else { None };
+            Some((instance.ability.card, given.unwrap_or_else(|| Query::words(cx, c.source))))
+        }
         Origin::Granted(timestamp) | Origin::GrantedPrevention(timestamp) => {
             let e = cx.s().effects.iter().find(|e| e.timestamp == timestamp)?;
             match e.kind {
@@ -1377,7 +1427,7 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
         Origin::ShieldCounter if matches!(proposal, Proposal::Damage(_)) => SHIELD_DAMAGE_HINT,
         Origin::ShieldCounter => SHIELD_DESTROY_HINT,
         Origin::Protection => PROTECTION_HINT,
-        Origin::Prevention => printed_prevention(cx, c.source, c.index).hint,
+        Origin::Prevention | Origin::GivenPrevention(_) => static_prevention(cx, (c.source, c.index, c.origin)).hint,
         Origin::Absorb => absorbs(cx, c.source).nth(c.index as usize).map_or("", |absorb| absorb.text),
         Origin::GrantedPrevention(timestamp) => match cx.s().effects.iter().find(|e| e.timestamp == timestamp).map(|e| e.kind) {
             Some(EffectKind::Prevention { card, index, .. }) => cx.cards().get(card).granted_preventions[index as usize].hint,
@@ -1400,8 +1450,8 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
 fn prevents_all(cx: &Cx, c: &Candidate) -> bool {
     match c.origin {
         Origin::Protection => true,
-        Origin::Prevention => {
-            let def = printed_prevention(cx, c.source, c.index);
+        Origin::Prevention | Origin::GivenPrevention(_) => {
+            let def = static_prevention(cx, (c.source, c.index, c.origin));
             matches!(def.amount, PreventionAmount::All) && def.then.is_none()
         }
         Origin::GrantedPrevention(timestamp) => cx.s().effects.iter().any(|e| {
@@ -2245,11 +2295,14 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
             // CR 615.1: a static ability's prevention, of all the damage or of as much as it says, of the damage as it now is
             // (CR 616.1f); none of damage that can't be prevented (CR 615.12). What it does besides is done once the damage has
             // been dealt, whether or not it prevented any (CR 615.5, 615.12).
-            Origin::Prevention => {
-                // One its source no longer has (`NO_PREVENTION`) does nothing.
-                let printed = printed_preventions(cx, source).nth(index as usize);
-                if let Some(printed) = printed {
-                    let (def, asker) = (printed.def, printed.asker(cx, source, controller_of(cx, source, proposal), RuleList::Preventions));
+            Origin::Prevention | Origin::GivenPrevention(_) => {
+                // One its source no longer has does nothing.
+                let you = controller_of(cx, source, proposal);
+                let held = match origin {
+                    Origin::GivenPrevention(instance) => given_prevention_held(cx, source, instance).map(|given| (given.def, given.asker(source, you), given.held.words)),
+                    _ => printed_preventions(cx, source).nth(index as usize).map(|printed| (printed.def, printed.asker(cx, source, you, RuleList::Preventions), None)),
+                };
+                if let Some((def, asker, words)) = held {
                     if let PreventionAmount::CounterForEach(kind) = def.amount
                         && let Proposal::Damage(d) = proposal
                     {
@@ -2261,18 +2314,21 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     } else if let Proposal::Damage(d) = proposal
                         && damage_can_be_prevented(cx, d)
                     {
+                        // Asked in the words of the text that gave it, where it was given (CR 612.3).
+                        let asked = |cx: &Cx, how_much: fn(&dyn Query, &Asker, &DamageEvent) -> u32| {
+                            let _text = words.map(|words| cx.ability_text(source, || words));
+                            how_much(cx, &asker, d)
+                        };
                         let amount = match def.amount {
                             PreventionAmount::All | PreventionAmount::CounterForEach(_) => d.amount,
-                            PreventionAmount::Relative(how_much) => how_much(&*cx, &asker, d),
-                            PreventionAmount::Specific(how_much) => {
-                                allowance_left(cx, (source, index, origin), d, |cx| how_much(cx, &asker, d))
-                            }
+                            PreventionAmount::Relative(how_much) => asked(cx, how_much),
+                            PreventionAmount::Specific(how_much) => allowance_left(cx, (source, index, origin), d, |cx| asked(cx, how_much)),
                         };
                         prevent(cx, d, amount, source);
                     }
                     if let Some(then) = def.then {
                         let parts = vec![Replaced { before: start, after: *proposal }];
-                        after_the_event(cx, Afterward::Printed { then, key: (source, index, origin), asker, words: None, parts, applied: applied.clone() });
+                        after_the_event(cx, Afterward::Printed { then, key: (source, index, origin), asker, words, parts, applied: applied.clone() });
                     }
                 }
             }
@@ -4039,6 +4095,7 @@ fn is_prevention(origin: Origin) -> bool {
         origin,
         Origin::Protection
             | Origin::Prevention
+            | Origin::GivenPrevention(_)
             | Origin::Absorb
             | Origin::GrantedPrevention(_)
             | Origin::ShieldCounter
@@ -4048,7 +4105,7 @@ fn is_prevention(origin: Origin) -> bool {
 /// by `DamageContext`.
 fn specific(cx: &Cx, key: Applied) -> bool {
     match key.2 {
-        Origin::Prevention => matches!(printed_prevention(cx, key.0, key.1).amount, PreventionAmount::Specific(_)),
+        Origin::Prevention | Origin::GivenPrevention(_) => matches!(static_prevention(cx, key).amount, PreventionAmount::Specific(_)),
         Origin::Absorb => true,
         _ => false,
     }

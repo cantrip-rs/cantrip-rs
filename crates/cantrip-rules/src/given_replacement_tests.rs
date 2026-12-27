@@ -6,7 +6,7 @@
 use crate::given_words_tests::{change, cx, game_with, put, put_in, real, BEAR, YOU};
 use crate::{Cx, Game};
 use cantrip_api::*;
-use cantrip_mechanics::{dredge, statics};
+use cantrip_mechanics::{dredge, prevention, statics};
 use cantrip_state::{Frame, FrameKind};
 
 const THEM: PlayerId = PlayerId(1);
@@ -83,6 +83,13 @@ const EXILE: u8 = 2;
 const DAMAGE: u8 = 3;
 const MANA: u8 = 4;
 const EVERYWHERE: u8 = 5;
+const SHIELDED: u8 = 6;
+const ARMORED: u8 = 7;
+
+/// 1, or 3 where "Goblin" in the ability's text has been changed to "Elf" (CR 612.1).
+fn armor(q: &dyn Query, asker: &Asker, _: &DamageEvent) -> u32 {
+    if q.words(asker.source).subtype(Subtype::Goblin) == Subtype::Elf { 3 } else { 1 }
+}
 
 /// A card that lists one of each to give.
 static LISTER: CardDef = CardDef {
@@ -95,6 +102,11 @@ static LISTER: CardDef = CardDef {
         given_replacement(replacement(ReplacementKind::Damage, damage_to_you, twice_the_damage, "twice that much"), "If a source would deal damage to you, it deals double that damage instead."),
         given_replacement(replacement(ReplacementKind::ManaProduction, your_mana, twice_the_mana, "twice that much"), "If you tap a permanent for mana, it produces twice as much of that mana instead."),
         given_replacement(replacement(ReplacementKind::ZoneChange, this_leaves, to_exile, "exiles it").own_everywhere(), "If this card would be put into a graveyard from anywhere, exile it instead."),
+        given_prevention(prevention::ALL_DAMAGE_TO_THIS, "Prevent all damage that would be dealt to this creature."),
+        given_prevention(
+            PreventionDef { hint: "prevents 1 Goblin damage", applies: prevention::damage_to_this, amount: PreventionAmount::Specific(armor), then: Some(gain) },
+            "If a source would deal damage to this creature, prevent 1 Goblin damage of it. You gain Goblin life.",
+        ),
     ],
     ..CardDef::BLANK
 };
@@ -328,6 +340,60 @@ fn a_given_replacement_replaces_any_kind_of_event() {
     give(&mut g, lister, card, EVERYWHERE);
     crate::ops::move_together(&mut cx(&mut g), &[crate::ops::Moving::to(card, Zone::graveyard(YOU))], ZoneReason::Other);
     assert_eq!((exiled(&g), zones(&g, YOU).2), (2, 0));
+}
+
+/// The damage 5 from `source` to `to` leaves on it.
+fn dealt(g: &mut Game, source: ObjectId, to: ObjectId) -> u32 {
+    let before = g.state.obj(to).damage;
+    crate::ops::damage(&mut cx(g), source, Target::Object(to), 5, false);
+    g.state.obj(to).damage - before
+}
+
+/// CR 613.1f, 615.1: a prevention effect given to a creature is that creature's ability: it prevents the damage to it and not to
+/// another, a later loss of all abilities takes it, and one given since stays (CR 613.7).
+#[test]
+fn a_creature_is_given_a_prevention_effect() {
+    let mut g = game();
+    let (lister, bear, other) = (put(&mut g, &LISTER), put(&mut g, &BEAR), put(&mut g, &BEAR));
+    assert_eq!(dealt(&mut g, lister, bear), 5);
+    give(&mut g, lister, bear, SHIELDED);
+    assert_eq!((dealt(&mut g, lister, bear), dealt(&mut g, lister, other)), (0, 5));
+    cantrip_api::Game::add_effect(&mut cx(&mut g), lister, bear, EffectKind::LoseAllAbilities, Duration::Indefinite);
+    assert_eq!(dealt(&mut g, lister, bear), 5);
+    give(&mut g, lister, bear, SHIELDED);
+    assert_eq!(dealt(&mut g, lister, bear), 0);
+}
+
+/// CR 113.2c, 615.10, 615.5, 612.3: each instance prevents its amount of each source's damage and does the rest of what it says, in
+/// the words of the text that gave it.
+#[test]
+fn each_instance_of_a_given_prevention_effect_applies_in_the_giving_words() {
+    let mut g = game();
+    let (lister, bear) = (put(&mut g, &LISTER), put(&mut g, &BEAR));
+    give(&mut g, lister, bear, ARMORED);
+    let life = g.state.player(YOU).life;
+    assert_eq!((dealt(&mut g, lister, bear), g.state.player(YOU).life - life), (4, 1));
+    // The words an effect was made with (CR 611.2c), whatever has changed the creature's since.
+    change(&mut g, bear, Subtype::Goblin, Subtype::Elf);
+    assert_eq!((dealt(&mut g, lister, bear), g.state.player(YOU).life - life), (4, 2));
+    change(&mut g, lister, Subtype::Goblin, Subtype::Elf);
+    give(&mut g, lister, bear, ARMORED);
+    let mut left = 0;
+    let asked = answered(&mut g, &[(YOU, Answer::Index(0))], |cx| {
+        crate::ops::damage(cx, lister, Target::Object(bear), 5, false);
+        left = cx.s().obj(bear).damage - 8;
+    });
+    assert_eq!((asked, left, g.state.player(YOU).life - life), (None, 1, 103), "1 by the first instance, 3 by the second");
+}
+
+/// A copy effect's exception gives one too (CR 707.9a).
+#[test]
+fn a_copy_effects_exception_is_a_prevention_effect() {
+    let mut g = game();
+    let (lister, bear) = (put(&mut g, &LISTER), put(&mut g, &BEAR));
+    let copy = Copiable::of(g.cards.id_of(&BEAR)).with_ability(AbilityRef::delayed(g.cards.id_of(&LISTER), SHIELDED));
+    g.state.update_obj(bear, |o| o.copy = Some(copy));
+    assert_eq!(dealt(&mut g, lister, bear), 0);
 }
 
 /// CR 612.3: it is asked in the words of the text that gave it - a static ability's source's now, a resolved effect's as it was

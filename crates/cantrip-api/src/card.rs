@@ -2210,6 +2210,11 @@ pub enum AbilityDef {
     /// or its owner for a card in a graveyard. Each instance is an effect of its own the affected player orders with the others
     /// (CR 113.2c, 616.1), beside those the object prints (`cantrip_rules::replace::given_replacements`).
     Replacement(GivenReplacementDef),
+    /// A prevention effect as an ability an object is given (CR 613.1f, 615.1, 604.1), as `Replacement` is a replacement effect:
+    /// of the kind a card prints in its `preventions`, one of a card's `delayed` list (`given_prevention`). It functions while the
+    /// object that has it is on the battlefield, and the core orders each instance with the other effects that would change the
+    /// damage (CR 616.1, `cantrip_rules::replace::given_preventions`).
+    Prevention(GivenPreventionDef),
 }
 
 /// The named quality of "bands with other [quality]". The quality describes
@@ -2286,6 +2291,14 @@ pub struct GivenReplacementDef {
     pub text: &'static str,
 }
 
+/// A prevention effect as an ability an object is given (`AbilityDef::Prevention`): the effect, asked as a printed
+/// `CardDef::preventions` entry is, and the text that gives it.
+#[derive(Clone, Copy)]
+pub struct GivenPreventionDef {
+    pub rule: PreventionDef,
+    pub text: &'static str,
+}
+
 /// A play rule as an ability an object is given (`AbilityDef::PlayRule`): the rule, and the quoted text that gives it.
 #[derive(Clone, Copy)]
 pub struct PlayRuleDef {
@@ -2309,6 +2322,17 @@ impl AbilityDef {
             AbilityDef::TriggersAgain(again) => again.text,
             AbilityDef::GrantedWay(way) => way.text,
             AbilityDef::Replacement(given) => given.text,
+            AbilityDef::Prevention(given) => given.text,
+        }
+    }
+
+    /// What `CardTable::grants_replacements` keeps of an ability a card lists to give: the kinds of event the replacement effect it is
+    /// replaces (`ReplacementDef::given_as`), or `ReplacementDef::GIVEN_PREVENTION`. 0 for any other ability.
+    pub const fn given_as(&self) -> u32 {
+        match self {
+            AbilityDef::Replacement(given) => given.rule.given_as(),
+            AbilityDef::Prevention(_) => ReplacementDef::GIVEN_PREVENTION,
+            _ => 0,
         }
     }
 }
@@ -3735,6 +3759,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::TriggersAgain(again) => again.text,
         AbilityDef::GrantedWay(way) => way.text,
         AbilityDef::Replacement(given) => given.text,
+        AbilityDef::Prevention(given) => given.text,
     }
 }
 
@@ -6181,8 +6206,8 @@ pub struct CardTable {
     /// given is looked for only when one might have been.
     pub grants_enters_with: Vec<bool>,
     /// The kinds of event the replacement effects each card lists to give are of (`AbilityDef::Replacement` in `delayed`,
-    /// `ReplacementDef::given_as`), and those of all cards together: what objects were given is looked for only when one of the
-    /// event's kind might have been.
+    /// `AbilityDef::given_as`), and those of all cards together: what objects were given is looked for only when one of the
+    /// event's kind might have been. A prevention effect given (`AbilityDef::Prevention`) has a bit of its own among them.
     pub grants_replacements: Vec<u32>,
     pub any_granted_replacements: u32,
     /// The cards that could listen for a triggered ability being put on the stack (`Event::TriggerOnStack`, CR 603.3b).
@@ -6914,7 +6939,7 @@ impl CardTable {
                 "{}: absorb is given from the battlefield",
                 card.name
             );
-            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_) | AbilityDef::Replacement(_))), "{}: a printed replacement effect is in its replacements", card.name);
+            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_))), "{}: a printed replacement or prevention effect is in its replacements or preventions", card.name);
             // "Choose one at random" is built for a triggered ability's one mode (`ModalDef::at_random`).
             let random = |m: Option<&ModalDef>| m.is_some_and(|m| m.at_random);
             assert!(
@@ -7102,7 +7127,7 @@ impl CardTable {
         let grants_exile_on_leave: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_)))).collect();
         let grants_replacements: Vec<u32> = cards
             .iter()
-            .map(|c| c.delayed.iter().fold(0, |all, a| if let AbilityDef::Replacement(given) = a { all | given.rule.given_as() } else { all }))
+            .map(|c| c.delayed.iter().fold(0, |all, a| all | a.given_as()))
             .collect();
         let any_granted_replacements = grants_replacements.iter().fold(0, |all, &kinds| all | kinds);
         let replaces: Vec<bool> =
@@ -7904,7 +7929,7 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) => None,
         }
     }
 
@@ -7923,7 +7948,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) => &[],
         }
     }
 

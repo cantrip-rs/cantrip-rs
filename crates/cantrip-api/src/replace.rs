@@ -963,6 +963,9 @@ impl ReplacementDef {
     /// `given_as` of dredge and of any effect that functions in a graveyard.
     pub const GIVEN_IN_GRAVEYARD: u32 = 1 << 31;
 
+    /// `AbilityDef::given_as` of a prevention effect (`AbilityDef::Prevention`), which only damage asks about.
+    pub const GIVEN_PREVENTION: u32 = 1 << 30;
+
     pub fn applies_to(&self, q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
         if let Some(rule) = self.fixed_mana {
             matches!(proposal, Proposal::ManaProduction(m) if m.total() >= rule.minimum

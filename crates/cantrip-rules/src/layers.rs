@@ -325,7 +325,8 @@ pub fn given_link(cards: &CardTable, state: &GameState, id: ObjectId, ability: A
     (by != cards.linked_to(state, id)).then_some(by)
 }
 
-/// A replacement effect an object was given as an ability (`AbilityDef::Replacement`), as `given_replacements` finds it.
+/// A replacement or prevention effect an object was given as an ability (`AbilityDef::Replacement`, `AbilityDef::Prevention`), as
+/// `given_replacements` finds it.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct GivenReplacement {
     pub instance: AbilityInstance,
@@ -336,10 +337,10 @@ pub(crate) struct GivenReplacement {
     pub words: Option<Words>,
 }
 
-/// The replacement effects among the abilities `id` has in `chars`, its characteristics now, each instance one (CR 113.2c), in
-/// slot order. What gave them is worked out once for them all.
+/// The replacement and prevention effects among the abilities `id` has in `chars`, its characteristics now, each instance one (CR
+/// 113.2c), in slot order. What gave them is worked out once for them all.
 pub(crate) fn given_replacements(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars) -> Vec<GivenReplacement> {
-    if !chars.abilities().any(|a| matches!(cards.ability(a), AbilityDef::Replacement(_))) {
+    if !chars.abilities().any(|a| cards.ability(a).given_as() != 0) {
         return Vec::new();
     }
     let givers = acquisition_possible(cards, state).then(|| ability_givers(cards, state, log, id));
@@ -347,7 +348,7 @@ pub(crate) fn given_replacements(cards: &CardTable, state: &GameState, log: &[Re
         .abilities
         .iter()
         .enumerate()
-        .filter_map(|(slot, a)| a.filter(|a| matches!(cards.ability(*a), AbilityDef::Replacement(_))).map(|a| (slot, a)))
+        .filter_map(|(slot, a)| a.filter(|a| cards.ability(*a).given_as() != 0).map(|a| (slot, a)))
         .map(|(slot, ability)| {
             let giver = givers.as_ref().map(|g| g[slot]);
             let acquired = match giver {
@@ -3797,23 +3798,24 @@ pub(crate) fn enters_with_given_possible(cards: &CardTable, state: &GameState) -
     given_possible(cards, state, |c| cards.grants_enters_with[c.0 as usize], |a| matches!(a, AbilityDef::EntersWith(_)))
 }
 
-/// Whether an object could now have a replacement effect it was given (`AbilityDef::Replacement`, CR 613.1f, 614.1) of one of
-/// `kinds` (`ReplacementDef::given_as`), a copy effect's exception (CR 707.9a) among what gives one. The guard of
+/// Whether an object could now have a replacement or prevention effect it was given (`AbilityDef::Replacement`,
+/// `AbilityDef::Prevention`; CR 613.1f, 614.1, 615.1) of one of `kinds` (`AbilityDef::given_as`), a copy effect's exception (CR 707.9a) among what gives one. The guard of
 /// `replace::given_replacements`' look at what each object has: with none, only printed ones are read. Free of any look at the
 /// game while no card lists one of those kinds to give.
 pub(crate) fn replacement_given_possible(cards: &CardTable, state: &GameState, kinds: u32) -> bool {
     let kinds = kinds & cards.any_granted_replacements;
-    let is_one = |a: &AbilityDef| matches!(a, AbilityDef::Replacement(given) if given.rule.given_as() & kinds != 0);
+    let is_one = |a: &AbilityDef| a.given_as() & kinds != 0;
     kinds != 0
         && (given_possible(cards, state, |c| cards.grants_replacements[c.0 as usize] & kinds != 0, is_one)
             || (kinds != ReplacementDef::GIVEN_IN_GRAVEYARD
                 && state.battlefield().iter().any(|&id| state.obj(id).copy.is_some_and(|c| exception_gives_replacement(cards, &c, kinds)))))
 }
 
-/// Whether an exception of the copy effect `copy` adds a replacement effect of one of `kinds` as an ability (CR 707.9a).
+/// Whether an exception of the copy effect `copy` adds a replacement or prevention effect of one of `kinds` as an ability (CR
+/// 707.9a).
 pub(crate) fn exception_gives_replacement(cards: &CardTable, copy: &Copiable, kinds: u32) -> bool {
     cards.any_granted_replacements & kinds != 0
-        && copy.extra_instances().any(|a| matches!(cards.ability(a), AbilityDef::Replacement(given) if given.rule.given_as() & kinds != 0))
+        && copy.extra_instances().any(|a| cards.ability(a).given_as() & kinds != 0)
 }
 
 /// Whether an ability in the game could now trigger on an event of the kind `of` is about (CR 603.2): the guard of an event few
