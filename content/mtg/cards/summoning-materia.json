@@ -1,0 +1,6 @@
+{
+  "name": "Summoning Materia",
+  "manaCost": "{2}{G}",
+  "type": "Artifact — Equipment",
+  "oracleText": "You may look at the top card of your library any time.\nAs long as this Equipment is attached to a creature, you may cast creature spells from the top of your library.\nEquipped creature gets +2/+2 and has vigilance and \"{T}: Add {G}.\"\nEquip {2}"
+}
