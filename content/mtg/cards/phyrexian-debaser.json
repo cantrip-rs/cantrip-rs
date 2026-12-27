@@ -1,0 +1,11 @@
+{
+  "name": "Phyrexian Debaser",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Phyrexian Carrier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\n{T}, Sacrifice this creature: Target creature gets -2/-2 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
