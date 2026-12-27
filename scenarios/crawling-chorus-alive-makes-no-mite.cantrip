@@ -1,0 +1,24 @@
+# Crawling Chorus ({W}) stays on the battlefield with no death, so its dies trigger never happens and no Mite token is made.
+
+[Bot1 Deck]
+Crawling Chorus
+Mox Pearl
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Crawling Chorus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crawling Chorus.Toxic = 1
+Bot1.Battlefield.Phyrexian Mite Token = (absent)
