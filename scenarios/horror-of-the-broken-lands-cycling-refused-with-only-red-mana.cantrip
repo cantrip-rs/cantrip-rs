@@ -1,0 +1,28 @@
+# Horror of the Broken Lands' cycling ({B}, discard: draw a card) is refused while Mox Ruby (red) is the only source, and paid with Mox Jet's black.
+# The card is in the graveyard afterward.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Horror of the Broken Lands
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Horror of the Broken Lands.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horror of the Broken Lands.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Horror of the Broken Lands
