@@ -1,0 +1,71 @@
+# Kindred Summons: Bot1 chooses Bear and controls two Bears (its Llanowar Elves is no Bear), so it reveals until two Bear
+# creature cards and puts both onto the battlefield; the Shock and Memnite revealed on the way are shuffled back with the
+# rest (CR 701.20a, 701.24).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Grizzly Bears
+Kindred Summons
+Llanowar Elves
+Island
+Shock
+Grizzly Bears
+Memnite
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kindred Summons.Cast
+Bot1.Pass
+Bot1.Modes(Bear)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears#4.Power = 2
+Bot1.Battlefield.Grizzly Bears#5 = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Shuffles = 1
