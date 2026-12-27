@@ -1,0 +1,76 @@
+# Leonin Iconoclast's heroic trigger: Bot1's Brute Force targets the Iconoclast, so Bot1's trigger destroys Bot2's enchantment creature,
+# Eidolon of Philosophy (its only enchantment creature, so its only legal target, chosen automatically; Bot2's Llanowar Elves
+# is a creature that is no enchantment and is not a legal target). The Iconoclast is 3/2 + 3/3 = 6/5 until end of turn (CR 603.2, 115.1, 701.8).
+
+[Bot1 Deck]
+Leonin Iconoclast
+Brute Force
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Mox Sapphire
+Eidolon of Philosophy
+Forest
+Llanowar Elves
+Island
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Eidolon of Philosophy.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Leonin Iconoclast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Leonin Iconoclast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Leonin Iconoclast.Power = 6
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot2.Battlefield.Eidolon of Philosophy = (absent)
+Bot1.Battlefield.Leonin Iconoclast.Power = 6
+Bot1.Battlefield.Leonin Iconoclast.Toughness = 5
+Bot2.Battlefield.Llanowar Elves.Power = 1

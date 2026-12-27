@@ -1,0 +1,8 @@
+{
+  "name": "Leonin Iconoclast",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Cat Monk",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, destroy target enchantment creature an opponent controls."
+}
