@@ -1,0 +1,33 @@
+# Overloaded Counterflux costs {1}{U}{U}{R}: four mana. Bot1 has only three (Mox Sapphire, Mox Ruby and an Island), so the overload is
+# refused while Bot2's Ornithopter sits on the stack, and the Ornithopter resolves onto Bot2's battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Counterflux
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Counterflux.Cast(Ability: Overload; Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard.Count = 0

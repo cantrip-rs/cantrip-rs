@@ -1,0 +1,9 @@
+{
+  "name": "Counterflux",
+  "manaCost": "{U}{U}{R}",
+  "type": "Instant",
+  "oracleText": "This spell can't be countered.\nCounter target spell you don't control.\nOverload {1}{U}{U}{R} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

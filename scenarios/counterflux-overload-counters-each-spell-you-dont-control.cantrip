@@ -1,0 +1,43 @@
+# Overloaded Counterflux ({1}{U}{U}{R}, paid exactly by Mox Sapphire, an Island, Mox Ruby and Mox Pearl) counters each spell Bot2 has on the
+# stack (CR 702.96a): Bot2's Ornithopter and the Brainstorm Bot2 casts in response to it. Neither resolves, so Bot2 draws nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Counterflux
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Brainstorm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Brainstorm.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Counterflux.Cast(Ability: Overload)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield = Island
+Bot1.Graveyard = Counterflux

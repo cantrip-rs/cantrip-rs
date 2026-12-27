@@ -1,0 +1,44 @@
+# Counterflux can't be countered (the keyword CantBeCountered, CR 101.2). Bot2 answers it with a Counterspell paid by Mox Sapphire and an
+# Island. The Counterspell does not counter Counterflux, so Counterflux still resolves and counters Bot2's Ornithopter; both of Bot2's
+# spells end in its graveyard and nothing reaches its battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Counterflux
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Counterspell
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Counterflux.Cast(Ornithopter)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Counterspell.Cast(Counterflux)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield = Mox Sapphire; Island
+Bot1.Graveyard = Counterflux
