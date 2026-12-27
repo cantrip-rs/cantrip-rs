@@ -1,0 +1,67 @@
+# Fumble returns Grizzly Bears; Bot1 gains control of Holy Strength (+1/+2) and Bone Saw (+1/+0), which were attached to
+# it, and attaches both to one other creature: Memnite, not Ornithopter. {1}{U}: two red mana can't pay it.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Fumble
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Mox Pearl
+Holy Strength
+Bone Saw
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Hand.Bone Saw.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Fumble.Cast(Bot2.Battlefield.Grizzly Bears; Mana: short)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Bone Saw.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fumble.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot2.Hand.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot1.Battlefield.Holy Strength.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Bone Saw.Tapped = false
+Bot1.Battlefield.Ornithopter.Power = 0

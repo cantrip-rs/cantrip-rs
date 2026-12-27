@@ -1,0 +1,51 @@
+# Bot1 has no creature. Bot2's other creature, Crimson Kobolds, is the only one Bone Saw can be attached to, so it is
+# attached to it, though Bot1 controls Bone Saw. On its next turn Bot1 moves it to its own Memnite for {1}.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Fumble
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Bone Saw
+Crimson Kobolds
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+Bot2.Hand.Bone Saw.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Bone Saw.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fumble.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot2.Battlefield.Crimson Kobolds)
+? Bot2.Hand.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Bone Saw.Tapped = false
+? Bot2.Battlefield.Crimson Kobolds.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bone Saw.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Crimson Kobolds.Power = 0
+Bot2.Hand.Phyrexian Walker.Power = 0
