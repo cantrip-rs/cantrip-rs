@@ -1,0 +1,42 @@
+# Frost Fair Lure Fish has foretell {3}{U}{R}: exiled face down for {2} on turn 1, it is cast from exile on turn 3 for exactly five mana, two fewer than its
+# mana cost, and comes with its Fish and Treasures.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Frost Fair Lure Fish
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Frost Fair Lure Fish.Foretell
+? Bot1.Mana =
+? Exile.FaceDown = Frost Fair Lure Fish
+[T3 Bot1.Main1]
+! Bot1.Exile.Frost Fair Lure Fish.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Exile.Frost Fair Lure Fish.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Gleemox; Gleemox; Frost Fair Lure Fish; Fish Token; Fish Token; Treasure Token; Treasure Token
