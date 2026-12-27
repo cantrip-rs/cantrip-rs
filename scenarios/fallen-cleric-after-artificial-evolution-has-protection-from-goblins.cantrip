@@ -1,0 +1,48 @@
+# Artificial Evolution changes Cleric to Goblin in Fallen Cleric's text (CR 612.2), so it has protection from Goblins and no
+# longer from Clerics. Bot2's Raging Goblin can't block it (CR 702.16f); Bot2's Acolyte of Xathrid, a Cleric, does and is
+# destroyed.
+
+[Bot1 Deck]
+Black Lotus x2
+Fallen Cleric
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Mox Jet
+Acolyte of Xathrid
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fallen Cleric.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Acolyte of Xathrid.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Fallen Cleric)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cleric)
+Bot1.Modes(Goblin)
+Bot1.Attack(Fallen Cleric > Bot2)
+! Bot2.Block(Raging Goblin > Fallen Cleric)
+Bot2.Block(Acolyte of Xathrid > Fallen Cleric)
+[T3 Bot1.Main2]
+? Turn = 3
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Acolyte of Xathrid
