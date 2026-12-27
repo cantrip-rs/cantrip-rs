@@ -1,0 +1,28 @@
+# Embermage Goblin, declined: nothing is found and the library is not shuffled, so the second copy stays in the library.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Embermage Goblin
+Island x4
+Embermage Goblin
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Embermage Goblin.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mountain; Embermage Goblin
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot1.Revealed = (absent)
