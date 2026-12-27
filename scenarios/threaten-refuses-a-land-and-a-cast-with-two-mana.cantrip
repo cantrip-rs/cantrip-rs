@@ -1,0 +1,46 @@
+# Threaten costs {2}{R} (CR 601.2f): with two Mountains tapped on turn 3 the cast on Bot2's Elves is refused for lack of mana. On turn 5,
+# with three mana in the pool, Bot2's Forest is refused, because it is no creature (CR 115.1), and the Elves is then taken with that mana.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Threaten
+Forest
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Hand.Threaten.Cast(Bot2.Battlefield.Llanowar Elves; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Threaten.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Threaten.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Forest; Llanowar Elves
+Bot2.Battlefield = Forest
+Bot1.Graveyard = Threaten

@@ -1,0 +1,44 @@
+# Threaten's target is "target creature" (CR 115.1), so Bot1 may choose a creature it already controls (the same ruling as Act of
+# Treason). On turn 5 Bot1 taps its Llanowar Elves for {G}, then pays {2}{R} with the Elves' {G}, a Mountain and the Forest, and
+# Threaten untaps the Elves (CR 701.26). The Elves attacks Bot2 for 1. Its control never changes, so it stays Bot1's.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mountain
+Mountain
+Threaten
+Mountain x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Threaten.Cast(Bot1.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Attack(Llanowar Elves > Bot2)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Threaten
+Bot1.Battlefield = Forest; Llanowar Elves; Mountain; Mountain
+Bot1.Life = 20
+Bot2.Life = 19
