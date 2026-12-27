@@ -1,0 +1,27 @@
+# Blacksmith's Skill on Bot2's Memnite: the target is judged once, as the spell begins to resolve (CR 608.2b), so the hexproof it
+# gains from the first sentence doesn't keep the second from giving it +2/+2.
+[Bot1 Deck]
+Plains
+Blacksmith's Skill
+Plains x24
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blacksmith's Skill.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Hexproof; Indestructible
+? Bot2.Battlefield.Memnite.Power = 3
+
+[Expect]
+Bot2.Battlefield.Memnite.Toughness = 3
