@@ -512,6 +512,8 @@ mod discover_event_tests;
 #[cfg(test)]
 mod clash_tests;
 #[cfg(test)]
+mod vote_tests;
+#[cfg(test)]
 mod kinship_tests;
 #[cfg(test)]
 mod explore_event_tests;
@@ -5182,6 +5184,20 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn clashed(&mut self, player: PlayerId, won: bool) {
         self.emit(Event::Clashed { player, won });
+    }
+
+    fn voting_finished(&mut self, player: PlayerId, with: u32, against: u32) {
+        self.emit(Event::VotingFinished { player, with, against });
+    }
+
+    fn additional_votes(&self, player: PlayerId) -> u32 {
+        let mut additional = 0;
+        permissions::each_play_rule(self, self.cards(), player, |_, rule| {
+            if let PlayRule::AdditionalVotes(n) = rule {
+                additional += u32::from(*n);
+            }
+        });
+        additional
     }
 
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool) {

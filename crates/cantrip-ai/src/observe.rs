@@ -372,7 +372,8 @@ impl View<'_> {
     /// The latest public events. What only some player was shown (`Looked`, `Shown`) and where a card went at random
     /// are not among them, nor is the record of which creatures could attack (`CouldAttack`), which is no happening
     /// but the history's note of the state at a declaration of attackers, nor the choices published as a resolution
-    /// made them (`Chose`), nor day and night changing (`DayNightChanged`), nor a clash (`Clashed`).
+    /// made them (`Chose`), nor day and night changing (`DayNightChanged`), nor a clash (`Clashed`),
+    /// nor players finishing a vote (`VotingFinished`).
     ///
     /// An event names an object only where the seat could have followed it from the event to now. An object keeps its
     /// id only while it stays in one zone, so in a zone the seat looks into it could; in a hidden one (another player's
@@ -398,6 +399,8 @@ impl View<'_> {
             .log
             .iter()
             .rev()
+            // Players finishing a vote (`VotingFinished`) is left out, as it sums up the choices told as they were made.
+            .filter(|r| !matches!(r.event, Event::VotingFinished { .. }))
             // Counters put on a player (`PlayerCountersPut`) are left out too: the player rows carry them, and the model was
             // trained on a window without them. So are the choices made as a spell or ability resolved (`Chose`, CR 101.4b),
             // which the model was trained without: the window stays what it was. So is day becoming night or night day

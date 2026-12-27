@@ -4753,6 +4753,10 @@ pub enum PlayRule {
     /// `cantrip_mechanics::first_draw_reveal` makes: the card stays revealed until that ability leaves the stack. Rowen and
     /// Primitive Etchings print it.
     RevealFirstDraw,
+    /// "While voting, you may vote an additional time" (CR 701.38): how many more votes the rule's controller may cast, at the
+    /// time of their own (`Game::additional_votes`, read by `cantrip_mechanics::vote`). Several add up. Tivit, Seller of
+    /// Secrets prints it.
+    AdditionalVotes(u8),
     /// "You may look at face-down creatures [your opponents control / you don't control] any time" (CR 708.5): the rule's
     /// controller may look at the face-down permanents on the battlefield the predicate passes, asked with the rule's
     /// source/controller and the permanent. Its face is theirs to see while the rule applies - and only then, so one that

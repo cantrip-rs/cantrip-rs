@@ -2489,6 +2489,12 @@ pub trait Game: Query {
     /// Records that `player` clashed, and whether they won (CR 701.30d): `cantrip_mechanics::clash` calls it for each clashing
     /// player once the revealed cards have been put where those players chose.
     fn clashed(&mut self, player: PlayerId, won: bool);
+    /// Records that `player` finished voting (CR 701.38a), with the other voters who voted as they did and otherwise
+    /// (`Event::VotingFinished`): `cantrip_mechanics::vote` calls it for each voter once every vote is cast.
+    fn voting_finished(&mut self, player: PlayerId, with: u32, against: u32);
+    /// How many additional times `player` may vote while voting (`PlayRule::AdditionalVotes`): what each permanent they control
+    /// says, added up (Tivit, Seller of Secrets' ruling).
+    fn additional_votes(&self, player: PlayerId) -> u32;
     /// Records that `player` paid the cumulative upkeep of `permanent`, or did not (CR 702.24a): `cantrip_mechanics::cumulative_upkeep`
     /// calls it as the ability resolves, before the permanent of a cost not paid is sacrificed.
     fn cumulative_upkeep(&mut self, permanent: ObjectId, player: PlayerId, paid: bool);

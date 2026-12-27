@@ -745,6 +745,12 @@ pub enum Event {
     /// an empty library included: `won` is whether they revealed a card with a higher mana value than every other card revealed
     /// in that clash (CR 701.30d). "Whenever you clash" and "whenever you win a clash" listen for it.
     Clashed { player: PlayerId, won: bool },
+    /// `player` finished voting (CR 701.38a), recorded for each player who voted once every vote of that vote is cast, before
+    /// anything the votes lead to: `with` is the players who voted for a choice `player` voted for and `against` those who
+    /// voted for a choice `player` didn't vote for, each a set of the other voters (the bit of `PlayerId::index`), and one who
+    /// voted more than once may be in both (Erestor of the Council's ruling). "Whenever players finish voting" listens for it
+    /// as the ability's controller finishes.
+    VotingFinished { player: PlayerId, with: u32, against: u32 },
     /// `player` proliferated (CR 701.34a), recorded once each proliferate is complete - one in which nothing was chosen, or
     /// nothing had a counter to choose, included ("whenever you proliferate" triggers then too, the ruling). A proliferate a
     /// replacement effect replaced did not happen (CR 614.6) and is not recorded; each proliferate it made in its place is.
@@ -1054,6 +1060,7 @@ impl Event {
             | Event::Connived { player, .. }
             | Event::Discovered { player, .. }
             | Event::Clashed { player, .. }
+            | Event::VotingFinished { player, .. }
             | Event::CumulativeUpkeep { player, .. }
             | Event::EchoPaid { player, .. }
             | Event::Proliferated { player }
@@ -1161,7 +1168,7 @@ impl Event {
             Event::CumulativeUpkeep { permanent, .. } | Event::EchoPaid { permanent, .. } => permanent == object,
             Event::Crewed { creature, vehicle } => creature == object || vehicle == object,
             Event::Saddled { creature, mount } => creature == object || mount == object,
-            Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
+            Event::LifeChange { .. } | Event::WouldHaveDrawn { .. } | Event::Searched { .. } | Event::AttackersDeclared { .. } | Event::StepBegan { .. } | Event::BecameMonarch { .. } | Event::TookInitiative { .. } | Event::GaveGift { .. } | Event::ChosenAtRandom { .. } | Event::CoinFlipped { .. } | Event::DieRolled { .. } | Event::TurnEnded { .. } | Event::TurnBegan { .. } | Event::DungeonCompleted { .. } | Event::Scried { .. } | Event::Surveilled { .. } | Event::Discovered { .. } | Event::Clashed { .. } | Event::VotingFinished { .. } | Event::Proliferated { .. } | Event::Bent { .. } | Event::Foraged { .. } | Event::CollectedEvidence { .. } | Event::SpeedChanged { .. } | Event::DayNightChanged { .. } | Event::GameLost { .. } | Event::GameDrawn { .. } | Event::Shuffled { .. } | Event::PlayerControlled { .. } | Event::PlayerCountersPut { .. } | Event::RolledToVisit { .. } => false,
         }
     }
 }
@@ -1335,6 +1342,8 @@ impl EventMask {
     pub const FLIPPED: EventMask = EventMask(1 << 91);
     /// A player clashed (CR 701.30).
     pub const CLASHED: EventMask = EventMask(1 << 85);
+    /// A player finished voting (CR 701.38).
+    pub const VOTING_FINISHED: EventMask = EventMask(1 << 102);
     /// A permanent became renowned (CR 702.112a).
     pub const RENOWNED: EventMask = EventMask(1 << 90);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
@@ -1486,6 +1495,7 @@ impl EventMask {
             Event::Connived { .. } => EventMask::CONNIVED,
             Event::Discovered { .. } => EventMask::DISCOVERED,
             Event::Clashed { .. } => EventMask::CLASHED,
+            Event::VotingFinished { .. } => EventMask::VOTING_FINISHED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
             Event::Fought { .. } => EventMask::FOUGHT,
             Event::RolledToVisit { .. } => EventMask::ROLLED_TO_VISIT,

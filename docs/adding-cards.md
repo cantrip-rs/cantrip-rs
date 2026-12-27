@@ -122,6 +122,9 @@ abilities: &[
   "Whenever you win a clash" listens to `EventMask::CLASHED` (`clash::YOU_WIN_A_CLASH`): `cantrip_mechanics::clash` records
   `Event::Clashed { player, won }` for each clashing player once the revealed cards are where those players put them (CR 701.30c-d),
   so every clash goes through it; "whenever you clash" listens to the same event and reads `won` for its "if you won".
+  "Whenever players finish voting" listens to `EventMask::VOTING_FINISHED` (`vote::PLAYERS_FINISH_VOTING`): `cantrip_mechanics::vote`
+  records `Event::VotingFinished { player, with, against }` for each voter once every vote is cast (CR 701.38), so every vote goes
+  through it; the trigger's `data` are the opponents who voted for a choice you voted for, and for one you didn't.
   "Whenever you waterbend, earthbend, firebend, or airbend" listens to `EventMask::BENT` and reads `Event::Bent { player, bending }`
   (`Bending::Water`/`Earth`/`Fire`/`Air`), so "if you've done all four this turn" is a history query on the same event. Each is
   recorded where the rules say it is done: a waterbend cost's payment however it was paid, including an X of 0 (CR 701.67c,
