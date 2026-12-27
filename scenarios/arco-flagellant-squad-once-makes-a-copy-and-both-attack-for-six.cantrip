@@ -1,0 +1,57 @@
+# Arco-Flagellant kicked once with squad {2} (CR 702.157a): {2}{B} plus {2} is five mana, paid by five Moxen (Jet gives the B). The
+# original and one token copy are 3/1 Human creatures. Both attack Bot2 on turn 3 (the token entered on turn 1, so it is not summoning
+# sick) and Bot2 goes from 20 to 14. Bot2 has no creature to block with.
+
+[Bot1 Deck]
+Arco-Flagellant
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Island
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arco-Flagellant.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arco-Flagellant#1 > Bot2; Arco-Flagellant#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Arco-Flagellant#2.Power = 3
+Bot1.Battlefield.Arco-Flagellant#2.Keywords = CantBlock
