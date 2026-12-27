@@ -1,0 +1,61 @@
+# Stormscape Master ({W}{W}, {T}: target creature gains protection from the color of your choice until end of turn): Bot1 casts the Master on
+# turn 3. On turn 5 the ability targets Bot2's Memnite, an opposing creature, which is legal ("target creature", not "creature you control").
+# Bot1 chooses Blue, so the Memnite has protection from blue; the Master itself keeps none.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Plains
+Stormscape Master
+Plains
+Plains
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stormscape Master.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Stormscape Master.Activate(Ability: #1; Target: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Stack.Count = 0
+? Bot2.Battlefield.Memnite.ProtectionFrom = Blue
+? Bot1.Battlefield.Stormscape Master.ProtectionFrom = (absent)
+
+[Expect]
+Turn = 5

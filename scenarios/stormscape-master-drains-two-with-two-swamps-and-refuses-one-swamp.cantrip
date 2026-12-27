@@ -1,0 +1,60 @@
+# Stormscape Master ({B}{B}, {T} ability 2): "Target player loses 2 life and you gain 2 life." (CR 119.3). Turn 3: the Master is cast for
+# {2}{U}{U} (Island, Mox Sapphire, Mox Pearl, Swamp). Turn 5: the Island, both Moxes and one Swamp are untapped, four mana but only one
+# black, so the drain is refused; after a second Swamp is played and tapped the drain takes Bot2 from 20 to 18 and Bot1 from 20 to 22.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Swamp
+Stormscape Master
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stormscape Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Stormscape Master.Activate(Ability: #2; Target: Bot2; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Stormscape Master.Activate(Ability: #2; Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Life = 22
+Bot1.Battlefield.Stormscape Master.Tapped = true
