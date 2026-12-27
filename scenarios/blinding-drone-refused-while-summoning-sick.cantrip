@@ -1,0 +1,31 @@
+# Blinding Drone's {T} part (CR 302.6): on turn 1 the Drone is summoning sick, so its ability is refused even though Wastes is untapped and can pay the {C}.
+# Mox Sapphire and Mox Jet pay the Drone's {1}{U}, so Wastes is still untapped when the refusal is checked.
+
+[Bot1 Deck]
+Wastes
+Mox Sapphire
+Mox Jet
+Blinding Drone
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Blinding Drone.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Blinding Drone.Activate(Bot1.Battlefield.Blinding Drone; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blinding Drone.Tapped = false
+Bot1.Battlefield.Wastes.Tapped = false
+Bot1.Battlefield.Blinding Drone.Colors = (absent)
