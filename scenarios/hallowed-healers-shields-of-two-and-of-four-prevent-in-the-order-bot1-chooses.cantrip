@@ -1,0 +1,66 @@
+# One Hallowed Healer shields Bot1 for 2 and another for 4. Lightning Bolt meets both, and Bot1 chooses the order (CR 616.1), the
+# shield of 4 first, which prevents all 3 and has 1 left. The second Bolt meets both again: the 2 first, then the 1
+# left. A third Bolt meets none.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Hallowed Healer x2
+Black Lotus x7
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hallowed Healer.Cast
+Bot1.Hand.Hallowed Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Graveyard.Count = 7
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Battlefield.Hallowed Healer#1.Activate(Bot1; Ability: Prevent the next 2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Hallowed Healer#2.Activate(Bot1; Ability: Threshold)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Hallowed Healer#2)
+? Bot1.Life = 20
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Replace(Hallowed Healer#1)
+? Bot1.Life = 20
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 17

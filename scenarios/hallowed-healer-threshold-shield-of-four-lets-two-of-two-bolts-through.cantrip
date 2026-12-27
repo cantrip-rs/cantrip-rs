@@ -1,0 +1,61 @@
+# Hallowed Healer's threshold ability at exactly seven cards in Bot1's graveyard sets a shield of 4 on Bot1 (CR 615.7, 615.1).
+# Bot2's first Lightning Bolt deals 3 and the shield prevents all 3, leaving 1 in the shield. Bot2's second Lightning Bolt deals 3,
+# the shield prevents 1 and 2 get through: Bot1 goes 20 to 18. A shield of 5 would let only 1 through (19), so this kills the
+# off-by-one mutant. Bot1 casts Hallowed Healer on turn 1 with one Black Lotus, then sacrifices six more Lotuses to reach seven.
+[Bot1 Deck]
+Hallowed Healer
+Black Lotus x7
+Plains x13
+
+[Bot2 Deck]
+Lightning Bolt x2
+Mountain x5
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hallowed Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Hallowed Healer.Activate(Bot1; Ability: Threshold)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Hallowed Healer.Tapped = true
