@@ -1,0 +1,72 @@
+# Soul Shatter (CR 101.4, 701.21a): Bot2's greatest mana value among creatures and planeswalkers is 4, two Hill Giants; Bot2
+# chooses one of them, never the Grizzly Bears or Jace (3). Bot1's own Leatherback Baloth is left alone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Leatherback Baloth
+Soul Shatter
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Hill Giant
+Grizzly Bears
+Black Lotus
+Black Lotus
+Hill Giant
+Jace Beleren
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Leatherback Baloth.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Soul Shatter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Grizzly Bears)
+! Bot2.Choose(Jace Beleren)
+Bot2.Choose(Hill Giant)
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears; Hill Giant; Jace Beleren; Mox Ruby
+Bot1.Battlefield.Leatherback Baloth.Power = 4
