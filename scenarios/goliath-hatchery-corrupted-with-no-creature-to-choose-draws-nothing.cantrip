@@ -1,0 +1,70 @@
+# Goliath Hatchery's Corrupted trigger, with Bot2 at three poison counters and every creature destroyed by Day of Judgment on
+# turn 4. The ability still triggers and resolves, but Bot1 has no creature to choose, so it draws nothing (CR 609.3).
+
+[Bot1 Deck]
+Goliath Hatchery
+Black Lotus
+Black Lotus
+Memnite
+Mox Sapphire
+Island
+Prologue to Phyresis
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Day of Judgment
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Goliath Hatchery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Beast Token#1 > Bot2; Phyrexian Beast Token#2 > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Day of Judgment.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Phyrexian Beast Token = (absent)
+[T5 Bot1.Upkeep]
+? Bot2.Poison = 3
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Poison = 3

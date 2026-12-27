@@ -1,0 +1,6 @@
+{
+  "name": "Goliath Hatchery",
+  "manaCost": "{4}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create two 3/3 green Phyrexian Beast creature tokens with toxic 1. (Players dealt combat damage by them also get a poison counter.)\nCorrupted — At the beginning of your upkeep, if an opponent has three or more poison counters, choose a creature you control, then draw cards equal to its total toxic value."
+}

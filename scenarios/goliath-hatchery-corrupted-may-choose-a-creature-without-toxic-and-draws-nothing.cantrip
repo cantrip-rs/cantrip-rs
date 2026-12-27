@@ -1,0 +1,58 @@
+# Goliath Hatchery's Corrupted trigger, with Bot2 at exactly three poison counters: "choose a creature you control" is
+# any creature Bot1 controls, chosen as the ability resolves (CR 608.2d). Memnite has no toxic, so its total toxic value
+# is 0 (CR 702.164b) and Bot1 draws nothing.
+
+[Bot1 Deck]
+Goliath Hatchery
+Black Lotus
+Black Lotus
+Memnite
+Mox Sapphire
+Island
+Prologue to Phyresis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Goliath Hatchery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Beast Token#1 > Bot2; Phyrexian Beast Token#2 > Bot2)
+[T5 Bot1.Upkeep]
+? Bot2.Poison = 3
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Poison = 3
