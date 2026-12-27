@@ -1,0 +1,40 @@
+# Indoctrination Attendant's enters trigger is a "may" (CR 603.6a, 608.2d): Bot1 declines, so no permanent returns to hand and no
+# Phyrexian Mite is made. Mox Jet stays on the battlefield, and the five permanents are Pearl, Jet, Ruby, Sapphire and the Attendant.
+
+[Bot1 Deck]
+Indoctrination Attendant
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Indoctrination Attendant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Phyrexian Mite Token = (absent)
+Bot1.Battlefield.Count = 5
+Bot1.Mana =
