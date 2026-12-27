@@ -1009,6 +1009,41 @@ pub const CREATURE_OF_AN_OPPONENTS_CHOICE_THEY_CONTROL: TargetSpec = target(crea
 pub const UP_TO_ONE_CREATURE_OF_EACH_OPPONENT: TargetSpec =
     target(creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT);
 
+fn artifact_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if controlled_by_slot_opponent(q, id) && q.chars(id).is(CardType::Artifact))
+}
+
+/// "For each opponent, ... up to one target artifact that player controls" (CR 601.2c, 115.1, 115.1d): a slot for each opponent, in
+/// seat order, none chosen allowed. A card words its own prompt with `.labelled(..)`. Bilbo's Burglaring and The Parting of the
+/// Ways print it.
+pub const UP_TO_ONE_ARTIFACT_OF_EACH_OPPONENT: TargetSpec =
+    target(artifact_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT);
+
+fn permanent_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!(t, Target::Object(id) if controlled_by_slot_opponent(q, id))
+}
+
+/// "For each opponent, ... target permanent that player controls" (CR 601.2c, 115.1): a slot for each opponent, in seat order, and
+/// none may be left out. A card words its own prompt with `.labelled(..)`. Blatant Thievery and Vaevictis Asmadi, the Dire print it.
+pub const PERMANENT_OF_EACH_OPPONENT: TargetSpec =
+    target(permanent_the_slots_opponent_controls).between(1, TargetSpec::EACH_OPPONENT);
+
+fn creature_with_mana_value_x_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if mana_value_is_x(q, id))
+}
+
+/// "Target creature with mana value X" (CR 115.1, 107.3a, 202.3), chosen after X is announced (`late_targets`). Entrancing Melody and
+/// Lullmage's Domination print it.
+pub const CREATURE_WITH_MANA_VALUE_X: TargetSpec = target(creature_with_mana_value_x_filter);
+
+fn creature_with_mana_value_x_or_less_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if mana_value_is_x_or_less(q, id))
+}
+
+/// "Target creature with mana value X or less" (CR 115.1, 107.3a, 202.3), chosen after X is announced (`late_targets`,
+/// `targets_after_x`). Blue Sun's Twilight, Dominate and Quillmane Baku print it.
+pub const CREATURE_WITH_MANA_VALUE_X_OR_LESS: TargetSpec = target(creature_with_mana_value_x_or_less_filter);
+
 /// "... that player controls" in a slot after a "target player" one (CR 115.1, 601.2c): a permanent on the battlefield controlled by the
 /// player the ability's first slot chose, and not merely by some player. Judged against that choice again as the ability resolves
 /// (CR 608.2b), even if the player has become an illegal target since. A slot's filter adds the kind of permanent. Yosei, the Morning
