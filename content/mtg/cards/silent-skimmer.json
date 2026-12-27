@@ -1,0 +1,11 @@
+{
+  "name": "Silent Skimmer",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Devoid (This card has no color.)\nFlying\nWhenever this creature attacks, defending player loses 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

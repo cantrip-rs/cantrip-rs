@@ -1,0 +1,45 @@
+# Silent Skimmer costs {3}{B}: refused with four white mana, and {W} is left over. In a three-player game it attacks
+# Bot3, and Bot3 alone loses 2 life as it attacks; it has power 0, so no damage follows (CR 508.5, 603.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Silent Skimmer
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Bot3 Deck]
+Island x20
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Silent Skimmer.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silent Skimmer.Cast
+? Bot1.Mana = {W}
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Silent Skimmer > Bot3)
+? Bot3.Life = 20
+? Stack.Count = 1
+[T4 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 18
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Battlefield.Silent Skimmer.Power = 0
+Bot1.Battlefield.Silent Skimmer.Toughness = 4
+Bot1.Battlefield.Silent Skimmer.Keywords = Flying
+Bot1.Battlefield.Silent Skimmer.Colors = (absent)
