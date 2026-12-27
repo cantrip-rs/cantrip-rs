@@ -1,0 +1,57 @@
+# Phyrexian Ironworks {2}{R}: "Whenever you attack, you get {E}" (CR 603.2, 107.14). Three Moxes pay for the Ironworks on turn 1 (artifacts
+# have no summoning sickness). Grizzly Bears is cast on turn 3 and attacks on turn 5 into an empty board: one counter, and two damage to Bot2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Phyrexian Ironworks
+Forest
+Grizzly Bears
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Ironworks.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Energy = 1
+Bot2.Life = 18

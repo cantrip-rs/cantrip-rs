@@ -1,0 +1,72 @@
+# Phyrexian Ironworks: "Pay {E}{E}{E}" is the whole payment, so two counters are not enough. After attacks on turns 5 and 7 Bot1 has two
+# counters; on turn 9 the activation is refused, the Ironworks stays untapped and the energy is not spent (CR 602.2, 107.14).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Phyrexian Ironworks
+Forest
+Grizzly Bears
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Ironworks.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Grizzly Bears > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Phyrexian Ironworks.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 2
+? Bot1.Battlefield.Phyrexian Ironworks.Tapped = false
+
+[Expect]
+Turn = 9
+Bot1.Energy = 2
+Bot1.Battlefield.Phyrexian Ironworks.Tapped = false
+Bot2.Life = 16
