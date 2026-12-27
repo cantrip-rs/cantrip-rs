@@ -1,0 +1,79 @@
+# Elvish Visionary dies and Bot1 exiles it: the token is a green enchantment and nothing else, with no creature types, and its ability draws
+# a card as it enters. For Grizzly Bears Bot1 declines, and they stay in the graveyard.
+
+[Variant]
+Bot1: hand 18; maximum 40
+
+[Bot1 Deck]
+Gleemox x13
+Myrkul, Lord of Bones
+Elvish Visionary
+Grizzly Bears
+Lightning Bolt x2
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Green)
+Bot1.Hand.Myrkul, Lord of Bones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#12.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Elvish Visionary
+? Bot1.Battlefield.Elvish Visionary.Token = true
+? Bot1.Battlefield.Elvish Visionary.Types = Enchantment
+? Bot1.Battlefield.Elvish Visionary.Subtypes = (absent)
+? Bot1.Battlefield.Elvish Visionary.Colors = Green
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox#13.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears; Lightning Bolt; Lightning Bolt
+Bot1.Battlefield.Grizzly Bears = (absent)
