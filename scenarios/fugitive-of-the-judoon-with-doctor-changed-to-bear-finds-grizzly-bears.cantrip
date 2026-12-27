@@ -1,0 +1,58 @@
+# Artificial Evolution changes Fugitive of the Judoon's "Doctor" to "Bear" (CR 612.1): the search finds Grizzly Bears, and The Tenth Doctor is no choice.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Fugitive of the Judoon
+Artificial Evolution
+Island
+Island
+Island
+Island
+Island
+The Tenth Doctor
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Fugitive of the Judoon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Fugitive of the Judoon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Doctor)
+Bot1.Modes(Bear)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Human Token)
+Bot1.Choose(Clue Token)
+! Bot1.Search(The Tenth Doctor)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Gleemox; Gleemox; Alien Rhino Token; Grizzly Bears

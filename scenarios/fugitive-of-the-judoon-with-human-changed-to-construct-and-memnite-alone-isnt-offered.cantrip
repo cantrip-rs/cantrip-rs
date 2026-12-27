@@ -1,0 +1,61 @@
+# Artificial Evolution changes Fugitive of the Judoon's "Human" to "Construct" (CR 612.1) after chapter I. The Clue was sacrificed, so Memnite is Bot1's only
+# Construct and only artifact, and can't be both that are exiled: chapter III offers nothing, though the Human Token is there.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fugitive of the Judoon
+Artificial Evolution
+Memnite
+Island
+Island
+Island x10
+The Tenth Doctor
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Fugitive of the Judoon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Fugitive of the Judoon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Exile =
+Bot1.Searches = 0
+Bot1.Battlefield = Island; Island; Memnite; Human Token; Alien Rhino Token
+Bot1.Graveyard = Fugitive of the Judoon; Artificial Evolution; Black Lotus; Black Lotus
