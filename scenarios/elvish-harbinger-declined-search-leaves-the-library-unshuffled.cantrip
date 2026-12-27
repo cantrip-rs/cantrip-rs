@@ -1,0 +1,27 @@
+# Elvish Harbinger, declined: Llanowar Elves is still on top, with no shuffle.
+
+[Bot1 Deck]
+Black Lotus
+Elvish Harbinger
+Island x5
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Harbinger.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Elvish Harbinger
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Top = Llanowar Elves
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot1.Revealed = (absent)
+Bot1.Searches = 0
