@@ -1,0 +1,59 @@
+# Hex Parasite's ability "{X}{B/P}: Remove up to X counters from target permanent. For each counter removed this way, this creature
+# gets +1/+0 until end of turn." Turn 1: Walking Ballista cast with X = 2 (two +1/+1 counters) and Hex Parasite cast for {1}.
+# Turn 3: X = 1 on the Ballista, paid with Mox Jet's {B} for the {B/P} and Mox Pearl's {1}. Only one counter is removed (up to X,
+# not X + 1), so the Ballista is still a 1/1 with one counter, and Hex Parasite is 2/1 until end of turn (its toughness is unchanged).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Walking Ballista
+Hex Parasite
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Hex Parasite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hex Parasite.Power = 1
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hex Parasite.Activate(Bot1.Battlefield.Walking Ballista; X: 1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.RemoveCounters(Walking Ballista: PlusOnePlusOne 2)
+Bot1.RemoveCounters(Walking Ballista: PlusOnePlusOne 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Hex Parasite.Power = 2
+? Bot1.Battlefield.Hex Parasite.Toughness = 1
+? Bot1.Life = 20
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hex Parasite.Power = 2
+Bot1.Battlefield.Hex Parasite.Toughness = 1
+Bot1.Life = 20

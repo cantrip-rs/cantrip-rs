@@ -1,0 +1,63 @@
+# Hex Parasite's "up to X" taking fewer: X = 1 on Walking Ballista (two counters) removes one, which is the only counter it is asked
+# for, so the Ballista stays a 1/1 with one counter and Hex Parasite is 2/1. A second activation with X = 0 on Mox Ruby, which has
+# no counters, removes nothing and gives no pump: Hex Parasite is still 2/1 until end of turn, and it is 1/1 on turn 4.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Walking Ballista
+Hex Parasite
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Hex Parasite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Hex Parasite.Activate(Bot1.Battlefield.Walking Ballista; X: 1)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Walking Ballista: PlusOnePlusOne 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Walking Ballista.Power = 1
+? Bot1.Battlefield.Hex Parasite.Power = 2
+? Bot1.Mana =
+Bot1.Battlefield.Hex Parasite.Activate(Bot1.Battlefield.Mox Ruby; X: 0)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Hex Parasite.Power = 2
+? Bot1.Mana =
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Hex Parasite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hex Parasite.Power = 1
+Bot1.Life = 20
