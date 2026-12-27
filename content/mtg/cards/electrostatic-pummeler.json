@@ -1,0 +1,8 @@
+{
+  "name": "Electrostatic Pummeler",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you get {E}{E}{E} (three energy counters).\nPay {E}{E}{E}: This creature gets +X/+X until end of turn, where X is its power."
+}
