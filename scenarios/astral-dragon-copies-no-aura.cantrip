@@ -1,0 +1,31 @@
+# A copy of an Aura that is a creature can't be attached to anything (CR 303.4d), so with Pacifism as the target no token is made (the
+# card's ruling; CR 303.4g).
+
+[Bot1 Deck]
+Black Lotus x4
+Astral Dragon
+Pacifism
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pacifism.Cast(Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Astral Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Astral Dragon; Memnite; Pacifism

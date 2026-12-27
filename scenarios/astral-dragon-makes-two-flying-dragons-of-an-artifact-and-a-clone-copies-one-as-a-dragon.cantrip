@@ -1,0 +1,60 @@
+# Astral Dragon: the target is a noncreature permanent, so the Dragon itself is refused. Mox Sapphire is copied twice: each token is a
+# 3/3 Dragon artifact creature with flying (CR 707.9b), and the Mox itself stays an artifact. On turn 3 Clone copies one of the tokens: size,
+# types and flying are part of what it copies (CR 707.3).
+
+[Variant]
+Bot1: hand 9; maximum 14
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus x5
+Astral Dragon
+Mox Jet
+Clone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Astral Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Astral Dragon)
+Bot1.Target(Mox Sapphire)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Astral Dragon.Keywords = Flying
+? Bot1.Battlefield.Mox Sapphire#1.Types = Artifact
+? Bot1.Battlefield.Mox Sapphire#2.Types = Artifact; Creature
+? Bot1.Battlefield.Mox Sapphire#2.Subtypes = Dragon
+? Bot1.Battlefield.Mox Sapphire#2.Power = 3
+? Bot1.Battlefield.Mox Sapphire#2.Toughness = 3
+? Bot1.Battlefield.Mox Sapphire#2.Keywords = Flying
+? Bot1.Battlefield.Mox Sapphire#2.Token = true
+? Bot1.Battlefield.Mox Sapphire#3.Power = 3
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Mox Sapphire#2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Mox Sapphire#4.Token = (absent)
+? Bot1.Battlefield.Mox Sapphire#4.Power = 3
+? Bot1.Battlefield.Mox Sapphire#4.Subtypes = Dragon
+? Bot1.Battlefield.Mox Sapphire#4.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield = Astral Dragon; Mox Jet; Mox Sapphire; Mox Sapphire; Mox Sapphire; Mox Sapphire
