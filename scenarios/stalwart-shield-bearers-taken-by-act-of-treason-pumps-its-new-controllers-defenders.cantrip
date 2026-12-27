@@ -1,0 +1,56 @@
+# Stalwart Shield-Bearers: "you control" is its controller, not its owner (CR 109.5). While Bot2 has it by Act of Treason,
+# Bot2's Wall of Wood gets +0/+2 and Bot1's doesn't; at end of turn it returns and so does the bonus.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Stalwart Shield-Bearers
+Wall of Wood
+Island x22
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Wall of Wood
+Act of Treason
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Stalwart Shield-Bearers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wall of Wood.Toughness = 3
+? Bot1.Battlefield.Wall of Wood.Toughness = 5
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Stalwart Shield-Bearers)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Stalwart Shield-Bearers.Toughness = 3
+? Bot2.Battlefield.Wall of Wood.Toughness = 5
+? Bot1.Battlefield.Wall of Wood.Toughness = 3
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Wall of Wood.Toughness = 5
+Bot2.Battlefield.Wall of Wood.Toughness = 3

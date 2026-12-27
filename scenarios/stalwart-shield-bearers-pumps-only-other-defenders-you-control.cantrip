@@ -1,0 +1,83 @@
+# Stalwart Shield-Bearers ({1}{W}, 0/3 Human Soldier, defender): "Other creatures you control with defender get +0/+2."
+# (CR 613.4c). Red and blue mana can't pay its {W}. One Shield-Bearers pumps Bot1's Wall of Wood but not itself ("other"),
+# not Memnite (no defender) and not Bot2's Wall of Wood ("you control"). A second one and the first pump each other. It
+# can't attack (CR 702.3b) while Memnite can.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Wall of Wood
+Memnite
+Stalwart Shield-Bearers
+Island
+Stalwart Shield-Bearers
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Wall of Wood
+Island x22
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Stalwart Shield-Bearers.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stalwart Shield-Bearers.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Stalwart Shield-Bearers.Types = Creature
+? Bot1.Battlefield.Stalwart Shield-Bearers.Subtypes = Human; Soldier
+? Bot1.Battlefield.Stalwart Shield-Bearers.Colors = White
+? Bot1.Battlefield.Stalwart Shield-Bearers.Keywords = Defender
+? Bot1.Battlefield.Stalwart Shield-Bearers.Power = 0
+? Bot1.Battlefield.Stalwart Shield-Bearers.Toughness = 3
+? Bot1.Battlefield.Wall of Wood.Power = 0
+? Bot1.Battlefield.Wall of Wood.Toughness = 5
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Wall of Wood.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stalwart Shield-Bearers.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Attack(Stalwart Shield-Bearers#1 > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Stalwart Shield-Bearers#1.Power = 0
+Bot1.Battlefield.Stalwart Shield-Bearers#1.Toughness = 5
+Bot1.Battlefield.Stalwart Shield-Bearers#2.Toughness = 5
+Bot1.Battlefield.Wall of Wood.Toughness = 7
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Wall of Wood.Toughness = 3

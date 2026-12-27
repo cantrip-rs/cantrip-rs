@@ -1,0 +1,71 @@
+# Stalwart Shield-Bearers' ruling (2010-06-15): a creature allowed to attack as though it didn't have defender keeps the
+# +0/+2, having never lost the ability (CR 609.4); one that loses defender stops getting it for as long as it doesn't have
+# it (CR 613.1f, 613.4c). Assault Formation lets Wall of Wood attack and deal its toughness, 5. Torpid Moloch loses defender
+# until end of turn, then has it and the bonus again.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Stalwart Shield-Bearers
+Torpid Moloch
+Wall of Wood
+Assault Formation
+Forest
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Stalwart Shield-Bearers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Torpid Moloch.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Torpid Moloch.Power = 3
+? Bot1.Battlefield.Torpid Moloch.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Assault Formation.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Assault Formation.Activate(Bot1.Battlefield.Wall of Wood; Ability: can attack)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Wood.Keywords = Defender
+? Bot1.Battlefield.Wall of Wood.Toughness = 5
+Bot1.Attack(Wall of Wood > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Battlefield.Torpid Moloch.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Torpid Moloch.Keywords = (absent)
+? Bot1.Battlefield.Torpid Moloch.Power = 3
+? Bot1.Battlefield.Torpid Moloch.Toughness = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Torpid Moloch.Keywords = Defender
+Bot1.Battlefield.Torpid Moloch.Power = 3
+Bot1.Battlefield.Torpid Moloch.Toughness = 4
