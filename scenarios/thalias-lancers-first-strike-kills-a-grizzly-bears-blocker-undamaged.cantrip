@@ -1,0 +1,64 @@
+# Thalia's Lancers (First strike, 4/4): cast on turn 1 from five mana (Plains and four Moxen, {3}{W}{W}); the "may" search is declined.
+# On turn 3 it attacks and Grizzly Bears blocks. First-strike damage (4) kills the Bears before they deal damage (CR 510.4), so the Lancers
+# take nothing. Without first strike the Bears would deal 2 to them.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Plains
+Thalia's Lancers
+Island
+Trinket Mage
+Island x9
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Swamp x4
+Swamp x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thalia's Lancers.Cast
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thalia's Lancers > Bot2)
+Bot2.Block(Grizzly Bears > Thalia's Lancers)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.CombatDamage]
+? Bot1.Battlefield.Thalia's Lancers.Damage = 0
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 20
