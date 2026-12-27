@@ -1,0 +1,80 @@
+# Artificial Evolution changes Golem to Bear in Brenard's text (CR 612.1): Bot1's Grizzly Bears get +2/+2 and trample and its Stone Golem
+# gets neither. When Hill Giant dies the token is a Food and a Bear, no Golem.
+
+[Variant]
+Bot1: hand 23; maximum 40
+
+[Bot1 Deck]
+Gleemox x17
+Brenard, Ginger Sculptor
+Grizzly Bears
+Hill Giant
+Stone Golem
+Lightning Bolt
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Brenard, Ginger Sculptor.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Gleemox#11.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Green)
+Bot1.Hand.Stone Golem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#16.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Brenard, Ginger Sculptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Golem)
+Bot1.Modes(Bear)
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+? Bot1.Battlefield.Stone Golem.Power = 4
+? Bot1.Battlefield.Stone Golem.Keywords = (absent)
+Bot1.Battlefield.Gleemox#17.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Subtypes = Bear; Food; Giant
+Bot1.Battlefield.Hill Giant.Power = 3

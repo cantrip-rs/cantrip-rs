@@ -1,0 +1,90 @@
+# A Clone that is a copy of Hill Giant dies: the token copies the creature as it was on the battlefield, so it is Hill Giant and not Clone,
+# made a 1/1 Food Golem artifact (+2/+2 from Brenard). A second Clone copies that token and is all of that too, with the Food ability,
+# which it pays for on turn 3 (the ruling).
+
+[Variant]
+Bot1: hand 23; maximum 40
+
+[Bot1 Deck]
+Gleemox x18
+Brenard, Ginger Sculptor
+Hill Giant
+Clone x2
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Brenard, Ginger Sculptor.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Hill Giant#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Clone
+? Bot1.Battlefield.Hill Giant#2.Subtypes = Food; Giant; Golem
+? Bot1.Battlefield.Hill Giant#2.Power = 3
+Bot1.Battlefield.Gleemox#14.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#16.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#17.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Hill Giant#2)
+? Bot1.Battlefield.Hill Giant#3.Token = (absent)
+? Bot1.Battlefield.Hill Giant#3.Subtypes = Food; Giant; Golem
+? Bot1.Battlefield.Hill Giant#3.Types = Creature; Artifact
+? Bot1.Battlefield.Hill Giant#3.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Hill Giant#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 23
