@@ -1,0 +1,32 @@
+# Phyrexian Broodlings can sacrifice itself to its own ability (CR 701.21a). The counter lands on a creature that has left the
+# battlefield, so nothing is left behind: Bot1 has no creature and its graveyard holds the Lotus and the Broodlings.
+[Bot1 Deck]
+Black Lotus
+Phyrexian Broodlings
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Broodlings.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Phyrexian Broodlings.Activate
+Bot1.Choose(Phyrexian Broodlings)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Broodlings = (absent)
+Bot1.Graveyard.Count = 2

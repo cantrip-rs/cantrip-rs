@@ -1,0 +1,40 @@
+# Phyrexian Broodlings (2/2, cost {1}{B}{B}; "{1}, Sacrifice a creature: Put a +1/+1 counter on this creature.") is cast on turn 1 with
+# Black Lotus. On turn 3 a Swamp pays the {1} and an Ornithopter is sacrificed: the counter makes it 3/3 (CR 602.2b, 122.1).
+[Bot1 Deck]
+Black Lotus
+Phyrexian Broodlings
+Ornithopter
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Phyrexian Broodlings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Phyrexian Broodlings.Activate
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Broodlings.Power = 3
+? Bot1.Battlefield.Phyrexian Broodlings.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Phyrexian Broodlings.Power = 3
+Bot1.Battlefield.Phyrexian Broodlings.Toughness = 3
+Bot1.Graveyard.Count = 2
