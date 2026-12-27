@@ -1,0 +1,66 @@
+# Several instances of melee trigger separately (CR 702.121b). Adriana, Captain of the Guard and Titania, Proud
+# Pummeler each say "Other creatures you control have melee." On turn 3 Adriana and Memnite attack Bot2 while Titania,
+# cast that turn, stays home: Memnite has melee twice and is 3/3, and Adriana has her own and Titania's and is 6/6.
+# Bot2 goes from 20 to 11. On turn 4 the bonuses are gone (CR 514.2), and Bot2's own Memnite attacks without melee and
+# deals 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Adriana, Captain of the Guard
+Titania, Proud Pummeler
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Adriana, Captain of the Guard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Titania, Proud Pummeler.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Adriana, Captain of the Guard > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Adriana, Captain of the Guard.Power = 6
+[T4 Bot2.DeclareAttackers]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Adriana, Captain of the Guard.Power = 4
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 11

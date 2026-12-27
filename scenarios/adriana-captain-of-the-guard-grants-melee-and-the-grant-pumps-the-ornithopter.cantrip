@@ -1,0 +1,67 @@
+# "Melee" and "Other creatures you control have melee." (CR 702.121a, 613.1f): Adriana (4/4) and Ornithopter (0/2) attack
+# different opponents in a three-player game. Each attacker's own melee trigger counts two opponents attacked, so Adriana becomes
+# 6/6 and Ornithopter 2/4. Bot2 takes 6 from Adriana, Bot3 takes 2 flying from Ornithopter.
+# Turn 1: five Moxes pay {3}{R}{W} for Adriana; Ornithopter costs nothing. Turn 4: the attack.
+
+[Bot1 Deck]
+Adriana, Captain of the Guard
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Ornithopter
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Adriana, Captain of the Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Adriana, Captain of the Guard > Bot2; Ornithopter > Bot3)
+Bot1.Triggers(Adriana, Captain of the Guard; Ornithopter)
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Adriana, Captain of the Guard.Power = 6
+? Bot1.Battlefield.Adriana, Captain of the Guard.Toughness = 6
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 18
+Bot1.Battlefield.Adriana, Captain of the Guard.Power = 6
+Bot1.Battlefield.Ornithopter.Power = 2
