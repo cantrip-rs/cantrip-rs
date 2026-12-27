@@ -1,0 +1,6 @@
+{
+  "name": "Corpse Cobble",
+  "manaCost": "{U}{B}",
+  "type": "Instant",
+  "oracleText": "As an additional cost to cast this spell, sacrifice any number of creatures.\nCreate an X/X blue and black Zombie creature token with menace, where X is the total power of the sacrificed creatures.\nFlashback {3}{U}{B} (You may cast this card from your graveyard for its flashback cost and any additional costs. Then exile it.)"
+}

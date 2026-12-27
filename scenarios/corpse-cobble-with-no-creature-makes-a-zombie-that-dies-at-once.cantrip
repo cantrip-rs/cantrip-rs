@@ -1,0 +1,34 @@
+# "Sacrifice any number of creatures" may be none: Corpse Cobble then makes a 0/0 Zombie, which is put into the graveyard at
+# once (CR 704.5f). Bot1 keeps Memnite. The flashback is refused with four mana.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Corpse Cobble
+Island x30
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Corpse Cobble.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Corpse Cobble.Cast(X: 0; Ability: Flashback; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Corpse Cobble
