@@ -1571,6 +1571,7 @@ fn choose_among(cx: &mut Cx, proposal: &Proposal, found: &[Candidate], parts: &[
             _ => None,
         },
         turn: false,
+        part: None,
         counters: match proposal {
             Proposal::Counters(c) => CounterKind::ALL.into_iter().zip(c.counts).filter(|&(_, n)| n > 0).collect(),
             _ => Vec::new(),

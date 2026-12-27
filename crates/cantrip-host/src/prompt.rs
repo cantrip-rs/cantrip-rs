@@ -2133,7 +2133,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 occurrence_order: true,
             })
         }
-        RequestKind::ChooseReplacement { subject, life, sources, hints, hint_words, damage, turn, counters, draw, mana } => {
+        RequestKind::ChooseReplacement { subject, life, sources, hints, hint_words, damage, turn, part, counters, draw, mana } => {
             PromptPayload::ChooseReplacementPromptMessage(ChooseReplacementPrompt {
                 player,
                 subject: subject.map_or(ViewHandle::NONE, |s| source_handle(game, handles, s)),
@@ -2151,7 +2151,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                     (None, None) if *draw => "You would draw a card".to_string(),
                     // Unspent mana about to be lost (CR 106.4, 500.5), asked of the player whose it is (CR 616.1).
                     (None, None) if *mana => "You would lose unspent mana".to_string(),
-                    (None, None) => String::new(),
+                    // The step or combat phase of the asked player's that effects would skip (CR 614.10).
+                    (None, None) => part.map_or_else(String::new, |part| format!("Your {} would begin", part.name())),
                 },
                 sources: sources.iter().map(|&s| source_handle(game, handles, s)).collect(),
                 // Each hint as the text it is written in reads now (CR 612.1): Draconic Visitor's "red Dragon" tokens are
@@ -3942,7 +3943,7 @@ mod tests {
         let request = Request { id: 1, player, may_cancel: false, words: None, kind: RequestKind::ChooseReplacement {
             subject: None, life: None, sources: vec![hand[0], hand[0]],
             hints: vec!["draw instead (value: 1)".into(), "draw instead (value: 3)".into()], hint_words: Vec::new(),
-            damage: None, turn: false, counters: Vec::new(), draw: true, mana: false,
+            damage: None, turn: false, part: None, counters: Vec::new(), draw: true, mana: false,
         }};
         let (payload, _) = prompt(&game, &request, &mut HandleSpace::new()).unwrap();
         let json = serde_json::to_value(&payload).unwrap();
@@ -3952,6 +3953,25 @@ mod tests {
         let PromptPayload::ChooseReplacementPromptMessage(p) = payload else { panic!("replacement prompt") };
         assert_eq!(p.sources[0], p.sources[1]);
         assert_eq!(p.hints, ["draw instead (value: 1)", "draw instead (value: 3)"]);
+    }
+
+    /// Which of several effects skips a step or combat phase (CR 614.10, 616.1) says which it is.
+    #[test]
+    fn a_choice_of_skips_says_which_step_or_phase_would_begin() {
+        let (game, hand) = game_with(&["Llanowar Elves"]);
+        let player = game.state.seats().next().unwrap();
+        for (part, event) in [
+            (SkippedPart::UntapStep, "Your untap step would begin"),
+            (SkippedPart::DrawStep, "Your draw step would begin"),
+            (SkippedPart::CombatPhase, "Your combat phase would begin"),
+        ] {
+            let request = Request { id: 1, player, may_cancel: false, words: None, kind: RequestKind::ChooseReplacement {
+                subject: None, life: None, sources: vec![hand[0], hand[0]], hints: vec!["one".into(), "other".into()], hint_words: Vec::new(),
+                damage: None, turn: false, part: Some(part), counters: Vec::new(), draw: false, mana: false,
+            }};
+            let PromptPayload::ChooseReplacementPromptMessage(p) = prompt(&game, &request, &mut HandleSpace::new()).unwrap().0 else { panic!("replacement prompt") };
+            assert_eq!(p.event, event);
+        }
     }
 
     #[test]
@@ -3972,6 +3992,7 @@ mod tests {
                     hint_words: Vec::new(),
                     damage: None,
                     turn: true,
+                    part: None,
                     counters: Vec::new(),
                     draw: false,
                     mana: false,

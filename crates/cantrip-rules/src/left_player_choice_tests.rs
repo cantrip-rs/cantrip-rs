@@ -89,7 +89,7 @@ fn a_rules_choice_of_a_player_who_left_is_made_by_the_next_player_in_turn_order(
         hints: vec!["".into(), "".into()],
         hint_words: Vec::new(),
         damage: None,
-        turn: false,
+        turn: false, part: None,
         counters: Vec::new(),
         draw: false,
         mana: false,

@@ -34,6 +34,6 @@ pub static CARD: CardDef = CardDef {
     ],
     // "If you would begin your draw step, you may skip that step instead. If you do, you gain 2 life." (CR 614.10, 500.11.)
     // Chosen as the draw step would begin (the ruling).
-    step_begin: &[StepBeginRule { on_skip: gain_2_life, question: &SKIP_DRAW_STEP }],
+    step_begin: &[StepBeginRule { on_skip: gain_2_life, question: &SKIP_DRAW_STEP, hint: "you skip your draw step and gain 2 life" }],
     ..oracle::FASTING
 };

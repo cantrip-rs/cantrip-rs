@@ -1,0 +1,44 @@
+# Avizoa's "you skip your next untap step" and Stasis's "players skip their untap steps" would skip the same untap step, and Bot1
+# applies Avizoa's (CR 616.1): it is used up by the untap step of turn 3. On turn 4 Bot2 doesn't pay for Stasis, which is
+# sacrificed, and on turn 5 nothing skips the untap step: the Island untaps.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Avizoa
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island
+Stasis
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Avizoa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Avizoa.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Stasis.Cast
+Bot1.Replace(Avizoa)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Island.Tapped = true
+? Bot1.UntapStepsToSkip = (absent)
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Stasis
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Island.Tapped = false

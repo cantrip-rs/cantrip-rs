@@ -74,7 +74,7 @@ static GREEN: CardDef = CardDef { name: "Between Test Green", mana_lost_becomes:
 
 const SKIP: Question = Question::new("BetweenSkip", "skip it?", "", "Skip it", "Don't").no_default();
 /// "If you would begin your draw step, you may skip that step instead."
-static FAST: CardDef = CardDef { name: "Between Test Fast", step_begin: &[StepBeginRule { on_skip: |_, _| Ok(()), question: &SKIP }], ..STONE };
+static FAST: CardDef = CardDef { name: "Between Test Fast", step_begin: &[StepBeginRule { on_skip: |_, _| Ok(()), question: &SKIP, hint: "skip it" }], ..STONE };
 /// "If you would begin your turn, skip that turn instead. If you do, you gain 1 life", and one that gives 2.
 static VAULT: CardDef = CardDef {
     name: "Between Test Vault",
@@ -499,6 +499,42 @@ fn a_departed_permanent_skips_no_draw_step() {
     let (_, kind) = after_concession(&mut g, P2);
     assert!(matches!(kind, RequestKind::Priority { .. }), "{kind:?}");
     assert_eq!(g.state.turn.step(), Step::Draw);
+}
+
+/// "Skip your next draw step", of P1's.
+fn skip_the_next_draw_step(g: &mut Game) {
+    let source = put(g, &STONE, P1, P1);
+    let timestamp = g.state.timestamp();
+    let kind = EffectKind::SkipNext { player: P1, part: SkippedPart::DrawStep };
+    g.state.effect_push(ContinuousEffect { source, controller: P1, timestamp, affected: source, kind, duration: Duration::Indefinite, words: Words::NONE });
+}
+
+/// CR 614.10, 616.1: beside an effect that must skip the draw step the optional ones are part of the choice, and choosing one is taking
+/// it. P2 concedes as P1 chooses, and P2's permanent goes with them: the one effect left skips the step and is used up, nothing asked.
+#[test]
+fn a_step_is_skipped_by_the_one_effect_left() {
+    let mut g = game(3);
+    skip_the_next_draw_step(&mut g);
+    put(&mut g, &FAST, P2, P1);
+    begin(&mut g, Step::Draw);
+    let RequestKind::ChooseReplacement { sources, part: Some(SkippedPart::DrawStep), .. } = asks(&mut g, P1) else { panic!("no choice asked") };
+    assert_eq!(sources.len(), 2);
+    let (_, kind) = after_concession(&mut g, P2);
+    assert!(matches!(kind, RequestKind::Priority { .. }), "{kind:?}");
+    assert_eq!(g.state.turn.step(), Step::PrecombatMain);
+    assert!(!g.state.effects.iter().any(|e| matches!(e.kind, EffectKind::SkipNext { .. })));
+}
+
+/// CR 104.3a, 800.4a: the player whose draw step it is concedes as they choose: nobody is asked in their place, and the game goes on.
+#[test]
+fn a_player_who_leaves_choosing_a_skip_is_asked_no_more() {
+    let mut g = game(3);
+    skip_the_next_draw_step(&mut g);
+    put(&mut g, &FAST, P1, P1);
+    begin(&mut g, Step::Draw);
+    assert!(matches!(asks(&mut g, P1), RequestKind::ChooseReplacement { .. }));
+    let (asked, kind) = after_concession(&mut g, P1);
+    assert!(asked != P1 && matches!(kind, RequestKind::Priority { .. }), "{asked:?} {kind:?}");
 }
 
 /// CR 614.10, 616.1: P2 concedes as P1 chooses which of two effects skips their turn, and P2's goes with them: the one left does,

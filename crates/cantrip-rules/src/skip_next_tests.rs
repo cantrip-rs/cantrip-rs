@@ -135,6 +135,14 @@ static WHOLE_TURN: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Players skip their untap steps."
+static NO_UNTAP: CardDef = CardDef {
+    name: "Skip Next Test No Untap",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    skip_steps: &[SkipStep { applies: |_, _, _| true, step: Step::Untap }],
+    ..CardDef::BLANK
+};
+
 /// Runs the game, passing and declaring nothing, until `stop` is true of the game as a question is asked.
 fn until(g: &mut Game, stop: impl Fn(&Game) -> bool) {
     for _ in 0..600 {
@@ -162,7 +170,7 @@ fn until_step(g: &mut Game, number: u32, step: Step) {
 
 /// A game of two about to begin with P0's turn 1, `held` on the battlefield under P1's control.
 fn game(held: &'static CardDef) -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP, &UPKEEPS, &TOO_LATE_THIS_TURN, &BOTH_SKIPS, &TWO_EXTRA_TURNS, &WHOLE_TURN])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &LATE_SKIP, &UPKEEPS, &TOO_LATE_THIS_TURN, &BOTH_SKIPS, &TWO_EXTRA_TURNS, &WHOLE_TURN, &NO_UNTAP])));
     let deck = vec![table.id_of(&FILLER); 40];
     let mut g = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     g.verify = true;
@@ -176,6 +184,17 @@ fn skip_next(g: &mut Game, player: PlayerId, part: SkippedPart) {
     let timestamp = g.state.timestamp();
     let kind = EffectKind::SkipNext { player, part };
     g.state.effect_push(ContinuousEffect { source, controller: P0, timestamp, affected: source, kind, duration: Duration::Indefinite, words: Words::NONE });
+}
+
+/// Runs the game to the choice of which skip applies (CR 616.1), which P1 is asked in turn `number` about `part`, and answers it.
+fn choose(g: &mut Game, number: u32, part: SkippedPart, choice: u8) {
+    until(g, |g| matches!(g.pending().map(|r| &r.kind), Some(RequestKind::ChooseReplacement { .. })));
+    let request = g.pending().cloned().unwrap();
+    assert_eq!((request.player, g.state.turn.number), (P1, number));
+    let RequestKind::ChooseReplacement { sources, hints, turn: false, part: asked, .. } = &request.kind else { panic!("{:?}", request.kind) };
+    assert_eq!((*asked, sources.len()), (Some(part), 2));
+    assert!(hints.iter().all(|hint| hint.contains(part.name())), "{hints:?}");
+    g.answer(request.id, request.player, Answer::Index(choice)).unwrap();
 }
 
 /// The turns a step was begun in, by the event log.
@@ -266,10 +285,7 @@ fn a_skip_for_this_turn_ends_with_the_turn() {
 fn the_player_chooses_between_a_skip_that_waits_and_one_that_ends() {
     for (choice, fought) in [(0, vec![1, 3, 4]), (1, vec![1, 3])] {
         let (mut g, _) = game(&BOTH_SKIPS);
-        until(&mut g, |g| matches!(g.pending().map(|r| &r.kind), Some(RequestKind::ChooseReplacement { .. })));
-        let request = g.pending().cloned().unwrap();
-        assert_eq!((request.player, g.state.turn.number), (P1, 2));
-        g.answer(request.id, request.player, Answer::Index(choice)).unwrap();
+        choose(&mut g, 2, SkippedPart::CombatPhase, choice);
         until_step(&mut g, 4, Step::PostcombatMain);
         assert_eq!(turns_with(&g, Step::BeginCombat), fought);
         assert!(g.state.effects.is_empty());
@@ -296,4 +312,58 @@ fn a_skip_of_an_extra_turn_waits_for_that_turn() {
     let untapped: Vec<u32> = g.log.iter().filter(|r| matches!(r.event, Event::Untapped { permanent } if permanent == held)).map(|r| r.turn).collect();
     assert_eq!(untapped, [2, 4, 6], "P1 has turns 2, 3, 4 and 6, and turn 3 is that turn");
     assert!(g.state.effects.is_empty(), "it ended with its turn");
+}
+
+/// Five skips of the next combat phase (CR 614.10a) skip the player's next five, whenever those come, and nothing is asked.
+#[test]
+fn five_skips_of_the_next_combat_phase_skip_five() {
+    let (mut g, _) = game(&BEAR);
+    for _ in 0..5 {
+        skip_next(&mut g, P1, SkippedPart::CombatPhase);
+    }
+    until_step(&mut g, 12, Step::PostcombatMain);
+    assert_eq!(turns_with(&g, Step::BeginCombat), vec![1, 3, 5, 7, 9, 11, 12]);
+    assert!(g.state.effects.is_empty());
+}
+
+/// "Players skip their untap steps" and "skip your next untap step" (CR 616.1): the player chooses which applies. The one that waits
+/// is used up only when it is chosen, and asked about again at each untap step until then (CR 614.10a).
+#[test]
+fn a_static_skip_and_one_that_waits_are_the_players_choice() {
+    let (mut g, _) = game(&NO_UNTAP);
+    skip_next(&mut g, P1, SkippedPart::UntapStep);
+    choose(&mut g, 2, SkippedPart::UntapStep, 1);
+    until_step(&mut g, 2, Step::Upkeep);
+    assert_eq!(g.state.effects.len(), 1, "not applied, it waits");
+    choose(&mut g, 4, SkippedPart::UntapStep, 0);
+    until_step(&mut g, 4, Step::Upkeep);
+    assert!(g.state.effects.is_empty(), "applied, it is used up");
+    // With the static one alone nothing is asked (`until` answers no such question).
+    until_step(&mut g, 6, Step::Upkeep);
+    assert_eq!(turns_with(&g, Step::Untap), Vec::<u32>::new());
+}
+
+/// An additional draw step of the turn is asked about anew: the skip of the whole turn applied to the first, the one that waits to
+/// the second.
+#[test]
+fn an_additional_step_is_a_choice_of_its_own() {
+    let (mut g, _) = game(&WHOLE_TURN);
+    skip_next(&mut g, P1, SkippedPart::DrawStep);
+    choose(&mut g, 2, SkippedPart::DrawStep, 1);
+    until_step(&mut g, 2, Step::PrecombatMain);
+    assert_eq!(g.state.effects.len(), 2);
+    choose(&mut g, 2, SkippedPart::DrawStep, 0);
+    until_step(&mut g, 4, Step::End);
+    assert_eq!(turns_with(&g, Step::Draw), vec![3, 4, 4]);
+    assert!(g.state.effects.is_empty());
+}
+
+/// The first draw step of a game of two is skipped by a rule, not an effect (CR 103.8a): the player's "skip your next draw step" is
+/// not used up by it, and nothing is asked.
+#[test]
+fn the_skipped_first_draw_step_uses_no_skip_up() {
+    let (mut g, _) = game(&BEAR);
+    skip_next(&mut g, P0, SkippedPart::DrawStep);
+    until_step(&mut g, 5, Step::PrecombatMain);
+    assert_eq!(turns_with(&g, Step::Draw), vec![2, 4, 5]);
 }

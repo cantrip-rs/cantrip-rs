@@ -2457,8 +2457,9 @@ pub enum EffectKind {
     /// About the player, so it reaches spells cast later and outlives its `affected` object, which is only the source.
     ManaCostRuleForOneSpell { card: CardId, index: u8 },
     /// "[This player] skips their next [untap step / draw step / combat phase]" (CR 500.11, 614.10): a replacement effect of the
-    /// next one that would begin, this turn's included, used up by the one it skips. Two of them skip two (CR 614.10a), and one that
-    /// something else already skips leaves it waiting. "Their next combat phase this turn" ends with the turn if it is unused
+    /// next one that would begin, this turn's included, used up by the one it skips. Two of them skip two (CR 614.10a). Where other
+    /// effects would skip the same one, a permanent's static ability among them, the player chooses which applies (CR 616.1,
+    /// `turn::step_skip`), and one not applied waits on. "Their next combat phase this turn" ends with the turn if it is unused
     /// (`Duration::EndOfTurn`). About the player, so it outlives its `affected` object, which is only the source.
     SkipNext { player: PlayerId, part: SkippedPart },
     /// "[This player] skips their next turn" (CR 500.11, 614.10): a replacement effect of the beginning of that player's
@@ -2692,6 +2693,17 @@ pub enum SkippedPart {
     DrawStep,
     /// "Skips their next combat phase": one combat phase, of the ordinary one and any additional ones the next to begin.
     CombatPhase,
+}
+
+impl SkippedPart {
+    /// What the rules call it.
+    pub fn name(self) -> &'static str {
+        match self {
+            SkippedPart::UntapStep => "untap step",
+            SkippedPart::DrawStep => "draw step",
+            SkippedPart::CombatPhase => "combat phase",
+        }
+    }
 }
 
 /// What a waiting player-control effect (`EffectKind::ControlNext`) controls the player for, once it begins (CR 724.1).

@@ -245,6 +245,7 @@ pub(crate) fn choose_mana_lost_becomes(cx: &mut Cx, player: PlayerId, becomes: &
         hint_words: Vec::new(),
         damage: None,
         turn: false,
+        part: None,
         counters: Vec::new(),
         draw: false,
         mana: true,
@@ -2193,13 +2194,13 @@ pub(crate) fn granted_text(q: &dyn Query, cards: &CardTable, id: ObjectId, chars
     crate::layers::granted_words_at(cards, state, q.events(), id, chars, slot).map(|words| (id, words))
 }
 
-/// Whether a live static ability skips this step (CR 500.11, 614.10).
+/// The first permanent whose live static ability skips this step (CR 500.11, 614.10), if one does.
 /// Reads only sources actually on the battlefield; copies and component links count,
 /// and a source that lost all its abilities does not. No candidate list is allocated.
-pub(crate) fn skips_step(cx: &Cx, player: PlayerId, step: Step) -> bool {
-    sources(cx, &[RuleList::SkipSteps]).any(|t| {
+pub(crate) fn skips_step(cx: &Cx, player: PlayerId, step: Step) -> Option<ObjectId> {
+    sources(cx, &[RuleList::SkipSteps]).find(|t| {
         t.def.skip_steps.iter().enumerate().any(|(k, rule)| rule.step == step && (rule.applies)(cx, &t.asker(cx, RuleList::SkipSteps, k), player))
-    })
+    }).map(|t| t.id)
 }
 
 /// Materialize complete-declaration restrictions from live static sources, and from the resolved rules that let at most one of

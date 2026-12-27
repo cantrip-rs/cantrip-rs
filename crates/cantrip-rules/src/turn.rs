@@ -706,25 +706,16 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
     if turn.step() != Step::Untap {
         // CR 103.8a skips the first draw STEP, including its triggers and priority, not just its draw action.
         let first_draw = turn.step() == Step::Draw && turn.number == 1 && active == turn.starting && cx.s().players.len() == 2 && !turn.phase_additional;
-        if first_draw
-            || (turn.step() == Step::Draw && skip_draw_step(cx, active)?)
-            || crate::static_rules::skips_step(cx, active, turn.step())
-            || (turn.step() == Step::Draw && skips_next(cx, active, SkippedPart::DrawStep)?)
-        {
-            return Ok(Flow::Done);
-        }
-        // CR 500.11, 614.10: a combat phase that would begin may be skipped whole. None of its steps begins, as when an effect
-        // has ended the phase, and what waits for the player's next combat phase waits on (CR 614.10a); one already begun is
-        // not skipped.
-        if turn.step().phase() == Phase::Combat && !turn.combat_began && skips_every(cx, active, SkippedPart::CombatPhase).is_some() {
-            cx.st().update_turn(|t| t.combat_ending = true);
+        // That is the game's rule and no effect: it leaves no choice, and uses up no effect that would skip the step.
+        if first_draw || (matches!(turn.step(), Step::Upkeep | Step::Draw) && skip_step(cx, active, turn.step())?) {
             return Ok(Flow::Done);
         }
         // The first step of a combat phase that is not skipped begins it (CR 507.1, 724.1b): the player is controlled during it
         // from here, its beginning-of-combat triggers included. A control made once it has begun waits for the next one.
         if turn.step().phase() == Phase::Combat && !turn.combat_began {
-            // CR 500.11, 614.10: skipped, the phase never begins, and the game goes on to the phase after it.
-            if skips_next(cx, active, SkippedPart::CombatPhase)? {
+            // CR 500.11, 614.10: a combat phase that would begin may be skipped whole. None of its steps begins, as when an
+            // effect has ended the phase, and what waits for the player's next combat phase waits on (CR 614.10a).
+            if skip_step(cx, active, turn.step())? {
                 cx.st().update_turn(|t| t.combat_ending = true);
                 return Ok(Flow::Done);
             }
@@ -737,7 +728,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
         Step::Untap => {
             if turn.phase_additional {
                 // Another beginning phase has the same skip rules and step deadlines, without beginning another turn.
-                if skips_untap_step(cx, active)? { return Ok(Flow::Done); }
+                if skip_step(cx, active, Step::Untap)? { return Ok(Flow::Done); }
                 crate::settle::expire_step_deadlines(cx, Step::Untap);
                 crate::phasing::untap_step(cx, active);
                 crate::day_night::check_untap_step(cx)?;
@@ -802,7 +793,7 @@ pub fn begin_step(cx: &mut Cx) -> R<Flow> {
             cx.record(Event::TurnBegan { player: active, extra: turn.extra != 0, untapped_lands });
             // The turn begins even when its first step is skipped (CR 500.11, 614.10a).
             // Turn-bound durations ended above; skipped untap-step deadlines, phasing, day/night, exert and untaps wait.
-            if skips_untap_step(cx, active)? {
+            if skip_step(cx, active, Step::Untap)? {
                 return Ok(Flow::Done);
             }
             crate::settle::expire_step_deadlines(cx, Step::Untap);
@@ -899,50 +890,159 @@ fn take_controlled_combat(cx: &mut Cx, player: PlayerId) {
     ops::record_player_control(cx, &controllers);
 }
 
-/// Whether the player skips the untap step about to begin (CR 500.11, 614.10): by a static ability, which leaves an effect
-/// that would skip their next one waiting (CR 614.10a), or by the oldest such effect, used up by it.
-fn skips_untap_step(cx: &mut Cx, player: PlayerId) -> R<bool> {
-    Ok(crate::static_rules::skips_step(cx, player, Step::Untap) || skips_next(cx, player, SkippedPart::UntapStep)?)
+/// One replacement effect that would skip the step or combat phase about to begin (CR 614.10).
+#[derive(Clone, Copy)]
+enum StepSkip {
+    /// "[That player] skips their next ..." (`EffectKind::SkipNext`), at its place among the effects: used up by the one it
+    /// skips.
+    Next(usize),
+    /// One that does nothing more and is not used up: a permanent's "skip your draw step" (`CardDef::skip_steps`), or a skip of
+    /// every one of a turn (`EffectKind::SkipEvery`).
+    Standing,
+    /// A permanent's "you may skip that step instead. If you do, ..." (`CardDef::step_begin`), asked by its source.
+    Rule(&'static StepBeginRule, Asker),
 }
 
-/// Whether an effect has the player skip the `part` of a turn about to begin (CR 614.10). One of the next such part
-/// (`EffectKind::SkipNext`) is used up by it, and the others wait for the one after (CR 614.10a); one of the whole turn
-/// (`EffectKind::SkipEvery`) stays. Of two alike it makes no difference which applies. Of two that aren't - one that waits for
-/// however long it takes, one that ends with the turn, one of the whole turn - the player chooses (CR 616.1).
-fn skips_next(cx: &mut Cx, player: PlayerId, part: SkippedPart) -> R<bool> {
-    let next = |waiting: bool| {
-        cx.s().effects.iter().position(|e| e.kind == EffectKind::SkipNext { player, part } && (e.duration == Duration::Indefinite) == waiting)
-    };
-    let kinds = [(next(true), SKIP_WAITING_HINT), (next(false), SKIP_ENDING_HINT), (skips_every(cx, player, part), SKIP_EVERY_HINT)];
-    let found: Vec<(usize, &str)> = kinds.into_iter().filter_map(|(at, hint)| Some((at?, hint))).collect();
-    let at = match found[..] {
-        [] => return Ok(false),
-        [(at, _)] => at,
-        _ => {
-            // What a player who leaves as this is asked (CR 104.3a) had skip the step is gone (CR 800.4a).
-            if cx.concessions_here() {
-                return skips_next(cx, player, part);
-            }
-            let sources = found.iter().map(|&(at, _)| cx.s().effects[at].source).collect();
-            let hints = found.iter().map(|&(_, hint)| hint.into()).collect();
-            let ask = RequestKind::ChooseReplacement { subject: None, life: None, sources, hints, hint_words: Vec::new(), damage: None, turn: false, counters: Vec::new(), draw: false, mana: false };
-            let chosen = if let Some(Answer::Index(i)) = cx.ask_rule(player, ask)? { i as usize } else { 0 };
-            found[chosen].0
-        }
-    };
-    if matches!(cx.s().effects[at].kind, EffectKind::SkipNext { .. }) {
-        let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
-        cx.st().effects_keep(&keep);
+/// Whether the player skips `step`, about to begin, or the combat phase it is the first step of (CR 500.11, 614.10): the effect
+/// that does (`step_skip`) is applied. A "next" one is used up by it (CR 614.10a); an optional one does what it says it does
+/// then, the first thing to happen after the skipped step (CR 614.10b), as its controller's own doing (CR 609.1).
+fn skip_step(cx: &mut Cx, player: PlayerId, step: Step) -> R<bool> {
+    match step_skip(cx, player, step)? {
+        None => return Ok(false),
+        Some(StepSkip::Next(at)) => use_up(cx, at),
+        Some(StepSkip::Standing) => {}
+        Some(StepSkip::Rule(rule, asker)) => cx.acting_as(player, |cx| (rule.on_skip)(cx, &asker))?,
     }
     Ok(true)
 }
 
-/// What `skips_next` says of a skip that waits for the next such step or phase, in whatever turn it comes.
-const SKIP_WAITING_HINT: &str = "you skip your next one, in whatever turn it comes";
-/// And of one of the next that ends with the turn.
-const SKIP_ENDING_HINT: &str = "this one ends with the turn, used or not";
-/// And of one of the whole turn.
-const SKIP_EVERY_HINT: &str = "you skip every one of this turn";
+/// Which effect has the player skip `step`, about to begin, or the combat phase it is the first step of, if one does: the one
+/// choice among every kind of them, as `turn_skip` makes it of a turn. The player whose step it is chooses which applies
+/// (CR 616.1); then there is no step left for the others, which do nothing, and one not applied stays until its own end
+/// (CR 614.10a): a "next" one with no time limit until it is applied, a "next ... this turn" until the turn ends.
+///
+/// With none that must be applied, the optional ones are offered in turn, and the first accepted skips the step. With one that
+/// must, the step is skipped whatever is chosen, and choosing an optional one is taking it.
+///
+/// Effects the player can't tell apart are one option, and nothing is asked when only one is left: the "next" ones without a
+/// time limit, of which the oldest is used up; those that end with the turn; and all that skip it and do nothing more, static ones
+/// and those of the whole turn together. One that ends with the turn is not offered beside one of the whole turn, which skips
+/// all it could still skip.
+fn step_skip(cx: &mut Cx, player: PlayerId, step: Step) -> R<Option<StepSkip>> {
+    let part = match step {
+        Step::Untap => Some(SkippedPart::UntapStep),
+        Step::Draw => Some(SkippedPart::DrawStep),
+        // Only a permanent's static ability skips an upkeep step.
+        Step::Upkeep => None,
+        _ if step.phase() == Phase::Combat => Some(SkippedPart::CombatPhase),
+        _ => None,
+    };
+    // Those that must be applied, each with what the player is told of it.
+    let mut skips: Vec<StepSkip> = Vec::new();
+    let mut offered: Vec<OfferedSkip> = Vec::new();
+    let mut must = |skip: StepSkip, source: ObjectId, hint: String| {
+        skips.push(skip);
+        offered.push(OfferedSkip { source, hint: hint.into(), card: None });
+    };
+    let mut every = None;
+    if let Some(part) = part {
+        let (effects, name) = (&cx.s().effects, part.name());
+        let next = |waits: bool| effects.iter().position(|e| e.kind == EffectKind::SkipNext { player, part } && (e.duration == Duration::Indefinite) == waits);
+        every = skips_every(cx, player, part);
+        if let Some(at) = next(true) {
+            must(StepSkip::Next(at), effects[at].source, format!("you skip your next {name}, in whatever turn it comes"));
+        }
+        if every.is_none() && let Some(at) = next(false) {
+            must(StepSkip::Next(at), effects[at].source, format!("you skip your next {name} this turn, and this ends with the turn, used or not"));
+        }
+        if let Some(at) = every {
+            must(StepSkip::Standing, effects[at].source, format!("you skip every {name} of this turn"));
+        }
+    }
+    // The steps a static ability may skip (`CardDef::skip_steps`).
+    if every.is_none() && matches!(step, Step::Untap | Step::Upkeep | Step::Draw) && let Some(id) = crate::static_rules::skips_step(cx, player, step) {
+        must(StepSkip::Standing, id, format!("you skip your {}, and this is not used up", part.map_or("upkeep step", SkippedPart::name)));
+    }
+    // Each definition of each permanent the player controls with an optional one, a merged permanent's other components'
+    // among them (CR 702.140e), each asked as its own card's; a permanent that lost all its abilities has none
+    // (CR 613.1f). An empty list allocates nothing.
+    let optional: Vec<(&'static StepBeginRule, CardId, Asker)> = if step != Step::Draw { Vec::new() } else {
+        cx.s().battlefield().iter()
+            .filter(|&&id| cx.s().obj(id).controller == player)
+            .flat_map(|&id| cx.cards().texts_linked(cx.s(), id).map(move |(card, by)| (id, card, by)))
+            .flat_map(|(id, card, by)| cx.card(card).step_begin.iter().enumerate().map(move |(k, rule)| (id, by, card, k, rule)))
+            .filter(|&(id, ..)| !cx.lost_all_abilities(id))
+            .map(|(id, by, card, k, rule)| (rule, card, Asker::rule(cx.cards(), cx.s(), id, player, by, card, RuleList::StepBegin, k)))
+            .collect()
+    };
+    if skips.is_empty() {
+        for (rule, _, asker) in optional {
+            if !live_as_asked(cx, asker.source) {
+                continue;
+            }
+            if cx.ask_rule(player, RequestKind::May { source: asker.source, purpose: Purpose::Ask(rule.question) })? == Some(Answer::Yes) {
+                return Ok(Some(StepSkip::Rule(rule, asker)));
+            }
+        }
+        return Ok(None);
+    }
+    if skips.len() + optional.len() == 1 {
+        return Ok(Some(skips[0]));
+    }
+    // What a player who leaves as this is asked (CR 104.3a) had skip the step is gone (CR 800.4a).
+    if cx.concessions_here() {
+        return step_skip(cx, player, step);
+    }
+    for (rule, card, asker) in optional {
+        skips.push(StepSkip::Rule(rule, asker));
+        offered.push(OfferedSkip { source: asker.source, hint: rule.hint.into(), card: Some(card) });
+    }
+    Ok(Some(skips[choose_skip(cx, player, offered, part)?]))
+}
+
+/// One of the effects that would skip the same turn, step or combat phase, as the player who chooses among them sees it.
+struct OfferedSkip {
+    source: ObjectId,
+    /// What it does.
+    hint: std::borrow::Cow<'static, str>,
+    /// The card whose text the hint is, for one that is its source's own; a rule's words otherwise.
+    card: Option<CardId>,
+}
+
+/// Which of the effects that would skip the turn about to begin, or the `part` of one, the player whose it is has apply
+/// (CR 614.10, 616.1): its place in `skips`.
+fn choose_skip(cx: &mut Cx, player: PlayerId, skips: Vec<OfferedSkip>, part: Option<SkippedPart>) -> R<usize> {
+    // Each hint in the words of its card's text (CR 612.1), looked up only once a text-changing effect has been made in the
+    // game (`GameState::text_changed`).
+    let mut hint_words = Vec::new();
+    if cx.s().text_changed {
+        hint_words = skips.iter().map(|skip| skip.card.map(|card| (card, Query::words(&*cx, skip.source))).filter(|(_, w)| !w.is_printed())).collect();
+        if hint_words.iter().all(Option::is_none) {
+            hint_words = Vec::new();
+        }
+    }
+    let ask = RequestKind::ChooseReplacement {
+        subject: None,
+        life: None,
+        sources: skips.iter().map(|skip| skip.source).collect(),
+        hints: skips.into_iter().map(|skip| skip.hint).collect(),
+        hint_words,
+        damage: None,
+        turn: part.is_none(),
+        part,
+        counters: Vec::new(),
+        draw: false,
+        mana: false,
+    };
+    // The answer is checked against the offer (`validate`): it is one of them.
+    Ok(if let Some(Answer::Index(i)) = cx.ask_rule(player, ask)? { i as usize } else { 0 })
+}
+
+/// The effect at this place among the effects has skipped what it was waiting for: it is gone (CR 614.10a).
+fn use_up(cx: &mut Cx, at: usize) {
+    let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
+    cx.st().effects_keep(&keep);
+}
 
 /// Uses up every effect waiting to control `player` for a window `of` accepts, each whose controller is still in the game
 /// becoming the control of `player` (`EffectKind::ControlsPlayer`) for `duration`, with the timestamp it was created with
@@ -963,38 +1063,6 @@ fn take_controlled(cx: &mut Cx, player: PlayerId, of: impl Fn(ControlWindow) -> 
     // An effect that begins changes the game with no event (CR 603.8).
     cx.state_changed();
     pending
-}
-
-/// Whether the active player skips their draw step, about to begin, by a permanent's "if you would begin your draw step,
-/// you may skip that step instead. If you do, ..." (Fasting, `CardDef::step_begin`; CR 614.10, 500.11): of a permanent the
-/// player controls, which they may decline. Each that applies is offered in turn, and the first accepted skips the step and
-/// does what it says it does then. A static ability's "skip your draw step" (Necropotence, `CardDef::skip_steps`), which
-/// must be applied, is asked after: with both, the player chooses which applies (CR 616.1), and accepting an optional one
-/// is choosing it while declining it leaves the step to the effect that must skip it - the outcomes the choice of CR 616.1
-/// offers, no more and no fewer. Nothing is asked when no optional one applies. What an accepted one does then is the first
-/// thing to happen after the skipped step: nothing comes between it and the next step (CR 614.10b).
-fn skip_draw_step(cx: &mut Cx, player: PlayerId) -> R<bool> {
-    // Each definition of each permanent the player controls with such a rule, a merged permanent's other components'
-    // among them (CR 702.140e), each asked as its own card's; a permanent that lost all its abilities has none
-    // (CR 613.1f). An empty list allocates nothing.
-    let optional: Vec<(ObjectId, Option<Linked>, CardId, usize, &'static StepBeginRule)> = cx.s().battlefield().iter()
-        .filter(|&&id| cx.s().obj(id).controller == player)
-        .flat_map(|&id| cx.cards().texts_linked(cx.s(), id).map(move |(card, by)| (id, card, by)))
-        .flat_map(|(id, card, by)| cx.card(card).step_begin.iter().enumerate().map(move |(k, rule)| (id, by, card, k, rule)))
-        .filter(|&(id, ..)| !cx.lost_all_abilities(id))
-        .collect();
-    for (id, by, card, k, rule) in optional {
-        if !live_as_asked(cx, id) {
-            continue;
-        }
-        if cx.ask_rule(player, RequestKind::May { source: id, purpose: Purpose::Ask(rule.question) })? == Some(Answer::Yes) {
-            // A replacement effect's own doing, its controller's (CR 609.1, 614.10).
-            let asker = Asker::rule(cx.cards(), cx.s(), id, player, by, card, RuleList::StepBegin, k);
-            cx.acting_as(player, |cx| (rule.on_skip)(cx, &asker))?;
-            return Ok(true);
-        }
-    }
-    Ok(false)
 }
 
 /// Whether a permanent is still there as its controller, still in the game, is asked of it next: one that left with its owner,
@@ -1080,52 +1148,25 @@ fn turn_skip(cx: &mut Cx, player: PlayerId) -> R<Option<TurnSkip>> {
         return Ok(None);
     }
     skips.extend(optional);
-    let mut chosen = skips[0];
-    if skips.len() > 1 {
-        // What a player who leaves as this is asked (CR 104.3a) had skip the turn is gone (CR 800.4a).
-        if cx.concessions_here() {
-            return turn_skip(cx, player);
-        }
-        let source = |skip: &TurnSkip| match *skip {
-            TurnSkip::Next(at) => cx.s().effects[at].source,
-            TurnSkip::Rule(_, _, asker) => asker.source,
-        };
-        let sources: Vec<ObjectId> = skips.iter().map(source).collect();
-        let hints = skips.iter().map(|skip| match *skip {
-            TurnSkip::Next(_) => SKIP_NEXT_TURN_HINT.into(),
-            TurnSkip::Rule(rule, _, _) => rule.hint.into(),
-        }).collect();
-        // Each rule's hint in the words of its card's text (CR 612.1), looked up only once a text-changing effect has been
-        // made in the game (`GameState::text_changed`); the skip's own is a rule's.
-        let mut hint_words = Vec::new();
-        if cx.s().text_changed {
-            let changed = |skip: &TurnSkip| match *skip {
-                TurnSkip::Next(_) => None,
-                TurnSkip::Rule(_, card, asker) => Some((card, Query::words(&*cx, asker.source))).filter(|(_, w)| !w.is_printed()),
-            };
-            hint_words = skips.iter().map(changed).collect();
-            if hint_words.iter().all(Option::is_none) {
-                hint_words = Vec::new();
-            }
-        }
-        let ask = RequestKind::ChooseReplacement { subject: None, life: None, sources, hints, hint_words, damage: None, turn: true, counters: Vec::new(), draw: false, mana: false };
-        if let Some(Answer::Index(i)) = cx.ask_rule(player, ask)?
-            && let Some(&skip) = skips.get(i as usize)
-        {
-            chosen = skip;
-        }
+    if skips.len() == 1 {
+        return Ok(Some(skips[0]));
     }
-    Ok(Some(chosen))
+    // What a player who leaves as this is asked (CR 104.3a) had skip the turn is gone (CR 800.4a).
+    if cx.concessions_here() {
+        return turn_skip(cx, player);
+    }
+    let offered: Vec<OfferedSkip> = skips.iter().map(|skip| match *skip {
+        TurnSkip::Next(at) => OfferedSkip { source: cx.s().effects[at].source, hint: SKIP_NEXT_TURN_HINT.into(), card: None },
+        TurnSkip::Rule(rule, card, asker) => OfferedSkip { source: asker.source, hint: rule.hint.into(), card: Some(card) },
+    }).collect();
+    Ok(Some(skips[choose_skip(cx, player, offered, None)?]))
 }
 
 /// The turn is skipped by `skip`: a "skips their next turn" is used up (CR 614.10a); a permanent's rule does what it says it
 /// does then, as its controller's own doing (CR 609.1, 614.10b).
 fn apply_turn_skip(cx: &mut Cx, skip: TurnSkip) -> R<()> {
     match skip {
-        TurnSkip::Next(at) => {
-            let keep: Vec<bool> = (0..cx.s().effects.len()).map(|i| i != at).collect();
-            cx.st().effects_keep(&keep);
-        }
+        TurnSkip::Next(at) => use_up(cx, at),
         TurnSkip::Rule(rule, _, asker) => {
             if let Some(on_skip) = rule.on_skip {
                 cx.acting_as(asker.controller, |cx| on_skip(cx, &asker))?;

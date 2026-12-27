@@ -1003,6 +1003,8 @@ pub(crate) fn ask_of(
             hint_words: _,
             damage,
             turn,
+            // Which step or phase effects would skip: the saved models' inputs have no place for it.
+            part: _,
             counters,
             draw,
             mana: _,

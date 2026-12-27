@@ -3847,15 +3847,18 @@ pub struct TurnBeginRule {
 
 /// A replacement of the draw step beginning (CR 614.10, 500.11): "if you would begin your draw step, you may skip that step
 /// instead. If you do, [on_skip]". Fasting. It is the draw step of its controller's turn alone that it may skip, and nothing
-/// of a skipped draw step happens: no draw, no "at the beginning of" trigger, no priority. A static ability that must skip
-/// the same step (`SkipStep`: Necropotence) leaves its controller the choice which applies (CR 616.1), so it is still asked:
-/// declining leaves the step to the effect that must skip it.
+/// of a skipped draw step happens: no draw, no "at the beginning of" trigger, no priority. Beside an effect that must skip the
+/// same step (Necropotence's `SkipStep`, "skip your next draw step") the player chooses which of them applies (CR 616.1,
+/// `step_skip` in `cantrip-rules`), and choosing this one is taking it.
 #[derive(Clone, Copy)]
 pub struct StepBeginRule {
     /// What the effect does once its controller has chosen to skip the draw step.
     pub on_skip: fn(&mut dyn Game, &Asker) -> Result<(), Suspend>,
     /// What its controller is asked, in the card's words.
     pub question: &'static Question,
+    /// What it does, for the player who chooses between it and another effect that would skip the step (CR 616.1): "you skip
+    /// your draw step and gain 2 life".
+    pub hint: &'static str,
 }
 
 /// The condition of a "for as long as" duration a card's spell or ability gives its effect (CR 611.2b), as

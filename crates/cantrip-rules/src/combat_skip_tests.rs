@@ -76,3 +76,32 @@ fn an_effect_waiting_for_the_next_combat_phase_waits_past_a_skipped_one() {
     until(&mut g, |g| g.state.turn.number == 4 && g.state.turn.step() == Step::BeginCombat);
     assert_eq!(g.state.player_controller(P1), P0, "the combat of turn 4 is the next one P1 took");
 }
+
+/// "Skips all combat phases" of this turn beside "skips their next combat phase this turn" (CR 616.1): whichever applies, no combat phase of
+/// the turn is left and both end with it, so nothing is asked (`until` answers no such question). Beside one that waits the player chooses, and
+/// the one that waits is used up or skips the combat phase of the turn after.
+#[test]
+fn a_skip_of_the_whole_turn_is_asked_about_only_beside_one_that_waits() {
+    let skip = |g: &mut Game, duration: Duration| {
+        let (source, timestamp) = (g.state.battlefield()[0], g.state.timestamp());
+        let kind = EffectKind::SkipNext { player: P1, part: SkippedPart::CombatPhase };
+        g.state.effect_push(ContinuousEffect { source, controller: P0, timestamp, affected: source, kind, duration, words: Words::NONE });
+    };
+    let mut g = game(false);
+    // A turn it ends with, as "this turn" said in turn 2 is.
+    skip(&mut g, Duration::EndOfNextTurnOf(P1));
+    until(&mut g, |g| g.state.turn.number == 4 && g.state.turn.step() == Step::PostcombatMain);
+    assert_eq!(turns_with(&g, Step::BeginCombat), vec![1, 3, 4]);
+    assert!(g.state.effects.is_empty());
+
+    for (choice, fought) in [(0, vec![1, 3, 4]), (1, vec![1, 3])] {
+        let mut g = game(false);
+        skip(&mut g, Duration::Indefinite);
+        until(&mut g, |g| matches!(g.pending().map(|r| &r.kind), Some(RequestKind::ChooseReplacement { .. })));
+        let request = g.pending().cloned().unwrap();
+        g.answer(request.id, request.player, Answer::Index(choice)).unwrap();
+        until(&mut g, |g| g.state.turn.number == 4 && g.state.turn.step() == Step::PostcombatMain);
+        assert_eq!(turns_with(&g, Step::BeginCombat), fought);
+        assert!(g.state.effects.is_empty());
+    }
+}

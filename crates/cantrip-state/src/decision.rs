@@ -845,7 +845,8 @@ pub enum RequestKind {
     /// `subject` is the object the event is about, if it is about one; `life`, for an event that changes the affected
     /// player's life total (CR 119.3), how much: a gain above zero, a loss below; `damage`, for damage about to be dealt,
     /// what it is as the effects applied so far have left it (whom it would now be dealt to, CR 614.6); `turn`, whether the
-    /// event is the beginning of the asked player's turn, which effects would skip (CR 614.10); `counters`, for counters
+    /// event is the beginning of the asked player's turn, which effects would skip (CR 614.10), and `part`, the step or combat
+    /// phase of theirs whose beginning it is, for one of those; `counters`, for counters
     /// about to be put on `subject` (CR 122.6), how many of each kind as the effects so far have left them; `draw`, whether
     /// the event is a card the asked player would draw (CR 121.6); mana, whether the event is the asked player losing their
     /// unspent mana (CR 106.4, 500.5). `hint_words`, in the order of `hints`, the card and the words of the text each hint is
@@ -862,6 +863,7 @@ pub enum RequestKind {
         hint_words: Vec<Option<(CardId, Words)>>,
         damage: Option<DamageAbout>,
         turn: bool,
+        part: Option<crate::SkippedPart>,
         counters: Vec<(CounterKind, i32)>,
         draw: bool,
         mana: bool,

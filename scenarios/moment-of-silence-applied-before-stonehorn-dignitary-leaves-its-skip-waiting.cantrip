@@ -1,0 +1,57 @@
+# Stonehorn Dignitary's "skips their next combat phase" and Moment of Silence's "skips their next combat phase this turn" would both skip
+# Bot2's combat phase of turn 2. Bot2 chooses which applies (CR 616.1) and applies Moment of Silence's: the Dignitary's, with no limit
+# in time, waits (CR 614.10a) and skips the combat phase of turn 4. In turn 6 Memnite attacks.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Stonehorn Dignitary
+Moment of Silence
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stonehorn Dignitary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moment of Silence.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.CombatPhasesToSkip = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Replace(Moment of Silence)
+? Turn = 2
+? Step = Main2
+? Bot2.CombatPhasesToSkip = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Step = Main2
+? Bot2.CombatPhasesToSkip = (absent)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block()
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19

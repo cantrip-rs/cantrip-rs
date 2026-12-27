@@ -2074,7 +2074,7 @@ turn (`TurnBeginning::extra`, from `Turn::extra` - the rotation's turn taken bec
 one), and is never used up. The permanent's abilities are read as the turn would begin, so one that left after the extra
 turn was created skips nothing. With two or more that apply, the player whose turn it is chooses which (CR 616.1), and
 one not chosen skips nothing: a "skips their next turn" waits on (614.10a). "Skips all combat phases of their next turn"
-(False Peace) is `EffectKind::SkipCombatPhases` for `Duration::DuringNextTurnOf`: it waits for that turn to begin, then each
+(False Peace) is `EffectKind::SkipEvery` for `Duration::DuringNextTurnOf`: it waits for that turn to begin, then each
 combat phase of the turn is passed over whole as its first step would begin (`turn::begin_step`). A skipped turn never began: it is not counted,
 nothing "at the beginning of" it triggers, nothing waiting for that player's "next turn" is used up, and the next turn
 takes its place, under its number. What the skip does instead (Time Vault's "If you do, untap this artifact") happens in no
@@ -2089,8 +2089,16 @@ Sentinels).
 "their next combat phase" (Blinding Angel, Stonehorn Dignitary) is one `EffectKind::SkipNext` with its `SkippedPart`
 (`Game::skip_next`), read in `turn::begin_step` as the step, or the first step of the combat phase,
 would begin. The oldest is used up by it; a second one skips the one after (CR 614.10a), and so does one made during a
-combat phase that has begun. A static "players skip their untap steps", or "you may skip that draw step instead", is asked
-first and leaves it waiting. A combat phase skipped so begins none of its steps, like one that was ended.
+combat phase that has begun. One "this turn" (Moment of Silence) ends with the turn, applied or not; any other waits until it is
+applied, in whatever turn. A combat phase skipped so begins none of its steps, like one that was ended.
+
+Every effect that would skip the same step or combat phase is in one choice (`turn::step_skip`), as for a turn: the "next" ones,
+one of the whole turn (`EffectKind::SkipEvery`: False Peace, Elfhame Sanctuary, Savor the Moment), a static "players skip their untap steps"
+(Stasis, `CardDef::skip_steps`) and "you may skip that step instead" (Fasting, `CardDef::step_begin`). The player whose step it
+is chooses which applies (CR 616.1), and one not applied stays until its own end (the owner's ruling, 2026-12-26). Those the
+player can't tell apart are one option, and with one option nothing is asked: "next" ones with the same end; static ones and those
+of the whole turn, which use up nothing. Only optional ones are offered as a "you may"; beside one that must apply, choosing it is
+taking it. The skip of the first draw step of a game of two (CR 103.8a) is a rule and no effect: no choice, nothing used up.
 
 "On your next turn" is named the same way, by the turn's number: `DelayedWhen::NextTurnStep { step, player, after }`
 triggers at that step of the first turn of `player` numbered past `after`, the turn it was made in, and is dropped as that
