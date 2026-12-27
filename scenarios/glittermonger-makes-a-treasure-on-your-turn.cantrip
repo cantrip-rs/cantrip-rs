@@ -1,0 +1,27 @@
+# Glittermonger ({3}{G}, 1/4): "{T}: Create a Treasure token." Two Black Lotuses (green) pay {3}{G} on turn 1; on turn 3 it taps in
+# Bot1's main phase for a Treasure that is untapped, and Glittermonger is tapped.
+
+[Bot1 Deck]
+Black Lotus x2
+Glittermonger
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glittermonger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Glittermonger.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Glittermonger.Tapped = true
