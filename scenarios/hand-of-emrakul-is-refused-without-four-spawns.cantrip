@@ -1,0 +1,30 @@
+# Hand of Emrakul may be cast by sacrificing four Eldrazi Spawn instead of paying {9}. With no Spawn on the battlefield and one land
+# in play, that alternative cost cannot be paid, so the cast is refused and the card stays in hand.
+
+[Bot1 Deck]
+Hand of Emrakul
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Hand of Emrakul.Cast(Ability: Sacrifice four; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Island
+Bot1.Hand.Count = 6
+Bot2.Life = 20

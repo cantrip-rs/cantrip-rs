@@ -1,0 +1,51 @@
+# "Four Eldrazi Spawn" are permanents with both creature types, token or not (CR 109.2). Emrakul's Hatcher, an Eldrazi Drone,
+# comes with three Spawn tokens: the cost can't be paid with the Hatcher as the fourth, nor with Elder Spawn, a Spawn that is no
+# Eldrazi. Woodland Changeling is every creature type (CR 702.73a), so with it Bot1 pays, and the other two stay.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Emrakul's Hatcher
+Elder Spawn
+Woodland Changeling
+Hand of Emrakul
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Emrakul's Hatcher.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hand of Emrakul.Cast(Ability: Sacrifice four; Cost: short)
+Bot1.Hand.Elder Spawn.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hand of Emrakul.Cast(Ability: Sacrifice four; Cost: short)
+Bot1.Hand.Woodland Changeling.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hand of Emrakul.Cast(Ability: Sacrifice four)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Omniscience; Emrakul's Hatcher; Elder Spawn; Hand of Emrakul
+Bot1.Graveyard = Woodland Changeling; Show and Tell; Black Lotus
