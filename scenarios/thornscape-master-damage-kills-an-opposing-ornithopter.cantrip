@@ -1,0 +1,62 @@
+# Thornscape Master ({R}{R}, {T} ability 1): "This creature deals 2 damage to target creature." (CR 120.3, 602.1). Turn 1: Forest and Mox
+# Ruby. Turn 2: Bot2 casts its free Ornithopter (0/2). Turn 5: Forest, Forest, Mox Ruby and Mountain pay {2}{G}{G} for the Master. Turn 7:
+# Mox Ruby and Mountain pay {R}{R}; the Master (no longer summoning sick) deals 2 damage to Bot2's Ornithopter, which dies.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Forest
+Mountain
+Thornscape Master
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thornscape Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Thornscape Master.Activate(Ability: #1; Target: Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Thornscape Master.Tapped = true
+Bot1.Battlefield.Thornscape Master.Damage = 0
