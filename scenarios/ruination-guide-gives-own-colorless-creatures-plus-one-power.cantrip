@@ -1,0 +1,46 @@
+# Ruination Guide (3/2, devoid, {2}{U}): "Other colorless creatures you control get +1/+0." Turn 1 Bot1 casts an Ornithopter (0/2,
+# colorless) and then the Guide, paid with three Moxes. The Ornithopter becomes 1/2; the Guide itself is colorless but is not "other",
+# so it stays 3/2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ornithopter
+Ruination Guide
+Island x15
+
+[Bot2 Deck]
+Swamp x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Hand.Ruination Guide.Colors =
+Bot1.Hand.Ruination Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ruination Guide.Power = 3

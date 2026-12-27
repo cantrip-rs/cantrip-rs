@@ -1,0 +1,48 @@
+# Ruination Guide's ingest (CR 702.115a): cast on turn 1, it attacks on turn 3 and Bot2 has no creature to block. Its 3 combat damage takes
+# Bot2 from 20 to 17, and the top card of Bot2's library, the Lightning Bolt (9th card), is exiled. Library 12 to 10 cards.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ornithopter
+Ruination Guide
+Island x15
+
+[Bot2 Deck]
+Swamp x8
+Lightning Bolt
+Swamp x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ruination Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Ruination Guide > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Exile = Lightning Bolt
+Bot2.Library.Count = 10
