@@ -430,6 +430,16 @@ pub static ROBOT_1_1: CardDef = CardDef {
 /// Robotics Mastery create it.
 pub static ROBOT_1_1_FLYING: CardDef = CardDef { keywords: Keywords::of(&[Keyword::Flying]), ..ROBOT_1_1 };
 
+/// A colorless 3/3 Robot artifact creature token. Automated Assembly Line creates it. It shares its name with the 1/1
+/// and 2/2 Robots, a definition of its own.
+pub static ROBOT_3_3: CardDef = CardDef {
+    colors: Some(ColorSet::NONE),
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    power: Some(3),
+    toughness: Some(3),
+    ..token!(Robot)
+};
+
 /// A colorless 2/2 Robot artifact creature token. Melded Moxite and Pinnacle Starcage create it. It shares its name with
 /// the 1/1 Robot, a definition of its own.
 pub static ROBOT_2_2: CardDef = CardDef {
