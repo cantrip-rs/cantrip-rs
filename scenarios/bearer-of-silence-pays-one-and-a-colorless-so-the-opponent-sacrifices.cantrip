@@ -1,0 +1,53 @@
+# Bearer of Silence costs {1}{B}: refused with {W}{W}, and {W} is left over. Its cast trigger is above it on the stack;
+# Bot1 pays {1}{C} and Bot2 chooses which creature to sacrifice (CR 603.2, 701.21a). Bearer flies and can't block.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Jet
+Bearer of Silence
+Mana Crypt
+Phyrexian Walker
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Bearer of Silence.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Bearer of Silence.Cast
+? Bot1.Mana = {W}
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.PayCost
+Bot2.Choose(Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Bot1.Battlefield.Bearer of Silence > Bot2.Battlefield.Memnite)
+Bot1.Block(Bot1.Battlefield.Phyrexian Walker > Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Bearer of Silence.Keywords = CantBlock; Flying
+Bot1.Battlefield.Bearer of Silence.Colors = (absent)

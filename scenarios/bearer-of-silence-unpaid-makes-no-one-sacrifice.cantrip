@@ -1,0 +1,37 @@
+# Bot1 has the {1}{C} but doesn't pay, and Bot2 keeps its creature (CR 118.12).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Bearer of Silence
+Mana Crypt
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Bearer of Silence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Decline
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Bearer of Silence; Mana Crypt; Mox Jet; Mox Pearl
