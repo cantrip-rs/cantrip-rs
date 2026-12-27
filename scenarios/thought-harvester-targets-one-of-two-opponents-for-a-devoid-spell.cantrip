@@ -1,0 +1,39 @@
+# In a three-player game Thought Harvester's ability targets one opponent, not its controller, and a devoid spell is
+# colorless on the stack (CR 702.114a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thought Harvester
+Slip Through Space
+Memnite
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+Island x20
+
+[Bot3 Deck]
+Mountain x20
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Harvester.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Slip Through Space.Cast(Bot1.Battlefield.Thought Harvester)
+Bot1.Target(Bot3)
+[T7 Bot1.Main2]
+
+[Expect]
+Exile = Mountain; Swamp
