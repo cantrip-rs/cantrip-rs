@@ -1,0 +1,65 @@
+# Maul Splicer: "Golem creatures you control have trample." is about its controller's Golems, so Bot2's Lightning-Core
+# Excavator, a 0/3 Golem, stays as printed. Artificial Evolution then changes Golem to Human in Maul Splicer's text (CR
+# 612.2, 613.1f): the Golem tokens are not Humans and lose it, and Maul Splicer, a Phyrexian Human Artificer, has it
+# itself.
+
+[Bot1 Deck]
+Maul Splicer
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Lightning-Core Excavator
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Lightning-Core Excavator.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Maul Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Battlefield.Phyrexian Golem Token#1.Keywords = Trample
+? Bot2.Battlefield.Lightning-Core Excavator.Keywords = (absent)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Maul Splicer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Golem)
+Bot1.Modes(Human)
+
+[Expect]
+Bot1.Battlefield.Phyrexian Golem Token#1.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token#1.Keywords = (absent)
+Bot1.Battlefield.Maul Splicer.Power = 1
+Bot1.Battlefield.Maul Splicer.Keywords = Trample
+Bot2.Battlefield.Lightning-Core Excavator.Toughness = 3
+Bot2.Battlefield.Lightning-Core Excavator.Keywords = (absent)
