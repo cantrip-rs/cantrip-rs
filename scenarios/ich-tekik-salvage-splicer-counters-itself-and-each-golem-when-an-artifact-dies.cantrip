@@ -1,0 +1,71 @@
+# Ich-Tekik, Salvage Splicer (turn 1) makes golem #1. Malcator (turn 3) makes golem #2. Lightning Bolt (turn 5) kills golem #1, an artifact put
+# into the graveyard from the battlefield. Ich-Tekik gets a +1/+1 counter, and so does golem #2, which is the only Golem left.
+
+[Bot1 Deck]
+Ich-Tekik, Salvage Splicer
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Malcator, Purity Overseer
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ich-Tekik, Salvage Splicer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Malcator, Purity Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Golem Token#1.Power = 3
+? Bot1.Battlefield.Phyrexian Golem Token#2.Power = 3
+
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Golem Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ich-Tekik, Salvage Splicer.Power = 2
+Bot1.Battlefield.Ich-Tekik, Salvage Splicer.Toughness = 2
+Bot1.Battlefield.Phyrexian Golem Token.Power = 4
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 4

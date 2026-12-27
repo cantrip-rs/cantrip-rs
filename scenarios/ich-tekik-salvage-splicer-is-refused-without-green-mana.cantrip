@@ -1,0 +1,34 @@
+# Ich-Tekik, Salvage Splicer ({4}{G}) is refused with five untapped sources that make no green mana (four Moxen and an Island). It stays in hand
+# and nothing enters the battlefield.
+
+[Bot1 Deck]
+Ich-Tekik, Salvage Splicer
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Hand.Ich-Tekik, Salvage Splicer.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Ich-Tekik, Salvage Splicer = (absent)
+Bot1.Battlefield.Phyrexian Golem Token = (absent)
