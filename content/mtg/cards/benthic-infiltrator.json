@@ -1,0 +1,11 @@
+{
+  "name": "Benthic Infiltrator",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Devoid (This card has no color.)\nIngest (Whenever this creature deals combat damage to a player, that player exiles the top card of their library.)\nThis creature can't be blocked.",
+  "keywords": [
+    "CantBeBlocked"
+  ]
+}
