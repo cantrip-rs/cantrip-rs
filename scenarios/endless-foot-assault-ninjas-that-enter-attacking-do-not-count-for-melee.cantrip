@@ -1,0 +1,61 @@
+# The Ninjas of Endless Foot Assault enter attacking and were never declared as attackers (CR 508.4). Three players:
+# on turn 4 Adriana, Captain of the Guard attacks Bot2 alone. The Assault makes one Ninja attacking Bot2 and one
+# attacking Bot3 first. Melee then counts one opponent attacked, so Adriana is 5/5, and the Ninjas, which have melee
+# from her, do not trigger and stay 1/1. Bot2 takes 5 + 1 (20 to 14) and Bot3 takes 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Adriana, Captain of the Guard
+Endless Foot Assault
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Adriana, Captain of the Guard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Endless Foot Assault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Adriana, Captain of the Guard > Bot2)
+Bot1.Triggers(Endless Foot Assault; Adriana, Captain of the Guard)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 19
+Bot1.Battlefield.Adriana, Captain of the Guard.Power = 5
+Bot1.Battlefield.Ninja Token#1.Power = 1
+Bot1.Battlefield.Ninja Token#1.Tapped = true
+Bot1.Battlefield.Ninja Token#1.Colors = Black
