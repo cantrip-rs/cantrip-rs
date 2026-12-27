@@ -1,0 +1,45 @@
+# Second Breakfast on Bot1's Grizzly Bears (2/2) on turn 3: +2/+1 until end of turn makes it 4/3 at once, back to 2/2 by Bot2's
+# turn (CR 514.2). One Food is made for the spell's controller. Its "up to two" targets are chosen with the cast, before payment.
+
+[Bot1 Deck]
+Second Breakfast
+Grizzly Bears
+Mox Pearl
+Mox Emerald
+Plains
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Second Breakfast.Cast
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Food Token; Grizzly Bears; Mox Emerald; Mox Pearl; Plains; Plains
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Second Breakfast
