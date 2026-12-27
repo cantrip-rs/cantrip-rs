@@ -3063,6 +3063,15 @@ pub fn subject_deals_damage_equal_to_its_power_to_each_opponent(g: &mut dyn Game
     Ok(())
 }
 
+/// "[When this creature dies,] it deals damage equal to its power to each opponent" (CR 120.3, 102.2): the ability's source is the source
+/// of the damage, at the power it last had on the battlefield if it has left (CR 608.2h, 113.7a), counters included; a negative one deals
+/// none. The damage is dealt to every opponent together (CR 120.2). Heartfire Hero and Flaming Tyrannosaurus print it.
+pub fn this_deals_its_power_to_each_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let power = crate::targets::power_or_last_known(g, item.object).max(0) as u32;
+    damage_each_opponent(g, item, power);
+    Ok(())
+}
+
 /// "It deals X damage to any target, where X is the number of Dragons you control." (CR 120.3, 608.2h): the Dragon the trigger is
 /// about (`StackItem::subject`) is the source of the damage, not the ability's source - its lifelink, deathtouch and colours count -
 /// and it is so even if it has left the battlefield by now, as it last existed there (the 2017-11-17 ruling on Scourge of Valkas);
