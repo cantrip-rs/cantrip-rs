@@ -1,0 +1,35 @@
+# Coral Trickster is turned face up on turn 3 with the {U} of Bot1's only Mox Sapphire, which is then tapped. "You may tap or
+# untap target permanent": Bot1 targets that Mox and untaps it (CR 701.26b).
+
+[Bot1 Deck]
+Black Lotus
+Coral Trickster
+Mox Sapphire
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Coral Trickster.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = 
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Coral Trickster.Power = 2
