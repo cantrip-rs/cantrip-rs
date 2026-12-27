@@ -1,0 +1,54 @@
+# Glissa, Herald of Predation: its second mode, "Transform all Incubator tokens you control" (CR 701.27a). Turn 1 Bot1 casts Glissa
+# with Black Lotus, Mox Jet and Mox Emerald, and at the beginning of combat chooses "Incubate 2 twice": two Incubators with two
+# counters each. On turn 3 Bot1 chooses "Transform all Incubator tokens you control" at the beginning of combat: both Incubators
+# transform into 0/0 Phyrexian artifact creatures that keep their counters, so each is a 2/2. Bot2 has no Incubator and nothing changes for it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Glissa, Herald of Predation
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glissa, Herald of Predation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Incubate 2 twice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Transform all Incubator tokens you control)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Phyrexian Token#1.Power = 2
+Bot1.Battlefield.Phyrexian Token#1.Toughness = 2
+Bot1.Battlefield.Phyrexian Token#2.Power = 2
+Bot1.Battlefield.Phyrexian Token#2.Toughness = 2
+Bot2.Battlefield.Count = 0

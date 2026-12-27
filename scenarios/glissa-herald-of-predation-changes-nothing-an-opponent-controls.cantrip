@@ -1,0 +1,46 @@
+# Glissa's ability triggers at combat on its controller's turn, and its modes read "you control". On Bot2's turn 2
+# Bot1 is asked nothing. On turn 3 its second mode leaves the Incubator of Bot2's Norn's Inquisitor as it is, and on
+# turn 5 its third mode gives that Phyrexian no keyword.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Glissa, Herald of Predation
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Norn's Inquisitor
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Glissa, Herald of Predation.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Modes(Incubate 2 twice)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Norn's Inquisitor.Cast
+[T2 Bot2.BeginCombat]
+! Bot1.Modes
+[T3 Bot1.BeginCombat]
+Bot1.Modes(Transform all Incubator tokens you control)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Phyrexian Token#2.Power = 2
+? Bot2.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 2
+[T5 Bot1.BeginCombat]
+Bot1.Modes(Phyrexians you control gain first strike and deathtouch until end of turn)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Glissa, Herald of Predation.Keywords = Deathtouch; FirstStrike
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Norn's Inquisitor.Keywords = (absent)

@@ -1,0 +1,68 @@
+# Glissa, Herald of Predation, third mode on turn 5: "Phyrexians you control gain first strike and deathtouch until end of turn". Turn 1
+# Bot1 casts Glissa with Black Lotus, Mox Jet and Mox Emerald and chooses "Incubate 2 twice" (two Incubators with two counters). On turn 3
+# it chooses "Transform all Incubator tokens you control": both become 0/0 Phyrexian artifact creatures (2/2 with their counters). They are
+# Phyrexians but not Zombies or Elves, unlike Glissa, so on turn 5 the third mode gives the keywords to both tokens and to Glissa alike.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Glissa, Herald of Predation
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glissa, Herald of Predation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Incubate 2 twice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Transform all Incubator tokens you control)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Phyrexians you control gain first strike and deathtouch until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Token#1.Keywords = Deathtouch; FirstStrike
+? Bot1.Battlefield.Phyrexian Token#2.Keywords = Deathtouch; FirstStrike
+[T6 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Token#1.Power = 2
+Bot1.Battlefield.Phyrexian Token#2.Power = 2
+Bot1.Battlefield.Glissa, Herald of Predation.Keywords = (absent)
+Bot1.Battlefield.Phyrexian Token#2.Keywords = (absent)

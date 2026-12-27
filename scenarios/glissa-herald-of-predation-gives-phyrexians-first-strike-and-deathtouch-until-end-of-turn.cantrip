@@ -1,0 +1,42 @@
+# Glissa, Herald of Predation: its third mode, "Phyrexians you control gain first strike and deathtouch until end of turn". Glissa is a
+# Phyrexian itself (Phyrexian Zombie Elf), so on turn 1 she gains both keywords at the beginning of combat. Bot1 casts her with
+# Black Lotus, Mox Jet and Mox Emerald. The keywords are gone on turn 2 (CR 611.2), and nothing else of Bot1's gains them: its
+# Lotus is sacrificed for its mana before combat; the Moxen are tapped, and nothing else of Bot1's is a creature.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Glissa, Herald of Predation
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glissa, Herald of Predation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Phyrexians you control gain first strike and deathtouch until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Glissa, Herald of Predation.Keywords = Deathtouch; FirstStrike
+[T2 Bot2.Main1]
+Bot2.Pass
+? Bot1.Battlefield.Glissa, Herald of Predation.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield.Glissa, Herald of Predation.Power = 3
+Bot1.Battlefield.Glissa, Herald of Predation.Toughness = 5
