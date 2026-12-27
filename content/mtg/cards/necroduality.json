@@ -1,0 +1,6 @@
+{
+  "name": "Necroduality",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a nontoken Zombie you control enters, create a token that's a copy of that creature."
+}
