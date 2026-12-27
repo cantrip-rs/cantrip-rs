@@ -1,0 +1,53 @@
+# Mask of Memory: "Whenever equipped creature deals combat damage to a player, you may draw two cards. If you do, discard a
+# card. Equip {1}" (CR 603.5, 118.12). Turn 3 Bot1 says yes: two drawn and one discarded. Turn 5 it says no: nothing is
+# drawn or discarded.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Memnite
+Mask of Memory
+Mox Ruby
+Island x16
+
+[Bot2 Deck]
+
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mask of Memory.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mask of Memory.Activate(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Mox Ruby)
+[T3 Bot1.Main2]
+? Bot1.Graveyard = Mox Ruby
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Mox Ruby
+Bot1.Library.Count = 10
