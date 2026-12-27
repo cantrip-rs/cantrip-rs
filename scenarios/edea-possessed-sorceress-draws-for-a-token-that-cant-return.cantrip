@@ -1,0 +1,55 @@
+# Edea takes one of Bot2's two Goblin tokens, and Bot1 sacrifices it to Goblin Bombardment. A token that has left the
+# battlefield can't come back (CR 111.8), but Bot1 still draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Edea, Possessed Sorceress
+Mox Ruby
+Goblin Bombardment
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Edea, Possessed Sorceress.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot2.Battlefield.Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Goblin Token)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Battlefield.Count = 3
+Bot2.Life = 19
