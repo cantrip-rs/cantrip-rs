@@ -1,0 +1,11 @@
+{
+  "name": "Avarax",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\nWhen this creature enters, you may search your library for a card named Avarax, reveal it, put it into your hand, then shuffle.\n{1}{R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

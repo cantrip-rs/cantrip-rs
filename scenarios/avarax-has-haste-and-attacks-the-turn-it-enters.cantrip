@@ -1,0 +1,35 @@
+# Avarax has haste (CR 702.10b): cast on turn 1 with a Mountain, Mox Ruby and Black Lotus, it attacks that same turn, and Bot2 goes to
+# 17.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Avarax
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avarax.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Avarax > Bot2)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Avarax.Tapped = true
+Bot2.Life = 17
