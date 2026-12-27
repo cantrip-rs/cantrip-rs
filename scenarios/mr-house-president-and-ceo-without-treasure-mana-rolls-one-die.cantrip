@@ -1,0 +1,90 @@
+# Mr. House, President and CEO paid with no Treasure mana rolls one die: a 3 makes nothing, though the unspent Treasure is there; a 5 on turn 5 makes a Robot and
+# no Treasure; two Treasures' mana on turn 7, chosen out of six red mana, rolls three dice.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Mr. House, President and CEO
+Strike It Rich
+Mountain
+Strike It Rich
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3
+5
+1
+4
+2
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Mr. House, President and CEO.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Mr. House, President and CEO.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Mountain; Mr. House, President and CEO; Treasure Token; Treasure Token
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Mr. House, President and CEO.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Mountain; Mr. House, President and CEO; Treasure Token; Treasure Token; Robot Token
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token#1.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Battlefield.Mr. House, President and CEO.Activate(Spend: R Treasure, R Treasure, R, R)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Mountain; Mr. House, President and CEO; Robot Token; Robot Token
