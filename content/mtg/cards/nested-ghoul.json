@@ -1,0 +1,8 @@
+{
+  "name": "Nested Ghoul",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Phyrexian Zombie Warrior",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Whenever a source deals damage to this creature, create a 2/2 black Phyrexian Zombie creature token."
+}
