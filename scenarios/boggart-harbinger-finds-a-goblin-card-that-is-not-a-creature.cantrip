@@ -1,0 +1,33 @@
+# Boggart Harbinger looks for "a Goblin card", not a creature card: Tarfire, a Kindred Instant with the subtype Goblin, is one too (CR
+# 205.3m, 109.2a), and is put on top.
+
+[Bot1 Deck]
+Black Lotus
+Boggart Harbinger
+Island x5
+Island
+Island
+Tarfire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Boggart Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Tarfire)
+
+[Expect]
+Stack.Count = 0
+Bot1.Revealed = Tarfire
+Bot1.Library.Top = Tarfire
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
