@@ -1,0 +1,49 @@
+# Sarkhan's Triumph: "Search your library for a Dragon creature card, reveal it, put it into your hand, then shuffle." Hill
+# Giant is refused: it is a creature, but no Dragon. Nameless Inversion is refused: it has changeling, so it is every creature
+# type, but it is not a creature card. Dragon Fodder is refused: it only has Dragon in its name. Shivan Dragon is a Dragon
+# creature card, so it is found. The search is for one card: Shivan Dragon and a second one together are refused. It is
+# revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Sarkhan's Triumph
+Island
+Island
+Island
+Hill Giant
+Nameless Inversion
+Dragon Fodder
+Shivan Dragon
+Shivan Dragon
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sarkhan's Triumph.Cast
+? Bot1.Mana =
+! Bot1.Search(Hill Giant)
+! Bot1.Search(Nameless Inversion)
+! Bot1.Search(Dragon Fodder)
+! Bot1.Search(Shivan Dragon; Shivan Dragon)
+Bot1.Search(Shivan Dragon)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Shivan Dragon
+Bot1.Battlefield = Mox Ruby; Mox Sapphire; Mox Pearl
+Bot1.Graveyard = Sarkhan's Triumph
+Bot1.Revealed = Shivan Dragon
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
