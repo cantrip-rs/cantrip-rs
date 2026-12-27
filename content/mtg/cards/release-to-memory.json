@@ -1,0 +1,6 @@
+{
+  "name": "Release to Memory",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target opponent's graveyard. For each creature card exiled this way, create a 1/1 colorless Spirit creature token."
+}
