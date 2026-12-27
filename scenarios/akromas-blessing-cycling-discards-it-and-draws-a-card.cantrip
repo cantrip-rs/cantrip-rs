@@ -1,0 +1,29 @@
+# Akroma's Blessing's cycling ({W}, discard: draw a card) discards it to the graveyard and draws one card. Bot1 pays {W} with Mox Pearl.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Sapphire
+Memnite
+Akroma's Blessing
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Akroma's Blessing.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Akroma's Blessing
+Bot1.Library.Count = 20

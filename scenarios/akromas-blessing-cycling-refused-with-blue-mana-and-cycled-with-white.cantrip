@@ -1,0 +1,28 @@
+# Akroma's Blessing's cycling ({W}, discard: draw a card) is refused while Mox Sapphire (blue) is the only source, and paid with Mox Pearl's white.
+# The card is in the graveyard afterward.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Akroma's Blessing
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Akroma's Blessing.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Akroma's Blessing.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Akroma's Blessing
