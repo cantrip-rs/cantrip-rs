@@ -1,0 +1,11 @@
+{
+  "name": "Vile Redeemer",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Eldrazi",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nFlash\nWhen you cast this spell, you may pay {C}. If you do, create a 1/1 colorless Eldrazi Scion creature token for each nontoken creature that died under your control this turn. Those tokens have \"Sacrifice this token: Add {C}.\"",
+  "keywords": [
+    "Flash"
+  ]
+}
