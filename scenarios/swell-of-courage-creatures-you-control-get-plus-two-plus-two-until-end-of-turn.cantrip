@@ -1,0 +1,41 @@
+# Swell of Courage ({3}{W}{W}): "Creatures you control get +2/+2 until end of turn." Bot1's Mosquito Guard (1/1, cast on turn 1) becomes
+# 3/3 when Swell resolves on turn 3, paid with Black Lotus's three white and two Plains (exactly five). On turn 4 (Bot2's turn)
+# it is back to 1/1: the effect ended at cleanup.
+[Bot1 Deck]
+Plains
+Plains
+Mosquito Guard
+Black Lotus
+Swell of Courage
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mosquito Guard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Swell of Courage.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mosquito Guard.Power = 3
+? Bot1.Battlefield.Mosquito Guard.Toughness = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mosquito Guard.Power = 1
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Mosquito Guard.Power = 1
+Bot1.Battlefield.Mosquito Guard.Toughness = 1
+Bot1.Mana =
