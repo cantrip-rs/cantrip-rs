@@ -288,6 +288,21 @@ pub fn create_attacking_of_your_choice(g: &mut dyn Game, you: PlayerId, source: 
     create_attacking(g, you, token, tapped, &chosen)
 }
 
+/// "Each player being attacked" (CR 508.1b): the players that at least one creature still attacking is attacking, each once. A
+/// creature removed from combat no longer attacks anyone (CR 506.4), and one attacking a planeswalker or a battle is not attacking a
+/// player. Counted as the ability resolves (CR 608.2h). Amber Gristle O'Maul, Apothecary White and Iron Mastiff print it.
+pub fn players_being_attacked(q: &dyn Query) -> u32 {
+    let mut attacked: Vec<PlayerId> = Vec::new();
+    for attacker in q.state().attackers.iter() {
+        if let Target::Player(player) = attacker.target
+            && !attacked.contains(&player)
+        {
+            attacked.push(player);
+        }
+    }
+    attacked.len() as u32
+}
+
 /// A player and the planeswalkers they control: what "that player or a planeswalker they control" can be attacked as
 /// (CR 508.4, 508.5). Adeline, Resplendent Cathar prints it.
 pub fn player_or_their_planeswalkers(g: &dyn Game, player: PlayerId) -> Vec<Target> {
