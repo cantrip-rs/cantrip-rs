@@ -1,0 +1,45 @@
+# Gravel Slinger (Morph {1}{W}, CR 702.37a): Black Lotus pays {3} face down on turn 1. On turn 3 a Plains and an Island pay {1}{W}
+# to turn it up. On turn 4 Bot2's Ornithopter (0/2) attacks; the Slinger's {T} ability deals 1 damage to it, which leaves it alive
+# with 2 toughness (a 2-damage version would kill it).
+
+[Bot1 Deck]
+Black Lotus
+Gravel Slinger
+Plains
+Island
+Plains x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gravel Slinger.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Battlefield.Gravel Slinger.Activate(Target: Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Life = 20
