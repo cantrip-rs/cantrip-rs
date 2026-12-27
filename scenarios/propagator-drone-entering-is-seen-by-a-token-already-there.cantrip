@@ -1,0 +1,53 @@
+# A token there before the Drone sees it enter with the evolve the Drone itself gives: an Eldrazi Spawn, made by the
+# first Drone's ability, has evolve twice as the second Drone enters, and gets a counter for each (CR 603.6a, 702.100d).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Propagator Drone
+Propagator Drone
+Black Lotus
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Propagator Drone.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Propagator Drone.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Propagator Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Evolve; Evolve)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Spawn Token.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 2
+Bot1.Battlefield.Eldrazi Spawn Token.Toughness = 3
+Bot1.Battlefield.Propagator Drone#1.Power = 2
+Bot1.Battlefield.Propagator Drone#2.Power = 2
