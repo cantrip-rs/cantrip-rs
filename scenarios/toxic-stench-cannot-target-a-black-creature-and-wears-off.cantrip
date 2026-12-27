@@ -1,0 +1,46 @@
+# Toxic Stench targets a nonblack creature (CR 115.1), so not Bot2's Black Knight. Below threshold Grizzly Bears is 1/1 until end of
+# turn, and 2/2 in the next turn.
+
+[Variant]
+Bot1: hand 2; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Toxic Stench
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Knight
+Grizzly Bears
+Black Lotus x2
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Knight.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Toxic Stench.Cast(Bot2.Battlefield.Black Knight)
+Bot1.Hand.Toxic Stench.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
