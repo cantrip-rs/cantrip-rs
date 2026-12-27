@@ -1,0 +1,44 @@
+# Incandescent Soulstoke's "Sacrifice it at the beginning of the next end step" (CR 701.21a, 603.7d): on Bot2's turn 4 Bot1 puts Earth
+# Elemental in during the upkeep, and Bot2 takes it with Act of Treason. At the end step Bot1 doesn't control it, so it is not
+# sacrificed, and back under Bot1's control on turn 5 it stays, with no haste left.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Incandescent Soulstoke
+Earth Elemental
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Incandescent Soulstoke.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Incandescent Soulstoke.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Earth Elemental)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Earth Elemental.Keywords = Haste
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Earth Elemental)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Earth Elemental.Power = 4
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Earth Elemental.Power = 5
+Bot1.Battlefield.Earth Elemental.Keywords = (absent)
+Bot1.Battlefield.Incandescent Soulstoke.Power = 2

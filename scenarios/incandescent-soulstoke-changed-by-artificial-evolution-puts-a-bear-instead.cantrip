@@ -1,0 +1,39 @@
+# Elemental is a word of Incandescent Soulstoke's text (CR 612.2): with Artificial Evolution changing it to Bear, its
+# ability puts Grizzly Bears, not Earth Elemental, and the Bears get +1/+1 and haste.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Incandescent Soulstoke
+Artificial Evolution
+Earth Elemental
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Incandescent Soulstoke.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Incandescent Soulstoke)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Incandescent Soulstoke.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Earth Elemental)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = Haste

@@ -1,0 +1,43 @@
+# With Containment Priest out, the Elemental put by the Soulstoke is exiled instead: there is no creature to give haste to
+# or to sacrifice later (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Incandescent Soulstoke
+Earth Elemental
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Containment Priest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Incandescent Soulstoke.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Containment Priest.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Incandescent Soulstoke.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Earth Elemental)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Earth Elemental = (absent)
+Exile = Earth Elemental
+Stack.Count = 0

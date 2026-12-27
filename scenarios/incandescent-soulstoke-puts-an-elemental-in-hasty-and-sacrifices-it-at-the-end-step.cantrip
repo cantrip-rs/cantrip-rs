@@ -1,0 +1,56 @@
+# Incandescent Soulstoke: "Other Elemental creatures you control get +1/+1. {1}{R}, {T}: You may put an Elemental creature
+# card from your hand onto the battlefield. That creature gains haste until end of turn. Sacrifice it at the beginning of
+# the next end step." Turn 3: Earth Elemental (the Bears are no choice) comes in 5/6 with haste, attacks for 5, and is
+# sacrificed at the end step. Bot2's Terrain Elemental and the Soulstoke get no +1/+1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Incandescent Soulstoke
+Earth Elemental
+Grizzly Bears
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Terrain Elemental
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Incandescent Soulstoke.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Terrain Elemental.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Incandescent Soulstoke.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Earth Elemental)
+? Bot1.Battlefield.Earth Elemental.Power = 5
+? Bot1.Battlefield.Earth Elemental.Toughness = 6
+? Bot1.Battlefield.Earth Elemental.Keywords = Haste
+? Bot1.Battlefield.Incandescent Soulstoke.Power = 2
+? Bot2.Battlefield.Terrain Elemental.Power = 3
+Bot1.Attack(Earth Elemental > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Earth Elemental = (absent)
+Bot1.Battlefield.Incandescent Soulstoke.Tapped = true
