@@ -1,0 +1,39 @@
+# Inspired Inventor, mode 1 (CR 700.2, 603.6a, 107.14): "When this creature enters, choose one — • You get {E}{E}{E}." Bot1 casts it for
+# {2}{W} from three Moxes; the trigger gives exactly three energy (not two, not four) and creates no Servo.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Inspired Inventor
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inspired Inventor.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+
+[Expect]
+Bot1.Energy = 3
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Inspired Inventor

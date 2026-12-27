@@ -1,0 +1,42 @@
+# Inspired Inventor, mode 3 (CR 700.2, 701.7): "Create a 1/1 colorless Servo artifact creature token." The token is a 1/1 with no colour
+# (Colors absent) and the Servo subtype; Bot1 gets no energy from the other two modes.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Inspired Inventor
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inspired Inventor.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Ruby; Inspired Inventor; Servo Token
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Servo Token.Toughness = 1
+Bot1.Battlefield.Servo Token.Colors = (absent)
+Bot1.Battlefield.Servo Token.Subtypes = Servo

@@ -1,0 +1,8 @@
+{
+  "name": "Inspired Inventor",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, choose one —\n• You get {E}{E}{E} (three energy counters).\n• Put a +1/+1 counter on target creature.\n• Create a 1/1 colorless Servo artifact creature token."
+}
