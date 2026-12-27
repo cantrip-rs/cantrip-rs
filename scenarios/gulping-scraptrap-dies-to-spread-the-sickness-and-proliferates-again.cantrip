@@ -1,0 +1,60 @@
+# Gulping Scraptrap enters on turn 3 and Bot1 proliferates choosing nothing (charge stays 1). On turn 5 Spread the Sickness destroys it:
+# Spread proliferates (Chalice 1 to 2), then the dies trigger proliferates again (Chalice 2 to 3), each with a choice of the Chalice.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Everflowing Chalice
+Island
+Gulping Scraptrap
+Spread the Sickness
+Island x20
+
+[Bot2 Deck]
+Forest x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gulping Scraptrap.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spread the Sickness.Cast(Bot1.Battlefield.Gulping Scraptrap)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Bot1.Battlefield.Gulping Scraptrap = (absent)
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 3
+Bot1.Graveyard = Spread the Sickness; Gulping Scraptrap
+Stack.Count = 0
