@@ -1,0 +1,44 @@
+# Skyshroud Poacher's ability costs {3} and {T}. On turn 3 Bot1 has two lands, one mana short, so it is refused; on turn 5 the
+# third land pays it exactly and Llanowar Elves, an Elf creature card, is put onto the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Skyshroud Poacher
+Island
+Island
+Island
+Island
+Island
+Island
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Skyshroud Poacher.Cast
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Skyshroud Poacher.Activate(Ability: {3}, {T}; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Skyshroud Poacher.Activate(Ability: {3}, {T})
+? Bot1.Mana =
+Bot1.Search(Llanowar Elves)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Forest; Island; Island; Skyshroud Poacher; Llanowar Elves
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Shuffles = 1

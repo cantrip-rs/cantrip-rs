@@ -1,0 +1,46 @@
+# Skyshroud Poacher: "{3}, {T}: Search your library for an Elf permanent card, put it onto the battlefield, then shuffle." No
+# Elf permanent card is in the library: Goblin Piker and Nameless Inversion (an instant) are refused. The search finds nothing
+# (CR 701.23b) and the library is shuffled all the same.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Skyshroud Poacher
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Island
+Goblin Piker
+Nameless Inversion
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Skyshroud Poacher.Cast
+? Bot1.Mana =
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Skyshroud Poacher.Activate(Ability: {3}, {T})
+! Bot1.Search(Goblin Piker)
+! Bot1.Search(Nameless Inversion)
+Bot1.Search()
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Skyshroud Poacher; Mox Sapphire; Mox Pearl; Mox Jet
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
