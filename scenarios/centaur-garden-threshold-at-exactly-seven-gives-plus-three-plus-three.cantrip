@@ -1,0 +1,44 @@
+# Centaur Garden's threshold ability at exactly seven cards in Bot1's graveyard: six Black Lotuses sacrificed on turn 1, the
+# seventh drawn on turn 3 and sacrificed on turn 5 for {G}. Bot2's Ornithopter (0/2) gets +3/+3 as the ability resolves; Centaur
+# Garden is sacrificed as a cost and is not among the seven (CR 602.2, 602.5, 611.2a).
+[Bot1 Deck]
+Centaur Garden
+Black Lotus x6
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Centaur Garden.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 7
+? Bot1.Mana = {G}{G}{G}
+! Bot1.Battlefield.Centaur Garden.Activate(Bot2; Ability: Threshold)
+Bot1.Battlefield.Centaur Garden.Activate(Bot2.Battlefield.Ornithopter; Ability: Threshold)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 3
+Bot2.Battlefield.Ornithopter.Toughness = 5
+Bot1.Graveyard.Count = 8
