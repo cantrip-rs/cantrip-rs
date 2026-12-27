@@ -1,0 +1,19 @@
+# Rustic Clachan: a reveal needs a Kithkin card in Bot1's own hand (CR 701.20a). Bot1's hand holds a Forest and an Island, neither
+# a Kithkin, so the reveal reveals nothing and the Clachan enters tapped and cannot tap for mana this turn.
+
+[Bot1 Deck]
+Rustic Clachan
+Forest
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rustic Clachan.Play
+Bot1.Accept
+? Bot1.Battlefield.Rustic Clachan.Tapped = true
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Rustic Clachan.Tapped = true

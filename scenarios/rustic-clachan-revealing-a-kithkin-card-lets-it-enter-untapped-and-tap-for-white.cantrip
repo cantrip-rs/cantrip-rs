@@ -1,0 +1,23 @@
+# Rustic Clachan: "you may reveal a Kithkin card from your hand. If you don't, this land enters tapped" (CR 701.20a, 614.12).
+# Bot1's hand holds Burrenton Bombardier, a Kithkin Soldier, so revealing it leaves the Clachan untapped and able to tap for {W}.
+
+[Bot1 Deck]
+Rustic Clachan
+Burrenton Bombardier
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rustic Clachan.Play
+Bot1.Accept
+Bot1.Choose(Burrenton Bombardier)
+? Bot1.Revealed = Burrenton Bombardier
+? Bot1.Battlefield.Rustic Clachan.Tapped = false
+Bot1.Battlefield.Rustic Clachan.Activate(Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Rustic Clachan.Tapped = true

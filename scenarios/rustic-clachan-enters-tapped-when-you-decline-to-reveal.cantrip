@@ -1,0 +1,20 @@
+# Rustic Clachan: "you may reveal a Kithkin card from your hand. If you don't, this land enters tapped." Bot1 holds
+# Burrenton Bombardier, a Kithkin, and declines: the Clachan enters tapped, and nothing is revealed.
+
+[Bot1 Deck]
+Rustic Clachan
+Burrenton Bombardier
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Rustic Clachan.Play
+Bot1.Decline
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield.Rustic Clachan.Tapped = true
+Bot1.Revealed = (absent)
