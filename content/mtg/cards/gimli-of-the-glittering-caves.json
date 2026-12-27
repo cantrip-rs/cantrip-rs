@@ -1,0 +1,11 @@
+{
+  "name": "Gimli of the Glittering Caves",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Dwarf Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Double strike\nWhenever another legendary creature you control enters, put a +1/+1 counter on Gimli.\nWhenever Gimli deals combat damage to a player, create a Treasure token.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}

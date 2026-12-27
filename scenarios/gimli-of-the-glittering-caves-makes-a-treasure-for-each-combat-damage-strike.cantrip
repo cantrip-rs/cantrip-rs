@@ -1,0 +1,49 @@
+# Gimli (double strike, {2}{R}, 1/1): cast on turn 1 off a Black Lotus. On turn 3 it attacks an empty board and deals combat damage twice
+# (double strike, first and regular damage steps). Each is combat damage to a player, so Bot1 gets one Treasure each time: two Treasures,
+# and Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Black Lotus
+Gimli of the Glittering Caves
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gimli of the Glittering Caves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Gimli of the Glittering Caves > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Gimli of the Glittering Caves.Counters.PlusOnePlusOne = (absent)
