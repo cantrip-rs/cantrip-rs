@@ -1,0 +1,47 @@
+# Kirtar's Wrath at exactly seven cards in Bot1's graveyard destroys Bot2's Serra Angel and then creates two 1/1 white Spirit tokens
+# with flying for Bot1 (CR 701.7, 608.2c). Bot1 casts six Black Lotuses on turn 1 and sacrifices all seven on turn 3 for white mana
+# (the seventh is drawn then). Bot2 makes white mana from two Lotuses on turn 2 and casts Serra Angel.
+[Bot1 Deck]
+Kirtar's Wrath
+Black Lotus x7
+Plains x13
+
+[Bot2 Deck]
+Black Lotus x2
+Serra Angel
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Kirtar's Wrath.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 8

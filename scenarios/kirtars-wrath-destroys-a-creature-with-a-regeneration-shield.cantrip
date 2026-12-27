@@ -1,0 +1,38 @@
+# Kirtar's Wrath destroys Bot2's Drudge Skeletons although Bot2 regenerated them in response: they can't be regenerated (CR 701.19c).
+# With two cards in Bot1's graveyard no Spirits are created.
+[Bot1 Deck]
+Kirtar's Wrath
+Black Lotus x2
+Plains x17
+
+[Bot2 Deck]
+Drudge Skeletons
+Black Lotus x2
+Swamp x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kirtar's Wrath.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 3
