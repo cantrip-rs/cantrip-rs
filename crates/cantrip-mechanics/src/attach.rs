@@ -453,7 +453,8 @@ pub fn attached_creature_is_legendary(view: &dyn LayerQuery, source: ObjectId, a
 
 /// "As long as equipped creature is a Human" (CR 205.3m, 613.1d) as `StaticDef::affects`: the creature this Equipment is attached to,
 /// while its characteristics so far, as the earlier layers leave them (a Human subtype granted in layer 4 counts), have that subtype.
-/// "Human" is read through the words of the Equipment's text (CR 612.2). Butcher's Cleaver and Heavy Mattock print it.
+/// "Human" is read through the words of the Equipment's text (CR 612.2). Butcher's Cleaver, Heavy Mattock and Harvest Hand's
+/// Scrounged Scythe print it.
 pub fn attached_creature_is_human(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     attached_object(view, source, affected, so_far) && so_far.has_subtype(view.words(source).subtype(Subtype::Human))
 }
