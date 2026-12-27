@@ -321,6 +321,17 @@ pub fn may_search_to_top(g: &mut dyn Game, item: &StackItem, ask: &'static Quest
     Ok(())
 }
 
+/// "You may search your library for [`rule`], reveal it, put it into your hand, then shuffle" (CR 701.23, 701.20a) as a whole ability:
+/// `ask` first, by `ask_may_search`, and a declined search looks at nothing and shuffles nothing. Goblin Matron (a Goblin card),
+/// Trinket Mage (an artifact card with mana value 1 or less), Heliod's Pilgrim (an Aura card) and Hunting Cheetah (a Forest card)
+/// print it.
+pub fn may_search_to_hand(g: &mut dyn Game, item: &StackItem, ask: &'static Question, rule: Selection) -> Result<(), Suspend> {
+    if ask_may_search(g, item.controller, item.object, ask)? {
+        find_to_hand(g, item.controller, item.object, rule, true)?;
+    }
+    Ok(())
+}
+
 /// "You may search your library for a Merfolk card, reveal it, then shuffle and put that card on top" (CR 701.23):
 /// `may_search_to_top` for a card with the subtype Merfolk, read through the words of the ability's source (CR 612.2). Forerunner of
 /// the Heralds and Merrow Harbinger print it.

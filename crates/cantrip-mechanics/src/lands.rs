@@ -501,10 +501,7 @@ pub fn may_search_basic_land_to_hand(g: &mut dyn Game, player: PlayerId, source:
 /// "You may search your library for up to [`count`] basic land cards, reveal them, put them into your hand, then shuffle" (CR 701.23):
 /// `ask` first, and declining skips the search and the shuffle. Land Tax and Yavimaya Elder print it.
 pub fn may_search_basic_lands_to_hand(g: &mut dyn Game, item: &StackItem, count: u32, ask: &'static Question) -> Result<(), Suspend> {
-    if ask_may_search(g, item.controller, item.object, ask)? {
-        find_to_hand(g, item.controller, item.object, select::basic_land_cards(select::up_to(count)), true)?;
-    }
-    Ok(())
+    crate::library::may_search_to_hand(g, item, ask, select::basic_land_cards(select::up_to(count)))
 }
 
 /// "When this creature enters, you may search your library for a basic land card, reveal it, put it into your hand, then
