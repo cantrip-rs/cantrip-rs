@@ -1,0 +1,61 @@
+# Seton's Desire with threshold (CR 207.2c, 509.1c): on turn 5 Bot1's graveyard holds seven Black Lotuses, so the Aura's block requirement
+# is on. Bot2's Grizzly Bears (the only creature able to block) must block the 3/3 Elvish Mystic, and cannot decline. The Bears die,
+# and the Mystic takes 2 and survives. Bot2 stays at 20, since no damage reaches the player.
+
+[Bot1 Deck]
+Seton's Desire
+Elvish Mystic
+Black Lotus x7
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+? Bot1.Graveyard.Count = 6
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Seton's Desire.Cast(Bot1.Battlefield.Elvish Mystic)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Mystic > Bot2)
+! Bot2.Block(Count: 0)
+Bot2.Block(Grizzly Bears > Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Elvish Mystic.Power = 3
+Bot1.Battlefield.Elvish Mystic.Toughness = 3
+Bot1.Graveyard.Count = 7
