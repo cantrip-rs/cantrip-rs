@@ -1,0 +1,12 @@
+{
+  "name": "Tegwyll, Duke of Splendor",
+  "manaCost": "{1}{U}{B}",
+  "type": "Legendary Creature — Faerie Noble",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying, deathtouch\nOther Faeries you control get +1/+1.\nWhenever another Faerie you control dies, you draw a card and you lose 1 life.",
+  "keywords": [
+    "Flying",
+    "Deathtouch"
+  ]
+}

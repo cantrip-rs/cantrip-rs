@@ -1,0 +1,60 @@
+# Tegwyll, Duke of Splendor: "Other Faeries you control get +1/+1. Whenever another Faerie you control dies, you draw a
+# card and you lose 1 life." Wrath of God kills Tegwyll with Bot1's two Faeries and Bot2's one (ruling 2023-09-01: it
+# triggers for each other Faerie of yours that dies with it): Bot1 draws 2 and loses 2, and Bot2's Faerie counts for nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Tegwyll, Duke of Splendor
+Scryb Sprites
+Zephyr Sprite
+Wrath of God
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Moon Sprite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Tegwyll, Duke of Splendor.Cast
+Bot1.Hand.Zephyr Sprite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Scryb Sprites.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Moon Sprite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Scryb Sprites.Power = 2
+? Bot1.Battlefield.Scryb Sprites.Toughness = 2
+? Bot2.Battlefield.Moon Sprite.Power = 1
+? Bot1.Battlefield.Tegwyll, Duke of Splendor.Power = 2
+? Bot1.Battlefield.Tegwyll, Duke of Splendor.Keywords = Deathtouch; Flying
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 2
