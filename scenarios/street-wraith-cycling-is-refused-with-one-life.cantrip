@@ -1,0 +1,46 @@
+# "Cycling-Pay 2 life": a player can't pay more life than they have (CR 119.4). Lightning Bolt takes Bot1 to 17 and eight
+# Street Wraiths to 1, where the ninth can't be cycled.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Street Wraith x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Street Wraith.Activate(Ability: Cycling; Cost: short)
+
+[Expect]
+Bot1.Life = 1
+Bot1.Hand.Count = 5
