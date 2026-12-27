@@ -1,0 +1,60 @@
+# Goblin Bombardment. Sacrificed Memnite is Bot1's own, and Crimson Kobolds dies under Bot2's control: nothing returns
+# and nothing is drawn. Ornithopter, taken at the beginning of combat, is controlled by Bot1 and owned by Bot2: it
+# returns under Bot2's control and Bot1 draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Edea, Possessed Sorceress
+Mox Ruby
+Memnite
+Goblin Bombardment
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Crimson Kobolds
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Edea, Possessed Sorceress.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Crimson Kobolds.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Bombardment.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2.Battlefield.Crimson Kobolds; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 1
+? Bot1.Graveyard = Memnite; Black Lotus
+? Bot2.Graveyard = Crimson Kobolds
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Hand.Count = 2
+Bot2.Life = 19

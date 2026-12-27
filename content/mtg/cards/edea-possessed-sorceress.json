@@ -1,0 +1,8 @@
+{
+  "name": "Edea, Possessed Sorceress",
+  "manaCost": "{2}{U}{B}{R}",
+  "type": "Legendary Creature — Human Warlock",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Ward {2}\nAt the beginning of combat on your turn, gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.\nWhenever a creature you control but don't own dies, return it to the battlefield under its owner's control and you draw a card."
+}
