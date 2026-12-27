@@ -1,0 +1,66 @@
+# Sacred Fire is refused on turn 1 with three mana, none of it red or white. On turn 3 Mox Ruby and Mox Pearl pay {R}{W}
+# exactly; Bot2 takes 2 and Bot1 gains 2. On turn 5 the flashback {4}{R}{W} is paid exactly by six sources (Mox Jet, Mox
+# Sapphire, Mox Ruby, Mox Pearl and two Islands), Bot2 takes 2 more, and Sacred Fire is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Sacred Fire
+Island
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Sacred Fire.Cast(Bot2; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sacred Fire.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 18
+? Bot1.Life = 22
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Sacred Fire.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Life = 16
+? Bot1.Life = 24
+[T5 Bot1.Main2]
+! Bot1.Exile.Sacred Fire.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Sacred Fire
+Bot2.Life = 16
+Bot1.Life = 24
