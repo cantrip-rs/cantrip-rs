@@ -22,7 +22,7 @@ fn another_counter_of_a_chosen_kind(g: &mut dyn Game, item: &StackItem) -> Resul
 
 pub static CARD: CardDef = CardDef {
     delayed: &[
-        ability(loyalty(0), |g, item| g.proliferate(item.controller, item.object), "0: Proliferate."),
+        ability(loyalty(0), effects::proliferate, "0: Proliferate."),
         ability(loyalty(-12), effects::take_an_extra_turn, "\u{2212}12: Take an extra turn after this one."),
     ],
     statics: &[static_ability(

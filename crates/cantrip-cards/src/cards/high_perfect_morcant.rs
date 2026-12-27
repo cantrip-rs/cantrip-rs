@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::this_or_another_of_subtype_you_control_enters;
-use cantrip_mechanics::{blight, lands, untapped_subtype_you_control};
+use cantrip_mechanics::{blight, effects, lands, untapped_subtype_you_control};
 use cantrip_oracle as oracle;
 
 /// "Each opponent blights 1" (CR 701.68a): each opponent, in turn order, puts a -1/-1 counter on a creature they control
@@ -13,10 +13,6 @@ fn each_opponent_blights(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     Ok(())
 }
 
-fn proliferate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.proliferate(item.controller, item.object)
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -26,7 +22,7 @@ pub static CARD: CardDef = CardDef {
         ),
         ability(
             tap_untapped(3, untapped_subtype_you_control::<{ lands::sub(Subtype::Elf) }>),
-            proliferate,
+            effects::proliferate,
             "Tap three untapped Elves you control: Proliferate. Activate only as a sorcery.",
         )
         .sorcery_speed(),

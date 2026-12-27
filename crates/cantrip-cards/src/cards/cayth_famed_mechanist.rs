@@ -1,13 +1,8 @@
 use cantrip_api::*;
-use cantrip_mechanics::{fabricate, populate, statics, tokens};
+use cantrip_mechanics::{effects, fabricate, populate, statics, tokens};
 use cantrip_oracle as oracle;
 
-/// "Proliferate." (CR 701.34a): the ability's controller chooses any number of permanents and players with a counter.
-fn proliferate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    g.proliferate(item.controller, item.object)
-}
-
-static MODAL: ModalDef = modes(&[mode(populate::populate, "Populate."), mode(proliferate, "Proliferate.")]);
+static MODAL: ModalDef = modes(&[mode(populate::populate, "Populate."), mode(effects::proliferate, "Proliferate.")]);
 
 pub static EXTRA: &[&CardDef] = &[&tokens::SERVO];
 
