@@ -1,0 +1,6 @@
+{
+  "name": "Merchant Scroll",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle."
+}

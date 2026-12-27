@@ -1,0 +1,44 @@
+# Merchant Scroll: "Search your library for a blue instant card, reveal that card, put it into your hand, then shuffle."
+# Lightning Bolt is refused: it is an instant, but it is red. Ponder is refused: it is blue, but a sorcery. Ancestral Recall
+# is a blue instant card, so it is found. The search is for one card: Ancestral Recall and a second one together are refused.
+# It is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Merchant Scroll
+Island
+Island
+Island
+Island
+Lightning Bolt
+Ponder
+Ancestral Recall
+Ancestral Recall
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Merchant Scroll.Cast
+? Bot1.Mana =
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Ponder)
+! Bot1.Search(Ancestral Recall; Ancestral Recall)
+Bot1.Search(Ancestral Recall)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Ancestral Recall
+Bot1.Battlefield = Mox Sapphire; Mox Ruby
+Bot1.Graveyard = Merchant Scroll
+Bot1.Revealed = Ancestral Recall
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
