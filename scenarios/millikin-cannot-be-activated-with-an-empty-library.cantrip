@@ -1,0 +1,39 @@
+# A cost of milling a card can't be paid with no card to mill (CR 701.17b, 118.3): the first Millikin mills the last card on turn 3,
+# and the second is then not activatable.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Millikin
+Millikin
+Island
+Island
+Island
+Island
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Millikin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Millikin.Cast
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 1
+Bot1.Battlefield.Millikin.Activate
+? Bot1.Library.Count = 0
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Millikin.Activate(Cost: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Plains; Black Lotus

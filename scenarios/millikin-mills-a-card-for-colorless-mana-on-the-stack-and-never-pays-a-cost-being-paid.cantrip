@@ -1,0 +1,43 @@
+# Millikin's ability moves a card out of a library, so it is not a mana ability (CR 605.1a, the 2026 ruling): with only Millikin
+# untapped Sol Ring can't be cast, the ability waits on the stack before it adds {C}, and the {C} then casts Sol Ring.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Millikin
+Sol Ring
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Millikin.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+Bot1.Battlefield.Millikin.Activate
+? Stack.Count = 1
+? Bot1.Mana =
+? Bot1.Graveyard = Island
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {C}
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Tapped = false
+Bot1.Battlefield.Millikin.Tapped = true
+Bot1.Graveyard = Island
