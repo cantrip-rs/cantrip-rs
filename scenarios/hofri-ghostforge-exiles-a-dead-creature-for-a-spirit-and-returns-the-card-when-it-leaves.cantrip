@@ -1,0 +1,67 @@
+# Hofri, no Spirit, is 4/5. Grizzly Bears die: the card is exiled and a copy of it that is also a Spirit enters, 3/3 with trample and
+# haste. The token dies: Hofri doesn't trigger for a token, and the exiled card returns to the graveyard. Bot2's Memnite dying makes
+# nothing trigger.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 11; maximum 16
+
+[Bot1 Deck]
+Black Lotus x5
+Mox Ruby
+Hofri Ghostforge
+Grizzly Bears
+Shock
+Lightning Bolt
+Shock
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hofri Ghostforge.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hofri Ghostforge.Power = 4
+? Exile = Grizzly Bears
+? Bot1.Battlefield.Grizzly Bears.Token = true
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Spirit
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste; Trample
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Exile =
+? Bot1.Graveyard.Grizzly Bears.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Hofri Ghostforge; Mox Ruby
