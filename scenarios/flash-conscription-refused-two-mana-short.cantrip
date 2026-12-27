@@ -1,0 +1,41 @@
+# Flash Conscription costs {5}{R} (CR 601.2h, 601.2f): on turn 7 Bot1 has four lands, two short, so the spell is refused and stays in
+# hand even though Bot2's Llanowar Elves is a legal target. Nothing is untapped or taken.
+
+[Bot1 Deck]
+Plains
+Mountain x5
+Flash Conscription
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Flash Conscription.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Plains; Mountain; Mountain; Mountain
+Bot1.Hand = Mountain; Mountain; Flash Conscription; Island; Island; Island
+Bot2.Battlefield = Llanowar Elves; Forest; Forest; Forest
+Bot2.Life = 20
+Bot1.Life = 20
