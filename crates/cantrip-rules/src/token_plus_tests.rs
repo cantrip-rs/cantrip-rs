@@ -102,10 +102,30 @@ static DOUBLER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn choosable(q: &dyn Query, me: &Asker) -> Vec<ObjectId> {
+    q.state().battlefield().iter().copied().filter(|&id| id != me.source && q.chars(id).is(CardType::Creature)).collect()
+}
+
+fn copies_of_the_chosen(q: &dyn Query, _: &Asker, object: ObjectId, t: &mut TokenCreation) {
+    let values = q.copiable_values(object);
+    t.token = values.card;
+    t.copy = Some(values);
+}
+
+const INSTEAD: Question = Question::new("CreateCopies", "create copies instead?", "The tokens are copies of a creature you choose", "Create copies", "Create the tokens");
+
+static CHOOSER: CardDef = CardDef {
+    name: "Copies of a chosen creature probe",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[chosen_tokens(|q, me, p| yours(q, me, p) && !choosable(q, me).is_empty(), ReplacementChosen { among: choosable, apply: copies_of_the_chosen }, "copies of a creature")
+        .optional(&INSTEAD)],
+    ..CardDef::BLANK
+};
+
 /// A game with `cards` on the battlefield under the first player, in order, and `answers` to its questions.
 fn game(cards: &[&'static CardDef], answers: Vec<Answer>) -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&CLUE, &FOOD, &TREASURE, &FOOD_CLUE, &SQUIRREL, &EACH, &PLUS_ONE, &PLUS_TWO, &THAT_MANY, &DOUBLER])));
+        Box::leak(Box::new(CardTable::new([&CLUE, &FOOD, &TREASURE, &FOOD_CLUE, &SQUIRREL, &EACH, &PLUS_ONE, &PLUS_TWO, &THAT_MANY, &DOUBLER, &CHOOSER])));
     let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     while !g.state.agenda.is_empty() {
         g.state.frame_remove(0);
@@ -257,4 +277,31 @@ fn each_token_copy_is_told_with_the_one_it_was_created_for() {
         assert_eq!(told, expected);
         assert!(made.iter().all(|&(token, _)| g.state.battlefield().contains(&token)));
     }
+}
+
+/// "Choose a creature and create that many tokens that are copies of it" (`ReplacementDef::chosen`): one choice for the event,
+/// whatever kinds of token it was of, and the count stays.
+#[test]
+fn the_object_chosen_is_chosen_once_for_every_group() {
+    let mut g = game(&[&CHOOSER, &SQUIRREL, &SQUIRREL], vec![]);
+    let second = g.state.battlefield()[2];
+    let at = g.state.agenda.len() - 1;
+    g.state.update_frame(at, |f| f.answers = vec![(None, Answer::Yes), (None, Answer::Targets(vec![Target::Object(second)].into()))]);
+    let (made, stands) = create(&mut g, &[(&CLUE, YOU), (&FOOD, YOU), (&FOOD, YOU)]).expect("replaced");
+    assert_eq!(counts(&g, &made, &[&SQUIRREL, &CLUE, &FOOD]), [3, 0, 0]);
+    assert_eq!(stands.iter().flatten().count(), 3);
+}
+
+/// With one object there is nothing to choose; declined, the tokens are the ones asked for; with none it does not apply and
+/// asks nothing.
+#[test]
+fn one_object_is_not_asked_about_and_none_leaves_the_event() {
+    let mut g = game(&[&CHOOSER, &SQUIRREL], vec![Answer::Yes]);
+    let (made, _) = create(&mut g, &[(&CLUE, YOU); 2]).expect("replaced");
+    assert_eq!(counts(&g, &made, &[&SQUIRREL, &CLUE]), [2, 0]);
+    let mut g = game(&[&CHOOSER, &SQUIRREL], vec![Answer::No]);
+    let made = create(&mut g, &[(&CLUE, YOU); 2]);
+    assert!(made.is_none_or(|(made, _)| counts(&g, &made, &[&SQUIRREL, &CLUE]) == [0, 2]));
+    let mut g = game(&[&CHOOSER], vec![]);
+    assert!(create(&mut g, &[(&CLUE, YOU)]).is_none());
 }
