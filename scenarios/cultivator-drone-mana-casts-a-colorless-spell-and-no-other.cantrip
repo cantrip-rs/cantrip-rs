@@ -1,0 +1,41 @@
+# Cultivator Drone costs {2}{U}: refused with {R}{R}{R}, and {R} is left over. Its {C} with {G} casts Basking
+# Broodscale, a colorless spell of devoid, and is refused for the green Grizzly Bears of the same cost (CR 106.6,
+# 105.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Cultivator Drone
+Basking Broodscale
+Grizzly Bears
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Cultivator Drone.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cultivator Drone.Cast
+? Bot1.Mana = {R}
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Cultivator Drone.Activate
+? Bot1.Battlefield.Cultivator Drone.Tapped = true
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Basking Broodscale.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Basking Broodscale; Cultivator Drone; Mox Emerald; Mox Sapphire
+Bot1.Battlefield.Cultivator Drone.Colors = (absent)

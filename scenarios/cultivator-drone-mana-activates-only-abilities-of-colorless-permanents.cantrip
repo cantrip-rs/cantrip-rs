@@ -1,0 +1,56 @@
+# The {C} with {G} pays Basking Broodscale's {1}{G}; with nothing else it is refused for the {1} of Circle of
+# Protection: Red, a white permanent (CR 106.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Cultivator Drone
+Basking Broodscale
+Circle of Protection: Red
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cultivator Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Circle of Protection: Red.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Cultivator Drone.Activate
+Bot1.Hand.Basking Broodscale.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Cultivator Drone.Activate
+! Bot1.Battlefield.Circle of Protection: Red.Activate(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Cultivator Drone.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Basking Broodscale.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Basking Broodscale.Counters.PlusOnePlusOne = 1
