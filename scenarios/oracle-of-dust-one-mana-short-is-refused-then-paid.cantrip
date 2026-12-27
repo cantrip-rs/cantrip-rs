@@ -1,0 +1,62 @@
+# Oracle of Dust's {2} is one mana short on turn 5 when the only mana is one Island's {U} in the pool (Mana: short), with Bot2's Adrenaline
+# Jockey in exile as the cost's card (CR 602.2b). On turn 7 the two untapped lands pay {2} exactly, the Jockey goes to Bot2's graveyard,
+# and the pool is empty afterwards.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Transgress the Mind
+Oracle of Dust
+Swamp
+Island
+Island
+Lightning Bolt
+Island x10
+Swamp x10
+
+[Bot2 Deck]
+Adrenaline Jockey
+Island x6
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Transgress the Mind.Cast(Bot2)
+Bot1.Choose(Adrenaline Jockey)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Oracle of Dust.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Oracle of Dust.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Oracle of Dust.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+? Turn = 7
+? Exile.Count = 0
+? Bot2.Graveyard = Adrenaline Jockey; Island
+? Bot1.Mana =
