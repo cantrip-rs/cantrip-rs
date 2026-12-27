@@ -1,0 +1,44 @@
+# Weatherlight flies in and, dealing combat damage to Bot2, looks at five cards: only the historic ones - the artifact Mox
+# Jet here, not the Islands (CR 700.6) - may be taken. It is revealed and the other four go to the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Weatherlight
+Memnite x3
+Island
+Island
+Island
+Mox Jet
+Island x10
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Weatherlight.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Weatherlight.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Weatherlight > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Island | Island; Island; Island; Mox Jet)
+Bot1.Arrange(Mox Jet | Island; Island; Island; Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Weatherlight.Keywords = Flying
+Bot1.Hand = Island; Island; Mox Jet
+Bot1.Library.Count = 11
