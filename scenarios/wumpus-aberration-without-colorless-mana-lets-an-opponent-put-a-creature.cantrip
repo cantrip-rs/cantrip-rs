@@ -1,0 +1,42 @@
+# Wumpus Aberration costs {3}{G}: refused with {W}{W}{W}{W}, and {W} is left over. No {C} was spent, so its target,
+# Bot2, may put a creature card from its hand, not a land, onto the battlefield (CR 603.4, 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Wumpus Aberration
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Wumpus Aberration.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wumpus Aberration.Cast
+? Bot1.Mana = {W}
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Forest)
+Bot2.Choose(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears
+Bot1.Battlefield.Wumpus Aberration.Power = 6
+Bot1.Battlefield.Wumpus Aberration.Keywords = Trample
+Bot1.Battlefield.Wumpus Aberration.Colors = (absent)
