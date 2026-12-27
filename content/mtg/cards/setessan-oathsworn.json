@@ -1,0 +1,8 @@
+{
+  "name": "Setessan Oathsworn",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Satyr Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, put two +1/+1 counters on this creature."
+}
