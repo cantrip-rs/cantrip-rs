@@ -1,0 +1,57 @@
+# Hordewing Skaab and first strike (the 2021-09-24 ruling): a Walking Corpse with first strike hits Bot2 in the first combat
+# damage step, and "may draw" is declined, so nothing is drawn or discarded. A changeling Automaton hits Bot3 in the second
+# step, where only that one opponent counts - draw one, not two, and discard one. Elite Vanguard is no Zombie and Bot2,
+# whom it hits in the second step, counts for nothing. Seize the Initiative gives the first strike.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Hordewing Skaab
+Walking Corpse
+Universal Automaton
+Elite Vanguard
+Mox Pearl
+Seize the Initiative
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hordewing Skaab.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Walking Corpse > Bot2; Universal Automaton > Bot3; Elite Vanguard > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Seize the Initiative.Cast(Walking Corpse)
+[T4 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Decline
+? Bot1.Graveyard.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot3.Life = 19
+Bot1.Graveyard.Count = 5

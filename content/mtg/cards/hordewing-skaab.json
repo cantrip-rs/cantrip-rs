@@ -1,0 +1,11 @@
+{
+  "name": "Hordewing Skaab",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nOther Zombies you control have flying.\nWhenever one or more Zombies you control deal combat damage to one or more of your opponents, you may draw cards equal to the number of opponents dealt damage this way. If you do, discard that many cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,68 @@
+# Hordewing Skaab in a three-player game: "Other Zombies you control have flying", and Zombies dealing combat damage to two
+# opponents at once are one trigger: draw two, then discard two (CR 603.2c, 510.2). Teferi's Ageless Insight makes the two draws
+# four, and still two are discarded (the 2021-09-24 ruling). The Skaab and a Walking Corpse hit Bot2,
+# a changeling Universal Automaton hits Bot3. Bot2's Walking Corpse has no flying.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Hordewing Skaab
+Walking Corpse
+Universal Automaton
+Teferi's Ageless Insight
+Black Lotus
+Mox Sapphire
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Jet
+Walking Corpse
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hordewing Skaab.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Walking Corpse.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Teferi's Ageless Insight.Cast
+[T4 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 0
+? Bot1.Battlefield.Walking Corpse.Keywords = Flying
+? Bot1.Battlefield.Universal Automaton.Keywords = Changeling; Flying
+? Bot2.Battlefield.Walking Corpse.Keywords = (absent)
+Bot1.Attack(Walking Corpse > Bot2; Universal Automaton > Bot3; Hordewing Skaab > Bot2)
+[T4 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Choose(Island; Island)
+[T4 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 15
+Bot3.Life = 19
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 6
