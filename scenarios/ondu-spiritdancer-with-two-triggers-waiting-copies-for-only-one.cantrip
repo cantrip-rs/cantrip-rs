@@ -1,0 +1,76 @@
+# With Opalescence on the battlefield Honor of the Pure and Bad Moon are creatures, and Eerie Interlude returns both at the end step: two
+# triggers. Bot1 accepts the first; the second then does nothing and asks nothing (the ruling).
+
+[Variant]
+Bot1: hand 21; maximum 40
+
+[Bot1 Deck]
+Gleemox x16
+Ondu Spiritdancer
+Honor of the Pure
+Bad Moon
+Opalescence
+Eerie Interlude
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Honor of the Pure.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Bad Moon.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Hand.Opalescence.Cast
+Bot1.Battlefield.Gleemox#9.Activate(Color: White)
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Battlefield.Gleemox#13.Activate(Color: White)
+Bot1.Hand.Ondu Spiritdancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#14.Activate(Color: White)
+Bot1.Battlefield.Gleemox#15.Activate(Color: White)
+Bot1.Battlefield.Gleemox#16.Activate(Color: White)
+Bot1.Hand.Eerie Interlude.Cast
+Bot1.Target(Honor of the Pure; Bad Moon)
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 2
+[T1 Bot1.End]
+Bot1.Triggers(Ondu Spiritdancer; Ondu Spiritdancer)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 21
