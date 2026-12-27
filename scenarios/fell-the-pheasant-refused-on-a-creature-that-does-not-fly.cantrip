@@ -1,0 +1,40 @@
+# Fell the Pheasant ({1}{G}) targets "target creature with flying", so it cannot target Bot1's Grizzly Bears (no flying). The cast is
+# refused: the Bears survive and no Food is made.
+
+[Bot1 Deck]
+Fell the Pheasant
+Grizzly Bears
+Mox Emerald
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Fell the Pheasant.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Grizzly Bears; Mox Emerald; Plains
