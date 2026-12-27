@@ -1,0 +1,78 @@
+# With Scepter of Empires alone beside it Throne of Empires makes one Soldier; with Crown of Empires too it makes five. Then
+# Bot2 makes the Crown a creature with Ensoul Artifact and a colorless land, no longer an artifact, with Imprisoned in the
+# Moon: a named card that stops being an artifact isn't considered (the ruling), and the Throne makes one again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Throne of Empires
+Scepter of Empires
+Crown of Empires
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Ensoul Artifact
+Imprisoned in the Moon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Throne of Empires.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scepter of Empires.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Throne of Empires.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Soldier Token.Power = 1
+? Bot1.Battlefield.Soldier Token#2 = (absent)
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crown of Empires.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Throne of Empires.Activate
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+? Bot1.Battlefield.Soldier Token#6.Power = 1
+? Bot1.Battlefield.Soldier Token#7 = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ensoul Artifact.Cast(Bot1.Battlefield.Crown of Empires)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Imprisoned in the Moon.Cast(Bot1.Battlefield.Crown of Empires)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Crown of Empires.Types = Land
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Throne of Empires.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Soldier Token#7.Power = 1
+Bot1.Battlefield.Soldier Token#8 = (absent)

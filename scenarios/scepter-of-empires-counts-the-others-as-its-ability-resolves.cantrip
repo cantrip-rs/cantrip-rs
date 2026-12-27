@@ -1,0 +1,45 @@
+# Whether Bot1 controls the other two artifacts is determined when the ability resolves (the ruling): Bot2 destroys Crown of
+# Empires with Shatter in response, so Scepter of Empires deals 1 damage and not 3.
+
+[Bot1 Deck]
+Black Lotus x3
+Scepter of Empires
+Crown of Empires
+Throne of Empires
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scepter of Empires.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crown of Empires.Cast
+Bot1.Hand.Throne of Empires.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Scepter of Empires.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Crown of Empires)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 19

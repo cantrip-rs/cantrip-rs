@@ -1,0 +1,55 @@
+# Whether Bot1 controls the other two artifacts is determined when the ability resolves (the ruling): Bot2 destroys Throne of
+# Empires with Shatter in response, so Memnite is tapped and stays Bot2's.
+
+[Bot1 Deck]
+Black Lotus x3
+Scepter of Empires
+Crown of Empires
+Throne of Empires
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Shatter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scepter of Empires.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crown of Empires.Cast
+Bot1.Hand.Throne of Empires.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Crown of Empires.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Throne of Empires)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Graveyard = Throne of Empires; Black Lotus; Black Lotus; Black Lotus
+Bot2.Battlefield.Memnite.Tapped = true
