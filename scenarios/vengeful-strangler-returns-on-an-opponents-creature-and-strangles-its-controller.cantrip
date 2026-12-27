@@ -1,0 +1,85 @@
+# Vengeful Strangler can't block. When it dies, its ability targets a creature or planeswalker an opponent controls,
+# not one of Bot1's, and it returns as Strangling Grasp attached to it. At Bot1's upkeep that permanent's
+# controller, Bot3, sacrifices a nonland permanent of their choice, not a land, then loses 1 life; Bot2 does
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Vengeful Strangler
+Memnite
+Mox Jet
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Forest
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vengeful Strangler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {B}
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Hand.Forest.Play
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Vengeful Strangler > Memnite)
+Bot1.Block()
+[T5 Bot2.Main2]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vengeful Strangler)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot3.Battlefield.Mox Pearl)
+Bot1.Target(Bot3.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Strangling Grasp.AttachedTo = Memnite
+? Bot1.Battlefield.Strangling Grasp.Transformed = true
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.Choose(Forest)
+Bot3.Choose(Mox Pearl)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot3.Life = 19
+Bot2.Life = 20
+Bot3.Graveyard.Count = 1
+Bot3.Battlefield = Memnite; Ornithopter; Forest
+Bot1.Life = 19
