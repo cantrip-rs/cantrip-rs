@@ -1,0 +1,38 @@
+# Inspired Idea, cast for its mana cost {2}{U}: "Draw three cards. [Your maximum hand size is reduced by three for the
+# rest of the game.]" On turn 1 Bot1 has six cards after it and discards down to four at cleanup (CR 402.2, 514.1).
+# Bot2's maximum is still seven: at eight cards it discards one on turn 2. On turn 3 Bot1 draws a fifth card and
+# discards again.
+
+[Bot1 Deck]
+Gleemox x3
+Inspired Idea
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Inspired Idea.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 6
+[T1 Bot1.Cleanup]
+Bot1.Discard(Island; Island)
+? Bot1.Hand.Count = 4
+[T2 Bot2.Cleanup]
+Bot2.Discard(Island)
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 4

@@ -1,0 +1,6 @@
+{
+  "name": "Inspired Idea",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Cleave {3}{U}{U} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)\nDraw three cards. [Your maximum hand size is reduced by three for the rest of the game.]"
+}

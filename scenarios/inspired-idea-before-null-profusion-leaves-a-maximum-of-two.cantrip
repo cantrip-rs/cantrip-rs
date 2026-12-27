@@ -1,0 +1,40 @@
+# Effects on the maximum hand size apply in timestamp order (CR 613.11; Inspired Idea's ruling): Null Profusion, "Your
+# maximum hand size is two", enters on turn 3 after Inspired Idea resolved on turn 1, so the maximum is two and not
+# less.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x3
+Inspired Idea
+Null Profusion
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Inspired Idea.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Null Profusion.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Hand.Count = 2
