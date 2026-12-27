@@ -1,0 +1,32 @@
+# Flashback {4}{U}: six red mana is enough in number but has no blue, so the card can't be cast from the graveyard.
+[Variant]
+Bot1: hand 5; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Scour All Possibilities
+Swamp
+Forest
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scour All Possibilities.Cast
+Bot1.Arrange(Forest | Swamp)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Graveyard.Scour All Possibilities.Cast(Ability: Flashback; Mana: short)
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Black Lotus; Scour All Possibilities

@@ -1,0 +1,38 @@
+# Flashback {4}{U}: with {U}{R}{R}{R}, four mana, the card can't be cast from the graveyard; a fifth mana from Mox Pearl pays it exactly. The spell
+# scries 2 and draws again, and is exiled as it leaves the stack (CR 702.34a).
+[Variant]
+Bot1: hand 4; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Scour All Possibilities
+Swamp
+Forest
+Mountain
+Plains
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Scour All Possibilities.Cast
+Bot1.Arrange(Forest | Swamp)
+? Bot1.Hand = Black Lotus; Mox Pearl; Forest
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Graveyard.Scour All Possibilities.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Scour All Possibilities.Cast(Ability: Flashback)
+Bot1.Arrange(Plains | Mountain)
+
+[Expect]
+Bot1.Mana =
+Bot1.Hand = Forest; Plains
+Exile = Scour All Possibilities
+Bot1.Graveyard = Black Lotus; Black Lotus

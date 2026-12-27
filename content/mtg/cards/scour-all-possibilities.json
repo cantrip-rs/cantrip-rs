@@ -1,0 +1,6 @@
+{
+  "name": "Scour All Possibilities",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Scry 2, then draw a card.\nFlashback {4}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
