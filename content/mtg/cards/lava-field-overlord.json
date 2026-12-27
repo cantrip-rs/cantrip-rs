@@ -1,0 +1,12 @@
+{
+  "name": "Lava-Field Overlord",
+  "manaCost": "{7}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Assist (Another player can pay up to {7} of this spell's cost.)\nFlying\nWhen this creature enters, it deals 4 damage to target creature an opponent controls.",
+  "keywords": [
+    "Flying"
+  ],
+  "assist": true
+}
