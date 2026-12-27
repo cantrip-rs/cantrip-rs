@@ -1,0 +1,11 @@
+{
+  "name": "Gilded Assault Cart",
+  "manaCost": "{1}{R}{R}",
+  "type": "Artifact — Vehicle",
+  "power": 5,
+  "toughness": 1,
+  "oracleText": "Trample\nCrew 2 (Tap any number of creatures you control with total power 2 or more: This Vehicle becomes an artifact creature until end of turn.)\nSacrifice two Treasures: Return this card from your graveyard to your hand.",
+  "keywords": [
+    "Trample"
+  ]
+}
