@@ -1,0 +1,49 @@
+# Flameshadow Conjuring: for Grizzly Bears {R} is paid. The token doesn't make it trigger again, has haste and attacks at once, and is
+# exiled at the next end step. For Memnite Bot1 declines; Bot2's Memnite makes nothing trigger.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Flameshadow Conjuring
+Grizzly Bears
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flameshadow Conjuring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.PayCost
+Bot1.Hand.Memnite.Cast
+? Bot1.Mana =
+? Stack.Count = 1
+? Bot1.Battlefield.Grizzly Bears#1.Keywords = (absent)
+? Bot1.Battlefield.Grizzly Bears#2.Keywords = Haste
+Bot1.Decline
+[T1 Bot1.Attackers]
+! Bot1.Attack(Grizzly Bears#1 > Bot2)
+Bot1.Attack(Grizzly Bears#2 > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.ManaValue = 2
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Flameshadow Conjuring; Grizzly Bears; Memnite; Mox Emerald

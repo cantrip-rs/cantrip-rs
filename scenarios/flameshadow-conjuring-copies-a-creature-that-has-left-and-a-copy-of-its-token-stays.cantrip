@@ -1,0 +1,46 @@
+# Bot1 exiles Grizzly Bears in response and pays {R}: the token is a copy of it as it last was (CR 608.2h). Cackling Counterpart copies
+# the token: haste and the exile are no part of what is copied, so that copy has no haste and stays (the card's ruling).
+
+[Variant]
+Bot1: hand 9; maximum 14
+
+[Bot1 Deck]
+Black Lotus x5
+Flameshadow Conjuring
+Grizzly Bears
+Swords to Plowshares
+Cackling Counterpart
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Flameshadow Conjuring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Grizzly Bears.Cast(Spend: G)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swords to Plowshares.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Grizzly Bears.Token = true
+Bot1.Hand.Cackling Counterpart.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#1.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears#2.Keywords = (absent)
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Flameshadow Conjuring; Grizzly Bears
