@@ -1,0 +1,70 @@
+# Flash of Defiance is cast from hand on turn 3 (only the colourless Ornithopter blocks; Bot2 stays at 20). On turn 5 the flashback
+# {1}{R}, pay 3 life is paid exactly by Mox Ruby and an Island, so Bot1 goes from 20 to 17. The same attack again: Llanowar Elves and
+# Soldier of the Pantheon are refused, and Ornithopter blocks. Flash of Defiance is then exiled.
+
+[Bot1 Deck]
+Mox Ruby
+Memnite
+Flash of Defiance
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Llanowar Elves
+Soldier of the Pantheon
+Ornithopter
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Soldier of the Pantheon.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Flash of Defiance.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+! Bot2.Block(Soldier of the Pantheon > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Flash of Defiance.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 17
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Llanowar Elves > Memnite)
+! Bot2.Block(Soldier of the Pantheon > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Exile = Flash of Defiance
+Bot1.Life = 17
+Bot2.Life = 20

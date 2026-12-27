@@ -1,0 +1,6 @@
+{
+  "name": "Flash of Defiance",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Green creatures and white creatures can't block this turn.\nFlashback—{1}{R}, Pay 3 life. (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
