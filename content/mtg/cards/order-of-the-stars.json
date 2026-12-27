@@ -1,0 +1,11 @@
+{
+  "name": "Order of the Stars",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Defender (This creature can't attack.)\nAs this creature enters, choose a color.\nThis creature has protection from the chosen color.",
+  "keywords": [
+    "Defender"
+  ]
+}
