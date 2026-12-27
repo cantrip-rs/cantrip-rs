@@ -1,0 +1,6 @@
+{
+  "name": "Zenith Flare",
+  "manaCost": "{2}{R}{W}",
+  "type": "Instant",
+  "oracleText": "Zenith Flare deals X damage to any target and you gain X life, where X is the number of cards with a cycling ability in your graveyard."
+}

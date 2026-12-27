@@ -1,0 +1,43 @@
+# Zenith Flare counts the cards with cycling in your graveyard only. Each player cycles a Street Wraith for 2 life, so each graveyard
+# holds one such card and both players are at 18. X is 1: Bot2 goes to 17 and Bot1 to 19.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Zenith Flare
+Street Wraith
+Plains x14
+
+[Bot2 Deck]
+Street Wraith
+Plains x20
+
+[Actions]
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Bot2.Life = 18
+? Bot2.Graveyard = Street Wraith
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zenith Flare.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Life = 17
