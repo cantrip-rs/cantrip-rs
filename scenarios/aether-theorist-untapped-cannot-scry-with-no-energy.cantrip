@@ -1,0 +1,41 @@
+# Aether Theorist: "{T}, Pay {E}: Scry 1" (CR 602.2, 118.3). Three activations on turns 3, 5 and 7 spend the three counters of the enters
+# trigger. On turn 9 the Theorist is untapped and no longer summoning sick, but there is no counter to pay: refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Aether Theorist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Aether Theorist.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Aether Theorist.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T5 Bot1.Main1]
+Bot1.Battlefield.Aether Theorist.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T7 Bot1.Main1]
+Bot1.Battlefield.Aether Theorist.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Aether Theorist.Tapped = false
+! Bot1.Battlefield.Aether Theorist.Activate(Ability: #2; Cost: short)
+
+[Expect]
+Turn = 9
+Bot1.Energy = 0
+Bot1.Battlefield.Aether Theorist.Tapped = false
