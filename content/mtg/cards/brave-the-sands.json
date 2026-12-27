@@ -1,0 +1,6 @@
+{
+  "name": "Brave the Sands",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Creatures you control have vigilance.\nEach creature you control can block an additional creature each combat."
+}
