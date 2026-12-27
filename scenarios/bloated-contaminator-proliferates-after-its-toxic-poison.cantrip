@@ -1,0 +1,32 @@
+# Bloated Contaminator tramples over a chump blocker: 1 damage is lethal on Memnite, 3 reaches Bot2 with one poison counter
+# from toxic 1 (CR 702.164c), and the combat damage trigger proliferates that counter to two (CR 701.34a).
+
+[Bot1 Deck]
+Black Lotus
+Bloated Contaminator
+Swamp x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bloated Contaminator.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Bloated Contaminator > Bot2)
+Bot2.Block(Memnite > Bloated Contaminator)
+Bot1.AssignDamage(Bloated Contaminator > Memnite: 1; Bloated Contaminator > Bot2: 3)
+Bot1.Target(Bot2)
+
+[Expect]
+Bot2.Life = 17
+Bot2.Poison = 2
+Bot1.Battlefield.Bloated Contaminator.Power = 4
+Bot1.Battlefield.Bloated Contaminator.Toughness = 4

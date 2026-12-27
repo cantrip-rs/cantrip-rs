@@ -1,0 +1,12 @@
+{
+  "name": "Bloated Contaminator",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Phyrexian Beast",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhenever this creature deals combat damage to a player, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "keywords": [
+    "Trample",
+    "Toxic 1"
+  ]
+}
