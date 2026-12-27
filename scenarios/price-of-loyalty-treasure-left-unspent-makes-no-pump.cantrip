@@ -1,0 +1,49 @@
+# Price of Loyalty: Bot1 activates its Treasure and three Mountains, so four red mana is in the pool. The spell is paid with the three
+# Mountains' mana only (Spend: NonTreasure), and the Treasure's {R} is left in the pool. None of that mana was spent to cast the spell
+# (CR 601.2h, 106.3), so no mana from a Treasure was spent and Bot2's Llanowar Elves stays a 1/1 under Bot1's control, as in
+# the "mountains only" scenario. Ancestors' Aid on turn 3 makes the Treasure (its +2/+0 on Bot2's Elves ends that turn).
+
+[Bot1 Deck]
+Mountain x3
+Ancestors' Aid
+Price of Loyalty
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Treasure Token.Activate(Color: R)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Price of Loyalty.Cast(Bot2.Battlefield.Llanowar Elves; Spend: R NonTreasure, R NonTreasure, R NonTreasure)
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Attack(Llanowar Elves > Bot2)
+[T5 Bot1.CombatDamage]
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Price of Loyalty; Ancestors' Aid
+Bot1.Battlefield = Mountain; Mountain; Mountain
+Bot2.Battlefield = Llanowar Elves; Forest
+Bot2.Life = 19
+Bot1.Life = 20

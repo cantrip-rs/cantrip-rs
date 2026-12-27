@@ -1,0 +1,6 @@
+{
+  "name": "Price of Loyalty",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn. If mana from a Treasure was spent to cast this spell, that creature gets +2/+0 until end of turn."
+}

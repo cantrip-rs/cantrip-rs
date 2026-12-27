@@ -1,0 +1,49 @@
+# Price of Loyalty, paid with a Treasure: "that creature gets +2/+0" is said of the creature, whatever has become of it as a target.
+# (Ancestors' Aid, which makes the Treasure, gives Memnite +2/+0 too.) Bot1's Akroma's Memorial gives its creatures protection from
+# black and from red, so the moment Memnite is Bot1's it could no longer be the target of this red spell (CR 702.16b). Targets are
+# judged once, as the spell starts to resolve (CR 608.2b), so all of it is done.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Emerald
+Sol Ring
+Akroma's Memorial
+Price of Loyalty
+Ancestors' Aid
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Akroma's Memorial.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Ancestors' Aid.Cast(Bot2.Battlefield.Memnite; Spend: R, C)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Color: R)
+Bot1.Hand.Price of Loyalty.Cast(Bot2.Battlefield.Memnite; Spend: R Treasure, G, C)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 5
