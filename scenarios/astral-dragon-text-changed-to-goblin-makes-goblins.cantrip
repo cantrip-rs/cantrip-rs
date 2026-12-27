@@ -1,0 +1,32 @@
+# Artificial Evolution changes Astral Dragon's text, Dragon to Goblin, while it is a spell (CR 612.2, 400.7a): the tokens are Goblins.
+
+[Variant]
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus x3
+Astral Dragon
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Astral Dragon.Cast
+Bot1.Hand.Artificial Evolution.Cast(Astral Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Mox Sapphire#2.Subtypes = Goblin
+? Bot1.Battlefield.Mox Sapphire#3.Subtypes = Goblin
