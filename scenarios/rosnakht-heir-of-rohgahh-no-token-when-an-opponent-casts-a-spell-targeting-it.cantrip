@@ -1,0 +1,37 @@
+# Rosnakht says "you cast": Bot2's Lightning Bolt kills the 0/1 Rosnakht on T2 and no Kobolds token is made (CR 603.2).
+
+[Bot1 Deck]
+Rosnakht, Heir of Rohgahh
+Mox Ruby
+Mountain x12
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rosnakht, Heir of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rosnakht, Heir of Rohgahh)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 1
+Bot1.Life = 20

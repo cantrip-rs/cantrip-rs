@@ -1,0 +1,8 @@
+{
+  "name": "Rosnakht, Heir of Rohgahh",
+  "manaCost": "{R}",
+  "type": "Legendary Creature — Kobold Warrior",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Battle cry (Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn.)\nHeroic — Whenever you cast a spell that targets Rosnakht, create a 0/1 red Kobold creature token named Kobolds of Kher Keep."
+}
