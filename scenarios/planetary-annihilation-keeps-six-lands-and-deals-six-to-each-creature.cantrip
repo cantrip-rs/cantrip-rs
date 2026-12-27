@@ -1,0 +1,75 @@
+# Planetary Annihilation: each player keeps six lands in turn order and sacrifices the rest, a player with six or fewer
+# keeping them all unasked (Bot2), and then 6 damage is dealt to each creature of both players (CR 101.4, 120.3).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Mountain
+Mountain
+Forest
+Forest
+Memnite
+Planetary Annihilation
+Island x20
+
+[Bot2 Deck]
+Plains
+Memnite
+Black Lotus
+Mox Pearl
+Looming Altisaur
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Looming Altisaur.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Planetary Annihilation.Cast
+Bot1.Pass
+! Bot1.Choose(Mountain#1; Mountain#2)
+Bot1.Choose(Island#1; Island#2; Island#3; Mountain#1; Mountain#2; Forest#1)
+
+[Expect]
+Turn = 13
+Bot1.Battlefield.Forest#2 = (absent)
+Bot1.Battlefield.Mountain#2.Tapped = true
+Bot1.Battlefield.Island#3.Tapped = true
+Bot1.Graveyard = Memnite; Planetary Annihilation; Forest
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Looming Altisaur.Damage = 6
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Plains.Tapped = false

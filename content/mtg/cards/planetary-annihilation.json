@@ -1,0 +1,6 @@
+{
+  "name": "Planetary Annihilation",
+  "manaCost": "{3}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Each player chooses six lands they control, then sacrifices the rest. Planetary Annihilation deals 6 damage to each creature."
+}
