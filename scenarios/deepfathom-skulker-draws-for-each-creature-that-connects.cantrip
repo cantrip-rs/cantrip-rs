@@ -1,0 +1,55 @@
+# Deepfathom Skulker costs {5}{U}: refused with six white mana, and {W} is left over. Each creature its controller
+# controls that deals combat damage to a player may draw a card: one yes, one no. Bot2's creature draws nobody a card.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Deepfathom Skulker
+Memnite
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Deepfathom Skulker.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Deepfathom Skulker.Cast
+? Bot1.Mana = {W}
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Deepfathom Skulker.Colors = (absent)
+Bot1.Attack(Deepfathom Skulker > Bot2; Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Hand.Count = 3
+Bot1.Triggers(Deepfathom Skulker; Deepfathom Skulker)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T4 Bot2.DeclareAttackers]
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 8
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 19
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 8
