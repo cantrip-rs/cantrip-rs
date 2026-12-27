@@ -1,0 +1,38 @@
+# Cavern-Hoard Dragon: Bot2 controls no artifact, so X is 0 however many Bot1 controls, and {C}{C}{C}{C}{C}{C}{R}{R} is
+# one short of {7}{R}{R}. Combat damage to a player without artifacts creates no Treasure.
+
+[Bot1 Deck]
+Mana Crypt
+Mana Crypt
+Mana Crypt
+Black Lotus
+Cavern-Hoard Dragon
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mountain#1.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Mana Crypt#3.Activate
+! Bot1.Hand.Cavern-Hoard Dragon.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cavern-Hoard Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Cavern-Hoard Dragon)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot2.Life = 14
+Bot1.Battlefield.Treasure Token = (absent)
