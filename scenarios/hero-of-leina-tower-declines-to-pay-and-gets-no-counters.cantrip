@@ -1,0 +1,50 @@
+# Hero of Leina Tower: "you may pay {X}." Bot1 has two red mana left and pays nothing: no counters, and the mana is
+# still there (CR 118.12). Paid the next time, X = 2 puts two counters on in the same resolution: only Brute Force is
+# left on the stack.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x3
+Hero of Leina Tower
+Brute Force x2
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hero of Leina Tower.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Hero of Leina Tower)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+? Bot1.Mana = {R}{R}
+? Bot1.Battlefield.Hero of Leina Tower.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Hero of Leina Tower)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 2)
+? Stack.Count = 1
+? Bot1.Mana =
+? Bot1.Battlefield.Hero of Leina Tower.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hero of Leina Tower.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Hero of Leina Tower.Power = 9

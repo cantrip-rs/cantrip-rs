@@ -1,0 +1,45 @@
+# Hero of Leina Tower, heroic: Bot1 casts Brute Force (+3/+3) at its own Hero. The trigger resolves and Bot1 pays X = 1 (from the
+# Mountain's red), and in the same resolution puts one +1/+1 counter on the Hero: 1/1 + 1 counter + 3/3 = 5/5 until end of turn
+# (CR 107.3f, 118.12, 601.2c). The payment is chosen as the ability resolves, not when it is put on the stack.
+
+[Bot1 Deck]
+Hero of Leina Tower
+Mox Emerald
+Mox Ruby
+Brute Force
+Mountain
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hero of Leina Tower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Hero of Leina Tower)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 1)
+? Stack.Count = 1
+? Bot1.Battlefield.Hero of Leina Tower.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Hero of Leina Tower.Power = 5
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hero of Leina Tower.Power = 5
+Bot1.Battlefield.Hero of Leina Tower.Toughness = 5
+Bot1.Battlefield.Hero of Leina Tower.Counters.PlusOnePlusOne = 1
