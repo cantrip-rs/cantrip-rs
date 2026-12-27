@@ -1,0 +1,26 @@
+# Dig Up, uncleaved ({G}): "Search your library for a basic land card, reveal it, put it into your hand, then shuffle." Bot1's opening
+# hand is seven: Forest and Dig Up, plus five Islands drawn from the library. Dig Up is cast with the Forest. Grizzly Bears (last
+# in the library) is not a basic land, so the search refuses it; the first Island is taken, revealed, and the library is shuffled.
+# The hand ends with six Islands; the library had 16 cards before the opening draw, so 16 - 5 - 1 = 10 remain.
+
+[Bot1 Deck]
+Forest
+Dig Up
+Island x15
+Grizzly Bears x1
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dig Up.Cast
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
+Bot1.Revealed = Island

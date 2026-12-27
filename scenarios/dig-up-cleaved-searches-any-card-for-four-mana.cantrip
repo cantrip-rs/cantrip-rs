@@ -1,0 +1,39 @@
+# Dig Up, cleaved for {1}{B}{B}{G}: "Search your library for a card, put that card into your hand, then shuffle." On
+# turn 3 two Swamps, Mox Jet and Mox Emerald pay for it. Bot1 can't fail to find a card (CR 701.23d); it takes Grizzly
+# Bears, no basic land, and reveals nothing. Its library has 21 cards less 7, less the draw of turn 3, less the one
+# found: 12.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Emerald
+Dig Up
+Island x15
+Grizzly Bears x1
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dig Up.Cast(Ability: Cleave)
+! Bot1.Search()
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Revealed = (absent)
+Bot1.Graveyard = Dig Up
+Bot1.Graveyard.Count = 1
+Bot1.Library.Count = 12

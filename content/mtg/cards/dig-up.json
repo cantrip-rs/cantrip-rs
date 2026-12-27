@@ -1,0 +1,6 @@
+{
+  "name": "Dig Up",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "Cleave {1}{B}{B}{G} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)\nSearch your library for a [basic land] card, [reveal it,] put it into your hand, then shuffle."
+}
