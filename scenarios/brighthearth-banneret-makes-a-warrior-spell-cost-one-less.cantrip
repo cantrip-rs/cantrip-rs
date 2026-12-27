@@ -1,0 +1,35 @@
+# Brighthearth Banneret's reduction for a Warrior spell it does not share a card with: Bola Warrior ({1}{R}, a Human Spellshaper Warrior, 1/1)
+# costs {R} while the Banneret is on the battlefield. Bot1 casts the Banneret on turn 1 with Mox Ruby and an Island (two mana,
+# full cost), then on turn 3, when Mox Ruby untaps, pays for Bola Warrior with that one red mana alone. The cast is exact: the
+# pool is empty afterwards.
+[Bot1 Deck]
+Island
+Mox Ruby
+Brighthearth Banneret
+Bola Warrior
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brighthearth Banneret.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brighthearth Banneret.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bola Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Bola Warrior.Power = 1
+Bot1.Mana =

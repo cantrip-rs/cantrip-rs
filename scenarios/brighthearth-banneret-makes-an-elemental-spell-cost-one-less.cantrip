@@ -1,0 +1,35 @@
+# Brighthearth Banneret's reduction for an Elemental spell that is no Warrior: Arc Runner ({2}{R}, an Elemental Ox,
+# 5/1) costs {1}{R} while the Banneret is on the battlefield. Bot1 casts the Banneret on turn 1 with Mox Ruby and an
+# Island, and on turn 3 the same two pay for Arc Runner.
+[Bot1 Deck]
+Island
+Mox Ruby
+Brighthearth Banneret
+Arc Runner
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brighthearth Banneret.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Brighthearth Banneret.Power = 1
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Arc Runner.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Arc Runner.Power = 5
+Bot1.Mana =

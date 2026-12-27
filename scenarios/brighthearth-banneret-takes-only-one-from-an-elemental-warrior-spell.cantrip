@@ -1,0 +1,33 @@
+# Brighthearth Banneret: "Elemental spells and Warrior spells you cast cost {1} less to cast" is one reduction.
+# Smoldering Butcher ({3}{B}), an Elemental and a Warrior, costs {2}{B}: with two untapped Gleemoxes it can't be paid
+# for, and with a third the pool is empty after it.
+
+[Bot1 Deck]
+Gleemox x3
+Brighthearth Banneret
+Smoldering Butcher
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Brighthearth Banneret.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Smoldering Butcher.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Smoldering Butcher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Smoldering Butcher.Power = 4

@@ -1,0 +1,35 @@
+# Brighthearth Banneret makes the spell cost less, whatever cost it is cast for (CR 601.2f): Mulldrifter's evoke cost
+# {2}{U} becomes {1}{U}. One untapped Gleemox can't pay for it; two can, and nothing is left over. Mulldrifter is
+# sacrificed after its two cards are drawn.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Brighthearth Banneret
+Mulldrifter
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brighthearth Banneret.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mulldrifter.Cast(Ability: Evoke; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+? Bot1.Hand.Count = 4
+Bot1.Hand.Mulldrifter.Cast(Ability: Evoke)
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Mulldrifter; Black Lotus
