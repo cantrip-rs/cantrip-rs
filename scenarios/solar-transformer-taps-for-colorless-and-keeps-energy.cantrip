@@ -1,0 +1,34 @@
+# Solar Transformer: "{T}: Add {C}." (CR 605.1a) costs no energy. Turn 3 leaves it tapped; on turn 5 it untaps and taps for {C} alone,
+# and all three energy counters stay with Bot1.
+
+[Bot1 Deck]
+Solar Transformer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Solar Transformer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Solar Transformer.Tapped = false
+Bot1.Battlefield.Solar Transformer.Activate(Ability: #2)
+? Bot1.Mana = {C}
+? Bot1.Energy = 3
+
+[Expect]
+Turn = 5
+Bot1.Energy = 3
+Bot1.Battlefield.Solar Transformer.Tapped = true

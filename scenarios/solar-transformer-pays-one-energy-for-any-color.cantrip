@@ -1,0 +1,34 @@
+# Solar Transformer: "{T}, Pay {E}: Add one mana of any color." (CR 605.1a, 107.14). Turn 5 spends one of the three counters for one
+# Red; the Transformer is tapped and two counters stay with Bot1.
+
+[Bot1 Deck]
+Solar Transformer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Solar Transformer.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Solar Transformer.Activate(Ability: #3; Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Energy = 2
+? Bot1.Battlefield.Solar Transformer.Tapped = true
+
+[Expect]
+Turn = 5
+Bot1.Energy = 2
+Bot1.Battlefield.Solar Transformer.Tapped = true
