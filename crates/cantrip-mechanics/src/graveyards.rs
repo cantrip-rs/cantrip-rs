@@ -101,7 +101,7 @@ pub fn target_player_exiles_all_from_graveyard(g: &mut dyn Game, item: &StackIte
 
 /// "Put all creature cards from all graveyards onto the battlefield under your control." (CR 404.1, 110.2a, 101.4): every creature
 /// card in every graveyard as this resolves, an opponent's included, enters together under your control, so each sees the others
-/// enter (CR 603.6a). Rise of the Dark Realms and Liliana Vess print it.
+/// enter (CR 603.6a). Rise of the Dark Realms, Liliana Vess and Sheoldred's The True Scriptures print it.
 pub fn put_all_creature_cards_from_all_graveyards_onto_the_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let cards: Vec<(ObjectId, PlayerId)> = creature_cards_in_graveyards(g).map(|card| (card, you)).collect();

@@ -8,13 +8,7 @@ fn instant_or_sorcery_on_top_of_your_graveyard(q: &dyn Query, asker: &Asker, car
     if q.state().graveyard_cards(asker.controller).last() != Some(card) {
         return None;
     }
-    cast_from_your_graveyard::card_of_type::<{ CardType::Instant as u8 }>(q, asker, card, player)
-        .or_else(|| cast_from_your_graveyard::card_of_type::<{ CardType::Sorcery as u8 }>(q, asker, card, player))
-}
-
-/// "If a spell cast this way would be put into a graveyard" (CR 614.1a, 608.2n, 701.6a): as it resolves or as it is countered.
-fn the_spell_would_go_to_a_graveyard(_: &dyn Query, _: &Asker, spell: ObjectId, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::ZoneChange(z) if z.object == spell && z.from.is(ZoneKind::Stack) && z.to.is(ZoneKind::Graveyard))
+    cast_from_your_graveyard::instant_or_sorcery_card(q, asker, card, player)
 }
 
 pub static CARD: CardDef = CardDef {
@@ -30,13 +24,7 @@ pub static CARD: CardDef = CardDef {
         spell_replacement: Some(0),
         ..GrantedWay::CAST
     }],
-    granted_replacements: &[granted_replacement(
-        ReplacementKind::ZoneChange,
-        the_spell_would_go_to_a_graveyard,
-        replacements::exile_instead_apply_granted,
-        "exiled instead of put into a graveyard",
-    )
-    .text("If a spell cast this way would be put into a graveyard, exile it instead.")],
+    granted_replacements: &[replacements::SPELL_EXILED_INSTEAD_OF_A_GRAVEYARD],
     // "The top of your graveyard" (CR 404.2): its owner orders cards put there together (CR 404.3).
     reads_graveyard_order: true,
     ..oracle::B_SIUM_STRIP

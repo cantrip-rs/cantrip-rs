@@ -1190,6 +1190,13 @@ pub fn exile_and_return_target_0_under_your_control(g: &mut dyn Game, item: &Sta
     exile_and_return_under(g, permanent, item.controller)
 }
 
+/// "Exile this Saga, then return it to the battlefield (front face up)" as an ability's whole effect (CR 701.13, 400.7, 110.2a):
+/// `exile_and_return_under` the ability's controller, since the text names no other player. Jin-Gitaxias, Sheoldred, Urabrask and
+/// Vorinclex print it, each on its Saga's last chapter.
+pub fn exile_this_then_return_it_front_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    exile_and_return_under(g, item.object, item.controller)
+}
+
 /// Exiles the targeted card, if it is still a legal target.
 pub fn exile_target(g: &mut dyn Game, item: &StackItem, slot: usize) -> bool {
     if !g.target_legal(item, slot) {
