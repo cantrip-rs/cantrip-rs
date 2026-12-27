@@ -1,0 +1,59 @@
+# Hobgoblin Bandit Lord counts itself ("Goblins", not "other Goblins"): Goblin Chieftain, cast on turn 1, gives it haste, so on
+# turn 3 it is cast and activated the same turn and deals 1, to Bot1's own Chieftain. The Lord and Chieftain pump each
+# other, not themselves. The cast needs both {R} ({1}{R}{R}) and the activation needs {R}: each is refused with one red source fewer while
+# other mana is there, and then paid. The ability may target a creature (your own too) or a player, not a Mox.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Goblin Chieftain
+Hobgoblin Bandit Lord
+Mox Ruby
+Mox Ruby
+Mountain x10
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Chieftain.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Hobgoblin Bandit Lord.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hobgoblin Bandit Lord.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hobgoblin Bandit Lord.Power = 3
+? Bot1.Battlefield.Hobgoblin Bandit Lord.Toughness = 4
+? Bot1.Battlefield.Goblin Chieftain.Power = 3
+! Bot1.Battlefield.Hobgoblin Bandit Lord.Activate(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#3.Activate
+! Bot1.Battlefield.Hobgoblin Bandit Lord.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Hobgoblin Bandit Lord.Activate(Bot1.Battlefield.Goblin Chieftain)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Chieftain.Damage = 1
+Bot1.Battlefield.Hobgoblin Bandit Lord.Tapped = true

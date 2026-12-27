@@ -1,0 +1,64 @@
+# Artificial Evolution changes Goblin to Elf in the Lord's text (CR 612.2): its bonus moves to the other Elves, and its ability
+# counts Elves. Two Llanowar Elves and one Mons's Goblin Raiders enter on turn 9; the ability deals 2, not 1 or 3, and the Elves
+# are 2/2 while the Raiders are 1/1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Hobgoblin Bandit Lord
+Forest
+Artificial Evolution
+Llanowar Elves
+Llanowar Elves
+Mons's Goblin Raiders
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hobgoblin Bandit Lord.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Hobgoblin Bandit Lord)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 9
+? Bot1.Battlefield.Llanowar Elves#1.Power = 2
+? Bot1.Battlefield.Llanowar Elves#2.Power = 2
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Hobgoblin Bandit Lord.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

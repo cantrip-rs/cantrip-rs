@@ -1,0 +1,95 @@
+# Hobgoblin Bandit Lord counts the entries of this turn, each as it was then (CR 608.2h; Lilypad Village's and Swordsworn Cavalier's
+# rulings on the same wording). On turn 11 Bot1's Mons's Goblin Raiders enters, and Cloudshift exiles and returns it: a new object
+# (CR 400.7), so two Goblins entered. Harmless Offering then gives it to Bot2: both entries were still under Bot1's control. Memnite
+# entered too, and is a Goblin only afterwards (Wings of Velis Vel): it isn't counted. Bot1's Lord deals 2. Bot2's own Lord then deals
+# none: Bot2 controls the Raiders, but no Goblin entered under its control this turn.
+
+[Bot1 Deck]
+Mox Ruby x3
+Hobgoblin Bandit Lord
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mons's Goblin Raiders
+Cloudshift
+Harmless Offering
+Memnite
+Wings of Velis Vel
+Mountain x10
+
+[Bot2 Deck]
+Mox Ruby x3
+Hobgoblin Bandit Lord
+Mountain x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Hobgoblin Bandit Lord.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Hobgoblin Bandit Lord.Cast
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Wings of Velis Vel.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Hobgoblin Bandit Lord.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Turn = 11
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Hobgoblin Bandit Lord.Activate(Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 11
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield.Hobgoblin Bandit Lord.Tapped = true

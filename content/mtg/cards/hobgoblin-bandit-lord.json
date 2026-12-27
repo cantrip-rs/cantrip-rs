@@ -1,0 +1,8 @@
+{
+  "name": "Hobgoblin Bandit Lord",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Other Goblins you control get +1/+1.\n{R}, {T}: This creature deals damage equal to the number of Goblins that entered the battlefield under your control this turn to any target."
+}
