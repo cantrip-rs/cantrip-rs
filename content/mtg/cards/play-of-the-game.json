@@ -1,0 +1,7 @@
+{
+  "name": "Play of the Game",
+  "manaCost": "{6}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Assist (Another player can pay up to {6} of this spell's cost.)\nExile all nonland permanents.",
+  "assist": true
+}
