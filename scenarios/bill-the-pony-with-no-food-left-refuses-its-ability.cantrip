@@ -1,0 +1,65 @@
+# Bill the Pony: "Sacrifice a Food" is a cost (CR 602.2b), so the ability is refused when no Food is left. Bill's two Food tokens are
+# sacrificed on turn 5 (the first activation is asked which Food; the second takes the last one); a third activation is refused.
+# Bot2 takes Bill's 4 damage once, the ability lasting until end of turn, so Bot2 goes from 20 to 16.
+
+[Bot1 Deck]
+Bill the Pony
+Grizzly Bears
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Plains
+Plains
+Forest
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bill the Pony.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bill the Pony > Bot2)
+Bot1.Battlefield.Bill the Pony.Activate(Bot1.Battlefield.Bill the Pony)
+Bot1.Choose(Food Token)
+Bot1.Battlefield.Bill the Pony.Activate(Bot1.Battlefield.Bill the Pony)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bill the Pony.Activate(Bot1.Battlefield.Bill the Pony; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+[Expect]
+Turn = 5
+Bot2.Life = 16
+Bot1.Battlefield = Bill the Pony; Grizzly Bears; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Plains; Forest
