@@ -1,0 +1,33 @@
+# Blessed Alliance's untap mode on turn 3: Bot1's Llanowar Elves is tapped for mana to help pay {1}{W}, and the spell's untap mode
+# ("up to two target creatures") untaps it again. Only the creature that was targeted is untapped; the Elves is the only creature.
+
+[Bot1 Deck]
+Mox Emerald
+Llanowar Elves
+Plains
+Blessed Alliance
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Blessed Alliance.Cast
+Bot1.Modes(2)
+Bot1.Target(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Blessed Alliance
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Life = 20

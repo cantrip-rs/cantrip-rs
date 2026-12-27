@@ -1,0 +1,51 @@
+# Blessed Alliance with two modes is {1}{W} plus one escalate {2}, four mana (CR 702.120a, 601.2f). With three Plains the payment can't be
+# finished and the cast is taken back; with a fourth on turn 7 it is paid exactly, and Bot1 gains 4 life.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Blessed Alliance
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Blessed Alliance.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot1)
+Bot1.Target(Ornithopter)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T7 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Blessed Alliance.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot1)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard = Blessed Alliance
