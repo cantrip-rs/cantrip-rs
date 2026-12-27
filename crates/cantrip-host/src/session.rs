@@ -1593,6 +1593,39 @@ Bot1.Library = Ornithopter; Cubwarden; Island
         }
     }
 
+    /// The components of a merged permanent that was turned face down stay face down under a card put on top of it (CR 731.2e-f):
+    /// what they are is shown to its controller, who may look at them (CR 708.5), and to nobody else, while the permanent is face down
+    /// and once that card has made it a face-up one.
+    #[test]
+    fn the_face_down_components_of_a_merged_permanent_are_shown_to_its_controller_alone() {
+        let text = include_str!("../../../scenarios/backslide-on-a-mutated-ire-shaman-leaves-both-cards-face-down-under-dreamtail-heron.cantrip");
+        let steps = steps_at_a_table(text);
+        assert_eq!(steps.last().unwrap()["Scenario"]["Verdict"]["Passed"], true, "{}", steps.last().unwrap()["Scenario"]["Verdict"]);
+        // The name of each other component, topmost first ("" for one that is not known), as each step's view has it.
+        let shown = |view: fn(&Value) -> &Value| {
+            let mut all: Vec<Vec<String>> = Vec::new();
+            for step in &steps {
+                let Some(objects) = view(step)["Objects"].as_array() else { continue };
+                let Some(merged) = objects.iter().find(|o| o["Zone"] == "Battlefield" && o["MergedWith"].as_array().is_some_and(|m| !m.is_empty())) else { continue };
+                let names: Vec<String> = merged["MergedWith"].as_array().unwrap().iter().map(|part| {
+                    assert_eq!(part["Known"] == true, part["Name"].as_str().is_some_and(|n| !n.is_empty()), "{part}");
+                    if part["Known"] != true {
+                        assert!(part["CardId"].as_str().is_none_or(str::is_empty) && part["OracleText"].as_str().is_none_or(str::is_empty), "{part}");
+                    }
+                    part["Name"].as_str().unwrap_or_default().to_string()
+                }).collect();
+                if all.last() != Some(&names) {
+                    all.push(names);
+                }
+            }
+            all
+        };
+        assert_eq!(shown(|s| &s["Views"]["1"]), [vec!["Ire Shaman"], vec!["Sea-Dasher Octopus", "Ire Shaman"]], "its controller");
+        for (viewer, theirs) in [("Bot2", shown(|s| &s["Views"]["2"])), ("the public", shown(|s| &s["Public"]["View"]))] {
+            assert_eq!(theirs, [vec!["Ire Shaman"], vec![""], vec!["", ""]], "{viewer}: face up, turned face down, and under Dreamtail Heron");
+        }
+    }
+
     /// A face-down merged permanent put into its owner's library is revealed as it moves (CR 708.9), and the order its cards are put
     /// there in is not (CR 731.3a): every other seat and the public are told of both cards, each by a handle of its own that names
     /// it while it is shown, and the same whichever order was chosen.
