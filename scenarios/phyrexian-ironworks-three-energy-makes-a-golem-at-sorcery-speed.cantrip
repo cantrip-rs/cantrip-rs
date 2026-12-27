@@ -1,0 +1,74 @@
+# Phyrexian Ironworks: "Whenever you attack, you get {E}" and "{T}, Pay {E}{E}{E}: Create a 3/3 colorless Phyrexian Golem artifact creature
+# token. Activate only as a sorcery" (CR 508.3d, 111.1, 307.5). Memnite attacks on turn 3, and with Grizzly Bears on turns 5 and 7: one counter
+# each time. Bot2's own attack on turn 4 gives nothing. With three counters the ability is refused in combat on turn 7 and on Bot2's
+# turn 8, and on turn 9 it makes the Golem. Bot2 takes 1, 3 and 3: 13.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Phyrexian Ironworks
+Memnite
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Ironworks.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Energy = 1
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Energy = 1
+? Bot2.Energy = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+[T5 Bot1.Main2]
+? Bot1.Energy = 2
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+! Bot1.Battlefield.Phyrexian Ironworks.Activate(Ability: #2)
+[T8 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Phyrexian Ironworks.Activate(Ability: #2)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Phyrexian Ironworks.Activate(Ability: #2)
+? Bot1.Energy = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Energy = 0
+Bot1.Battlefield.Phyrexian Ironworks.Tapped = true
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Battlefield.Phyrexian Golem Token.Types = Artifact; Creature
+Bot1.Battlefield.Phyrexian Golem Token.Subtypes = Golem; Phyrexian
+Bot1.Battlefield.Phyrexian Golem Token.Colors = (absent)
+Bot2.Life = 13

@@ -1,0 +1,6 @@
+{
+  "name": "Phyrexian Ironworks",
+  "manaCost": "{2}{R}",
+  "type": "Artifact",
+  "oracleText": "Whenever you attack, you get {E} (an energy counter).\n{T}, Pay {E}{E}{E}: Create a 3/3 colorless Phyrexian Golem artifact creature token. Activate only as a sorcery."
+}
