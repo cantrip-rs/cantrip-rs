@@ -1,0 +1,30 @@
+# Daru Cavalier, {3}{W} 2/2 first strike: "When this creature enters, you may search your library for a card named Daru Cavalier,
+# reveal it, put it into your hand, then shuffle." Paid with a Plains and Black Lotus (four white). Bot1 accepts and finds the second copy.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Daru Cavalier
+Island x4
+Daru Cavalier
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daru Cavalier.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Daru Cavalier)
+
+[Expect]
+Bot1.Battlefield = Plains; Daru Cavalier
+Bot1.Hand = Island; Island; Island; Island; Daru Cavalier
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Daru Cavalier

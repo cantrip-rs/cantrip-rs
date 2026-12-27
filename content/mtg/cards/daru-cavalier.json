@@ -1,0 +1,11 @@
+{
+  "name": "Daru Cavalier",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\nWhen this creature enters, you may search your library for a card named Daru Cavalier, reveal it, put it into your hand, then shuffle.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
