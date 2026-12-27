@@ -1,0 +1,56 @@
+# With Mechanized Production's upkeep ability on the stack, Bot2's overloaded Cyclonic Rift returns the Aura and the
+# enchanted Memnite to Bot1's hand at the same time. The ability creates a token that's a copy of the Memnite as it last
+# existed on the battlefield (CR 608.2h; the 2017-02-09 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mechanized Production
+Memnite
+Island x10
+
+[Bot2 Deck]
+Gleemox x4
+Black Lotus
+Cyclonic Rift
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mechanized Production.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Cyclonic Rift.Cast(Ability: Overload)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Result = InProgress
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Memnite.Token = true
+Bot1.Battlefield.Memnite.Power = 1

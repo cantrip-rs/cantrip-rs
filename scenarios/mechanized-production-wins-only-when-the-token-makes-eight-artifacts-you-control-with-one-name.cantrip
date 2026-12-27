@@ -1,0 +1,85 @@
+# Mechanized Production: "At the beginning of your upkeep, create a token that's a copy of enchanted artifact. Then if you
+# control eight or more artifacts with the same name as one another, you win the game." (CR 707.2, 608.2c, 104.2b). Bot1
+# enchants a Memnite on turn 1 and copies it each of its upkeeps (none of Bot2's). At turn 5's upkeep six Memnites are
+# Bot1's and two Bot2's: the opponent's don't count. On turn 6 Bot2 turns one of Bot1's Memnites into an Elk that is no
+# artifact, so turn 7's upkeep leaves eight permanents named Memnite but seven artifacts (the 2017-02-09 ruling). At turn
+# 9's upkeep the token is the eighth artifact and Bot1 wins: the count is made after the token.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mechanized Production
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Island x10
+
+[Bot2 Deck]
+Memnite
+Memnite
+Black Lotus
+Kenrith's Transformation
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Mechanized Production.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mechanized Production.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Count = 5
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 6
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Result = InProgress
+? Bot1.Battlefield.Count = 8
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Kenrith's Transformation.Cast(Bot1.Battlefield.Memnite#2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Result = InProgress
+[T9 Bot1.Upkeep]
+? Result = InProgress
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won
+Turn = 9

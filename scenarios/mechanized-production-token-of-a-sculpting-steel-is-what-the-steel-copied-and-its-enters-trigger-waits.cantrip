@@ -1,0 +1,62 @@
+# Mechanized Production's rulings of 2017-02-09: the enchanted Sculpting Steel entered as a copy of Ichor Wellspring, so the
+# token is an Ichor Wellspring (CR 707.3) and is asked for no copy of its own. The token's "when this enters, draw a card"
+# triggers as it enters, and goes on the stack only once the upkeep ability has finished resolving.
+
+[Bot1 Deck]
+Gleemox x5
+Ichor Wellspring
+Sculpting Steel
+Mechanized Production
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Ichor Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Ichor Wellspring)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mechanized Production.Cast(Bot1.Battlefield.Ichor Wellspring#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ichor Wellspring#3.Token = true
+? Bot1.Hand.Count = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Result = InProgress
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Count = 9

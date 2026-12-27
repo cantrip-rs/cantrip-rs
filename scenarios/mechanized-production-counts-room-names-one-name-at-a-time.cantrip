@@ -1,0 +1,112 @@
+# "Eight or more artifacts with the same name as one another" (CR 201.2a, 709.5): under Mycosynth Lattice the Rooms are
+# artifacts. One Cadaver Lab has both doors unlocked, so it has both names; four more are Cadaver Lab alone and three are
+# Defiled Crypt alone. Eight artifacts share a name with the unlocked-both one, but they don't all have the same name: at
+# most five are Cadaver Lab and four Defiled Crypt. Bot1's upkeep on turn 19 copies a Gleemox and does not win.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Mycosynth Lattice
+Defiled Crypt // Cadaver Lab
+Defiled Crypt // Cadaver Lab
+Defiled Crypt // Cadaver Lab
+Defiled Crypt // Cadaver Lab
+Defiled Crypt // Cadaver Lab
+Defiled Crypt // Cadaver Lab
+Defiled Crypt // Cadaver Lab
+Defiled Crypt // Cadaver Lab
+Mechanized Production
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Defiled Crypt // Cadaver Lab.Cast(Ability: Cadaver Lab)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Cadaver Lab.Activate(Ability: left door)
+? Bot1.Battlefield.Defiled Crypt // Cadaver Lab.Doors = Defiled Crypt; Cadaver Lab
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Defiled Crypt // Cadaver Lab.Cast(Ability: Cadaver Lab)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Defiled Crypt // Cadaver Lab.Cast(Ability: Cadaver Lab)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Defiled Crypt // Cadaver Lab.Cast(Ability: Cadaver Lab)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Defiled Crypt // Cadaver Lab.Cast(Ability: Cadaver Lab)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Defiled Crypt // Cadaver Lab.Cast(Ability: Defiled Crypt)
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Defiled Crypt // Cadaver Lab.Cast(Ability: Defiled Crypt)
+Bot1.Pass
+Bot2.Pass
+[T17 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Defiled Crypt // Cadaver Lab.Cast(Ability: Defiled Crypt)
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mechanized Production.Cast(Bot1.Battlefield.Gleemox#1)
+Bot1.Pass
+Bot2.Pass
+[T21 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Result = InProgress
+Turn = 21
+Stack.Count = 0
+Bot1.Battlefield.Count = 15
