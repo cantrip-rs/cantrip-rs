@@ -1,0 +1,18 @@
+# Mind Rake's overload costs {1}{B}, two mana: with one Swamp the overloaded cast can't be paid, and nobody discards.
+
+[Bot1 Deck]
+Swamp
+Mind Rake
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Mind Rake.Cast(Ability: Overload; Mana: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard =
+Bot2.Graveyard =
