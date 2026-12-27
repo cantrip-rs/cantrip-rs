@@ -1,0 +1,8 @@
+{
+  "name": "Boggart Harbinger",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may search your library for a Goblin card, reveal it, then shuffle and put that card on top."
+}

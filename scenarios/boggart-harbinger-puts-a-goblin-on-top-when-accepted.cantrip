@@ -1,0 +1,41 @@
+# Boggart Harbinger, {2}{B} 2/1: "When this creature enters, you may search your library for a Goblin card, reveal it, then shuffle
+# and put that card on top." Paid with Black Lotus (three black). Bot1 accepts; Hill Giant, not a Goblin, is refused, and so are two
+# Goblin cards; Goblin Piker, third from the top, is revealed and put on top after the one shuffle (CR 701.23, 701.24b).
+
+[Bot1 Deck]
+Black Lotus
+Boggart Harbinger
+Island x5
+Island
+Island
+Goblin Piker
+Tarfire
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Boggart Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Hill Giant)
+! Bot1.Search(Goblin Piker; Tarfire)
+Bot1.Search(Goblin Piker)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Boggart Harbinger
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Revealed = Goblin Piker
+Bot1.Library.Top = Goblin Piker
+Bot1.Library.Count = 15
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
