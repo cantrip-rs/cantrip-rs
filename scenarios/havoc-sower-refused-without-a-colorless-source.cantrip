@@ -1,0 +1,41 @@
+# Havoc Sower's {C} needs a colorless source (CR 107.4). On T3 Bot1 has Mox Ruby and an Island left after casting the creature: two mana, but
+# both colored, so the {1}{C} pump is refused even though the generic {1} could be paid.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Havoc Sower
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Havoc Sower.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Havoc Sower.Activate(Mana: short)
+? Bot1.Battlefield.Havoc Sower.Power = 3
+
+[Expect]
+Bot1.Battlefield.Havoc Sower.Power = 3
+Bot1.Battlefield.Havoc Sower.Toughness = 3
