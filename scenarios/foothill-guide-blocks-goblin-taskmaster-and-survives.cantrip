@@ -1,0 +1,33 @@
+# Foothill Guide (Protection from Goblins, CR 702.16a) cast face up for {W}. Bot2's Goblin Taskmaster attacks on turn 4 and Bot1 blocks
+# with the Guide: the Taskmaster's 1 damage is prevented, so the Guide survives. The Guide's 1 damage kills the 1/1 Taskmaster.
+
+[Bot1 Deck]
+Foothill Guide
+Plains x20
+
+[Bot2 Deck]
+Goblin Taskmaster
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Foothill Guide.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Taskmaster.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Taskmaster > Bot1)
+Bot1.Block(Foothill Guide > Goblin Taskmaster)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Foothill Guide.Power = 1
+Bot1.Battlefield.Foothill Guide.Toughness = 1
+Bot2.Battlefield.Goblin Taskmaster = (absent)
