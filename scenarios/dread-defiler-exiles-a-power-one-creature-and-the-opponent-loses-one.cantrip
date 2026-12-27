@@ -1,0 +1,76 @@
+# Dread Defiler ({3}{C}, exile a creature card from your graveyard: target opponent loses life equal to the exiled card's power, CR 602.2b,
+# 608.2h). Memnite (colorless, power 1) dies to Lightning Bolt on turn 5 and is exiled from Bot1's graveyard on turn 11; Bot2 goes from
+# 20 to 19. A break that loses life only when the power is above one would leave Bot2 at 20.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Memnite
+Lightning Bolt
+Mountain
+Dread Defiler
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Mountain x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Dread Defiler.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Dread Defiler.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 11
+? Exile = Memnite
+? Bot2.Life = 19
+? Bot1.Battlefield.Dread Defiler.Power = 6
+
+[Expect]
+Exile = Memnite
+Bot2.Life = 19
