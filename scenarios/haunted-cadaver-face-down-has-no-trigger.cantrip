@@ -1,0 +1,29 @@
+# A face-down Haunted Cadaver has no abilities (CR 708.2a): on turn 3 it deals 2 combat damage to Bot2 and Bot1 is not asked to
+# sacrifice it.
+
+[Bot1 Deck]
+Black Lotus
+Haunted Cadaver
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Haunted Cadaver.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(#1 > Bot2)
+! Bot1.Accept
+[T3 Bot1.Main2]
+? Turn = 3
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield..FaceDown = true
