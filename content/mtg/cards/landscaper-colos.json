@@ -1,0 +1,8 @@
+{
+  "name": "Landscaper Colos",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Goat Beast",
+  "power": 4,
+  "toughness": 6,
+  "oracleText": "When this creature enters, put target card from an opponent's graveyard on the bottom of their library.\nBasic landcycling {1}{W} ({1}{W}, Discard this card: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.)"
+}
