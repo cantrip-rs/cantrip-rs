@@ -1,0 +1,52 @@
+# Momentary Blink's flashback costs {3}{U} (CR 702.34a). Turn 7: with four Plains and no blue source the flashback is
+# refused, and the pool is left untouched. Turn 9, with an Island played: the flashback is paid exactly from the pool
+# (four mana, the pool is empty afterwards), the Inspector blinks again (a third Clue), and Momentary Blink is exiled
+# instead of going to the graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Thraben Inspector
+Momentary Blink
+Island
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Momentary Blink.Cast(Bot1.Battlefield.Thraben Inspector)
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+! Bot1.Graveyard.Momentary Blink.Cast(Bot1.Battlefield.Thraben Inspector; Ability: Flashback; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Graveyard.Momentary Blink.Cast(Bot1.Battlefield.Thraben Inspector; Ability: Flashback)
+? Bot1.Mana =
+[T9 Bot1.Main2]
+
+[Expect]
+Turn = 9
+Exile = Momentary Blink
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Plains; Plains; Plains; Plains; Island; Thraben Inspector; Clue Token; Clue Token; Clue Token

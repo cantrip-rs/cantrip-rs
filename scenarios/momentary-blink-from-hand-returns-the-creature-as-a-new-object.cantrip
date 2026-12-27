@@ -1,0 +1,35 @@
+# Momentary Blink ("Exile target creature you control, then return it to the battlefield under
+# its owner's control."): cast from hand for {1}{W} on Thraben Inspector, the Inspector returns as a new object (CR 400.7)
+# and investigates again, so there are two Clues. Momentary Blink itself is not exiled: it goes to the graveyard.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Thraben Inspector
+Momentary Blink
+Island
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Inspector.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Momentary Blink.Cast(Bot1.Battlefield.Thraben Inspector)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Momentary Blink
+Bot1.Battlefield = Plains; Plains; Plains; Thraben Inspector; Clue Token; Clue Token
