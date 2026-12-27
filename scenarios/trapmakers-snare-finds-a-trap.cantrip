@@ -1,0 +1,41 @@
+# Trapmaker's Snare: "Search your library for a Trap card, reveal it, put it into your hand, then shuffle." Counterspell is
+# refused: it is an instant, but no Trap. Archive Trap is a Trap card, so it is found. The search is for one card: Archive
+# Trap and a second one together are refused. It is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Trapmaker's Snare
+Island
+Island
+Island
+Island
+Counterspell
+Archive Trap
+Archive Trap
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Trapmaker's Snare.Cast
+? Bot1.Mana =
+! Bot1.Search(Counterspell)
+! Bot1.Search(Archive Trap; Archive Trap)
+Bot1.Search(Archive Trap)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Archive Trap
+Bot1.Battlefield = Mox Sapphire; Mox Ruby
+Bot1.Graveyard = Trapmaker's Snare
+Bot1.Revealed = Archive Trap
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
