@@ -1,0 +1,69 @@
+# Galadhrim Brigade: "Other Elves you control get +1/+1." Bot1's Llanowar Elves is 2/2. Bot1's Mons's Goblin Raiders
+# (not an Elf), Bot2's Llanowar Elves and the Brigade itself get nothing. After Artificial Evolution makes Elf Goblin
+# on the Brigade (CR 612.1), Bot1's Raiders is 2/2 and its Elves is 1/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Llanowar Elves
+Mons's Goblin Raiders
+Galadhrim Brigade
+Artificial Evolution
+Mox Emerald
+Island x15
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Galadhrim Brigade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Galadhrim Brigade.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Galadhrim Brigade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
