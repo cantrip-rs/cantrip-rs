@@ -1,0 +1,22 @@
+# Brighthearth Banneret's "Reinforce 1—{1}{R}" needs a red mana: three blue from Black Lotus pays the generic part but not the
+# red, so the activation is refused and nothing is discarded or countered. The blue stay in the pool.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Brighthearth Banneret
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Hand.Brighthearth Banneret.Activate(Bot1.Battlefield.Memnite; Mana: short)
+? Stack.Count = 0
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Mana = {U}{U}{U}
