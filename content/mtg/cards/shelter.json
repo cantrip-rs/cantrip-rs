@@ -1,0 +1,6 @@
+{
+  "name": "Shelter",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Target creature you control gains protection from the color of your choice until end of turn.\nDraw a card."
+}

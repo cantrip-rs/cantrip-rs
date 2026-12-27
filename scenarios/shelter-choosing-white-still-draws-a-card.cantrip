@@ -1,0 +1,31 @@
+# Shelter is white. Its target is checked only as it begins to resolve (CR 608.2b; ruling 2019-06-14), so when Bot1 chooses white the
+# Ornithopter gains protection from white and Bot1 still draws a card.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Ornithopter
+Shelter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shelter.Cast(Bot1.Battlefield.Ornithopter)
+? Bot1.Library.Count = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = White
+
+[Expect]
+Turn = 1
+Bot1.Library.Count = 16

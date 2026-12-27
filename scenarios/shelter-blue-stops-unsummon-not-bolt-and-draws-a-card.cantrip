@@ -1,0 +1,58 @@
+# Shelter (CR 702.16a, 611.2a, 121.1): "Target creature you control gains protection from the color of your choice until end of
+# turn. Draw a card." Turn 3: Bot1 casts Shelter on its Ornithopter, not Bot2's; Bot1 names blue.
+# Bot2's Unsummon (blue) is refused; its Lightning Bolt (red) can still target and kills the 0/2 Ornithopter.
+# Bot1 draws the Forest that is 9th in its library.
+
+[Bot1 Deck]
+Plains
+Plains
+Ornithopter
+Shelter
+Plains
+Plains
+Plains
+Island
+Forest
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Shelter.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shelter.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Blue
+? Bot1.Library.Count = 20
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Ornithopter; Shelter
+Bot1.Hand = Plains; Plains; Plains; Island; Forest
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Ornithopter
