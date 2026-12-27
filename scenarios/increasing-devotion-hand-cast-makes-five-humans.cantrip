@@ -1,0 +1,38 @@
+# Increasing Devotion {3}{W}{W} cast from hand on Turn 3 for five 1/1 white Humans. Three Moxen (free) and two Plains pay exactly five,
+# with WW among them. Increasing Devotion then goes to the graveyard (it has flashback), and the Humans are five tokens, not ten.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Increasing Devotion
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Increasing Devotion.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 10
+Bot1.Graveyard = Increasing Devotion
+Bot1.Battlefield.Human Token#5.Power = 1
+Bot1.Battlefield.Human Token#5.Toughness = 1
+Bot1.Battlefield.Human Token#5.Colors = White
+Bot1.Battlefield.Human Token#6 = (absent)
