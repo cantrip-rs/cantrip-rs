@@ -2641,17 +2641,23 @@ static RED_ADVENTURE_PROBE: CardDef =
 #[test]
 fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
     let red = SpellsAllowed::OfColor(Color::Red);
-    // Each case: the card, the way it is cast, and whether "red spells" and "an instant or sorcery spell" let it be cast.
+    // Each case: the card, the way it is cast, and whether "red spells", "an instant or sorcery spell" and "permanent spells" let it be cast.
     let cases = [
-        ("Route Probe", 0, false, true),
-        ("Route Red Bear", 0, true, false),
-        ("Route Red Adventure Creature", 0, false, false),
-        ("Route Red Adventure Creature", WAY_ADVENTURE, true, true),
-        ("Route Overloader", WAY_OVERLOAD, false, true),
-        ("Route Bestower", WAY_BESTOW, false, false),
+        ("Route Probe", 0, false, true, false),
+        ("Route Red Bear", 0, true, false, true),
+        ("Route Red Adventure Creature", 0, false, false, true),
+        ("Route Red Adventure Creature", WAY_ADVENTURE, true, true, false),
+        ("Route Overloader", WAY_OVERLOAD, false, true, false),
+        ("Route Bestower", WAY_BESTOW, false, false, true),
     ];
-    for (name, way, as_red, as_instant_or_sorcery) in cases {
-        for (spells, open) in [(SpellsAllowed::Any, true), (red, as_red), (SpellsAllowed::InstantOrSorcery, as_instant_or_sorcery)] {
+    for (name, way, as_red, as_instant_or_sorcery, as_permanent) in cases {
+        let terms = [
+            (SpellsAllowed::Any, true),
+            (red, as_red),
+            (SpellsAllowed::InstantOrSorcery, as_instant_or_sorcery),
+            (SpellsAllowed::Permanent, as_permanent),
+        ];
+        for (spells, open) in terms {
             let (mut game, spell) = game_with(name, Zone::exile, 0);
             let source = put(&mut game, "Route Permission Source", ME);
             put(&mut game, "Route Bear", ME);
