@@ -521,6 +521,10 @@ pub trait LayerQuery {
     fn mana_value(&self, id: ObjectId, so_far: &Chars) -> u32 {
         crate::mana_value_of(&|card| self.cards().get(card), self.state(), id, so_far)
     }
+    /// The combined color identity of `player`'s commanders, None with no commander (CR 903.4; `Query::commander_color_identity`).
+    fn commander_color_identity(&self, player: PlayerId) -> Option<ColorSet> {
+        crate::commander_color_identity_of(&|card| self.cards().get(card), self.state(), player)
+    }
     /// The words an object's text has now (CR 612): what a static ability names, read through its source's words.
     fn words(&self, id: ObjectId) -> Words {
         crate::words(self.cards(), self.state(), id)

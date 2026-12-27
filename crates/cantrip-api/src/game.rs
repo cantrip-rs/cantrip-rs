@@ -318,6 +318,20 @@ pub fn mana_cost_of(card: &dyn Fn(CardId) -> &'static CardDef, obj: &Obj, c: &Ch
     if def.is_room() && obj.zone.is(ZoneKind::Battlefield) { def.room_cost(obj.marks.doors) } else { def.cost }
 }
 
+/// The combined color identity of `player`'s commanders (`Query::commander_color_identity`, `LayerQuery::commander_color_identity`).
+pub fn commander_color_identity_of(card: &dyn Fn(CardId) -> &'static CardDef, state: &GameState, player: PlayerId) -> Option<ColorSet> {
+    let mut roots: Vec<ObjectId> = Vec::new();
+    let mut identity = ColorSet::NONE;
+    for (index, o) in state.objects.iter().enumerate() {
+        if !o.commander || o.owner != player { continue; }
+        let root = o.commander_id.unwrap_or(ObjectId(index as u32));
+        if roots.contains(&root) { continue; }
+        roots.push(root);
+        identity = ColorSet(identity.0 | card(o.card).color_identity.0);
+    }
+    (!roots.is_empty()).then_some(identity)
+}
+
 /// An object's mana value (CR 202.3) as its characteristics `c` give it (`Query::mana_value`, `LayerQuery::mana_value`).
 pub fn mana_value_of(card: &dyn Fn(CardId) -> &'static CardDef, state: &GameState, id: ObjectId, c: &Chars) -> u32 {
     let obj = state.obj(id);
@@ -396,16 +410,7 @@ pub trait Query {
     /// CR 702.124c). None is no commander; Some(NONE) is a colorless identity. Neither contains colorless mana.
     /// Arcane Signet, Command Tower, Commander's Sphere and Path of Ancestry use this same quality.
     fn commander_color_identity(&self, player: PlayerId) -> Option<ColorSet> {
-        let mut roots: Vec<ObjectId> = Vec::new();
-        let mut identity = ColorSet::NONE;
-        for (index, o) in self.state().objects.iter().enumerate() {
-            if !o.commander || o.owner != player { continue; }
-            let root = o.commander_id.unwrap_or(ObjectId(index as u32));
-            if roots.contains(&root) { continue; }
-            roots.push(root);
-            identity = ColorSet(identity.0 | self.card(o.card).color_identity.0);
-        }
-        (!roots.is_empty()).then_some(identity)
+        commander_color_identity_of(&|card| self.card(card), self.state(), player)
     }
 
     /// The mana types this permanent could produce now (CR 106.7), including replacement effects in every possible
