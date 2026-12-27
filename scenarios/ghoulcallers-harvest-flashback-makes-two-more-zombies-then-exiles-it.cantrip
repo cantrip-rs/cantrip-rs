@@ -1,0 +1,85 @@
+# Ghoulcaller's Harvest hand-cast on Turn 7 (two Zombies, three Gravecrawlers still in the graveyard). On Turn 9 it is flashed back
+# with five lands for {3}{B}{G}: one land short is refused, then the fifth is tapped and two more Zombies are made. The card is exiled.
+
+[Bot1 Deck]
+Swamp
+Forest
+Gravecrawler
+Gravecrawler
+Gravecrawler
+Ghoulcaller's Harvest
+Swamp
+Forest
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ghoulcaller's Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Forest#2.Activate
+! Bot1.Graveyard.Ghoulcaller's Harvest.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Graveyard.Ghoulcaller's Harvest.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Exile = Ghoulcaller's Harvest
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Count = 9

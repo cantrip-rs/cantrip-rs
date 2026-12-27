@@ -1,0 +1,56 @@
+# With no creature card in the graveyard Ghoulcaller's Harvest makes no Zombie. For the flashback there are three creature cards
+# and two lands: half of three, rounded up, is two (CR 107.1a). The Zombies are 2/2, black, with decayed.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Ghoulcaller's Harvest
+Tome Scour
+Island x7
+Memnite
+Grizzly Bears
+Elvish Visionary
+Forest
+Swamp
+Island x30
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Ghoulcaller's Harvest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Graveyard.Ghoulcaller's Harvest.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Ghoulcaller's Harvest
+Bot1.Battlefield.Zombie Token#2.Power = 2
+Bot1.Battlefield.Zombie Token#2.Toughness = 2
+Bot1.Battlefield.Zombie Token#2.Colors = Black
+Bot1.Battlefield.Zombie Token#2.Keywords = Decayed
+Bot1.Battlefield.Zombie Token#3 = (absent)
