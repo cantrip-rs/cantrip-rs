@@ -1,0 +1,8 @@
+{
+  "name": "Self-Assembler",
+  "manaCost": "{5}",
+  "type": "Artifact Creature — Assembly-Worker",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may search your library for an Assembly-Worker creature card, reveal it, put it into your hand, then shuffle."
+}
