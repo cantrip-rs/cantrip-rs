@@ -1,0 +1,72 @@
+# Jace Beleren gives all three of his loyalty counters to the flashback of Light Up the Night and is put into the graveyard as
+# the state-based actions are next checked; Hill Giant is dealt X plus 1, that is 4. A second copy can't be flashed back: Bot1
+# has the mana but controls no planeswalker, and X can't be 0.
+
+[Variant]
+Bot1: hand 15; maximum 30
+
+[Bot1 Deck]
+Gleemox x12
+Jace Beleren
+Light Up the Night x2
+Island x40
+
+[Bot2 Deck]
+Hill Giant
+Gleemox x4
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Light Up the Night.Cast(Bot2; X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Light Up the Night.Cast(Bot2; X: 0)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Graveyard.Light Up the Night.Cast(Bot2.Battlefield.Hill Giant; X: 3; Ability: Flashback)
+Bot1.RemoveCounters(Jace Beleren: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Hill Giant
+? Bot1.Graveyard = Jace Beleren; Light Up the Night
+! Bot1.Graveyard.Light Up the Night.Cast(Bot2; X: 1; Ability: Flashback; Cost: short)
+
+[Expect]
+Bot2.Life = 20
+Exile = Light Up the Night
+Bot1.Graveyard = Jace Beleren; Light Up the Night
