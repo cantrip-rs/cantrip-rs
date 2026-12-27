@@ -1,0 +1,40 @@
+# Jund Panorama reads the basic land types from its own text (CR 612.2): Magical Hack changes "Mountain" to "Island" on the
+# land, so the ability refuses the Mountain and finds the Island.
+
+[Bot1 Deck]
+Jund Panorama
+Mox Sapphire
+Magical Hack
+Plains
+Plains
+Plains
+Plains
+Plains
+Mountain
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Jund Panorama.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Jund Panorama)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Jund Panorama.Activate(Ability: {1}, {T}, Sacrifice this land)
+! Bot1.Search(Mountain)
+Bot1.Search(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Plains; Island
+Bot1.Shuffles = 1
