@@ -1,0 +1,19 @@
+# Gudul Lurker cast face up for {U} on turn 1: a 1/1 with no counter, since megamorph's counter comes only from turning it face up.
+
+[Bot1 Deck]
+Gudul Lurker
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Gudul Lurker.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gudul Lurker.Power = 1
+Bot1.Battlefield.Gudul Lurker.Toughness = 1
