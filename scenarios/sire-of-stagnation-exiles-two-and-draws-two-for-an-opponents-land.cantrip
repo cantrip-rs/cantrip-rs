@@ -1,0 +1,44 @@
+# Sire of Stagnation costs {4}{U}{B}: refused with six blue mana, and {U} is left over. Bot2's land exiles Bot2's top
+# two cards and draws Bot1 two; Bot1's own land does nothing (CR 603.6a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Sire of Stagnation
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+! Bot1.Hand.Sire of Stagnation.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sire of Stagnation.Cast
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 3
+Bot2.Hand.Island.Play
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Exile = Island; Island
+? Bot1.Hand.Count = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 2
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Sire of Stagnation.Colors = (absent)
