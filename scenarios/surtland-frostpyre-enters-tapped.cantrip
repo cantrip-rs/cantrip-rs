@@ -1,0 +1,21 @@
+# Surtland Frostpyre enters tapped (CR 614.1d): on turn 1 its mana ability cannot be activated, so the refused activation fails.
+# The land stays on the battlefield and the six other cards stay in hand.
+[Bot1 Deck]
+Surtland Frostpyre
+Island
+Mountain
+Plains
+Forest
+Swamp
+Lightning Bolt
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Surtland Frostpyre.Play
+! Bot1.Battlefield.Surtland Frostpyre.Activate(Ability: {T}; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield = Surtland Frostpyre
+Bot1.Hand.Count = 6

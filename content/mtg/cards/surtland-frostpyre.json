@@ -1,0 +1,5 @@
+{
+  "name": "Surtland Frostpyre",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R}.\n{2}{U}{U}{R}, {T}, Sacrifice this land: Scry 2. This land deals 2 damage to each creature. Activate only as a sorcery."
+}

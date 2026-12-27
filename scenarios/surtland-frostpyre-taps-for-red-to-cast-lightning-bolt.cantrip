@@ -1,0 +1,25 @@
+# Surtland Frostpyre enters tapped on turn 1 and untaps on turn 3. Its {T}: Add {R} pays for Lightning Bolt ({R}) aimed at Bot2:
+# Bot2 goes from 20 to 17. The Frostpyre is the only red source, so a wrong colour would refuse the Bolt.
+[Bot1 Deck]
+Surtland Frostpyre
+Lightning Bolt
+Island
+Plains
+Forest
+Swamp
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Surtland Frostpyre.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Surtland Frostpyre.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt
+Bot1.Battlefield = Surtland Frostpyre
