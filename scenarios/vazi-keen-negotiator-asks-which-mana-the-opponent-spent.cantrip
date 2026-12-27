@@ -1,0 +1,66 @@
+# Vazi, Keen Negotiator: Bot2 has {U} from a Treasure of its own and {U} from a Mox Sapphire. The first Faerie Miscreant
+# is paid for with the Mox's {U} (CR 601.2h) and triggers nothing; the second with the Treasure's: a +1/+1 counter on
+# the first Faerie Miscreant, a creature Bot1 doesn't control, and Bot1 draws.
+# Then Bot1 activates {T}: Bot2 created the only Treasure of this turn, so X is 0.
+
+[Bot1 Deck]
+Mana Crypt
+Mox Jet
+Mox Ruby
+Mox Emerald
+Vazi, Keen Negotiator
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Strike It Rich
+Faerie Miscreant
+Faerie Miscreant
+Island x20
+
+[Actions]
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vazi, Keen Negotiator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Battlefield.Treasure Token.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Faerie Miscreant#1.Cast(Spend: U NonTreasure)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+Bot2.Hand.Faerie Miscreant.Cast
+Bot1.Target(Faerie Miscreant)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vazi, Keen Negotiator.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Vazi, Keen Negotiator.Tapped = true
+Bot2.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Faerie Miscreant#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vazi, Keen Negotiator.Counters.PlusOnePlusOne = (absent)
+Bot1.Hand.Count = 3
