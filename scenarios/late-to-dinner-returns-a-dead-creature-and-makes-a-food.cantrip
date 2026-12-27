@@ -1,0 +1,53 @@
+# Late to Dinner ({3}{W}): Grizzly Bears, killed by Bot2's Lightning Bolt, returns to the battlefield and Bot1 makes one Food.
+
+[Bot1 Deck]
+Late to Dinner
+Grizzly Bears
+Mox Emerald
+Plains
+Forest x5
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x18
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Late to Dinner.Cast(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Forest; Grizzly Bears; Mox Emerald; Plains
+Bot1.Graveyard = Late to Dinner
+Bot2.Graveyard = Lightning Bolt
