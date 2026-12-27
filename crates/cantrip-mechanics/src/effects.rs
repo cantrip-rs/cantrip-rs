@@ -1116,6 +1116,16 @@ pub fn all_creatures_get<const P: i32, const T: i32>(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "All creatures get +`P`/+`T` until end of turn. If [a creature] would die this turn, exile it instead.": the change goes to the
+/// creatures there as it resolves (CR 611.2c), and the first of the card's `granted_replacements` is about the game for the rest
+/// of the turn, creatures that enter later included (`replacements::make_replacement_this_turn`). Flaying Tendrils and Malicious
+/// Eclipse print it (-2/-2).
+pub fn all_creatures_get_and_replacement_this_turn<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    pump_all_creatures(g, item.object, P, T);
+    g.end_sentence();
+    crate::replacements::make_replacement_this_turn(g, item)
+}
+
 /// "Creatures other than [these] get +`power`/+`toughness` until end of turn" (CR 611.2, 611.2c): `pump_all_creatures`, with
 /// the creatures `other_than` names left out. Zenos yae Galvus's "creatures other than Zenos yae Galvus and the chosen
 /// creature get -2/-2" leaves out its source and the creature it chose; `other_creatures_get` is it leaving out only the source.
