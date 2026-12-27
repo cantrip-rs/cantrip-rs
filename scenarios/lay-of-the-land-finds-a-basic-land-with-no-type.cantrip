@@ -1,0 +1,37 @@
+# Lay of the Land: "Search your library for a basic land card, reveal it, put it into your hand, then shuffle." Taiga is
+# refused: it is a land, but not basic. Wastes is a basic land card with no land type, so it is found. It is revealed and put
+# into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Forest
+Lay of the Land
+Air Elemental
+Air Elemental
+Air Elemental
+Air Elemental
+Air Elemental
+Taiga
+Wastes
+Air Elemental x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Lay of the Land.Cast
+? Bot1.Mana =
+! Bot1.Search(Taiga)
+Bot1.Search(Wastes)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Air Elemental; Air Elemental; Air Elemental; Air Elemental; Air Elemental; Wastes
+Bot1.Battlefield = Forest
+Bot1.Graveyard = Lay of the Land
+Bot1.Revealed = Wastes
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
