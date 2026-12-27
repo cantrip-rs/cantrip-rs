@@ -1,0 +1,50 @@
+# Petrifying Meddler costs {4}{U}: refused with five white mana, and {W} is left over. Its ability resolves before it
+# does: Bot2's Memnite is tapped and has a stun counter, which its next untap step removes instead of untapping it (CR
+# 122.1d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Petrifying Meddler
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Hand.Petrifying Meddler.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Petrifying Meddler.Cast
+? Bot1.Mana = {W}
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Memnite.Counters.Stun = 1
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+? Bot2.Battlefield.Memnite.Counters.Stun = (absent)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Petrifying Meddler.Keywords = Reach
+Bot1.Battlefield.Petrifying Meddler.Power = 4
+Bot1.Battlefield.Petrifying Meddler.Toughness = 5
+Bot1.Battlefield.Petrifying Meddler.Colors = (absent)
