@@ -1,0 +1,6 @@
+{
+  "name": "Deadly Derision",
+  "manaCost": "{2}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature or planeswalker. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
