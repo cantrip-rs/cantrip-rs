@@ -1,0 +1,75 @@
+# Nyla, Shirshu Sleuth enters and exiles Hill Giant (mana value 4) from Bot1's graveyard: Bot1 loses 4 life and creates four Clues. Lightning Bolt, no creature
+# card, and Bot2's Memnite in its own graveyard are no targets. With Clues around at Bot1's end steps the card stays in exile, and also once
+# Nyla has left the battlefield.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Black Lotus
+Nyla, Shirshu Sleuth
+Faithless Looting
+Hill Giant
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Gleemox
+Shock
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant; Lightning Bolt)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nyla, Shirshu Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+? Exile = Hill Giant
+? Bot1.Battlefield = Gleemox; Gleemox; Nyla, Shirshu Sleuth; Clue Token; Clue Token; Clue Token; Clue Token
+? Bot1.Battlefield.Clue Token#1.Tapped = false
+[T4 Bot2.Main1]
+? Exile = Hill Giant
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Nyla, Shirshu Sleuth)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Exile = Hill Giant; Nyla, Shirshu Sleuth
+Bot2.Graveyard = Swords to Plowshares; Memnite; Shock
