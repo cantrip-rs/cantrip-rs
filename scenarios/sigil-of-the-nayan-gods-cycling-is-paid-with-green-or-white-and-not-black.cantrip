@@ -1,0 +1,35 @@
+# Sigil of the Nayan Gods has cycling {G/W}: a black mana is refused, a white one cycles the first copy and a green one the
+# second.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Sigil of the Nayan Gods
+Sigil of the Nayan Gods
+Island x22
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Sigil of the Nayan Gods.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sigil of the Nayan Gods.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sigil of the Nayan Gods.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Sigil of the Nayan Gods; Sigil of the Nayan Gods
+Bot1.Library.Count = 18
