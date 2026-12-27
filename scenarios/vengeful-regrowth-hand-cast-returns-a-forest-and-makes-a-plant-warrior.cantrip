@@ -1,0 +1,56 @@
+# Vengeful Regrowth {4}{G}{G} sorcery: "Return up to three target land cards from your graveyard to the battlefield tapped. Create that
+# many 4/2 green Plant Warrior creature tokens with reach." Turn 1: Forest, Mox Sapphire, Thought Scour (Bot1 mills the Forest and then
+# the Island). Turn 3: Island, then Black Lotus (GGG), Forest, Mox Sapphire and Island make exactly six mana. A Thought Scour in the
+# graveyard is refused as a target (not a land card). Only the Forest is chosen, so the tapped Forest returns and one Plant Warrior
+# appears; the Island stays in the graveyard for the flashback scenario.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thought Scour
+Vengeful Regrowth
+Forest
+Island
+Swamp
+Forest
+Island
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vengeful Regrowth.Cast
+! Bot1.Target(Bot1.Graveyard.Thought Scour)
+Bot1.Target(Bot1.Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Plant Warrior Token.Power = 4
+Bot1.Battlefield.Plant Warrior Token.Toughness = 2
+Bot1.Graveyard = Vengeful Regrowth; Black Lotus; Thought Scour; Island

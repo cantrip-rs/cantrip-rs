@@ -1,0 +1,63 @@
+# "Create that many" counts the lands returned, not the targets: Bot2 answers with Coffin Purge on one of Vengeful Regrowth's
+# two lands (CR 608.2b), so only Forest returns, tapped, and one 4/2 green Plant Warrior with reach is made. Grizzly Bears is no
+# land card.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Tome Scour
+Vengeful Regrowth
+Island x5
+Forest
+Swamp
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Coffin Purge
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vengeful Regrowth.Cast
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Forest; Bot1.Graveyard.Swamp)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Coffin Purge.Cast(Bot1.Graveyard.Swamp)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Swamp
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Plant Warrior Token.Power = 4
+Bot1.Battlefield.Plant Warrior Token.Toughness = 2
+Bot1.Battlefield.Plant Warrior Token.Colors = Green
+Bot1.Battlefield.Plant Warrior Token.Keywords = Reach
+Bot1.Battlefield.Plant Warrior Token.Subtypes = Plant; Warrior

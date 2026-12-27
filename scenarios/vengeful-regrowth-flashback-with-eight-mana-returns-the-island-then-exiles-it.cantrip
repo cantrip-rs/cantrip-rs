@@ -1,0 +1,76 @@
+# Vengeful Regrowth flashback {6}{G}{G}: eight mana. The hand cast on Turn 3 (see its scenario) returns the Forest and leaves the Island in
+# the graveyard. Lands are played each turn to reach seven lands plus Mox Sapphire on Turn 11. On Turn 9 the flashback is refused for
+# mana (six sources). On Turn 11 eight mana (Forest, Forest, Island, Mox Sapphire, four Swamps) pays it, the Island returns tapped with
+# one more Plant Warrior, and the spell is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Thought Scour
+Vengeful Regrowth
+Forest
+Island
+Swamp
+Forest
+Island
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Vengeful Regrowth.Cast
+Bot1.Target(Bot1.Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+! Bot1.Graveyard.Vengeful Regrowth.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Graveyard.Vengeful Regrowth.Cast(Ability: Flashback)
+Bot1.Target(Bot1.Graveyard.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Stack.Count = 0
+Exile = Vengeful Regrowth
+Bot1.Battlefield.Count = 11
+Bot1.Graveyard = Black Lotus; Thought Scour
