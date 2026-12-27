@@ -1,0 +1,6 @@
+{
+  "name": "Dire-Strain Rampage",
+  "manaCost": "{1}{R}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact, enchantment, or land. If a land was destroyed this way, its controller may search their library for up to two basic land cards, put them onto the battlefield tapped, then shuffle. Otherwise, its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.\nFlashback {3}{R}{G}"
+}
