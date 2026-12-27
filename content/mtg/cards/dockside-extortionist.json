@@ -1,0 +1,8 @@
+{
+  "name": "Dockside Extortionist",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin Pirate",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create X Treasure tokens, where X is the number of artifacts and enchantments your opponents control. (Treasure tokens are artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

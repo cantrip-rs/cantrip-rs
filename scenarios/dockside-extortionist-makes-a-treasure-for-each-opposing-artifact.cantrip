@@ -1,0 +1,32 @@
+# Dockside Extortionist: X counts the artifacts and enchantments the opponent controls as the ability resolves. Turn 2 Bot2 casts two
+# Ornithopters (artifact creatures for {0}). Turn 3 Bot1 casts the Extortionist with a Black Lotus's red and gets exactly two Treasures.
+
+[Bot1 Deck]
+Black Lotus x2
+Dockside Extortionist
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter x2
+Island x19
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dockside Extortionist.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
