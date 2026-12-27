@@ -91,6 +91,19 @@ pub fn you_cast_a_noncreature_spell_this_turn(q: &dyn Query, asker: &Asker) -> b
     cast_a_noncreature_spell_this_turn(q.history(), asker.controller)
 }
 
+/// "If you've cast both a creature spell and a noncreature spell this turn" (CR 601.2i): whether `player` has cast one of each this
+/// turn, by the types they were cast with, however they ended up (`cast_a_noncreature_spell_this_turn`). Eshki Dragonclaw asks it
+/// of its beginning of combat and Fae Offering of each end step, each as an intervening "if" (CR 603.4).
+pub fn cast_a_creature_and_a_noncreature_spell_this_turn(history: History<'_>, player: PlayerId) -> bool {
+    history.casts_by(player).any(|cast| cast.is(CardType::Creature)) && cast_a_noncreature_spell_this_turn(history, player)
+}
+
+/// "If you've cast both a creature spell and a noncreature spell this turn" as an ability's condition
+/// (`cast_a_creature_and_a_noncreature_spell_this_turn`).
+pub fn you_cast_a_creature_and_a_noncreature_spell_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    cast_a_creature_and_a_noncreature_spell_this_turn(q.history(), asker.controller)
+}
+
 /// "[It] attacked during your last turn" (CR 508.1, 500.1): `object` was declared as an attacker during `player`'s last turn
 /// (`last_turn_of`). The object is the one that attacked, so a permanent that left and came back has not (CR 400.7). Giant
 /// Turtle, Goblin Rock Sled, Halls of Mist and Tangle Kelp print it.
