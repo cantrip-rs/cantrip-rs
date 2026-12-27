@@ -1,0 +1,54 @@
+# Corpse Harvester finds "a Zombie card and a Swamp card": two Zombies, two Swamps, three cards and a card that is neither are
+# refused; Gravedigger (a Zombie) and Watery Grave, a nonbasic Swamp, are found and revealed. Ornithopter is sacrificed for the cost,
+# any creature being good for it.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Black Lotus
+Corpse Harvester
+Ornithopter
+Forest
+Island
+Gravedigger
+Zombie Scavengers
+Swamp
+Watery Grave
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp#1.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Corpse Harvester.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Corpse Harvester.Activate
+Bot1.Choose(Ornithopter)
+? Bot1.Mana =
+? Bot1.Battlefield.Corpse Harvester.Tapped = true
+? Bot1.Graveyard = Ornithopter; Black Lotus
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Gravedigger; Zombie Scavengers)
+! Bot1.Search(Swamp; Watery Grave)
+! Bot1.Search(Gravedigger; Swamp; Watery Grave)
+! Bot1.Search(Island)
+Bot1.Search(Gravedigger; Watery Grave)
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Mox Jet; Corpse Harvester
+Bot1.Hand = Forest; Gravedigger; Island; Watery Grave
+Bot1.Revealed = Gravedigger; Watery Grave
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
