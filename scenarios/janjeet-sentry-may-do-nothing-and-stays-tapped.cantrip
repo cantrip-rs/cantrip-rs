@@ -1,0 +1,55 @@
+# Janjeet Sentry: "{T}, Pay {E}{E}: You may tap or untap target artifact or creature." (CR 602.2, 701.26b). On turn 7 the Sentry pays its
+# {T} and two counters, and targets itself; as the ability resolves its controller chooses Do nothing (CR 608.2d), so it stays tapped
+# and the counters are gone. On turn 9 it is untapped; Galvanic Discharge gives three and Bot1 pays two: with one counter, one short,
+# the ability is refused.
+
+[Bot1 Deck]
+Janjeet Sentry
+Mox Ruby
+Galvanic Discharge
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Janjeet Sentry.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Janjeet Sentry.Activate(Ability: #2; Bot1.Battlefield.Janjeet Sentry)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot1.Energy = 0
+? Bot1.Battlefield.Janjeet Sentry.Tapped = true
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(2)
+? Bot1.Energy = 1
+! Bot1.Battlefield.Janjeet Sentry.Activate(Ability: #2; Bot1.Battlefield.Janjeet Sentry; Cost: short)
+? Bot1.Energy = 1
+? Bot1.Battlefield.Janjeet Sentry.Tapped = false
+
+[Expect]
+Turn = 9
+Bot1.Energy = 1
+Bot1.Battlefield.Janjeet Sentry.Tapped = false
