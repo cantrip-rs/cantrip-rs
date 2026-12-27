@@ -1,0 +1,64 @@
+# Cabal Inquisitor at seven cards in Bot1's graveyard: "{1}{B}, {T}, Exile two cards from your graveyard: Target player discards a card."
+# Bot1 casts the Inquisitor on turn 1 with one Black Lotus, sacrifices five Lotuses that turn, and one more on turns 3 and 5, so seven
+# cards are in the graveyard when the ability is activated (threshold is checked on activation, CR 602.5). The cost is paid from the
+# Lotus mana plus the Lotus floating on turn 5 and two of the seven cards are exiled, leaving five. Bot2 holds a Lightning Bolt among
+# its islands and chooses it as the card to discard (CR 701.9b); Bot1's hand is untouched.
+
+[Bot1 Deck]
+Cabal Inquisitor
+Black Lotus x5
+Forest
+Black Lotus x2
+Forest x13
+
+[Bot2 Deck]
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Inquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Cabal Inquisitor.Activate(Bot2)
+Bot1.Choose(Black Lotus; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Cabal Inquisitor.Tapped = true
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard = Lightning Bolt
+Bot2.Hand.Count = 6

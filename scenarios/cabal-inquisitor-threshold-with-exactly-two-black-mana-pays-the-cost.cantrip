@@ -1,0 +1,74 @@
+# Cabal Inquisitor's threshold ability costs {1}{B}, {T}, and exiling two cards from the graveyard (two mana, CR 602.2b). On turn 7
+# Bot1 has exactly two black mana: two Swamps (turn 1 and turn 7). Seven cards are in the graveyard from earlier Lotus activations
+# (threshold is checked on activation, CR 602.5). With the first Swamp alone it is refused. Bot2 discards its Lightning Bolt
+# (CR 701.9b), its only nonland card.
+
+[Bot1 Deck]
+Cabal Inquisitor
+Black Lotus x5
+Swamp
+Black Lotus x2
+Swamp x13
+
+[Bot2 Deck]
+Lightning Bolt
+Island x19
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Inquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Cabal Inquisitor.Activate(Bot2; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Cabal Inquisitor.Activate(Bot2)
+Bot1.Choose(Black Lotus; Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Cabal Inquisitor.Tapped = true
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard = Lightning Bolt
