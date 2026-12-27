@@ -1,0 +1,38 @@
+# Three players: the land is Bot3's, whose library holds one card; that card is exiled, Bot2's library is untouched, and
+# Bot1 draws two all the same (CR 609.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Sire of Stagnation
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Bot3 Deck]
+Island x9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Sire of Stagnation.Cast
+[T3 Bot3.Main1]
+? Bot3.Library.Count = 1
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot3.Library.Count = 0
+Exile.Count = 1
+Bot2.Library.Count = 13
+Bot1.Hand.Count = 7

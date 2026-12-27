@@ -1,0 +1,8 @@
+{
+  "name": "Sire of Stagnation",
+  "manaCost": "{4}{U}{B}",
+  "type": "Creature — Eldrazi",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Devoid (This card has no color.)\nWhenever a land an opponent controls enters, that player exiles the top two cards of their library and you draw two cards."
+}
