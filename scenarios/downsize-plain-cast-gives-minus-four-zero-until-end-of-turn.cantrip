@@ -1,0 +1,57 @@
+# Downsize's plain cast ({U}) gives the one creature it targets -4/-0 until end of turn. On Turn 5 Bot1 targets Bot2's Llanowar Elves (1/1):
+# it is -3/1 during the turn and back to 1/1 on Turn 6. Toughness is unchanged. (Bot2's Acridian, cast on Turn 4, is sacrificed to its
+# echo on Turn 6 and is not checked.)
+
+[Bot1 Deck]
+Island
+Downsize
+Island
+Plains x14
+
+[Bot2 Deck]
+Forest
+Forest
+Acridian
+Llanowar Elves
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Acridian.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Downsize.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = -3
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Graveyard = Downsize

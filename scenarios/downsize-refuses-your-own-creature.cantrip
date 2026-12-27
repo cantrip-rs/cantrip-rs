@@ -1,0 +1,33 @@
+# Downsize's target is a creature you don't control (CR 115.1): with {U} in Bot1's pool, its own Ornithopter is refused and Bot2's
+# Memnite is taken.
+
+[Bot1 Deck]
+Island
+Ornithopter
+Downsize
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Downsize.Cast(Ornithopter)
+Bot1.Hand.Downsize.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = -3
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0

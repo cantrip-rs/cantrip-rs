@@ -1,0 +1,66 @@
+# Overloaded Downsize costs {2}{U}, three mana. On Turn 3 Bot1 has two Islands and the overloaded cast is refused (`!`, Mana: short).
+# On Turn 5, with a third Island, it is accepted: every creature Bot2 controls gets -4/-0 (Acridian 2/4 becomes -2/4, Llanowar Elves
+# 1/1 becomes -3/1), and Bot1's own Ornithopter (0/2) keeps its power.
+
+[Bot1 Deck]
+Ornithopter
+Island
+Downsize
+Island
+Plains
+Plains
+Plains
+Island
+Plains x14
+
+[Bot2 Deck]
+Forest
+Forest
+Acridian
+Llanowar Elves
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Downsize.Cast(Ability: Overload; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Acridian.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Downsize.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Acridian.Power = -2
+? Bot2.Battlefield.Llanowar Elves.Power = -3
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Acridian.Power = -2
+Bot2.Battlefield.Acridian.Toughness = 4
+Bot2.Battlefield.Llanowar Elves.Power = -3
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Downsize
