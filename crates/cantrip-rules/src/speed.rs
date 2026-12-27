@@ -35,7 +35,7 @@ pub fn reduce(cx: &mut Cx, player: PlayerId, amount: u8, minimum: u8) {
     }
 }
 
-fn set(cx: &mut Cx, player: PlayerId, speed: u8) {
+pub(crate) fn set(cx: &mut Cx, player: PlayerId, speed: u8) {
     cx.st().update_player(player, |pl| pl.speed = Some(speed));
     cx.emit(Event::SpeedChanged { player, speed });
 }
@@ -43,8 +43,9 @@ fn set(cx: &mut Cx, player: PlayerId, speed: u8) {
 /// State-based action (CR 704.5aa, 702.179a): a player who controls a permanent with start your engines! and has no
 /// speed gets a speed of 1. A permanent that has lost its abilities has no start your engines! (CR 613.1f), and a
 /// face-down one has none of its card's (CR 708.2). Only the battlefield's permanents of cards that have the keyword are
-/// looked at, and only for a player with no speed. Whether anyone's speed was set.
-pub fn engines_start(cx: &mut Cx) -> bool {
+/// looked at, and only for a player with no speed. Those players, in seat order, whose speed the check sets with its other
+/// actions (`settle::check_once`, CR 704.3).
+pub(crate) fn engines_starting(cx: &Cx) -> Vec<PlayerId> {
     let mut starting = 0u32;
     for &id in cx.s().battlefield() {
         let obj = cx.s().obj(id);
@@ -59,14 +60,9 @@ pub fn engines_start(cx: &mut Cx) -> bool {
         starting |= 1 << p.index();
     }
     if starting == 0 {
-        return false;
+        return Vec::new();
     }
-    for p in cx.s().seats().collect::<Vec<_>>() {
-        if starting & (1 << p.index()) != 0 {
-            set(cx, p, 1);
-        }
-    }
-    true
+    cx.s().seats().filter(|p| starting & (1 << p.index()) != 0).collect()
 }
 
 /// `player` lost life (CR 119.3). "Whenever one or more opponents lose life during your turn, if your speed is less than

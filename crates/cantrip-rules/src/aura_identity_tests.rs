@@ -28,6 +28,21 @@ static EQUIPMENT: CardDef = CardDef {
     subtypes: SubtypeSet::of(&[Subtype::Equipment]),
     ..CardDef::BLANK
 };
+/// "Lands are goaded." (CR 701.15b), a creature.
+static GOADER: CardDef = CardDef {
+    name: "Aura identity goader",
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    goads: &[|q, _, id| q.chars(id).is(CardType::Land)],
+    ..CardDef::BLANK
+};
+/// With no loyalty counters, put into the graveyard by the first check (CR 704.5i).
+static WALKER: CardDef = CardDef {
+    name: "Aura identity planeswalker",
+    types: TypeSet::of(&[CardType::Planeswalker]),
+    ..CardDef::BLANK
+};
 fn game() -> Game {
     game_of(2)
 }
@@ -37,6 +52,8 @@ fn game_of(players: u8) -> Game {
         &AURA,
         &EQUIPMENT,
         &GRAVEYARD_AURA,
+        &GOADER,
+        &WALKER,
     ])));
     let mut g = Game::new(
         cards,
@@ -164,6 +181,177 @@ fn an_aura_whose_owner_loses_as_its_host_dies_left_with_it() {
         assert!(g.state.obj(h).became.is_some() && g.state.obj(a).zone.is(ZoneKind::Gone));
         assert_eq!(cx(&mut g).last_attached_to(a), together.then_some(h));
     }
+}
+/// `id`'s row as it would be if it left now, and the row it has once `leave` is done: with what it was in combat with, listed.
+fn rows(g: &mut Game, id: ObjectId, leave: impl FnOnce(&mut Game)) -> [(LastKnown, [Vec<ObjectId>; 3]); 2] {
+    let listed = |g: &Game, row: LastKnown| {
+        let members = [row.blocked_creatures, row.blocking_creatures, row.banded_creatures].map(|run| g.state.members(run).to_vec());
+        (LastKnown { blocked_creatures: Default::default(), blocking_creatures: Default::default(), banded_creatures: Default::default(), ..row }, members)
+    };
+    let row = crate::ops::departure_known_of(&mut cx(g), id);
+    let before = listed(g, row);
+    leave(g);
+    assert!(g.state.obj(id).zone.is(ZoneKind::Gone));
+    let after = listed(g, *g.state.last_known(id).expect("it left"));
+    [before, after]
+}
+/// Three players' game with a creature you control that PlayerId(1) owns, who takes it along as they lose.
+fn borrowed() -> (Game, ObjectId) {
+    let mut g = game_of(3);
+    let h = put(&mut g, &HOST);
+    g.state.update_obj(h, |o| o.owner = PlayerId(1));
+    (g, h)
+}
+/// `PlayerId(1)` loses in a check of the state-based actions, which puts away what else it would: one event (CR 704.3, 800.4a), so
+/// what leaves with them is last known (CR 603.10a, 608.2h) as it was before any of it.
+fn loses_in_the_check(g: &mut Game) {
+    g.state.update_player(PlayerId(1), |p| p.life = 0);
+    crate::settle::state_based_actions(&mut cx(g)).unwrap();
+}
+fn becomes_a_creature(g: &mut Game, id: ObjectId) {
+    Rules::add_effect(&mut cx(g), id, id, EffectKind::AddTypes(TypeSet::of(&[CardType::Creature])), Duration::Indefinite);
+    Rules::add_effect(&mut cx(g), id, id, EffectKind::Pump(3, 3), Duration::Indefinite);
+}
+fn attacks(id: ObjectId, target: Target, attacked_as: TypeSet) -> cantrip_state::Attacker {
+    cantrip_state::Attacker { id, target, defending: YOU, attacked_as, blocked: true, first_strike: false, band: 0 }
+}
+/// The Aura, a creature itself, can enchant nothing (CR 303.4d).
+#[test]
+fn a_permanent_whose_owner_loses_as_its_aura_goes_was_enchanted() {
+    let (mut g, h) = borrowed();
+    let a = put(&mut g, &AURA);
+    g.state.update_obj(a, |o| o.attached_to = Some(h));
+    becomes_a_creature(&mut g, a);
+    let [before, after] = rows(&mut g, h, loses_in_the_check);
+    assert!(g.state.obj(a).became.is_some());
+    assert!(before.0.enchanted && before.0.modified);
+    assert_eq!(after, before);
+    assert!(cx(&mut g).battlefield_source_is_enchanted(h));
+}
+/// An Equipment that is a creature becomes unattached (CR 301.5c, 704.5p).
+#[test]
+fn a_permanent_whose_owner_loses_as_its_equipment_comes_off_was_modified() {
+    let (mut g, h) = borrowed();
+    let e = put(&mut g, &EQUIPMENT);
+    g.state.update_obj(e, |o| o.attached_to = Some(h));
+    becomes_a_creature(&mut g, e);
+    let [before, after] = rows(&mut g, h, loses_in_the_check);
+    assert_eq!(g.state.obj(e).attached_to, None);
+    assert!(before.0.modified);
+    assert_eq!(after, before);
+}
+#[test]
+fn a_permanent_whose_owner_loses_as_what_goads_it_dies_was_goaded() {
+    let (mut g, h) = borrowed();
+    let goader = put(&mut g, &GOADER);
+    g.state.update_obj(goader, |o| o.damage = 1);
+    let [before, after] = rows(&mut g, h, loses_in_the_check);
+    assert!(g.state.obj(goader).became.is_some());
+    assert!(before.0.goaded);
+    assert_eq!(after, before);
+}
+#[test]
+fn a_blocker_whose_owner_loses_as_the_attacker_dies_was_blocking_it() {
+    let (mut g, h) = borrowed();
+    let attacker = put(&mut g, &HOST);
+    g.state.update_obj(attacker, |o| o.damage = 2);
+    g.state.update_turn(|t| t.set_step(Step::DeclareBlockers));
+    g.state.set_attackers(vec![attacks(attacker, Target::Player(YOU), TypeSet::NONE)]);
+    g.state.set_blocks(vec![cantrip_state::Block { blocker: h, attacker, first_strike: false }]);
+    g.state.set_blockers(vec![h]);
+    let [before, after] = rows(&mut g, h, loses_in_the_check);
+    assert!(g.state.obj(attacker).became.is_some());
+    assert_eq!(before.1[0], [attacker]);
+    assert_eq!(after, before);
+}
+#[test]
+fn an_attacker_whose_owner_loses_as_the_planeswalker_goes_was_attacking_it() {
+    let (mut g, h) = borrowed();
+    let walker = put(&mut g, &WALKER);
+    g.state.update_turn(|t| t.set_step(Step::DeclareAttackers));
+    g.state.set_attackers(vec![attacks(h, Target::Object(walker), TypeSet::of(&[CardType::Planeswalker]))]);
+    let [before, after] = rows(&mut g, h, loses_in_the_check);
+    assert!(g.state.obj(walker).became.is_some());
+    assert_eq!(before.0.attacked, Target::Object(walker));
+    assert_eq!(after, before);
+}
+/// An Equipment that comes off in the check that puts what it equips away, or that has its owner lose, was on it as it left:
+/// one event (CR 704.3, 704.5p, 603.10a), told once.
+#[test]
+fn an_equipment_that_comes_off_as_its_host_leaves_was_on_it() {
+    for loses in [false, true] {
+        let (mut g, h) = borrowed();
+        let e = put(&mut g, &EQUIPMENT);
+        g.state.update_obj(e, |o| o.attached_to = Some(h));
+        becomes_a_creature(&mut g, e);
+        if loses {
+            loses_in_the_check(&mut g);
+        } else {
+            g.state.update_obj(h, |o| o.damage = 2);
+            crate::settle::state_based_actions(&mut cx(&mut g)).unwrap();
+        }
+        assert!(g.state.last_known(h).expect("it left").modified, "the owner loses: {loses}");
+        let told: Vec<Event> = g.log.iter().map(|r| r.event).filter(|event| matches!(event, Event::Unattached { .. })).collect();
+        assert_eq!(told, [Event::Unattached { attachment: e, from: h, equipped_left: true }]);
+        assert!(g.state.obj(e).became.is_none() && g.state.obj(e).attached_to.is_none(), "it stays, unattached");
+    }
+}
+/// An Equipment the check puts away as the owner of what it equips loses in it was on it as it left (CR 704.3, 608.2h, 800.4a), as one
+/// that stays was: what Shagrat, Loot Bearer counts where the legend rule takes one of two Equipment with one name.
+#[test]
+fn an_equipment_put_away_as_its_hosts_owner_loses_was_on_it() {
+    let (mut g, h) = borrowed();
+    let [stays, goes] = [0, 1].map(|_| put(&mut g, &EQUIPMENT));
+    for e in [stays, goes] {
+        g.state.update_obj(e, |o| o.attached_to = Some(h));
+    }
+    becomes_a_creature(&mut g, goes);
+    g.state.update_obj(goes, |o| o.damage = 3);
+    loses_in_the_check(&mut g);
+    assert!(g.state.obj(h).zone.is(ZoneKind::Gone) && g.state.obj(goes).became.is_some() && g.state.obj(stays).became.is_none());
+    let mut on_it = cantrip_mechanics::attach::equipment_last_attached_to(&cx(&mut g), h);
+    on_it.sort_unstable();
+    assert_eq!(on_it, [stays, goes]);
+}
+/// One whose host stays comes off in the same event as what else the check puts away, told once; one that dies itself was
+/// attached as it left.
+#[test]
+fn an_equipment_that_comes_off_as_something_else_dies_comes_off_with_it() {
+    for (regenerates, dies) in [(false, false), (true, false), (false, true)] {
+        let mut g = game();
+        let (h, other, e) = (put(&mut g, &HOST), put(&mut g, &HOST), put(&mut g, &EQUIPMENT));
+        g.state.update_obj(e, |o| o.attached_to = Some(h));
+        becomes_a_creature(&mut g, e);
+        g.state.update_obj(other, |o| o.damage = 2);
+        if regenerates {
+            g.state.update_obj(h, |o| o.damage = 2);
+            Rules::add_effect(&mut cx(&mut g), h, h, EffectKind::RegenerationShield, Duration::EndOfTurn);
+        }
+        if dies {
+            g.state.update_obj(e, |o| o.damage = 3);
+        }
+        crate::settle::state_based_actions(&mut cx(&mut g)).unwrap();
+        assert!(g.state.obj(other).became.is_some() && g.state.obj(h).became.is_none());
+        let told: Vec<Event> = g.log.iter().map(|r| r.event).filter(|event| matches!(event, Event::Unattached { .. })).collect();
+        assert_eq!(told, [Event::Unattached { attachment: e, from: h, equipped_left: false }]);
+        assert_eq!(cx(&mut g).attached_to(e), None);
+        assert_eq!(cx(&mut g).last_attached_to(e), dies.then_some(h));
+    }
+}
+/// What a player controlled only by an effect goes back to its owner as they leave (CR 800.4a), with their own permanents: an Aura they had
+/// taken still modified theirs as it last existed (CR 700.9, 608.2h).
+#[test]
+fn a_leaving_players_permanent_was_modified_by_the_aura_they_had_taken() {
+    let mut g = game_of(3);
+    let (h, a) = (put(&mut g, &HOST), put(&mut g, &AURA));
+    g.state.update_obj(h, |o| (o.owner, o.controller) = (PlayerId(1), PlayerId(1)));
+    g.state.update_obj(a, |o| o.attached_to = Some(h));
+    Rules::add_effect(&mut cx(&mut g), a, a, EffectKind::Control(PlayerId(1)), Duration::Indefinite);
+    crate::ops::settle_control(&mut cx(&mut g));
+    assert_eq!(g.state.obj(a).controller, PlayerId(1));
+    let [before, after] = rows(&mut g, h, |g| crate::ops::concede(&mut cx(g), PlayerId(1)));
+    assert!(before.0.modified);
+    assert_eq!(after, before);
 }
 #[test]
 fn a_phased_out_attachment_is_read_as_it_phased_out() {

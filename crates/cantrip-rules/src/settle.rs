@@ -209,9 +209,8 @@ fn check_once(cx: &mut Cx) -> R<bool> {
         acted = true;
     }
     // CR 704.5aa: a player with no speed who controls a permanent with start your engines! gets a speed of 1.
-    if crate::speed::engines_start(cx) {
-        acted = true;
-    }
+    // Set below, at the same time as the rest (CR 704.3): what this check moves is last known as it was before.
+    let engines = crate::speed::engines_starting(cx);
 
     // CR 704.5f, g, h, i: creatures with no toughness or lethal damage, planeswalkers with no loyalty.
     let mut aura_hosts_left = Vec::new();
@@ -344,15 +343,8 @@ fn check_once(cx: &mut Cx) -> R<bool> {
         acted = true;
     }
     destroyed.retain(|&id| !cx.chars(id).has(Keyword::Indestructible));
-    for id in unattach {
-        ops::unattach(cx, id);
-        acted = true;
-    }
-    for id in unbestow {
-        ops::unattach(cx, id);
-        cx.st().update_obj(id, |o| o.bestowed = false);
-        acted = true;
-    }
+    acted |= !unattach.is_empty() || !unbestow.is_empty();
+    unattach.extend(&unbestow);
 
     // CR 715.4, 704.5s: a Saga whose lore counters have reached its final chapter is sacrificed, unless it is the
     // source of a chapter ability that has triggered and not yet left the stack. Judged before the triggers of the
@@ -488,14 +480,22 @@ fn check_once(cx: &mut Cx) -> R<bool> {
             sba_moves.push(moving);
         }
     }
+    // What comes off a permanent that leaves with its owner in this check was on it as it left: told of then (`ops::leave_game`),
+    // and no longer attached after it (below). The rest come off with the moves, one event (CR 704.3, 603.10a).
+    let (from_leaving, coming_off): (Vec<ObjectId>, Vec<ObjectId>) =
+        unattach.into_iter().partition(|&id| cx.s().obj(id).attached_to.is_some_and(|host| !stays(cx, host)));
     // CR 704.5t: a player on the bottommost room of a dungeon removes it from the game. At the same time as the rest (CR 704.3), so
     // neither is last known as the other left it (CR 608.2h): the dungeon card goes first, with the permanents this check moves
     // still there (Painter's Servant dying in it), and that it was completed is said after the last of them has gone (Nadaar,
     // Selfless Paladin's "as long as you've completed a dungeon" never applied to a creature dying in it).
     let completed = crate::designations::finished_dungeons_removed(cx);
     if !sba_moves.is_empty() {
-        ops::move_together(cx, &sba_moves, ZoneReason::StateBased);
+        ops::move_and_unattach(cx, &sba_moves, coming_off, &leaving, ZoneReason::StateBased);
         acted = true;
+    } else {
+        for id in coming_off {
+            ops::come_off(cx, id);
+        }
     }
     // CR 704.5q, at the same time as the rest (CR 704.3): a permanent leaving in this check leaves with the counters it had.
     for (id, n) in annihilate {
@@ -513,6 +513,11 @@ fn check_once(cx: &mut Cx) -> R<bool> {
         }
     }
 
+    for p in engines {
+        crate::speed::set(cx, p, 1);
+        acted = true;
+    }
+
     // The losers of this check leave the game, all of them, as part of it (CR 704.3, 800.4a): after the other actions of
     // the check were judged with their objects on the battlefield, and performed - so what dies in this check is seen as it
     // last existed with those objects there (CR 603.10a). The game goes on without them, or ends with the one left (CR
@@ -524,6 +529,9 @@ fn check_once(cx: &mut Cx) -> R<bool> {
             cx.st().update_player(p, |pl| { pl.lost = true; pl.drew_from_empty = false; });
         }
         lost_the_game(cx, &leavers, before);
+    }
+    for id in from_leaving {
+        ops::come_off(cx, id);
     }
 
     // The dungeons removed above are completed (CR 309.7), by a player who lost in this same check too: both happened (CR 704.3).
@@ -1615,9 +1623,39 @@ pub struct Then {
     board: Vec<(ObjectId, Chars, PlayerId, Option<ObjectId>)>,
     /// The battlefield then, in its order.
     battlefield: Vec<ObjectId>,
-    /// What each permanent leaving with a player who loses could produce then, where an ability may still ask it
-    /// (`LastKnown::producible`): taken by `BeforeLoss`, since the loss changes the board before they leave.
-    producible: Vec<(ObjectId, (ColorSet, bool))>,
+    /// What leaves with the players who lose, as it was then: taken by `BeforeLoss`, since the loss, and what else the check that
+    /// made it does, change the board before they leave.
+    leaving: Option<Leaving>,
+}
+
+/// The objects players who lose own, just before the loss (CR 800.4a, 704.3): what leaving the game leaves of them
+/// (`ops::leave_game`).
+pub(crate) struct Leaving {
+    /// Each as it last existed (CR 603.10a, 608.2h), by object.
+    rows: Vec<LastKnown>,
+    /// The static abilities among them whose effects outlast them (`layers::departing_statics`).
+    pub(crate) statics: Vec<ContinuousEffect>,
+}
+
+impl Leaving {
+    /// `objects`, each with its zone, as they are now.
+    pub(crate) fn now(cx: &mut Cx, objects: &[(Zone, ObjectId)]) -> Leaving {
+        let statics = if layers::has_lingering_statics(cx.cards(), cx.s()) {
+            let permanents: Vec<_> = objects.iter().filter_map(|&(zone, id)| zone.is(ZoneKind::Battlefield).then_some(id)).collect();
+            layers::departing_statics(cx.cards(), cx.s(), &cx.g.log, &permanents)
+        } else { Vec::new() };
+        let mut rows: Vec<LastKnown> = objects
+            .iter()
+            .map(|&(zone, id)| if zone.is(ZoneKind::Battlefield) { ops::departure_known_of(cx, id) } else { ops::last_known_of(cx, id) })
+            .collect();
+        rows.sort_unstable_by_key(|row| row.id);
+        Leaving { rows, statics }
+    }
+
+    /// `id` as it was, if it was there.
+    pub(crate) fn row(&self, id: ObjectId) -> Option<&LastKnown> {
+        self.rows.binary_search_by_key(&id, |row| row.id).ok().map(|at| &self.rows[at])
+    }
 }
 
 /// How an object had acquired its abilities as a `Then` was taken: by the text it had, and each slot's where an effect could
@@ -1654,24 +1692,14 @@ impl Then {
         self.board.binary_search_by_key(&id, |r| r.0).ok().map(|at| &self.board[at])
     }
 
-    /// The characteristics and controller `id` had on the battlefield then, if it was there.
-    pub(crate) fn known(&self, id: ObjectId) -> Option<(&Chars, PlayerId)> {
-        self.on_board(id).map(|(_, chars, controller, _)| (chars, *controller))
-    }
-
-    /// Whether `id` was attached to a permanent that was on the battlefield then too (`LastKnown::attached`).
-    pub(crate) fn attached(&self, id: ObjectId) -> bool {
-        self.on_board(id).and_then(|r| r.3).is_some_and(|host| self.on_board(host).is_some())
-    }
-
-    /// What `id` could produce then, if it was taken (`BeforeLoss`).
-    pub(crate) fn producible(&self, id: ObjectId) -> Option<(ColorSet, bool)> {
-        self.producible.iter().find(|r| r.0 == id).map(|r| r.1)
+    /// What leaves with the players who lose, as it was then, if it was taken (`BeforeLoss`).
+    pub(crate) fn leaving(&self) -> Option<&Leaving> {
+        self.leaving.as_ref()
     }
 
     /// Nothing taken: the look-back pass judges the permanents as they are now.
     pub(crate) fn none() -> Then {
-        Then { taken: false, rules_given: false, rule_words: Vec::new(), trigger_effects: Vec::new(), objects: Vec::new(), acquired: Vec::new(), board: Vec::new(), battlefield: Vec::new(), producible: Vec::new() }
+        Then { taken: false, rules_given: false, rule_words: Vec::new(), trigger_effects: Vec::new(), objects: Vec::new(), acquired: Vec::new(), board: Vec::new(), battlefield: Vec::new(), leaving: None }
     }
 
     /// The whole battlefield as it is now, and which of its permanents could look back: called just before the events.
@@ -1712,7 +1740,7 @@ impl Then {
         } else {
             Vec::new()
         };
-        Then { taken: true, rules_given, rule_words, trigger_effects, objects, acquired, board, battlefield, producible: Vec::new() }
+        Then { taken: true, rules_given, rule_words, trigger_effects, objects, acquired, board, battlefield, leaving: None }
     }
 }
 
@@ -1921,7 +1949,7 @@ impl Query for BoardThen<'_> {
 
     /// What it was attached to then, both being on the battlefield.
     fn attached_to(&self, id: ObjectId) -> Option<ObjectId> {
-        self.then.on_board(id)?.3.filter(|_| self.then.attached(id))
+        self.then.on_board(id)?.3.filter(|&host| self.then.on_board(host).is_some())
     }
 }
 
@@ -2025,13 +2053,12 @@ impl BeforeLoss {
     pub(crate) fn now(cx: &mut Cx, losses: &[(PlayerId, LossReason)]) -> BeforeLoss {
         let (battlefield, mut then) = (cx.s().battlefield().to_vec(), Then::now(cx));
         let losers: Vec<PlayerId> = losses.iter().map(|&(p, _)| p).collect();
-        then.producible = battlefield
-            .iter()
-            .filter(|&&id| losers.contains(&cx.s().obj(id).owner))
-            .filter_map(|&id| crate::mana::yields::producible_as_it_leaves(cx, id).map(|types| (id, types)))
-            .collect();
         // Where they leave one player or none the game ends, and nobody's objects go anywhere (`ops::leave_game`).
         let goes_on = cx.s().apnap().filter(|p| !losers.contains(p)).count() > 1;
+        if goes_on {
+            let owned = ops::owned_by(cx.s(), &losers);
+            then.leaving = Some(Leaving::now(cx, &owned));
+        }
         let had = losers.iter().map(|&p| goes_on.then(|| had(cx, &then, p, &losers))).collect();
         BeforeLoss { battlefield, then, had }
     }

@@ -33,6 +33,18 @@ static MINE: CardDef = CardDef {
 };
 static ABYSS: CardDef = CardDef { name: "Dungeon Test Abyss", dungeon: &[&[]], abilities: &[delayed_trigger(nothing, "Abyss.")], ..DUNGEON };
 
+/// "Start your engines! Creatures get +X/+0, where X is your speed" (CR 702.179a, 702.179f), as Samut, the Driving Force.
+static DRIVER: CardDef = CardDef {
+    name: "Dungeon Driver",
+    types: TypeSet::of(&[CardType::Artifact]),
+    start_your_engines: true,
+    statics: &[static_ability(Layer::PtModify, |_, _, _, c| c.is(CardType::Creature), |q, source, c| {
+        let speed = q.state().player(q.state().obj(source).controller).speed.unwrap_or(0);
+        c.power = c.power.map(|p| p + i32::from(speed));
+    }, "Creatures get +X/+0, where X is your speed.")],
+    ..CardDef::BLANK
+};
+
 /// "All cards that aren't on the battlefield, spells, and permanents are [red] in addition to their other colors."
 fn every_card(q: &dyn LayerQuery, _: ObjectId, affected: ObjectId, _: &Chars) -> bool {
     !q.state().obj(affected).zone.is(ZoneKind::Gone)
@@ -114,7 +126,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 }
 
 fn game(players: usize) -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&DUNGEON, &PAINTER, &WARDED, &PALADIN, &HERALD, &CRAWLER, &FILLER, &EMBLEM, &MINE, &ABYSS, &SENTRY])));
+    let table = Box::leak(Box::new(CardTable::new([&DUNGEON, &PAINTER, &WARDED, &PALADIN, &DRIVER, &HERALD, &CRAWLER, &FILLER, &EMBLEM, &MINE, &ABYSS, &SENTRY])));
     Game::new(table, &Setup { decks: vec![vec![table.id_of(&FILLER); 20]; players], ..Default::default() })
 }
 
@@ -358,6 +370,23 @@ fn a_creature_dying_as_the_dungeon_is_completed_is_last_known_as_it_was_before()
     g.state.update_obj(dying, |o| o.damage = 2);
     assert!(check(&mut g));
     assert_eq!((completed(&g, A), Query::chars(&g, staying).power), (1, Some(3)), "the one that stays gets +1/+1 from now on");
+    assert!(!g.state.battlefield().contains(&dying));
+    assert_eq!(Query::chars(&g, dying).power, Some(2), "as it last existed");
+}
+
+/// Nor with the speed that check gives its controller (CR 704.5aa, 704.3).
+#[test]
+fn a_creature_dying_as_its_controller_gets_a_speed_is_last_known_as_it_was_before() {
+    let mut g = game(2);
+    let [_, dying, staying] = [&DRIVER, &WARDED, &WARDED].map(|def| {
+        let id = g.state.push_obj(Obj::new(g.cards.id_of(def), A, Zone::BATTLEFIELD));
+        g.state.zone_push(Zone::BATTLEFIELD, id);
+        id
+    });
+    g.state.see_statics();
+    g.state.update_obj(dying, |o| o.damage = 2);
+    assert!(check(&mut g));
+    assert_eq!((g.state.player(A).speed, Query::chars(&g, staying).power), (Some(1), Some(3)));
     assert!(!g.state.battlefield().contains(&dying));
     assert_eq!(Query::chars(&g, dying).power, Some(2), "as it last existed");
 }

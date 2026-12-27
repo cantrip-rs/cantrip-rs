@@ -317,15 +317,40 @@ fn move_together_seen(cx: &mut Cx, moves: &[Moving], reason: ZoneReason) -> (Vec
     (created, seen)
 }
 
+/// `move_together`, and with the moves, in the same event, `unattached` become unattached (CR 701.3d): what one check of the
+/// state-based actions does (CR 704.3). Nothing that leaves is last known without what came off it as it left. What the players
+/// `losing` in that check own leaves with them in the event too (CR 800.4a), told of after it (`leave_game`).
+pub(crate) fn move_and_unattach(cx: &mut Cx, moves: &[Moving], unattached: Vec<ObjectId>, losing: &[PlayerId], reason: ZoneReason) {
+    let with = Alongside { unattached, losing, ..Alongside::default() };
+    cx.instruction(|cx| replace::event(cx, |cx| move_together_in_event(cx, moves, reason, with)), |_| true);
+}
+
+/// `attachments_ending` for the attachments that come off where they are (`Alongside::unattached`): those `told` doesn't tell of.
+/// An Equipment moved off a permanent that leaves with its owner (`Alongside::losing`) was on it as it left (`equipped_left`).
+fn coming_off(cx: &Cx, with: &Alongside, told: &mut Vec<Event>) {
+    for event in told.iter_mut() {
+        if let Event::Unattached { attachment, from, equipped_left } = event {
+            *equipped_left |= with.losing.contains(&cx.s().obj(*from).owner) && cx.chars(*attachment).has_subtype(Subtype::Equipment);
+        }
+    }
+    for &a in &with.unattached {
+        if let Some(host) = Query::attached_to(cx, a)
+            && !told.iter().any(|e| matches!(*e, Event::Unattached { attachment, .. } if attachment == a))
+        {
+            told.push(Event::Unattached { attachment: a, from: host, equipped_left: false });
+        }
+    }
+}
+
 /// The attachments a departure ends (CR 701.3d), read before anything leaves: each permanent of `battlefield` attached to a
 /// permanent still there, where it or what it is attached to is `leaving` - an attachment leaving, and every one attached to
 /// something leaving. Each pair once, as `battlefield` holds each permanent once. An Equipment whose host leaves is told to
-/// have been on it as it left (`equipped_left`), its characteristics read here, before anything has.
-fn attachments_ending<'a>(cx: &'a Cx, battlefield: &'a [ObjectId], leaving: impl Fn(ObjectId) -> bool + 'a) -> impl Iterator<Item = Event> + 'a {
+/// have been on it as it left (`equipped_left`), its characteristics read here, before anything has: `q` is the game as it was then.
+fn attachments_ending<'a>(q: &'a impl Query, battlefield: &'a [ObjectId], leaving: impl Fn(ObjectId) -> bool + 'a) -> impl Iterator<Item = Event> + 'a {
     battlefield.iter().filter_map(move |&a| {
-        let host = cx.s().obj(a).attached_to?;
-        (live(cx.s(), host) && cx.s().obj(host).zone.is(ZoneKind::Battlefield) && (leaving(a) || leaving(host)))
-            .then(|| Event::Unattached { attachment: a, from: host, equipped_left: leaving(host) && cx.chars(a).has_subtype(Subtype::Equipment) })
+        let host = q.obj(a).attached_to?;
+        (live(q.state(), host) && q.obj(host).zone.is(ZoneKind::Battlefield) && (leaving(a) || leaving(host)))
+            .then(|| Event::Unattached { attachment: a, from: host, equipped_left: leaving(host) && q.chars(a).has_subtype(Subtype::Equipment) })
     })
 }
 
@@ -478,8 +503,9 @@ fn move_together_entering_moves(
     let left_battlefield = moves.iter().any(|m| matches!(cx.s().obj(m.id).zone.kind(), ZoneKind::Battlefield | ZoneKind::PhasedOut));
     // The permanents that could look back, as they are just before the moves (CR 603.10a): only for moves a look-back
     // ability can trigger on - leaving the battlefield or a graveyard, or a public object put into a hand or library (one
-    // from a hand or a library, public while a reveal of it is in effect, is known once its move is planned, below).
-    let looks_back = moves.iter().any(|m| {
+    // from a hand or a library, public while a reveal of it is in effect, is known once its move is planned, below) - or where
+    // something becomes unattached with them (CR 603.10c).
+    let looks_back = !with.unattached.is_empty() || moves.iter().any(|m| {
         let from = cx.s().obj(m.id).zone;
         from.is(ZoneKind::Battlefield)
             || from.is(ZoneKind::Graveyard)
@@ -491,6 +517,7 @@ fn move_together_entering_moves(
     let mut created = Vec::with_capacity(moves.len());
     // CR 701.3d: every attachment these moves end, read before any is made.
     events.extend(attachments_ending(cx, &before, |id| moves.iter().any(|m| m.id == id)));
+    coming_off(cx, &with, &mut events);
     // CR 614.12, 101.4: what replaces each object's move, and what it arrives with, is worked out against the game as it
     // is before any of them moves - so objects entering together do not see one another on the battlefield (a creature
     // entering with Gev gets none of his counters) and those leaving together still see one another - and only then do
@@ -556,6 +583,7 @@ fn move_together_entering_moves(
     if recapture {
         events.clear();
         events.extend(attachments_ending(cx, &before, |id| moves.iter().any(|m| m.id == id && live(cx.s(), id))));
+        coming_off(cx, &with, &mut events);
     }
     if let Some((proposals, _, _)) = &mixed {
         with.life.extend(proposals.iter().filter_map(|p| match *p {
@@ -763,13 +791,13 @@ fn move_together_entering_moves(
     // any of them is made (CR 101.4, 616.1): a permanent leaving in this action still stops or replaces them.
     with.retain(cx);
     // The permanents regenerated, shielded or otherwise replaced instead of moving stay (CR 701.19a, 614.6): no attachment
-    // of theirs ends for their sake.
+    // of theirs ends for their sake, but for one that comes off with the moves.
     if !regenerating.is_empty() || !shielded.is_empty() || !replaced.is_empty() || plans.len() < planned {
         let moving = |id: &ObjectId| plans.iter().any(|p| p.m.id == *id);
-        events.retain(|e| !matches!(e, Event::Unattached { attachment, from, .. } if !moving(attachment) && !moving(from)));
+        events.retain(|e| !matches!(e, Event::Unattached { attachment, from, .. } if !moving(attachment) && !moving(from) && !with.unattached.contains(attachment)));
         for event in &mut events {
             if let Event::Unattached { from, equipped_left, .. } = event {
-                *equipped_left &= moving(from);
+                *equipped_left &= moving(from) || with.losing.contains(&cx.s().obj(*from).owner);
             }
         }
     }
@@ -1350,6 +1378,15 @@ fn entered_attached(cx: &Cx, id: ObjectId) -> Option<Event> {
         (None, None) => return None,
     };
     Some(Event::Attached { attachment: id, to })
+}
+
+/// A state-based action takes `attachment` off what it is attached to (CR 704.5n, 704.5p): `unattach`, and a bestowed Aura attached to
+/// nothing already is a creature again too (CR 702.103f).
+pub(crate) fn come_off(cx: &mut Cx, attachment: ObjectId) {
+    unattach(cx, attachment);
+    if live(cx.s(), attachment) && cx.s().obj(attachment).bestowed {
+        cx.st().update_obj(attachment, |o| o.bestowed = false);
+    }
 }
 
 /// Unattaches an Aura or Equipment (CR 701.3d); it stays where it is. A bestowed Aura ceases to be bestowed (CR 702.103f). One
@@ -4074,25 +4111,15 @@ pub fn cease_together(cx: &mut Cx, objects: &[(Zone, ObjectId)]) {
     cease_together_as(cx, objects, None);
 }
 
-/// `cease_together`, each permanent as it was `then`, where that was taken: just before the loss its owner leaves the game
-/// with (CR 800.4i, 704.3), not as the loss, and what else the check that made it did, have left it.
-fn cease_together_as(cx: &mut Cx, objects: &[(Zone, ObjectId)], then: Option<&crate::settle::Then>) {
-    let retained_statics = if layers::has_lingering_statics(cx.cards(), cx.s()) {
-        let leaving: Vec<_> = objects.iter().filter_map(|&(zone, id)| zone.is(ZoneKind::Battlefield).then_some(id)).collect();
-        layers::departing_statics(cx.cards(), cx.s(), &cx.g.log, &leaving)
-    } else { Vec::new() };
-    let rows: Vec<LastKnown> = objects
-        .iter()
-        .map(|&(zone, id)| match then.and_then(|then| then.known(id).map(|(chars, controller)| (chars, controller, then.attached(id), then.producible(id)))) {
-            Some((chars, controller, attached, producible)) => {
-                // What it was attached to may have died in the check that made its owner lose: they left together (CR 704.3).
-                LastKnown { controller, attached, ..departure_known_from(cx, id, chars, producible) }
-            }
-            None if zone.is(ZoneKind::Battlefield) => departure_known_of(cx, id),
-            None => last_known_of(cx, id),
-        })
-        .collect();
-    for (&(zone, id), row) in objects.iter().zip(rows) {
+/// `cease_together`, each object as it was `then`, where that was taken: just before the loss its owner leaves the game
+/// with (CR 800.4i, 704.3), not as the loss, and what else the check that made it did, have left it. What was attached to it, what
+/// it was attached to, what goaded it and what it was in combat with may all have gone in that check: they left together.
+fn cease_together_as(cx: &mut Cx, objects: &[(Zone, ObjectId)], then: Option<&crate::settle::Leaving>) {
+    // An object that has come to be since then (a card on top of a library, no longer revealed, CR 401.6) is as it is now.
+    let since: Vec<(Zone, ObjectId)> = objects.iter().copied().filter(|&(_, id)| then.is_none_or(|then| then.row(id).is_none())).collect();
+    let since = crate::settle::Leaving::now(cx, &since);
+    for &(zone, id) in objects {
+        let row = *then.and_then(|then| then.row(id)).or_else(|| since.row(id)).expect("each was taken then or now");
         let row = cx.st().last_known_push(row);
         cx.st().zone_remove(zone, id);
         cx.st().update_obj(id, |o| {
@@ -4100,7 +4127,7 @@ fn cease_together_as(cx: &mut Cx, objects: &[(Zone, ObjectId)], then: Option<&cr
             o.last_known = Some(row);
         });
     }
-    for effect in retained_statics { cx.st().effect_push(effect); }
+    for &effect in then.iter().flat_map(|then| &then.statics).chain(&since.statics) { cx.st().effect_push(effect); }
 }
 
 /// Copies of cards and of spells that would go from the stack to another zone - countered, returned, resolved with no permanent
@@ -4140,12 +4167,11 @@ pub fn last_known_of(cx: &mut Cx, id: ObjectId) -> LastKnown {
 /// Only actual battlefield exits pay for this scan; entries, attacks, and damage snapshots do not.
 pub(crate) fn departure_known_of(cx: &mut Cx, id: ObjectId) -> LastKnown {
     let chars = layers::source_chars(cx.cards(), cx.s(), &cx.g.log, id);
-    departure_known_from(cx, id, &chars, None)
+    departure_known_from(cx, id, &chars)
 }
 
-/// `departure_known_of` with `id`'s characteristics `chars` already worked out, and what it could produce where that was judged
-/// before the event that takes it (`settle::BeforeLoss`): the board since isn't asked again (CR 608.2h).
-fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars, producible: Option<(ColorSet, bool)>) -> LastKnown {
+/// `departure_known_of` with `id`'s characteristics `chars` already worked out.
+fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars) -> LastKnown {
     let enchanted = cx.battlefield_source_is_enchanted(id);
     let modified = Query::is_modified(cx, id);
     let mut row = last_known_from(cx, id, chars);
@@ -4154,7 +4180,7 @@ fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars, producible: Op
     row.modified = modified;
     row.suspected = Query::is_suspected(cx, id);
     row.goaded = !Query::goaders(cx, id).is_empty();
-    row.producible = producible.or_else(|| crate::mana::yields::producible_as_it_leaves(cx, id));
+    row.producible = crate::mana::yields::producible_as_it_leaves(cx, id);
     row
 }
 
@@ -6944,6 +6970,10 @@ struct Alongside<'a> {
     removed: Vec<(Option<PlayerId>, ObjectId, CounterKind, i32)>,
     /// The moves whose replacements the caller has worked out (`judge_moves`).
     judged: Vec<Judged>,
+    /// The attachments that become unattached where they are (CR 701.3d), told of with those the moves end (`coming_off`).
+    unattached: Vec<ObjectId>,
+    /// The players who lose in the state-based check that makes the moves: what they own leaves in the same event (CR 704.3, 800.4a).
+    losing: &'a [PlayerId],
 }
 
 impl Alongside<'_> {
@@ -6959,6 +6989,11 @@ impl Alongside<'_> {
 
     /// It happens, but for the damage, already dealt: what is to be announced of it is added to `events`. The life lost.
     fn happen(self, cx: &mut Cx, events: &mut Vec<Event>) -> i32 {
+        for &attachment in &self.unattached {
+            if live(cx.s(), attachment) {
+                cx.st().update_obj(attachment, |o| (o.attached_to, o.attached_player, o.bestowed) = (None, None, false));
+            }
+        }
         if !self.tokens.is_empty() {
             tokens_enter(cx, &self.tokens, None, None, events);
         }
@@ -8874,8 +8909,13 @@ fn nowhere(cx: &mut Cx, left: ObjectId) -> ObjectId {
 /// An object in no zone that keeps the permanent `id` as it is now, with the characteristics `chars` (CR 608.2h), in what its
 /// controller had as they leave the game (`Had`, CR 800.4i): the permanent itself goes on being its owner's, who stays.
 pub(crate) fn as_it_was(cx: &mut Cx, id: ObjectId, chars: &Chars) -> ObjectId {
-    let row = departure_known_from(cx, id, chars, None);
+    let row = departure_known_from(cx, id, chars);
     cx.st().push_as_it_was(id, row)
+}
+
+/// Every object `players` own, wherever it is, with its zone: what leaves the game with them (CR 800.4a).
+pub(crate) fn owned_by(s: &GameState, players: &[PlayerId]) -> Vec<(Zone, ObjectId)> {
+    s.zones.iter().flatten().copied().filter(|&id| players.contains(&s.obj(id).owner)).map(|id| (s.obj(id).zone, id)).collect()
 }
 
 /// Players have left a game that goes on without them, at once (CR 800.4a; those losing in one state-based check, CR 704.3):
@@ -8900,7 +8940,6 @@ pub(crate) fn leave_game(cx: &mut Cx, players: &[PlayerId], before: Option<crate
     // The permanents among what they own, phased in (a phased-out one leaves the game but not the battlefield as far as
     // its abilities go, CR 603.6c, 702.26d), the attachments their leaving ends, and the game as it was just before.
     let departing: Vec<ObjectId> = cx.s().battlefield().iter().copied().filter(|&id| players.contains(&cx.s().obj(id).owner)).collect();
-    let mut events: Vec<Event> = attachments_ending(cx, cx.s().battlefield(), |id| departing.contains(&id)).collect();
     let taken;
     let before = match before {
         Some(before) => Some(before),
@@ -8910,23 +8949,19 @@ pub(crate) fn leave_game(cx: &mut Cx, players: &[PlayerId], before: Option<crate
         }
         None => None,
     };
+    let mut events: Vec<Event> = match before {
+        Some(before) => attachments_ending(&crate::settle::BoardThen { q: &*cx, then: before.then }, cx.s().battlefield(), |id| departing.contains(&id)).collect(),
+        None => Vec::new(),
+    };
     // Everything they own, wherever it is, leaves at once: each as it was before any of them left (`cease_together`).
-    let owned: Vec<(Zone, ObjectId)> = cx
-        .s()
-        .zones
-        .iter()
-        .flatten()
-        .copied()
-        .filter(|&id| players.contains(&cx.s().obj(id).owner))
-        .map(|id| (cx.s().obj(id).zone, id))
-        .collect();
+    let owned = owned_by(cx.s(), players);
     for at in (0..cx.s().stack.len()).rev() {
         let item = cx.s().stack[at];
         if item.kind == StackKind::Spell && players.contains(&cx.s().obj(item.object).owner) {
             cx.st().stack_remove(at);
         }
     }
-    cease_together_as(cx, &owned, before.map(|before| before.then));
+    cease_together_as(cx, &owned, before.and_then(|before| before.then.leaving()));
     // A dungeon among them took their venture marker with it (CR 309.4).
     for &p in players {
         cx.st().update_player(p, |pl| pl.room = 0);
