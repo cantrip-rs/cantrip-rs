@@ -63,6 +63,9 @@ pub struct Frame {
     /// not judged yet (CR 603.8). The resolution goes on with it when answered, as a run never stopped would
     /// (`cantrip_rules::StateCheck`).
     pub unjudged: bool,
+    /// For a staged resolution waiting on a question: which of its targets were legal as it began (CR 608.2b), which the
+    /// stages after go on with. A run redone from its start makes the check again.
+    pub target_check: TargetCheck,
     /// Top cards at the start of an announcement or special action (CR 401.5).
     /// New top cards cannot be revealed or looked at before that procedure finishes.
     pub library_tops: Option<Box<[Option<ObjectId>]>>,
@@ -143,6 +146,7 @@ impl Frame {
             scratch: [0; 4],
             effect_reveal_start: None,
             unjudged: false,
+            target_check: TargetCheck::NOT_MADE,
             library_tops: None,
             mana_abilities: Vec::new(),
         }
@@ -168,7 +172,7 @@ impl Frame {
 impl PartialEq for Frame {
     fn eq(&self, other: &Frame) -> bool {
         self.position() == other.position() && self.library_tops == other.library_tops && self.mana_abilities == other.mana_abilities
-            && self.effect_reveal_start == other.effect_reveal_start
+            && self.effect_reveal_start == other.effect_reveal_start && self.target_check == other.target_check
     }
 }
 
@@ -180,6 +184,7 @@ impl std::hash::Hash for Frame {
         self.library_tops.hash(state);
         self.mana_abilities.hash(state);
         self.effect_reveal_start.hash(state);
+        self.target_check.hash(state);
     }
 }
 

@@ -6111,18 +6111,21 @@ fn damage_together_event(cx: &mut Cx, hits: &[(ObjectId, Target, u32)]) -> Vec<u
 pub(crate) struct DamageOutcome { pub amount: u32, pub result: Option<DamageResult> }
 
 pub(crate) fn damage_batch(cx: &mut Cx, hits: &[(ObjectId, Target, u32)], combat: bool) -> (Vec<DamageOutcome>, Vec<Event>, DamageBatch) {
-    // CR 120.8: zero damage is not an event. Remove it before snapshots, replacement ordering or prevention,
-    // but retain one return slot per original assignment. The usual all-positive path allocates no filter.
-    if hits.iter().any(|&(_, _, amount)| amount == 0) {
-        let nonzero: Vec<_> = hits.iter().copied().filter(|&(_, _, amount)| amount != 0).collect();
+    // CR 120.8: zero damage is not an event, and none can be dealt to an object that is not a battle, a creature or a
+    // planeswalker (CR 120.1a), as a target may no longer be after an earlier instruction. Remove both before snapshots,
+    // replacement ordering or prevention, but retain one return slot per original assignment. The usual path allocates no filter.
+    let deals = |cx: &Cx, &(_, target, amount): &(ObjectId, Target, u32)| amount != 0 && replace::damage_recipient(cx, target);
+    if hits.iter().any(|hit| !deals(cx, hit)) {
+        let dealing: Vec<bool> = hits.iter().map(|hit| deals(cx, hit)).collect();
+        let nonzero: Vec<_> = hits.iter().zip(&dealing).filter(|&(_, &deals)| deals).map(|(&hit, _)| hit).collect();
         if nonzero.is_empty() {
             return (hits.iter().map(|_| DamageOutcome { amount: 0, result: None }).collect(), Vec::new(), DamageBatch::default());
         }
         let (results, events, batch) = damage_batch_nonzero(cx, &nonzero, combat);
         let mut results = results.into_iter();
-        let restored = hits.iter().map(|&(_, _, amount)| {
-            if amount == 0 { DamageOutcome { amount: 0, result: None } }
-            else { results.next().expect("each nonzero damage assignment has a result") }
+        let restored = dealing.iter().map(|&deals| {
+            if deals { results.next().expect("each damage assignment dealt has a result") }
+            else { DamageOutcome { amount: 0, result: None } }
         }).collect();
         return (restored, events, batch);
     }

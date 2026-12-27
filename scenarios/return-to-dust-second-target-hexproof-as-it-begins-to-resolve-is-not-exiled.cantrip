@@ -1,0 +1,47 @@
+# Return to Dust targets Bot2's Lost in the Maze ("tapped creatures you control have hexproof") and Ornithopter. Bot2 taps the
+# Ornithopter for its Springleaf Drum in response, so it has hexproof as the spell begins to resolve, which is when its targets
+# are checked, once (CR 608.2b). Exiling the enchantment takes the hexproof away, but the Ornithopter was an illegal target and
+# is not exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Return to Dust
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Lost in the Maze
+Ornithopter
+Springleaf Drum
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Springleaf Drum.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Lost in the Maze.Cast(X: 0)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Return to Dust.Cast
+Bot1.Target(Bot2.Battlefield.Lost in the Maze)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Springleaf Drum.Activate(Tap: Ornithopter; Color: Blue)
+Bot2.Pass
+
+[Expect]
+Bot2.Exile.Lost in the Maze.Colors.Count = 1
+Bot2.Battlefield.Ornithopter.Tapped = true

@@ -1770,6 +1770,7 @@ impl GameState {
     pub fn set_item_targets(&mut self, item: &mut StackItem, targets: &[Target], spec_of: &[u8], shares: &[u32]) {
         // Counted in a u32: every target is a different object or player (CR 115.3), which the event cap bounds (RX-1).
         item.target_count = crate::count_u32(targets.len());
+        item.target_check = TargetCheck::NOT_MADE;
         let n = item.target_count as usize;
         item.inline_targets = [Target::None; INLINE_TARGETS];
         item.inline_spec_of = [0; INLINE_TARGETS];
@@ -1799,12 +1800,34 @@ impl GameState {
         }
     }
 
+    /// Records on `item`, the copy its resolution follows, whether each of its targets, in the order chosen, is legal as that
+    /// begins (CR 608.2b, `TargetCheck`). Only a check that found an illegal one writes to the arena, journaled.
+    pub fn set_target_check(&mut self, item: &mut StackItem, legal: &[bool]) {
+        item.target_check = TargetCheck::ALL_LEGAL;
+        if legal.contains(&false) {
+            let start = self.share_arena.len();
+            self.share_arena.extend(legal.iter().map(|&l| u32::from(l)));
+            self.log(Undo::SharesPushed(start));
+            item.target_check = TargetCheck::each(crate::count_u32(start));
+        }
+    }
+
+    /// Whether target `slot` of a resolving item was legal as its resolution began (CR 608.2b), or None for an item whose
+    /// check isn't made.
+    pub fn checked_legal(&self, item: &StackItem, slot: usize) -> Option<bool> {
+        if item.target_check == TargetCheck::NOT_MADE {
+            return None;
+        }
+        Some(slot < item.target_count as usize && item.target_check.start().is_none_or(|start| self.share_arena[start + slot] != 0))
+    }
+
     /// Changes a stack item's target `slot` to `to`, keeping the rest.
     pub fn set_item_target(&mut self, item: &mut StackItem, slot: usize, to: Target) {
         if slot >= item.target_count as usize {
             return;
         }
         if item.holds_its_targets() {
+            item.target_check = TargetCheck::NOT_MADE;
             item.inline_targets[slot] = to;
             return;
         }
@@ -3035,7 +3058,7 @@ mod tests {
             serial: 0,
             gift: None,
             shares: StackItem::NO_SHARES,
-            opponent_choosing: None,
+            opponent_choosing: None, target_check: Default::default(),
             spill: 0,
             exile_instead: ExileInsteads::NONE,
             flashback: false,

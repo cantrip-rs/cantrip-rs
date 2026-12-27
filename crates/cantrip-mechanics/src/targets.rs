@@ -1066,8 +1066,8 @@ pub fn targets_only(q: &dyn Query, item: &StackItem, this: Target) -> bool {
     chosen.peek().is_some() && chosen.all(|&target| target == this)
 }
 
-/// The object a resolving item targeted in `slot`, if the target is still legal (CR 608.2b) and is an object (not a
-/// player). Every effect that acts on "target [thing]" begins here rather than pairing `target_legal` with a pattern
+/// The object a resolving item targeted in `slot`, if the target was legal as the resolution began (CR 608.2b), is still there
+/// (`Game::target_legal`) and is an object (not a player). Every effect that acts on "target [thing]" begins here rather than pairing `target_legal` with a pattern
 /// match. Used by `destroy_target`, `exile_target` and by most of the cards that act on one target.
 pub fn object(g: &dyn Game, item: &StackItem, slot: usize) -> Option<ObjectId> {
     if slot < item.target_count as usize && g.target_legal(item, slot) { g.state().target(item, slot).object() } else { None }

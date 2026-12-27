@@ -578,7 +578,7 @@ mod tests {
             serial: 0,
             gift: None,
             shares: StackItem::NO_SHARES,
-            opponent_choosing: None,
+            opponent_choosing: None, target_check: Default::default(),
             spill: 0,
             exile_instead: ExileInsteads::NONE,
             flashback: false,

@@ -1882,7 +1882,9 @@ fn redirectable(cx: &Cx, d: &DamageEvent) -> bool {
     damage_recipient(cx, d.target) && !crate::static_rules::damage_cant_be_redirected(cx, d.source, d.target, d.combat)
 }
 
-fn damage_recipient(q: &dyn Query, target: Target) -> bool {
+/// Whether damage can be dealt to `target`: a player in the game, or a battle, creature or planeswalker on the battlefield (CR
+/// 120.1, 120.1a).
+pub(crate) fn damage_recipient(q: &dyn Query, target: Target) -> bool {
     match target {
         Target::Player(p) => q.state().players.get(p.index()).is_some_and(|p| !p.lost),
         Target::Object(id) if id.index() < q.state().objects.len() && live(q.state(), id) && q.is_on_battlefield(id) => {

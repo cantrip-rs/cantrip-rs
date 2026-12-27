@@ -5,7 +5,7 @@ use std::borrow::Cow;
 use cantrip_api::*;
 
 use crate::layers::{self, live};
-use crate::{Cx, Flow, R, ops};
+use crate::{Cx, Flow, R, Stop, ops};
 
 /// The card a spell on the stack was cast as: its Adventure's or Omen's while it is cast as one (CR 716.3b, 721.3b), a
 /// double-faced spell's face that is up (CR 712.6b, 712.6e), a bestowed one's Aura (CR 702.103b).
@@ -239,6 +239,8 @@ fn part(cx: &mut Cx, item: &StackItem, specs: std::ops::Range<usize>) -> StackIt
     let shares = if shares.is_empty() { Vec::new() } else { shares[from..to].to_vec() };
     let mut sub = *item;
     cx.st().set_item_targets(&mut sub, &targets, &of, &shares);
+    // They were checked with the rest of the item's, once (CR 608.2b).
+    sub.target_check = item.target_check.starting_at(from);
     sub
 }
 
@@ -328,13 +330,50 @@ pub(crate) fn item_targeting_asker(q: &dyn Query, item: &StackItem) -> Asker {
     q.item_asker(item, item.controller)
 }
 
-/// Whether target `slot` of an item is still legal (CR 608.2b): the target is still what it was, the slot's filter
-/// still takes it, nothing forbids the source to target it, and for a slot whose targets together are judged
-/// (`TargetSpec::together`), the rule still allows the slot's targets together (`together_legal`), or none of them is legal
-/// (Nethroi, Apex of Death's ruling).
+/// Whether an item's instructions may act on its target `slot` (CR 608.2b). While it resolves, that is whether the target was
+/// legal as the resolution began (`check_targets`) and is still there (`still_there`): an instruction that gives the target
+/// hexproof, or makes it no longer what the slot asks for, doesn't keep the later ones from it. An instruction that needs more
+/// of it asks for that itself (a fight, for two creatures: CR 701.14b).
+///
+/// Before that it is whether the target is legal now: the target is still what it was, the slot's filter still takes it, nothing
+/// forbids the source to target it, and for a slot whose targets together are judged (`TargetSpec::together`), the rule still
+/// allows the slot's targets together (`together_legal`), or none of them is legal (Nethroi, Apex of Death's ruling).
 pub fn target_legal(cards: &'static CardTable, state: &GameState, events: &[Record], item: &StackItem, slot: usize) -> bool {
+    if let Some(legal) = state.checked_legal(item, slot) {
+        return legal && still_there(state, state.target(item, slot));
+    }
     let targets = state.targets(item);
     legal_alone(cards, state, events, item, targets, slot).is_some_and(|spec| spec.together.is_none() || together_legal(cards, state, events, item, targets, slot, &spec))
+}
+
+/// Whether what a resolving item targeted still exists as the object, ability or player it was: one that changed zones is
+/// another object (CR 400.7), a phased-out permanent is treated as though it doesn't exist (CR 702.26b), and a player who left
+/// the game is gone (CR 800.4a).
+fn still_there(state: &GameState, target: Target) -> bool {
+    match target {
+        Target::None => false,
+        Target::Object(id) => live(state, id) && !state.obj(id).zone.is(ZoneKind::PhasedOut),
+        Target::Ability(serial) => state.stack.iter().any(|i| i.serial == serial && i.kind != StackKind::Spell),
+        Target::Player(p) => !state.player(p).lost,
+    }
+}
+
+/// Checks the targets of `item` once, as its resolution begins (CR 608.2b): the item its instructions are followed with, which
+/// says which of them are legal, and whether every target it chose is illegal, so that it doesn't resolve. A resolution run again from its start with the
+/// answer to its question checks the same position, so it finds the same.
+fn check_targets(cx: &mut Cx, mut item: StackItem) -> (StackItem, bool) {
+    let count = item.target_count as usize;
+    // An "up to" slot that chose nothing has nothing illegal.
+    let chosen = |cx: &Cx, slot: usize| cx.s().target(&item, slot) != Target::None;
+    let legal = |cx: &Cx, slot: usize| !chosen(cx, slot) || target_legal(cx.cards(), cx.s(), &cx.g.log, &item, slot);
+    let Some(first_illegal) = (0..count).find(|&slot| !legal(cx, slot)) else {
+        cx.st().set_target_check(&mut item, &[]);
+        return (item, false);
+    };
+    let each: Vec<bool> = (0..count).map(|slot| slot < first_illegal || slot > first_illegal && legal(cx, slot)).collect();
+    let fizzles = !(0..count).any(|slot| each[slot] && chosen(cx, slot));
+    cx.st().set_target_check(&mut item, &each);
+    (item, fizzles)
 }
 
 /// The spec target `slot` of `item` was chosen for, if the target is legal by itself, the item's targets being `targets`: every
@@ -933,12 +972,24 @@ fn resolve_inner(cx: &mut Cx, summarize_terminal_mana: bool) -> R<Flow> {
     let Some(&item) = cx.resolving() else { return Ok(Flow::Done) };
     // Nothing of the ability's own text is read yet (`Cx::own_text`), whatever a run cut short by a panic left.
     cx.g.own_text.set(false);
+    // CR 608.2b: a spell or ability whose every target has become illegal does nothing. A staged run goes on with the check
+    // its first stage made, as it has begun to resolve.
+    let (item, fizzles) = match cx.s().agenda.get(cx.frame).map_or(TargetCheck::NOT_MADE, |f| f.target_check) {
+        TargetCheck::NOT_MADE => check_targets(cx, item),
+        target_check => (StackItem { target_check, ..item }, false),
+    };
+    let flow = resolve_checked(cx, item, fizzles, summarize_terminal_mana);
+    let at = cx.frame;
+    if matches!(flow, Err(Stop::Suspend)) && cx.s().agenda.get(at).is_some_and(|f| f.staged && f.target_check != item.target_check) {
+        cx.st().update_frame(at, |f| f.target_check = item.target_check);
+    }
+    flow
+}
+
+/// Resolves `item`, its targets checked (`check_targets`): `fizzles` when all of them are illegal.
+fn resolve_checked(cx: &mut Cx, item: StackItem, mut fizzles: bool, summarize_terminal_mana: bool) -> R<Flow> {
     let on_stack = |cx: &Cx| cx.s().stack.iter().rposition(|i| i.serial == item.serial);
 
-    // CR 608.2b: a spell or ability whose every target has become illegal does nothing.
-    let count = item.target_count as usize;
-    let chose_any = cx.s().targets(&item).iter().any(|&t| t != Target::None);
-    let mut fizzles = chose_any && (0..count).all(|slot| !target_legal(cx.cards(), cx.s(), &cx.g.log, &item, slot));
     // CR 702.103e: a bestowed Aura spell whose target is illegal does not fizzle: it ceases to be bestowed and resolves as
     // the creature spell it is.
     if fizzles && item.kind == StackKind::Spell && cx.s().obj(item.object).bestowed {

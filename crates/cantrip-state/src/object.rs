@@ -1967,6 +1967,44 @@ pub struct StackItem {
     /// For a delayed triggered ability, the value the resolution that created it chose for it (`Delayed::chosen`, CR 607.2d):
     /// what its effect reads. A copy of it has the same (CR 707.10). None for any other.
     pub chosen: Option<ChosenValue>,
+    /// Which of its targets were legal as its resolution began (CR 608.2b): set on the copy of the item its instructions are
+    /// followed with, never on the one on the stack.
+    pub target_check: TargetCheck,
+}
+
+/// What the one check of a resolving item's targets found (CR 608.2b), made as its resolution begins: what its own instructions
+/// change after that makes no target illegal. Setting the item's targets takes it back (`GameState::set_item_targets`).
+/// Where at least one was not legal, it is where the answers, 1 for a legal target and parallel to `targets`, start in the
+/// game's share arena; a number, as `StackItem::shares` is, for the room it takes in every frame and stack item.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct TargetCheck(u32);
+
+impl TargetCheck {
+    /// Not made: the item isn't resolving, and its targets are judged as they are now.
+    pub const NOT_MADE: TargetCheck = TargetCheck(u32::MAX);
+    /// Every target chosen was legal.
+    pub const ALL_LEGAL: TargetCheck = TargetCheck(u32::MAX - 1);
+
+    /// The answers that start at `start` in the share arena.
+    pub(crate) const fn each(start: u32) -> TargetCheck {
+        TargetCheck(start)
+    }
+
+    /// Where the answers start in the share arena, if they are kept there.
+    pub(crate) fn start(self) -> Option<usize> {
+        (self != Self::NOT_MADE && self != Self::ALL_LEGAL).then_some(self.0 as usize)
+    }
+
+    /// The check of the part of the item's targets from `from` on.
+    pub fn starting_at(self, from: usize) -> TargetCheck {
+        self.start().map_or(self, |start| TargetCheck((start + from) as u32))
+    }
+}
+
+impl Default for TargetCheck {
+    fn default() -> TargetCheck {
+        TargetCheck::NOT_MADE
+    }
 }
 
 impl StackItem {

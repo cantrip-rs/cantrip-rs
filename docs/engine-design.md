@@ -276,6 +276,16 @@ answers so far replayed, and continues past the question. The mutations it made 
 and rolled back before the re-run, and card code is deterministic, so this is exact. It costs about 0.2 us per
 question over writing each card as explicit stages, which the spike measured, and keeps every card readable.
 
+The targets are checked once, as the resolution begins and before anything it does (CR 608.2b): `resolve::check_targets`
+records which are legal on the copy of the stack item the card's code is given (`StackItem::target_check`), and each mode,
+fused half and spliced text gets its part of that record. A run from the start checks the same position again and finds the
+same; a run in stages keeps the record in its frame. `Game::target_legal`, and so `targets::object` and everything built on it,
+answers from the record together with whether the target is still there - the same object (400.7), not phased out (702.26b), a
+player still in the game - whenever the card asks. So a card may ask between its instructions: a target the first one gave
+hexproof, or made no creature, is still acted on. An instruction that needs more of its object asks for that itself, by name:
+a fight for two creatures (701.14b), damage for a battle, creature or planeswalker (120.1a), an attachment for what it can be
+attached to.
+
 Every answer is checked against its question before the card sees it (`cantrip-rules/src/validate.rs`): a card that was
 not offered, the wrong number, an over-budget total is refused and asked again, so a card's file reads the choice and
 nothing else.

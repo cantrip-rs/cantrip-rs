@@ -3079,7 +3079,9 @@ pub trait Game: Query {
     fn begin_effect_reveal(&mut self, player: PlayerId, cards: &[ObjectId]);
     /// End the most recent matching effect reveal; a zone change also ends visibility of its old object.
     fn end_effect_reveal(&mut self, cards: &[ObjectId]);
-    /// Whether target `slot` of the resolving item is still legal (CR 608.2b).
+    /// Whether the resolving item's instructions may act on its target `slot`: it was legal as the resolution began, checked
+    /// once (CR 608.2b), and is still the object, ability or player it was (CR 400.7). What an earlier instruction gave it
+    /// (hexproof) or took from it (being a creature) doesn't change the answer; one that needs such a condition asks for it.
     fn target_legal(&self, item: &StackItem, slot: usize) -> bool;
     /// A cost paid as the spell or ability resolves (CR 118.12, 608.2d): "[payer] may pay [cost]. If they do, ...", and
     /// "... unless [payer] pays [cost]" (CR 118.12a). `cost` is its mana and its life (`cost("{W}{B}").and(life(2))`), one
