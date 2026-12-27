@@ -1,0 +1,51 @@
+# Elite Skirmisher: "you may tap target creature." The target is chosen as the trigger goes on the stack, any
+# creature, and the choice to tap it is made as it resolves (CR 603.5). Bot1 declines and Bot2's Memnite stays
+# untapped; the second time it taps its own Ornithopter.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Elite Skirmisher
+Ornithopter
+Brute Force x2
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Skirmisher.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Elite Skirmisher)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 1
+? Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Elite Skirmisher)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Ornithopter.Tapped = true

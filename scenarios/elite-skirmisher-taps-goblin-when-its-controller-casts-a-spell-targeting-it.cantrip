@@ -1,0 +1,56 @@
+# Elite Skirmisher, heroic: "you may tap target creature" (CR 603.2, 601.2c, 603.3d). Bot1's 3/1 Skirmisher waits; on T2 Bot2 casts Goblin Raiders, then Bot1 casts
+# Brute Force (+3/+3) at the Skirmisher from its kept Black Lotus. The trigger taps the Goblin; the Skirmisher is 6/4.
+
+[Bot1 Deck]
+Elite Skirmisher
+Mox Pearl
+Mox Ruby
+Black Lotus
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Mons's Goblin Raiders
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Elite Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Elite Skirmisher)
+Bot1.Target(Bot2.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Elite Skirmisher.Power = 6
+Bot1.Battlefield.Elite Skirmisher.Toughness = 4
+Bot2.Battlefield.Mons's Goblin Raiders.Tapped = true
