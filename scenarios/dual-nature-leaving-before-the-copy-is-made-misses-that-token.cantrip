@@ -1,0 +1,39 @@
+# With Memnite's trigger on the stack Dual Nature is destroyed: its last ability finds no token yet, and the one made afterwards stays
+# (the card's ruling).
+
+[Variant]
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x3
+Dual Nature
+Memnite
+Naturalize
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dual Nature.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Naturalize.Cast(Dual Nature)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Memnite

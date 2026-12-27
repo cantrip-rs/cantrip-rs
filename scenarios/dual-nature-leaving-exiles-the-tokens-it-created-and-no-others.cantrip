@@ -1,0 +1,52 @@
+# Naturalize destroys Dual Nature: the Grizzly Bears token made with it is exiled. The Goblins of Dragon Fodder stay, and so does the
+# copy of the Bears token that Cackling Counterpart made, no token created with this enchantment (CR 607.2c).
+
+[Variant]
+Bot1: hand 11; maximum 16
+
+[Bot1 Deck]
+Black Lotus x6
+Dual Nature
+Grizzly Bears
+Dragon Fodder
+Cackling Counterpart
+Naturalize
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Dual Nature.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Hand.Cackling Counterpart.Cast(Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#3.ManaValue = 2
+? Bot1.Battlefield.Grizzly Bears#4 = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Naturalize.Cast(Dual Nature)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Grizzly Bears#2.ManaValue = 2
+? Bot1.Battlefield.Grizzly Bears#3 = (absent)
+? Bot1.Battlefield.Grizzly Bears#1.Token = (absent)
+? Bot1.Battlefield.Grizzly Bears#2.Token = true
+
+[Expect]
+Bot1.Battlefield = Goblin Token; Goblin Token; Grizzly Bears; Grizzly Bears
