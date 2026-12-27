@@ -1,0 +1,41 @@
+# Heartless Pillage raid: Turn 1 Bot1 casts Memnite with a Black Lotus. Turn 3 Memnite attacks Bot2, an empty board, so Bot1 has attacked this
+# turn (CR 508.1a). In the second main phase it casts the second Black Lotus for three black to pay for Pillage. Bot2
+# discards two cards and Bot1 makes one Treasure, untapped. Bot2 starts with seven cards, draws on turn 2 and discards one to hand
+# size at that cleanup (CR 514.1), so its graveyard holds three cards after Pillage: the cleanup card and the two Pillage cards.
+
+[Bot1 Deck]
+Black Lotus x2
+Memnite
+Heartless Pillage
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Heartless Pillage.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt; Island)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 19
+Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Treasure Token.Tapped = false

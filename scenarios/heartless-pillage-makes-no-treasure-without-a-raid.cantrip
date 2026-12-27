@@ -1,0 +1,26 @@
+# Heartless Pillage ({2}{B}): "Target opponent discards two cards. Raid - If you attacked this turn, create a Treasure token." Turn 1
+# Bot1 has not attacked, so Bot2 discards two cards and Bot1 gets no Treasure. Black Lotus pays the {2}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Heartless Pillage
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Heartless Pillage.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Lightning Bolt; Island)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Graveyard = Heartless Pillage; Black Lotus
