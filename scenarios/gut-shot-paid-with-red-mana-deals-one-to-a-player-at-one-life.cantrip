@@ -1,0 +1,28 @@
+# Gut Shot's {R/P} paid with {R} from Mox Ruby: Bot1 is at 1 life, so paying 2 life is not allowed and the mana must
+# pay. Bot2 goes from 20 to 19 and Bot1 stays at 1; Gut Shot resolves, so its cost was paid (CR 107.4f, 601.2f).
+
+[Life]
+Bot1: 1
+
+[Bot1 Deck]
+Mox Ruby
+Gut Shot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 1
+Bot2.Life = 19
+Bot1.Graveyard = Gut Shot
