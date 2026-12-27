@@ -1,0 +1,55 @@
+# Cauldron Haze with an illegal target still acts on the legal one (CR 608.2b). In response to it Lightning Bolt kills Grizzly
+# Bears, which has no persist yet and stays in the graveyard. Haze then resolves for Hill Giant alone, and the Giant comes back
+# from Damnation.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Grizzly Bears
+Cauldron Haze
+Lightning Bolt
+Damnation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cauldron Haze.Cast(Ability: Without paying)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears; Bot1.Battlefield.Hill Giant)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Damnation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hill Giant.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Grizzly Bears = (absent)

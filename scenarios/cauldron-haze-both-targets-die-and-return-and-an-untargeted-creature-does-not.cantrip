@@ -1,0 +1,51 @@
+# Cauldron Haze gives persist to each of its targets and to nothing else (CR 115.1a, 702.79a). Bot1 targets its Hill Giant and
+# Bot2's Grizzly Bears, not its Memnite; Damnation then kills all three. The Giant and the Bears each return under their owner's
+# control with a -1/-1 counter; Memnite stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Memnite
+Cauldron Haze
+Damnation
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cauldron Haze.Cast(Ability: Without paying)
+Bot1.Target(Bot1.Battlefield.Hill Giant; Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Damnation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hill Giant.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Grizzly Bears.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Memnite = (absent)
