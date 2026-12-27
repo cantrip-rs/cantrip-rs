@@ -1,0 +1,42 @@
+# Fateful Handoff: "An opponent gains control of that permanent" leaves the choice to Bot1 as the spell resolves (CR 608.2d). With two
+# opponents Bot1 may not choose itself, and gives Memnite (mana value 0, so no card is drawn: Bot1 has its seventh card and its draw
+# for turn 1) to Bot3.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Fateful Handoff
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fateful Handoff.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.ChoosePlayer(Bot1)
+Bot1.ChoosePlayer(Bot3)
+? Bot1.Hand = Swamp; Swamp
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Mox Ruby; Mox Pearl
+Bot2.Battlefield =
+Bot3.Battlefield = Memnite

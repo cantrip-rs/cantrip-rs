@@ -1,0 +1,6 @@
+{
+  "name": "Fateful Handoff",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Draw cards equal to the mana value of target artifact or creature you control. An opponent gains control of that permanent."
+}
