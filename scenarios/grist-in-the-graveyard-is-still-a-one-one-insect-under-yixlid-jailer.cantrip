@@ -1,0 +1,42 @@
+# "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types" is one effect in layer 4
+# and layer 7. Yixlid Jailer ("Cards in graveyards lose all abilities") takes the ability in layer 6, when the effect has made the
+# card an Insect creature card, so it goes on to make it 1/1 (CR 613.6).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Faithless Looting
+Yixlid Jailer
+Grist, the Hunger Tide
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grist, the Hunger Tide; Swamp)
+? Bot1.Graveyard.Grist, the Hunger Tide.Power = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Emerald; Yixlid Jailer
+Bot1.Graveyard.Grist, the Hunger Tide.Subtypes = Grist; Insect
+Bot1.Graveyard.Grist, the Hunger Tide.Power = 1
+Bot1.Graveyard.Grist, the Hunger Tide.Toughness = 1

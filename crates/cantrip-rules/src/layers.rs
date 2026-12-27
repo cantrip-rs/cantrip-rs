@@ -1508,7 +1508,9 @@ fn own_statics(cx: &Ctx, o: &ObjCtx, layer: Layer, chars: &mut Chars) {
         DEFINING.with(|d| d.borrow_mut().push(o.id));
     }
     for (st, by, primary) in own {
-        if lost {
+        // A later part of an effect that began in layer 4 or 5, before the ability was lost, goes on applying (CR 613.6;
+        // `StaticDef::continues`, whose first part is of such a layer for an ability of the object's own).
+        if lost && !st.continues {
             // A lost CDA does not redefine the copied box. Only the primary card's star-valued box needs its
             // CR 208.2a fallback; an exception or a component never supplies the merged permanent's box.
             if primary && let Some((power, toughness)) = st.lost_pt {

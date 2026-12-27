@@ -4,7 +4,8 @@ use cantrip_mechanics::{targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types": a
-/// characteristic-defining ability (CR 604.3) that works in every zone, in two layers (CR 613.1d, 613.4a).
+/// characteristic-defining ability (CR 604.3) that works in every zone, one effect in two layers (CR 613.1d, 613.4a,
+/// 613.6): under Yixlid Jailer the card in a graveyard is still 1/1.
 fn insect_types(q: &dyn LayerQuery, grist: ObjectId, chars: &mut Chars) {
     if !q.state().obj(grist).zone.is(ZoneKind::Battlefield) {
         chars.types = chars.types.with(CardType::Creature);
@@ -64,7 +65,7 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::CREATURE_OR_PLANESWALKER])],
     statics: &[
         characteristic_defining(Layer::Type, insect_types, "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types."),
-        characteristic_defining(Layer::PtDefine, insect_size, "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types."),
+        characteristic_defining(Layer::PtDefine, insect_size, "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types.").continues(),
     ],
     ..oracle::GRIST_THE_HUNGER_TIDE
 };

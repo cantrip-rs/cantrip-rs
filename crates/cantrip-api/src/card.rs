@@ -6928,11 +6928,12 @@ impl CardTable {
                 assert!(!s.own, "{}: a characteristic-defining ability cannot make objects lose all abilities (CR 604.3)", card.name);
             }
             // A later part of an effect (CR 613.6) follows the part before it, in a later layer, from the same zone: the
-            // layers apply it to the objects that part applied to, which they know only once that part's layer is done.
+            // layers apply it to the objects that part applied to, which they know only once that part's layer is done. One of
+            // the object's own (Grist, the Hunger Tide) begins in layer 4 or 5, before its ability can be lost.
             for (i, s) in card.statics.iter().enumerate().filter(|(_, s)| s.continues) {
                 let before = i.checked_sub(1).map(|j| &card.statics[j]);
                 assert!(
-                    before.is_some_and(|b| b.layer < s.layer && b.from == s.from && b.everywhere == s.everywhere && !b.own && !s.own),
+                    before.is_some_and(|b| b.layer < s.layer && b.from == s.from && b.everywhere == s.everywhere && b.own == s.own && (!s.own || b.layer < Layer::Ability)),
                     "{}: a static ability that continues an effect follows its earlier part, in a later layer (CR 613.6)",
                     card.name
                 );
