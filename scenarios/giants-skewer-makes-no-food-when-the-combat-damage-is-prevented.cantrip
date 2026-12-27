@@ -1,0 +1,53 @@
+# Holy Day prevents all combat damage this turn. Phyrexian Walker with Giant's Skewer (2/4) is blocked by Bot2's Memnite, deals no
+# damage to it (CR 615.1, 120.8), and Bot1 gets no Food token.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Giant's Skewer
+Phyrexian Walker
+Holy Day
+Plains x13
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Giant's Skewer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Giant's Skewer.Activate(Bot1.Battlefield.Phyrexian Walker; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Day.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot2.Block(Memnite > Phyrexian Walker)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Food Token = (absent)
+Stack.Count = 0
