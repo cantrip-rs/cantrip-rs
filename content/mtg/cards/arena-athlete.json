@@ -1,0 +1,8 @@
+{
+  "name": "Arena Athlete",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, target creature an opponent controls can't block this turn."
+}

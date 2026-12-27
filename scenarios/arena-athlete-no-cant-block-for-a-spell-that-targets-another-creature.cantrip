@@ -1,0 +1,54 @@
+# Arena Athlete says "this creature": Bot1 casts Brute Force at Bot2's Goblin (4/4). The Athlete's trigger never happens, so the Goblin blocks and kills the 2/1 Athlete; Bot2 stays at 20 (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Arena Athlete
+Mox Ruby
+Black Lotus
+Brute Force
+Mountain x12
+
+[Bot2 Deck]
+Mons's Goblin Raiders
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Arena Athlete.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot2.Battlefield.Mons's Goblin Raiders)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Arena Athlete > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Mons's Goblin Raiders > Arena Athlete)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield.Mons's Goblin Raiders.Power = 4

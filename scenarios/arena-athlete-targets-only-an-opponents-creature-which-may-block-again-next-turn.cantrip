@@ -1,0 +1,54 @@
+# Arena Athlete: "target creature an opponent controls can't block this turn." Bot1's own Phyrexian Walker is no
+# target. Bot2's Memnite can't block on turn 3 and the 5/4 Athlete deals 5; on turn 5 the Memnite blocks the 2/1
+# Athlete and they trade (CR 509.1b, 514.2).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Arena Athlete
+Phyrexian Walker
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Arena Athlete.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Arena Athlete)
+! Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Arena Athlete > Bot2)
+! Bot2.Block(Memnite > Arena Athlete)
+Bot2.Block(Count: 0)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.Main1]
+Bot1.Attack(Arena Athlete > Bot2)
+Bot2.Block(Memnite > Arena Athlete)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Arena Athlete = (absent)
