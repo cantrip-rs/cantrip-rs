@@ -1,0 +1,73 @@
+# "When you do" is about the roll, so Ancient Bronze Dragon's second ability triggers whatever the result (CR 603.12): the die shows a 1, Night
+# Shift of the Living Dead makes it 0 and Xenosquirrels -1. Phantasmal Bear becomes its target and is sacrificed; X below zero is zero
+# (CR 107.1b), so the Dragon gets no counters.
+
+[Variant]
+Bot1: hand 15; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Forest
+Xenosquirrels
+Night Shift of the Living Dead
+Ancient Bronze Dragon
+Phantasmal Bear
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phantasmal Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ancient Bronze Dragon.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Ancient Bronze Dragon > Bot2)
+Bot1.Modes(Pay 1 life to make it 0)
+Bot1.Modes(to make it -1)
+Bot1.Target(Bot1.Battlefield.Phantasmal Bear; Bot1.Battlefield.Ancient Bronze Dragon)
+[T3 Bot1.Main2]
+? Bot1.DiceRolled = d20: -1 (natural 1)
+
+[Expect]
+Bot2.Life = 13
+Bot1.Graveyard = Phantasmal Bear; Black Lotus; Black Lotus; Black Lotus
+Bot1.Battlefield.Ancient Bronze Dragon.Power = 7

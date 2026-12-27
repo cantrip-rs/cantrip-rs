@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         DEALS_COMBAT_DAMAGE_TO_PLAYER,
-        roll_table::roll_d20_then_when_you_do,
+        roll_table::roll_d20_then_when_you_do::<false>,
         "Whenever this creature deals combat damage to a player, roll a d20. When you do, put any number of target creature cards with total mana value X or less from graveyards onto the battlefield under your control, where X is the result.",
     )],
     // "Any number of target creature cards with total mana value X or less from graveyards" (CR 603.3d, 601.2c, 202.3): chosen as it is put on the stack, from any player's

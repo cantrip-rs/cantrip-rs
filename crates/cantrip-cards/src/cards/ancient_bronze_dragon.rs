@@ -13,7 +13,7 @@ fn counters_on_each_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         DEALS_COMBAT_DAMAGE_TO_PLAYER,
-        roll_table::roll_d20_then_when_you_do,
+        roll_table::roll_d20_then_when_you_do::<true>,
         "Whenever this creature deals combat damage to a player, roll a d20. When you do, put X +1/+1 counters on each of up to two target creatures, where X is the result.",
     )],
     delayed: &[delayed_trigger(
