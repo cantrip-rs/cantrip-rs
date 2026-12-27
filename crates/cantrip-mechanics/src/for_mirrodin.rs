@@ -21,11 +21,7 @@ fn create_and_attach(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     let rebel = g.card_id(&REBEL);
     // The Rebel is the keyword's (CR 702.163a), whatever the card's text says now.
     let made = g.create_tokens_worded(&[(rebel, item.controller)], false, None, Words::NONE)?;
-    let Some(&token) = made.first() else { return Ok(()) };
-    if is_live(g, token) && g.is_on_battlefield(token) && is_live(g, item.object) && g.is_on_battlefield(item.object) {
-        g.attach(item.object, token);
-    }
-    Ok(())
+    crate::attach::attach_this_to_the_token(g, item, &made)
 }
 
 pub const TRIGGER: AbilityDef = triggered(THIS_ENTERS, create_and_attach, "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)");

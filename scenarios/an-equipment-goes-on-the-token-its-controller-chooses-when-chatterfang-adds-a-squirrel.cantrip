@@ -1,0 +1,64 @@
+# With Chatterfang, Squirrel General, "create a token, then attach this Equipment to it" makes that token and a Squirrel,
+# and the Equipment goes on whichever its controller chooses (Chatterfang's 2021-06-18 ruling: all the effect says of the
+# token applies to both; the 2023-06-16 ruling on Field-Tested Frying Pan). The Squirrel is chosen for Kyoshi Battle Fan
+# (its own words), Dark Knight's Greatsword (job select, CR 702.182a) and Glimmer Lens (For Mirrodin!, CR 702.163a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Chatterfang, Squirrel General
+Kyoshi Battle Fan
+Dark Knight's Greatsword
+Glimmer Lens
+Glimmer Lens
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kyoshi Battle Fan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Squirrel Token)
+? Bot1.Battlefield.Kyoshi Battle Fan.AttachedTo = Squirrel Token
+? Bot1.Battlefield.Ally Token.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Knight's Greatsword.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Squirrel Token)
+? Bot1.Battlefield.Dark Knight's Greatsword.AttachedTo = Squirrel Token
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glimmer Lens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Squirrel Token)
+
+[Expect]
+Bot1.Battlefield.Glimmer Lens.AttachedTo = Squirrel Token
+Bot1.Battlefield.Hero Token.Power = 1
+Bot1.Battlefield.Rebel Token.Power = 2

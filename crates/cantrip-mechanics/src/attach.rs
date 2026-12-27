@@ -338,8 +338,8 @@ pub fn is_equipped(q: &dyn Query, creature: ObjectId) -> bool {
 
 /// "When this Aura enters, enchanted creature gains [a keyword] until end of turn" (CR 611.2a). The enchanted creature is the one the Aura
 /// is attached to as the ability resolves, or, if the Aura has left the battlefield by then, the one it was attached to as it left
-/// (CR 608.2h); an effect on a creature that has left does nothing (CR 400.7). Super Speed (first strike) and Aquitect's Defenses
-/// (hexproof) print it.
+/// (CR 608.2h); an effect on a creature that has left does nothing (CR 400.7). "Equipped creature gains ..." is the same of an
+/// Equipment. Super Speed (first strike), Aquitect's Defenses and Ring of Evos Isle (hexproof) print it.
 pub fn enchanted_creature_gains_until_end_of_turn(g: &mut dyn Game, item: &StackItem, keyword: Keyword) {
     if let Some(enchanted) = g.obj(item.object).attached_to {
         crate::effects::gain_until_end_of_turn(g, item.object, enchanted, keyword);
@@ -646,12 +646,29 @@ fn living_weapon(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let germ = g.card_id(&crate::tokens::GERM);
     // The Germ is the keyword's (CR 702.92a), whatever the card's text says now.
     let made = g.create_tokens_worded(&[(germ, item.controller)], false, None, Words::NONE)?;
-    if let Some(&token) = made.first()
-        && is_live(g, token)
-        && g.is_on_battlefield(token)
-        && is_live(g, item.object)
-        && g.is_on_battlefield(item.object)
-    {
+    attach_this_to_the_token(g, item, &made)
+}
+
+/// The token "it" is in "create [a creature token], then attach this Equipment to it", of the tokens `made`. When a replacement
+/// effect made more than one creature token of it, the ability's controller chooses which (Field-Tested Frying Pan's 2023-06-16
+/// ruling): two alike under Doubling Season, or Chatterfang's Squirrel, to which all the effect says of the token applies too
+/// (its 2021-06-18 ruling). None when the Equipment has left the battlefield or no creature token is there (CR 701.3b, 301.5c).
+/// Cori-Steel Cutter may attach to it; everything that does so without a choice calls `attach_this_to_the_token`.
+pub fn the_token_to_equip(g: &mut dyn Game, item: &StackItem, made: &[ObjectId]) -> Result<Option<ObjectId>, Suspend> {
+    if !targets::permanent(g, item.object) {
+        return Ok(None);
+    }
+    let tokens: Vec<ObjectId> = made.iter().copied().filter(|&token| targets::permanent(g, token) && g.chars(token).is(CardType::Creature)).collect();
+    if tokens.len() < 2 {
+        return Ok(tokens.first().copied());
+    }
+    Ok(choose::select(g, item.controller, item.object, Purpose::Attach, tokens, select::creature_permanents(select::exactly(1)))?.first().copied())
+}
+
+/// "... then attach this Equipment to it" (CR 701.3a), of the tokens `made`: `the_token_to_equip`, and the Equipment attached to
+/// it. Living weapon, job select, For Mirrodin! and Auxiliary Boosters do it.
+pub fn attach_this_to_the_token(g: &mut dyn Game, item: &StackItem, made: &[ObjectId]) -> Result<(), Suspend> {
+    if let Some(token) = the_token_to_equip(g, item, made)? {
         g.attach(item.object, token);
     }
     Ok(())
@@ -666,13 +683,10 @@ pub const LIVING_WEAPON: AbilityDef = triggered(
 );
 
 /// "Create [a token], then attach this Equipment to it" (CR 701.3a, 701.3b, 608.2c): the token is made first, then the Equipment
-/// attaches to it if it is still on the battlefield as this resolves and the token is still there. Dwarven Shortsword (a 2/2 red
-/// Dwarf) and Kyoshi Battle Fan (a 1/1 white Ally) print it.
+/// attaches to it if it is still on the battlefield as this resolves and the token is still there (`attach_this_to_the_token`).
+/// Dwarven Shortsword (a 2/2 red Dwarf) and Kyoshi Battle Fan (a 1/1 white Ally) print it.
 pub fn create_a_token_then_attach_this(g: &mut dyn Game, item: &StackItem, token: &'static CardDef) -> Result<(), Suspend> {
     let made = crate::tokens::create(g, item.controller, token, 1)?;
     g.end_sentence();
-    if let Some(&made) = made.first() {
-        g.attach(item.object, made);
-    }
-    Ok(())
+    attach_this_to_the_token(g, item, &made)
 }

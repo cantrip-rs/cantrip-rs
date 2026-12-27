@@ -11,7 +11,7 @@ const ASK: Question = Question::new("Attach", "attach it to the Monk token?", ""
 /// (CR 701.3b), and then it may be attached to it.
 fn make_monk(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let made = tokens::create(g, item.controller, &MONK, 1)?;
-    let Some(&token) = made.first() else { return Ok(()) };
+    let Some(token) = attach::the_token_to_equip(g, item, &made)? else { return Ok(()) };
     attach::may_attach_to(g, item.controller, item.object, token, Purpose::Ask(&ASK))
 }
 

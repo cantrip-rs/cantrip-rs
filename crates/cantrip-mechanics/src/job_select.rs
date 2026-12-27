@@ -5,7 +5,7 @@
 
 use cantrip_api::*;
 
-use crate::{tokens, triggers};
+use crate::{attach, tokens, triggers};
 
 /// "Create a 1/1 colorless Hero creature token, then attach this to it." An Equipment that has left the battlefield attaches
 /// to nothing, and a token a replacement stopped is not there to be equipped (CR 701.3b). The token enters first, as a 1/1
@@ -13,15 +13,7 @@ use crate::{tokens, triggers};
 /// Equipment's reaches (CR 207.2a, 612.2): Artificial Evolution changing Hero to Elf still gets a Hero.
 fn job_select(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let made = tokens::create_by_rule(g, item.controller, &tokens::HERO_1_1_COLORLESS, 1, false)?;
-    if let Some(&token) = made.first()
-        && is_live(g, token)
-        && g.is_on_battlefield(token)
-        && is_live(g, item.object)
-        && g.is_on_battlefield(item.object)
-    {
-        g.attach(item.object, token);
-    }
-    Ok(())
+    attach::attach_this_to_the_token(g, item, &made)
 }
 
 /// Job select (CR 702.182a), for a card's `abilities`.
