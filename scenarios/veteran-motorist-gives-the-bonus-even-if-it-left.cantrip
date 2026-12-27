@@ -1,0 +1,42 @@
+# Lightning Bolt kills Motorist with its trigger on the stack: "that Vehicle" still gets +1/+1.
+[Variant]
+Bot1: hand 6; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Veteran Motorist
+Funeral Longboat
+Lightning Bolt
+Swamp
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Veteran Motorist.Cast
+Bot1.Arrange(Forest | Swamp)
+Bot1.Hand.Funeral Longboat.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Funeral Longboat.Activate(Ability: Crew)
+Bot1.Choose(Veteran Motorist)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Veteran Motorist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Veteran Motorist; Lightning Bolt; Black Lotus
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Funeral Longboat.Power = 4
+Bot1.Battlefield.Funeral Longboat.Toughness = 4
