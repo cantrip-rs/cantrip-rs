@@ -1,0 +1,30 @@
+# World-Weary's basic landcycling (CR 702.29e): no basic land card is left in the library, so the search finds nothing; the card is still discarded for its cost and the library is still shuffled.
+
+[Bot1 Deck]
+World-Weary
+Swamp x2
+Island x4
+Tropical Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.World-Weary.Activate(Ability: Basic landcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.World-Weary.Activate(Ability: Basic landcycling)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = World-Weary
+Bot1.Hand = Island; Island; Island; Island; Tropical Island
+Bot1.Shuffles = 1
+Bot1.Searches = 1
