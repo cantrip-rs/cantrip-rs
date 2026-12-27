@@ -1,0 +1,57 @@
+# Engulfing Flames is refused for colour on turn 3 with only an Island's blue mana. In the second main phase Mountain pays {R}
+# exactly and kills Bot2's first Memnite. On turn 5 the flashback {3}{R} is refused with three lands. On turn 7 four lands pay
+# it exactly and kill Bot2's second Memnite. Engulfing Flames is then exiled (CR 702.34a).
+
+[Bot1 Deck]
+Island
+Mountain
+Engulfing Flames
+Island
+Mountain
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Engulfing Flames.Cast(Bot1.Battlefield.Island)
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Engulfing Flames.Cast(Bot2.Battlefield.Memnite; Mana: short)
+[T3 Bot1.Main2]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Engulfing Flames.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Graveyard.Engulfing Flames.Cast(Bot2.Battlefield.Memnite; Ability: Flashback; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Engulfing Flames.Cast(Bot2.Battlefield.Memnite; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Main2]
+! Bot1.Exile.Engulfing Flames.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Engulfing Flames
+Bot2.Battlefield.Memnite = (absent)
