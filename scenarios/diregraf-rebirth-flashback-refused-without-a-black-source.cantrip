@@ -1,0 +1,75 @@
+# Same plan as diregraf-rebirth-flashback-refused-at-six-lands-then-exiled-at-seven, but the second land is a Mountain instead of a Swamp, so
+# the only black source is Black Lotus (spent on Turn 3). Memnite dies again on Turn 9. On Turn 13 seven lands (six Mountains and a Forest)
+# can pay seven generic-and-green mana but not {B}: the flashback is refused, and the Rebirth stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Lightning Bolt
+Diregraf Rebirth
+Mountain
+Forest
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Diregraf Rebirth.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Graveyard.Diregraf Rebirth.Cast(Bot1.Graveyard.Memnite; Ability: Flashback; Mana: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Battlefield.Mountain#5.Activate
+Bot1.Battlefield.Mountain#6.Activate
+! Bot1.Graveyard.Diregraf Rebirth.Cast(Bot1.Graveyard.Memnite; Ability: Flashback; Cost: short)
+
+[Expect]
+Turn = 13
+Bot1.Graveyard = Memnite; Lightning Bolt; Diregraf Rebirth; Black Lotus; Lightning Bolt
