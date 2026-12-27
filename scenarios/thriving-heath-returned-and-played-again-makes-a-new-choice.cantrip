@@ -1,0 +1,38 @@
+# Thriving Heath that leaves and enters again is a new object (CR 400.7): it enters tapped and its color is chosen anew
+# (CR 607.2d), still never white. Bot1 chooses red on turn 1, returns it with Boomerang (off Black Lotus) on turn 3, plays it
+# again and chooses black; on turn 5 it adds {B} and no longer {R}.
+
+[Bot1 Deck]
+Thriving Heath
+Black Lotus
+Boomerang
+Island x10
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thriving Heath.Play
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Thriving Heath)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thriving Heath.Play
+! Bot1.Colors(White)
+Bot1.Colors(Black)
+? Bot1.Battlefield.Thriving Heath.Tapped = true
+? Bot1.Battlefield.Thriving Heath.ChosenColor = Black
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Thriving Heath.Activate(Color: Red)
+Bot1.Battlefield.Thriving Heath.Activate(Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Thriving Heath.ChosenColor = Black

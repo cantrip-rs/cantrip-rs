@@ -1,0 +1,5 @@
+{
+  "name": "Thriving Heath",
+  "type": "Land",
+  "oracleText": "This land enters tapped. As it enters, choose a color other than white.\n{T}: Add {W} or one mana of the chosen color."
+}

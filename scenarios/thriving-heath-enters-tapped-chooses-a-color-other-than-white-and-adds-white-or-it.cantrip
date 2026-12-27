@@ -1,0 +1,50 @@
+# Thriving Heath: "This land enters tapped. As it enters, choose a color other than white. {T}: Add {W} or one mana of the
+# chosen color" (CR 614.1c-d, 614.12a, 605.1a, 106.5, 607.2d). Bot1 plays it on turn 1: it enters tapped, white is not on offer
+# for the choice and green is chosen. On turn 3 one ability makes {W} or {G}, never {U}, {B} or {R}, and it is one mana:
+# Watchwolf ({G}{W}) cannot be cast from it and an Island, but a {W} spell (Savannah Lions) is paid by its white and, on turn 5,
+# a {G} spell (Llanowar Elves) by its green, each leaving the pool empty.
+
+[Bot1 Deck]
+Thriving Heath
+Island
+Watchwolf
+Savannah Lions
+Llanowar Elves
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thriving Heath.Play
+! Bot1.Colors(White)
+Bot1.Colors(Green)
+? Bot1.Battlefield.Thriving Heath.Tapped = true
+? Bot1.Battlefield.Thriving Heath.ChosenColor = Green
+? Bot1.Battlefield.Thriving Heath.Types = Land
+! Bot1.Battlefield.Thriving Heath.Activate(Color: White)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Thriving Heath.Activate(Color: Blue)
+! Bot1.Battlefield.Thriving Heath.Activate(Color: Black)
+! Bot1.Battlefield.Thriving Heath.Activate(Color: Red)
+! Bot1.Hand.Watchwolf.Cast(Mana: short)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Thriving Heath.Activate(Color: White)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Thriving Heath.Activate(Color: Green)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Thriving Heath.ChosenColor = Green
+Bot1.Battlefield.Thriving Heath.Tapped = true
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1

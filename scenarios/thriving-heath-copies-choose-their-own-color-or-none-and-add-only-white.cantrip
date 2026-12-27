@@ -1,0 +1,48 @@
+# Copies of Thriving Heath, which chose red. Vesuva enters as a copy of it and makes its own choice (CR 707.5, 607.2d): white
+# is not on offer, blue is chosen, and it adds {W} or {U}, never the original's red. Thespian's Stage becomes a copy without
+# entering, so it never chose a color (CR 607.5a): it adds {W} and nothing else.
+
+[Bot1 Deck]
+Thriving Heath
+Island
+Vesuva
+Thespian's Stage
+Island x8
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thriving Heath.Play
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Vesuva.Play
+Bot1.Accept
+! Bot1.Colors(White)
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Thriving Heath#2.Tapped = true
+? Bot1.Battlefield.Thriving Heath#2.ChosenColor = Blue
+? Bot1.Battlefield.Thriving Heath#1.ChosenColor = Red
+[T5 Bot1.Main1]
+Bot1.Hand.Thespian's Stage.Play
+! Bot1.Battlefield.Thriving Heath#2.Activate(Color: Red)
+Bot1.Battlefield.Thriving Heath#2.Activate(Color: Blue)
+? Bot1.Mana = {U}
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Thriving Heath#2.Activate(Color: White)
+Bot1.Battlefield.Thespian's Stage.Activate(Bot1.Battlefield.Thriving Heath#1; Ability: copy of target)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Thriving Heath#3.Activate(Ability: Add {W}; Color: Red)
+! Bot1.Battlefield.Thriving Heath#3.Activate(Ability: Add {W}; Color: Blue)
+Bot1.Battlefield.Thriving Heath#3.Activate(Ability: Add {W}; Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 9
+Bot1.Mana = {W}
+Bot1.Battlefield.Thriving Heath#3.ChosenColor = (absent)

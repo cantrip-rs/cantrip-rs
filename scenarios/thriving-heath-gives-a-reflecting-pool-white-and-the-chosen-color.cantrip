@@ -1,0 +1,27 @@
+# What Thriving Heath could produce is {W} and the color chosen for it (CR 106.7), tapped or not. Beside a Heath that chose
+# green, Bot1's Reflecting Pool adds {W} on turn 3 and {G} on turn 5.
+
+[Bot1 Deck]
+Thriving Heath
+Reflecting Pool
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thriving Heath.Play
+Bot1.Colors(Green)
+[T3 Bot1.Main1]
+Bot1.Hand.Reflecting Pool.Play
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(W)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Reflecting Pool.Activate
+Bot1.Modes(G)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Reflecting Pool.Tapped = true
