@@ -1,0 +1,38 @@
+# Infernal Rebirth ({3}{B}): "Return one or two target creature cards from your graveyard to your hand." With no creature card in Bot1's
+# graveyard there is no legal target, so the spell cannot be cast even with four mana available on turn 3.
+
+[Bot1 Deck]
+Infernal Rebirth
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Infernal Rebirth.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 6
+Stack.Count = 0

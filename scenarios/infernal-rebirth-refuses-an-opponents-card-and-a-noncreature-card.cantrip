@@ -1,0 +1,37 @@
+# Infernal Rebirth: "Return one or two target creature cards from your graveyard to your hand." After Wrath of God, Bot2's
+# Grizzly Bears and Bot1's noncreature Wrath of God are refused; Memnite alone is a legal choice and Phyrexian Walker stays.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Wrath of God
+Infernal Rebirth
+Memnite
+Phyrexian Walker
+Island x10
+
+[Bot2 Deck]
+Grizzly Bears
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Wrath of God.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Infernal Rebirth.Cast(Ability: Without paying)
+! Bot1.Target(Bot2.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot1.Graveyard.Wrath of God)
+Bot1.Target(Bot1.Graveyard.Memnite)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Memnite
+Bot2.Graveyard = Grizzly Bears
