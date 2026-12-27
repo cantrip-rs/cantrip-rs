@@ -1,0 +1,35 @@
+# The Art of Tea on Bot1's Grizzly Bears: the creature gets a +1/+1 counter (3/3) and one Food is made.
+
+[Bot1 Deck]
+The Art of Tea
+Grizzly Bears
+Mox Emerald
+Plains
+Forest
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.The Art of Tea.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Food Token; Forest; Grizzly Bears; Mox Emerald; Plains
+Bot1.Graveyard = The Art of Tea
