@@ -1,0 +1,8 @@
+{
+  "name": "Myr Kinsmith",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Myr",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may search your library for a Myr card, reveal it, put it into your hand, then shuffle."
+}
