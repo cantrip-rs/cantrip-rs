@@ -1,0 +1,30 @@
+# River Serpent's cycling {U} (CR 702.29a): Island pays the {U}, the Serpent is discarded from the hand to the graveyard, and one card
+# is drawn (an Island). The pool ends empty.
+
+[Bot1 Deck]
+Island
+River Serpent
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.River Serpent.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Graveyard = River Serpent
+Bot1.Hand.Count = 6
