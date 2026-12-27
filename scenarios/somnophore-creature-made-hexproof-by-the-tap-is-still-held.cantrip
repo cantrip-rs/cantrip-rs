@@ -1,0 +1,42 @@
+# Somnophore: Bot2's Lost in the Maze gives its tapped creatures hexproof, so the
+# Ornithopter gains it as the ability taps it. The target was legal as the ability started to resolve, and that is
+# checked once (CR 608.2b), so the Ornithopter still doesn't untap in Bot2's untap step.
+
+[Bot1 Deck]
+Black Lotus
+Somnophore
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lost in the Maze
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Somnophore.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Lost in the Maze.Cast(X: 0)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Somnophore > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Ornithopter.Tapped = true

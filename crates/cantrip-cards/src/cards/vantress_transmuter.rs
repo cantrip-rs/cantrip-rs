@@ -3,11 +3,12 @@ use cantrip_mechanics::{effects, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Tap target creature. Create a Cursed Role token attached to it." (CR 701.26a, 303.7, 608.2b): the Role goes on the creature
-/// whether or not it was already tapped, and neither happens if the target is no longer legal.
+/// whether or not it was already tapped, and neither happens if the target is no longer legal,
+/// which is checked once, before the tap may give it hexproof.
 fn tap_and_curse(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     effects::tap_targets(g, item)?;
     g.end_sentence();
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
     tokens::create_role(g, &tokens::CURSED_ROLE, item.controller, creature)?;
     Ok(())
 }

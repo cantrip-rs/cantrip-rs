@@ -1,0 +1,41 @@
+# Grip of the Roil: Bot2's Lost in the Maze gives its tapped creatures hexproof, so the
+# Ornithopter gains it as the spell taps it. The target was legal as the spell started to resolve, and that is
+# checked once (CR 608.2b), so the Ornithopter still doesn't untap in Bot2's untap step.
+
+[Bot1 Deck]
+Grip of the Roil
+Island
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lost in the Maze
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Lost in the Maze.Cast(X: 0)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grip of the Roil.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = true
