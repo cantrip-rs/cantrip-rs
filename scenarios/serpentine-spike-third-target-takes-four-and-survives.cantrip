@@ -1,0 +1,74 @@
+# Serpentine Spike: 2 to the first target creature, 3 to the second, 4 to the third. Here the first target is Bot2's Memnite (1/1), which
+# takes 2 and dies (exiled, CR 614.1a); the second is Bot2's Ornithopter (0/2), which takes 3 and dies; the third is Bot2's Fortress
+# Crab (1/6), which takes 4 and survives with 4 damage. A repeated target and a non-creature target are refused on the way.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mountain
+Mountain
+Black Lotus
+Serpentine Spike
+Lightning Bolt
+Mountain x13
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Fortress Crab
+Black Lotus
+Mox Sapphire
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Fortress Crab.Cast
+Bot2.Pass
+Bot1.Pass
+
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Bot1.Hand.Serpentine Spike.Colors =
+Bot1.Hand.Serpentine Spike.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Mox Sapphire)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Fortress Crab)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Fortress Crab.Damage = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite; Ornithopter
+Bot2.Battlefield = Fortress Crab; Mox Sapphire
+Bot2.Battlefield.Fortress Crab.Damage = 4
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard = Serpentine Spike; Black Lotus
