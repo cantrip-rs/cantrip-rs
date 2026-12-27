@@ -1,0 +1,68 @@
+# Chitterspitter: "At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this
+# artifact. Squirrels you control get +1/+1 for each acorn counter on this artifact. {G}, {T}: Create a 1/1 green Squirrel."
+# Turn 1: Bot1 makes a Squirrel. Turn 3 upkeep: Bot1 sacrifices it (a creature that is no token, the Bears, is no choice) and
+# gets one acorn; a new Squirrel is 2/2, and Bot2's Squirrel stays 1/1. Turn 5: Bot1 declines, and the acorn stays one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Chitterspitter
+Grizzly Bears
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Chitterspitter
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Chitterspitter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Chitterspitter.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Chitterspitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Chitterspitter.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Squirrel Token)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Chitterspitter.Counters.Acorn = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Chitterspitter.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token.Power = 2
+? Bot1.Battlefield.Squirrel Token.Toughness = 2
+? Bot2.Battlefield.Squirrel Token.Power = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Chitterspitter.Counters.Acorn = 1
+Bot1.Battlefield.Squirrel Token.Power = 2

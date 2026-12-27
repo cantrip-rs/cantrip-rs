@@ -1,0 +1,6 @@
+{
+  "name": "Chitterspitter",
+  "manaCost": "{2}{G}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, you may sacrifice a token. If you do, put an acorn counter on this artifact.\nSquirrels you control get +1/+1 for each acorn counter on this artifact.\n{G}, {T}: Create a 1/1 green Squirrel creature token."
+}
