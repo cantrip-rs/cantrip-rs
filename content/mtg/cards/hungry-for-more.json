@@ -1,0 +1,6 @@
+{
+  "name": "Hungry for More",
+  "manaCost": "{B}{R}",
+  "type": "Sorcery",
+  "oracleText": "Create a 3/1 black and red Vampire creature token with trample, lifelink, and haste. Sacrifice it at the beginning of the next end step.\nFlashback {1}{B}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

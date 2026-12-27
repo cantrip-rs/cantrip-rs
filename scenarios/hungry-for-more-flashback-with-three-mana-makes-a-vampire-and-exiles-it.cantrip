@@ -1,0 +1,54 @@
+# Hungry for More flashback ({1}{B}{R}): from the graveyard it makes the same 3/1 trample, lifelink, haste Vampire, sacrificed at the next
+# end step, and then the card is exiled. Turn 1 hand cast (Mox Jet, Mox Ruby) as in the other scenario. Turn 3 Bot1 has only two sources
+# before the land drop (refused: Mana: short), then plays a Swamp and pays {1}{B}{R} with Mox Jet, Mox Ruby, and Swamp. Bot2 goes 17 -> 14,
+# Bot1 goes 23 -> 26. The card is in exile, not the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Hungry for More
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hungry for More.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Attackers]
+Bot1.Attack(Vampire Token > Bot2)
+[T1 Bot1.Main2]
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Hungry for More.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Hungry for More.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Token.Power = 3
+[T3 Bot1.Attackers]
+Bot1.Attack(Vampire Token > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Life = 26
+
+[T4 Bot2.Upkeep]
+? Bot1.Battlefield.Count = 3
+
+[Expect]
+Exile = Hungry for More
+Bot1.Battlefield = Mox Jet; Mox Ruby; Swamp
+Bot1.Graveyard.Count = 0
+Bot1.Life = 26
+Bot2.Life = 14
