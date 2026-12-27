@@ -1,0 +1,46 @@
+# Mirror Mockery enchants Exalted Angel, face down. The Angel attacks and the copy is a face-up 2/2 creature with no name, no creature
+# type and no abilities (CR 707.2, 708.2a). It is exiled at end of combat, and the Angel stays.
+
+[Bot1 Deck]
+Gleemox x5
+Exalted Angel
+Mirror Mockery
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Exalted Angel.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Mirror Mockery.Cast(Bot1.Battlefield.)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bot1.Battlefield.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.#1.FaceDown = true
+? Bot1.Battlefield.#2.Token = true
+? Bot1.Battlefield.#2.Types = Creature
+? Bot1.Battlefield.#2.Power = 2
+? Bot1.Battlefield.#2.Toughness = 2
+? Bot1.Battlefield.#2.Keywords = (absent)
+? Combat.Attackers.Count = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield..FaceDown = true
+Bot1.Battlefield.#2 = (absent)
+Bot2.Life = 18

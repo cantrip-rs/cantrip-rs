@@ -1,0 +1,42 @@
+# Bot1 enchants Bot2's Grizzly Bears. When they attack, the token enters under Bot1's control in time to block them; both die.
+
+[Bot1 Deck]
+Gleemox x2
+Mirror Mockery
+Island x4
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Island x4
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Mirror Mockery.Cast(Bot2.Battlefield.Grizzly Bears)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Grizzly Bears.Token = true
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Grizzly Bears > Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Mirror Mockery
