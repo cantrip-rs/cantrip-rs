@@ -1,0 +1,55 @@
+# Increasing Devotion cast from hand on Turn 3 (five Humans), then in the graveyard it is offered its flashback {7}{W}{W} but is
+# refused with only eight sources on Turn 9. On Turn 11 six Plains and three Moxen pay exactly nine, and it makes ten Humans from
+# the graveyard (fifteen Humans in all). The spell is then exiled, not put back in the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Increasing Devotion
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Increasing Devotion.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Graveyard.Increasing Devotion.Cast(Ability: Flashback; Mana: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Battlefield.Plains#5.Activate
+Bot1.Battlefield.Plains#6.Activate
+Bot1.Graveyard.Increasing Devotion.Cast(Ability: Flashback)
+
+[Expect]
+Turn = 11
+Exile = Increasing Devotion
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Count = 24
