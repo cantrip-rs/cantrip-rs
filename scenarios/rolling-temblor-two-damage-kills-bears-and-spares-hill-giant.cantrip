@@ -1,0 +1,64 @@
+# Rolling Temblor deals 2 damage to each creature without flying. Bot2 has Grizzly Bears (2/2) and Hill Giant (3/3) on the
+# battlefield, and Bot1 hand-casts Rolling Temblor on turn 5 with Mountain, Mountain and Island. The Bears have toughness
+# exactly 2 and die; the Giant has toughness 3, takes 2 damage and lives.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Island
+Rolling Temblor
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Grizzly Bears
+Hill Giant
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rolling Temblor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Hill Giant.Damage = 2
+
+[Expect]
+Bot1.Graveyard = Rolling Temblor
+Bot2.Graveyard = Grizzly Bears
