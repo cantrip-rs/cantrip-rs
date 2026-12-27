@@ -1,0 +1,79 @@
+# Chainer's Edict is refused on turn 1 with no black source, though an Island and four Moxes make five mana. On turn 3 Mox Jet
+# is cast and its B, with an Island's U, pays the {1}{B} cost exactly; Bot2 sacrifices its only creature, a Memnite. On turn 5
+# the flashback cost {5}{B}{B} is paid with seven sources (Mox Jet, four other Moxes and two Swamps) and Bot2's second Memnite
+# is sacrificed. Chainer's Edict is then exiled (CR 702.34a) and cannot be cast from exile.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Chainer's Edict
+Island
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Chainer's Edict.Cast(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Chainer's Edict.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer's Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Chainer's Edict.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T5 Bot1.Main2]
+! Bot1.Exile.Chainer's Edict.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Chainer's Edict
+Bot2.Battlefield.Memnite = (absent)
