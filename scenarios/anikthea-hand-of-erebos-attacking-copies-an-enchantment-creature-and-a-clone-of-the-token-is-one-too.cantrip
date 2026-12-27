@@ -1,0 +1,66 @@
+# Anikthea attacks and exiles Nightmare Shepherd: the token is a Demon Zombie, 3/3 instead of 4/4, with flying. A Clone that copies the
+# token is a 3/3 Demon Zombie too, since the exceptions are copiable (CR 707.9b).
+
+[Variant]
+Bot1: hand 13; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Anikthea, Hand of Erebos
+Entomb
+Clone
+Island x6
+Nightmare Shepherd
+Island x20
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Anikthea, Hand of Erebos.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Nightmare Shepherd)
+[T3 Bot1.Main1]
+Bot1.Attack(Anikthea, Hand of Erebos > Bot2)
+Bot1.Target(Bot1.Graveyard.Nightmare Shepherd)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nightmare Shepherd.Subtypes = Demon; Zombie
+? Bot1.Battlefield.Nightmare Shepherd.Power = 3
+[T3 Bot1.Main2]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Nightmare Shepherd)
+
+[Expect]
+Bot1.Battlefield.Nightmare Shepherd#2.Token = (absent)
+Bot1.Battlefield.Nightmare Shepherd#2.Subtypes = Demon; Zombie
+Bot1.Battlefield.Nightmare Shepherd#2.Power = 3
+Bot1.Battlefield.Nightmare Shepherd#2.Toughness = 3
+Bot1.Battlefield.Nightmare Shepherd#2.Colors = Black
