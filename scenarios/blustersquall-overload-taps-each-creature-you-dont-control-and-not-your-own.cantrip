@@ -1,0 +1,46 @@
+# Blustersquall's overload costs {3}{U}, four mana: Black Lotus (Color: Blue) gives three and the Island gives the fourth, so the
+# payment is exact. Overloaded, it taps each creature Bot2 controls (Llanowar Elves and Memnite) and leaves Bot1's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Island
+Blustersquall
+Ornithopter
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blustersquall.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = false
