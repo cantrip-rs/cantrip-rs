@@ -1,0 +1,44 @@
+# Artificial Evolution changes Endless Evil's text, Horror to Giant (CR 612.2): the enchanted Hill Giant dying returns it to the hand.
+
+[Variant]
+Bot1: hand 9; maximum 14
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Mox Ruby
+Endless Evil
+Hill Giant
+Artificial Evolution
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Endless Evil.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Endless Evil)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Horror)
+Bot1.Modes(Giant)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Hill Giant)
+[T1 Bot1.Main2]
+? Bot1.Hand.Endless Evil.Colors = Blue
+
+[Expect]
+Bot1.Battlefield = Mox Ruby; Mox Sapphire
