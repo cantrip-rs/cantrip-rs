@@ -1,0 +1,45 @@
+# Copper Longlegs (1/3 reach, {1}{G}) is cast on turn 1 and blocks Bot2's Grateful Apparition (1/1 flier) on turn 6. Reach
+# (CR 702.17b) lets it block a creature with flying (CR 509.1b): the block is accepted, Bot2's flier dies to 1 damage and
+# Bot1 takes none.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Copper Longlegs
+Island x20
+
+[Bot2 Deck]
+Plains
+Forest
+Grateful Apparition
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Copper Longlegs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grateful Apparition.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grateful Apparition > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Block(Copper Longlegs > Grateful Apparition)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Grateful Apparition = (absent)
