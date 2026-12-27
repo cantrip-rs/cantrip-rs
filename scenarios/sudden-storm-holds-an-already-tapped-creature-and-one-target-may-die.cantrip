@@ -1,0 +1,47 @@
+# Ornithopter is already tapped (Twiddle), and Memnite dies in response. The spell has a legal target left (CR 608.2b): Ornithopter stays tapped
+# through Bot2's next untap step (turn 4) and untaps in the one after (turn 6), and Bot1 scries 1.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Twiddle
+Lightning Bolt
+Sudden Storm
+Forest
+Swamp
+Island x11
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x18
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sudden Storm.Cast
+! Bot1.Target(Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Arrange(Swamp | )
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Ornithopter.Tapped = false

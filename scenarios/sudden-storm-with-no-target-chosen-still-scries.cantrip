@@ -1,0 +1,28 @@
+# "Up to two": none is allowed. Memnite stays untapped and Bot1 scries 1.
+[Variant]
+Bot1: hand 4; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Sudden Storm
+Swamp
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sudden Storm.Cast
+Bot1.Target()
+Bot1.Arrange(Swamp | )
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Library.Top = Swamp
