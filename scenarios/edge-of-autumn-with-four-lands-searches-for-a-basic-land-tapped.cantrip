@@ -1,0 +1,48 @@
+# Edge of Autumn: "If you control four or fewer lands, search your library for a basic land card, put it onto the battlefield
+# tapped, then shuffle." Bot1 controls exactly four lands; Bot2's three aren't counted. Tropical Island isn't basic (CR 205.4c).
+
+[Bot1 Deck]
+Edge of Autumn
+Forest
+Forest
+Forest
+Forest
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Swamp
+Tropical Island
+Memnite x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Edge of Autumn.Cast
+! Bot1.Search(Tropical Island)
+Bot1.Search(Swamp)
+
+[Expect]
+Turn = 7
+Bot1.Mana =
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Swamp
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Shuffles = 1
+Bot1.Graveyard = Edge of Autumn
