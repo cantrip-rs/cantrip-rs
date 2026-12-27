@@ -1,0 +1,40 @@
+# Edge of Autumn: "Cycling—Sacrifice a land" (CR 702.29a). With only Mox Emerald and Bot2's Island on the battlefield it can't be
+# cycled; with a Forest, the Forest is sacrificed, the card is discarded and Bot1 draws Swamp.
+
+[Bot1 Deck]
+Edge of Autumn
+Mox Emerald
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+! Bot1.Hand.Edge of Autumn.Activate(Ability: Cycling; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Edge of Autumn.Activate(Ability: Cycling)
+! Bot1.Choose(Mox Emerald)
+Bot1.Choose(Forest)
+? Bot1.Battlefield = Mox Emerald
+? Bot1.Graveyard = Edge of Autumn; Forest
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Memnite; Memnite; Memnite; Memnite; Memnite; Swamp
+Bot1.Battlefield = Mox Emerald
+Bot2.Battlefield = Island
+Bot1.Shuffles = 0

@@ -1,0 +1,44 @@
+# Edge of Autumn asks for four or fewer lands: with five the spell resolves with no search and no shuffle, and is put into the
+# graveyard.
+
+[Bot1 Deck]
+Edge of Autumn
+Forest
+Forest
+Forest
+Forest
+Forest
+Memnite
+Memnite
+Memnite
+Memnite
+Memnite
+Swamp
+Memnite x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Edge of Autumn.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Battlefield.Count = 5
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Graveyard = Edge of Autumn
