@@ -30,6 +30,16 @@ pub const ANY_DAMAGE: GrantedPreventionDef = GrantedPreventionDef { hint: "preve
 /// Peace). The card gives its own words (`.text(..)`).
 pub const COMBAT_DAMAGE: GrantedPreventionDef = GrantedPreventionDef { hint: "prevents all combat damage", damage: "combat damage", of_it: None, applies: combat, portion: None, then: None, gain_prevented: false, text: "" };
 
+/// "Prevent all combat damage that would be dealt this turn by non-[subtype] creatures" (CR 615.1, 611.2a, 510.2), as a granted
+/// prevention's `applies`: combat damage whose source lacks `SUBTYPE` as the damage would be dealt. The effect changes no
+/// characteristics, so the set of sources is not fixed as it resolves (CR 611.2c): a creature that gains the subtype later is
+/// exempt, one that loses it is covered, and one that enters later is judged by what it is then. The subtype is read through
+/// the words of the text that names it (CR 612). Galadhrim Ambush (Elf) and Arachnogenesis (Spider) print it.
+pub fn combat_damage_by_a_non<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, _: ObjectId, d: &DamageEvent) -> bool {
+    let word = q.words(asker.source).subtype(crate::lands::printed(SUBTYPE));
+    d.combat && !q.chars(d.source).has_subtype(word)
+}
+
 /// Damage "by a creature" (CR 615.1, 109.2, 608.2h): the source is a creature if it is a creature on the battlefield, or was
 /// one there as it last existed (a sacrificed Mogg Fanatic). A creature card in a hand or a graveyard is not a creature (a
 /// discarded Trumpeting Carnosaur), nor is a creature spell on the stack. A departed object's row keeps the zone it left from,
