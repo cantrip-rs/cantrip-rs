@@ -1,0 +1,68 @@
+# Nomad Decoy at seven cards in Bot1's graveyard: "Threshold — {W}{W}, {T}: Tap two target creatures." Bot1 casts the Decoy on turn 1 with
+# one Black Lotus (Color: White), sacrificing four more that turn; it keeps the sixth Lotus on turn 3 and, on turn 5, casts the seventh and
+# sacrifices two, so seven cards are in the graveyard before the ability is activated (threshold is checked on activation, CR 602.5). The two
+# Lotus make six White mana in the pool, which pays {W}{W}. Bot2 casts an Elvish Mystic on turn 2 and another on turn 4; the Decoy taps both.
+
+[Bot1 Deck]
+Nomad Decoy
+Black Lotus x5
+Plains
+Black Lotus x2
+Plains x13
+
+[Bot2 Deck]
+Elvish Mystic x2
+Forest x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Nomad Decoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Graveyard.Count = 5
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Graveyard.Count = 7
+? Bot2.Battlefield.Elvish Mystic#1.Tapped = false
+? Bot2.Battlefield.Elvish Mystic#2.Tapped = false
+Bot1.Battlefield.Nomad Decoy.Activate(Ability: Threshold)
+Bot1.Target(Bot2.Battlefield.Elvish Mystic#1; Bot2.Battlefield.Elvish Mystic#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Elvish Mystic#1.Tapped = true
+Bot2.Battlefield.Elvish Mystic#2.Tapped = true
+Bot1.Battlefield.Nomad Decoy.Tapped = true
+Bot1.Graveyard.Count = 7
