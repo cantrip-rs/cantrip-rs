@@ -1,0 +1,51 @@
+# Conqueror's Galleon attacks and is destroyed before end of combat: its card in the graveyard is a new object, and
+# nothing is exiled or returned (CR 400.7, 603.7c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Conqueror's Galleon
+Memnite
+Memnite
+Memnite
+Memnite
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Conqueror's Galleon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Conqueror's Galleon.Activate(Ability: Crew)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3; Memnite#4)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Conqueror's Galleon)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Conqueror's Galleon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Conqueror's Galleon; Black Lotus
+Bot1.Battlefield = Memnite; Memnite; Memnite; Memnite; Mox Jet
+Bot2.Life = 20

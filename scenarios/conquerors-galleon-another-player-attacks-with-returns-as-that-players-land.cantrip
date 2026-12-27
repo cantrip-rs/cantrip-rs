@@ -1,0 +1,59 @@
+# Bot2 controls Bot1's Conqueror's Galleon through Confiscate and attacks with it. "Under your control" is the
+# controller of the ability, not the owner (CR 109.5, 110.2a): Conqueror's Foothold comes back as Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Conqueror's Galleon
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Confiscate
+Memnite
+Memnite
+Memnite
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Conqueror's Galleon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Conqueror's Galleon)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Conqueror's Galleon.Activate(Ability: Crew)
+Bot2.Choose(Memnite#1; Memnite#2; Memnite#3; Memnite#4)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Conqueror's Galleon)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Conqueror's Foothold.Transformed = true
+Bot1.Life = 18

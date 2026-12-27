@@ -1,0 +1,78 @@
+# Conqueror's Galleon, crewed by four Memnites, attacks as a 2/10 and is still attacking until end of combat, when
+# it is exiled and returned as the untapped land Conqueror's Foothold (CR 603.7b, 712.11a). The land adds {C}; for
+# {2} it draws a card and discards one; for {4} it draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Conqueror's Galleon
+Memnite
+Memnite
+Memnite
+Memnite
+Black Lotus
+Black Lotus
+Hill Giant
+Black Lotus
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Conqueror's Galleon.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Conqueror's Galleon.Activate(Ability: Crew)
+! Bot1.Choose(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3; Memnite#4)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Conqueror's Galleon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Conqueror's Galleon.Power = 2
+? Bot1.Battlefield.Conqueror's Galleon.Toughness = 10
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Battlefield.Conqueror's Foothold.Tapped = false
+? Bot1.Battlefield.Conqueror's Foothold.Transformed = true
+Bot1.Battlefield.Conqueror's Foothold.Activate(Ability: Add)
+? Bot1.Mana = {C}
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Conqueror's Foothold.Activate(Ability: then discard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant)
+? Bot1.Graveyard = Hill Giant; Black Lotus; Black Lotus
+? Bot1.Hand = Black Lotus
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Conqueror's Foothold.Activate(Ability: {4})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand = Black Lotus; Craw Wurm
+Bot1.Graveyard = Black Lotus; Hill Giant; Black Lotus; Black Lotus
