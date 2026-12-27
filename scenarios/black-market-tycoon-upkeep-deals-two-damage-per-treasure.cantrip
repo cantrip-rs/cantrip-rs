@@ -1,0 +1,32 @@
+# Black Market Tycoon ({R}{G}, 2/2): "At the beginning of your upkeep, this creature deals 2 damage to you for each Treasure you
+# control." "{T}: Create a Treasure token." Two Black Lotuses (red, green) pay {R}{G} on turn 1. On turn 3 it taps for one Treasure;
+# at turn 5's upkeep that one Treasure means 2 damage: Bot1 goes from 20 to 18.
+
+[Bot1 Deck]
+Black Lotus x2
+Black Market Tycoon
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Market Tycoon.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Market Tycoon.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Treasure Token.Tapped = false
