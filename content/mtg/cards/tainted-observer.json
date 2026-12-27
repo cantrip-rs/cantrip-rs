@@ -1,0 +1,12 @@
+{
+  "name": "Tainted Observer",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Phyrexian Bird",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)\nWhenever another creature you control enters, you may pay {2}. If you do, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "keywords": [
+    "Flying",
+    "Toxic 1"
+  ]
+}
