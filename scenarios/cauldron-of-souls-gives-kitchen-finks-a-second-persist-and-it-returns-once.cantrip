@@ -1,0 +1,57 @@
+# Kitchen Finks prints persist and Cauldron of Souls gives it another: each instance triggers, but the first to resolve returns
+# the Finks and the other finds it gone from the graveyard (CR 702.79a, 400.7), so it has one -1/-1 counter. Bot1 gains 2 life
+# twice. The Cauldron's {T} is paid, so it can't be activated again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Cauldron of Souls
+Kitchen Finks
+Lightning Bolt
+Opt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Cauldron of Souls.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kitchen Finks.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Battlefield.Cauldron of Souls.Activate
+Bot1.Target(Bot1.Battlefield.Kitchen Finks)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cauldron of Souls.Activate(Cost: short)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kitchen Finks; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot1.Battlefield.Kitchen Finks.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield.Cauldron of Souls.Tapped = true

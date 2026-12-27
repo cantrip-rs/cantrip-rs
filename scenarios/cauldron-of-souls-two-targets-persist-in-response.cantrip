@@ -1,0 +1,105 @@
+# Cauldron of Souls' ability is "{T}: Choose any number of target creatures. Each of those creatures gains persist until end of turn." (CR 602.2,
+# 115.1d, 611.2a, 702.79a). It costs {5} to cast, so Bot1 casts it on turn 9 with five Plains. On turn 10 Bot2 Bolts Bot1's Kinscaer
+# Sentry. Bot1 answers by tapping Cauldron of Souls, aimed at Bot2's Sentry (first target) and Bot1's Sentry (second target). The grant
+# resolves before the Bolt, so Bot1's Sentry dies and returns with a -1/-1 counter. Bot2's Sentry is never killed, so it stays a plain
+# 2/2. The negative control is cauldron-of-souls-grant-ends-at-cleanup.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Cauldron of Souls
+Kinscaer Sentry
+Plains x12
+
+[Bot2 Deck]
+Plains
+Kinscaer Sentry
+Mox Ruby
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinscaer Sentry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Kinscaer Sentry.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cauldron of Souls.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kinscaer Sentry)
+Bot2.Pass
+Bot1.Battlefield.Cauldron of Souls.Activate
+Bot1.Target(Bot2.Battlefield.Kinscaer Sentry; Bot1.Battlefield.Kinscaer Sentry)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Kinscaer Sentry.Power = 1
+Bot1.Battlefield.Kinscaer Sentry.Toughness = 1
+Bot1.Battlefield.Kinscaer Sentry.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Kinscaer Sentry.Power = 2
+Bot2.Battlefield.Kinscaer Sentry.Counters.MinusOneMinusOne = (absent)
+Bot2.Graveyard = Lightning Bolt

@@ -1,0 +1,99 @@
+# Cauldron of Souls' persist grant lasts until end of turn only (CR 611.2a, 514.2). On turn 9 Bot1 casts Cauldron of Souls with five
+# Plains, then taps it to target its own Kinscaer Sentry. The grant ends at the cleanup step of turn 9. On turn 10 Bot2 Bolts the Sentry,
+# and Bot1 has no response, so the Sentry dies with no persist and stays in Bot1's graveyard. A break that keeps the grant past the
+# turn would bring the Sentry back, so this is the negative control for cauldron-of-souls-two-targets-persist-in-response.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Cauldron of Souls
+Kinscaer Sentry
+Plains x12
+
+[Bot2 Deck]
+Plains
+Kinscaer Sentry
+Mox Ruby
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinscaer Sentry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Kinscaer Sentry.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cauldron of Souls.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Cauldron of Souls.Activate
+Bot1.Target(Bot1.Battlefield.Kinscaer Sentry)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kinscaer Sentry)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Kinscaer Sentry
+Bot2.Graveyard = Lightning Bolt
