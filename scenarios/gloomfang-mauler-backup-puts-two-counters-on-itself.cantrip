@@ -1,0 +1,48 @@
+# Gloomfang Mauler ({5}{B}{B}) enters as a 5/5 and its backup trigger puts two +1/+1 counters on target creature. Targeted at itself it
+# is a 7/7. Its menace is printed, so it has menace either way; the "another creature" clause does not apply to itself, and the
+# only legal target is the Mauler, so the engine chooses it without a prompt. On turn 5 Bot1
+# has three Swamps and four moxes (seven mana): Mox Jet and a Swamp make the two black pips.
+
+[Bot1 Deck]
+Gloomfang Mauler
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Swamp x3
+Swamp x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gloomfang Mauler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gloomfang Mauler.Power = 7
+Bot1.Battlefield.Gloomfang Mauler.Toughness = 7
+Bot1.Battlefield.Gloomfang Mauler.Keywords = Menace

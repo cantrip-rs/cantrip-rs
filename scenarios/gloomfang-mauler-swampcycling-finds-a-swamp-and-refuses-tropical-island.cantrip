@@ -1,0 +1,33 @@
+# Gloomfang Mauler's swampcycling (CR 702.29): the search finds a land card with the type; Tropical Island does not have the type, so it is refused.
+
+[Bot1 Deck]
+Gloomfang Mauler
+Swamp x2
+Island x4
+Swamp
+Tropical Island
+Swamp x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Gloomfang Mauler.Activate(Ability: Swampcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gloomfang Mauler.Activate(Ability: Swampcycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search(Swamp)
+
+[Expect]
+Bot1.Graveyard = Gloomfang Mauler
+Bot1.Hand = Island; Island; Island; Island; Swamp; Swamp
+Bot1.Shuffles = 1
+Bot1.Searches = 1

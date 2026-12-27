@@ -1,0 +1,39 @@
+# Gloomfang Mauler, backup 2 on another creature (CR 702.165a): Memnite gets two +1/+1 counters and has menace until end of turn.
+# On turn 2 it is a 3/3 with its counters and without menace.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Gloomfang Mauler
+Memnite
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gloomfang Mauler.Cast(Ability: Without paying)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Keywords = Menace
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Gloomfang Mauler.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Power = 1
