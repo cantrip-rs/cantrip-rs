@@ -272,6 +272,16 @@ pub fn less_if_you_cast_another_spell_this_turn<const N: u8>(q: &dyn Query, _: O
     if q.history().casts_by(player).next().is_some() { CostDelta::less(N as u32) } else { CostDelta::NONE }
 }
 
+/// "The next spell you cast this turn costs {X} less to cast", X the number the effect fixed as it was made (CR 611.2a, 118.7a;
+/// `Query::replacement_value`): the `change` of a `LastingCostChange`, about spells only. Which spell is next is its `next`'s to say.
+/// Elminster (the cards looked at while scrying) and Mutated Cultist (the counters removed) print it.
+pub fn spells_cost_less_by_the_number_fixed(q: &dyn Query, _: ObjectId, _: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    match costed {
+        Costed::Spell(_) => CostDelta::less(q.replacement_value()),
+        _ => CostDelta::NONE,
+    }
+}
+
 /// "The second spell you cast each turn costs {N} less to cast" (CR 601.2f, 118.7a, 601.2i): the controller's own spells only,
 /// the one being cast being their second when exactly one spell of theirs was cast earlier this turn, whoever's it was and
 /// however it was cast. A generic reduction takes only the generic part (CR 118.7a). Uthros Psionicist ({2}), Highspire
