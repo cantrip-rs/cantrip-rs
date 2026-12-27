@@ -1,0 +1,64 @@
+# Peregrin Took adds a Food to the Phyrexian Beasts. The Food is no creature and can't fight (CR 701.14b), so it can't be chosen to (CR
+# 608.2d). On turn 3 the one Beast fights Memnite, unasked. On turn 5, with two creatures, the Food is refused: the first new Beast
+# fights Memnite and the second Ornithopter.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus x7
+Peregrin Took
+Ezuri's Predation x2
+Forest x12
+
+[Bot2 Deck]
+Memnite x2
+Ornithopter
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Peregrin Took.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ezuri's Predation.Cast
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+? Bot2.Battlefield =
+? Bot1.Battlefield.Phyrexian Beast Token.Damage = 1
+? Bot1.Battlefield.Food Token.Types = Artifact
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ezuri's Predation.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Food Token#2)
+Bot1.Target(Bot1.Battlefield.Phyrexian Beast Token#2)
+
+[Expect]
+Turn = 5
+Bot2.Battlefield =
+Bot1.Battlefield.Phyrexian Beast Token#1.Damage = 0
+Bot1.Battlefield.Phyrexian Beast Token#2.Damage = 1
+Bot1.Battlefield.Phyrexian Beast Token#3.Damage = 0
