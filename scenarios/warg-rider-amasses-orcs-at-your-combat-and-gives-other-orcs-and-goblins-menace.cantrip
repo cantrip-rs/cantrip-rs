@@ -1,0 +1,45 @@
+# Warg Rider: "At the beginning of combat on your turn, amass Orcs 2" (CR 701.47a): the first combat makes an Orc Army with
+# two counters, the next one (turn 3, not Bot2's turn 2) puts two more on it. "Other Orcs and Goblins you control have
+# menace": the Army and Bot1's Goblin Piker, not Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Warg Rider
+Goblin Piker
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Goblin Piker
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Warg Rider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T2 Bot2.End]
+? Bot1.Battlefield.Orc Army Token.Power = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Orc Army Token.Power = 4
+Bot1.Battlefield.Orc Army Token.Keywords = Menace
+Bot1.Battlefield.Goblin Piker.Keywords = Menace
+Bot2.Battlefield.Goblin Piker.Keywords = (absent)
+Bot1.Battlefield.Warg Rider.Keywords = Menace
