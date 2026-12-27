@@ -1,0 +1,36 @@
+# Servant of the Conduit: "When this creature enters, you get {E}{E}" (CR 603.6a, 107.14) and "{T}, Pay {E}: Add one mana of any
+# color." (CR 605.1a). Cast on turn 3 with two Forests, the trigger leaves two counters; on turn 5 the Servant has been under Bot1's
+# control since turn 3 and taps for one Blue, paying exactly one counter and leaving one.
+
+[Bot1 Deck]
+Servant of the Conduit
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Servant of the Conduit.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Servant of the Conduit.Activate(Ability: #2; Color: Blue)
+? Bot1.Mana = {U}
+? Bot1.Energy = 1
+? Bot1.Battlefield.Servant of the Conduit.Tapped = true
+
+[Expect]
+Turn = 5
+Bot1.Energy = 1
+Bot1.Battlefield.Servant of the Conduit.Tapped = true

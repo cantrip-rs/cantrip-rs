@@ -1,0 +1,8 @@
+{
+  "name": "Servant of the Conduit",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you get {E}{E} (two energy counters).\n{T}, Pay {E}: Add one mana of any color."
+}
