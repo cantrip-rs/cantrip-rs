@@ -1,0 +1,6 @@
+{
+  "name": "Gift of Compleation",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, incubate 3. (Create an Incubator token with three +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)\nWhenever a Phyrexian you control dies, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)"
+}

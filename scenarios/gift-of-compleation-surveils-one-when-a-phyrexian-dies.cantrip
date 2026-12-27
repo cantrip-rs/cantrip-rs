@@ -1,0 +1,51 @@
+# Gift of Compleation: "Whenever a Phyrexian you control dies, surveil 1." Bot1's Incubator (three counters) is transformed on turn 3 into a
+# 3/3 Phyrexian Token. Bot2's Lightning Bolt kills it on turn 4 (CR 704.5g, token dies), and Bot1 surveils 1: the top card, an Island,
+# goes to the graveyard (Bot1's graveyard also holds the Black Lotus sacrificed for its mana on turn 1).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Gift of Compleation
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gift of Compleation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Phyrexian Token)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+Bot1.Arrange( | Island)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Graveyard = Island; Black Lotus
+Bot2.Graveyard = Lightning Bolt

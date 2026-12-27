@@ -1,0 +1,26 @@
+# Gift of Compleation's enters trigger incubates 3: Bot1 pays {1}{B} with Black Lotus (Black) and a Swamp. The Incubator has three
+# +1/+1 counters and is not yet a creature.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Gift of Compleation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gift of Compleation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Incubator Token.Counters.PlusOnePlusOne = 3
+Bot1.Hand.Gift of Compleation = (absent)
