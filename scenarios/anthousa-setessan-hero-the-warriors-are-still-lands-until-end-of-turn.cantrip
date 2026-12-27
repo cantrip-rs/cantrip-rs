@@ -1,0 +1,51 @@
+# Anthousa, Setessan Hero: "up to three target lands you control each become 2/2 Warrior creatures until end of turn.
+# They're still lands." The Forest is a Land Creature with both subtypes and still taps for {G} (CR 205.1b). An
+# opponent's land is no target, and the Mountain nobody chose stays a land. On Bot2's turn the Forest is only a land
+# again.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Anthousa, Setessan Hero
+Forest
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Swamp
+Island x30
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Anthousa, Setessan Hero.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Anthousa, Setessan Hero)
+! Bot1.Target(Bot2.Battlefield.Swamp)
+Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Forest.Types = Land; Creature
+? Bot1.Battlefield.Forest.Subtypes = Forest; Warrior
+? Bot1.Battlefield.Forest.Power = 2
+? Bot1.Battlefield.Forest.Toughness = 2
+? Bot1.Battlefield.Mountain.Types = Land
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Forest.Subtypes = Forest
