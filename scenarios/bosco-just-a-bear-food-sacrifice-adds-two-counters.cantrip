@@ -1,0 +1,54 @@
+# Bosco's {2}{G}, sacrifice a Food: two +1/+1 counters, so Bosco goes from 4/4 to 6/6 (the ETB Food is the one sacrificed).
+# Bosco has trample for the rest of that turn only (CR 514.2); the counters stay.
+
+[Bot1 Deck]
+Bosco, Just a Bear
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bosco, Just a Bear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bosco, Just a Bear.Activate
+Bot1.Choose(Food Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bosco, Just a Bear.Keywords = Trample
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Bosco, Just a Bear.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield = Bosco, Just a Bear; Forest; Forest; Forest; Mox Emerald; Mox Pearl; Mox Sapphire
+? Bot1.Battlefield.Bosco, Just a Bear.Power = 6
+? Bot1.Battlefield.Bosco, Just a Bear.Toughness = 6

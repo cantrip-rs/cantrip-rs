@@ -1,0 +1,50 @@
+# Bosco, Just a Bear: "a Food token for each legendary creature you control". As the trigger resolves Bot1 controls two legendary
+# creatures, Bosco and Isamaru, and one legendary artifact, Mox Amber; Bot2 controls an Isamaru too. Two Food tokens are made.
+
+[Bot1 Deck]
+Gleemox x4
+Isamaru, Hound of Konda
+Mox Amber
+Bosco, Just a Bear
+Forest x10
+
+[Bot2 Deck]
+Plains
+Isamaru, Hound of Konda
+Plains x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mox Amber.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Bosco, Just a Bear.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bosco, Just a Bear; Food Token; Food Token; Forest; Gleemox; Gleemox; Gleemox; Gleemox; Isamaru, Hound of Konda; Mox Amber
+Bot2.Battlefield = Isamaru, Hound of Konda; Plains
