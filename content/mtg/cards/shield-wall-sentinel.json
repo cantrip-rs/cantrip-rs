@@ -1,0 +1,11 @@
+{
+  "name": "Shield-Wall Sentinel",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Golem",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Defender\nWhen this creature enters, you may search your library for a creature card with defender, reveal it, put it into your hand, then shuffle.",
+  "keywords": [
+    "Defender"
+  ]
+}

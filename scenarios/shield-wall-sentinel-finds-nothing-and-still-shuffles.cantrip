@@ -1,0 +1,44 @@
+# Shield-Wall Sentinel: "When this creature enters, you may search your library for a creature card with defender, reveal it,
+# put it into your hand, then shuffle." No card in the library fits: Grizzly Bears and Lightning Bolt are refused. The search
+# finds nothing (CR 701.23b), no card is revealed or moved, and the library is shuffled all the same.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Shield-Wall Sentinel
+Island
+Island
+Grizzly Bears
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shield-Wall Sentinel.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Pearl; Mox Jet; Shield-Wall Sentinel
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
+Bot1.Searches = 1
