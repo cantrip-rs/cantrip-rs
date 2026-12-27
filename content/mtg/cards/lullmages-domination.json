@@ -1,0 +1,6 @@
+{
+  "name": "Lullmage's Domination",
+  "manaCost": "{X}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {3} less to cast if it targets a creature whose controller has eight or more cards in their graveyard.\nGain control of target creature with mana value X."
+}

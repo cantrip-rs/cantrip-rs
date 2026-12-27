@@ -1,0 +1,79 @@
+# Lullmage's Domination {X}{U}{U}{U}: "This spell costs {3} less to cast if it targets a creature whose controller has eight or more
+# cards in their graveyard." Bot2 has seven cards in its graveyard, one short: its Black Lotus and two for each of Millstone's three
+# activations (turns 5, 7 and 9). So X 3 costs six, the full {3}{U}{U}{U} (CR 601.2f, 118.7a, 107.3a, 404.1). Five Islands can't pay it
+# on turn 11, so Aerial Guide stays with Bot2.
+
+[Bot1 Deck]
+Millstone
+Lullmage's Domination
+Island x5
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Aerial Guide
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Aerial Guide.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Millstone.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Millstone.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Millstone.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Millstone.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T11 Bot1.Main1]
+? Bot2.Graveyard.Count = 7
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Battlefield.Island#5.Activate
+Bot1.Hand.Lullmage's Domination.Cast(X: 3)
+Bot1.Target(Bot2.Battlefield.Aerial Guide)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Island; Millstone
+Bot2.Battlefield = Aerial Guide; Island; Island; Island; Island; Island
