@@ -1,0 +1,43 @@
+# One counter counts too: Bot1 takes the +1/+1 counter off its own Hangarback Walker, which dies without a counter and
+# leaves no Thopter, and Grizzly Bears cost {G} (CR 122.1, 118.7a).
+
+[Bot1 Deck]
+Black Lotus
+Hangarback Walker
+Mox Emerald
+Black Lotus
+Mutated Cultist
+Grizzly Bears
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hangarback Walker.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hangarback Walker.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mutated Cultist.Cast
+Bot1.Target(Bot1.Battlefield.Hangarback Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mutated Cultist
+Bot1.Graveyard = Hangarback Walker; Black Lotus; Black Lotus

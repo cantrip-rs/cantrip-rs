@@ -1,0 +1,11 @@
+{
+  "name": "Mutated Cultist",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Eldrazi Horror",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nWhen you cast this spell, remove all counters from up to one target permanent or opponent. The next spell you cast this turn costs {1} less to cast for each counter removed this way.\nDeathtouch",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
