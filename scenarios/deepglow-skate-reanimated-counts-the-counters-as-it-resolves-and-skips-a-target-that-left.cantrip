@@ -1,0 +1,62 @@
+# Deepglow Skate enters without being cast (Entomb, then Reanimate), and its ability still triggers (CR 603.6a). It targets
+# Gemstone Mine (three mining counters) and Dockworker Drone. In response Bot1 taps the Mine for mana, leaving two, and Bot2
+# Unsummons the Drone. The counts are read as the ability resolves (CR 608.2h): the Mine has four, not six, and the Drone, now
+# an illegal target, does not stop the Mine's doubling (CR 608.2b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Gemstone Mine
+Entomb
+Reanimate
+Dockworker Drone
+Deepglow Skate
+Island x14
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Deepglow Skate)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Deepglow Skate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Gemstone Mine; Dockworker Drone)
+Bot1.Battlefield.Gemstone Mine.Activate(Color: Black)
+? Bot1.Battlefield.Gemstone Mine.Counters.Mining = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Dockworker Drone)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dockworker Drone = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gemstone Mine.Counters.Mining = 4
+Bot1.Battlefield.Deepglow Skate.Power = 3
+Bot1.Battlefield.Deepglow Skate.Toughness = 3
+Bot1.Battlefield.Deepglow Skate.Types = Creature
+Bot1.Battlefield.Deepglow Skate.Subtypes = Fish
+Bot1.Battlefield.Deepglow Skate.Colors = Blue

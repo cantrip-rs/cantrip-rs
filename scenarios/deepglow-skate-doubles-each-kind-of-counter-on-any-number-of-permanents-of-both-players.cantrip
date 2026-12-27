@@ -1,0 +1,108 @@
+# Deepglow Skate: "When this creature enters, double the number of each kind of counter on any number of target permanents."
+# Turn 1 an Everflowing Chalice kicked twice has two charge counters; turn 3 Nesting Grounds moves one onto Dockworker Drone,
+# which then has a +1/+1 counter and a charge counter. On turn 5 the Skate ({4}{U}) is refused with five mana of other colours
+# and cast with Mox Sapphire's blue. It doubles both kinds on the Drone, the Chalice (an artifact), Bot2's Jace (loyalty) and
+# Bot2's first Gemstone Mine (a land); the second Mine, not targeted, keeps its three. A player and a card in a graveyard are
+# no targets. A second Skate on turn 7 chooses none (the ruling), and nothing changes.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Jet
+Everflowing Chalice
+Dockworker Drone
+Mox Sapphire
+Nesting Grounds
+Deepglow Skate
+Deepglow Skate
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Gemstone Mine
+Gemstone Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Gemstone Mine.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dockworker Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nesting Grounds.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nesting Grounds.Activate(Ability: {1})
+Bot1.Target(Everflowing Chalice)
+Bot1.Target(Dockworker Drone)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dockworker Drone.Counters.Charge = 1
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Gemstone Mine.Play
+[T5 Bot1.Upkeep]
+# The Chalice could make mana too: it is tapped here, and its mana is gone by the main phase.
+Bot1.Battlefield.Everflowing Chalice.Activate
+[T5 Bot1.Main1]
+! Bot1.Hand.Deepglow Skate.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deepglow Skate.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+Bot1.Target(Dockworker Drone; Everflowing Chalice; Jace Beleren; Bot2.Battlefield.Gemstone Mine#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deepglow Skate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Deepglow Skate#1.Power = 3
+Bot1.Battlefield.Deepglow Skate#1.Toughness = 3
+Bot1.Battlefield.Deepglow Skate#1.Types = Creature
+Bot1.Battlefield.Deepglow Skate#1.Subtypes = Fish
+Bot1.Battlefield.Deepglow Skate#1.Colors = Blue
+Bot1.Battlefield.Dockworker Drone.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Dockworker Drone.Counters.Charge = 2
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 6
+Bot2.Battlefield.Gemstone Mine#1.Counters.Mining = 6
+Bot2.Battlefield.Gemstone Mine#2.Counters.Mining = 3
