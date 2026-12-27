@@ -1,0 +1,8 @@
+{
+  "name": "Blisterpod",
+  "manaCost": "{G}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nWhen this creature dies, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\""
+}

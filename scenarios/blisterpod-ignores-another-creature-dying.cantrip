@@ -1,0 +1,49 @@
+# Blisterpod (devoid, CR 702.114a) has no color. Its death trigger is for itself only (CR 603.2): Bot1 has a Forest, Blisterpod and Grizzly Bears. On turn 4 Bot2 Bolts the Bears,
+# which dies. Blisterpod stays on the battlefield and no Scion is made.
+
+[Bot1 Deck]
+Forest
+Forest
+Blisterpod
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Blisterpod.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Blisterpod.Power = 1
+Bot1.Battlefield.Blisterpod.Colors = (absent)
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot1.Graveyard = Grizzly Bears
+Bot2.Life = 20
