@@ -1,0 +1,45 @@
+# Dawnbringer Charioteers (CR 603.2, 601.2c): cast on turn 1 for 4 mana; on turn 3 Bot1 casts Mighty Leap (+2/+2) at it. Counter first: 2 + 1 + 2 = 5 power, 4 + 1 + 2 = 7 toughness.
+
+[Bot1 Deck]
+Dawnbringer Charioteers
+Mighty Leap
+Mox Pearl
+Black Lotus
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dawnbringer Charioteers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dawnbringer Charioteers.Keywords = Flying; Lifelink
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mighty Leap.Cast(Bot1.Battlefield.Dawnbringer Charioteers)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Dawnbringer Charioteers.Power = 5
+Bot1.Battlefield.Dawnbringer Charioteers.Toughness = 7

@@ -1,0 +1,12 @@
+{
+  "name": "Dawnbringer Charioteers",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying, lifelink\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
