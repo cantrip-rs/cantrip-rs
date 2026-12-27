@@ -1,0 +1,26 @@
+# Mosquito Guard's "Reinforce 1—{1}{W}" needs a white mana: with three red mana from Black Lotus (exactly two mana of the cost,
+# the wrong colour), the activation is refused. Memnite gets no counter, the pool keeps its three red mana, and Mosquito Guard
+# stays in hand.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Mosquito Guard
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Hand.Mosquito Guard.Activate(Bot1.Battlefield.Memnite; Mana: short)
+? Stack.Count = 0
+? Bot1.Mana = {R}{R}{R}
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Mosquito Guard.Power = 1
+Bot1.Mana = {R}{R}{R}
