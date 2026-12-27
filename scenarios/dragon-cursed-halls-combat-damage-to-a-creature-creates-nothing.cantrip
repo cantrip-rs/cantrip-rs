@@ -1,0 +1,34 @@
+# Dragon-Cursed Halls: the granted ability asks for combat damage to a player (CR 510.2). Bot2's Ornithopter blocks,
+# Memnite deals its damage to it, and no Treasure is created. The other ability adds {C}.
+
+[Bot1 Deck]
+Memnite
+Dragon-Cursed Halls
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Dragon-Cursed Halls.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Dragon-Cursed Halls.Activate(Ability: #1)
+? Bot1.Mana = {C}
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dragon-Cursed Halls.Activate(Memnite; Ability: #2)
+Bot1.Attack(Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Damage = 1
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Treasure Token = (absent)

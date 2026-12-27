@@ -1,0 +1,41 @@
+# Dragon-Cursed Halls: "{1}, {T}: Until end of turn, target creature gains 'Whenever this creature deals combat damage
+# to a player, create a Treasure token'" (CR 611.2a, 510.3a). Without the {1} it can't be activated. Memnite connects on
+# turn 3 with the ability and Bot1 creates one Treasure; on turn 5 it connects again without it and creates none.
+
+[Bot1 Deck]
+Memnite
+Dragon-Cursed Halls
+Plains
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Dragon-Cursed Halls.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Dragon-Cursed Halls.Activate(Memnite; Ability: #2; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Dragon-Cursed Halls.Activate(Memnite; Ability: #2)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Attack(Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot2.Battlefield.Treasure Token = (absent)
