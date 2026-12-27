@@ -1,0 +1,31 @@
+# Go Forth, {G}: "Choose one — Search your library for a basic land card, reveal it, put it into your hand, then shuffle. / Target creature gets
+# +2/+2 until end of turn." Mode one on turn 1, paid with a Forest. Savannah, a nonbasic
+# land, is refused, and so are two basic lands; Bot1 finds a Plains into hand.
+
+[Bot1 Deck]
+Forest
+Go Forth
+Island x5
+Plains
+Savannah
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Go Forth.Cast
+Bot1.Modes(1)
+Bot1.Pass
+! Bot1.Search(Savannah)
+! Bot1.Search(Plains; Island)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Battlefield = Forest
+Bot1.Hand = Island; Island; Island; Island; Island; Plains
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Plains
