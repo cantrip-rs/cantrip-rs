@@ -1,0 +1,8 @@
+{
+  "name": "Ashiok's Adept",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, each opponent discards a card."
+}
