@@ -1,0 +1,34 @@
+# Daredevil's Billy Club: cast on turn three for {1}{R} (Mountain, Island). Its ETB trigger deals 2 damage to any target,
+# and Bot1 targets Bot2 (two players are legal, so the choice is shown), then 1 damage to Bot1 (CR 603.1, 120.3, 119.3).
+# Hand: 7 opening, Mountain played 6, +1 draw 7, Island played 6, Billy Club cast 5. Library 20 - 7 - 1 = 12.
+
+[Bot1 Deck]
+Mountain
+Island
+Daredevil's Billy Club
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Daredevil's Billy Club.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+
+[Expect]
+Turn = 3
+Bot2.Life = 18
+Bot1.Life = 19
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 12
