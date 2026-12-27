@@ -1,0 +1,53 @@
+# Shelter (CR 611.2a): "Target creature you control gains protection from the color of your choice until end of turn."
+# Turn 3: Bot1 names blue for its Ornithopter. Turn 4, on Bot2's turn, the protection is over: Bot2's blue Unsummon now
+# targets the Ornithopter and returns it to Bot1's hand.
+
+[Bot1 Deck]
+Plains
+Plains
+Ornithopter
+Shelter
+Plains
+Plains
+Plains
+Island
+Forest
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Ornithopter
+Unsummon
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shelter.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Blue
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = (absent)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Hand = Plains; Plains; Plains; Island; Forest; Ornithopter
+Bot2.Graveyard = Unsummon
