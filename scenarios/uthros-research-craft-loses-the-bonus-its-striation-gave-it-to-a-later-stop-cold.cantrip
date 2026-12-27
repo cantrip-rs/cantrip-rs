@@ -1,0 +1,74 @@
+# "12+ | Flying. This Spacecraft gets +1/+0 for each artifact you control" gives the Craft both abilities in layer 6 (CR 722.2b,
+# 613.1f). Stop Cold, later, takes them there (CR 613.7), so the +1/+0 has no ability to come from in layer 7c. The base 0/8 is part
+# of the effect that began in layer 4 and stays (CR 613.6): the Craft goes from 4/8 to 0/8.
+
+[Bot1 Deck]
+Island
+Mountain
+Mountain
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Uthros Research Craft
+Phyrexian Soulgorger
+Frostbite Pyromental
+Stop Cold
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Uthros Research Craft.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Phyrexian Soulgorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Uthros Research Craft.Activate(Ability: Station)
+Bot1.Choose(Phyrexian Soulgorger)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Frostbite Pyromental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Uthros Research Craft.Activate(Ability: Station)
+Bot1.Choose(Frostbite Pyromental)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Uthros Research Craft.Counters.Charge = 12
+? Bot1.Battlefield.Uthros Research Craft.Power = 4
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stop Cold.Cast(Uthros Research Craft)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stop Cold.AttachedTo = Uthros Research Craft
+Bot1.Battlefield.Uthros Research Craft.Types = Artifact; Creature
+Bot1.Battlefield.Uthros Research Craft.Keywords = (absent)
+Bot1.Battlefield.Uthros Research Craft.Power = 0
+Bot1.Battlefield.Uthros Research Craft.Toughness = 8
