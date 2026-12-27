@@ -1,0 +1,52 @@
+# Phyrexian Furnace, "{T}: Exile the bottom card of target player's graveyard." Bot2's graveyard got Black Lotus first,
+# then Lightning Bolt, then Gut Shot, each on top of the last (CR 404.2), so the bottom card is Black Lotus and it alone
+# is exiled. On turn 5 the next bottom card is Lightning Bolt.
+
+[Bot1 Deck]
+Mox Jet
+Phyrexian Furnace
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Gut Shot
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Furnace.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gut Shot.Cast(Bot1)
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Phyrexian Furnace.Activate(Bot2; Ability: bottom)
+Bot1.Pass
+Bot2.Pass
+? Exile = Black Lotus
+? Bot2.Graveyard = Gut Shot; Lightning Bolt
+? Bot1.Battlefield.Phyrexian Furnace.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Phyrexian Furnace.Activate(Bot2; Ability: bottom)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt; Black Lotus
+Bot2.Graveyard = Gut Shot
+Bot1.Graveyard =
