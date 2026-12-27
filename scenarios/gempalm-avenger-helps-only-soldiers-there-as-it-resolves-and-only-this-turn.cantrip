@@ -1,0 +1,49 @@
+# Gempalm Avenger's trigger is for the Soldier creatures on the battlefield as it resolves (CR 611.2c): the first Akrasan Squire
+# is 2/2 with first strike; Memnite, no Soldier, and the Squire cast afterwards get nothing. On turn 4 the first Squire is 1/1
+# with no first strike again.
+
+[Bot1 Deck]
+Plains
+Akrasan Squire
+Akrasan Squire
+Black Lotus
+Mox Pearl
+Memnite
+Gempalm Avenger
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gempalm Avenger.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Akrasan Squire#1.Power = 2
+? Bot1.Battlefield.Akrasan Squire#1.Keywords = FirstStrike
+? Bot1.Battlefield.Akrasan Squire#2.Power = 1
+? Bot1.Battlefield.Akrasan Squire#2.Keywords = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Akrasan Squire#1.Power = 1
+Bot1.Battlefield.Akrasan Squire#1.Toughness = 1
+Bot1.Battlefield.Akrasan Squire#1.Keywords = (absent)

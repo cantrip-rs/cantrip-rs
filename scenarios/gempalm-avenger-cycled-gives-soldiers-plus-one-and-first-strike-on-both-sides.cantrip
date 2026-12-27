@@ -1,0 +1,49 @@
+# Gempalm Avenger's cycling {2}{W} (CR 702.29a) and its trigger (CR 611.2c, 702.7): every Soldier creature gets +1/+1 and first strike
+# until end of turn, Akrasan Squire on each side, so each Squire is 2/2 with first strike. Bot1 floats three Plains on turn 5.
+
+[Bot1 Deck]
+Plains
+Akrasan Squire
+Gempalm Avenger
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains
+Akrasan Squire
+Plains x10
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Akrasan Squire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Gempalm Avenger.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Gempalm Avenger
+Bot1.Battlefield.Akrasan Squire.Power = 2
+Bot1.Battlefield.Akrasan Squire.Toughness = 2
+Bot1.Battlefield.Akrasan Squire.Keywords = FirstStrike
+Bot2.Battlefield.Akrasan Squire.Power = 2
+Bot2.Battlefield.Akrasan Squire.Toughness = 2
+Bot2.Battlefield.Akrasan Squire.Keywords = FirstStrike
