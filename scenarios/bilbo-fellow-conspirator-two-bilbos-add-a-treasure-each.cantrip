@@ -1,0 +1,48 @@
+# Two Bilbos: Spark Double enters as a copy of Bilbo, Fellow Conspirator that isn't legendary. Each Bilbo's effect applies once to the
+# creation of a Food (CR 614.5), so Gilded Goose's one Food comes with two Treasures.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Bilbo, Fellow Conspirator
+Spark Double
+Gilded Goose
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Bilbo, Fellow Conspirator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Bilbo, Fellow Conspirator; Bilbo, Fellow Conspirator
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Bilbo, Fellow Conspirator; Bilbo, Fellow Conspirator; Gilded Goose; Food Token; Treasure Token; Treasure Token

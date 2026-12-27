@@ -1,0 +1,8 @@
+{
+  "name": "Bilbo, Fellow Conspirator",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Halfling Citizen",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "If you would create a Food token, instead create a Food token and a Treasure token."
+}
