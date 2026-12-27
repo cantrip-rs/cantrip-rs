@@ -1,0 +1,98 @@
+# Cauldron of Souls says "choose any number of target creatures", so zero is a legal choice (CR 115.1d, 602.2). Bot1 casts it on turn 9
+# with five Plains and, on turn 10, taps it in response to Bot2's Lightning Bolt at Bot1's Kinscaer Sentry with no targets chosen. The
+# ability resolves and does nothing, so the Bolt kills the Sentry with no persist, and it goes to Bot1's graveyard. The positive
+# version is cauldron-of-souls-two-targets-persist-in-response.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Cauldron of Souls
+Kinscaer Sentry
+Plains x12
+
+[Bot2 Deck]
+Plains
+Kinscaer Sentry
+Mox Ruby
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinscaer Sentry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Kinscaer Sentry.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cauldron of Souls.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kinscaer Sentry)
+Bot2.Pass
+Bot1.Battlefield.Cauldron of Souls.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Kinscaer Sentry
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield.Kinscaer Sentry.Power = 2
