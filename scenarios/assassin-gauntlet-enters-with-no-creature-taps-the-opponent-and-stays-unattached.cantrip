@@ -1,0 +1,46 @@
+# Assassin Gauntlet: "attach it to up to one target creature you control" with no legal creature chosen (CR 115.1, 701.3a,
+# 608.2b). Bot1 controls no creature when the Gauntlet enters on turn 3, so the first target is not chosen and the Gauntlet
+# stays unattached. The second target, Bot2, is still legal, so Bot2's Ornithopter (cast on turn 2) is tapped (CR 701.26a).
+# Hand: 7 opening, -3 on turn 1 (Mox, Mox, Island), +1 draw (Plains), -1 land, -1 cast = 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Assassin Gauntlet
+Island
+Island
+Island
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Assassin Gauntlet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Assassin Gauntlet.AttachedTo = (absent)
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 12

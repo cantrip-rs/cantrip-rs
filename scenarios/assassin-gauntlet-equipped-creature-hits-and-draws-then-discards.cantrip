@@ -1,0 +1,52 @@
+# Assassin Gauntlet: the granted "Whenever this creature deals combat damage to a player, draw a card, then discard a card" (CR
+# 510.2, 603.1, 121.1, 701.9). Bot1's Memnite is attached on turn 3 and attacks Bot2, which has no creature to block. The
+# Memnite is 2/2 and deals 2 (Bot2 20 -> 18). The draw comes first: the card drawn is a Mountain, and Bot1 discards it (the only
+# choice that puts a card in the graveyard; Island and Plains stay). Hand: 7 opening, -3 on turn 1, +1 draw, -1 land, -1 cast,
+# +1 draw, -1 discard = 2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Memnite
+Assassin Gauntlet
+Island
+Island
+Plains
+Mountain
+Plains x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Assassin Gauntlet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot1.Choose(Mountain)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Graveyard = Mountain
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 11

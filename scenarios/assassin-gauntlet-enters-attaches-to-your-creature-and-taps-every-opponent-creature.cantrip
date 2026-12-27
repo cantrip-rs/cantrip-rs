@@ -1,0 +1,60 @@
+# Assassin Gauntlet: "When this Equipment enters, attach it to up to one target creature you control. Tap all creatures target
+# opponent controls" (CR 603.1, 701.3a, 701.26a, 115.1). Bot1 controls one creature (Memnite) and Bot2 is the only opponent, so
+# the opponent is chosen automatically; the creature slot is a Target line. Bot2 has a Llanowar Elves (not an artifact) and an
+# Ornithopter (an artifact creature); both are tapped as the Gauntlet enters on turn 5, so the tap is not limited to artifacts.
+# The Memnite is the equipped creature: 1/1 plus +1/+1 is 2/2 (CR 613.4c).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Island
+Memnite
+Assassin Gauntlet
+Island
+Island
+Plains x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Assassin Gauntlet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Assassin Gauntlet.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot2.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 11

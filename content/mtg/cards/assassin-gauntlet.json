@@ -1,0 +1,6 @@
+{
+  "name": "Assassin Gauntlet",
+  "manaCost": "{2}{U}",
+  "type": "Artifact — Equipment",
+  "oracleText": "When this Equipment enters, attach it to up to one target creature you control. Tap all creatures target opponent controls.\nEquipped creature gets +1/+1 and has \"Whenever this creature deals combat damage to a player, draw a card, then discard a card.\"\nEquip {2}"
+}
