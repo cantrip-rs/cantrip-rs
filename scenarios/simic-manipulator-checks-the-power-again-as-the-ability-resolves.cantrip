@@ -1,0 +1,51 @@
+# One counter is removed for Memnite (power 1), Grizzly Bears (2) being out of reach. Giant Growth in response makes it
+# 4/4: the target is illegal, nothing changes control, and the counter is gone all the same.
+
+[Bot1 Deck]
+Black Lotus
+Simic Manipulator
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Grizzly Bears
+Mox Emerald
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Simic Manipulator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Simic Manipulator.Activate(X: 1)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Simic Manipulator.Counters.PlusOnePlusOne = (absent)
