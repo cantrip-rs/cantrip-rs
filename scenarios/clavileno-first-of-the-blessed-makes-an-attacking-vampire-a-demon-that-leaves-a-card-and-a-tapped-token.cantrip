@@ -1,0 +1,95 @@
+# Clavileno, First of the Blessed: "Whenever you attack, target attacking Vampire that isn't a Demon becomes a Demon in addition to its other
+# types. It gains 'When this creature dies, draw a card and create a tapped 4/3 white and black Vampire Demon creature token with flying.'"
+# (CR 205.1b, 508.1, 608.2b, 613.1d, 613.1f, 700.4). Clavileno attacks beside Queen's Bay Soldier and Memnite: one trigger, Memnite (no Vampire)
+# is refused and the Soldier is blessed. It is a Vampire Soldier Demon and still 2/2; Clavileno is not touched. Strionic Resonator's
+# copy of the trigger did that first, so the original finds its target a Demon and does nothing: Lightning Bolt kills the Soldier, and Bot1
+# draws one card and gets one tapped 4/3 white and black flying Vampire Demon, not two.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Clavileño, First of the Blessed
+Queen's Bay Soldier
+Memnite
+Strionic Resonator
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clavileño, First of the Blessed.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Strionic Resonator.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Clavileño, First of the Blessed > Bot2; Queen's Bay Soldier > Bot2; Memnite > Bot2)
+! Bot1.Target(Memnite)
+Bot1.Target(Queen's Bay Soldier)
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Clavileño, First of the Blessed)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Queen's Bay Soldier)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Queen's Bay Soldier.Subtypes = Demon; Soldier; Vampire
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Queen's Bay Soldier.Subtypes = Demon; Soldier; Vampire
+? Bot1.Battlefield.Queen's Bay Soldier.Types = Creature
+? Bot1.Battlefield.Queen's Bay Soldier.Power = 2
+? Bot1.Battlefield.Clavileño, First of the Blessed.Subtypes = Cleric; Vampire
+? Bot1.Battlefield.Clavileño, First of the Blessed.Colors = Black; White
+? Bot1.Battlefield.Clavileño, First of the Blessed.Types = Creature
+? Bot1.Battlefield.Clavileño, First of the Blessed.Supertypes = Legendary
+? Bot1.Battlefield.Clavileño, First of the Blessed.Power = 2
+? Bot1.Battlefield.Clavileño, First of the Blessed.Toughness = 2
+[T5 Bot1.Main2]
+Bot1.Pass
+? Bot1.Hand.Count = 1
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Queen's Bay Soldier)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Queen's Bay Soldier; Black Lotus
+Bot1.Battlefield.Vampire Demon Token#2 = (absent)
+Bot1.Battlefield.Vampire Demon Token.Tapped = true
+Bot1.Battlefield.Vampire Demon Token.Power = 4
+Bot1.Battlefield.Vampire Demon Token.Toughness = 3
+Bot1.Battlefield.Vampire Demon Token.Colors = Black; White
+Bot1.Battlefield.Vampire Demon Token.Keywords = Flying
+Bot1.Battlefield.Vampire Demon Token.Subtypes = Demon; Vampire

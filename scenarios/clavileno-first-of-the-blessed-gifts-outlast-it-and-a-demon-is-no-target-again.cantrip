@@ -1,0 +1,81 @@
+# Clavileno: the change and the gained ability have no duration (CR 611.2a), and a Demon is no longer a legal target (CR 115.1). Turn 3 the
+# Soldier is blessed (Child of Night, not attacking, is refused). Turn 5 it attacks again beside Clavileno and Child of Night: the
+# Soldier is refused, and Clavileno, itself an attacking Vampire, blesses itself. Lightning Bolt kills
+# Clavileno (a card and a token from its own ability), then the Soldier, whose ability stayed after Clavileno left (a second card and token).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Clavileño, First of the Blessed
+Queen's Bay Soldier
+Child of Night
+Mox Sapphire
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clavileño, First of the Blessed.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Child of Night.Cast
+Bot1.Pass
+Bot1.Attack(Clavileño, First of the Blessed > Bot2; Queen's Bay Soldier > Bot2)
+! Bot1.Target(Child of Night)
+Bot1.Target(Queen's Bay Soldier)
+[T5 Bot1.Main1]
+Bot1.Attack(Clavileño, First of the Blessed > Bot2; Queen's Bay Soldier > Bot2; Child of Night > Bot2)
+! Bot1.Target(Queen's Bay Soldier)
+Bot1.Target(Clavileño, First of the Blessed)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clavileño, First of the Blessed.Subtypes = Cleric; Demon; Vampire
+? Bot1.Battlefield.Child of Night.Subtypes = Vampire
+[T5 Bot1.Main2]
+Bot1.Pass
+? Bot1.Hand.Count = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Clavileño, First of the Blessed)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Queen's Bay Soldier)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Vampire Demon Token#1.Tapped = true
+Bot1.Battlefield.Vampire Demon Token#2.Tapped = true
+Bot1.Battlefield.Child of Night.Subtypes = Vampire

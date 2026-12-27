@@ -1,0 +1,8 @@
+{
+  "name": "Clavileño, First of the Blessed",
+  "manaCost": "{1}{W}{B}",
+  "type": "Legendary Creature — Vampire Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you attack, target attacking Vampire that isn't a Demon becomes a Demon in addition to its other types. It gains \"When this creature dies, draw a card and create a tapped 4/3 white and black Vampire Demon creature token with flying.\""
+}

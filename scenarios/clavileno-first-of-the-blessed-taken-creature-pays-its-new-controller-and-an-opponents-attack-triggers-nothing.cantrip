@@ -1,0 +1,76 @@
+# Clavileno: "whenever you attack" is its controller's attack alone (CR 508.1), and the gained ability is the creature's own, so its "draw"
+# and token go to whoever controls it as it dies (CR 603.3a, 603.10a). Bot1 blesses Queen's Bay Soldier. Bot2 takes it with Act of Treason
+# and attacks with it and Child of Night, a Vampire that is no Demon: Clavileno does not trigger. Bot2 then kills the Soldier: Bot2 draws and
+# gets the Vampire Demon.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Clavileño, First of the Blessed
+Queen's Bay Soldier
+Island x20
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Child of Night
+Act of Treason
+Lightning Bolt
+Mox Ruby
+Black Lotus
+Mountain x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Clavileño, First of the Blessed.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Child of Night.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Clavileño, First of the Blessed > Bot2; Queen's Bay Soldier > Bot2)
+Bot1.Target(Queen's Bay Soldier)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Queen's Bay Soldier)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Queen's Bay Soldier > Bot1; Child of Night > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Child of Night.Subtypes = Vampire
+? Bot2.Hand.Count = 3
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Queen's Bay Soldier)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Hand.Count = 3
+Bot1.Hand.Count = 2
+Bot2.Battlefield.Vampire Demon Token.Tapped = true
+Bot1.Battlefield.Vampire Demon Token = (absent)
+Bot1.Graveyard = Queen's Bay Soldier; Black Lotus

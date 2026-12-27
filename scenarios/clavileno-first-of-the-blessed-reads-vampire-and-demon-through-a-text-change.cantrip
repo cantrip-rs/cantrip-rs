@@ -1,0 +1,93 @@
+# Artificial Evolution (CR 612.1, 612.2) turns "Vampire" into "Elf" and "Demon" into "Goblin" in Clavileno's text, the quoted ability
+# included. Queen's Bay Soldier, a Vampire, is no longer a target; an attacking Llanowar Elves becomes an Elf Druid Goblin. On the next
+# attack that Elf is refused for being a Goblin. When it dies, the gained ability draws a card and makes an Elf Goblin token.
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Clavileño, First of the Blessed
+Llanowar Elves
+Island
+Queen's Bay Soldier
+Llanowar Elves
+Llanowar Elves
+Artificial Evolution
+Artificial Evolution
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Clavileño, First of the Blessed.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Queen's Bay Soldier.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Clavileño, First of the Blessed)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Clavileño, First of the Blessed)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Demon)
+Bot1.Modes(Goblin)
+[T13 Bot1.Main1]
+Bot1.Attack(Queen's Bay Soldier > Bot2; Llanowar Elves#1 > Bot2; Llanowar Elves#2 > Bot2)
+! Bot1.Target(Queen's Bay Soldier)
+Bot1.Target(Llanowar Elves#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves#1.Subtypes = Druid; Elf; Goblin
+[T15 Bot1.Main1]
+Bot1.Attack(Llanowar Elves#1 > Bot2; Llanowar Elves#2 > Bot2; Llanowar Elves#3 > Bot2)
+! Bot1.Target(Llanowar Elves#1)
+Bot1.Target(Llanowar Elves#2)
+[T15 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 15
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Elf Goblin Token.Subtypes = Elf; Goblin
+Bot1.Battlefield.Elf Goblin Token.Tapped = true
