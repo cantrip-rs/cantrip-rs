@@ -1,0 +1,54 @@
+# Spell Shrivel ({2}{U}) against Bot2's Ornithopter (mana value 0): Bot2 holds five Moxen and taps exactly four of them for {4}.
+# The Ornithopter resolves onto the battlefield, the fifth Mox stays untapped, and Spell Shrivel goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Spell Shrivel
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mulldrifter
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Hand.Spell Shrivel.Colors =
+Bot1.Hand.Spell Shrivel.Cast(Stack.Ornithopter)
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.PayCost
+
+[Expect]
+Exile.Count = 0
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot1.Graveyard = Spell Shrivel
