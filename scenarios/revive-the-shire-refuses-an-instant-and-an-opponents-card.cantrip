@@ -1,0 +1,37 @@
+# Revive the Shire: "target permanent card from your graveyard" (CR 115.1, 110.4b). With {1}{G} in the pool, Bot1's own Lightning Bolt
+# (an instant) and Bot2's Ornithopter (not in Bot1's graveyard) are both refused.
+
+[Bot1 Deck]
+Gleemox x3
+Lightning Bolt
+Revive the Shire
+Forest x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+! Bot1.Hand.Revive the Shire.Cast(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Hand.Revive the Shire.Cast(Bot2.Graveyard.Ornithopter)
+? Turn = 3
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox
