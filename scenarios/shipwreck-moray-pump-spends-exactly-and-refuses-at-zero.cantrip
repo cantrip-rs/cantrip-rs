@@ -1,0 +1,61 @@
+# Shipwreck Moray: "Pay {E}: This creature gets +2/-2 until end of turn." (CR 602.2, 107.14, 611.2a). Two pumps on turn 9 spend two of
+# the four counters and leave the Moray at 4/1; by turn 11 they have ended and it is 0/5 again. Two pumps on turn 11 spend the last two
+# counters and make it 4/1, and one more is refused with no counter left.
+
+[Bot1 Deck]
+Shipwreck Moray
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shipwreck Moray.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+[T9 Bot1.Main1]
+Bot1.Battlefield.Shipwreck Moray.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Shipwreck Moray.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+? Bot1.Battlefield.Shipwreck Moray.Power = 4
+? Bot1.Battlefield.Shipwreck Moray.Toughness = 1
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Shipwreck Moray.Power = 0
+? Bot1.Battlefield.Shipwreck Moray.Toughness = 5
+Bot1.Battlefield.Shipwreck Moray.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Shipwreck Moray.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+! Bot1.Battlefield.Shipwreck Moray.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 0
+? Bot1.Battlefield.Shipwreck Moray.Power = 4
+? Bot1.Battlefield.Shipwreck Moray.Toughness = 1
+
+[Expect]
+Turn = 11
+Bot1.Energy = 0
+Bot1.Battlefield.Shipwreck Moray.Power = 4
+Bot1.Battlefield.Shipwreck Moray.Toughness = 1
