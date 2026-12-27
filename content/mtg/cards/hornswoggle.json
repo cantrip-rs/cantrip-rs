@@ -1,0 +1,6 @@
+{
+  "name": "Hornswoggle",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell. You create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

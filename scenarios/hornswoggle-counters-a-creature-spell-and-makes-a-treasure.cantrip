@@ -1,0 +1,32 @@
+# Hornswoggle ({2}{U}, instant): "Counter target creature spell. You create a Treasure token." On Bot2's turn Bot2 casts Memnite,
+# and Bot1 answers with Hornswoggle, paid for by Black Lotus. Memnite goes to Bot2's graveyard, not the battlefield, and the
+# Treasure is Bot1's (CR 701.6a, 111.10a).
+
+[Bot1 Deck]
+Black Lotus
+Hornswoggle
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hornswoggle.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Hornswoggle; Black Lotus
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Count = 2
