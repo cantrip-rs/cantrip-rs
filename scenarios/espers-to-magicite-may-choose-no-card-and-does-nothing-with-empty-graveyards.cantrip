@@ -1,0 +1,55 @@
+# Bot1's first Espers exiles nothing, so "when you do" never happens and nothing is asked. The second exiles Bot2's Memnite, and Bot1
+# chooses no card: there is no token.
+
+[Variant]
+Bot1: hand 11; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Espers to Magicite x2
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Memnite
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Espers to Magicite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Espers to Magicite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Memnite = (absent)
