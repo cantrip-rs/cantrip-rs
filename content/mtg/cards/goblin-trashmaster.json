@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Trashmaster",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Other Goblins you control get +1/+1.\nSacrifice a Goblin: Destroy target artifact."
+}
