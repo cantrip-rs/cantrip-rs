@@ -1,0 +1,71 @@
+# It That Betrays in a Commander game. Its annihilator 2 makes Bot2 sacrifice its commander Memnite and Sol Ring. Bot2 puts the
+# commander into the command zone (CR 903.9a) before the ability resolves, so only Sol Ring comes to Bot1. Two turns later Bot2
+# has cast Memnite again and leaves it in the graveyard: this time Bot1 gets it.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Savannah Lions
+
+[Bot2 Commander]
+Memnite
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+It That Betrays
+Island x35
+
+[Bot2 Deck]
+Sol Ring
+Sol Ring
+Island x37
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Sol Ring)
+Bot1.Hand.It That Betrays.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Command.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(It That Betrays > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Omniscience; It That Betrays; Sol Ring
+? Bot2.Command.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Command.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(It That Betrays > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Island)
+Bot2.Decline
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Omniscience; It That Betrays; Sol Ring; Memnite; Island
+Bot2.Battlefield = Sol Ring

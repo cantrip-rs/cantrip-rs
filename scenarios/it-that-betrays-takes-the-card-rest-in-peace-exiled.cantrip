@@ -1,0 +1,45 @@
+# With Rest in Peace a sacrificed permanent goes to exile and not to a graveyard; it is still sacrificed (CR 701.21a), and It That
+# Betrays finds the card in the public zone it went to (CR 400.7j). Bot2 sacrifices Black Lotus and Bot1 gets it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+It That Betrays
+Rest in Peace
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.It That Betrays.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rest in Peace.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+? Exile = Black Lotus; Show and Tell; Black Lotus
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Omniscience; It That Betrays; Rest in Peace; Black Lotus

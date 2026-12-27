@@ -1,0 +1,60 @@
+# It That Betrays asks who sacrificed the permanent, not who owns it. Bot2 controls Bot1's Memnite with Control Magic and
+# sacrifices both to annihilator 2: Memnite comes from Bot1's graveyard, Control Magic from Bot2's, both under Bot1's control.
+# Bot1 chooses what Control Magic enchants as it enters (CR 303.4f): Bot2's Ornithopter, which Bot1 then controls.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+It That Betrays
+Opt
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Control Magic
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.It That Betrays.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(It That Betrays > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Control Magic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Control Magic.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield = Omniscience
