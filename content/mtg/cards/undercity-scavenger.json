@@ -1,0 +1,8 @@
+{
+  "name": "Undercity Scavenger",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Ogre Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may sacrifice another creature. If you do, put two +1/+1 counters on this creature, then scry 2."
+}
