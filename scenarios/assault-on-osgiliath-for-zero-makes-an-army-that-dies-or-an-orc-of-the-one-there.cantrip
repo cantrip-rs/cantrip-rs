@@ -1,0 +1,59 @@
+# Assault on Osgiliath with X = 0 (the rulings). With no Army, a 0/0 Orc Army is created, gets no counter and dies (CR 704.5f);
+# Firdoch Core, a changeling that is no creature, is a Goblin and an Orc and gains double strike and haste (CR 109.2). On turn
+# 3 Bot1 has the Zombie Army of Toll of the Invasion: it gets no counter, but becomes an Orc too and gains both.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Firdoch Core
+Assault on Osgiliath
+Assault on Osgiliath
+Toll of the Invasion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Assault on Osgiliath.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Firdoch Core
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling; DoubleStrike; Haste
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Toll of the Invasion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Assault on Osgiliath.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Firdoch Core; Zombie Army Token
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Zombie Army Token.Subtypes = Army; Orc; Zombie
+Bot1.Battlefield.Zombie Army Token.Keywords = DoubleStrike; Haste
