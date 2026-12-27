@@ -1,0 +1,58 @@
+# Loyal Cathar, a 2/2 with vigilance, dies on turn 2 and returns as Unhallowed Cathar, a 2/1 without vigilance, at
+# the beginning of that turn's end step, not at once (CR 603.7b). It can't block, though Memnite can, and it
+# attacks.
+
+[Bot1 Deck]
+Black Lotus
+Loyal Cathar
+Memnite
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Memnite
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Loyal Cathar.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Loyal Cathar.Keywords = Vigilance
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Loyal Cathar)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Memnite
+? Bot1.Graveyard = Loyal Cathar; Black Lotus
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Unhallowed Cathar.Power = 2
+? Bot1.Battlefield.Unhallowed Cathar.Toughness = 1
+? Bot1.Battlefield.Unhallowed Cathar.Transformed = true
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite)
+! Bot1.Block(Unhallowed Cathar > Memnite)
+Bot1.Block(Memnite > Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Unhallowed Cathar)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Unhallowed Cathar
+Bot2.Life = 18
