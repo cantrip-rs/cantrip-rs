@@ -1,0 +1,34 @@
+# Crack Open with its only target illegal as it resolves does not resolve at all (CR 608.2b): Bot2 responds to Crack Open by
+# casting Lightning Bolt on its own Memnite, so the Memnite is gone and Bot1 gets no Treasure token.
+
+[Bot1 Deck]
+Black Lotus
+Crack Open
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Crack Open.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Crack Open; Black Lotus

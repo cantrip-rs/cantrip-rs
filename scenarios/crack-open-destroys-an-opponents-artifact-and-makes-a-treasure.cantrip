@@ -1,0 +1,28 @@
+# Crack Open ({2}{G}): "Destroy target artifact or enchantment. Create a Treasure token." (CR 111.10a). Black Lotus pays {G}{G}{G}
+# and is sacrificed. Bot2's Mox Ruby is destroyed, and the Treasure token is under Bot1's control, untapped, ready for mana.
+
+[Bot1 Deck]
+Black Lotus
+Crack Open
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Crack Open.Cast(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Ruby
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Crack Open; Black Lotus
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false
