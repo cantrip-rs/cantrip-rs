@@ -1,0 +1,37 @@
+# Slagwurm Armor: the equipped Memnite (1/1) is 1/7, the other creature stays 0/2. Casting costs {1} and equipping {3}: with
+# four Moxen tapped up front, the pool is empty right after both (CR 702.6a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Slagwurm Armor
+Memnite
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Slagwurm Armor.Cast
+Bot1.Battlefield.Slagwurm Armor.Activate(Memnite)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Slagwurm Armor.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 7
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
