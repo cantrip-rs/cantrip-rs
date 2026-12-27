@@ -1,0 +1,60 @@
+# The condition is judged again as the ability resolves (CR 603.4): on turn 3 Bot2 exiles Isamaru in response and there is no token. On
+# turn 5, Isamaru back, it is the Blob that is exiled in response: the token is a copy of it as it last was (CR 608.2h).
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Variant]
+Bot2: hand 3; maximum 8
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x2
+Biowaste Blob
+Mox Pearl
+Plains x2
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Biowaste Blob.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Isamaru, Hound of Konda)
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Biowaste Blob.ManaValue = 4
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Biowaste Blob)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Biowaste Blob.ManaValue = 4
+? Bot1.Battlefield.Biowaste Blob.Token = true
+
+[Expect]
+Bot2.Graveyard = Swords to Plowshares; Swords to Plowshares
