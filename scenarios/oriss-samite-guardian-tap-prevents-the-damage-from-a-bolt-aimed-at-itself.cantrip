@@ -1,0 +1,52 @@
+# Oriss, Samite Guardian: "{T}: Prevent all damage that would be dealt to target creature this turn" (CR 615.1, 611.2a). Turn 1 Bot1
+# casts Oriss for {1}{W}{W} from two Mox Pearls and a Plains. On turn 3 Bot2 casts Lightning Bolt at Oriss; Bot1 answers with the
+# tap ability targeting Oriss while the Bolt is on the stack. The shield is in place before the Bolt resolves, so Oriss (1/3)
+# survives with its full toughness, is tapped, and the Bolt goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Plains
+Oriss, Samite Guardian
+Island x18
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Oriss, Samite Guardian.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Oriss, Samite Guardian)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Oriss, Samite Guardian.Activate(Bot1.Battlefield.Oriss, Samite Guardian)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Oriss, Samite Guardian.Toughness = 3
+Bot1.Battlefield.Oriss, Samite Guardian.Tapped = true
+Bot2.Graveyard.Count = 1

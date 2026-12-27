@@ -1,0 +1,47 @@
+# Oriss's grandeur: "Target player can't cast spells this turn. Creatures that player controls can't attack this
+# turn." The second sentence changes no characteristic of any creature, so it covers a creature Bot2 gets later in the
+# turn (CR 611.2c): on turn 4 Mutavault becomes a creature after the ability resolved, and neither it nor Memnite can
+# attack. On turn 6 Memnite attacks again, and Bot1 is at 19.
+
+[Bot1 Deck]
+Gleemox x3
+Oriss, Samite Guardian x2
+Island x20
+
+[Bot2 Deck]
+Mutavault
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Oriss, Samite Guardian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mutavault.Play
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Oriss, Samite Guardian.Activate(Ability: Grandeur; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mutavault.Activate(Ability: {1})
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mutavault.Power = 2
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack
+[T5 Bot1.Main1]
+? Bot1.Life = 20
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

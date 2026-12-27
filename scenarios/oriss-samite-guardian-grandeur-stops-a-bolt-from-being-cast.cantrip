@@ -1,0 +1,46 @@
+# Oriss, Samite Guardian grandeur: "Discard another card named Oriss, Samite Guardian: Target player can't cast spells this turn"
+# (CR 611.2a). On turn 2, in Bot2's main phase, Bot1 discards its second Oriss to target Bot2. Bot2 holds a Lightning Bolt and a
+# Mountain it has just played, so only the effect stops the Bolt: the cast is refused and Bot2 keeps the Bolt in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Plains
+Oriss, Samite Guardian
+Oriss, Samite Guardian
+Island x18
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Oriss, Samite Guardian.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Battlefield.Oriss, Samite Guardian.Activate(Ability: Grandeur; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Oriss, Samite Guardian)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 7
+Bot1.Graveyard.Count = 1
+Bot1.Life = 20
+Bot1.Battlefield.Oriss, Samite Guardian.Toughness = 3
