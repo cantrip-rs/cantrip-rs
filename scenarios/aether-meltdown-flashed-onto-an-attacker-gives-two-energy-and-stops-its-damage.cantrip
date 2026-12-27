@@ -1,0 +1,62 @@
+# Aether Meltdown (CR 702.8, 603.6a, 107.14, 613.4c): flash in response to Bot2's Grizzly Bears attacking on turn 6. Bot1 gets two
+# energy from the Aura's enters trigger, and the Bears become -2/2 (2/2 with -4/-0), so they deal no combat damage to Bot1.
+
+[Bot1 Deck]
+Island
+Island
+Aether Meltdown
+Island
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aether Meltdown.Cast(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Life = 20
+Bot1.Energy = 2
+Bot2.Battlefield.Grizzly Bears.Power = -2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2

@@ -1,0 +1,57 @@
+# Aether Meltdown: "Enchant creature or Vehicle" and "Enchanted creature gets -4/-0" (CR 303.4a, 301.7). Bot2's uncrewed Smuggler's Copter
+# is a Vehicle and no creature: Bot1 may enchant it and gets two energy, but may not enchant a land. Once crewed by Memnite on turn 4
+# the Copter is a creature, so it is a -1/3 and its attack deals no damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Aether Meltdown
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Smuggler's Copter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Hand.Aether Meltdown.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Aether Meltdown.Cast(Bot2.Battlefield.Smuggler's Copter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+? Bot1.Battlefield.Aether Meltdown.AttachedTo = Smuggler's Copter
+[T4 Bot2.Main1]
+Bot2.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Smuggler's Copter.Power = -1
+? Bot2.Battlefield.Smuggler's Copter.Toughness = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Smuggler's Copter > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot1.Energy = 2
+Bot2.Energy = 0
