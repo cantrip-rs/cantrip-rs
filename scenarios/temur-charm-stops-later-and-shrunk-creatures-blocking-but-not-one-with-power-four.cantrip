@@ -1,0 +1,101 @@
+# After Temur Charm's third mode Bot2's Hill Giant (power 3) can't block; nor can Ambush Viper, which arrives later, or a Frenzied Raptor
+# that Weakness shrinks from power 4 to 2 later still (the ruling of 2014-09-20, CR 509.1b). The other Raptor, power 4, blocks. The next
+# turn the Hill Giant blocks too.
+
+[Bot1 Deck]
+Temur Charm
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Weakness
+Mox Jet
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mountain
+Frenzied Raptor
+Frenzied Raptor
+Hill Giant
+Mox Emerald
+Ambush Viper
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Frenzied Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Frenzied Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Temur Charm.Cast
+Bot1.Modes(block)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Bot2.Battlefield.Frenzied Raptor#1)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite#1 > Bot2)
+! Bot2.Block(Hill Giant > Memnite)
+! Bot2.Block(Ambush Viper > Memnite)
+! Bot2.Block(Frenzied Raptor#1 > Memnite)
+Bot2.Block(Frenzied Raptor#2 > Memnite)
+[T7 Bot1.Main1]
+? Bot1.Graveyard.Count = 2
+? Bot2.Life = 20
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Hill Giant > Memnite)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Memnite; Memnite; Temur Charm
