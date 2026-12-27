@@ -1,0 +1,103 @@
+# Whenever Bot1 casts a Druid spell it may draw a card: it does for Arbor Elf and Groundskeeper and declines for Elvish
+# Pioneer; Memnite is no Druid. With six Druids the ability can't be paid; with seven, Gilt-Leaf Archdruid and three
+# that entered this turn among them, Bot1 gains control of both of Bot2's lands and of nothing else. Once Artificial
+# Evolution has turned "Druid" into "Goblin" (CR 612.2), those seven no longer pay for it.
+
+[Bot1 Deck]
+Black Lotus
+Llanowar Elves
+Fyndhorn Elves
+Elvish Mystic
+Forest
+Gilt-Leaf Archdruid
+Mox Emerald
+Forest
+Arbor Elf
+Groundskeeper
+Elvish Pioneer
+Memnite
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Fyndhorn Elves.Cast
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Fyndhorn Elves.Activate
+Bot1.Battlefield.Elvish Mystic.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gilt-Leaf Archdruid.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Arbor Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Groundskeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gilt-Leaf Archdruid.Activate(Bot2; Cost: short)
+Bot1.Hand.Elvish Pioneer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gilt-Leaf Archdruid.Activate(Bot2)
+Bot1.Choose(Gilt-Leaf Archdruid; Llanowar Elves; Fyndhorn Elves; Elvish Mystic; Arbor Elf; Groundskeeper; Elvish Pioneer)
+? Bot1.Battlefield.Gilt-Leaf Archdruid.Tapped = true
+? Bot1.Battlefield.Elvish Pioneer.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Island#1.Tapped = false
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Gilt-Leaf Archdruid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Druid)
+Bot1.Modes(Goblin)
+! Bot1.Battlefield.Gilt-Leaf Archdruid.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Island#2.Tapped = false
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot2.Battlefield.Count = 1

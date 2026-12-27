@@ -1,0 +1,8 @@
+{
+  "name": "Gilt-Leaf Archdruid",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast a Druid spell, you may draw a card.\nTap seven untapped Druids you control: Gain control of all lands target player controls."
+}
