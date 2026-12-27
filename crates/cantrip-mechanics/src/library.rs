@@ -2252,6 +2252,26 @@ pub fn reveal_until(g: &mut dyn Game, player: PlayerId, qualifies: &dyn Fn(&dyn 
     (found.first().copied(), rest)
 }
 
+/// "Reveal cards from the top of your library until you reveal a nonland card [that `qualifies`]. You may cast that card without paying
+/// its mana cost. Put all revealed cards not cast this way on the bottom of your library in a random order" (CR 701.20, 608.2g,
+/// 401.4): the card is cast from the library, where it was revealed, and goes to the bottom with the others if it is not cast. A library
+/// with no such card is revealed whole, and every card goes back. Neera, Wild Mage and Treasure Keeper (mana value 3 or less) print it.
+pub fn reveal_until_nonland_cast_it_free_rest_to_bottom(
+    g: &mut dyn Game,
+    item: &StackItem,
+    qualifies: &dyn Fn(&dyn Query, ObjectId) -> bool,
+) -> Result<(), Suspend> {
+    let you = item.controller;
+    let (found, rest) = reveal_until(g, you, &|q, card| !q.chars(card).is(CardType::Land) && qualifies(q, card));
+    if let Some(card) = found {
+        crate::choose::cast_up_to_free(g, you, item.object, &[card], 1)?;
+    }
+    let mut revealed = rest;
+    revealed.extend(found);
+    rest_to_bottom_in_random_order(g, you, &revealed);
+    Ok(())
+}
+
 /// "Reveal cards from the top of your library until you reveal a nonland card. [`then`, given X], where X is that card's mana value.
 /// Put the revealed cards on the bottom of your library in any order" (CR 701.20a, 202.3, 401.4): X is read before the cards move,
 /// and is 0 when the whole library is revealed without finding a nonland card. Erratic Mutation and Goblin Machinist print it.
