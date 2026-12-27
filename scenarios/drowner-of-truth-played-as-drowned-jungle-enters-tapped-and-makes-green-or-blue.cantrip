@@ -1,0 +1,32 @@
+# Drowner of Truth is a modal double-faced card (CR 712.3): played as its back face, the land Drowned Jungle enters
+# tapped, and from the next turn taps for {G} or {U}, never for {B}.
+
+[Bot1 Deck]
+Drowner of Truth
+Drowner of Truth
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Drowner of Truth.Play
+? Bot1.Battlefield.Drowned Jungle.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Drowner of Truth.Play
+! Bot1.Battlefield.Drowned Jungle#1.Activate(Color: Black)
+Bot1.Battlefield.Drowned Jungle#1.Activate(Color: Blue)
+? Bot1.Mana = {U}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Drowned Jungle#1.Activate(Color: Green)
+Bot1.Battlefield.Drowned Jungle#2.Activate(Color: Green)
+
+[Expect]
+Bot1.Mana = {G}{G}
+Bot1.Battlefield = Drowned Jungle; Drowned Jungle
+Bot1.Battlefield.Drowned Jungle#1.Types = Land

@@ -1,0 +1,27 @@
+# The land face is played tapped, and taps for {G} or for {U} from the next turn on (CR 712.12).
+
+[Bot1 Deck]
+Drowner of Truth
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Drowner of Truth.Play(Ability: Drowned Jungle)
+? Bot1.Battlefield.Drowned Jungle.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Drowned Jungle.Activate(Color: Green)
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Drowned Jungle.Activate(Color: Blue)
+
+[Expect]
+Bot1.Mana = {U}
+Bot1.Battlefield.Drowned Jungle.Types = Land

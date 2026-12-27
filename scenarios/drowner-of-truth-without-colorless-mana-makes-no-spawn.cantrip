@@ -1,0 +1,37 @@
+# Drowner of Truth costs {5}{G/U}{G/U}: refused with seven red mana and with one blue among eight, then paid with {G}
+# and {U}, leaving {R}{R}. No {C} was spent, so nothing triggers (CR 107.4c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Drowner of Truth
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Drowner of Truth.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Drowner of Truth.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Drowner of Truth.Cast
+Bot1.Pass
+? Bot1.Mana = {R}{R}
+? Stack.Count = 1
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Drowner of Truth; Mox Emerald; Mox Ruby; Mox Sapphire
