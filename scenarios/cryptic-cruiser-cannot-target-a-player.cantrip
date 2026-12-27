@@ -1,0 +1,61 @@
+# Cryptic Cruiser's target is a creature (CR 115.1): Bot2 as a player is not a legal target, so the activation is refused with the mana and the
+# opponent's exiled card both there. Targeting Bot2's Llanowar Elves is accepted, and the cost is paid, so the Jockey goes to the graveyard.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Transgress the Mind
+Cryptic Cruiser
+Swamp
+Island
+Island
+Lightning Bolt
+Island x10
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Adrenaline Jockey
+Island x4
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Transgress the Mind.Cast(Bot2)
+Bot1.Choose(Adrenaline Jockey)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Cryptic Cruiser.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Cryptic Cruiser.Activate(Bot2)
+Bot1.Battlefield.Cryptic Cruiser.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 7
+? Exile.Count = 0
+? Bot2.Graveyard = Adrenaline Jockey
+? Bot2.Battlefield.Llanowar Elves.Tapped = true

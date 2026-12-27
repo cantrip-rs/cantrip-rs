@@ -1,0 +1,8 @@
+{
+  "name": "Cryptic Cruiser",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Eldrazi Processor",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\n{2}{U}, Put a card an opponent owns from exile into that player's graveyard: Tap target creature."
+}
