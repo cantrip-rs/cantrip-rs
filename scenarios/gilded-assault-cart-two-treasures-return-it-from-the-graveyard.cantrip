@@ -1,0 +1,53 @@
+# Gilded Assault Cart: "Sacrifice two Treasures: Return this card from your graveyard to your hand." With one Treasure
+# and a Mox it can't be paid (CR 601.2h); with three, exactly two are sacrificed as the cost and the Cart is back in
+# hand. The ability costs no mana and works in the graveyard only (CR 113.6m).
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Black Lotus
+Strike It Rich
+Gilded Assault Cart
+Mountain
+Mountain
+Strike It Rich
+Strike It Rich
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Gilded Assault Cart; Mountain)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Strike It Rich#1.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+! Bot1.Graveyard.Gilded Assault Cart.Activate(Cost: short)
+Bot1.Hand.Strike It Rich#1.Cast
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token#1.Tapped = false
+? Bot1.Battlefield.Treasure Token#2.Tapped = false
+? Bot1.Battlefield.Treasure Token#3.Tapped = false
+? Bot1.Battlefield.Treasure Token#4 = (absent)
+Bot1.Graveyard.Gilded Assault Cart.Activate
+Bot1.Choose(Treasure Token#1; Treasure Token#2)
+? Bot1.Battlefield.Treasure Token.Tapped = false
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand = Gilded Assault Cart; Mountain
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
