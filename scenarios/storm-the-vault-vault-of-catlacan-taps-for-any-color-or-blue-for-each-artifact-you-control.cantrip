@@ -1,0 +1,58 @@
+# Vault of Catlacan: "{T}: Add one mana of any color." and "{T}: Add {U} for each artifact you control." Bot1 controls Gleemox and four Memnites, one of
+# them tapped after its attack, and Bot2 a Memnite, which doesn't count: {U}{U}{U}{U}{U} on turn 3, and one green mana on turn 5. The
+# transformed permanent has lost Storm the Vault's abilities, so the attack makes no Treasure.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Memnite
+Memnite
+Memnite
+Memnite
+Storm the Vault
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Storm the Vault.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield = Vault of Catlacan; Gleemox; Memnite; Memnite; Memnite; Memnite
+Bot1.Battlefield.Vault of Catlacan.Activate(Ability: for each artifact)
+? Bot1.Mana = {U}{U}{U}{U}{U}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Vault of Catlacan.Activate(Ability: any color; Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 5

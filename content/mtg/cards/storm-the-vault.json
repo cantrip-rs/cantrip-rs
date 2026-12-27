@@ -1,0 +1,11 @@
+{
+  "name": "Storm the Vault",
+  "manaCost": "{2}{U}{R}",
+  "type": "Legendary Enchantment",
+  "oracleText": "Whenever one or more creatures you control deal combat damage to a player, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nAt the beginning of your end step, if you control five or more artifacts, transform Storm the Vault.",
+  "backFace": {
+    "name": "Vault of Catlacan",
+    "type": "Legendary Land",
+    "oracleText": "(Transforms from Storm the Vault.)\n{T}: Add one mana of any color.\n{T}: Add {U} for each artifact you control."
+  }
+}
