@@ -1,0 +1,53 @@
+# Bot2's Sol Ring loses its mana ability with everything else. March of the Machines then makes it a 1/1 artifact
+# creature: it still can't attack, while Bot1's own Mana Vault, also a creature now, can.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Ruby
+Opportunistic Dragon
+March of the Machines
+Mana Vault
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Sol Ring
+Wild Growth
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Opportunistic Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sol Ring.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.March of the Machines.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Power = 1
+[T7 Bot1.Main1]
+! Bot1.Attack(Sol Ring > Bot2)
+Bot1.Attack(Mana Vault > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Types = Artifact; Creature
+Bot2.Life = 19

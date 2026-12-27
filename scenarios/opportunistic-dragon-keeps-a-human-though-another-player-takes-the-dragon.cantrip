@@ -1,0 +1,48 @@
+# Opportunistic Dragon takes Deadeye Tracker, a Human. Bot2 has the Dragon for a turn with Act of Treason: "for as long
+# as this creature remains on the battlefield" still holds, and Deadeye Tracker stays Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Opportunistic Dragon
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Deadeye Tracker
+Black Lotus
+Act of Treason
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Deadeye Tracker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Opportunistic Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Deadeye Tracker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deadeye Tracker.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Opportunistic Dragon)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Opportunistic Dragon.Power = 4
+? Bot1.Battlefield.Deadeye Tracker.Power = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Deadeye Tracker.Power = 1
+Bot1.Battlefield.Opportunistic Dragon.Power = 4
