@@ -1,0 +1,28 @@
+# Senu is a legendary creature that attacks and isn't blocked, but it is on the battlefield, not exiled, so its own ability does not
+# trigger. Flying: Memnite can't block it (CR 702.9b). Vigilance: attacking doesn't tap it (CR 702.20b).
+[Bot1 Deck]
+Black Lotus
+Senu, Keen-Eyed Protector
+Plains x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Senu, Keen-Eyed Protector.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Senu, Keen-Eyed Protector)
+! Bot2.Block(Memnite > Senu, Keen-Eyed Protector)
+[T3 Bot1.DeclareBlockers]
+? Stack.Count = 0
+? Bot1.Battlefield.Senu, Keen-Eyed Protector.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Senu, Keen-Eyed Protector.Keywords = Flying; Vigilance
+Bot2.Life = 18

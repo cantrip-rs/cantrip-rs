@@ -1,0 +1,45 @@
+# Rograkh and Isamaru, both legendary, attack and aren't blocked: the ability triggers for each (CR 603.2c). The first puts Senu onto the
+# battlefield; as the second resolves "if this card is exiled" is no longer true and it does nothing (CR 603.4): Bot1 isn't asked again
+# what Senu attacks, though Bot2 has a planeswalker. 0 + 2 + 2: Bot2 is at 16.
+[Bot1 Deck]
+Black Lotus
+Senu, Keen-Eyed Protector
+Isamaru, Hound of Konda
+Rograkh, Son of Rohgahh
+Plains x16
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Senu, Keen-Eyed Protector.Cast
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Senu, Keen-Eyed Protector.Activate
+Bot1.Attack(Isamaru, Hound of Konda > Bot2; Rograkh, Son of Rohgahh > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Triggers(Senu, Keen-Eyed Protector; Senu, Keen-Eyed Protector)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 1
+? Combat.Attackers = Isamaru, Hound of Konda > Bot2; Rograkh, Son of Rohgahh > Bot2; Senu, Keen-Eyed Protector > Bot2
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target
+? Combat.Attackers = Isamaru, Hound of Konda > Bot2; Rograkh, Son of Rohgahh > Bot2; Senu, Keen-Eyed Protector > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Isamaru, Hound of Konda; Rograkh, Son of Rohgahh; Senu, Keen-Eyed Protector
+Bot2.Life = 16

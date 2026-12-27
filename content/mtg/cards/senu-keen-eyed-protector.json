@@ -1,0 +1,12 @@
+{
+  "name": "Senu, Keen-Eyed Protector",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Bird Scout",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying, vigilance\n{T}, Exile Senu: You gain 2 life and scry 2.\nWhen a legendary creature you control attacks and isn't blocked, if this card is exiled, put it onto the battlefield attacking.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}

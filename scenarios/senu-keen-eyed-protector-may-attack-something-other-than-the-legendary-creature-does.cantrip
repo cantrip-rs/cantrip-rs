@@ -1,0 +1,35 @@
+# Its controller chooses what Senu attacks as it enters (CR 508.4), and it need not be what the unblocked creature attacks: Isamaru attacks
+# Bot2, Senu is put attacking Bot2's Liliana of the Veil, whose loyalty goes from 3 to 1.
+[Bot1 Deck]
+Black Lotus
+Senu, Keen-Eyed Protector
+Isamaru, Hound of Konda
+Plains x17
+
+[Bot2 Deck]
+Black Lotus
+Liliana of the Veil
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Senu, Keen-Eyed Protector.Cast
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Liliana of the Veil.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Senu, Keen-Eyed Protector.Activate
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Liliana of the Veil)
+? Combat.Attackers = Isamaru, Hound of Konda > Bot2; Senu, Keen-Eyed Protector > Liliana of the Veil
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Liliana of the Veil.Counters.Loyalty = 1
+Bot2.Life = 18
