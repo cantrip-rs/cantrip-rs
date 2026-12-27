@@ -1,0 +1,11 @@
+{
+  "name": "Avian Oddity",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nCycling {2}{U} ({2}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, put a flying counter on target creature you control.",
+  "keywords": [
+    "Flying"
+  ]
+}
