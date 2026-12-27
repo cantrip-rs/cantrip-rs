@@ -1,0 +1,11 @@
+{
+  "name": "Fabled Hero",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Double strike\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on it.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
