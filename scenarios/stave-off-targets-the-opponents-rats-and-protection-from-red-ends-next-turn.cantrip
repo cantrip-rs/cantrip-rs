@@ -1,0 +1,62 @@
+# Stave Off (CR 115.1, 702.16a, 611.2a): the target is any creature, so Bot1 can target Bot2's Bog Rats. Turn 5: Bot1 gives the Rats
+# protection from red. Turn 6 the protection has ended, so Bot2's Lightning Bolt
+# (red) now kills the Rats.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Stave Off
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Disfigure
+Mox Ruby
+Lightning Bolt
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stave Off.Cast(Bot2.Battlefield.Bog Rats)
+Bot1.Colors(Red)
+? Bot2.Battlefield.Bog Rats.ProtectionFrom = Red
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Bog Rats.ProtectionFrom = (absent)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Bog Rats)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Bog Rats; Lightning Bolt

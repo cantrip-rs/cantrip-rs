@@ -1,0 +1,6 @@
+{
+  "name": "Stave Off",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Target creature gains protection from the color of your choice until end of turn."
+}
