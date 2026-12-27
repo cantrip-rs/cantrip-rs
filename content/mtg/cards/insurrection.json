@@ -1,0 +1,6 @@
+{
+  "name": "Insurrection",
+  "manaCost": "{5}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Untap all creatures and gain control of them until end of turn. They gain haste until end of turn."
+}
