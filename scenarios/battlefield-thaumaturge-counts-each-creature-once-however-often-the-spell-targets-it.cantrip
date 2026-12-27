@@ -1,0 +1,71 @@
+# Battlefield Thaumaturge: "costs {1} less to cast for each creature it targets." Bounty of Might ({4}{G}{G}) has
+# three targets. Aimed three times at one Memnite it targets one creature and costs {3}{G}{G}; at Memnite twice and
+# Ornithopter, {2}{G}{G}; at three creatures, {1}{G}{G} (CR 601.2f). Six green mana float before each cast, and 1, 3
+# and 6 are left.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x7
+Battlefield Thaumaturge
+Memnite
+Ornithopter
+Phyrexian Walker
+Bounty of Might x3
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Battlefield Thaumaturge.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Mana = {G}{G}{G}{G}{G}{G}
+Bot1.Hand.Bounty of Might.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bounty of Might.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana = {G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bounty of Might.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Phyrexian Walker)
+? Bot1.Mana = {G}{G}{G}{G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 19
+Bot1.Battlefield.Ornithopter.Power = 6
+Bot1.Battlefield.Phyrexian Walker.Power = 3
+Bot1.Battlefield.Battlefield Thaumaturge.Keywords = (absent)
