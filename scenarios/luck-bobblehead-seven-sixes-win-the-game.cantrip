@@ -1,0 +1,63 @@
+# Luck Bobblehead: seven Bobbleheads, seven dice, seven 6s: "If you rolled 6 exactly seven times, you win the game" (CR
+# 104.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Luck Bobblehead
+Luck Bobblehead
+Luck Bobblehead
+Luck Bobblehead
+Luck Bobblehead
+Luck Bobblehead
+Luck Bobblehead
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 15; maximum 30
+
+[Dice]
+6; 6; 6; 6; 6; 6; 6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luck Bobblehead.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luck Bobblehead.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luck Bobblehead.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luck Bobblehead.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luck Bobblehead.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luck Bobblehead.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Luck Bobblehead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Luck Bobblehead#1.Activate(Ability: Roll X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Result = Bot1 won

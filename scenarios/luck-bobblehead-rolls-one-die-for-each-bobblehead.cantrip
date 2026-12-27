@@ -1,0 +1,48 @@
+# Luck Bobblehead {3}: with two of them, "{1}, {T}" rolls two d6, a 4 and a 5: one even result, one tapped Treasure. The
+# other one taps for a mana of any color.
+
+[Bot1 Deck]
+Mana Crypt
+Mana Crypt
+Mox Ruby
+Mox Pearl
+Mox Jet
+Luck Bobblehead
+Luck Bobblehead
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4; 5
+
+[Actions]
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Luck Bobblehead#1.Cast(Spend: C, C, R)
+Bot1.Hand.Luck Bobblehead.Cast(Spend: C, C, W)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Luck Bobblehead#1.Activate(Ability: Roll X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Luck Bobblehead#1.Tapped = true
+? Stack.Count = 0
+Bot1.Battlefield.Luck Bobblehead#2.Activate(Ability: Add one mana; Color: Green)
+
+[Expect]
+Turn = 1
+Bot1.Mana = {G}
+Bot1.DiceRolled = d6: 4; d6: 5
+Result = InProgress
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
