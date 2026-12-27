@@ -1,0 +1,50 @@
+# Bot2 takes Biolume Egg with Act of Treason and sacrifices it: Bot2 is the "you" of the ability, and the card
+# returns transformed under the control of its owner, Bot1.
+
+[Bot1 Deck]
+Black Lotus
+Biolume Egg
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Carrion Feeder
+Act of Treason
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Biolume Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Island | )
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Carrion Feeder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Biolume Egg)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Carrion Feeder.Activate
+Bot2.Choose(Biolume Egg)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Biolume Serpent
+Bot2.Battlefield = Carrion Feeder; Mox Jet
