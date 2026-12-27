@@ -1,0 +1,55 @@
+# Lim-Dûl's Vault while players play with the top card of their libraries revealed (Field of Dreams). The revealed Brainstorm is one
+# of the five looked at: it becomes a new object as the library is shuffled (CR 701.20d) and is in the library once, where Bot1 puts
+# it. The shuffle and the five going on top are a single action (the Vampiric Tutor ruling of 2016-06-08), so neither the Plains nor the
+# Swamp under them is revealed.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Field of Dreams
+Lim-Dûl's Vault
+Island
+Island
+Brainstorm
+Ponder
+Counterspell
+Duress
+Lightning Bolt
+Plains
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Field of Dreams.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Sees.Bot1.LibraryTop = Brainstorm
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lim-Dûl's Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Arrange(Lightning Bolt; Duress; Counterspell; Ponder; Brainstorm)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Lightning Bolt; Duress; Counterspell; Ponder; Brainstorm; Swamp; Plains
+Bot1.Revealed = Brainstorm; Lightning Bolt
+Bot2.Sees.Bot1.LibraryTop = Lightning Bolt

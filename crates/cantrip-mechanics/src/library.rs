@@ -304,10 +304,15 @@ pub fn search_for_a_card_to_graveyard(g: &mut dyn Game, item: &StackItem) -> Res
 
 /// "Search your library for [`rule`], [reveal it,] then shuffle and put that card on top" (CR 701.23). Vampiric Tutor
 /// (`select::CARD`) and Worldly Tutor (`select::CREATURE_CARD`, revealed) print it.
+///
+/// Where `rule` finds several ("then shuffle and put those cards on top in any order": Goblin Recruiter, Dwarven Recruiter), the
+/// player orders them (CR 401.4, `ask_library_order`), the first highest, and the cards come back in that order. The found cards are
+/// not part of the shuffle (CR 701.24b), so the order is asked first and nothing is asked between the shuffle and the cards going
+/// on top (`shuffle_and_put_on_top`).
 pub fn find_to_top(g: &mut dyn Game, player: PlayerId, source: ObjectId, rule: Selection, reveal: bool) -> Result<Vec<ObjectId>, Suspend> {
     let found = find_by(g, player, source, SearchDestination::TopOfLibrary, rule, reveal)?;
-    onto_top(g, player, &found);
-    Ok(found)
+    let order = ask_library_order(g, player, source, &found, DestinationKind::LibraryTop)?;
+    Ok(shuffle_and_put_on_top(g, player, &order))
 }
 
 /// "You may search your library for [`rule`], reveal it, then shuffle and put that card on top" (CR 701.23) as a whole ability:
@@ -442,11 +447,26 @@ fn onto_battlefield(g: &mut dyn Game, player: PlayerId, found: Vec<ObjectId>, ta
     Ok(arrived)
 }
 
-fn onto_top(g: &mut dyn Game, player: PlayerId, found: &[ObjectId]) {
-    g.shuffle(player);
-    if !found.is_empty() {
-        g.arrange_library(player, found, &[]);
-    }
+/// "Then shuffle and put those cards on top" (CR 701.24b), `cards` of `player`'s library in their order, the first highest: the
+/// cards as they are on top. It is a single action (the Vampiric Tutor ruling of 2016-06-08; `Game::settle_once`), so a library
+/// played with its top card revealed shows only the card that ends on top. The card revealed on top as this begins becomes a new object as it is reordered (CR
+/// 701.20d): one of `cards`, it does so before the shuffle, while it can still be followed. The searches to the top and
+/// Lim-Dul's Vault do it.
+pub fn shuffle_and_put_on_top(g: &mut dyn Game, player: PlayerId, cards: &[ObjectId]) -> Vec<ObjectId> {
+    let mut cards = cards.to_vec();
+    g.settle_once(&mut |g| {
+        let top = g.state().library_top(player);
+        if let Some(at) = cards.iter().position(|&card| Some(card) == top) {
+            // Put where it already is: no order changes, and the top card is it, as the object it is now.
+            g.arrange_library(player, &[cards[at]], &[]);
+            cards[at] = g.state().library_top(player).expect("the card just put on top");
+        }
+        g.shuffle(player);
+        if !cards.is_empty() {
+            g.arrange_library(player, &cards, &[]);
+        }
+    });
+    cards
 }
 
 /// What a library search looks for (CR 701.23): how many cards, whether finding fewer is allowed, whether the cards
@@ -736,8 +756,7 @@ pub fn search_to_top(
     eligible: impl Fn(&dyn Query, ObjectId) -> bool,
 ) -> Result<Vec<ObjectId>, Suspend> {
     let found = find(g, player, source, SearchDestination::TopOfLibrary, how, eligible)?;
-    onto_top(g, player, &found);
-    Ok(found)
+    Ok(shuffle_and_put_on_top(g, player, &found))
 }
 
 /// What becomes of the cards looked at and not taken.
