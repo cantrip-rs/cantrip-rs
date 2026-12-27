@@ -1,0 +1,42 @@
+# Skywhaler's Shot on turn 5 destroys Rogue Refiner (3/2, power 3) and then scries 1: the top Island goes to the bottom.
+# Mana: Island and Forest and Sol Ring pay Refiner on turn 3 (Refiner then draws a card); Plains and Sol Ring pay the Shot on turn 5.
+[Bot1 Deck]
+Island
+Forest
+Plains
+Sol Ring
+Rogue Refiner
+Skywhaler's Shot
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Rogue Refiner.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Skywhaler's Shot.Cast(Bot1.Battlefield.Sol Ring)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Skywhaler's Shot.Cast(Bot1.Battlefield.Rogue Refiner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+[T5 Bot1.Main2]
+[Expect]
+Bot1.Graveyard.Count = 2
