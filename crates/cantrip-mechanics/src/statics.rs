@@ -11,6 +11,13 @@ pub fn your_creatures(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, 
     so_far.is(CardType::Creature) && q.controller(affected) == q.controller(source)
 }
 
+/// "Creatures you control but don't own" (CR 108.3, 109.4, 613.1): `your_creatures` whose owner is another player. A token is owned by the
+/// player who created it (CR 111.2), so one of yours is not. Laughing Jasper Flint, Garland, Royal Kidnapper and Don Andres, the
+/// Renegade print it, as `StaticDef::affects`.
+pub fn your_creatures_you_dont_own(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    your_creatures(q, source, affected, so_far) && q.state().obj(affected).owner != q.controller(source)
+}
+
 /// "Enchanted creatures you control" (CR 303.4, 613.1f): `your_creatures` with an Aura attached, whoever controls the Aura (a Role
 /// token counts), judged on what the earlier layers made each object. A non-Aura enchantment is not attached to anything, so it
 /// enchants nothing. A Tale for the Ages and Syr Armont, the Redeemer print it, as `StaticDef::affects`.
