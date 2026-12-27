@@ -1,0 +1,70 @@
+# Cauldron Haze's persist grant lasts until end of turn only (CR 611.2a, 514.2). On turn 5 Bot1 casts Cauldron Haze in its own main phase,
+# aimed at its Kinscaer Sentry, and the grant ends at that turn's cleanup. On Bot2's turn 6 Lightning Bolt kills the Sentry with no
+# -1/-1 counter and no persist, so it stays in the graveyard. The positive control is cauldron-haze-two-targets-persist-the-one-that-dies.
+
+[Bot1 Deck]
+Plains
+Cauldron Haze
+Kinscaer Sentry
+Plains
+Plains
+Plains
+Plains
+Plains x12
+
+[Bot2 Deck]
+Plains
+Mox Ruby
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Kinscaer Sentry.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cauldron Haze.Cast
+Bot1.Target(Bot1.Battlefield.Kinscaer Sentry)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kinscaer Sentry)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Kinscaer Sentry; Cauldron Haze
+Bot1.Battlefield = Plains; Plains; Plains
+Bot2.Graveyard = Lightning Bolt
