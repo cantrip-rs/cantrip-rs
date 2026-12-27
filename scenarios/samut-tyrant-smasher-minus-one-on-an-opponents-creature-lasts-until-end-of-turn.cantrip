@@ -1,0 +1,45 @@
+# "Target creature": Bot2's Memnite, which Samut's own haste doesn't reach ("creatures you control"), gets +2/+1 and haste. Samut goes from 5 to 4
+# loyalty, the scry keeps Forest on top, and on turn 4 Memnite is a plain 1/1 again.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Samut, Tyrant Smasher
+Ornithopter
+Island
+Island
+Island
+Swamp
+Forest
+Island x11
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Samut, Tyrant Smasher.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+Bot1.Battlefield.Samut, Tyrant Smasher.Activate(Bot2.Battlefield.Memnite)
+Bot1.Arrange(Forest | )
+? Bot2.Battlefield.Memnite.Power = 3
+? Bot2.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Memnite.Keywords = Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Library.Top = Forest
+Bot1.Battlefield.Samut, Tyrant Smasher.Counters.Loyalty = 4
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Keywords = (absent)

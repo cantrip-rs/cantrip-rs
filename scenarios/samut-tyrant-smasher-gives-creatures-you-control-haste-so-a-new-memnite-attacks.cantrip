@@ -1,0 +1,53 @@
+# Samut, Tyrant Smasher's static: "Creatures you control have haste." Samut is cast on turn 1 (Sol Ring, Mox Ruby and Mox Emerald pay for it).
+# On turn 3 Bot1 casts Memnite, which has summoning sickness, and it still attacks Bot2 for 1 (Bot2 has no creature to block with),
+# so Bot2 goes from 20 to 19. Without Samut's haste the attack would be refused.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Mox Ruby
+Mox Emerald
+Samut, Tyrant Smasher
+Memnite
+Island
+Forest
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Samut, Tyrant Smasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Life = 19
