@@ -1,0 +1,45 @@
+# Nomad Stadium's threshold ability is not offered at exactly six cards in Bot1's graveyard (six Black Lotuses on turn 1; a
+# Plains drawn on turn 3 pays {W}, so mana is not the reason). The next Black Lotus, sacrificed on turn 5 for {W}, makes seven
+# in the same game, and then Bot1 gains 4 life (CR 602.5).
+[Bot1 Deck]
+Nomad Stadium
+Black Lotus x6
+Plains
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Nomad Stadium.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Bot1.Graveyard.Count = 6
+! Bot1.Battlefield.Nomad Stadium.Activate(Ability: Threshold)
+? Bot1.Life = 20
+
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Nomad Stadium.Activate(Ability: Threshold)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[Expect]
+Bot1.Life = 24
+Bot1.Graveyard.Count = 8
