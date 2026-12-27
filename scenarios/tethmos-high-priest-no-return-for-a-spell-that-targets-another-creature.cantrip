@@ -1,0 +1,68 @@
+# Tethmos High Priest's heroic trigger does not happen for Bot1's Brute Force on Bot2's Eidolon of Philosophy: the spell targets another
+# creature, so the Goblin Raiders stays in Bot1's graveyard. The Eidolon is 1/2 + 3/3 = 4/5 until end of turn; Tethmos stays 2/3 (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Mons's Goblin Raiders
+Lightning Bolt
+Mox Ruby
+Mountain
+Tethmos High Priest
+Brute Force
+Mox Pearl
+Mox Sapphire
+Plains x10
+
+[Bot2 Deck]
+Eidolon of Philosophy
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Eidolon of Philosophy.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tethmos High Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Bot2.Battlefield.Eidolon of Philosophy)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Eidolon of Philosophy.Power = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mons's Goblin Raiders = (absent)
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield.Eidolon of Philosophy.Power = 4
+Bot2.Battlefield.Eidolon of Philosophy.Toughness = 5
+Bot1.Battlefield.Tethmos High Priest.Power = 2
+Bot1.Battlefield.Tethmos High Priest.Toughness = 3

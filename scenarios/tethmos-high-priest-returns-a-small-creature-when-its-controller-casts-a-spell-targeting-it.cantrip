@@ -1,0 +1,62 @@
+# Tethmos High Priest's heroic trigger: on turn 1 Bot1's Lightning Bolt kills its own Mons's Goblin Raiders (mana value 1), which goes to the
+# graveyard. On turn 3 Bot1 casts Tethmos and then Brute Force targeting it; the trigger returns the Goblin to the battlefield as a 1/1.
+# Tethmos is 2/3 + 3/3 = 5/6 until end of turn (CR 603.2, 601.2c, 400.7, 115.1).
+
+[Bot1 Deck]
+Mons's Goblin Raiders
+Lightning Bolt
+Mox Ruby
+Mountain
+Tethmos High Priest
+Brute Force
+Mox Pearl
+Mox Sapphire
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tethmos High Priest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Tethmos High Priest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Tethmos High Priest.Power = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+Bot1.Battlefield.Mons's Goblin Raiders.Toughness = 1
+Bot1.Battlefield.Tethmos High Priest.Power = 5
+Bot1.Battlefield.Tethmos High Priest.Toughness = 6
+Bot1.Graveyard.Count = 2
