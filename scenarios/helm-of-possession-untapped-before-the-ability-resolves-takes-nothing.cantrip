@@ -1,0 +1,45 @@
+# Bot2 untaps Helm of Possession with Twiddle in response: "for as long as ... this artifact remains tapped" is over
+# before the effect begins, so it does nothing (CR 611.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Helm of Possession
+Memnite
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Mox Sapphire
+Twiddle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Helm of Possession.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Helm of Possession.Activate(Bot2.Battlefield.Ornithopter; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot1.Battlefield.Helm of Possession)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Untap)
+? Bot1.Battlefield.Helm of Possession.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
