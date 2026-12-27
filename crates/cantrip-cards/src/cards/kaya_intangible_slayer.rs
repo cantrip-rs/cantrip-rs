@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{copy, effects, players, targets};
+use cantrip_mechanics::{effects, players, targets};
 use cantrip_oracle as oracle;
 
 fn draw_two_then_opponents_may_scry(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -12,7 +12,8 @@ fn draw_two_then_opponents_may_scry(g: &mut dyn Game, item: &StackItem) -> Resul
 
 /// "Exile target creature or enchantment. If it wasn't an Aura, create a token that's a copy of it, except it's a 1/1 white Spirit creature
 /// with flying in addition to its other types" (CR 707.2, 707.9b, 608.2h): it is an Aura or not as it last was on the battlefield,
-/// and the copy is of its copiable values there. White replaces its colors; Spirit and creature are added to its types.
+/// and the copy is of its copiable values there: one token, however many cards the permanent became in exile (a merged one, CR 731.3c). White replaces its
+/// colors; Spirit and creature are added to its types.
 fn exile_and_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
     let words = g.words(item.object);
@@ -27,7 +28,9 @@ fn exile_and_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         .colored(words.colors(ColorSet::of(Color::White)))
         .sized(1, 1)
         .with_keyword(Keyword::Flying);
-    copy::exile_and_create_token_copy(g, item, permanent, values)
+    g.exile(permanent);
+    g.create_token_copies_of(values, item.controller, 1)?;
+    Ok(())
 }
 
 pub static CARD: CardDef = CardDef {

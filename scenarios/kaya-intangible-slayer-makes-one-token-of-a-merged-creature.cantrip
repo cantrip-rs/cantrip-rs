@@ -1,0 +1,42 @@
+# Kaya, Intangible Slayer's -3 on Bot2's Cubwarden mutated onto Ornithopter: one creature is exiled, though as two cards (CR 731.3c), so
+# Bot1 creates one token, a copy of Cubwarden with Ornithopter's text under it.
+
+[Bot1 Deck]
+Black Lotus x3
+Kaya, Intangible Slayer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Ornithopter
+Cubwarden
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Kaya, Intangible Slayer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Cubwarden.Cast(Ornithopter; Ability: Mutate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kaya, Intangible Slayer.Activate(Cubwarden; Ability: Exile target creature or enchantment)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Cubwarden; Ornithopter
+Bot1.Battlefield = Kaya, Intangible Slayer; Cubwarden
+Bot1.Battlefield.Cubwarden.Token = True
+Bot1.Battlefield.Cubwarden.Power = 1
