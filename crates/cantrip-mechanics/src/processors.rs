@@ -2,6 +2,7 @@
 //! the Eldrazi Processors of Battle for Zendikar and Oath of the Gatewatch print.
 
 use crate::library::{may_look_at_exiled, random_of};
+use cantrip_api::pay::{Act, Does, PayRule, Take, Zones};
 use cantrip_api::*;
 
 /// What tells the piles of face-down exiled cards apart (CR 406.4): cards exiled at the same time by the same spell, ability,
@@ -60,3 +61,23 @@ fn cards_taken(g: &mut dyn Game, you: PlayerId, among: &[ObjectId], chosen: &[Ob
     }
     taken
 }
+
+/// "Put a card an opponent owns from exile into that player's graveyard" as a cost (CR 118.3, 601.2h, 602.2b), the part's `n` the
+/// number of cards: chosen as `may_process_a_card` lets the payer choose one, face up or face down, of one opponent or of several. A
+/// face-down card the payer may not look at is taken as `cards_taken` takes it (CR 406.4), a card of its pile at random. With fewer
+/// than `n` such cards in exile the cost can't be paid. Cryptic Cruiser, Oracle of Dust, Void Attendant and Processor Assault print it
+/// with one card.
+pub static PUT_OPPONENT_EXILED_CARD_INTO_GRAVEYARD: PayRule = PayRule {
+    does: Does::new(Act::Remove, Zones::EXILE, Zones::GRAVEYARD).counting(),
+    takes: |q, p| Take { from: q.state().opponents(p.payer()).flat_map(|o| q.state().zone(Zone::exile(o)).iter().copied()).collect(), rule: p.exactly(p.n), slots: Vec::new() },
+    pay: |g, p, chosen| {
+        let among = opponents_exiled_cards(g, p.payer());
+        let cards = cards_taken(g, p.payer(), &among, chosen);
+        Ok(Some(g.put_into_graveyard(&cards)))
+    },
+    words: |_, p| match p.n {
+        1 => "Put a card an opponent owns from exile into that player's graveyard".into(),
+        n => format!("Put {n} cards your opponents own from exile into their owners' graveyards"),
+    },
+    ..PayRule::NOTHING
+};
