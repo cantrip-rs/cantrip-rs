@@ -1,0 +1,55 @@
+# Marvelous Melee ({4}{R}) deals 6 damage to Bot2's Glacial Wall (0/7) on Bot1's turn 5. Six damage leaves the Wall alive, so it stays on
+# the battlefield and the graveyard stays empty. Bot2 casts the Wall on turn 4 with two Islands and Mox Jet ({2}{U}).
+
+[Bot1 Deck]
+Marvelous Melee
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mountain x3
+Mountain x10
+
+[Bot2 Deck]
+Glacial Wall
+Mox Jet
+Mox Pearl
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Glacial Wall.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Marvelous Melee.Cast(Bot2.Battlefield.Glacial Wall)
+
+[Expect]
+Bot1.Graveyard = Marvelous Melee
+Bot2.Battlefield.Glacial Wall.Toughness = 7
+Bot2.Graveyard.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
