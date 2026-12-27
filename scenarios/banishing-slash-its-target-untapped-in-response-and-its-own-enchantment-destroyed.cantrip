@@ -1,0 +1,72 @@
+# Bot1 controls Mox Ruby and Bident of Thassa (an artifact and an enchantment). Banishing Slash at Bot2's tapped Raging
+# Goblin: Moment of Valor untaps it in response, so the only target is illegal and nothing happens, no Samurai either (CR
+# 608.2b, the ruling). A second copy destroys Bot1's own Bident: what Bot1 controls is asked afterwards (CR 608.2c), an
+# artifact and no enchantment, so no Samurai.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Black Lotus
+Black Lotus
+Banishing Slash
+Banishing Slash
+Bident of Thassa
+Island x20
+
+[Bot2 Deck]
+Raging Goblin
+Black Lotus
+Mox Ruby
+Moment of Valor
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin > Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bident of Thassa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Banishing Slash.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Moment of Valor.Cast
+Bot2.Modes(Untap target creature)
+Bot2.Target(Bot2.Battlefield.Raging Goblin)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin.Tapped = false
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Mox Ruby; Raging Goblin
+? Bot1.Battlefield = Bident of Thassa; Black Lotus; Mox Ruby
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Banishing Slash.Cast(Bot1.Battlefield.Bident of Thassa)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Ruby

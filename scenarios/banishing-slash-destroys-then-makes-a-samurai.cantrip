@@ -1,0 +1,62 @@
+# Banishing Slash (CR 115.1): an untapped creature is not a target. It destroys Bot2's Mox Jet, then, Bot1 controlling an
+# artifact creature and an enchantment (Memnite and Pacifism), makes a 2/2 vigilant Samurai. A second copy with no
+# target makes another.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Pacifism
+Banishing Slash
+Banishing Slash
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Ornithopter
+Dryad Arbor
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Banishing Slash.Cast(Bot2.Battlefield.Dryad Arbor)
+Bot1.Hand.Banishing Slash.Cast(Bot2.Battlefield.Mox Jet)
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Dryad Arbor; Ornithopter
+? Bot1.Battlefield.Samurai Token.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Banishing Slash.Cast()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Dryad Arbor; Ornithopter
+Bot1.Battlefield = Memnite; Pacifism; Samurai Token; Samurai Token
+Bot1.Battlefield.Samurai Token#1.Keywords = Vigilance
+Bot1.Battlefield.Samurai Token#1.Colors = White
+Bot1.Battlefield.Samurai Token#2.Toughness = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Banishing Slash",
+  "manaCost": "{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy up to one target artifact, enchantment, or tapped creature. Then if you control an artifact and an enchantment, create a 2/2 white Samurai creature token with vigilance."
+}
