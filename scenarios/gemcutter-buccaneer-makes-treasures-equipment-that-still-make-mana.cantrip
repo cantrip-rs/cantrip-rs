@@ -1,0 +1,55 @@
+# Gemcutter Buccaneer: the Treasure is an Equipment too (CR 613.1d) with "Equip Pirate {1}", which can't target Memnite,
+# "Equip {3}", which can, and "Equipped creature gets +2/+0". It keeps its own mana ability: sacrificed for mana, it
+# leaves the Memnite a 1/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Gemcutter Buccaneer
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gemcutter Buccaneer.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Treasure Token.Subtypes = Equipment; Treasure
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Treasure Token.Activate(Memnite; Ability: Equip Pirate)
+Bot1.Battlefield.Treasure Token.Activate(Gemcutter Buccaneer; Ability: Equip Pirate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Treasure Token.AttachedTo = Gemcutter Buccaneer
+? Bot1.Battlefield.Gemcutter Buccaneer.Power = 3
+? Bot1.Battlefield.Gemcutter Buccaneer.Toughness = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Treasure Token.Activate(Memnite; Ability: Equip {3})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Gemcutter Buccaneer.Power = 1
+Bot1.Battlefield.Treasure Token.Activate(Ability: Add one mana; Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Treasure Token = (absent)
