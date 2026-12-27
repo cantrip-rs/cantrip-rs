@@ -1,0 +1,88 @@
+# Pristine Skywise (CR 603.1, 702.16a, 611.2a): "Whenever you cast a noncreature spell, untap this creature. It gains protection from
+# the color of your choice until end of turn." Turn 3: Bot1 casts it with two Plains and two Moxen. Turn 5: Skywise attacks (tapped),
+# then Bot1 casts Mox Ruby, a noncreature spell, in its second main phase. The trigger untaps Skywise and it gains protection from
+# blue. Bot2's blue Unsummon is refused on Turn 5. On Turn 6 the protection has ended, so Unsummon bounces it.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Plains
+Pristine Skywise
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pristine Skywise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Pristine Skywise > Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Pristine Skywise.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Pristine Skywise.ProtectionFrom = Blue
+? Bot1.Battlefield.Pristine Skywise.Tapped = false
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Pristine Skywise)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Pristine Skywise.ProtectionFrom = (absent)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Pristine Skywise)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot2.Graveyard = Unsummon
