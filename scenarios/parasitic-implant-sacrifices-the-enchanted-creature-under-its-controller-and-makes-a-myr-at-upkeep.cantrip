@@ -1,0 +1,54 @@
+# Parasitic Implant: "Enchant creature. At the beginning of your upkeep, enchanted creature's controller sacrifices it and you create a 1/1 colorless Phyrexian Myr artifact creature token."
+# Bot1 casts the Aura on Bot2's Memnite on turn 5. On Bot1's turn-7 upkeep Bot2 (the Memnite's controller) sacrifices it, and Bot1 gets the Myr. The Aura then has no creature and goes to Bot1's graveyard.
+[Bot1 Deck]
+Swamp
+Island
+Island
+Island
+Mox Jet
+Parasitic Implant
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Island x30
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Parasitic Implant.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Parasitic Implant.AttachedTo = Memnite
+? Bot1.Battlefield.Phyrexian Myr Token = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Phyrexian Myr Token.Power = 1
+Bot1.Battlefield.Phyrexian Myr Token#2 = (absent)
+Bot1.Graveyard = Parasitic Implant

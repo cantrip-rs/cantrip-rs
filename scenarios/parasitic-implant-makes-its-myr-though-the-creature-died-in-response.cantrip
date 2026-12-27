@@ -1,0 +1,49 @@
+# With Parasitic Implant's upkeep trigger on the stack, Lightning Bolt kills the enchanted Memnite, and the Aura is put
+# into the graveyard (CR 704.5m). The ability still resolves (CR 113.7a): there is nothing left to sacrifice, and Bot1
+# creates the Myr all the same (CR 609.3).
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Mox Jet
+Mox Ruby
+Parasitic Implant
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Parasitic Implant.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Parasitic Implant = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Myr Token.Power = 1
+Bot1.Battlefield.Phyrexian Myr Token#2 = (absent)
+Bot1.Battlefield.Memnite = (absent)
