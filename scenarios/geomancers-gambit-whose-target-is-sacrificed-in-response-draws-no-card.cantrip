@@ -1,0 +1,42 @@
+# Geomancer's Gambit: Bot2 sacrifices the targeted Strip Mine in response (destroying Bot1's untapped Plains), so the only target is
+# gone and none of the spell happens (CR 608.2b): Bot2 isn't asked to search and Bot1 draws no card.
+
+[Bot1 Deck]
+Geomancer's Gambit
+Mountain
+Plains
+Mox Ruby
+Mox Pearl
+Island
+Island
+Taiga
+Island x10
+
+[Bot2 Deck]
+Strip Mine
+Island x6
+Mountain x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Geomancer's Gambit.Cast(Bot2.Battlefield.Strip Mine)
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot1.Battlefield.Plains)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Geomancer's Gambit; Plains
+Bot1.Hand = Island; Island; Taiga
+Bot2.Graveyard = Strip Mine
+Bot2.Battlefield.Count = 0
+Bot2.Shuffles = 0
