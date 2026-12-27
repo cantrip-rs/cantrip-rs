@@ -1,0 +1,75 @@
+# Morgue Theft is refused on turn 5 when aimed at Chainer's Edict, which is not a creature card. On turn 5 Swamp and Island pay {1}{B}
+# and Memnite returns to hand. On turn 7 Chainer's Edict (second copy) sacrifices Memnite. On turn 9 the flashback {4}{B} is refused with
+# four lands and then paid exactly with five, returning Memnite to hand. Morgue Theft is then exiled (CR 702.34a).
+
+[Bot1 Deck]
+Memnite
+Swamp
+Chainer's Edict
+Morgue Theft
+Swamp
+Island
+Island
+Island
+Chainer's Edict
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Chainer's Edict.Cast(Bot1; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer's Edict.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Morgue Theft.Cast(Bot1.Graveyard.Chainer's Edict)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Morgue Theft.Cast(Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Chainer's Edict.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite = (absent)
+[T9 Bot1.Main1]
+! Bot1.Graveyard.Morgue Theft.Cast(Bot1.Graveyard.Memnite; Ability: Flashback; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Morgue Theft.Cast(Bot1.Graveyard.Memnite; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+! Bot1.Exile.Morgue Theft.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Morgue Theft
+Bot1.Battlefield.Memnite.Power = 1
