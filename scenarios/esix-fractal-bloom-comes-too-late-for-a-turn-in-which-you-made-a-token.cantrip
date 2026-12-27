@@ -1,0 +1,51 @@
+# Bot1's first Lingering Souls resolves before Esix is there. A later one the same turn is then not the first time Bot1 would create
+# tokens this turn, and nothing is asked (the ruling).
+
+[Variant]
+Bot1: hand 15; maximum 40
+
+[Bot1 Deck]
+Gleemox x12
+Esix, Fractal Bloom
+Lingering Souls x2
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Esix, Fractal Bloom.Cast
+Bot1.Battlefield.Gleemox#10.Activate(Color: White)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Spirit Token#4.Power = 1
+Bot1.Battlefield.Esix, Fractal Bloom#2 = (absent)
