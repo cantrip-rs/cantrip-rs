@@ -1,0 +1,30 @@
+# Spark Jolt ({R}, "deals 1 damage to any target. Scry 1."): Bot1 targets Bot2, which goes from 20 to 19. The top card, Mox Ruby,
+# goes to the bottom, so turn 3's draw is Lightning Bolt (the card beneath it).
+[Bot1 Deck]
+Mountain
+Spark Jolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mox Ruby
+Lightning Bolt
+Island x13
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spark Jolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mox Ruby)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+[Expect]
+Bot2.Life = 19
+Bot1.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Lightning Bolt
+Bot1.Graveyard = Spark Jolt
