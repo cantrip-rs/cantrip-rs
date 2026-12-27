@@ -1881,6 +1881,23 @@ pub fn same_name(q: &dyn Query, a: ObjectId, b: ObjectId) -> bool {
     library::object_names(q, a).iter().any(|name| theirs.contains(name))
 }
 
+/// The most of these objects with the same name as one another (CR 201.2a: a group has the same name if one name is common
+/// to all of it, so this counts name by name, never object against object - a Room with both doors unlocked shares a name
+/// with each of two Rooms that share none with each other). An object with two names is counted under both, one with no name
+/// under neither. Endless Atlas asks it of lands, Mechanized Production of artifacts (Chrome Replicator prints it too).
+pub fn most_with_the_same_name(q: &dyn Query, objects: &[ObjectId]) -> usize {
+    let mut count: std::collections::BTreeMap<&'static str, usize> = Default::default();
+    for &id in objects {
+        let mut names = library::object_names(q, id);
+        names.sort_unstable();
+        names.dedup();
+        for name in names {
+            *count.entry(name).or_default() += 1;
+        }
+    }
+    count.into_values().max().unwrap_or(0)
+}
+
 /// Explore (CR 701.44): the permanent's controller reveals the top card of their library; a land goes into their hand,
 /// otherwise (a nonland card, or no card at all) the permanent gets a +1/+1 counter (if it is still the permanent it was) and they
 /// may put the card into their graveyard. The permanent has explored once that is done, even if all of it was impossible
