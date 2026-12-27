@@ -1,0 +1,39 @@
+# Slip Through Space may target an opponent's creature. Its only target dies to Fatal Push in response, so it doesn't
+# resolve and no card is drawn (CR 608.2b).
+
+[Bot1 Deck]
+Mox Sapphire
+Slip Through Space
+Memnite
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Fatal Push
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Slip Through Space.Cast(Bot1.Battlefield.Mox Sapphire)
+Bot1.Hand.Slip Through Space.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Fatal Push.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Slip Through Space
+Bot2.Graveyard = Fatal Push; Memnite

@@ -1,0 +1,6 @@
+{
+  "name": "Slip Through Space",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Devoid (This card has no color.)\nTarget creature can't be blocked this turn.\nDraw a card."
+}
