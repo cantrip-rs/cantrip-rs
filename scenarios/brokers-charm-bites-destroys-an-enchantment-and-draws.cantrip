@@ -1,0 +1,85 @@
+# Three Brokers Charms: the first gives Bot1's Hill Giant +1/+0 and it deals 4 to Bot2's Yoked Ox (0/4), which dies; the second
+# destroys Bot2's enchantment; the third draws two cards.
+
+[Bot1 Deck]
+Brokers Charm
+Brokers Charm
+Brokers Charm
+Black Lotus
+Mox Emerald
+Mox Pearl
+Hill Giant
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Yoked Ox
+Fervor
+Mountain
+Mox Pearl
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Fervor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoked Ox.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brokers Charm.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Yoked Ox)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brokers Charm.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brokers Charm.Cast
+Bot1.Modes(3)
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Mountain; Mox Pearl
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Hand.Count = 4

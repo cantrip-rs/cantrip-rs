@@ -1,0 +1,6 @@
+{
+  "name": "Brokers Charm",
+  "manaCost": "{G}{W}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Target creature you control gets +1/+0 until end of turn. It deals damage equal to its power to target creature or planeswalker an opponent controls.\n• Destroy target enchantment.\n• Draw two cards."
+}
