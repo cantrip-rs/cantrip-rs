@@ -1,0 +1,50 @@
+# Gitaxian Anatomist: "you may tap this creature. If you do, proliferate." Bot1's Twiddle taps the Anatomist in response to the trigger,
+# so it can't be tapped as the trigger resolves (CR 608.2d, 701.26a): Bot1 is asked nothing and the Chalice keeps its one charge
+# counter.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Everflowing Chalice
+Black Lotus
+Mox Jet
+Mox Sapphire
+Gitaxian Anatomist
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gitaxian Anatomist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Gitaxian Anatomist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Gitaxian Anatomist.Tapped = true
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Stack.Count = 0
