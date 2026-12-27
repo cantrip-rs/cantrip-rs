@@ -1,0 +1,61 @@
+# Bot1 has no black source in this game. Bot1 casts Mox Ruby on turn 1 and holds the other Moxes; on turn 3 Grasp is refused
+# with only Island and Mox Ruby (two of four), then paid exactly by Island (U), Mox Ruby, Mox Pearl and Mox Emerald (first
+# refused when aimed at Bot2 the player). Bot2's Memnite goes on top of its library and is recast on turn 4. On turn 5 Grasp is
+# flashed back for {7}{U} paid exactly by two Islands, Mox Ruby, Mox Pearl, Mox Emerald, Mox Sapphire and Sol Ring (two mana,
+# cast with Wastes), so no black mana is used. Grasp is then exiled (CR 702.34a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Sol Ring
+Wastes
+Island
+Grasp of Phantoms
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Grasp of Phantoms.Cast(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Grasp of Phantoms.Cast(Bot2)
+Bot1.Hand.Grasp of Phantoms.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Hand.Mox Sapphire.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Grasp of Phantoms.Cast(Bot2.Battlefield.Memnite; Ability: Flashback)
+? Bot1.Mana =
+[T5 Bot1.Main2]
+! Bot1.Exile.Grasp of Phantoms.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Grasp of Phantoms
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Emerald; Mox Sapphire; Sol Ring; Wastes; Island; Island
+Bot2.Battlefield.Memnite = (absent)
