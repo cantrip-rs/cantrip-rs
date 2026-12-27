@@ -1,0 +1,6 @@
+{
+  "name": "Improvised Weaponry",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Improvised Weaponry deals 2 damage to any target. Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

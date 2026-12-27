@@ -1,0 +1,26 @@
+# Improvised Weaponry ({2}{R}, sorcery): "deals 2 damage to any target. Create a Treasure token." Aimed at Bot2's face it deals
+# exactly 2 (Bot2 goes to 18), and Bot1 makes one untapped Treasure. Black Lotus pays RRR.
+
+[Bot1 Deck]
+Black Lotus
+Improvised Weaponry
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Improvised Weaponry.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Improvised Weaponry; Black Lotus
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Count = 1

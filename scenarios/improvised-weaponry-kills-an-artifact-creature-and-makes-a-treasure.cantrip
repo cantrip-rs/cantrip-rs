@@ -1,0 +1,27 @@
+# Improvised Weaponry aimed at Bot2's Ornithopter (0/2, an artifact creature): 2 damage is lethal to it, so it goes to Bot2's
+# graveyard, and Bot1 makes its Treasure all the same (CR 120.3, 704.5g). Black Lotus pays RRR.
+
+[Bot1 Deck]
+Black Lotus
+Improvised Weaponry
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Improvised Weaponry.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Count = 1
