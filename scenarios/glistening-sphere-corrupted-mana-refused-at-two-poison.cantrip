@@ -1,0 +1,59 @@
+# Glistening Sphere's Corrupted ability is refused while Bot2 has only two poison counters, from Glistener Elf's attacks on turns 5
+# and 7 (CR 602.5). The ordinary "{T}: Add one mana of any color" still works.
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Everflowing Chalice
+Glistener Elf
+Glistening Sphere
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistening Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+[T5 Bot1.Main1]
+Bot1.Attack(Glistener Elf > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Poison = 1
+[T7 Bot1.Main1]
+Bot1.Attack(Glistener Elf > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Poison = 2
+! Bot1.Battlefield.Glistening Sphere.Activate(Ability: Corrupted; Color: Red)
+Bot1.Battlefield.Glistening Sphere.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot2.Poison = 2
+Bot1.Battlefield.Glistening Sphere.Tapped = true
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Stack.Count = 0

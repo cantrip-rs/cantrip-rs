@@ -1,0 +1,48 @@
+# Glistening Sphere ({3}) enters tapped on Bot1's turn 3 and its enters trigger proliferates. Bot1 chooses the Everflowing
+# Chalice (charge 1 to 2).
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Everflowing Chalice
+Glistener Elf
+Glistening Sphere
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest x21
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glistening Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice)
+
+[Expect]
+Bot1.Battlefield.Glistening Sphere.Tapped = true
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot1.Battlefield.Glistener Elf.Power = 1
+Stack.Count = 0
