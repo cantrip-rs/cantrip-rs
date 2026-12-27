@@ -1,0 +1,6 @@
+{
+  "name": "Beamtown Beatstick",
+  "manaCost": "{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+0 and has menace. (It can't be blocked except by two or more creatures.)\nWhenever equipped creature deals combat damage to a player or battle, create a Treasure token.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+}

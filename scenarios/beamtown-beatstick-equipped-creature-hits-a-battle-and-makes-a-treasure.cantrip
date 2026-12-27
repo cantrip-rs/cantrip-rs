@@ -1,0 +1,49 @@
+# "Whenever equipped creature deals combat damage to a player or battle": a battle counts like a player (the oracle text names
+# it). Turn 3: Mox Pearl and Plains pay {1}{W} for Invasion of Gobakhan (a Siege that Bot2 protects; Bot2's hand is all lands,
+# so its ETB exiles nothing); Mox Ruby and Plains pay the exact {2} equip to Memnite (2/1). Memnite attacks the Siege: its 2
+# combat damage removes 2 defense counters (the Siege starts with 3, so 1 is left, CR 310.6), and the hit makes exactly one
+# Treasure.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Memnite
+Beamtown Beatstick
+Invasion of Gobakhan
+Plains
+Plains x13
+
+[Bot2 Deck]
+Mountain x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beamtown Beatstick.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Invasion of Gobakhan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Beamtown Beatstick.Activate(Ability: Equip; Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot1.Battlefield.Invasion of Gobakhan)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Invasion of Gobakhan.Counters.Defense = 1
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Battlefield.Beamtown Beatstick.AttachedTo = Memnite

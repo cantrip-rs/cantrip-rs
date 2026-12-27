@@ -1,0 +1,48 @@
+# Beamtown Beatstick on Memnite#1 (equip paid by Mox Pearl and Mox Ruby, {2}): on turn 3 both Memnites attack Bot2. Memnite#1 is
+# 2/1 with menace and is equipped; Memnite#2 is an unequipped 1/1 that deals its own combat damage. Only the equipped creature's
+# damage is the trigger's event, so exactly one Treasure is made (Bot2: 20 - 2 - 1 = 17). Bot2's Ornithopter does not block.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Memnite
+Memnite
+Beamtown Beatstick
+Plains
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Beamtown Beatstick.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Beamtown Beatstick.Activate(Ability: Equip; Memnite#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Battlefield.Treasure Token#2 = (absent)
