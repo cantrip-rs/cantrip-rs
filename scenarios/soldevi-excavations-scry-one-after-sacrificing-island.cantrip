@@ -1,0 +1,34 @@
+# Bot1 casts Sol Ring with the Island's mana on turn 1. On turn 3 Soldevi Excavations sacrifices the untapped Island to enter, then Bot1
+# pays {1} with Sol Ring's colourless mana and taps Soldevi Excavations to scry 1, keeping the revealed Island on top.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Soldevi Excavations
+Island x24
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Soldevi Excavations.Play
+Bot1.Accept
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Soldevi Excavations.Activate(Ability: {1}, {T})
+Bot1.Arrange(Island | )
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Sol Ring; Soldevi Excavations
+Bot1.Battlefield.Soldevi Excavations.Tapped = true
+Bot1.Graveyard = Island
+Bot1.Library.Count = 19
