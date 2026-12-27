@@ -8096,6 +8096,16 @@ pub fn first_target_becomes_a_creature_the_size_of_its_mana_value(g: &mut dyn Ga
     });
 }
 
+/// "This creature isn't a creature until end of turn" (CR 205.1a, 613.1d): the object the ability is of keeps its other types and
+/// loses its creature types, power and toughness meanwhile, and is removed from combat if it was attacking or blocking (CR 506.4).
+/// Nothing once it has left the battlefield. Weeping Angel and the token of Blink print it.
+pub fn this_isnt_a_creature_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::targets::permanent(g, item.object) {
+        g.add_effect(item.object, item.object, EffectKind::LoseTypes(TypeSet::of(&[CardType::Creature])), Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
 /// "Until end of turn, target artifact or creature becomes an artifact creature with base power and toughness P/T" (CR 205.1b,
 /// 613.1d, 613.4b, 611.2a): the first target, if still legal, gets the artifact and creature types added to what it is (a land stays
 /// a land) and a layer 7b setting effect, so counters and pumps count on top and a later setting effect overrides it by timestamp.
