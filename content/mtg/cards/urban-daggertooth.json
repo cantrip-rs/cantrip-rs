@@ -1,0 +1,11 @@
+{
+  "name": "Urban Daggertooth",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Vigilance\nEnrage — Whenever this creature is dealt damage, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}
