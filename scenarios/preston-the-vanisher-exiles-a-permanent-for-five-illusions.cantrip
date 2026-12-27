@@ -1,0 +1,77 @@
+# Four Phantasmal Bears are too few. With Phantom Monster there are five Illusions: a land is refused as the target, and Bot2's Darksteel
+# Ingot, indestructible, is exiled.
+
+[Variant]
+Bot1: hand 20; maximum 40
+
+[Bot1 Deck]
+Gleemox x14
+Preston, the Vanisher
+Phantasmal Bear x4
+Phantom Monster
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Darksteel Ingot
+Island
+Island x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Preston, the Vanisher.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Bear.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Bear.Cast
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Bear.Cast
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Phantasmal Bear.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Darksteel Ingot.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Preston, the Vanisher.Activate(Bot2.Battlefield.Darksteel Ingot; Cost: short)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Phantom Monster.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Preston, the Vanisher.Activate(Bot2.Battlefield.Island)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Battlefield.Preston, the Vanisher.Activate(Bot2.Battlefield.Darksteel Ingot)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Darksteel Ingot
+Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Preston, the Vanisher.Power = 2
