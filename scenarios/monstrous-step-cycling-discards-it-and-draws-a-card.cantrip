@@ -1,0 +1,30 @@
+# Monstrous Step's cycling ({2}, discard: draw a card) pays {2} with Mox Emerald and Mox Sapphire, draws one card from a 23-card deck
+# (library 16 after the opening seven, 15 after the draw), and the card is in the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Monstrous Step
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Monstrous Step.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Monstrous Step
+Bot1.Library.Count = 15

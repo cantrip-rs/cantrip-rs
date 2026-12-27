@@ -1,0 +1,6 @@
+{
+  "name": "Monstrous Step",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Target creature gets +7/+7 until end of turn. Up to one other target creature blocks it this turn if able.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}
