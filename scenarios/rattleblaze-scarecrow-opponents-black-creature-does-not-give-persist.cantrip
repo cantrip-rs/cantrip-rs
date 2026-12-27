@@ -1,0 +1,70 @@
+# Rattleblaze Scarecrow's persist needs a black creature its controller controls (CR 702.79a, 613.1f). Bot2's Typhoid Rats is black but
+# Bot2's, so Bot1 has none: on turn 4 Bot2 Bolts the Scarecrow and it stays in Bot1's graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Black Lotus
+Rattleblaze Scarecrow
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+Typhoid Rats
+Mountain
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rattleblaze Scarecrow.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Rattleblaze Scarecrow)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Rattleblaze Scarecrow; Black Lotus
+Bot1.Battlefield.Rattleblaze Scarecrow = (absent)
+Bot2.Battlefield.Typhoid Rats.Power = 1
+Bot2.Graveyard = Lightning Bolt

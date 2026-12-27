@@ -1,0 +1,66 @@
+# Rattleblaze Scarecrow has haste as long as its controller controls a red creature (CR 702.10a, 613.1f). Bot1 casts Goblin Fireslinger
+# (red, {R}) and Rattleblaze Scarecrow ({6}) on turn 1 with Black Lotus and four Moxen, then attacks with the Scarecrow the same turn.
+# Bot2 has no creature, so the 5 damage reaches Bot2 (20 to 15).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Goblin Fireslinger
+Rattleblaze Scarecrow
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Goblin Fireslinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rattleblaze Scarecrow.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rattleblaze Scarecrow.Keywords = Haste
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Rattleblaze Scarecrow > Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Rattleblaze Scarecrow.Power = 5
