@@ -1,0 +1,30 @@
+# Brawler's Plate, Equip {4}: on turn 3 Bot1 has three untapped Moxes, one short, so the equip is refused (CR 702.6a, 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Brawler's Plate
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Brawler's Plate.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Brawler's Plate.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Brawler's Plate.AttachedTo = (absent)
+Bot1.Battlefield.Memnite.Power = 1
