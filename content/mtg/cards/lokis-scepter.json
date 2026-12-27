@@ -1,0 +1,6 @@
+{
+  "name": "Loki's Scepter",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Artifact",
+  "oracleText": "When Loki's Scepter enters, gain control of target creature until end of turn. Untap that creature. Until end of turn, it becomes a Villain in addition to its other types and gains haste.\n{T}: Add one mana of any color."
+}
