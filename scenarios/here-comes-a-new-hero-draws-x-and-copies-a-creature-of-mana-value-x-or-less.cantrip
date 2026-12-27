@@ -1,0 +1,45 @@
+# Here Comes a New Hero! with X = 2: Bot1 draws two cards and creates a copy of Bot2's Grizzly Bears, mana value 2. Hill Giant, mana
+# value 4, is no legal target.
+
+[Variant]
+Bot2: hand 5; maximum 10
+Bot1: hand 3; maximum 8
+
+[Bot1 Deck]
+Black Lotus x2
+Here Comes a New Hero!
+Island x20
+
+[Bot2 Deck]
+Black Lotus x3
+Grizzly Bears
+Hill Giant
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Here Comes a New Hero!.Cast(X: 2)
+Bot1.Target(Bot1)
+! Bot1.Target(Hill Giant)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+? Bot1.Library.Count = 17
+? Bot1.Battlefield.Grizzly Bears.Token = true
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears
