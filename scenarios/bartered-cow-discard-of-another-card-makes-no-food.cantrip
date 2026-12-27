@@ -1,0 +1,30 @@
+# Bartered Cow: "when you discard this card" names only the Cow itself. Faithless Looting makes Bot1 discard two Forests while the Cow
+# stays in hand, so no Food is created.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Faithless Looting
+Bartered Cow
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Forest; Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mox Ruby
+Bot1.Battlefield.Food Token = (absent)
+Bot1.Graveyard = Faithless Looting; Forest; Forest
