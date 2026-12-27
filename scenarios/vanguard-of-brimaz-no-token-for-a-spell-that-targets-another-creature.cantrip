@@ -1,0 +1,40 @@
+# Vanguard of Brimaz says "this creature": Brute Force on Bot1's Mons's Goblin Raiders makes the Goblin 4/4 and no token is made (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Vanguard of Brimaz
+Black Lotus
+Mons's Goblin Raiders
+Brute Force
+Mox Ruby
+Mountain x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Vanguard of Brimaz.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 4
+Bot1.Battlefield.Vanguard of Brimaz.Power = 2
+Bot1.Battlefield.Count = 4
