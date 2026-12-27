@@ -1,0 +1,8 @@
+{
+  "name": "Immobilizer Eldrazi",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\n{2}{C}: Each creature with toughness greater than its power can't block this turn. ({C} represents colorless mana.)"
+}

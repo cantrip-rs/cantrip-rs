@@ -1,0 +1,65 @@
+# Which creatures can't block is settled as blockers are declared, not as the ability resolves (the card's ruling of 2016-01-22). After
+# it resolves, Dive Down makes Bot2's Memnite (1/1) a 1/4, which can't block; Sure Strike makes Bot2's Ornithopter (0/2) a 3/2, which
+# can. The Ornithopter blocks Bot1's Memnite, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Mox Ruby
+Immobilizer Eldrazi
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Dive Down
+Sure Strike
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Immobilizer Eldrazi.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Immobilizer Eldrazi.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Dive Down.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sure Strike.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+? Bot2.Battlefield.Memnite.Toughness = 4
+? Bot2.Battlefield.Ornithopter.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Graveyard = Memnite
