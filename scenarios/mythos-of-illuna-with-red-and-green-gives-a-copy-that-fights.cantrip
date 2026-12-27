@@ -1,0 +1,78 @@
+# {R}{G} was among the mana: the copy of Bot2's Hill Giant has the ability and fights Bot2's Grizzly Bears. Bot1's own Memnite can't be the
+# target. Clone copies the token and has the ability too (the ruling), and Bot1 chooses no target for it.
+
+[Variant]
+Bot1: hand 11; maximum 40
+Bot2: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Mythos of Illuna
+Memnite
+Clone
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Hill Giant
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mythos of Illuna.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Token = true
+? Bot1.Battlefield.Hill Giant.Damage = 2
+? Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant#2.Token = (absent)
+Bot1.Battlefield.Hill Giant#2.Damage = 0
+Bot2.Battlefield.Hill Giant.Damage = 0

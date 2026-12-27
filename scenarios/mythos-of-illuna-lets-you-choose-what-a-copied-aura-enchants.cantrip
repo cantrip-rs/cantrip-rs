@@ -1,0 +1,52 @@
+# Bot1 copies Bot2's Pacifism: Bot1 chooses what the token enchants as it enters, without targeting, and takes Bot2's Hill Giant.
+
+[Variant]
+Bot2: hand 8; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Mythos of Illuna
+Memnite
+Island x1
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Pacifism
+Hill Giant
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Gleemox#5.Activate(Color: White)
+Bot2.Battlefield.Gleemox#6.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Mythos of Illuna.Cast(Bot2.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Pacifism.Token = true
+Bot1.Battlefield.Pacifism.AttachedTo = Hill Giant
