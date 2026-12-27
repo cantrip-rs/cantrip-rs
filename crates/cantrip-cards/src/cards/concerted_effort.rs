@@ -45,6 +45,9 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let snow = creatures.iter().any(|&id| g.chars(id).protection_snow);
     let corrupted = creatures.iter().any(|&id| g.chars(id).protection_corrupted);
     let ring_bearers = creatures.iter().any(|&id| g.chars(id).protection_ring_bearers);
+    // And from spells and from permanents that were cast this turn (Emrakul, the World Anew).
+    let spells = creatures.iter().any(|&id| g.chars(id).protection_spells);
+    let cast_this_turn = creatures.iter().any(|&id| g.chars(id).protection_cast_this_turn);
     let protected_players: Vec<PlayerId> = g.state().seats().filter(|p| players & (1 << p.0) != 0).collect();
     instruction(g, |g| {
         effects::creatures_you_control_gain_keywords_they_have(g, item, &keywords());
@@ -66,6 +69,12 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             }
             if ring_bearers {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromRingBearers, Duration::EndOfTurn);
+            }
+            if spells {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromSpells, Duration::EndOfTurn);
+            }
+            if cast_this_turn {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromCastThisTurn, Duration::EndOfTurn);
             }
             if types != TypeSet::NONE {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromTypes(types), Duration::EndOfTurn);

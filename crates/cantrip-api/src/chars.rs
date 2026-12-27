@@ -67,6 +67,12 @@ pub struct Chars {
     pub ring_bearer: bool,
     /// "Protection from Ring-bearers" (CR 702.16a, 701.54b): Lord of the Nazgûl gives it.
     pub protection_ring_bearers: bool,
+    /// "Protection from spells" (CR 702.16a), of any kind and color: Emrakul, the World Anew.
+    pub protection_spells: bool,
+    /// "Protection from permanents that were cast this turn" (CR 702.16a): Emrakul, the World Anew. Whether a source was is in the
+    /// turn's history, not among its characteristics, so `protected_from` doesn't answer it: what judges a source against a
+    /// protection in the rules asks `layers::cast_this_turn_barred` beside it.
+    pub protection_cast_this_turn: bool,
     /// Protection from everything (CR 702.16e): from every source, whatever it is.
     pub protection_everything: bool,
     /// Protection from objects with this name (CR 702.16a, 201.2a): "protection from the chosen card name" (Runed Halo). One
@@ -403,6 +409,8 @@ impl Chars {
         protection_corrupted: false,
         ring_bearer: false,
         protection_ring_bearers: false,
+        protection_spells: false,
+        protection_cast_this_turn: false,
         protection_everything: false,
         protection_name: None,
         hexproof_from: HexproofFrom::NONE,
@@ -467,6 +475,8 @@ impl Chars {
         self.protection_corrupted = last.protection_corrupted;
         self.ring_bearer = last.ring_bearer;
         self.protection_ring_bearers = last.protection_ring_bearers;
+        self.protection_spells = last.protection_spells;
+        self.protection_cast_this_turn = last.protection_cast_this_turn;
         self.protection_everything = last.protection_everything;
         self.protection_name = last.protection_name;
         self.hexproof_from = last.hexproof_from;
@@ -524,6 +534,8 @@ impl Chars {
             || self.protection_snow
             || self.protection_corrupted
             || self.protection_ring_bearers
+            || self.protection_spells
+            || self.protection_cast_this_turn
     }
 
     /// Whether its protection covers every source `controller` controls, whatever its characteristics: from everything (CR
@@ -554,6 +566,7 @@ impl Chars {
             || (self.protection_snow && source.supertypes.snow)
             || (self.protection_corrupted && source.corrupted)
             || (self.protection_ring_bearers && source.ring_bearer)
+            || (self.protection_spells && source.spell)
     }
 
     /// Whether its protection covers a source with these characteristics controlled by `controller` (CR 702.16a):
@@ -615,6 +628,8 @@ impl Chars {
         self.protection_snow = false;
         self.protection_corrupted = false;
         self.protection_ring_bearers = false;
+        self.protection_spells = false;
+        self.protection_cast_this_turn = false;
         self.protection_everything = false;
         self.protection_name = None;
         self.hexproof_from = HexproofFrom::NONE;
