@@ -1,0 +1,35 @@
+# Land Grant: "If you have no land cards in hand, you may reveal your hand rather than pay this spell's mana cost." Bot1 holds
+# no land card and has no mana: Land Grant is cast by revealing the other cards of the hand. "Search your library for a Forest
+# card, reveal that card, put it into your hand, then shuffle." The Island is refused: it is no Forest. Taiga (Mountain
+# Forest) is found: the card does not say basic; Taiga and Forest together are refused.
+
+[Bot1 Deck]
+Land Grant
+Grizzly Bears
+Lightning Bolt
+Duress
+Air Elemental
+Air Elemental
+Air Elemental
+Island
+Taiga
+Forest
+Air Elemental x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Land Grant.Cast(Ability: Reveal your hand)
+? Bot1.Revealed = Grizzly Bears; Lightning Bolt; Duress; Air Elemental; Air Elemental; Air Elemental
+! Bot1.Search(Island)
+! Bot1.Search(Taiga; Forest)
+Bot1.Search(Taiga)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Grizzly Bears; Lightning Bolt; Duress; Air Elemental; Air Elemental; Air Elemental; Taiga
+Bot1.Graveyard = Land Grant
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
