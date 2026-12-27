@@ -1,0 +1,42 @@
+# Woodweaver's Puzzleknot: "{2}{G}, Sacrifice this artifact: You gain 3 life and get {E}{E}{E}" (CR 602.2, 701.21a). After the enters
+# trigger (23 life, 3 energy) Bot1 pays {2}{G} with three Forests on turn 5; the artifact is sacrificed as a cost and the ability
+# gives 3 more life and 3 more energy: 26 life and 6 energy, and the Puzzleknot is in the graveyard.
+
+[Bot1 Deck]
+Woodweaver's Puzzleknot
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Woodweaver's Puzzleknot.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Woodweaver's Puzzleknot.Activate(Ability: #2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 6
+? Bot1.Life = 26
+
+[Expect]
+Turn = 5
+Bot1.Energy = 6
+Bot1.Life = 26
+Bot1.Graveyard = Woodweaver's Puzzleknot
