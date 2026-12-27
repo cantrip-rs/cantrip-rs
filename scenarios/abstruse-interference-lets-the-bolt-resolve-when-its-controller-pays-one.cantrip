@@ -1,0 +1,45 @@
+# Abstruse Interference (CR 118.12a): Bot2 has two Mountains on turn 4. It spends one on Lightning Bolt aimed at Bot1 and keeps the other
+# untapped, so when Abstruse resolves it pays {1} and the Bolt resolves for 3. The Scion is still made.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Abstruse Interference
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Abstruse Interference.Cast(Stack.Lightning Bolt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.PayCost
+? Bot2.Mana =
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Graveyard = Abstruse Interference
+Bot2.Graveyard = Lightning Bolt

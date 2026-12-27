@@ -1,0 +1,6 @@
+{
+  "name": "Abstruse Interference",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nCounter target spell unless its controller pays {1}. You create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\" ({C} represents colorless mana.)"
+}
