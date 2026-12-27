@@ -1,0 +1,24 @@
+# Shock, kept on top by the scry, is neither a creature nor a land: it is revealed and stays on top of the library.
+[Variant]
+Bot1: hand 2; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Track Down
+Forest
+Shock
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Track Down.Cast
+Bot1.Arrange(Shock; Memnite | Forest)
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Library.Top = Shock
