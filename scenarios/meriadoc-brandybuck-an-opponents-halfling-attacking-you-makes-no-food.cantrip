@@ -1,0 +1,36 @@
+# Meriadoc Brandybuck's trigger is for Halflings Bot1 controls. Bot2's Delighted Halfling (cast on turn 2) attacks Bot1 on turn 4:
+# Meriadoc, on Bot1's battlefield, makes no Food for Bot1 (CR 508.1, 603.2). Bot1 takes 1 and is at 19.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Meriadoc Brandybuck
+Island x10
+[Bot2 Deck]
+Forest
+Forest
+Delighted Halfling
+Island x10
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Delighted Halfling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Meriadoc Brandybuck.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Delighted Halfling > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Forest; Forest; Meriadoc Brandybuck
