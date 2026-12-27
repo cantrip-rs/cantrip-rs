@@ -2,11 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
-/// "Target creature with mana value X or less" (CR 107.3a, 202.3): X is announced before the target is chosen (`late_targets`).
-fn creature_with_mana_value_x_or_less(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::creature_filter(q, asker, t) && t.object().is_some_and(|id| targets::mana_value_is_x_or_less(q, id))
-}
-
 /// "Gain control of target creature with mana value X or less. If X is 5 or more, create a token that's a copy of that creature."
 /// (CR 611.2a, 613.1b, 707.2, 111.1).
 fn twilight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -20,7 +15,8 @@ fn twilight(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[target(creature_with_mana_value_x_or_less)], twilight),
+    spell: spell(&[targets::CREATURE_WITH_MANA_VALUE_X_OR_LESS], twilight),
+    // X is announced before the target is chosen (CR 601.2b-c).
     late_targets: true,
     ..oracle::BLUE_SUNS_TWILIGHT
 };
