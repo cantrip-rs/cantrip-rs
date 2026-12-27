@@ -1,0 +1,38 @@
+# Civil Servant cast on turn 1 with two Moxes. On turn 3 all three Moxes are spent on Ceremonial Groundbreaker, so "Equip
+# Citizen {1}" is refused with no mana: Civil Servant stays 2/3 and the Groundbreaker is not attached.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Civil Servant
+Ceremonial Groundbreaker
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Civil Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ceremonial Groundbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ceremonial Groundbreaker.Activate(Bot1.Battlefield.Civil Servant; Ability: Equip Citizen; Mana: short)
+? Bot1.Battlefield.Civil Servant.Power = 2
+? Bot1.Battlefield.Civil Servant.Toughness = 3
+? Bot1.Battlefield.Ceremonial Groundbreaker.AttachedTo = (absent)
