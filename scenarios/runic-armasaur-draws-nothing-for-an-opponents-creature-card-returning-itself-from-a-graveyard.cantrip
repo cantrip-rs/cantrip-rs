@@ -1,0 +1,54 @@
+# Runic Armasaur (ruling): activating an ability of a card in a graveyard doesn't trigger it, even if that puts a card onto the
+# battlefield. On turn 2 Bot2 loots Reassembling Skeleton into its graveyard and activates "{1}{B}: Return this card from your
+# graveyard to the battlefield tapped": the ability alone is on the stack, and Bot1 draws nothing.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Runic Armasaur
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Faithless Looting
+Reassembling Skeleton
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Runic Armasaur.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Reassembling Skeleton; Island)
+? Bot1.Hand.Count = 3
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Graveyard.Reassembling Skeleton.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Battlefield.Reassembling Skeleton.Tapped = true
+Stack.Count = 0

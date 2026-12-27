@@ -1,0 +1,8 @@
+{
+  "name": "Runic Armasaur",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a card."
+}

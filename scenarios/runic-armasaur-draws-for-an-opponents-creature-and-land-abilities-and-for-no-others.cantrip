@@ -1,0 +1,122 @@
+# Runic Armasaur: "Whenever an opponent activates an ability of a creature or land that isn't a mana ability, you may draw a
+# card." Its cost is {1}{G}{G}: on turn 1 three Moxen give {W}{R}{G}, one green short, and it can't be cast; on turn 3 {R}{G}{G}
+# pays it exactly. On turn 4 Bot2 activates, with nothing triggering: Llanowar Elves for mana (a creature's mana ability, CR
+# 605.1a); the crew ability of Smuggler's Copter, an artifact that is no creature until it resolves (the ruling); the
+# forestcycling of Generous Ent, a creature card in a hand (the ruling). Then Wooded Foothills (a land, sacrificed to pay, read as
+# it last was): the trigger is above the fetch and Bot1 draws before Bot2 searches (the ruling: it resolves first). Then Figure of
+# Destiny (a creature): Bot1 declines and draws nothing. On turn 5 Bot1 activates its own Figure of Destiny: no opponent's
+# ability, nothing.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Runic Armasaur
+Forest
+Figure of Destiny
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Figure of Destiny
+Smuggler's Copter
+Generous Ent
+Island
+Wooded Foothills
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Runic Armasaur.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Figure of Destiny.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Runic Armasaur.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Figure of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Wooded Foothills.Play
+Bot2.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 0
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Smuggler's Copter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Smuggler's Copter.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Generous Ent.Activate(Ability: Forestcycling)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Wooded Foothills.Activate
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 3
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Mountain)
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Figure of Destiny.Activate
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand.Count = 3
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Figure of Destiny.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Runic Armasaur.Power = 2
+Bot1.Battlefield.Runic Armasaur.Toughness = 5
+Bot1.Battlefield.Runic Armasaur.Types = Creature
+Bot1.Battlefield.Runic Armasaur.Subtypes = Dinosaur
+Bot1.Battlefield.Runic Armasaur.Colors = Green
+Stack.Count = 0

@@ -1,0 +1,90 @@
+# Runic Armasaur: "you" is its controller and "an opponent" is theirs. On turn 2 Bot2 sacrifices Sakura-Tribe Elder to pay for its
+# ability: a creature's, read as it last was on the battlefield (CR 113.7a), so Bot1 draws. On turn 3 Bot1 gives the Armasaur to
+# Bot2 with Harmless Offering and activates Wooded Foothills: now Bot1 is the opponent, and Bot2 draws. On turn 4 Bot2 activates its
+# own Wooded Foothills: the Armasaur's controller is no opponent, nothing triggers.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Forest
+Runic Armasaur
+Harmless Offering
+Wooded Foothills
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Forest
+Sakura-Tribe Elder
+Wooded Foothills
+Island x3
+Forest
+Island x20
+Mountain
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Runic Armasaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sakura-Tribe Elder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+Bot2.Battlefield.Sakura-Tribe Elder.Activate
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Wooded Foothills.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Runic Armasaur)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Runic Armasaur.Power = 2
+? Bot2.Hand.Count = 5
+Bot1.Battlefield.Wooded Foothills.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Accept
+? Bot2.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Mountain)
+[T4 Bot2.Main1]
+Bot2.Hand.Wooded Foothills.Play
+Bot2.Battlefield.Wooded Foothills.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Mountain)
+
+[Expect]
+Bot2.Battlefield.Runic Armasaur.Power = 2
+Stack.Count = 0
