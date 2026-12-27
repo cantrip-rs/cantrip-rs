@@ -100,6 +100,20 @@ pub fn mana_from_a_treasure_spent_to_cast(q: &dyn Query, spell: ObjectId) -> boo
     q.history().mana_from_spent_to_cast(spell, SourceKind::Treasure) > 0
 }
 
+/// "When this creature enters, if mana from a Treasure was spent to cast it" (CR 603.4): `mana_from_a_treasure_spent_to_cast` of
+/// the spell the source of the ability was (`history::cast_of`), as an intervening "if" (`AbilityDef::condition`). Nothing was
+/// spent on a permanent that was not cast. Hired Hexblade, Jaded Sell-Sword and Marut print it.
+pub fn mana_from_a_treasure_spent_to_cast_this(q: &dyn Query, me: &Asker) -> bool {
+    crate::history::cast_of(q, me.source).is_some_and(|cast| mana_from_a_treasure_spent_to_cast(q, cast.spell))
+}
+
+/// "If mana from a Treasure was spent to activate this ability" (CR 601.2h by way of 602.2b): some of the mana paid for the
+/// activation of `item`, the resolving ability, was made by a permanent that was a Treasure as it made it, whoever made or owns
+/// it. A copy of the ability was not paid for (CR 707.10). Forsworn Paladin and Jetmir's Fixer print it.
+pub fn mana_from_a_treasure_spent_to_activate(q: &dyn Query, item: &StackItem) -> bool {
+    crate::history::activated_at(q, item).is_some_and(|end| crate::history::mana_from_spent_activating(q, end, item.object, SourceKind::Treasure) > 0)
+}
+
 /// "Whenever you cast a spell, if mana from a Treasure was spent to cast it" (CR 603.2, 603.4): a spell its controller cast, paid
 /// for in part with mana from a Treasure. The payment is over before the trigger, and nothing changes it afterwards, so the
 /// condition asked as it triggers is the one asked as it resolves. Smaug, Wicked Worm and Mastermind Plum print it.
