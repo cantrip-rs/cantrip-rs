@@ -1,0 +1,58 @@
+# "Black Zombie" in Anikthea's trigger holds two words other cards change (CR 612.1): Artificial Evolution makes Zombie Bear and Sleight
+# of Mind makes black red, so attacking she makes a red Bear of Glorious Anthem.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Anikthea, Hand of Erebos
+Entomb
+Artificial Evolution
+Sleight of Mind
+Island x6
+Glorious Anthem
+Island x20
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Anikthea, Hand of Erebos.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Glorious Anthem)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Anikthea, Hand of Erebos)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Anikthea, Hand of Erebos)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Attack(Anikthea, Hand of Erebos > Bot2)
+Bot1.Target(Bot1.Graveyard.Glorious Anthem)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Glorious Anthem.Subtypes = Bear
+Bot1.Battlefield.Glorious Anthem.Colors = Red

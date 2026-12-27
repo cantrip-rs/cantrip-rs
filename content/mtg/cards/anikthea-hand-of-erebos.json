@@ -1,0 +1,11 @@
+{
+  "name": "Anikthea, Hand of Erebos",
+  "manaCost": "{2}{W}{B}{G}",
+  "type": "Legendary Enchantment Creature — Demigod",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Menace\nOther enchantment creatures you control have menace.\nWhenever Anikthea enters or attacks, exile up to one target non-Aura enchantment card from your graveyard. Create a token that's a copy of that card, except it's a 3/3 black Zombie creature in addition to its other types.",
+  "keywords": [
+    "Menace"
+  ]
+}

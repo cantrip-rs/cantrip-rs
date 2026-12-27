@@ -1,0 +1,100 @@
+# Anikthea enters: Holy Strength (an Aura) and Entomb (no enchantment) are refused, and Glorious Anthem is exiled from Bot1's graveyard.
+# The token is Glorious Anthem, and a 3/3 Zombie creature that is black and not white; its own bonus makes it 4/4. It is an
+# enchantment creature, so it has menace, as Bot1's Nightmare Shepherd does. Bot1's Memnite and Bot2's Shepherd have none. On turn 3
+# Anikthea attacks and Crusade is not chosen ("up to one"), so no token is made.
+
+[Variant]
+Bot1: hand 19; maximum 40
+
+[Bot1 Deck]
+Gleemox x13
+Anikthea, Hand of Erebos
+Entomb x3
+Nightmare Shepherd
+Memnite
+Island x6
+Glorious Anthem
+Holy Strength
+Crusade
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Nightmare Shepherd
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Glorious Anthem)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Holy Strength)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Crusade)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Nightmare Shepherd.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#11.Activate(Color: White)
+Bot1.Battlefield.Gleemox#12.Activate(Color: White)
+Bot1.Hand.Anikthea, Hand of Erebos.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Holy Strength)
+! Bot1.Target(Bot1.Graveyard.Entomb)
+Bot1.Target(Bot1.Graveyard.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+? Exile = Glorious Anthem
+? Bot1.Battlefield.Glorious Anthem.Token = true
+? Bot1.Battlefield.Glorious Anthem.Types = Enchantment; Creature
+? Bot1.Battlefield.Glorious Anthem.Subtypes = Zombie
+? Bot1.Battlefield.Glorious Anthem.Colors = Black
+? Bot1.Battlefield.Glorious Anthem.Power = 4
+? Bot1.Battlefield.Glorious Anthem.Toughness = 4
+? Bot1.Battlefield.Glorious Anthem.Keywords = Menace
+? Bot1.Battlefield.Anikthea, Hand of Erebos.Keywords = Menace
+? Bot1.Battlefield.Nightmare Shepherd.Keywords = Flying; Menace
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot2.Hand.Nightmare Shepherd.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Nightmare Shepherd.Keywords = Flying
+[T3 Bot1.Main1]
+Bot1.Attack(Anikthea, Hand of Erebos > Bot2)
+Bot1.Target()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Entomb; Crusade; Entomb; Holy Strength; Entomb
+Bot1.Battlefield.Crusade = (absent)
+Bot1.Battlefield.Holy Strength = (absent)
