@@ -1,0 +1,64 @@
+# Inquisitor's Flail on a Dune Beetle (1/4): unblocked it deals 2, not 1. Blocked by Grizzly Bears (2/2), it deals 2 to the
+# Bears and takes 4 and dies (CR 614.1a). Lightning damage is not combat damage and is not doubled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Inquisitor's Flail
+Dune Beetle
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Grizzly Bears
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dune Beetle.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inquisitor's Flail.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Inquisitor's Flail.Activate(Dune Beetle)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dune Beetle > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Dune Beetle)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Dune Beetle.Damage = 2
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Dune Beetle > Bot2)
+Bot2.Block(Grizzly Bears > Dune Beetle)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Grizzly Bears; Shock; Island
+Bot1.Graveyard = Dune Beetle
