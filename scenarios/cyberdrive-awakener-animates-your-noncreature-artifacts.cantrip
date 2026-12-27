@@ -1,0 +1,92 @@
+# The enters trigger (CR 603.6a) makes each noncreature artifact Bot1 controls - Moxen and an artifact land - a 4/4 artifact
+# creature until end of turn (CR 205.1b, 613.4b, 514.2), the set fixed as it resolves (CR 611.2c): the Mox cast afterwards is not
+# one. Bot1's Memnite is already a creature and keeps its own 1/1, Bot2's Mox is not Bot1's. The animated ones are "other
+# artifact creatures you control" and fly; Bot2's do not. Awakener costs {5}{U}: six mana with no blue is refused.
+
+[Bot1 Deck]
+Cyberdrive Awakener
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Ancient Den
+Memnite
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Ancient Den.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Ancient Den.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Cyberdrive Awakener.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cyberdrive Awakener.Cast
+Bot1.Pass
+Bot2.Pass
+# The trigger is on the stack: nothing is a creature yet.
+? Stack.Count = 1
+? Bot1.Battlefield.Mox Ruby.Types = Artifact
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mox Ruby.Types = Artifact; Creature
+? Bot1.Battlefield.Mox Ruby.Power = 4
+? Bot1.Battlefield.Mox Ruby.Toughness = 4
+? Bot1.Battlefield.Mox Ruby.Keywords = Flying
+? Bot1.Battlefield.Mox Jet.Power = 4
+? Bot1.Battlefield.Mox Sapphire.Keywords = Flying
+? Bot1.Battlefield.Ancient Den.Types = Artifact; Land; Creature
+? Bot1.Battlefield.Ancient Den.Power = 4
+? Bot1.Battlefield.Ancient Den.Keywords = Flying
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot2.Battlefield.Mox Pearl.Types = Artifact
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Emerald.Types = Artifact
+# Still this turn after combat.
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Mox Ruby.Power = 4
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Mox Ruby.Types = Artifact
+? Bot1.Battlefield.Ancient Den.Types = Artifact; Land
+? Bot1.Battlefield.Memnite.Keywords = Flying
+# The Awakener's own flying: Bot2's Memnite cannot block it.
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Cyberdrive Awakener > Bot2)
+! Bot2.Block(Memnite > Cyberdrive Awakener)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Cyberdrive Awakener.Types = Artifact; Creature
+Bot1.Battlefield.Cyberdrive Awakener.Subtypes = Construct
+Bot1.Battlefield.Cyberdrive Awakener.Colors = Blue
+Bot1.Battlefield.Cyberdrive Awakener.Power = 4
+Bot1.Battlefield.Cyberdrive Awakener.Toughness = 4
+Bot1.Battlefield.Cyberdrive Awakener.Keywords = Flying
+Bot2.Life = 16

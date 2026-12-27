@@ -1,0 +1,84 @@
+# The trigger sets base power and toughness (CR 613.4b), so a +1/+1 counter counts on top: Smuggler's Copter, a 3/3 Vehicle
+# given a counter while crewed the turn before, is a 5/5 (CR 301.7b). Boots of Speed becomes a 4/4 creature and falls off Steel
+# Overseer (CR 301.5c), a creature already that stays 1/1 and its counter. Both keep their subtype and the Boots are
+# still red: the text names no creature type and no color (CR 205.1b). Next turn neither is a creature.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Island
+Steel Overseer
+Boots of Speed
+Memnite
+Smuggler's Copter
+Cyberdrive Awakener
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Steel Overseer.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boots of Speed.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Steel Overseer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Boots of Speed.Activate(Steel Overseer)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact
+? Bot1.Battlefield.Smuggler's Copter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Boots of Speed.AttachedTo = Steel Overseer
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Cyberdrive Awakener.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+? Bot1.Battlefield.Smuggler's Copter.Subtypes = Vehicle
+? Bot1.Battlefield.Smuggler's Copter.Power = 5
+? Bot1.Battlefield.Smuggler's Copter.Toughness = 5
+? Bot1.Battlefield.Boots of Speed.AttachedTo = (absent)
+? Bot1.Battlefield.Boots of Speed.Types = Artifact; Creature
+? Bot1.Battlefield.Boots of Speed.Subtypes = Equipment
+? Bot1.Battlefield.Boots of Speed.Colors = Red
+? Bot1.Battlefield.Boots of Speed.Power = 4
+? Bot1.Battlefield.Boots of Speed.Keywords = Flying
+? Bot1.Battlefield.Steel Overseer.Power = 2
+? Bot1.Battlefield.Steel Overseer.Toughness = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Smuggler's Copter.Types = Artifact
+Bot1.Battlefield.Boots of Speed.Types = Artifact

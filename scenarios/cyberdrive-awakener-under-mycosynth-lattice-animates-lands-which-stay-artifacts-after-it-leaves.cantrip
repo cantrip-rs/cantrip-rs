@@ -1,0 +1,92 @@
+# "Each noncreature artifact" is read through the layers (CR 613.1d): under Bot2's Mycosynth Lattice Bot1's Island is one, and
+# becomes a 4/4 artifact creature. "Artifact" is part of what it becomes (CR 205.1b), so with the Lattice destroyed the Island is
+# still an artifact land creature this turn, and flies; Bot2's Island is a plain land again. Firdoch Core, a Kindred Artifact with
+# changeling, keeps the types it had, every creature type among them.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Black Lotus
+Island
+Firdoch Core
+Cyberdrive Awakener
+Shatter
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island
+Mycosynth Lattice
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Mycosynth Lattice.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: any color; Color: Blue)
+Bot1.Hand.Cyberdrive Awakener.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Island.Types = Land; Artifact; Creature
+? Bot1.Battlefield.Island.Power = 4
+? Bot2.Battlefield.Island.Types = Land; Artifact
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Mycosynth Lattice)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Mycosynth Lattice
+Bot2.Battlefield.Island.Types = Land
+Bot1.Battlefield.Island.Types = Land; Artifact; Creature
+Bot1.Battlefield.Island.Subtypes = Island
+Bot1.Battlefield.Island.Power = 4
+Bot1.Battlefield.Island.Keywords = Flying
+Bot1.Battlefield.Firdoch Core.Types = Kindred; Artifact; Creature
+Bot1.Battlefield.Firdoch Core.Subtypes = (every creature type)
+Bot1.Battlefield.Firdoch Core.Power = 4

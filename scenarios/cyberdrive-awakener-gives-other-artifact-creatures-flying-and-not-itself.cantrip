@@ -1,0 +1,57 @@
+# "Other artifact creatures you control have flying": Gravity Sphere ("All creatures lose flying", CR 613.1f) is older than the
+# Awakener, so the Awakener's grant comes later in layer 6 (CR 613.7) and the others fly while the Awakener, not among "other",
+# does not. The Moxen its trigger animates are artifact creatures only by that effect, and fly with them (CR 613.1). Dryad
+# Arbor, a creature that is no artifact, gets nothing, and the Mountain and Gravity Sphere are not animated: no artifacts.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Gravity Sphere
+Cyberdrive Awakener
+Memnite
+Dryad Arbor
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gravity Sphere.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cyberdrive Awakener.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Cyberdrive Awakener.Keywords = (absent)
+Bot1.Battlefield.Memnite.Keywords = Flying
+Bot1.Battlefield.Mox Ruby.Types = Artifact; Creature
+Bot1.Battlefield.Mox Ruby.Keywords = Flying
+Bot1.Battlefield.Mox Sapphire.Keywords = Flying
+Bot1.Battlefield.Dryad Arbor.Keywords = (absent)
+Bot1.Battlefield.Dryad Arbor.Power = 1
+Bot1.Battlefield.Mountain.Types = Land
+Bot1.Battlefield.Gravity Sphere.Types = Enchantment
