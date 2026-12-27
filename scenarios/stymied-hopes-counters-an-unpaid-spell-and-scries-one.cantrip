@@ -1,0 +1,36 @@
+# Stymied Hopes ({1}{U}, "Counter target spell unless its controller pays {1}. Scry 1."): Bot2 casts Ornithopter on turn 2 with no mana
+# to pay {1}, so it is countered. Bot1 pays {1}{U} with Island and Mox Sapphire, and the scry 1 bottoms the Island on top.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Stymied Hopes
+Mountain
+Lightning Bolt
+Island
+Mountain
+Island
+Island x12
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stymied Hopes.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard = Stymied Hopes
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Hand = Mountain; Lightning Bolt; Island; Mountain
