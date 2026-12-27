@@ -1,0 +1,53 @@
+# Nathan Drake, Treasure Hunter: Frozen Shade, which Bot1 controls through Claim the Firstborn but doesn't own, has its
+# {B} ability paid with {U}. Bot1's own Looming Shade can't be pumped with that {U}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Nathan Drake, Treasure Hunter
+Black Lotus
+Looming Shade
+Claim the Firstborn
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Frozen Shade
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nathan Drake, Treasure Hunter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Looming Shade.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Frozen Shade.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Claim the Firstborn.Cast(Frozen Shade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Looming Shade.Activate(Mana: short)
+Bot1.Battlefield.Frozen Shade.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Mana =
+Bot1.Battlefield.Frozen Shade.Power = 1
+Bot1.Battlefield.Frozen Shade.Toughness = 2
+Bot1.Battlefield.Looming Shade.Power = 1
