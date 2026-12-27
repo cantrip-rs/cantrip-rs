@@ -1,0 +1,73 @@
+# Coin of Mastery: "Each creature you control enters with an additional +1/+1 counter on it for each mana from an artifact source spent to cast it."
+# Bot1's Grizzly Bears paid by Gleemox and a Forest have one, those paid by Gleemox and the Coin's own Treasure two; Memnite, for nothing, none. Bot2's
+# Bears, paid by artifacts, have none.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Coin of Mastery
+Grizzly Bears
+Forest
+Grizzly Bears
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Coin of Mastery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Coin of Mastery.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield = Coin of Mastery; Gleemox; Memnite; Forest; Grizzly Bears; Treasure Token
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Treasure Token.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Grizzly Bears#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

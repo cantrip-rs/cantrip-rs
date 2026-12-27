@@ -1,0 +1,61 @@
+# Coin of Mastery: Hill Giant ({3}{R}) paid by Sol Ring ({C}{C}) and two Mountains enters with two +1/+1 counters, one for each mana and not for each
+# artifact, and none for the Mountains. On turn 5 Raging Goblin is paid with one of three red mana:
+# Gleemox's, chosen over the Mountains', is worth a counter. Expedition Map, no creature, paid with Gleemox on turn 3, has none.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Coin of Mastery
+Hill Giant
+Mountain
+Sol Ring
+Mountain
+Expedition Map
+Raging Goblin
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Coin of Mastery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Expedition Map.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast(Spend: R ArtifactSource)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Expedition Map.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Raging Goblin.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Hill Giant.Power = 5
