@@ -1,0 +1,8 @@
+{
+  "name": "Black Market Tycoon",
+  "manaCost": "{R}{G}",
+  "type": "Creature — Cat Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "At the beginning of your upkeep, this creature deals 2 damage to you for each Treasure you control.\n{T}: Create a Treasure token."
+}

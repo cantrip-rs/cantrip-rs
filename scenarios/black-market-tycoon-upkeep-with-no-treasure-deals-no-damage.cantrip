@@ -1,0 +1,27 @@
+# Black Market Tycoon with no Treasure in play: its upkeep trigger counts zero Treasures and deals no damage. Turn 1 it is cast
+# with two Black Lotuses; it never taps, so at turn 5's upkeep Bot1 stays on 20.
+
+[Bot1 Deck]
+Black Lotus x2
+Black Market Tycoon
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Market Tycoon.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Treasure Token = (absent)
