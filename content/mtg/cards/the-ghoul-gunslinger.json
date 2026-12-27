@@ -1,0 +1,11 @@
+{
+  "name": "The Ghoul, Gunslinger",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Creature — Zombie Mutant Rogue",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "First strike\nWhenever The Ghoul or another nontoken Zombie or Mutant you control dies, target player gets two rad counters. If that player is you, create a Treasure token.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

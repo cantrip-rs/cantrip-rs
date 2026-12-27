@@ -1,0 +1,84 @@
+# The Ghoul, Gunslinger {1}{B}{B} 2/3 first strike: Doomed Dissenter, a Human, dies for nothing, and so does its Zombie
+# token. Diregraf Ghoul, a nontoken Zombie, dies: Bot1 targets itself, gets two rad counters and, being that player, a
+# Treasure. Cloudfin Raptor, a Mutant, dies: Bot1 targets Bot2, who gets two, and nobody a Treasure. {R}{W}{B} doesn't
+# cast The Ghoul.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Jet
+The Ghoul, Gunslinger
+Viscera Seer
+Diregraf Ghoul
+Doomed Dissenter
+Mox Jet
+Mox Sapphire
+Cloudfin Raptor
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Jet#1.Cast
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.The Ghoul, Gunslinger.Cast(Mana: short)
+Bot1.Hand.Mox Jet#1.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.The Ghoul, Gunslinger.Cast(Spend: R)
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doomed Dissenter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Doomed Dissenter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Zombie Token)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Diregraf Ghoul)
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Cloudfin Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Cloudfin Raptor)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Rad = 2
+Bot2.Rad = 2
+Bot1.Battlefield.The Ghoul, Gunslinger.Keywords = FirstStrike
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
