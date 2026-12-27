@@ -1,0 +1,31 @@
+# "Among legendary creature cards in your graveyard": Trelasarra gives green and white, Rograkh red. Llanowar Elves would be green too, so black
+# and blue show the limits: Drudge Skeletons (black) isn't legendary, Liliana (black) is legendary and no creature, and the blue legendary
+# creature card, Thrasios, is in Bot2's graveyard. Every card was discarded to the hand size of turn 1.
+[Variant]
+Bot1: hand 5; maximum 1
+Bot2: hand 1; maximum 0
+
+[Bot1 Deck]
+The Grey Havens
+Trelasarra, Moon Dancer
+Rograkh, Son of Rohgahh
+Drudge Skeletons
+Liliana of the Veil
+Island x15
+
+[Bot2 Deck]
+Thrasios, Triton Hero
+Island x19
+
+[Actions]
+Bot1.Discard(Trelasarra, Moon Dancer; Rograkh, Son of Rohgahh; Drudge Skeletons; Liliana of the Veil)
+[T3 Bot1.Main1]
+Bot1.Hand.The Grey Havens.Play
+Bot1.Arrange(Island | )
+! Bot1.Battlefield.The Grey Havens.Activate(Ability: among legendary creature; Color: Black)
+! Bot1.Battlefield.The Grey Havens.Activate(Ability: among legendary creature; Color: Blue)
+Bot1.Battlefield.The Grey Havens.Activate(Ability: among legendary creature; Color: Green)
+
+[Expect]
+Bot1.Mana = {G}
+Bot1.Graveyard.Count = 4
