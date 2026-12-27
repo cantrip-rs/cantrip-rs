@@ -32,6 +32,21 @@ pub fn that_creature_fights_first_target(g: &mut dyn Game, item: &StackItem) -> 
     Ok(())
 }
 
+const THAT_MAY_FIGHT: Question = Question::new("Fight", "have that creature fight the target?", "", "Fight", "Don't fight");
+
+/// "[When something happens to a creature,] you may have it fight target creature [you don't control]" (CR 701.14a-b, 608.2b,
+/// 608.2d): "it" is the creature the trigger is about (`StackItem::subject`). The controller of the ability is asked as it
+/// resolves, and only while that creature is still a creature on the battlefield: with it gone, or no longer a creature,
+/// neither would fight, so there is nothing to choose. An illegal target stops the ability resolving. Temur War Shaman and
+/// Frontier Siege print it.
+pub fn may_have_that_creature_fight_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(it) = item.subject else { return Ok(()) };
+    if g.is_on_battlefield(it) && g.chars(it).is(CardType::Creature) && crate::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&THAT_MAY_FIGHT))? {
+        that_creature_fights_first_target(g, item)?;
+    }
+    Ok(())
+}
+
 /// "[This creature] fights up to one [other] target creature" (CR 701.14a-b, 608.2b) as a whole effect: the ability's first target,
 /// if one was chosen and is still legal as it resolves, fights the source; the fight does nothing unless both are still creatures
 /// on the battlefield (a source that left and came back is a new object, CR 400.7). Mind Meanderer, Wolverine, Fierce Fighter,
