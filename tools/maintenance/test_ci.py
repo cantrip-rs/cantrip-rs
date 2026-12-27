@@ -13,6 +13,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -330,6 +331,40 @@ class CiTest(unittest.TestCase):
             f.write('{"pid": -1, "since": "now"}')
         with self.assertRaises(ci.Refused):
             self.ci.run(once=True)
+
+
+class MemoryTest(unittest.TestCase):
+    """A build with no memory left goes on with fewer jobs; a test with none left has failed."""
+
+    def cargo(self, *runs):
+        suite, asked, runs = ci.CargoSuite(), [], list(runs)
+        suite.memory_wait = 0
+
+        def fake(args, cwd, path, env=None, timeout=None):
+            asked.append(env.get("CARGO_BUILD_JOBS"))
+            return runs.pop(0)
+
+        with mock.patch.object(ci, "run_to_file", fake), mock.patch.dict(os.environ), mock.patch("builtins.print"):
+            os.environ.pop("CARGO_BUILD_JOBS", None)
+            try:
+                return suite.cargo(["test"], ".", "out.txt", 1), asked
+            except ci.InfraError:
+                return "machine", asked
+
+    BUILD = (101, "error: failed to mmap file: The paging file is too small (os error 1455)")
+
+    def test_a_build_goes_on_with_fewer_jobs(self):
+        self.assertEqual(((0, "ok"), [None, "4"]), self.cargo(self.BUILD, (0, "ok")))
+
+    def test_a_build_that_never_has_memory_is_the_machines(self):
+        self.assertEqual(("machine", [None, "4", "2"]), self.cargo(self.BUILD, self.BUILD, self.BUILD))
+
+    def test_a_test_that_ran_out_of_memory_has_failed(self):
+        ran = (101, "     Running unittests src\\lib.rs\nmemory allocation of 99 bytes failed")
+        self.assertEqual((ran, [None]), self.cargo(ran))
+
+    def test_another_build_error_is_the_changes(self):
+        self.assertEqual(((101, "error[E0308]"), [None]), self.cargo((101, "error[E0308]")))
 
 
 class ParseTest(unittest.TestCase):

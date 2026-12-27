@@ -93,6 +93,11 @@ class Refused(Exception):
     """A command the loop says no to; the message says why."""
 
 
+# What rustc, the linker and Windows say of a build when memory (or the paging file) ran out.
+OUT_OF_MEMORY = re.compile(r"os error 1455|paging file is too small|memory allocation of \d+ bytes failed|"
+                           r"LLVM ERROR: out of memory|LNK1102")
+
+
 class InfraError(Exception):
     """A run that could not say anything about the changes: it ends the attempt, and nobody is ejected."""
 
@@ -183,9 +188,26 @@ class CargoSuite:
     def __init__(self, full_timeout=4 * 3600, retest_timeout=3600, room_gb=ROOM_GB):
         self.full_timeout, self.retest_timeout, self.room_gb = full_timeout, retest_timeout, room_gb
 
+    memory_wait = 60  # seconds for other builds to end
+
     @staticmethod
     def env():
         return dict(os.environ, CANTRIP_VERIFY="1", MSBUILDDISABLENODEREUSE="1")
+
+    def cargo(self, args, tree, path, timeout):
+        """One cargo command, as `run_to_file`. A build the machine had no memory for says nothing about a change: it
+        goes on with fewer jobs, and is an error of the machine's when two are still too many."""
+        env = self.env()
+        for jobs in ("4", "2", None):
+            code, text = run_to_file(["cargo", *args], tree, path, env, timeout)
+            # Once cargo runs the tests the build is over, and memory a test ran out of is that test's failure.
+            if not code or not OUT_OF_MEMORY.search(text) or re.search(r"(?m)^ +(Running|Doc-tests) ", text):
+                return code, text
+            if jobs:
+                print(f"cargo {args[0]} ran out of memory; again with {jobs} jobs", flush=True)
+                time.sleep(self.memory_wait)
+                env = dict(env, CARGO_BUILD_JOBS=jobs)
+        raise InfraError(f"cargo {args[0]} ran out of memory with two jobs too: {path}")
 
     def room(self, tree):
         target = os.path.realpath(os.path.join(tree, "target"))
@@ -198,13 +220,13 @@ class CargoSuite:
         result = Result()
         if engine:
             stage("type-check")
-            code, text = run_to_file(["cargo", "check", "--profile", "checked", "--workspace", "--tests"], tree,
-                                     os.path.join(outdir, "check.txt"), self.env(), self.full_timeout)
+            code, text = self.cargo(["check", "--profile", "checked", "--workspace", "--tests"], tree,
+                                 os.path.join(outdir, "check.txt"), self.full_timeout)
             if code != 0:
                 return Result({"check": tail(compile_errors(text))}, complete=False)
             stage("engine tests (build and run)")
-            code, text = run_to_file(["cargo", "test", "--profile", "checked", "--workspace", "--no-fail-fast"], tree,
-                                     os.path.join(outdir, "test.txt"), self.env(), self.full_timeout)
+            code, text = self.cargo(["test", "--profile", "checked", "--workspace", "--no-fail-fast"], tree,
+                                 os.path.join(outdir, "test.txt"), self.full_timeout)
             failures, built = parse_cargo_test(text, targets_of(tree), timed_out=code is None)
             if not built:
                 return Result({"build": tail(compile_errors(text))}, complete=False)
@@ -232,8 +254,8 @@ class CargoSuite:
 
     def dotnet_build(self, tree, outdir):
         # The .NET tests that play a table start the native host the cards profile built last (test.cmd does the same).
-        code, host = run_to_file(["cargo", "build", "--profile", "cards", "-p", "cantrip-host"], tree,
-                                 os.path.join(outdir, "host-build.txt"), self.env(), self.full_timeout)
+        code, host = self.cargo(["build", "--profile", "cards", "-p", "cantrip-host"], tree,
+                                 os.path.join(outdir, "host-build.txt"), self.full_timeout)
         if code != 0:
             return False, compile_errors(host)
         code, text = run_to_file(["dotnet", "build", os.path.join("dotnet", "Cantrip.sln"), "-v", "q", "--nologo"],
@@ -250,13 +272,13 @@ class CargoSuite:
             return os.path.join(outdir, f"{n:03d}-{re.sub(r'[^A-Za-z0-9_.=-]+', '_', label)[:60]}.txt")
 
         if "check" in keys:
-            code, text = run_to_file(["cargo", "check", "--profile", "checked", "--workspace", "--tests"], tree,
-                                     file("check"), self.env(), self.retest_timeout)
+            code, text = self.cargo(["check", "--profile", "checked", "--workspace", "--tests"], tree,
+                                 file("check"), self.retest_timeout)
             if code != 0:
                 failing["check"] = tail(compile_errors(text))
         if "build" in keys:
-            code, text = run_to_file(["cargo", "test", "--profile", "checked", "--workspace", "--no-run"], tree,
-                                     file("build"), self.env(), self.retest_timeout)
+            code, text = self.cargo(["test", "--profile", "checked", "--workspace", "--no-run"], tree,
+                                 file("build"), self.retest_timeout)
             if code != 0:
                 failing["build"] = tail(compile_errors(text))
         groups = {}
@@ -270,9 +292,9 @@ class CargoSuite:
             else:
                 select = ["-p", package, *({"lib": ["--lib"], "doc": ["--doc"]}.get(target)
                                            or [f"--{target.split('=')[0]}", target.split("=", 1)[1]])]
-            code, text = run_to_file(["cargo", "test", "--profile", "checked", *select,
-                                      "--no-fail-fast", "--", "--exact", *names], tree,
-                                     file(f"{package}-{target}"), self.env(), self.retest_timeout)
+            code, text = self.cargo(["test", "--profile", "checked", *select,
+                                  "--no-fail-fast", "--", "--exact", *names], tree,
+                                 file(f"{package}-{target}"), self.retest_timeout)
             found = {}
             for key, out in parse_cargo_test(text, None, timed_out=code is None)[0].items():
                 found[key.split(":", 3)[3]] = out
