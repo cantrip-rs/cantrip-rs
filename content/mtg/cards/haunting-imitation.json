@@ -1,0 +1,6 @@
+{
+  "name": "Haunting Imitation",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Each player reveals the top card of their library. For each creature card revealed this way, create a token that's a copy of that card, except it's 1/1, it's a Spirit in addition to its other types, and it has flying. If no creature cards were revealed this way, return Haunting Imitation to its owner's hand."
+}

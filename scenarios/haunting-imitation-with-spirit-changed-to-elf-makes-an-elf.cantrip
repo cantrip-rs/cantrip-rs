@@ -1,0 +1,29 @@
+# Artificial Evolution changes Haunting Imitation's text, Spirit to Elf, on the stack (CR 612.2): the token is an Elf besides a Giant.
+
+[Variant]
+Bot1: hand 4; maximum 9
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Haunting Imitation
+Artificial Evolution
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Haunting Imitation.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Haunting Imitation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Elf)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Subtypes = Elf; Giant
