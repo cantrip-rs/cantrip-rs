@@ -1,0 +1,43 @@
+# Charging Slateback (Morph {4}{R}, CR 702.37a): Black Lotus pays {3} face down on turn 1. On turn 3, with Mountain alone (one red) the
+# five-mana turn-up is refused (CR 702.37e); with the second Mountain and a second Black Lotus it is paid, and the Slateback is a 4/3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Charging Slateback
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Charging Slateback.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Charging Slateback.Power = 4
+Bot1.Battlefield.Charging Slateback.Toughness = 3
