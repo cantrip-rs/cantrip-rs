@@ -1,0 +1,47 @@
+# Bottle-Cap Blast ({4}{R}, improvise): Mox Ruby makes the {R} and four other Moxen are tapped for {4}. Bot1's own Memnite, a legal target,
+# has toughness 1: the 5 damage is 4 more than lethal, so four tapped Treasures are made.
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Memnite
+Bottle-Cap Blast
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bottle-Cap Blast.Cast(Memnite; Convoke: Mox Pearl, Mox Jet, Mox Sapphire, Mox Emerald)
+Bot1.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Bottle-Cap Blast
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Jet; Mox Sapphire; Mox Emerald; Treasure Token; Treasure Token; Treasure Token; Treasure Token
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#4.Tapped = true

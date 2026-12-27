@@ -1,0 +1,7 @@
+{
+  "name": "Bottle-Cap Blast",
+  "manaCost": "{4}{R}",
+  "type": "Instant",
+  "oracleText": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nBottle-Cap Blast deals 5 damage to any target. If excess damage was dealt to a permanent this way, create that many tapped Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "improvise": true
+}
