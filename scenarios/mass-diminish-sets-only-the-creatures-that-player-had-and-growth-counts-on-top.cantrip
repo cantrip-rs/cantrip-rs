@@ -1,0 +1,59 @@
+# Mass Diminish on Bot2 (CR 613.4b): Bot2's Phyrexian Walker (0/3) is 1/1 and Bot1's own Walker is not changed. It lasts through
+# Bot2's turn 4. A Walker Bot2 casts then stays 0/3, since the set of creatures is fixed as the spell resolves (CR 611.2c), and
+# Giant Growth adds to the 1/1, making it 4/4. On Bot1's turn 5 the first Walker is 0/3 again.
+
+[Bot1 Deck]
+Island
+Phyrexian Walker
+Mass Diminish
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Phyrexian Walker
+Phyrexian Walker
+Giant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Mass Diminish.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Battlefield.Phyrexian Walker.Power = 1
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+? Bot1.Battlefield.Phyrexian Walker.Toughness = 3
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Phyrexian Walker#2.Power = 0
+? Bot2.Battlefield.Phyrexian Walker#2.Toughness = 3
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Phyrexian Walker#1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Phyrexian Walker#1.Power = 4
+? Bot2.Battlefield.Phyrexian Walker#1.Toughness = 4
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Phyrexian Walker#1.Power = 0
+Bot2.Battlefield.Phyrexian Walker#1.Toughness = 3
