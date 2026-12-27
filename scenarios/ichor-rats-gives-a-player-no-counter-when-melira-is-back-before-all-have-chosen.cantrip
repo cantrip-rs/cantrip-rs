@@ -1,0 +1,72 @@
+# "Each player gets a poison counter" is one event: every player chooses how their counter is replaced, in APNAP order, then all
+# the counters are put at the same time (CR 101.4). Vorinclex, Monstrous Raider on Bot1's and Bot2's side: Bot1's doubles, Bot2's
+# halves, rounded down. Bot1's Melira, Sylvok Outcast ("You can't get poison counters") has lost her abilities to Bot3's Kenrith's
+# Transformation. Bot1 chooses doubling first, which leaves one counter; as Bot2 is asked, Bot3 concedes, and the Aura leaves with
+# them (CR 800.4a). As the counters are put, Bot1 can't get one (CR 101.2).
+
+[Bot1 Deck]
+Black Lotus x4
+Vorinclex, Monstrous Raider
+Melira, Sylvok Outcast
+Ichor Rats
+Island x13
+
+[Bot2 Deck]
+Black Lotus x2
+Vorinclex, Monstrous Raider
+Island x17
+
+[Bot3 Deck]
+Black Lotus
+Kenrith's Transformation
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Melira, Sylvok Outcast.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Vorinclex, Monstrous Raider.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Kenrith's Transformation.Cast(Bot1.Battlefield.Melira, Sylvok Outcast)
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ichor Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Replace(twice)
+Bot3.Concede
+Bot2.Replace(twice)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Poison = 0
+Bot2.Poison = 1
+Bot3.Status = Lost

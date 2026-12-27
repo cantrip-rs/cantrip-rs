@@ -2,11 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
 
-/// "When this creature enters, each player gets a poison counter" (CR 122.1f): every player still in the game (CR 800.4a).
+/// "When this creature enters, each player gets a poison counter" (CR 122.1f): every player still in the game (CR 800.4a), all at
+/// the same time (CR 101.4).
 fn each_player_gets_a_poison_counter(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    for player in g.state().apnap() {
-        g.give_poison(player, 1);
-    }
+    let gifts: Vec<(PlayerId, u32)> = g.state().apnap().map(|player| (player, 1)).collect();
+    g.give_poison_together(&gifts);
     Ok(())
 }
 

@@ -8810,12 +8810,6 @@ fn face_down_to_reveal(cx: &Cx, which: impl Fn(&Obj) -> bool) -> Vec<(PlayerId, 
         .collect()
 }
 
-/// A player gets poison counters (CR 122.1f), put on them by `by` (CR 122.6a); ten lose the game as a state-based action
-/// (CR 704.5c).
-pub fn give_poison(cx: &mut Cx, player: PlayerId, amount: u32, by: PlayerId) {
-    counters::put_on_player(cx, player, counters::PlayerCounts { poison: amount, ..Default::default() }, by);
-}
-
 /// The way `player` loses the game to the next state-based action check (CR 704.5a-c, 704.6c), if they do: 0 or less life,
 /// a draw attempted from an empty library since the last check, ten or more poison counters, 21 or more combat damage from
 /// one commander, in that order, leaving out each that a static ability says they don't lose for (CR 104.3: Platinum

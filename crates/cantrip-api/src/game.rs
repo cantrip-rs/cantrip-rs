@@ -2198,7 +2198,13 @@ pub trait Game: Query {
     /// "can't lose the game" or whose opponents "can't win the game" (Platinum Angel) does not stop it: nobody wins or loses.
     fn draw_game(&mut self);
     /// `player` gets poison counters (CR 122.1f); ten lose the game (CR 704.5c).
-    fn give_poison(&mut self, player: PlayerId, amount: u32);
+    fn give_poison(&mut self, player: PlayerId, amount: u32) {
+        self.give_poison_together(&[(player, amount)]);
+    }
+    /// Several players get poison counters at once (CR 122.1f, 101.4): "each opponent gets a poison counter", as
+    /// `give_rad_together`. Every player has chosen how theirs are replaced before any counter is put, and a player who can't
+    /// get poison counters by then gets none (CR 101.2), whoever had already chosen.
+    fn give_poison_together(&mut self, gifts: &[(PlayerId, u32)]);
     /// `player` gets experience counters (CR 122.1).
     fn give_experience(&mut self, player: PlayerId, amount: u32);
     /// `player` gets contract counters (CR 122.1): nothing of the rules' own reads them.

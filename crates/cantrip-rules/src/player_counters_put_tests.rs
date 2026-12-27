@@ -65,6 +65,19 @@ static PLAYER_WATCHER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "Whenever one or more players get one or more counters": once for a whole batch (CR 603.2c).
+static PLAYERS_WATCHER: CardDef = CardDef {
+    name: "Player Counters Players Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(
+        when_asked(EventMask::PLAYER_COUNTERS, a_player_gets_counters),
+        nothing,
+        "Whenever one or more players get one or more counters, do nothing.",
+    )
+    .once_per_batch()],
+    ..CardDef::BLANK
+};
+
 static BEAR: CardDef = CardDef {
     name: "Player Counters Bear",
     types: TypeSet::of(&[CardType::Creature]),
@@ -141,7 +154,7 @@ static NO_COUNTERS: CardDef = CardDef {
 
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
-        &ENERGY_WATCHER, &POISON_WATCHER, &PLAYER_WATCHER, &BEAR, &BLIGHTER, &ONE_ENERGY, &DOUBLER, &NO_POISON, &NO_COUNTERS,
+        &ENERGY_WATCHER, &POISON_WATCHER, &PLAYER_WATCHER, &PLAYERS_WATCHER, &BEAR, &BLIGHTER, &ONE_ENERGY, &DOUBLER, &NO_POISON, &NO_COUNTERS,
     ])));
     let mut g = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -162,6 +175,11 @@ fn put(g: &mut Game, def: &'static CardDef, controller: PlayerId) -> ObjectId {
 
 fn cx(g: &mut Game) -> Cx<'_> {
     Cx { g, frame: 0, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
+}
+
+/// An effect of `by`'s gives `player` poison counters (`Game::give_poison`).
+fn give_poison(g: &mut Game, player: PlayerId, amount: u32, by: PlayerId) {
+    cantrip_api::Game::give_poison(&mut Cx { doer: Some(by), ..cx(g) }, player, amount);
 }
 
 /// The counters put on players, in order: on whom, of which kind, how many, the total then, by whom.
@@ -234,18 +252,18 @@ fn getting_energy_triggers_once_per_placement_and_never_for_paying_or_an_opponen
 fn poison_and_experience_are_recorded_and_none_records_nothing() {
     let mut g = game();
     let watcher = put(&mut g, &POISON_WATCHER, THEM);
-    ops::give_poison(&mut cx(&mut g), THEM, 2, YOU);
+    give_poison(&mut g, THEM, 2, YOU);
     counters::put_on_player(&mut cx(&mut g), YOU, counters::PlayerCounts { experience: 1, ..Default::default() }, YOU);
     assert_eq!(announced(&g), vec![(THEM, PlayerCounter::Poison, 2, 2, YOU), (YOU, PlayerCounter::Experience, 1, 1, YOU)]);
     assert_eq!(waiting(&g, watcher), vec![(Target::None, [2, 0])]);
     clear_triggers(&mut g);
 
     let records = g.log.len();
-    ops::give_poison(&mut cx(&mut g), THEM, 0, YOU);
+    give_poison(&mut g, THEM, 0, YOU);
     ops::change_energy(&mut cx(&mut g), YOU, 0, YOU);
     counters::put_on_player(&mut cx(&mut g), YOU, counters::PlayerCounts::default(), YOU);
     put(&mut g, &NO_POISON, THEM);
-    ops::give_poison(&mut cx(&mut g), THEM, 3, YOU);
+    give_poison(&mut g, THEM, 3, YOU);
     assert_eq!(g.state.player(THEM).poison(), 2);
     assert_eq!(g.log.len(), records, "no counters put, nothing recorded");
     assert!(waiting(&g, watcher).is_empty());
@@ -281,7 +299,7 @@ fn a_replacement_changes_what_is_recorded() {
 
     let mut g = game();
     put(&mut g, &DOUBLER, YOU);
-    ops::give_poison(&mut cx(&mut g), THEM, 2, YOU);
+    give_poison(&mut g, THEM, 2, YOU);
     assert_eq!(announced(&g), vec![(THEM, PlayerCounter::Poison, 4, 4, YOU)]);
 }
 
@@ -292,7 +310,7 @@ fn a_replacement_changes_what_is_recorded() {
 fn a_players_counters_count_past_255() {
     let mut g = game();
     put(&mut g, &DOUBLER, YOU);
-    ops::give_poison(&mut cx(&mut g), THEM, 200, YOU);
+    give_poison(&mut g, THEM, 200, YOU);
     ops::change_energy(&mut cx(&mut g), YOU, 150, YOU);
     counters::put_on_player(&mut cx(&mut g), YOU, counters::PlayerCounts { experience: 70_000, ..Default::default() }, YOU);
     assert_eq!((g.state.player(THEM).poison(), g.state.player(YOU).energy(), g.state.player(YOU).experience()), (400, 300, 140_000));
@@ -324,7 +342,7 @@ fn proliferating_players_records_each_kind_in_one_batch() {
     let bear = put(&mut g, &BEAR, YOU);
     counters::put(&mut cx(&mut g), bear, CounterKind::PlusOne, 1, YOU, counters::How::Effect);
     counters::put_on_player(&mut cx(&mut g), YOU, counters::PlayerCounts { energy: 2, experience: 1, ..Default::default() }, YOU);
-    ops::give_poison(&mut cx(&mut g), THEM, 1, YOU);
+    give_poison(&mut g, THEM, 1, YOU);
     clear_triggers(&mut g);
 
     let before = g.log.len();
@@ -388,6 +406,27 @@ fn rad_counters_are_given_together_replaced_proliferated_and_removed() {
     put(&mut g, &NO_COUNTERS, THEM);
     cantrip_api::Game::give_rad_together(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, &[(YOU, 1), (THEM, 1)]);
     assert_eq!((g.state.player(YOU).rad(), g.state.player(THEM).rad()), (1, 0), "Solemnity's ban holds for rad counters");
+}
+
+/// "Each opponent gets a poison counter" puts them on every player at the same time (CR 122.1f, 101.4): one batch, which
+/// "whenever one or more players get one or more counters" sees once (CR 603.2c), where two gifts are two; each player's are
+/// replaced (CR 614.1a), and a player who can't get poison counters gets none while the others do (CR 101.2).
+#[test]
+fn poison_counters_are_given_to_several_players_together() {
+    let mut g = game();
+    let watcher = put(&mut g, &PLAYERS_WATCHER, YOU);
+    cantrip_api::Game::give_poison_together(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, &[(YOU, 1), (THEM, 2)]);
+    assert_eq!(announced(&g), vec![(YOU, PlayerCounter::Poison, 1, 1, YOU), (THEM, PlayerCounter::Poison, 2, 2, YOU)]);
+    assert_eq!(waiting(&g, watcher).len(), 1, "one event for both players");
+    clear_triggers(&mut g);
+    give_poison(&mut g, YOU, 1, YOU);
+    give_poison(&mut g, THEM, 1, YOU);
+    assert_eq!(waiting(&g, watcher).len(), 2, "one after the other");
+
+    put(&mut g, &DOUBLER, YOU);
+    put(&mut g, &NO_POISON, THEM);
+    cantrip_api::Game::give_poison_together(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, &[(YOU, 1), (THEM, 1)]);
+    assert_eq!((g.state.player(YOU).poison(), g.state.player(THEM).poison()), (4, 3), "two for you, none for them");
 }
 
 /// Contract counters go the way the other kinds do (CR 122.1): given with who gave them, doubled by a replacement of counters

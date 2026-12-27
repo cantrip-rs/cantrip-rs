@@ -4941,9 +4941,10 @@ impl cantrip_api::Game for Cx<'_> {
         counters::remove_from_player(self, player, kind, amount)
     }
 
-    fn give_poison(&mut self, player: PlayerId, amount: u32) {
+    fn give_poison_together(&mut self, gifts: &[(PlayerId, u32)]) {
+        // As rad counters.
         let by = self.doer();
-        ops::give_poison(self, player, amount, by);
+        counters::put_on_players(self, gifts.iter().map(|&(player, poison)| (player, counters::PlayerCounts { poison, ..Default::default() })), by);
     }
 
     fn become_copy(&mut self, source: ObjectId, permanent: ObjectId, values: Copiable, duration: Duration) {
