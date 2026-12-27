@@ -1,0 +1,40 @@
+# Price of Loyalty: with three Mountains and no Treasure, no mana from a Treasure was spent (CR 601.2h), so the "+2/+0" sentence does
+# nothing. Bot1 takes Bot2's Llanowar Elves on turn 5, which stays a 1/1 with haste, attacks, and hits Bot2 for 1. Control ends at cleanup.
+
+[Bot1 Deck]
+Mountain x3
+Price of Loyalty
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x26
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast()
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Price of Loyalty.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T5 Bot1.CombatDamage]
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Price of Loyalty
+Bot1.Battlefield = Mountain; Mountain; Mountain
+Bot2.Battlefield = Llanowar Elves; Forest
+Bot2.Life = 19
+Bot1.Life = 20
