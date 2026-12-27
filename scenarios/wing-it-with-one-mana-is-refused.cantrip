@@ -1,0 +1,32 @@
+# Wing It costs {1}{W}. On turn 3 only the Plains is tapped for mana (the Mountain is not played yet), so one mana is short: the cast is
+# refused, the spell stays in hand and the Ornithopter is unchanged.
+[Bot1 Deck]
+Plains
+Mountain
+Wing It
+Forest
+Forest
+Island
+Island
+Forest
+Island
+Island x11
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Wing It.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot1.Hand.Count = 7
