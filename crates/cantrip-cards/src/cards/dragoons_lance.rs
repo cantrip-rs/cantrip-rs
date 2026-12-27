@@ -14,7 +14,7 @@ pub static CARD: CardDef = CardDef {
     ],
     statics: &[
         static_ability(Layer::Type, attached_object, also_a::<{ lands::sub(Subtype::Knight) }>, "Equipped creature is a Knight in addition to its other types."),
-        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 0>, "Equipped creature gets +1/+0."),
+        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 0>, "Equipped creature gets +1/+0.").continues(),
         static_ability(Layer::Ability, attached_object_during_your_turn, have_flying, "During your turn, equipped creature has flying."),
     ],
     ..oracle::DRAGOONS_LANCE

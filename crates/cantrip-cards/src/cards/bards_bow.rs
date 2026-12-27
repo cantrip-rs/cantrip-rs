@@ -9,8 +9,8 @@ pub static CARD: CardDef = CardDef {
     abilities: &[JOB_SELECT, equip(mana("{6}"), "Perseus's Bow \u{2014} Equip {6}")],
     statics: &[
         static_ability(Layer::Type, attached_object, cantrip_mechanics::statics::also_a::<{ cantrip_mechanics::lands::sub(Subtype::Bard) }>, "Equipped creature is a Bard in addition to its other types."),
-        static_ability(Layer::PtModify, attached_object, plus_pt::<2, 2>, "Equipped creature gets +2/+2."),
-        static_ability(Layer::Ability, attached_object, have_reach, "Equipped creature has reach."),
+        static_ability(Layer::Ability, attached_object, have_reach, "Equipped creature has reach.").continues(),
+        static_ability(Layer::PtModify, attached_object, plus_pt::<2, 2>, "Equipped creature gets +2/+2.").continues(),
     ],
     ..oracle::BARDS_BOW
 };

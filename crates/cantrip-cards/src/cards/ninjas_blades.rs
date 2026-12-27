@@ -27,7 +27,6 @@ pub static CARD: CardDef = CardDef {
     abilities: &[JOB_SELECT, equip(mana("{2}"), "Mutsunokami \u{2014} Equip {2}")],
     delayed: &[triggered(triggers::DEALS_COMBAT_DAMAGE_TO_PLAYER_SUBJECT, loot_and_drain, TEXT)],
     statics: &[
-        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 1>, "Equipped creature gets +1/+1."),
         static_ability(Layer::Type, attached_object, also_a::<{ lands::sub(Subtype::Ninja) }>, "Equipped creature is a Ninja in addition to its other types."),
         static_ability(
             Layer::Ability,
@@ -36,6 +35,7 @@ pub static CARD: CardDef = CardDef {
             "Equipped creature has \"Whenever this creature deals combat damage to a player, draw a card, then discard a card. That player loses life equal to the discarded card's mana value.\"",
         )
         .continues(),
+        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 1>, "Equipped creature gets +1/+1.").continues(),
     ],
     ..oracle::NINJAS_BLADES
 };

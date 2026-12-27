@@ -1,0 +1,49 @@
+# "Equipped creature gets +2/+2, has reach, and is a Bard in addition to its other types" is one effect in layers 4, 6 and 7c
+# (CR 613.6). Stop Cold takes the Equipment's abilities in layer 6, when the effect has made the Hero token a Bard: it goes on, and
+# the token is still a 3/3 with reach.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Bard's Bow
+Island
+Stop Cold
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bard's Bow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stop Cold.Cast(Bard's Bow)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Bard's Bow.Activate
+
+[Expect]
+Bot1.Battlefield.Stop Cold.AttachedTo = Bard's Bow
+Bot1.Battlefield.Hero Token.Subtypes = Bard; Hero
+Bot1.Battlefield.Hero Token.Power = 3
+Bot1.Battlefield.Hero Token.Toughness = 3
+Bot1.Battlefield.Hero Token.Keywords = Reach

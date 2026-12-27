@@ -35,7 +35,8 @@ pub static CARD: CardDef = CardDef {
             attached_object,
             grant_delayed_ability,
             "Equipped creature has \"Whenever this creature attacks, you may put a creature card from your hand onto the battlefield. If that card is an enchantment card, it enters tapped and attacking.\"",
-        ),
+        )
+        .continues(),
     ],
     ..oracle::SUMMONERS_GRIMOIRE
 };

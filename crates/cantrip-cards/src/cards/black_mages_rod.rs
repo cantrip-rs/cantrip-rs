@@ -17,9 +17,9 @@ pub static CARD: CardDef = CardDef {
     abilities: &[JOB_SELECT, equip(mana("{3}"), "Equip {3}")],
     delayed: &[triggered(NONCREATURE_SPELL_YOU_CAST, ping, "Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.")],
     statics: &[
-        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 0>, "Equipped creature gets +1/+0."),
         static_ability(Layer::Type, attached_object, cantrip_mechanics::statics::also_a::<{ cantrip_mechanics::lands::sub(Subtype::Wizard) }>, "Equipped creature is a Wizard in addition to its other types."),
         static_ability(Layer::Ability, attached_object, cantrip_mechanics::statics::grant_delayed_ability, "Equipped creature has \"Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.\"").continues(),
+        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 0>, "Equipped creature gets +1/+0.").continues(),
     ],
     ..oracle::BLACK_MAGES_ROD
 };

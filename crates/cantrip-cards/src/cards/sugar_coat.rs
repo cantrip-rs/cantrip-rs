@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, attach::attached_object, lands, statics::{artifact_of_subtype_alone, colorless, grant_delayed_ability}, targets};
+use cantrip_mechanics::{effects, attach::attached_object, lands, statics::{artifact_of_subtype_alone, colorless, loses_all_abilities_and_has_a_delayed_one}, targets};
 use cantrip_oracle as oracle;
 
 const ENCHANTED: &str = "Enchanted permanent is a colorless Food artifact with \"{2}, {T}, Sacrifice this artifact: You gain 3 life\" and loses all other card types and abilities.";
@@ -16,9 +16,7 @@ pub static CARD: CardDef = CardDef {
     statics: &[
         static_ability(Layer::Type, attached_object, artifact_of_subtype_alone::<{ lands::sub(Subtype::Food) }>, ENCHANTED),
         static_ability(Layer::Color, attached_object, colorless, ENCHANTED).continues(),
-        loses_all_abilities(attached_object, ENCHANTED).continues(),
-        // "... with '{2}, {T}, Sacrifice this artifact: You gain 3 life'" (CR 613.1f): given after it lost the rest, so it keeps this one.
-        static_ability(Layer::Ability, attached_object, grant_delayed_ability, ENCHANTED),
+        loses_all_abilities_and_has_a_delayed_one(attached_object, ENCHANTED).continues(),
     ],
     delayed: &[ability(cost("{2}, {T}").and(SACRIFICE_THIS), effects::gain_three_life, "{2}, {T}, Sacrifice this artifact: You gain 3 life")],
     ..oracle::SUGAR_COAT

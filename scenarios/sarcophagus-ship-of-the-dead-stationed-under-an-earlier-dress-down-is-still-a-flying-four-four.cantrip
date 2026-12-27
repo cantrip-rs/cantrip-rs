@@ -1,0 +1,62 @@
+# Dress Down is on the battlefield before Sarcophagus, Ship of the Dead. Its 10+ striation is one static ability (CR 722.2b) whose
+# effect begins in layer 4, so it goes on though Dress Down, earlier in layer 6, takes the ability (CR 613.6): the Spacecraft is a
+# 4/4 with flying. "Other creatures you control get +1/+0" is another ability: it helps station (8 + 1 and 0 + 1 counters)
+# while the Spacecraft is no creature, and is lost when it becomes one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Dress Down
+Phyrexian Soulgorger
+Sarcophagus, Ship of the Dead
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Phyrexian Soulgorger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sarcophagus, Ship of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sarcophagus, Ship of the Dead.Activate(Ability: Station)
+Bot1.Choose(Phyrexian Soulgorger)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sarcophagus, Ship of the Dead.Counters.Charge = 9
+Bot1.Battlefield.Sarcophagus, Ship of the Dead.Activate(Ability: Station)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dress Down.Types = Enchantment
+Bot1.Battlefield.Sarcophagus, Ship of the Dead.Counters.Charge = 10
+Bot1.Battlefield.Sarcophagus, Ship of the Dead.Types = Artifact; Creature
+Bot1.Battlefield.Sarcophagus, Ship of the Dead.Power = 4
+Bot1.Battlefield.Sarcophagus, Ship of the Dead.Toughness = 4
+Bot1.Battlefield.Sarcophagus, Ship of the Dead.Keywords = Flying
+Bot1.Battlefield.Phyrexian Soulgorger.Power = 8

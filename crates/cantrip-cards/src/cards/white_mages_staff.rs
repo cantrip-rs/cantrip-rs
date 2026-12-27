@@ -13,13 +13,14 @@ pub static CARD: CardDef = CardDef {
     delayed: &[effects::attacks_gain_life::<1>("Whenever this creature attacks, you gain 1 life.")],
     statics: &[
         static_ability(Layer::Type, attached_object, also_a::<{ lands::sub(Subtype::Cleric) }>, "Equipped creature is a Cleric in addition to its other types."),
-        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 1>, "Equipped creature gets +1/+1."),
         static_ability(
             Layer::Ability,
             attached_object,
             grant_delayed_ability,
             "Equipped creature has \"Whenever this creature attacks, you gain 1 life.\"",
-        ),
+        )
+        .continues(),
+        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 1>, "Equipped creature gets +1/+1.").continues(),
     ],
     ..oracle::WHITE_MAGES_STAFF
 };

@@ -1,0 +1,60 @@
+# "Enchanted creature is a Citizen with base power and toughness 1/1. It has defender and loses all other abilities.": two
+# sentences of one paragraph are one static ability (CR 113.2c) and one effect (CR 613.6, whose Act of Treason example is an effect
+# of three sentences). Mycosynth Lattice makes the Aura an artifact, and Stop Cold takes its abilities in layer 6: the effect
+# began in layer 4, so the Ornithopter is still a 1/1 with defender and without flying.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Ornithopter
+Spider-Man No More
+Mycosynth Lattice
+Stop Cold
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spider-Man No More.Cast(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stop Cold.Cast(Spider-Man No More)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Stop Cold.AttachedTo = Spider-Man No More
+Bot1.Battlefield.Ornithopter.Subtypes = Citizen
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 1
+Bot1.Battlefield.Ornithopter.Keywords = Defender

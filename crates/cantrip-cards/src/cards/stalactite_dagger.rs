@@ -14,7 +14,7 @@ pub static CARD: CardDef = CardDef {
     ],
     statics: &[
         static_ability(Layer::Type, attached_object, all_creature_types, "Equipped creature is all creature types."),
-        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 1>, "Equipped creature gets +1/+1."),
+        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 1>, "Equipped creature gets +1/+1.").continues(),
     ],
     ..oracle::STALACTITE_DAGGER
 };

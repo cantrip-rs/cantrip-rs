@@ -5,7 +5,7 @@ use cantrip_oracle as oracle;
 
 // "Enchanted creature loses all abilities and is a Citizen with base power and toughness 1/1 and "{T}: Add {C}" named Humble
 // Merchant. (It loses all other creature types and names.)": one static ability, an effect in each of four layers, all at the
-// time this Aura became attached (CR 613.7e).
+// time this Aura became attached (CR 613.6, 613.7e).
 
 /// "... named Humble Merchant" (CR 612.8, layer 3): a text-changing effect that sets the name; the creature has no other name.
 fn humble_merchant(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
@@ -35,8 +35,7 @@ pub static CARD: CardDef = CardDef {
     statics: &[
         static_ability(Layer::Text, attached_object, humble_merchant, "Enchanted creature is named Humble Merchant."),
         static_ability(Layer::Type, attached_object, creature_type_alone::<{ lands::sub(Subtype::Citizen) }>, "Enchanted creature is a Citizen.").continues(),
-        loses_all_abilities(attached_object, "Enchanted creature loses all abilities.").continues(),
-        static_ability(Layer::Ability, attached_object, statics::grant_delayed_ability, "Enchanted creature has \"{T}: Add {C}.\""),
+        statics::loses_all_abilities_and_has_a_delayed_one(attached_object, "Enchanted creature loses all abilities and has \"{T}: Add {C}.\"").continues(),
         static_ability(Layer::PtSet, attached_object, base_pt::<1, 1>, "Enchanted creature has base power and toughness 1/1.").continues(),
     ],
     ..oracle::HONEST_WORK

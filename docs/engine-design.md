@@ -669,7 +669,10 @@ searches only the values those players have. An activated ability's defined X is
   worked out, the layers note the static abilities that applied to it (`Begun`, only while a source has an effect in parts); a
   later part applies to it exactly when its first part did - "the same set of objects", whatever its words say by then - and
   goes on applying though its source loses its abilities in a layer between, if the first part was of layers 1 to 5 or is the
-  "loses all abilities" ability that took its own source's (Humility made a creature). A layer-6 part of a source that
+  "loses all abilities" ability that took its own source's (Humility made a creature); so does a later part of an effect of the
+  object's own that began in layer 4 or 5 (Grist, the Hunger Tide in a graveyard under Yixlid Jailer). One paragraph is one
+  ability and one effect, its later sentences included; what it gives or takes in layer 6 is one part, and
+  `cantrip-cards/tests/effects_in_parts.rs` fails for a part left unmarked. A layer-6 part of a source that
   loses its abilities in layer 6 never begins (613.8a: its existence depends on the effect that removes it). One "loses all
   abilities" ability that would take another's source's applies first (613.8a dependency), each taking the other's in
   timestamp order (613.8b). The host lists every

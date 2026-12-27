@@ -31,8 +31,8 @@ pub static CARD: CardDef = CardDef {
             "Other creatures you control get +1/+0.",
         ),
         static_ability(Layer::Type, station::charged::<10>, station::is_a_creature, TEN_PLUS),
+        static_ability(Layer::Ability, station::charged::<10>, statics::have_flying, TEN_PLUS).continues(),
         static_ability(Layer::PtSet, station::charged::<10>, statics::base_pt::<4, 4>, TEN_PLUS).continues(),
-        static_ability(Layer::Ability, station::charged::<10>, statics::have_flying, TEN_PLUS),
     ],
     ..oracle::SARCOPHAGUS_SHIP_OF_THE_DEAD
 };

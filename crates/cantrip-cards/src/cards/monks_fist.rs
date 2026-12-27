@@ -9,7 +9,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[JOB_SELECT, equip(mana("{2}"), "Equip {2}")],
     statics: &[
         static_ability(Layer::Type, attached_object, cantrip_mechanics::statics::also_a::<{ cantrip_mechanics::lands::sub(Subtype::Monk) }>, "Equipped creature is a Monk in addition to its other types."),
-        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 0>, "Equipped creature gets +1/+0."),
+        static_ability(Layer::PtModify, attached_object, plus_pt::<1, 0>, "Equipped creature gets +1/+0.").continues(),
     ],
     ..oracle::MONKS_FIST
 };

@@ -1,0 +1,50 @@
+# "This creature gets +2/+2 and is all creature types" is one effect of the creature's own, in layers 4 and 7c (CR 613.6).
+# Kasmina's Transmutation takes the Skrull's abilities in layer 6 and makes it a base 1/1 in layer 7b: its own effect began in
+# layer 4, so it is still every creature type and gets +2/+2. Its mana ability is gone.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Faithless Looting
+Undercover Skrull
+Grizzly Bears
+Grizzly Bears
+Kasmina's Transmutation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Grizzly Bears)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Undercover Skrull.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Undercover Skrull.Power = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kasmina's Transmutation.Cast(Undercover Skrull)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Undercover Skrull.Activate
+
+[Expect]
+Bot1.Battlefield.Kasmina's Transmutation.AttachedTo = Undercover Skrull
+Bot1.Battlefield.Undercover Skrull.Subtypes = (every creature type)
+Bot1.Battlefield.Undercover Skrull.Power = 3
+Bot1.Battlefield.Undercover Skrull.Toughness = 3

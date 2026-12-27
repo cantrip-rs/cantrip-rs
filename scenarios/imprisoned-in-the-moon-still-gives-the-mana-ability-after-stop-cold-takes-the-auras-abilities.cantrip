@@ -1,0 +1,61 @@
+# "Enchanted permanent is a colorless land with "{T}: Add {C}" and loses all other card types and abilities": the ability it gives
+# is part of the one effect that began in layer 4 (CR 613.6), as the loss is. Mycosynth Lattice makes the Aura an artifact, and
+# Stop Cold takes its abilities in layer 6: the Ornithopter, a land without flying, still taps for {C}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Ornithopter
+Imprisoned in the Moon
+Mycosynth Lattice
+Stop Cold
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imprisoned in the Moon.Cast(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Mycosynth Lattice.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stop Cold.Cast(Imprisoned in the Moon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stop Cold.AttachedTo = Imprisoned in the Moon
+Bot1.Battlefield.Ornithopter.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Types = Artifact; Land
+Bot1.Battlefield.Ornithopter.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Tapped = true

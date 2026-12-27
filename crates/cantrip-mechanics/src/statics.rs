@@ -1832,6 +1832,20 @@ pub fn grant_delayed_ability(view: &dyn LayerQuery, source: ObjectId, chars: &mu
     }
 }
 
+/// "... with '[an ability]' and loses all [other] abilities" (CR 613.1f, layer 6): what it affects loses all abilities, then has the
+/// card's delayed ability number 0 (`grant_delayed_ability`), which is therefore not lost with the rest. The two are one part of the
+/// effect: a grant written as a static ability of its own beside `loses_all_abilities` is a second effect, lost with the source's
+/// abilities where the effect that began in an earlier layer goes on (CR 613.6). Imprisoned in the Moon, Sugar Coat, In Too Deep and
+/// Honest Work print it.
+pub const fn loses_all_abilities_and_has_a_delayed_one(affects: StaticAffects, text: &'static str) -> StaticDef {
+    StaticDef { apply: lose_all_abilities_and_have_a_delayed_one, ..loses_all_abilities(affects, text) }
+}
+
+fn lose_all_abilities_and_have_a_delayed_one(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    chars.lose_all_abilities();
+    grant_delayed_ability(view, source, chars);
+}
+
 /// "Creatures can't attack you unless their controller pays {N} for each creature they control that's attacking you" (CR
 /// 508.1d, 508.1h) as a `CardDef::attack_costs` entry: each creature attacking the source's controller costs {N} to
 /// declare; one attacking a planeswalker they control or a battle they protect costs nothing (the rulings: "a creature that

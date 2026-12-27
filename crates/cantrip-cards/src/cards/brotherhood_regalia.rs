@@ -18,7 +18,7 @@ pub static CARD: CardDef = CardDef {
     delayed: &[ward::<2>("Ward {2} (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {2}.)")],
     statics: &[
         static_ability(Layer::Type, attached_object, also_a::<{ lands::sub(Subtype::Assassin) }>, "Equipped creature is an Assassin in addition to its other types."),
-        static_ability(Layer::Ability, attached_object, grant_delayed_ability, "Equipped creature has ward {2}."),
+        static_ability(Layer::Ability, attached_object, grant_delayed_ability, "Equipped creature has ward {2}.").continues(),
     ],
     block_rules: &[equipped_creature_cant_be_blocked],
     ..oracle::BROTHERHOOD_REGALIA
