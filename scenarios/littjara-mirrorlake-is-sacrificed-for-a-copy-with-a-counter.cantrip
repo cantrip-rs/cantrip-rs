@@ -1,0 +1,60 @@
+# Littjara Mirrorlake enters tapped and gives {U}. On turn 3 {2}{G}{G}{U}, tapping and sacrificing it copy Bot1's Grizzly Bears, not
+# Bot2's Memnite: the token enters with a +1/+1 counter, a 3/3. The counter is no part of what is copied: Cackling Counterpart's copy of
+# the token is a 2/2. In the upkeep it can't be activated.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 10; maximum 15
+
+[Bot1 Deck]
+Black Lotus x4
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Littjara Mirrorlake
+Grizzly Bears
+Cackling Counterpart
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Littjara Mirrorlake.Play
+? Bot1.Battlefield.Littjara Mirrorlake.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Littjara Mirrorlake.Activate(Grizzly Bears; Ability: Create)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Littjara Mirrorlake.Activate(Memnite; Ability: Create)
+Bot1.Battlefield.Littjara Mirrorlake.Activate(Grizzly Bears; Ability: Create)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#2.Power = 3
+? Bot1.Battlefield.Grizzly Bears#2.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Grizzly Bears#1.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cackling Counterpart.Cast(Grizzly Bears#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#3.Power = 2
+? Bot1.Battlefield.Grizzly Bears#3.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Grizzly Bears; Grizzly Bears; Mox Ruby; Mox Sapphire
