@@ -4088,6 +4088,22 @@ pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fire
     }
 }
 
+/// "Whenever a [subtype] creature enters" (CR 603.6a), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): a creature with that subtype
+/// as it entered, under any player's control, the type read through the words of the source's text (CR 612.2). The creature is the
+/// trigger's subject. Cloak and Dagger prints it for Rogues and Diviner's Wand for Wizards.
+pub fn creature_of_subtype_enters<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if to.is(ZoneKind::Battlefield)
+                && q.chars(*new).is(CardType::Creature)
+                && q.chars(*new).has_subtype(crate::lands::word(q, me.source, SUBTYPE)) =>
+        {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a land enters" (CR 603.6a): a land under any player's control, played or put onto the battlefield, once for each.
 /// The land is the trigger's subject ("that land's controller"). Ankh of Mishra and Lifegift print it.
 pub fn a_land_enters(q: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {

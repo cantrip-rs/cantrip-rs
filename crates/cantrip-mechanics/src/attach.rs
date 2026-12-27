@@ -34,6 +34,17 @@ pub fn attach_to_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
+/// "Attach it to target creature you control. Untap that creature": the creature is the target, so it untaps even if the Equipment
+/// has left the battlefield by now and is not attached (CR 701.3b); a target no longer legal means the ability does nothing (CR
+/// 608.2b). Super Suit and Galadhrim Bow print it.
+pub fn attach_to_target_and_untap_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.attach(item.object, creature);
+    g.end_sentence();
+    g.untap(creature);
+    Ok(())
+}
+
 /// "Attach [first target] to [second target]" (CR 701.3a): both targets still legal as it resolves, the first is attached to
 /// the second; it does nothing if either was not chosen (an "up to one") or has become illegal (CR 608.2b), and an
 /// Equipment that cannot be attached to that creature stays where it is (CR 701.3b). Raubahn, Bull of Ala Mhigo and Iron Hills
@@ -165,6 +176,14 @@ pub fn may_attach_to(g: &mut dyn Game, player: PlayerId, equipment: ObjectId, cr
         g.attach(equipment, creature);
     }
     Ok(())
+}
+
+/// "You may attach this Equipment to it" (CR 701.3a) as a trigger's effect, "it" the permanent the trigger is about: `may_attach_to`
+/// for the ability's controller, this Equipment and that creature. Doc Ock's Tentacles, Quintessential Katana, Cloak and Dagger,
+/// Diviner's Wand and Dredging Claw print it.
+pub fn may_attach_to_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(creature) = item.subject else { return Ok(()) };
+    may_attach_to(g, item.controller, item.object, creature, Purpose::Attach)
 }
 
 /// "Whenever an Equipment you control enters" (CR 603.6a): the entering Equipment is what the trigger is about. Sigarda's Aid
@@ -387,7 +406,7 @@ pub fn enchanted_creature_cant_block(q: &dyn Query, source: ObjectId, blocker: O
 
 /// "As long as equipped creature is legendary" (CR 205.4, 613.1d) as `StaticDef::affects`: the creature this Equipment is attached to,
 /// while its characteristics so far, as the earlier layers leave them (a legendary supertype granted in layer 4 counts), say it is
-/// legendary. Champion's Helm and Hero's Heirloom print it.
+/// legendary. Champion's Helm, Hero's Heirloom and Gimli's Axe print it.
 pub fn attached_creature_is_legendary(view: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
     attached_object(view, source, affected, so_far) && so_far.supertypes.legendary
 }
@@ -673,6 +692,18 @@ pub fn create_a_token_then_attach_this(g: &mut dyn Game, item: &StackItem, token
     g.end_sentence();
     if let Some(&made) = made.first() {
         g.attach(item.object, made);
+    }
+    Ok(())
+}
+
+const PAY_TO_CREATE_A_TOKEN: Question = Question::new("CreateToken", "pay {cost} to create a token and attach this to it?", "", "Pay {cost}", "Don't pay");
+
+/// "You may pay {cost}. If you do, create [a token], then attach this to it" (Draugr's Helm, Dwarven Hammer, Elven Bow, Giant's
+/// Amulet): the controller is asked once whether to pay; only a payment makes the token, and then the Equipment attaches to it
+/// by `create_a_token_then_attach_this`.
+pub fn pay_then_create_a_token_then_attach_this(g: &mut dyn Game, item: &StackItem, payment: ManaCost, token: &'static CardDef) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, item.controller), item.object, Cost::mana(payment), &PAY_TO_CREATE_A_TOKEN)? {
+        create_a_token_then_attach_this(g, item, token)?;
     }
     Ok(())
 }

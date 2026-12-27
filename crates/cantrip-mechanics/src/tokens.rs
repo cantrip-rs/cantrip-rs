@@ -1353,6 +1353,15 @@ pub static ALLY: CardDef = CardDef {
     ..token!(Ally)
 };
 
+/// The 4/4 blue Giant Wizard creature token. Giant's Amulet makes it.
+pub static GIANT_WIZARD: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(4),
+    ..token!(Giant Wizard)
+};
+
 /// "Create a 1/1 white Ally creature token" as an effect (CR 111.1): one `ALLY` under the controller of the resolving spell or
 /// ability. Appa, Invasion Reinforcements, Kyoshi Warriors and Suki, Courageous Rescuer print it.
 pub fn create_an_ally(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -1613,7 +1622,7 @@ pub static ASSASSIN_1_1_BLACK_MENACE: CardDef = CardDef {
 };
 
 /// The 1/1 white Kor Ally creature token (CR 111.1, 111.4). Oath of Gideon makes two,
-/// Retreat to Emeria one.
+/// Retreat to Emeria one, and Captain's Claws one tapped and attacking.
 pub static KOR_ALLY_1_1_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
     types: TypeSet::of(&[CardType::Creature]),
