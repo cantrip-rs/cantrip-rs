@@ -1,0 +1,38 @@
+# Most Wanted: "When enchanted creature dies, create two Treasure tokens." The player who controls the Aura makes them, not the creature's
+# controller (CR 109.5). Bot1 enchants Bot2's Memnite on turn 2 and kills it with Shock on turn 3: Bot1 has two Treasures, Bot2 none.
+
+[Bot1 Deck]
+Black Lotus
+Most Wanted
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Most Wanted.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot2.Battlefield.Treasure Token = (absent)

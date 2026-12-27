@@ -1,0 +1,9 @@
+{
+  "name": "Most Wanted",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nEnchanted creature gets +2/+1.\nWhen enchanted creature dies, create two Treasure tokens.",
+  "keywords": [
+    "Flash"
+  ]
+}

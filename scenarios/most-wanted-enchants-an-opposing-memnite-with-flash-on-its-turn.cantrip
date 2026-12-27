@@ -1,0 +1,32 @@
+# Most Wanted has flash: it is cast on Bot2's turn, after Bot2's Memnite resolves, with Bot1's Black Lotus paying {2}{G}. Most Wanted gives +2/+1,
+# so Bot2's Memnite becomes a 3/2. A version without flash would be refused in Bot2's main phase. Bot1 controls the Aura.
+
+[Bot1 Deck]
+Black Lotus
+Most Wanted
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Most Wanted.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 2
+Bot1.Graveyard = Black Lotus

@@ -1,0 +1,31 @@
+# Most Wanted ({2}{G}, flash Aura, +2/+1): Bot1's Memnite, enchanted, is 3/2; Bot2's Lightning Bolt kills it on turn 2, and when the
+# enchanted creature dies its controller creates two Treasures (CR 603.2, 111.10a).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Most Wanted
+Forest x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Most Wanted.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
