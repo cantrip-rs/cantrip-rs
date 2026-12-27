@@ -1,0 +1,39 @@
+# Consider surveils: Bot1 may pay {1}{U} for a token copy of Copy Catchers. The second Consider makes
+# both of them trigger: one is paid for and the other declined, with {U}{U}{U}{U} left in the pool.
+
+[Bot1 Deck]
+Black Lotus x4
+Copy Catchers
+Consider x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Copy Catchers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Consider.Cast
+Bot1.Arrange(Island |)
+Bot1.PayCost
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Mana = {U}
+? Bot1.Battlefield.Copy Catchers#2.ManaValue = 2
+? Bot1.Battlefield.Copy Catchers#3 = (absent)
+? Bot1.Battlefield.Copy Catchers#2.Token = true
+? Bot1.Battlefield.Copy Catchers#2.Keywords = Flying
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Consider.Cast
+Bot1.Arrange(Island |)
+Bot1.PayCost
+Bot1.Decline
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Copy Catchers#3.ManaValue = 2
+? Bot1.Battlefield.Copy Catchers#4 = (absent)

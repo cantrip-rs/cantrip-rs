@@ -1,0 +1,11 @@
+{
+  "name": "Copy Catchers",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever you surveil, you may pay {1}{U}. If you do, create a token that's a copy of this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
