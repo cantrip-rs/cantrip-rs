@@ -1,0 +1,30 @@
+# Howling Wolf, {2}{G}{G} 2/2: "When this creature enters, you may search your library for up to three cards named Howling Wolf, reveal
+# them, put them into your hand, then shuffle." Paid with a Forest and Black Lotus (four green). Bot1 accepts; three copies are found.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Howling Wolf
+Island x4
+Howling Wolf x3
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howling Wolf.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Howling Wolf; Howling Wolf; Howling Wolf)
+
+[Expect]
+Bot1.Battlefield = Forest; Howling Wolf
+Bot1.Hand = Island; Island; Island; Island; Howling Wolf; Howling Wolf; Howling Wolf
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Howling Wolf; Howling Wolf; Howling Wolf

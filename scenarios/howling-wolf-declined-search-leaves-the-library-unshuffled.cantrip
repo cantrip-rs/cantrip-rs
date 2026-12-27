@@ -1,0 +1,28 @@
+# Howling Wolf, declined: no copy is found and the library is not shuffled; Bot1's hand holds only the four Islands.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Howling Wolf
+Island x4
+Howling Wolf x3
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howling Wolf.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Forest; Howling Wolf
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot1.Revealed = (absent)

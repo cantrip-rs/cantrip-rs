@@ -1,0 +1,38 @@
+# Howling Wolf: Bot1 accepts the search. Grizzly Bears has another name and is refused (CR 201.2a). Bot1 then finds nothing although
+# copies are there (CR 701.23b): nothing is revealed, and the library is still shuffled.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Howling Wolf
+Island x4
+Howling Wolf
+Howling Wolf
+Grizzly Bears
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Howling Wolf.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 11
+Bot1.Revealed = (absent)
+Bot1.Searches = 1
+Bot1.Shuffles = 1
