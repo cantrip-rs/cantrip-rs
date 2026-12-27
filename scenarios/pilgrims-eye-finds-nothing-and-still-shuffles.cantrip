@@ -1,0 +1,42 @@
+# Pilgrim's Eye: "When this creature enters, you may search your library for a basic land card, reveal it, put it into your
+# hand, then shuffle." No card in the library fits: Taiga and Grizzly Bears are refused. The search finds nothing (CR
+# 701.23b), no card is revealed or moved, and the library is shuffled all the same.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Pilgrim's Eye
+Air Elemental
+Air Elemental
+Air Elemental
+Taiga
+Grizzly Bears
+Air Elemental x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pilgrim's Eye.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Taiga)
+! Bot1.Search(Grizzly Bears)
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Air Elemental; Air Elemental; Air Elemental
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Pearl; Pilgrim's Eye
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
+Bot1.Searches = 1
