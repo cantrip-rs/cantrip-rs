@@ -40,7 +40,7 @@ Bot1.Battlefield.Mox Ruby.Activate
 Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Fortified Rampart)
 Bot1.Pass
 Bot2.Pass
-Bot1.Decline
+Bot1.Number(0)
 Bot1.Target(Bot2)
 Bot1.Pass
 Bot2.Pass

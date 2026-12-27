@@ -42,9 +42,7 @@ Bot1.Pass
 [T3 Bot1.Main1]
 Bot1.Battlefield.Gleemox.Activate(Color: Red)
 Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Grizzly Bears)
-Bot1.Accept
-Bot1.Accept
-Bot1.Decline
+Bot1.Number(2)
 [T5 Bot1.Main1]
 ? Bot1.Energy = 1
 Bot1.Battlefield.Powerful Broker.Activate(Bot1)

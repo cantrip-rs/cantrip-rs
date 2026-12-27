@@ -47,7 +47,7 @@ Bot2.Pass
 ? Bot2.Life = 15
 Bot1.Pass
 Bot2.Pass
-Bot1.Decline
+Bot1.Number(0)
 Bot1.Target(Bot2.Battlefield.Fortified Rampart)
 Bot1.Pass
 Bot2.Pass

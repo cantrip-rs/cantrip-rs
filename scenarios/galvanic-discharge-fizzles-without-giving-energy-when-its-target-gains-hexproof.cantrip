@@ -1,6 +1,6 @@
 # Galvanic Discharge's energy is part of its resolution: Bot2 responds with Snakeskin Veil on the Llanowar Elves, giving it
 # hexproof, so the Discharge's only target is illegal on resolution (CR 608.2b) and the spell does nothing at all - Bot1
-# gets no {E}{E}{E} and is asked nothing (! Accept).
+# gets no {E}{E}{E} and is asked nothing (! Number).
 
 [Bot1 Deck]
 Mountain
@@ -31,7 +31,7 @@ Bot2.Battlefield.Mox Emerald.Activate
 Bot2.Hand.Snakeskin Veil.Cast(Llanowar Elves)
 Bot1.Pass
 Bot2.Pass
-! Bot1.Accept
+! Bot1.Number
 Bot1.Pass
 Bot2.Pass
 [T3 Bot1.Main2]
