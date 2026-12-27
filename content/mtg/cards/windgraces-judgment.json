@@ -1,0 +1,6 @@
+{
+  "name": "Windgrace's Judgment",
+  "manaCost": "{3}{B}{G}",
+  "type": "Instant",
+  "oracleText": "For any number of opponents, destroy target nonland permanent that player controls."
+}

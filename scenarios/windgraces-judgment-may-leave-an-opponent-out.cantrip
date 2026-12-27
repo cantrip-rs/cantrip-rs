@@ -1,0 +1,42 @@
+# Windgrace's Judgment: "for any number of opponents" may leave one out (CR 601.2c). Bot1 chooses nothing of Bot2's and
+# destroys Bot3's Memnite; its own Memnite is no target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Windgrace's Judgment
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Windgrace's Judgment.Cast
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target()
+Bot1.Target(Bot3.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield = Memnite
+Bot3.Battlefield =
+Bot3.Graveyard = Memnite
