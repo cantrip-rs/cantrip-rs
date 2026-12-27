@@ -1,0 +1,8 @@
+{
+  "name": "Frost Fair Lure Fish",
+  "manaCost": "{5}{U}{R}",
+  "type": "Creature — Fish",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "When this creature enters, create two 1/1 blue Fish creature tokens and create two tapped Treasure tokens.\nFish you control have haste and can't be blocked by Humans.\nForetell {3}{U}{R}"
+}
