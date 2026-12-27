@@ -1,0 +1,58 @@
+# "Treefolk" and "Forest" are words in Everbark Shaman's text (CR 612.2): Artificial Evolution makes the one Elf and Magical Hack the
+# other Island. Llanowar Elves in the graveyard then pays for the ability, which refuses Forest and finds Island.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Everbark Shaman
+Artificial Evolution
+Magical Hack
+Entomb
+Plains
+Llanowar Elves
+Forest
+Island
+Plains x8
+
+[Bot2 Deck]
+Opt x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Everbark Shaman.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Entomb.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Llanowar Elves)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Everbark Shaman; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Treefolk)
+Bot1.Modes(Elf)
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Everbark Shaman; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Everbark Shaman.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield = Everbark Shaman; Omniscience; Island
+Bot1.Battlefield.Island.Tapped = true
+Exile = Llanowar Elves
+Bot1.Shuffles = 2
