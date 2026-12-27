@@ -1,0 +1,46 @@
+# Complete Disregard ({2}{B}, instant, devoid CR 702.114a): "Exile target creature with power 3 or less." (CR 701.13a). Bot2's Cogwork Librarian
+# has power 3, the limit itself, so it is a legal target (CR 115.1) and is exiled on Bot1's turn 3, paid with Mox Jet (B), Mox Pearl and Mox
+# Sapphire.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Complete Disregard
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Forest
+Cogwork Librarian
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Cogwork Librarian.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Complete Disregard.Cast(Bot2.Battlefield.Cogwork Librarian)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Cogwork Librarian = (absent)
+Bot2.Graveyard.Cogwork Librarian = (absent)
+Bot1.Graveyard.Complete Disregard.Colors =
+Bot1.Battlefield.Count = 3
+Bot2.Life = 20
