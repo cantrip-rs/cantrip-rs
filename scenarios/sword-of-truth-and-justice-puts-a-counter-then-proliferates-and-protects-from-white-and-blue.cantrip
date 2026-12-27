@@ -1,0 +1,52 @@
+# Sword of Truth and Justice: "+2/+2 and protection from white and from blue. Whenever equipped creature deals combat damage to
+# a player, put a +1/+1 counter on a creature you control, then proliferate. Equip {2}" (CR 702.16a, 701.34a). The equipped
+# Memnite deals 3; the counter goes on the Ornithopter (chosen, not the Memnite), and proliferate then gives it a second one.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Memnite
+Ornithopter
+Sword of Truth and Justice
+Island x16
+
+[Bot2 Deck]
+
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sword of Truth and Justice.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sword of Truth and Justice.Activate(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.ProtectionFrom = Blue; White
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot1.Target(Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
