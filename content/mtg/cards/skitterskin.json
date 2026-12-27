@@ -1,0 +1,8 @@
+{
+  "name": "Skitterskin",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nThis creature can't block.\n{1}{B}: Regenerate this creature. Activate only if you control another colorless creature."
+}
