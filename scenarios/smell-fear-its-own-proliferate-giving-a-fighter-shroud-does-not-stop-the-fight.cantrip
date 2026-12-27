@@ -1,0 +1,65 @@
+# Smell Fear {1}{G}: the targets are checked once, as the spell starts to resolve (CR 608.2b). Bot1's Hada Spy Patrol has two level
+# counters then. The proliferate gives it the third, so it is a 3/3 with shroud, and it still fights Bot2's Grizzly Bears (CR 701.14a):
+# the Bears die and the Patrol has two damage.
+
+[Bot1 Deck]
+Black Lotus
+Hada Spy Patrol
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island
+Smell Fear
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hada Spy Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Hada Spy Patrol.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Hada Spy Patrol.Activate(Ability: Level up)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hada Spy Patrol.Counters.Level = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Smell Fear.Cast
+Bot1.Target(Bot1.Battlefield.Hada Spy Patrol)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Hada Spy Patrol)
+
+[Expect]
+Bot1.Battlefield.Hada Spy Patrol.Counters.Level = 3
+Bot1.Battlefield.Hada Spy Patrol.Toughness = 3
+Bot1.Battlefield.Hada Spy Patrol.Damage = 2
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Grizzly Bears; Black Lotus
