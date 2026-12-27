@@ -1,4 +1,4 @@
-//! Battle cry (CR 702.92a): "Whenever this creature attacks, each other attacking creature gets +1/+0 until end of
+//! Battle cry (CR 702.91a): "Whenever this creature attacks, each other attacking creature gets +1/+0 until end of
 //! turn." Hero of Bladehold and Sanguine Evangelist print it.
 //!
 //! A card with battle cry lists `TRIGGER` among its `abilities`.

@@ -3004,7 +3004,7 @@ pub static SOLDIER_RED_WHITE_HASTE: CardDef = CardDef {
     ..token!(Soldier)
 };
 
-/// The 1/1 red Soldier creature token with haste (CR 111.1, 111.4). Frontline Heroism makes it.
+/// The 1/1 red Soldier creature token with haste (CR 111.1, 111.4). Akroan Crusader and Frontline Heroism make it.
 pub static SOLDIER_RED_HASTE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -3013,6 +3013,19 @@ pub static SOLDIER_RED_HASTE: CardDef = CardDef {
     keywords: Keywords::of(&[Keyword::Haste]),
     text: "Haste",
     ..token!(Soldier)
+};
+
+/// The 0/1 red Kobold creature token named Kobolds of Kher Keep (CR 111.4: a token's name is the one the effect gives it, so it is
+/// not named "Kobold"). Kher Keep and Rosnakht, Heir of Rohgahh make it.
+pub static KOBOLDS_OF_KHER_KEEP: CardDef = CardDef {
+    name: "Kobolds of Kher Keep",
+    has_cost: false,
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Kobold]),
+    power: Some(0),
+    toughness: Some(1),
+    ..CardDef::BLANK
 };
 
 /// "Create a Treasure token" as an effect (CR 111.10a): one Treasure under the controller of the resolving spell or ability. Bejeweled
