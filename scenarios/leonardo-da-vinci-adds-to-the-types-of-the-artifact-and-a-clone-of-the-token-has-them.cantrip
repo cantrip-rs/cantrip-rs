@@ -1,0 +1,58 @@
+# Darksteel Citadel, an artifact land, is discarded: the token is an artifact creature land, a Thopter, indestructible and flying. Clone
+# copies the token and is all of that (CR 707.9a), 0/2.
+
+[Variant]
+Bot1: hand 13; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Leonardo da Vinci
+Darksteel Citadel
+Clone
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Leonardo da Vinci.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Leonardo da Vinci.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Darksteel Citadel)
+? Bot1.Battlefield.Darksteel Citadel.Types = Artifact; Land; Creature
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Darksteel Citadel)
+
+[Expect]
+Bot1.Battlefield.Darksteel Citadel#2.Token = (absent)
+Bot1.Battlefield.Darksteel Citadel#2.Types = Artifact; Land; Creature
+Bot1.Battlefield.Darksteel Citadel#2.Subtypes = Thopter
+Bot1.Battlefield.Darksteel Citadel#2.Keywords = Flying; Indestructible
+Bot1.Battlefield.Darksteel Citadel#2.Power = 0
+Bot1.Battlefield.Darksteel Citadel#2.Toughness = 2
