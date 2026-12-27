@@ -1,0 +1,41 @@
+# Abomination of Gudul deals 3 combat damage to Bot2 on turn 3. Its trigger (CR 603.2) is accepted: Bot1 draws a card, so 8 of the
+# 9 cards left in the library remain, and discards the Memnite it chooses (CR 701.9a). It holds three cards before and after.
+
+[Bot1 Deck]
+Black Lotus
+Abomination of Gudul
+Black Lotus
+Mox Sapphire
+Mox Jet
+Memnite
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Abomination of Gudul.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = 
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Abomination of Gudul > Bot2)
+Bot1.Accept
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Count = 8
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
