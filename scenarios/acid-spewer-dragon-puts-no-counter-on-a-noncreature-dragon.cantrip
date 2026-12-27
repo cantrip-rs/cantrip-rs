@@ -1,0 +1,53 @@
+# Acid-Spewer Dragon, turned face up on turn 3, puts a +1/+1 counter on each other Dragon creature Bot1 controls. Firdoch Core, a kindred
+# artifact with changeling, is a Dragon but not a creature (CR 308.2, 702.73a), so it gets none; Dragon Hatchling (0/1) becomes 1/2.
+
+[Variant]
+Bot1: hand 10; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Acid-Spewer Dragon
+Black Lotus x3
+Firdoch Core
+Mox Jet
+Dragon Hatchling
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Acid-Spewer Dragon.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Firdoch Core.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Dragon Hatchling.Power = 1
+Bot1.Battlefield.Dragon Hatchling.Toughness = 2

@@ -1296,6 +1296,14 @@ pub fn counters_on_each_other_of_subtype_you_control(g: &mut dyn Game, item: &St
     of_subtype_you_control(g, item, subtype, true, false, kind, n)
 }
 
+/// "Put a +1/+1 counter on each other [subtype] creature you control" as an ability's whole effect (CR 122.1, 205.3m, 608.2): the
+/// permanents of the subtype that are creatures as it resolves, but its source; a kindred permanent that is not a creature
+/// (Firdoch Core) gets none. Acid-Spewer Dragon and Belltoll Dragon (Dragons) print it.
+pub fn plus_one_counter_on_each_other_creature_of_subtype_you_control<const SUBTYPE: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    of_subtype_you_control(g, item, crate::lands::printed(SUBTYPE), true, true, CounterKind::PlusOne, 1);
+    Ok(())
+}
+
 fn of_subtype_you_control(g: &mut dyn Game, item: &StackItem, subtype: Subtype, other: bool, creature: bool, kind: CounterKind, n: i32) -> Vec<ObjectId> {
     let word = g.words(item.object).subtype(subtype);
     let objects: Vec<ObjectId> = g
