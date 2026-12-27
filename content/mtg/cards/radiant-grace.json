@@ -1,0 +1,14 @@
+{
+  "name": "Radiant Grace",
+  "manaCost": "{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +1/+0 and has vigilance.\nWhen enchanted creature dies, return this card to the battlefield transformed under your control attached to target opponent.",
+  "backFace": {
+    "name": "Radiant Restraints",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment — Aura Curse",
+    "oracleText": "Enchant player\nCreatures enchanted player controls enter tapped."
+  }
+}
