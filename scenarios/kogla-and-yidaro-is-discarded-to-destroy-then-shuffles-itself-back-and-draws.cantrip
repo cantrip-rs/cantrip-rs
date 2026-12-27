@@ -1,0 +1,45 @@
+# {2}{R}{G} and discarding Kogla and Yidaro destroys Bot2's Mox Ruby, shuffles the card from the graveyard into the library and
+# draws a card (CR 701.24): the graveyard is empty and the library has one card more and then one less, so 20 as before.
+
+[Bot1 Deck]
+Kogla and Yidaro
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest x3
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kogla and Yidaro.Activate(Bot2.Battlefield.Mox Ruby)
+? Bot1.Mana =
+? Bot1.Library.Count = 20
+? Bot1.Graveyard = Kogla and Yidaro
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard =
+Bot2.Graveyard = Mox Ruby
+Bot1.Shuffles = 1
+Bot1.Library.Count = 20
+Bot1.Hand.Count = 4

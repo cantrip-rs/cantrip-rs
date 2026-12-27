@@ -1,0 +1,38 @@
+# With Rest in Peace, discarding Kogla and Yidaro exiles it instead: no target is chosen ("up to one"), nothing comes back from
+# the graveyard, the library is shuffled and a card is still drawn (CR 400.7, 701.24c).
+
+[Bot1 Deck]
+Kogla and Yidaro
+Rest in Peace
+Black Lotus
+Black Lotus
+Forest x3
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Kogla and Yidaro.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile = Black Lotus; Black Lotus; Island; Kogla and Yidaro
+Bot1.Shuffles = 1
+Bot1.Hand.Count = 4

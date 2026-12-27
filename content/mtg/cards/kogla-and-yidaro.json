@@ -1,0 +1,8 @@
+{
+  "name": "Kogla and Yidaro",
+  "manaCost": "{2}{R}{R}{G}{G}",
+  "type": "Legendary Creature — Ape Dinosaur Turtle",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "When Kogla and Yidaro enters, choose one —\n• It gains trample and haste until end of turn.\n• It fights target creature you don't control.\n{2}{R}{G}, Discard this card: Destroy up to one target artifact or enchantment. Shuffle this card into your library from your graveyard, then draw a card."
+}
