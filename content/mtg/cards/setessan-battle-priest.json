@@ -1,0 +1,8 @@
+{
+  "name": "Setessan Battle Priest",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, you gain 2 life."
+}
