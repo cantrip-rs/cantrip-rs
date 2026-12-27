@@ -1,0 +1,49 @@
+# Bannerhide Krushok's reinforce then scavenge, all in one main phase (CR 702.77a, 702.97a). Reinforce {1}{G} discards Krushok,
+# putting two counters on Memnite (1/1 becomes 3/3). Scavenge {5}{G}{G} then exiles Krushok from the graveyard and puts counters
+# equal to its power, 4, on Memnite: six counters, 7/7. Nine mana in all: Black Lotus (3 green), two Mox Emerald (2 green), and
+# two Mana Crypt (4 colorless), with the pool empty after the scavenge.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mana Crypt
+Mana Crypt
+Memnite
+Bannerhide Krushok
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Bannerhide Krushok.Activate(Ability: Reinforce; Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Graveyard.Bannerhide Krushok.Activate(Ability: Scavenge; Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+? Bot1.Mana =
+? Exile = Bannerhide Krushok
+Bot1.Pass
+[Expect]
+Stack.Count = 0
+Exile = Bannerhide Krushok
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Memnite.Power = 7
+Bot1.Battlefield.Memnite.Toughness = 7

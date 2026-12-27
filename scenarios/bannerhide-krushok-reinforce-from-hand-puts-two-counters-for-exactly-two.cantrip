@@ -1,0 +1,28 @@
+# Bannerhide Krushok's "Reinforce 2—{1}{G}" (CR 702.77a): from hand, paid with two of Black Lotus's three green mana, the card is
+# discarded and Bot1's Memnite gets two +1/+1 counters (1/1 becomes 3/3). One green is left in the pool, so the cost was exactly two.
+[Bot1 Deck]
+Black Lotus
+Memnite
+Bannerhide Krushok
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bannerhide Krushok.Activate(Ability: Reinforce; Bot1.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana = {G}
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Hand.Bannerhide Krushok = (absent)
