@@ -1,0 +1,39 @@
+# Powder Ganger, {2}{R} 2/2: "When this creature enters, destroy up to one target artifact." Cast unkicked on turn 5 with three
+# Mountains, its trigger targets Bot2's Black Lotus, which is destroyed into Bot2's graveyard (CR 701.8a, 603.3).
+
+[Bot1 Deck]
+Mountain x3
+Powder Ganger
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Powder Ganger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield = Mountain; Mountain; Mountain; Powder Ganger
