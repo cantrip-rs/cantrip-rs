@@ -1,0 +1,73 @@
+# Smoke Spirits' Aid with X = 2: a red Aura token named Smoke Blessing is attached to Bot1's Memnite and one to Bot2's Hill Giant. As Hill Giant
+# dies it deals 1 damage to its controller, Bot2, and Bot1 creates a Treasure; as Memnite dies Bot1 is dealt the damage and has a second Treasure.
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Smoke Spirits' Aid
+Memnite
+Lightning Bolt
+Shock
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Gleemox
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Smoke Spirits' Aid.Cast(X: 2)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield = Gleemox; Memnite; Smoke Blessing; Smoke Blessing
+? Bot1.Battlefield.Smoke Blessing#1.Colors = Red
+? Bot1.Battlefield.Smoke Blessing#1.Types = Enchantment
+? Bot1.Battlefield.Smoke Blessing#1.Subtypes = Aura
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 20
+? Bot1.Battlefield = Gleemox; Memnite; Smoke Blessing; Treasure Token
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield = Gleemox; Mountain; Treasure Token; Treasure Token
