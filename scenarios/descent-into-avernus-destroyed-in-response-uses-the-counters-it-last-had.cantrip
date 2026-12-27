@@ -1,0 +1,49 @@
+# Descent into Avernus: on turn 3 it gets two descent counters, and each player makes two Treasures and is dealt 2. On turn 5 Bot2 destroys it
+# with Disenchant while its trigger is on the stack. No counter can be put on it, and X is the two counters it last had (CR 608.2h), not
+# zero and not four: each player makes two more Treasures (four in all) and is dealt 2 more (16).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Descent into Avernus
+Mountain x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Disenchant
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Descent into Avernus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Descent into Avernus)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Descent into Avernus = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 16
+Bot2.Life = 16
+Bot1.Battlefield.Treasure Token#4.Tapped = false
+Bot1.Battlefield.Treasure Token#5 = (absent)
+Bot2.Battlefield.Treasure Token#4.Tapped = false
+Bot2.Battlefield.Treasure Token#5 = (absent)
