@@ -1,0 +1,53 @@
+# Draugr's Helm: cast for {1}{B} with Swamp and Mox Emerald, then {2}{B} paid from Mox Jet, Mox Pearl and Mox Sapphire when the
+# enters trigger resolves. The 2/2 black Zombie Berserker token is made and the Helm attaches to it: +2/+2 and menace, so 4/4.
+# The payment takes exactly those three mana.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Draugr's Helm
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Draugr's Helm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Berserker Token.Token = true
+Bot1.Battlefield.Zombie Berserker Token.Power = 4
+Bot1.Battlefield.Zombie Berserker Token.Toughness = 4
+Bot1.Battlefield.Zombie Berserker Token.Colors = Black
+Bot1.Battlefield.Zombie Berserker Token.Subtypes = Berserker; Zombie
+Bot1.Battlefield.Zombie Berserker Token.Keywords = Menace
+Bot1.Battlefield.Draugr's Helm.AttachedTo = Zombie Berserker Token
