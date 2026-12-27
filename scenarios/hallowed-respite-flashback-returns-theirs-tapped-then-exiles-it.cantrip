@@ -1,0 +1,66 @@
+# Hallowed Respite hand-cast on Turn 5 targets Bot2's Gravecrawler: it returns under Bot2's control and is tapped. With one land left,
+# flashback {1}{W}{U} is refused (mana short). On Turn 9 Bot1 flashes it back with Plains, Island and Forest: the Gravecrawler (untapped
+# again after Bot2's Turn 6 untap step) is exiled and returned tapped, and Hallowed Respite is exiled.
+
+[Bot1 Deck]
+Forest
+Plains
+Grizzly Bears
+Hallowed Respite
+Plains
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Swamp
+Gravecrawler
+Swamp
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hallowed Respite.Cast(Bot2.Battlefield.Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Hallowed Respite.Cast(Ability: Flashback; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+[T7 Bot1.Main2]
+! Bot1.Graveyard.Hallowed Respite.Cast(Bot2.Battlefield.Gravecrawler; Ability: Flashback; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Hallowed Respite.Cast(Bot2.Battlefield.Gravecrawler; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Exile = Hallowed Respite
+Bot1.Graveyard.Count = 0
+Bot2.Battlefield.Gravecrawler.Tapped = true

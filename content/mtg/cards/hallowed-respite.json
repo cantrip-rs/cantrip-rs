@@ -1,0 +1,6 @@
+{
+  "name": "Hallowed Respite",
+  "manaCost": "{W}{U}",
+  "type": "Sorcery",
+  "oracleText": "Exile target nonlegendary creature, then return it to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on it. Otherwise, tap it.\nFlashback {1}{W}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
