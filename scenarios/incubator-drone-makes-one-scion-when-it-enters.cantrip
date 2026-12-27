@@ -1,0 +1,38 @@
+# Incubator Drone ({3}{U}, devoid CR 702.114a): when it enters, create one 1/1 colorless Eldrazi Scion token (CR 111.1). Bot1 pays {3}{U} with
+# Mox Sapphire (blue) and three other Moxes, keeping the Island untapped. Seven permanents: four Moxes, the Island, the Drone and one Scion.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Jet
+Incubator Drone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Incubator Drone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+
+[Expect]
+Bot1.Battlefield.Count = 7
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Battlefield.Incubator Drone.Colors = (absent)
+Bot2.Life = 20
