@@ -1,0 +1,36 @@
+# With no card in hand the ability can't be activated, though Bot1 has the mana. On turn 3 Bot1 has drawn a card and can.
+
+[Bot1 Deck]
+Gleemox x6
+Pack Rat
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Pack Rat.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Pack Rat.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Pack Rat.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pack Rat#2.Power = 2
+Bot1.Graveyard = Island
+Bot1.Hand.Count = 0

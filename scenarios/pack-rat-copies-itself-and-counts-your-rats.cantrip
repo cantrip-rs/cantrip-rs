@@ -1,0 +1,80 @@
+# Pack Rat is 1/1 alone. {2}{B} and discarding Island make a second one: both are 2/2. Ravenous Rats make them 3/3; Bot2's Ravenous Rats
+# count for nobody but Bot2. The token pays for a token of its own by discarding Swamp.
+
+[Variant]
+Bot1: hand 14; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Pack Rat
+Ravenous Rats
+Mountain
+Swamp
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Ravenous Rats
+Mountain
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Pack Rat.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pack Rat.Power = 1
+? Bot1.Battlefield.Pack Rat.Toughness = 1
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Pack Rat.Activate
+Bot1.Choose(Mountain)
+? Bot1.Graveyard = Mountain
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pack Rat#2.Token = true
+? Bot1.Battlefield.Pack Rat#2.Power = 2
+? Bot1.Battlefield.Pack Rat#1.Power = 2
+? Bot1.Battlefield.Pack Rat#1.Toughness = 2
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Hand.Ravenous Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Mountain)
+? Bot1.Battlefield.Pack Rat#1.Power = 3
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Battlefield.Pack Rat#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Ravenous Rats.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Pack Rat#3.Token = true
+Bot1.Battlefield.Pack Rat#3.Power = 4
+Bot1.Battlefield.Pack Rat#3.Toughness = 4
