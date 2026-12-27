@@ -1,0 +1,31 @@
+# Wander in Death ({2}{B}) returns "up to two" creature cards from your graveyard. With no creature card in Bot1's graveyard it is cast with zero
+# targets, resolves, and goes to the graveyard. A version requiring one target could not be cast here.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Wander in Death
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wander in Death.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Wander in Death
