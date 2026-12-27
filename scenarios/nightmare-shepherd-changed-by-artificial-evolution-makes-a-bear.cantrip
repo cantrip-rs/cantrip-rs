@@ -1,0 +1,57 @@
+# Artificial Evolution changes Nightmare to Bear in the Shepherd's text (CR 612.1): the token of Hill Giant is a Bear Giant.
+
+[Variant]
+Bot1: hand 14; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Nightmare Shepherd
+Hill Giant
+Lightning Bolt
+Artificial Evolution
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Nightmare Shepherd.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Nightmare Shepherd)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Nightmare)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Subtypes = Bear; Giant
+Bot1.Battlefield.Hill Giant.Power = 1

@@ -1,0 +1,11 @@
+{
+  "name": "Nightmare Shepherd",
+  "manaCost": "{2}{B}{B}",
+  "type": "Enchantment Creature — Demon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever another nontoken creature you control dies, you may exile it. If you do, create a token that's a copy of that creature, except it's 1/1 and it's a Nightmare in addition to its other types.",
+  "keywords": [
+    "Flying"
+  ]
+}

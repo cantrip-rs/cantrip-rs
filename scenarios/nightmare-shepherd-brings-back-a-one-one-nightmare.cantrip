@@ -1,0 +1,65 @@
+# Elvish Visionary dies and Bot1 exiles it: the token is a 1/1 Elf Nightmare Shaman and draws a card as it enters. When the token dies too
+# nothing triggers, for the ability wants a nontoken creature.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Nightmare Shepherd
+Elvish Visionary
+Lightning Bolt x2
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Nightmare Shepherd.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Elvish Visionary
+? Bot1.Battlefield.Elvish Visionary.Token = true
+? Bot1.Battlefield.Elvish Visionary.Types = Creature
+? Bot1.Battlefield.Elvish Visionary.Subtypes = Elf; Nightmare; Shaman
+? Bot1.Battlefield.Elvish Visionary.Colors = Green
+? Bot1.Battlefield.Elvish Visionary.Power = 1
+? Bot1.Battlefield.Elvish Visionary.Toughness = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Elvish Visionary)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Elvish Visionary = (absent)
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
