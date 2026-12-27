@@ -1,0 +1,42 @@
+# Mental Journey ({4}{U}{U}) draws three cards. Bot1 casts four moxes on turn 1 and plays an Island each turn, so on turn 5 it has three
+# Islands and two moxes (six mana): an Island and Mox Sapphire make the two blue pips. Its library holds only Islands, so the
+# three draws are Islands and the hand holds four Islands at the end.
+
+[Bot1 Deck]
+Mental Journey
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x3
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mental Journey.Cast
+
+[Expect]
+Bot1.Graveyard = Mental Journey
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Library.Count = 6
