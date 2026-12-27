@@ -5866,6 +5866,15 @@ Named basic-landwalk references include their snow counterparts, consistently
 with the engine's other ability references. The source's `Asker` carries the
 controller and linked component for card predicates and text changes.
 
+### Blocking as though with reach (CR 609.4, 702.9b)
+
+`CardDef::blocks_as_though_reach` is asked of a blocker/attacker pair only where
+flying alone would forbid the block (`turn::can_block`), with the same live
+blocking-rule sources and `Asker` as the landwalk exceptions. True lifts the
+flying restriction for that pair; the blocker gains no reach, and every other
+restriction still applies. Dragon Hunter ("This creature can block Dragons as
+though it had reach") names itself and the Dragon word of its own text.
+
 
 ### An ability's explicit activators
 

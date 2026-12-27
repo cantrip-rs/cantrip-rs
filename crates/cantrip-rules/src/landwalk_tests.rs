@@ -20,7 +20,7 @@ fn position(keyword: Keyword, land_type: Option<Subtype>, supertype: Supertypes,
     let land = Box::leak(Box::new(CardDef { name: "Walked land", types: TypeSet::of(&[CardType::Land]),
         subtypes: land_type.map_or(SubtypeSet::NONE, |t| SubtypeSet::NONE.with(t)), supertypes: supertype, ..CardDef::BLANK }));
     let walker = Box::leak(Box::new(CardDef { name: "Attacking walker", keywords: Keywords::of(&[keyword]), ..CREATURE }));
-    let cards = Box::leak(Box::new(CardTable::new([walker, &CREATURE, land, &SNOW, &BASIC, &LEGENDARY, &IGNORE_FOREST, &IGNORE_ALL, &LIMITED, &REFUSE])));
+    let cards = Box::leak(Box::new(CardTable::new([walker, &CREATURE, land, &SNOW, &BASIC, &LEGENDARY, &IGNORE_FOREST, &IGNORE_ALL, &LIMITED, &REFUSE, &REACHES_ELVES])));
     let deck = vec![cards.id_of(&CREATURE); 20];
     let mut g = Game::new(cards, &Setup { decks: vec![deck; 2], ..Default::default() });
     while !g.state.agenda.is_empty() { g.state.frame_remove(0); }
@@ -297,4 +297,34 @@ fn declared_blockers_offer_the_pair_permitted_by_a_landwalk_exception() {
     let request=g.pending().expect("declaration of blockers");
     let RequestKind::DeclareBlockers {allowed,..}=&request.kind else {panic!("{:?}",request.kind)};
     assert!(allowed.contains(&(b,a)));
+}
+
+/// "This creature can block Elves as though it had reach", the creature type a word of its own text.
+fn this_blocks_elves(q: &dyn Query, asker: &Asker, blocker: ObjectId, attacker: ObjectId) -> bool {
+    blocker == asker.source && q.chars(attacker).has_subtype(q.words(asker.source).subtype(Subtype::Elf))
+}
+static REACHES_ELVES: CardDef = CardDef { name: "Elf hunter", blocks_as_though_reach: &[this_blocks_elves], ..CREATURE };
+
+/// CR 609.4, 702.9b: blocking as though with reach lifts flying alone, for the creature and the attackers the rule names, while
+/// its source has its abilities; the type follows a text change (CR 612.2).
+#[test]
+fn blocking_as_though_with_reach_lifts_flying_alone_for_the_named_pair() {
+    let (mut g, a, other, _) = position(Keyword::Flying, None, supertype(false, false, false), THEM);
+    let hunter = put_rule(&mut g, &REACHES_ELVES, THEM);
+    assert!(!excepted_blockable(&mut g, a, hunter), "a flying creature that is no Elf");
+    cx(&mut g).add_effect(a, a, EffectKind::AddSubtype(Subtype::Elf), Duration::EndOfTurn);
+    assert!(excepted_blockable(&mut g, a, hunter));
+    assert!(!cx(&mut g).chars(hunter).has(Keyword::Reach), "it gains no reach");
+    assert!(!excepted_blockable(&mut g, a, other), "the rule is about its source alone");
+    cx(&mut g).add_effect(a, a, EffectKind::AddKeywords(Keywords::of(&[Keyword::Shadow])), Duration::EndOfTurn);
+    assert!(!excepted_blockable(&mut g, a, hunter), "shadow still holds");
+    cx(&mut g).add_effect(a, a, EffectKind::LoseKeywords(Keywords::of(&[Keyword::Shadow])), Duration::EndOfTurn);
+    assert!(excepted_blockable(&mut g, a, hunter));
+    let to_goblin = EffectKind::ChangeText { from: Word::Subtype(Subtype::Elf), to: Word::Subtype(Subtype::Goblin) };
+    cx(&mut g).add_effect(hunter, hunter, to_goblin, Duration::EndOfTurn);
+    assert!(!excepted_blockable(&mut g, a, hunter), "its text names Goblins now");
+    cx(&mut g).add_effect(a, a, EffectKind::AddSubtype(Subtype::Goblin), Duration::EndOfTurn);
+    assert!(excepted_blockable(&mut g, a, hunter));
+    cx(&mut g).add_effect(hunter, hunter, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+    assert!(!excepted_blockable(&mut g, a, hunter), "a source with no abilities allows nothing");
 }

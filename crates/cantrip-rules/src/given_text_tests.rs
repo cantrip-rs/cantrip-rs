@@ -1246,6 +1246,7 @@ static RULES: CardDef = CardDef {
     ],
     block_rules: &[|q, source, _, _| hear(q, source, "block", true)],
     landwalk_exceptions: &[|q, me, _, _| hear(q, me.source, "landwalk", Keywords::NONE)],
+    blocks_as_though_reach: &[|q, me, _, _| hear(q, me.source, "blocks as though reach", false)],
     additional_blocks: &[|q, source, _| hear(q, source, "additional blocks", 0)],
     block_capacities: &[|q, source, _| hear(q, source, "block capacity", None)],
     blocker_limits: &[|q, source, _| hear(q, source, "blocker limit", None)],
@@ -1327,6 +1328,8 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     put(&mut g, &ANY_TAP);
     let wraith = real(&g, "Bog Wraith");
     let walker = put(&mut g, wraith);
+    let drake = real(&g, "Wind Drake");
+    let flyer = put(&mut g, drake);
     let forest = real(&g, "Forest");
     let land = put_in(&mut g, forest, Zone::hand(YOU));
     let big = put_in(&mut g, &BIG, Zone::hand(YOU));
@@ -1372,6 +1375,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
         rules::instant_activation(cx, YOU, source, 0);
         rules::miracles(cx, cards, big);
         crate::turn::can_block(cx, creature, walker, &[source]);
+        crate::turn::can_block(cx, creature, flyer, &[source]);
         crate::turn::maximum_blockers(cx, creature, &[source]);
         crate::turn::block_capacity(cx, creature, &[source]);
         rules::block_requirements(cx, &[(creature, creature)]);
@@ -1419,7 +1423,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 71, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 72, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.
