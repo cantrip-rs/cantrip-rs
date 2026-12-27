@@ -1,0 +1,47 @@
+# Marvelous Melee ({4}{R}) deals 6 damage to Bot2's Shield Sphere (0/6) on Bot1's turn 5. Five damage would leave the Sphere alive, so the
+# Sphere reaching the graveyard shows the full six. Bot2 casts the Sphere on turn 2 for {0}.
+
+[Bot1 Deck]
+Marvelous Melee
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mountain x3
+Mountain x10
+
+[Bot2 Deck]
+Shield Sphere
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Marvelous Melee.Cast(Bot2.Battlefield.Shield Sphere)
+
+[Expect]
+Bot1.Graveyard = Marvelous Melee
+Bot2.Graveyard = Shield Sphere
+Bot2.Battlefield.Count = 1
+Bot1.Life = 20
+Bot2.Life = 20
