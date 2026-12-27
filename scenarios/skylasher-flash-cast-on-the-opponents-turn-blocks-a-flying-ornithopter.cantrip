@@ -1,0 +1,49 @@
+# Skylasher (2/2 Flash, Reach, {1}{G}): on Bot2's turn 4 Bot1 casts it with flash, paying with two untapped Forests. Bot2's 0/2 flying
+# Ornithopter attacks and Skylasher blocks it: reach lets a creature without flying block a flyer. Flash and reach both have to hold.
+
+[Bot1 Deck]
+Forest
+Forest
+Skylasher
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Skylasher.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Skylasher > Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Skylasher.Power = 2
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
