@@ -1,0 +1,111 @@
+# Dragon-Kami's Egg and Dragon Egg die together to Bot2's Day of Judgment, and the Egg triggers for each (the
+# 2022-02-18 ruling); Hill Giant, no Dragon, triggers nothing. The first trigger casts Grizzly Bears, the second is
+# declined. Bot2's own Egg triggers for itself alone, not for Bot1's Dragons, and neither player is offered the
+# other's card with a hatching counter.
+
+[Bot1 Deck]
+Black Lotus
+The Dragon-Kami Reborn
+Mountain
+Mountain
+Dragon Egg
+Hill Giant
+Mox Ruby
+Grizzly Bears
+Island
+Island
+Mountain
+Craw Wurm
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+The Dragon-Kami Reborn
+Black Lotus
+Plains
+Day of Judgment
+Island
+Island
+Island
+Walking Corpse
+Island
+Island
+Island
+Colossal Dreadmaw
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Dragon-Kami Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.The Dragon-Kami Reborn.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Walking Corpse)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Craw Wurm)
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Colossal Dreadmaw)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon-Kami's Egg.Transformed = true
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Dragon Egg.Cast
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Day of Judgment.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Walking Corpse)
+Bot1.Choose(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose()
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose(Craw Wurm)
+Bot2.Choose(Walking Corpse)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Dragon Token; Grizzly Bears; Mountain; Mountain; Mountain; Mox Ruby
+Bot2.Battlefield = Plains; Walking Corpse
+Exile = (face down); (face down)
