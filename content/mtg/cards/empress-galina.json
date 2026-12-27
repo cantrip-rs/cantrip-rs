@@ -1,0 +1,8 @@
+{
+  "name": "Empress Galina",
+  "manaCost": "{3}{U}{U}",
+  "type": "Legendary Creature — Merfolk Noble",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{U}{U}, {T}: Gain control of target legendary permanent. (This effect lasts indefinitely.)"
+}
