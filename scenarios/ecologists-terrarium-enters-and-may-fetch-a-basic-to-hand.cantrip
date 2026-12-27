@@ -1,0 +1,35 @@
+# Ecologist's Terrarium ({2}): "When this artifact enters, you may search your library for a basic land card, reveal it, put it into your hand,
+# then shuffle." Bot1 accepts and fetches an Island into hand.
+
+[Bot1 Deck]
+Ecologist's Terrarium
+Mox Jet
+Mox Ruby
+Forest
+Island
+Forest
+Island
+Island x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ecologist's Terrarium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Jet; Mox Ruby; Ecologist's Terrarium
+Bot1.Hand = Forest; Island; Island; Island
+Bot1.Revealed = Island
+Bot1.Shuffles = 1
