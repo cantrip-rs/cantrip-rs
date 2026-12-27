@@ -3201,6 +3201,9 @@ pub enum LastingRuleKind {
     /// color words in the words of the spell or ability that made the rule (CR 612.1). Dread Charge's "black creatures you control
     /// can't be blocked this turn except by black creatures".
     CantBeBlockedExceptByColors(ColorSet),
+    /// "Can't be blocked by creature tokens" (CR 509.1b, 111.1): no token may block an attacker the rule takes in, one that entered after
+    /// it was made among them (CR 611.2c). Legion Loyalist's "creatures you control ... can't be blocked by creature tokens this turn".
+    CantBeBlockedByTokens,
     /// The affected set can block this many additional attackers; u32::MAX means any number.
     AdditionalBlocks(u32),
     /// "Can't be blocked by more than one creature" (CR 509.1b): a limit on each attacker the rule takes in, whichever creature

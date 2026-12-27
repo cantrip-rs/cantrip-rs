@@ -1,31 +1,20 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, triggers};
+use cantrip_mechanics::{effects, lasting_rules, triggers};
 use cantrip_oracle as oracle;
 
-/// "Can't be blocked by creature tokens" (CR 509.1b): asked of each possible block while the effect lasts. `on` is the creature the
-/// restriction is on, and it is the attacker only in a block of that creature; a token may not be the blocker.
-fn tokens_cant_block(q: &dyn Query, on: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
-    on != attacker || !q.obj(blocker).token
+/// "Creatures you control ... can't be blocked by creature tokens this turn" (CR 611.2c): it changes no characteristics, so its set is asked
+/// as the rule is read, and a creature that comes under your control later is taken in, while one that leaves it is let go.
+fn creatures_you_control(q: &dyn Query, asker: &Asker, _: Target, id: ObjectId) -> bool {
+    q.chars(id).is(CardType::Creature) && q.controller(id) == asker.controller
 }
 
-/// The `LastingBlockRule` of `tokens_cant_block`: the card lists it first in `lasting_block_rules`.
-const NO_TOKEN_BLOCKERS: LastingBlockRule = LastingBlockRule { text: "Can't be blocked by creature tokens", allows: tokens_cant_block };
-
-/// "Creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn" (CR
-/// 611.2a, 611.2c): the creatures you control as the ability resolves; the gains and the block rule are one instruction, so the
-/// state triggers judge them together.
+/// "Creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn" (CR 611.2a,
+/// 611.2c): the creatures you control as the ability resolves gain the keywords; which creatures the other part is about is
+/// determined independently. One instruction, so the state triggers judge the two together.
 fn first_strike_trample_and_no_token_blockers(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let creatures: Vec<ObjectId> =
-        g.state().battlefield().iter().copied().filter(|&id| g.controller(id) == you && g.chars(id).is(CardType::Creature)).collect();
     g.one_instruction(&mut |g| {
         effects::creatures_you_control_gain_until_end_of_turn::<{ Keywords::of(&[Keyword::FirstStrike, Keyword::Trample]).0 }>(g, item)?;
-        instruction(g, |g| {
-            for &creature in &creatures {
-                g.add_effect(item.object, creature, EffectKind::BlockRestriction { card: item.ability.card, index: 0 }, Duration::EndOfTurn);
-            }
-        });
-        Ok(())
+        lasting_rules::lasting_rule_this_turn(g, item)
     })
 }
 
@@ -35,6 +24,10 @@ pub static CARD: CardDef = CardDef {
         first_strike_trample_and_no_token_blockers,
         "Whenever this creature and at least two other creatures attack, creatures you control gain first strike and trample until end of turn and can't be blocked by creature tokens this turn.",
     )],
-    lasting_block_rules: &[NO_TOKEN_BLOCKERS],
+    lasting_rules: &[LastingRule {
+        text: "Creatures you control can't be blocked by creature tokens this turn.",
+        rule: LastingRuleKind::CantBeBlockedByTokens,
+        applies: creatures_you_control,
+    }],
     ..oracle::LEGION_LOYALIST
 };

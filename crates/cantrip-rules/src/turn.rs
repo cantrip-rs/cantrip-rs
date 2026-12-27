@@ -1816,7 +1816,7 @@ const BAND: Part = cantrip_api::select::part(&(crate::banding::selection as Sele
 /// (`EffectKind::BlockRestriction`), one that can block only creatures with flying, flying (CR 702.9b), shadow (CR 702.28b),
 /// horsemanship (CR 702.31b), fear (CR 702.36b), intimidate (CR 702.13b), skulk (CR 702.118b), landwalk (CR 702.14c),
 /// protection (CR 702.16f), or a resolved rule that only creatures of some colors may block a set the attacker is in
-/// (`LastingRuleKind::CantBeBlockedExceptByColors`). Menace (CR 702.111b) is about the
+/// (`LastingRuleKind::CantBeBlockedExceptByColors`) or no token may (`CantBeBlockedByTokens`). Menace (CR 702.111b) is about the
 /// whole declaration, not a pair.
 pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sources: &[ObjectId]) -> bool {
     let a = cx.chars(attacker);
@@ -1829,6 +1829,12 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
     // takes it in now (`LastingRuleKind::CantBeBlocked`: Veiling Oddity).
     if cx.s().effects.iter().any(|e| e.affected == attacker && e.kind == EffectKind::CantBeBlocked)
         || crate::static_rules::lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::CantBeBlocked).next().is_some()
+    {
+        return false;
+    }
+    // "Can't be blocked by creature tokens" of a set (`LastingRuleKind::CantBeBlockedByTokens`: Legion Loyalist).
+    if cx.s().obj(blocker).token
+        && crate::static_rules::lasting_rules_on(cx, cx.cards(), attacker, LastingRuleKind::CantBeBlockedByTokens).next().is_some()
     {
         return false;
     }

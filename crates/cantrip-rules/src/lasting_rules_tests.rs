@@ -35,6 +35,7 @@ const MUST_ATTACK: u8 = 1;
 const DOESNT_UNTAP: u8 = 2;
 const CANT_BE_BLOCKED: u8 = 3;
 const POWER_X_CANT_BLOCK: u8 = 4;
+const CANT_BE_BLOCKED_BY_TOKENS: u8 = 5;
 
 static RULES: CardDef = CardDef {
     name: "Lasting Rule Test Rules",
@@ -49,6 +50,7 @@ static RULES: CardDef = CardDef {
         },
         LastingRule { text: "Creatures without flying can't be blocked this turn.", rule: LastingRuleKind::CantBeBlocked, applies: without_flying },
         LastingRule { text: "Each creature with power X can't block this turn.", rule: LastingRuleKind::CantBlock, applies: of_the_power_named },
+        LastingRule { text: "Creatures without flying can't be blocked by creature tokens this turn.", rule: LastingRuleKind::CantBeBlockedByTokens, applies: without_flying },
     ],
     ..CardDef::BLANK
 };
@@ -242,6 +244,31 @@ fn a_rule_that_only_a_color_may_block_reaches_one_that_arrives_later_and_none_ou
         let who = |attacker: ObjectId| blockers.into_iter().filter(|&by| allowed.contains(&(by, attacker))).collect::<Vec<_>>();
         let black = if ended { blockers.to_vec() } else { blockers[..2].to_vec() };
         assert_eq!([who(early), who(late), who(outside)], [black.clone(), black, blockers.to_vec()]);
+    }
+}
+
+/// "Can't be blocked by creature tokens" of a set (Legion Loyalist): no token may block an attacker in the set, one that arrived
+/// after the rule began or has lost its abilities among them; a creature that is no token may, and a token may block one outside
+/// the set, or anything once the rule has ended.
+#[test]
+fn a_rule_that_no_token_may_block_reaches_one_that_arrives_later_and_none_outside_its_set() {
+    for ended in [false, true] {
+        let mut g = game();
+        let early = permanent(&mut g, &BEAR, P0);
+        rule(&mut g, CANT_BE_BLOCKED_BY_TOKENS, Target::None, Duration::EndOfTurn);
+        let late = permanent(&mut g, &BEAR, P0);
+        let outside = permanent(&mut g, &FLYER, P0);
+        let (token, card) = (permanent(&mut g, &FLYER, P1), permanent(&mut g, &FLYER, P1));
+        g.state.update_obj(token, |o| o.token = true);
+        effect(&mut g, early, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+        if ended {
+            g.state.effects_retain(|e| !matches!(e.kind, EffectKind::LastingRule { .. }));
+        }
+        let (_, blocks) = combat(&mut g, |_| [early, late, outside].map(|id| (id, Target::Player(P1))).to_vec());
+        let RequestKind::DeclareBlockers { allowed, .. } = blocks.expect("asked").kind else { unreachable!() };
+        let who = |attacker: ObjectId| [token, card].into_iter().filter(|&by| allowed.contains(&(by, attacker))).collect::<Vec<_>>();
+        let taken_in = if ended { vec![token, card] } else { vec![card] };
+        assert_eq!([who(early), who(late), who(outside)], [taken_in.clone(), taken_in, vec![token, card]]);
     }
 }
 
