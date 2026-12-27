@@ -1,0 +1,46 @@
+# Epicenter at exactly six cards in Bot1's graveyard is not threshold: only the target player (Bot2) sacrifices a land of its choice,
+# so Bot2 keeps one Plains and Bot1 keeps its Mountain (CR 701.21a, 608.2c). Bot1 plays Mountain on turn 1, casts six Black Lotuses
+# over turns 1, 3 and 5, and activates all six on turn 5 for red mana. Bot2 plays a Plains on turns 2 and 4.
+[Bot1 Deck]
+Epicenter
+Mountain
+Black Lotus x6
+Mountain x14
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Epicenter.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 1
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 7
