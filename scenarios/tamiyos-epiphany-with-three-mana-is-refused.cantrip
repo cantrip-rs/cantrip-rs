@@ -1,0 +1,26 @@
+# Tamiyo's Epiphany ({3}{U}) needs four mana. Three moxen on turn 1 give three, so the cast is refused for want of mana (CR 601.2f, 118.3);
+# the Epiphany stays in hand.
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Tamiyo's Epiphany
+Island
+Island
+Island
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Tamiyo's Epiphany.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Hand = Tamiyo's Epiphany; Island; Island; Island
+Bot1.Battlefield = Mox Pearl; Mox Ruby; Mox Jet
