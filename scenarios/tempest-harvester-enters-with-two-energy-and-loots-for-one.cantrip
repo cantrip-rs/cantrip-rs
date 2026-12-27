@@ -1,0 +1,43 @@
+# Tempest Harvester: "When this creature enters, you get {E}{E}" (CR 603.6a, 107.14) and "{T}, Pay {E}: Draw a card, then discard a
+# card." (CR 602.2). Cast on turn 3 with two Islands, it leaves two counters; on turn 5 it pays one of them. The Swamp on top of the
+# library is drawn first, so it is the card Bot1 can discard.
+
+[Bot1 Deck]
+Tempest Harvester
+Island x8
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tempest Harvester.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T5 Bot1.Main1]
+? Bot1.Library.Top = Swamp
+Bot1.Battlefield.Tempest Harvester.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+? Bot1.Graveyard = Swamp
+? Bot1.Energy = 1
+? Bot1.Battlefield.Tempest Harvester.Tapped = true
+
+[Expect]
+Turn = 5
+Bot1.Energy = 1
+Bot1.Battlefield.Tempest Harvester.Tapped = true
+Bot1.Graveyard = Swamp
