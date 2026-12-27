@@ -1,0 +1,60 @@
+# Voja is killed by Lightning Bolt with Tolsimir's Wolf ability on the stack: Bot1 still gains 3 life but the Hill Giant is dealt
+# no damage (the ruling of 2019-05-03, CR 701.14b).
+
+[Bot1 Deck]
+Tolsimir, Friend to Wolves
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Lightning Bolt
+Mountain
+Mox Ruby
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tolsimir, Friend to Wolves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Voja, Friend to Elves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Tolsimir, Friend to Wolves

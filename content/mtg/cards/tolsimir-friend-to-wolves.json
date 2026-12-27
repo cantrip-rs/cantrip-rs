@@ -1,0 +1,8 @@
+{
+  "name": "Tolsimir, Friend to Wolves",
+  "manaCost": "{2}{G}{G}{W}",
+  "type": "Legendary Creature — Elf Scout",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When Tolsimir enters, create Voja, Friend to Elves, a legendary 3/3 green and white Wolf creature token.\nWhenever a Wolf you control enters, you gain 3 life and that creature fights up to one target creature you don't control."
+}

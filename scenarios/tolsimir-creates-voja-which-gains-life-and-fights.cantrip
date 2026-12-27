@@ -1,0 +1,81 @@
+# Tolsimir's enters ability makes Voja, a legendary 3/3 Wolf token; as it enters, Bot1 gains 3 life and Voja fights Bot2's Hill
+# Giant: both die (CR 701.14a). A later Watchwolf gains 3 life with no target chosen.
+
+[Bot1 Deck]
+Tolsimir, Friend to Wolves
+Black Lotus
+Mox Emerald
+Mox Pearl
+Watchwolf
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Hill Giant
+Memnite
+Mountain
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Tolsimir, Friend to Wolves.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tolsimir, Friend to Wolves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voja, Friend to Elves.Types = Creature
+? Bot1.Battlefield.Voja, Friend to Elves.Subtypes = Wolf
+? Bot1.Battlefield.Voja, Friend to Elves.Supertypes = Legendary
+? Bot1.Battlefield.Voja, Friend to Elves.Colors = Green; White
+? Bot1.Battlefield.Voja, Friend to Elves.Power = 3
+? Bot1.Battlefield.Voja, Friend to Elves.Toughness = 3
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Watchwolf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tolsimir, Friend to Wolves.Types = Creature
+Bot1.Battlefield.Tolsimir, Friend to Wolves.Subtypes = Elf; Scout
+Bot1.Battlefield.Tolsimir, Friend to Wolves.Supertypes = Legendary
+Bot1.Battlefield.Tolsimir, Friend to Wolves.Power = 3
+Bot1.Battlefield.Tolsimir, Friend to Wolves.Toughness = 3
+Bot1.Life = 26
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Watchwolf.Damage = 0
