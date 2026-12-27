@@ -1,0 +1,14 @@
+{
+  "name": "Halvar, God of Battle",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — God",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Creatures you control that are enchanted or equipped have double strike.\nAt the beginning of each combat, you may attach target Aura or Equipment attached to a creature you control to target creature you control.",
+  "backFace": {
+    "name": "Sword of the Realms",
+    "manaCost": "{1}{W}",
+    "type": "Legendary Artifact — Equipment",
+    "oracleText": "Equipped creature gets +2/+0 and has vigilance.\nWhenever equipped creature dies, return it to its owner's hand.\nEquip {1}{W}"
+  }
+}
