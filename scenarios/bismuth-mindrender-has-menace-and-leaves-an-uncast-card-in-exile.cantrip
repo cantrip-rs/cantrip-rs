@@ -1,0 +1,56 @@
+# One creature can't block it (CR 702.111b). Bot1 declines to cast Memnite, whose mana value 0 would cost no life, and
+# may not cast it afterwards; the next time it casts Phyrexian Walker for nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Bismuth Mindrender
+Swamp
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x7
+Memnite
+Island
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bismuth Mindrender.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bismuth Mindrender > Bot2)
+! Bot2.Block(Bot2.Battlefield.Ornithopter#1 > Bot1.Battlefield.Bismuth Mindrender)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+? Exile = Island; Memnite
+! Bot1.Exile.Memnite.Cast
+[T4 Bot2.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bismuth Mindrender > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield = Bismuth Mindrender; Mox Jet; Phyrexian Walker

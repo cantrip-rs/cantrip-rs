@@ -1,0 +1,48 @@
+# Bismuth Mindrender costs {3}{B}: refused with four red mana, and {R} is left over. Its damage makes Bot2 exile a Swamp
+# and then Lightning Bolt, which Bot1 casts by paying 1 life, its mana value (CR 118.9).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Bismuth Mindrender
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x8
+Swamp
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Bismuth Mindrender.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bismuth Mindrender.Cast
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bismuth Mindrender > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Exile = Swamp; Lightning Bolt
+Bot1.Accept
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 13
+Exile = Swamp
+Bot2.Graveyard = Lightning Bolt; Island
+Bot1.Battlefield.Bismuth Mindrender.Keywords = Menace
+Bot1.Battlefield.Bismuth Mindrender.Colors = (absent)
