@@ -1,0 +1,52 @@
+# Ring of Valkas: the red Mons's Goblin Raiders attacks the turn it came in (haste). The counter comes on Bot1's upkeep, not
+# Bot2's (CR 603.2), and only while the creature is red: moved to a colorless Memnite, neither gets one, though the ability
+# triggers (the "if" is asked as it resolves, CR 603.4).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ring of Valkas
+Mons's Goblin Raiders
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ring of Valkas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Ring of Valkas.Activate(Mons's Goblin Raiders)
+? Bot1.Mana =
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Mons's Goblin Raiders > Bot2)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ring of Valkas.Activate(Memnite)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Mons's Goblin Raiders.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 2
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = Haste
