@@ -1290,6 +1290,21 @@ pub fn an_opponent_sacrifices(q: &dyn Query, me: &Asker, event: &Event, kind: Ca
 pub const AN_OPPONENT_SACRIFICES_A_CREATURE: Trigger =
     when_asked(EventMask::ZONE_CHANGE, |q, me, event| an_opponent_sacrifices(q, me, event, CardType::Creature));
 
+/// "Whenever an opponent sacrifices a nontoken permanent" (CR 701.21a, 603.10a, 111.7): the nontoken permanent an opponent of the
+/// trigger's controller sacrificed, read as it was when it left, so one sacrificed as a cost counts. Its subject is that permanent,
+/// and `data[0]` is the opponent who sacrificed it, so the effect can ask that player. The card it became is put with
+/// `effects::return_what_it_became_under`.
+/// A token is no card to put anywhere (CR 111.7). It That Betrays and Nazgûl Battle-Mace print it.
+pub fn an_opponent_sacrifices_a_nontoken_permanent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = sacrificed(event).filter(|&old| !q.obj(old).token)?;
+    let who = q.controller(old);
+    if q.state().opponents(me.controller).any(|opponent| opponent == who) {
+        Some(Fired { subject: Target::Object(old), data: [who.0 as u32, 0] })
+    } else {
+        None
+    }
+}
+
 /// "Whenever you create [a token]" (CR 701.7a, 111.2): the token `player` created, for the card to judge the quality it names.
 /// The player who creates a token is its owner (CR 111.2). A creation, not an entry: a copy of a permanent spell that becomes a
 /// token as it resolves was not created (CR 111.13). Each token created is its own event, however many are created together
