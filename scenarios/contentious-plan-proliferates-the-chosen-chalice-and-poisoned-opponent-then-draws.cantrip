@@ -1,0 +1,64 @@
+# Contentious Plan {1}{U} sorcery: "Proliferate. Draw a card." Each player casts four Moxen and a kicked Everflowing Chalice
+# on turn 1 and 2, so each Chalice has one charge counter. On turn 3 Bot1 pays for Plague Myr with Mox Jet and Mox Emerald.
+# On turn 5 the Myr attacks Bot2 unblocked, so Bot2 has one poison counter. In main 2 Bot1 casts the Plan with Mox Sapphire
+# ({U}) and Mox Ruby, then chooses Bot1's Chalice and Bot2, but not Bot2's Chalice. The chosen ones each get a counter
+# (Bot1's Chalice two charge, Bot2 two poison), the unchosen Chalice stays at one, and Bot1 draws a card
+# (three cards in hand: two before the draw).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Plague Myr
+Contentious Plan
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Everflowing Chalice
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Plague Myr.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Plague Myr > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Contentious Plan.Cast
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice; Bot2)
+
+[Expect]
+Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 2
+Bot2.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot2.Poison = 2
+Bot1.Hand.Count = 3
