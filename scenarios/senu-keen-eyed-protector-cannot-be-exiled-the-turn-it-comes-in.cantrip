@@ -1,0 +1,22 @@
+# The ability's cost has {T}: Senu came under Bot1's control this turn, so it can't be activated (CR 302.6). On turn 3 it can.
+[Bot1 Deck]
+Black Lotus
+Senu, Keen-Eyed Protector
+Plains x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Senu, Keen-Eyed Protector.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Senu, Keen-Eyed Protector.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Senu, Keen-Eyed Protector.Activate
+
+[Expect]
+Exile = Senu, Keen-Eyed Protector
+Bot1.Life = 22

@@ -1,0 +1,32 @@
+# "A legendary creature you control": Bot2's Isamaru attacks Bot1 on turn 4 and isn't blocked, and Senu stays in exile. Bot1 gained 2 on
+# turn 3 and loses 2 here.
+[Bot1 Deck]
+Black Lotus
+Senu, Keen-Eyed Protector
+Plains x18
+
+[Bot2 Deck]
+Plains
+Isamaru, Hound of Konda
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Senu, Keen-Eyed Protector.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Senu, Keen-Eyed Protector.Activate
+[T4 Bot2.Main1]
+? Bot1.Life = 22
+Bot2.Attack(Isamaru, Hound of Konda)
+[T4 Bot2.DeclareBlockers]
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Senu, Keen-Eyed Protector
+Bot1.Life = 20

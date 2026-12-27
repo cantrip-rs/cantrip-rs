@@ -1,0 +1,46 @@
+# {T}, Exile Senu: You gain 2 life and scry 2 (20 to 22; Swamp stays on top, Forest goes to the bottom). Then Isamaru, a legendary creature, attacks
+# with Savannah Lions, neither is blocked, and Senu's ability triggers once from exile (CR 509.3g): Senu enters attacking and, as
+# nothing says "tapped", untapped (CR 508.4). It hits for 2 along with the other two: Bot2 goes to 14.
+[Bot1 Deck]
+Black Lotus
+Senu, Keen-Eyed Protector
+Isamaru, Hound of Konda
+Savannah Lions
+Plains
+Plains
+Plains
+Mountain
+Swamp
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Senu, Keen-Eyed Protector.Cast
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Senu, Keen-Eyed Protector.Activate
+? Exile = Senu, Keen-Eyed Protector
+? Bot1.Life = 20
+Bot1.Arrange(Swamp | Forest)
+? Bot1.Life = 22
+? Bot1.Library.Top = Swamp
+Bot1.Attack(Isamaru, Hound of Konda; Savannah Lions)
+[T3 Bot1.DeclareBlockers]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Isamaru, Hound of Konda > Bot2; Savannah Lions > Bot2; Senu, Keen-Eyed Protector > Bot2
+? Bot1.Battlefield.Senu, Keen-Eyed Protector.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 0
+Bot2.Life = 14

@@ -1,0 +1,27 @@
+# The ability triggers as blockers are declared (CR 509.3g). Senu is exiled later in that step, when Isamaru already isn't blocked: it was
+# on the battlefield at the moment that counts and it does not come back.
+[Bot1 Deck]
+Black Lotus
+Senu, Keen-Eyed Protector
+Isamaru, Hound of Konda
+Plains x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Senu, Keen-Eyed Protector.Cast
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda)
+[T3 Bot1.DeclareBlockers]
+? Stack.Count = 0
+Bot1.Battlefield.Senu, Keen-Eyed Protector.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Senu, Keen-Eyed Protector
+Bot1.Life = 22
+Bot2.Life = 18
