@@ -1,0 +1,8 @@
+{
+  "name": "Draconic Muralists",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Dragon Bard",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature dies, you may search your library for a Dragon card, reveal it, put it into your hand, then shuffle."
+}

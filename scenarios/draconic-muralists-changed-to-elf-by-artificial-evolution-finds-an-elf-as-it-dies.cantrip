@@ -1,0 +1,49 @@
+# "Dragon" is a creature type word in Draconic Muralists' text (CR 612.2). Artificial Evolution changes it to Elf on the permanent;
+# when Lightning Bolt kills it, the ability it had as it last existed on the battlefield triggers (CR 603.10a), refuses Amethyst
+# Dragon and finds Llanowar Elves.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Draconic Muralists
+Artificial Evolution
+Lightning Bolt
+Island
+Amethyst Dragon
+Llanowar Elves
+Island x8
+
+[Bot2 Deck]
+Opt x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Draconic Muralists.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Draconic Muralists; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Draconic Muralists; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Amethyst Dragon)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Bot1.Hand = Island; Llanowar Elves
+Bot1.Revealed = Llanowar Elves
+Bot1.Shuffles = 1

@@ -1,0 +1,45 @@
+# Draconic Muralists searches for "a Dragon card" of any card type (CR 109.2a): Hill Giant is refused, and so are two Dragons;
+# Nameless Inversion, a Kindred Instant with changeling (CR 702.73a), is found.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Draconic Muralists
+Lightning Bolt
+Island x2
+Amethyst Dragon
+Nameless Inversion
+Hill Giant
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Draconic Muralists.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Draconic Muralists)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Hill Giant)
+! Bot1.Search(Amethyst Dragon; Nameless Inversion)
+Bot1.Search(Nameless Inversion)
+
+[Expect]
+Bot1.Hand = Island; Island; Nameless Inversion
+Bot1.Revealed = Nameless Inversion
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1

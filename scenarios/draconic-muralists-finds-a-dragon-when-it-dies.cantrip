@@ -1,0 +1,36 @@
+# Draconic Muralists, {3}{G} 4/3: "When this creature dies, you may search your library for a Dragon card, reveal it, put it into your
+# hand, then shuffle." Lightning Bolt (paid with Mox Ruby) kills it; Bot1 accepts and finds Amethyst Dragon. Forest and Black Lotus pay for it.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Black Lotus
+Draconic Muralists
+Lightning Bolt
+Island x2
+Amethyst Dragon
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Draconic Muralists.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Draconic Muralists)
+Bot1.Pass
+Bot1.Accept
+Bot1.Search(Amethyst Dragon)
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Ruby
+Bot1.Hand = Island; Island; Amethyst Dragon
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Amethyst Dragon
