@@ -1,0 +1,44 @@
+# The four-counter Incubator becomes a 4/4 Phyrexian Token on turn 3 (CR 701.53b; {2} from Plains and Swamp). It has vigilance from
+# Phyrexian Awakening: it attacks on that turn, deals 4 damage and stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Swamp
+Phyrexian Awakening
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phyrexian Awakening.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Incubator Token.Activate(Ability: Transform)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Token > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield.Phyrexian Token.Tapped = false
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Token.Power = 4
+Bot1.Battlefield.Phyrexian Token.Toughness = 4
+Bot1.Battlefield.Phyrexian Token.Subtypes = Phyrexian
+Bot1.Battlefield.Phyrexian Token.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Phyrexian Token.Tapped = false

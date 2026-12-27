@@ -1,0 +1,31 @@
+# Phyrexian Awakening: "Phyrexians you control have vigilance". Bot1's Phyrexian Walker, no token, has the bonus;
+# Bot1's Memnite, no Phyrexian, and Bot2's Phyrexian Walker don't.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x2
+Phyrexian Awakening
+Phyrexian Walker
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phyrexian Awakening.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 2
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Keywords = Vigilance
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Phyrexian Walker.Keywords = (absent)
