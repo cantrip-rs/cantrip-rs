@@ -1,0 +1,68 @@
+# Moan of the Unhallowed is refused on turn 3 with three sources for {2}{B}{B}. On turn 5 Swamp, Mox Jet, Island and Island pay
+# it exactly and two Zombies arrive. The flashback {5}{B}{B} is refused with five sources on turn 7 and with six on turn 9. On
+# turn 11 seven sources pay it exactly, two more Zombies arrive, and Moan of the Unhallowed is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Moan of the Unhallowed
+Island
+Island
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Moan of the Unhallowed.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Moan of the Unhallowed.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Zombie Token#1.Power = 2
+? Bot1.Battlefield.Zombie Token#2.Power = 2
+? Bot1.Battlefield.Zombie Token#2.Toughness = 2
+? Bot1.Battlefield.Zombie Token#2.Colors = Black
+? Bot1.Battlefield.Zombie Token#2.Subtypes = Zombie
+? Bot1.Battlefield.Zombie Token#2.Tapped = false
+? Bot1.Battlefield.Zombie Token#3 = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Graveyard.Moan of the Unhallowed.Cast(Ability: Flashback; Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Graveyard.Moan of the Unhallowed.Cast(Ability: Flashback; Mana: short)
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Moan of the Unhallowed.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T11 Bot1.Main2]
+! Bot1.Exile.Moan of the Unhallowed.Cast(Ability: Flashback)
+
+[Expect]
+Exile = Moan of the Unhallowed
+Bot1.Battlefield.Zombie Token#4.Power = 2
+Bot1.Battlefield.Zombie Token#5 = (absent)
