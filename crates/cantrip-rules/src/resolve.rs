@@ -85,7 +85,7 @@ fn target_specs(cards: &CardTable, state: &GameState, item: &StackItem) -> &'sta
             match (def.split, item.way) {
                 (Some((left, _)), WAY_SPLIT_LEFT) if def.fuse => left.spell_targets(),
                 (Some((_, right)), WAY_SPLIT_RIGHT) if def.fuse => right.spell_targets(),
-                // With the land its awaken cost adds (CR 702.113b).
+                // With the land its awaken cost adds (CR 702.113b), or those its cleave cost leaves its text (CR 702.148a).
                 _ => cards.spell_targets_by_way(state.obj(item.object).card, def, item.way),
             }
         }

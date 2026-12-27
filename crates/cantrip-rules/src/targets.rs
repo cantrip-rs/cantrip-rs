@@ -286,10 +286,11 @@ pub(crate) fn targets_with_cast(cards: &CardTable, def: &'static CardDef) -> boo
     def.modal.is_none() && !def.late_targets && def.gift.is_none() && def.divide.is_none() && targets_with_action(specs) && specs[0].if_paid.is_none()
 }
 
-/// `targets_with_cast` of the card `card` cast as `def` by its way `way`: a spell cast for its awaken cost has its land too (CR
-/// 702.113b), so its targets are asked slot by slot, whatever its own are.
+/// `targets_with_cast` of the card `card` cast as `def` by its way `way`: a spell whose way gives it other targets than its
+/// own (`CardTable::targets_of_way`: awaken's land, CR 702.113b; cleave's wider words, CR 702.148a) is asked for them slot by
+/// slot, whatever its own are.
 pub(crate) fn targets_with_way(cards: &CardTable, card: CardId, def: &'static CardDef, way: u8) -> bool {
-    !cards.awakens(card, way) && targets_with_cast(cards, def)
+    cards.targets_of_way(card, way).is_none() && targets_with_cast(cards, def)
 }
 
 /// Fills in a spell option's targets, or checks that its modes and targets could be announced: a modal spell needs

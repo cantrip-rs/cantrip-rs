@@ -1167,6 +1167,8 @@ impl<'a> Projector<'a> {
                 EffectKind::PlayerHexproofFrom(qualities) if e.controller == p => format!("{you} have {}", hexproof_from_text(qualities).replacen("Hexproof", "hexproof", 1)),
                 EffectKind::ManaKept(mana) if e.controller == p => format!("{you} don't lose unspent {} mana as steps and phases end", mana.color().map_or("colorless", |c| c.name()).to_lowercase()),
                 EffectKind::CantActivatePowerUp => "Power-up abilities can't be activated".to_string(),
+                EffectKind::DamageCantBePrevented => "Damage can't be prevented".to_string(),
+                EffectKind::MaximumHandSizeReduced(by) if e.controller == p => format!("{} maximum hand size is reduced by {by}", if p == self.viewer { "Your" } else { "Their" }),
                 EffectKind::CreaturesAssignDamageByToughness if e.controller == p => {
                     format!("{} creatures with toughness greater than power assign combat damage equal to toughness", if p == self.viewer { "Your" } else { "Their" })
                 }

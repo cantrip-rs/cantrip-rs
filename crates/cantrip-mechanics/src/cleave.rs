@@ -2,7 +2,8 @@
 //! the words in square brackets from this spell's text." Winged Portent prints it.
 //!
 //! A card with cleave lists `way(cost, text)` as its only alternative cost; its effect asks `cleaved` of the resolving
-//! spell to decide whether the bracketed words are there.
+//! spell to decide whether the bracketed words are there. Where they are part of a target's description, the way lists the
+//! targets of the text without them: `cleave::way(..).targets(&[..])` (`WayDef::targets`).
 
 use cantrip_api::*;
 

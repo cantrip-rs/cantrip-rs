@@ -2266,6 +2266,11 @@ pub enum EffectKind {
     /// later included. A rule about the game, not an object: it outlives its `affected` object, the source (CR 611.2c). With
     /// `Duration::EndOfExtraTurn` it applies in that extra turn only.
     CantActivatePowerUp,
+    /// "Damage can't be prevented" (CR 615.12) while the effect applies: no prevention effect prevents damage from any source to any
+    /// permanent or player. A rule about the game, not an object: it outlives its `affected` object, the source (CR 611.2c). With
+    /// `Duration::EndOfExtraTurn` it applies in that extra turn only: Alchemist's Gambit's "during that turn, damage can't be
+    /// prevented". `Game::damage_cant_be_prevented` says it of the turn under way.
+    DamageCantBePrevented,
     /// "Can't attack" (CR 508.1c) for as long as the effect lasts: a restriction on declaring the creature as an attacker.
     CantAttack,
     /// "Can't attack [player]", optionally "or planeswalkers [player] controls" or, `battles` too, "or a permanent [player]
@@ -2359,6 +2364,11 @@ pub enum EffectKind {
     /// the permanents' `PlayRule::MaximumHandSize` (CR 613.11). About the player, so it outlives its `affected` object, which
     /// is only the source.
     MaximumHandSize(Option<u32>),
+    /// "Your maximum hand size is reduced by [N]" (CR 402.2, 611.2a) for as long as it lasts: Inspired Idea's "for the rest of the
+    /// game" (`Duration::Indefinite`). It takes N from what the effects before it in timestamp order left (CR 613.11, 613.7), as
+    /// `PlayRule::MaximumHandSizeReducedOf` does for a static ability, so two add up and a later one that sets the maximum
+    /// replaces it. About the effect's controller, so it outlives its `affected` object, which is only the source.
+    MaximumHandSizeReduced(u32),
     /// "You may play [N] additional land[s] this turn" (CR 305.2, 611.2c): the effect's controller may play N more lands than
     /// they otherwise could for as long as it lasts (`Duration::EndOfTurn`). Added to every other such effect and to the
     /// static abilities that do the same (`PlayRule::ExtraLandPlays`): the number of lands a player can play is the sum
@@ -2660,6 +2670,7 @@ impl EffectKind {
                 | EffectKind::PlayerHexproof
                 | EffectKind::PlayerHexproofFrom(_)
                 | EffectKind::CantActivatePowerUp
+                | EffectKind::DamageCantBePrevented
                 | EffectKind::PlayerProtectionFromEverything
                 | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::ManaKept(_)
@@ -2667,6 +2678,7 @@ impl EffectKind {
                 | EffectKind::InstantLoyalty(_)
                 | EffectKind::LoyaltyTwice
                 | EffectKind::MaximumHandSize(_)
+                | EffectKind::MaximumHandSizeReduced(_)
                 | EffectKind::ExtraLandPlays(_)
                 | EffectKind::CantGainLife(_)
                 | EffectKind::LifeTotalCantChange(_)

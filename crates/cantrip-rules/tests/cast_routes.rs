@@ -41,6 +41,7 @@ static HAND_WAY: WayDef = WayDef {
     turn_up: Cost::NONE,
     turn_up_change: None,
     cost_change: None,
+    targets: None,
 };
 
 /// One that casts it from its owner's graveyard only.
@@ -57,6 +58,7 @@ static GRAVEYARD_WAY: WayDef = WayDef {
     turn_up: Cost::NONE,
     turn_up_change: None,
     cost_change: None,
+    targets: None,
 };
 
 static WAY_SPELL: CardDef = CardDef { name: "Route Way Probe", ways: &[HAND_WAY, GRAVEYARD_WAY], ..PROBE_SPELL };

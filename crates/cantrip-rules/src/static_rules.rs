@@ -588,12 +588,13 @@ fn damage_sources<'a>(cx: &'a Cx, kinds: &[RuleList]) -> impl Iterator<Item = Ru
     sources(cx, kinds).chain(spells.flat_map(move |id| source_texts(cx, id, has)))
 }
 
-/// Whether a static ability, or a resolved rule about a set that takes the recipient in (CR 611.2c,
-/// `LastingRuleKind::DamageCantBePrevented`), makes the damage `source` is about to deal to `target` unpreventable (CR 615.12).
+/// Whether a static ability, a resolved effect about all damage (`EffectKind::DamageCantBePrevented`), or a resolved rule about a
+/// set that takes the recipient in (CR 611.2c, `LastingRuleKind::DamageCantBePrevented`), makes the damage `source` is about to deal to `target` unpreventable (CR 615.12).
 pub fn damage_cant_be_prevented(cx: &Cx, source: ObjectId, target: Target, combat: bool) -> bool {
     damage_sources(cx, &[RuleList::UnpreventableDamage]).any(|t| {
         t.def.unpreventable_damage.iter().enumerate().any(|(k, rule)| rule(cx, &t.asker(cx, RuleList::UnpreventableDamage, k), source, target, combat))
-    }) || resolved_rule_on_recipient(cx, target, LastingRuleKind::DamageCantBePrevented)
+    }) || cx.s().effects.iter().any(|e| e.kind == EffectKind::DamageCantBePrevented && !waits(cx, e))
+        || resolved_rule_on_recipient(cx, target, LastingRuleKind::DamageCantBePrevented)
 }
 
 /// Whether a static ability, or a resolved rule about a set that takes the recipient in (CR 611.2c,
@@ -1997,11 +1998,13 @@ pub fn phase_in_banned(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -
 }
 
 /// Whether the effect `e` is about a turn or phase that has not begun (CR 611.2a), and so applies to nothing yet: "during
-/// [a player's] next turn" (`Duration::DuringNextTurnOf`), "during that combat phase", an added one (`Duration::DuringCombatPhase`).
+/// [a player's] next turn" (`Duration::DuringNextTurnOf`), "during that combat phase", an added one
+/// (`Duration::DuringCombatPhase`), "during that turn", an extra one (`Duration::EndOfExtraTurn`).
 pub fn waits(q: &dyn Query, e: &ContinuousEffect) -> bool {
     match e.duration {
         Duration::DuringNextTurnOf(_) => true,
         Duration::DuringCombatPhase(phase) => phase != q.state().turn.phase_id,
+        Duration::EndOfExtraTurn(turn) => turn != q.state().turn.extra,
         _ => false,
     }
 }

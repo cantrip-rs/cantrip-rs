@@ -357,6 +357,7 @@ pub(crate) fn cast(
     item.exile_instead = ExileInsteads::of(exile_instead);
     item.flashback = flashback;
     // Overload (CR 702.96a): "each" for "target", so nothing is targeted. Awaken (CR 702.113b): a land after its own targets.
+    // Cleave (CR 702.148a): the targets of its text without the bracketed words.
     let specs: &[TargetSpec] = cx.cards().spell_targets_by_way(printed, def, way);
     let with_the_cast = targets_with_way(cx.cards(), printed, def, way);
     // CR 118.8: an additional cost is owed with every way of casting it; its mana joins the total.
