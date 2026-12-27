@@ -1,0 +1,40 @@
+# Grixis Panorama reads the basic land types from its own text (CR 612.2): Magical Hack changes "Swamp" to "Forest" on the
+# land, so the ability refuses the Swamp and finds the Forest.
+
+[Bot1 Deck]
+Grixis Panorama
+Mox Sapphire
+Magical Hack
+Plains
+Plains
+Plains
+Plains
+Plains
+Swamp
+Forest
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Grixis Panorama.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Grixis Panorama)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Forest)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Grixis Panorama.Activate(Ability: {1}, {T}, Sacrifice this land)
+! Bot1.Search(Swamp)
+Bot1.Search(Forest)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Plains; Forest
+Bot1.Shuffles = 1

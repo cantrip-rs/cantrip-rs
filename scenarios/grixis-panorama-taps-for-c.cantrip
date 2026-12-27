@@ -1,0 +1,20 @@
+# Grixis Panorama: "{T}: Add {C}." On turn 1 the land is played and tapped for {C}; the pool holds exactly {C} (CR 605.1a).
+
+[Bot1 Deck]
+Grixis Panorama
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Grixis Panorama.Play
+Bot1.Battlefield.Grixis Panorama.Activate
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Grixis Panorama.Tapped = true
