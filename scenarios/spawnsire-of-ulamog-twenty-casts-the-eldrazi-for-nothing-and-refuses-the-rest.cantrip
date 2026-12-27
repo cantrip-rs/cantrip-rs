@@ -1,0 +1,166 @@
+# Spawnsire of Ulamog (CR 118.9, 400.11b, 601.2b): on turn 11 Bot1 has nine Sol Rings from earlier turns, Mox Pearl, and a tenth Sol
+# Ring drawn that turn. Mox Pearl and the nine Sol Rings give 19 mana, the tenth Sol Ring costs 1 and gives 2, so exactly 20 is
+# there for the {20} ability. Its resolution offers the Eldrazi in Bot1's sideboard (Kozilek's Channeler) and no other card: Lightning
+# Bolt and the Forest are refused. Kozilek's Channeler is cast for nothing, and the pool is empty after the ability.
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Sol Ring
+Sol Ring
+Sol Ring
+Sol Ring
+Spawnsire of Ulamog
+Sol Ring x30
+
+[Bot1 Sideboard]
+Kozilek's Channeler
+Lightning Bolt
+Forest
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#3.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#4.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#5.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Sol Ring#3.Activate
+Bot1.Battlefield.Sol Ring#4.Activate
+Bot1.Battlefield.Sol Ring#5.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#6.Activate
+Bot1.Hand.Spawnsire of Ulamog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#7.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#8.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#9.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Sol Ring#3.Activate
+Bot1.Battlefield.Sol Ring#4.Activate
+Bot1.Battlefield.Sol Ring#5.Activate
+Bot1.Battlefield.Sol Ring#6.Activate
+Bot1.Battlefield.Sol Ring#7.Activate
+Bot1.Battlefield.Sol Ring#8.Activate
+Bot1.Battlefield.Sol Ring#9.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#10.Activate
+Bot1.Battlefield.Spawnsire of Ulamog.Activate(Ability: Cast)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Forest)
+Bot1.Choose(Kozilek's Channeler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Kozilek's Channeler.Power = 4
+Bot1.Battlefield.Spawnsire of Ulamog.Power = 7
+Bot1.Sideboard = Lightning Bolt; Forest
+Stack.Count = 0

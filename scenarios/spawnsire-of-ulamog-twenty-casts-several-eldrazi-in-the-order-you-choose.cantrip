@@ -1,0 +1,105 @@
+# Spawnsire of Ulamog's {20} ability casts any number of Eldrazi spells one after another, in the order Bot1 chooses, while it
+# resolves (CR 608.2g). An Eldrazi spell is one of any card type with that subtype: the kindred sorcery Skittering Invasion, the
+# kindred Aura Eldrazi Conscription (on Spawnsire), the instant Nameless Inversion, an Eldrazi by changeling (on Bot2's
+# Ornithopter), and Kozilek's Channeler. Goblin Piker is refused, and Emrakul's Hatcher, which could be cast, is left outside.
+
+[Variant]
+Bot1: hand 11; maximum 15
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Spawnsire of Ulamog
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Bot1 Sideboard]
+Skittering Invasion
+Kozilek's Channeler
+Eldrazi Conscription
+Nameless Inversion
+Emrakul's Hatcher
+Goblin Piker
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Spawnsire of Ulamog.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Spawnsire of Ulamog.Activate(Ability: Cast)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Goblin Piker)
+Bot1.Choose(Skittering Invasion)
+Bot1.Choose(Eldrazi Conscription)
+Bot1.Target(Bot1.Battlefield.Spawnsire of Ulamog)
+Bot1.Choose(Nameless Inversion)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Choose(Kozilek's Channeler)
+Bot1.Choose()
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spawnsire of Ulamog.Power = 17
+? Bot2.Graveyard = Ornithopter
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Mana = {R}
+Bot1.Sideboard = Emrakul's Hatcher; Goblin Piker
+Bot1.Battlefield.Eldrazi Spawn Token#5.Power = 0
+Bot1.Battlefield.Kozilek's Channeler.Power = 4
