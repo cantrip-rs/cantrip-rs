@@ -1,0 +1,63 @@
+# Triton Cavalry says "targets this creature": Bot1's Brute Force on Mons's Goblin Raiders triggers nothing, so Bot2's Eidolon of Philosophy
+# (an enchantment, which a heroic return could otherwise target) stays on the battlefield. The Raiders is 1/1 + 3/3 = 4/4 (CR 603.2, 601.2c).
+# The refusal line asserts that no "may" choice is offered at all: a heroic trigger would offer one.
+
+[Bot1 Deck]
+Triton Cavalry
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mons's Goblin Raiders
+Brute Force
+Mountain x10
+
+[Bot2 Deck]
+Eidolon of Philosophy
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Eidolon of Philosophy.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+? Stack.Count = 1
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 4
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 4
+Bot2.Battlefield.Eidolon of Philosophy.Power = 1

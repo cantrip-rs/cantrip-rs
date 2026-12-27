@@ -1,0 +1,50 @@
+# Triton Cavalry says "targets this creature" for its controller only: Bot2's Brute Force on the Cavalry on T2 does not trigger it, so
+# Bot1's Aegis of Honor stays on the battlefield (CR 603.2).
+
+[Bot1 Deck]
+Triton Cavalry
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Aegis of Honor
+Mountain x12
+
+[Bot2 Deck]
+Brute Force
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aegis of Honor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Cavalry.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Brute Force.Cast(Bot1.Battlefield.Triton Cavalry)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Triton Cavalry.Power = 5
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Triton Cavalry.Power = 5

@@ -1,0 +1,8 @@
+{
+  "name": "Triton Cavalry",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, you may return target enchantment to its owner's hand."
+}
