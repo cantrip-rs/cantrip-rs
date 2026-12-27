@@ -1,0 +1,56 @@
+# Culmination of Studies {X}{U}{R} with X = 5: an Island, an Island, a Counterspell, a Shock and Goblin Electromancer, a
+# blue and red card, are exiled. That makes two Treasures, two cards drawn (Counterspell and the Electromancer) and 2
+# damage to each opponent (Shock and the Electromancer). The next card of the library, a Memnite, is not exiled but
+# drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mana Crypt
+Mana Crypt
+Mox Pearl
+Culmination of Studies
+Swamp
+Forest
+Island
+Island
+Counterspell
+Shock
+Goblin Electromancer
+Memnite
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Culmination of Studies.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Exile = Counterspell; Goblin Electromancer; Island; Island; Shock
+Bot1.Hand = Forest; Memnite; Ornithopter; Swamp
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
