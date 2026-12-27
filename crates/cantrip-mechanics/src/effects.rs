@@ -6592,7 +6592,7 @@ pub fn that_player_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) 
 
 /// "That player loses `N` life and you gain `N` life" (CR 119.3, 608.2c): the player a trigger fired about
 /// (`Fired::about(Target::Player(..))`) loses the life, then the ability's controller gains it whether or not the loss happened.
-/// Kambal, Consul of Allocation and Knights of the Black Rose print it.
+/// Kambal, Consul of Allocation, Knights of the Black Rose, Trespasser's Curse and Accursed Witch's Infectious Curse print it.
 pub fn that_player_loses_life_you_gain_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Player(player) = item.subject else { return Ok(()) };
     g.lose_life(player, N);
