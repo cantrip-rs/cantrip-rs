@@ -222,7 +222,8 @@ pub enum Event {
         put_by: Option<PlayerId>,
         /// The old permanent this Aura enchanted when it left the battlefield (CR 400.7f): it left in this same move
         /// batch, or the Aura followed it to its owner's graveyard by the unattached-Aura state-based action (704.5m).
-        /// Rules-derived from the actual moves after replacement, never inferred from a later unrelated move.
+        /// Rules-derived from the actual moves after replacement, never inferred from a later unrelated move. It is set in both
+        /// cases: which of the two it was - what the Aura was attached to as it last existed - is `Query::last_attached_to`.
         enchanted_left: Option<ObjectId>,
         /// Continuous hand visibility on each side of this move. These are actual-time observations, not a later
         /// query of a revealing source that may have left. The old and new sides can differ in a simultaneous batch.

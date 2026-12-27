@@ -3569,6 +3569,10 @@ pub struct LastKnown {
     pub attacked: Target,
     /// Whether an Aura enchanted this object as it left or phased out (CR 303.4b, 608.2h).
     pub enchanted: bool,
+    /// Whether the permanent it was attached to (`Obj::attached_to`, which its row keeps) was still on the battlefield as this left
+    /// or phased out, leaving with it included (CR 303.4b, 301.5a, 608.2h). False for one attached to nothing by then: an Aura
+    /// put into its owner's graveyard after what it enchanted had left (CR 704.5m). `Query::last_attached_to` asks this.
+    pub attached: bool,
     /// Whether it was modified (CR 700.9: a counter on it, equipped, or enchanted by an Aura its controller controlled) as it left
     /// the battlefield or phased out (CR 608.2h): "if a modified creature died under your control this turn" asks this.
     pub modified: bool,

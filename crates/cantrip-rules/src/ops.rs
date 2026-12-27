@@ -4083,9 +4083,10 @@ fn cease_together_as(cx: &mut Cx, objects: &[(Zone, ObjectId)], then: Option<&cr
     } else { Vec::new() };
     let rows: Vec<LastKnown> = objects
         .iter()
-        .map(|&(zone, id)| match then.and_then(|then| then.known(id).map(|(chars, controller)| (chars, controller, then.producible(id)))) {
-            Some((chars, controller, producible)) => {
-                LastKnown { controller, ..departure_known_from(cx, id, chars, producible) }
+        .map(|&(zone, id)| match then.and_then(|then| then.known(id).map(|(chars, controller)| (chars, controller, then.attached(id), then.producible(id)))) {
+            Some((chars, controller, attached, producible)) => {
+                // What it was attached to may have died in the check that made its owner lose: they left together (CR 704.3).
+                LastKnown { controller, attached, ..departure_known_from(cx, id, chars, producible) }
             }
             None if zone.is(ZoneKind::Battlefield) => departure_known_of(cx, id),
             None => last_known_of(cx, id),
@@ -4149,6 +4150,7 @@ fn departure_known_from(cx: &mut Cx, id: ObjectId, chars: &Chars, producible: Op
     let modified = Query::is_modified(cx, id);
     let mut row = last_known_from(cx, id, chars);
     row.enchanted = enchanted;
+    row.attached = Query::attached_to(cx, id).is_some();
     row.modified = modified;
     row.suspected = Query::is_suspected(cx, id);
     row.goaded = !Query::goaders(cx, id).is_empty();
@@ -4234,6 +4236,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         attacking: attacker.is_some(),
         attacked: attacker.unwrap_or(Target::None),
         enchanted: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.enchanted),
+        attached: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.attached),
         modified: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.modified),
         suspected: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.suspected),
         goaded: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.goaded),

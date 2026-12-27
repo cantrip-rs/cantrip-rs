@@ -1680,6 +1680,7 @@ impl Game {
                     attacking: false,
                     attacked: Target::None,
                     enchanted: false,
+                    attached: false,
                     modified: false,
                     suspected: false,
                     goaded: false,

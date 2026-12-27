@@ -29,6 +29,9 @@ static EQUIPMENT: CardDef = CardDef {
     ..CardDef::BLANK
 };
 fn game() -> Game {
+    game_of(2)
+}
+fn game_of(players: u8) -> Game {
     let cards = Box::leak(Box::new(CardTable::new([
         &HOST,
         &AURA,
@@ -38,11 +41,11 @@ fn game() -> Game {
     let mut g = Game::new(
         cards,
         &Setup {
-            decks: vec![vec![], vec![]],
+            decks: vec![vec![]; players as usize],
             ..Default::default()
         },
     );
-    for i in 0..2 {
+    for i in 0..players {
         g.state
             .update_player(PlayerId(i), |p| p.drew_from_empty = false);
     }
@@ -97,6 +100,96 @@ fn unattached_aura_sba_after_host_leaves_is_found() {
     moved(&mut g, &[h], Zone::graveyard(YOU), ZoneReason::Destroy);
     crate::settle::state_based_actions(&mut cx(&mut g)).unwrap();
     assert_eq!(find(&cx(&mut g), a, h), g.state.obj(a).became);
+}
+/// What an attachment that has left was attached to (CR 608.2h): a permanent that left with it or after it, never one that had
+/// left before it, whatever then moved the attachment and wherever it went.
+#[test]
+fn a_departed_attachment_was_attached_to_what_was_still_there_as_it_left() {
+    for exiled in [false, true] {
+        let to = if exiled { Zone::exile(YOU) } else { Zone::graveyard(YOU) };
+        let after = |act: &dyn Fn(&mut Game, ObjectId, ObjectId)| {
+            let (mut g, h, a) = position();
+            assert_eq!(cx(&mut g).last_attached_to(a), Some(h), "both there");
+            act(&mut g, h, a);
+            assert!(g.state.obj(a).became.is_some());
+            let now = cx(&mut g).last_attached_to(a);
+            assert!(now.is_none() || now == Some(h));
+            now.is_some()
+        };
+        assert!(after(&|g, h, a| moved(g, &[h, a], to, ZoneReason::Other)), "together");
+        assert!(after(&|g, h, a| moved(g, &[a, h], to, ZoneReason::Other)), "together, the Aura listed first");
+        assert!(after(&|g, _, a| moved(g, &[a], to, ZoneReason::Other)), "the Aura alone");
+        assert!(after(&|g, h, a| {
+            moved(g, &[a], to, ZoneReason::Other);
+            moved(g, &[h], to, ZoneReason::Other);
+        }), "the Aura first");
+        assert!(!after(&|g, h, a| {
+            moved(g, &[h], to, ZoneReason::Other);
+            moved(g, &[a], to, ZoneReason::Other);
+        }), "the host first, the Aura by the same effect before any state-based action");
+        assert!(!after(&|g, h, _| {
+            moved(g, &[h], to, ZoneReason::Other);
+            crate::settle::state_based_actions(&mut cx(g)).unwrap();
+        }), "the host first, the Aura by the state-based action");
+    }
+}
+/// One check of the state-based actions that puts away both, each for a reason of its own, is one event (CR 704.3).
+#[test]
+fn an_aura_and_its_host_put_away_by_one_check_left_together() {
+    let (mut g, h, a) = position();
+    // The host dies of its damage; the Aura, a creature itself, can enchant nothing (CR 303.4d).
+    g.state.update_obj(h, |o| o.damage = 2);
+    Rules::add_effect(&mut cx(&mut g), a, a, EffectKind::AddTypes(TypeSet::of(&[CardType::Creature])), Duration::Indefinite);
+    crate::settle::state_based_actions(&mut cx(&mut g)).unwrap();
+    assert!(g.state.obj(h).became.is_some() && g.state.obj(a).became.is_some());
+    assert_eq!(cx(&mut g).last_attached_to(a), Some(h));
+}
+/// An Aura that leaves the game with its owner, who loses in the very check that puts away what it enchants, left with it (CR
+/// 704.3, 800.4a); one whose owner loses after the enchanted permanent had left was attached to nothing.
+#[test]
+fn an_aura_whose_owner_loses_as_its_host_dies_left_with_it() {
+    for together in [true, false] {
+        let mut g = game_of(3);
+        let (h, a) = (put(&mut g, &HOST), put(&mut g, &AURA));
+        // Yours to control, another player's to take along.
+        g.state.update_obj(a, |o| (o.attached_to, o.owner) = (Some(h), PlayerId(1)));
+        if together {
+            g.state.update_obj(h, |o| o.damage = 2);
+            g.state.update_player(PlayerId(1), |p| p.life = 0);
+            crate::settle::state_based_actions(&mut cx(&mut g)).unwrap();
+        } else {
+            moved(&mut g, &[h], Zone::graveyard(YOU), ZoneReason::Other);
+            crate::ops::lose_game(&mut cx(&mut g), PlayerId(1));
+        }
+        assert!(g.state.obj(h).became.is_some() && g.state.obj(a).zone.is(ZoneKind::Gone));
+        assert_eq!(cx(&mut g).last_attached_to(a), together.then_some(h));
+    }
+}
+#[test]
+fn a_phased_out_attachment_is_read_as_it_phased_out() {
+    let (mut g, h, a) = position();
+    crate::phasing::phase_out(&mut cx(&mut g), &[h], None, false);
+    assert_eq!(cx(&mut g).attached_to(a), None);
+    assert_eq!(cx(&mut g).last_attached_to(a), Some(h), "it phased out with its host");
+    let (mut g, h, a) = position();
+    moved(&mut g, &[h], Zone::graveyard(YOU), ZoneReason::Other);
+    crate::phasing::phase_out(&mut cx(&mut g), &[a], None, false);
+    assert_eq!(cx(&mut g).last_attached_to(a), None, "its host had left");
+}
+#[test]
+fn what_a_departed_attachment_was_attached_to_is_undone_and_redone() {
+    let (mut g, h, a) = position();
+    let before = g.at;
+    let start = (g.state.mark(), g.log.len());
+    let child = g.tree.add(before, (0, YOU, Answer::Pass), start, &[]);
+    g.at = child;
+    moved(&mut g, &[h], Zone::graveyard(YOU), ZoneReason::Other);
+    crate::settle::state_based_actions(&mut cx(&mut g)).unwrap();
+    assert_eq!(cx(&mut g).last_attached_to(a), None);
+    g.goto(before);
+    assert_eq!(cx(&mut g).last_attached_to(a), Some(h));
+    g.goto(child);
+    assert_eq!(cx(&mut g).last_attached_to(a), None);
 }
 #[test]
 fn separate_same_cause_moves_do_not_qualify() {

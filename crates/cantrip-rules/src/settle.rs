@@ -1659,6 +1659,11 @@ impl Then {
         self.on_board(id).map(|(_, chars, controller, _)| (chars, *controller))
     }
 
+    /// Whether `id` was attached to a permanent that was on the battlefield then too (`LastKnown::attached`).
+    pub(crate) fn attached(&self, id: ObjectId) -> bool {
+        self.on_board(id).and_then(|r| r.3).is_some_and(|host| self.on_board(host).is_some())
+    }
+
     /// What `id` could produce then, if it was taken (`BeforeLoss`).
     pub(crate) fn producible(&self, id: ObjectId) -> Option<(ColorSet, bool)> {
         self.producible.iter().find(|r| r.0 == id).map(|r| r.1)
@@ -1916,7 +1921,7 @@ impl Query for BoardThen<'_> {
 
     /// What it was attached to then, both being on the battlefield.
     fn attached_to(&self, id: ObjectId) -> Option<ObjectId> {
-        self.then.on_board(id)?.3.filter(|&host| self.then.on_board(host).is_some())
+        self.then.on_board(id)?.3.filter(|_| self.then.attached(id))
     }
 }
 

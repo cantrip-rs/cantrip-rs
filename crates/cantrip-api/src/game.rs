@@ -1178,6 +1178,21 @@ pub trait Query {
         (h.became.is_none() && h.zone.is(ZoneKind::Battlefield)).then_some(host)
     }
 
+    /// The permanent an Aura or Equipment is attached to, for an ability of it that resolves whether it is still there or not:
+    /// "enchanted creature", "equipped creature" (CR 608.2h, 113.7a). While `id` is on the battlefield, what it is attached to now
+    /// (`attached_to`). Once it has left or phased out, what it was attached to as it last existed: a permanent that left at the
+    /// same time as it, or later, is named, to be read as it last existed too; one that had already left is not, since the
+    /// Aura was then attached to nothing - put into its owner's graveyard by the state-based action (CR 704.5m), or moved by
+    /// anything else before that was checked (the 2017-02-09 rulings on Mechanized Production). Its row's own
+    /// `Obj::attached_to` names the permanent in both cases. Ghastly Mimicry and Helm of the Host copy what this says.
+    fn last_attached_to(&self, id: ObjectId) -> Option<ObjectId> {
+        let s = self.state();
+        match s.last_known(id).or_else(|| s.phased_last_known(id)) {
+            Some(known) => self.obj(id).attached_to.filter(|_| known.attached),
+            None => self.attached_to(id),
+        }
+    }
+
     /// Whether a battlefield source is enchanted now, or was when it last left or phased out (CR 303.4b,
     /// 608.2h, 113.7a). This does not capture enchantment of objects in other zones. Wall of Putrid Flesh asks
     /// this of a departed damage source; Rayne, Academy Chancellor asks it of her source when her triggered ability
