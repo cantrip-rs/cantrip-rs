@@ -1,0 +1,34 @@
+# Ant-Man, Elusive Avenger: "Whenever Ant-Man deals combat damage to a player, create that many Treasure tokens." Giant Growth makes it 4/5 on
+# turn 3; it deals 4 combat damage to Bot2 (20 to 16), so there are four Treasures and no fifth.
+
+[Bot1 Deck]
+Black Lotus x3
+Ant-Man, Elusive Avenger
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ant-Man, Elusive Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ant-Man, Elusive Avenger)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ant-Man, Elusive Avenger > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Treasure Token#4.Tapped = false
+Bot1.Battlefield.Treasure Token#5 = (absent)
