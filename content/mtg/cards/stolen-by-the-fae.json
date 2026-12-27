@@ -1,0 +1,6 @@
+{
+  "name": "Stolen by the Fae",
+  "manaCost": "{X}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return target creature with mana value X to its owner's hand. You create X 1/1 blue Faerie creature tokens with flying."
+}

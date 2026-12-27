@@ -1,0 +1,47 @@
+# Stolen by the Fae: X is chosen first and the target must have mana value X (CR 601.2b-c): with X = 2 only the Grizzly
+# Bears, never the Memnite. It goes to its owner's hand and two flying blue Faeries come (CR 111.1).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Stolen by the Fae
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Stolen by the Fae.Cast(X: 2)
+Bot1.Choose(Confirm X)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana = {U}{U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Hand.Grizzly Bears.Power = 2
+Bot1.Battlefield = Faerie Token; Faerie Token
+Bot1.Battlefield.Faerie Token#2.Keywords = Flying
+Bot1.Battlefield.Faerie Token#2.Colors = Blue
+Bot1.Battlefield.Faerie Token#2.Power = 1
