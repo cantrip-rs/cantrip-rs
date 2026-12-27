@@ -1,0 +1,102 @@
+# Jareth, Leonine Titan ({W}: protection from the color of your choice until end of turn, CR 702.16a, 608.2d, 611.2a). Jareth is cast on
+# Turn 9 for six mana. On Turn 10 (Bot2's turn) Bot1 pays {W} with a Plains and chooses Blue. Bot2's blue Unsummon ({U}) is refused
+# with two blue mana ready. On Turn 12 the protection has ended and the Unsummon bounces Jareth.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Jareth, Leonine Titan
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jareth, Leonine Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Jareth, Leonine Titan.Activate(Ability: #2)
+Bot1.Colors(Blue)
+? Bot1.Battlefield.Jareth, Leonine Titan.ProtectionFrom = Blue
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Jareth, Leonine Titan)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Jareth, Leonine Titan.ProtectionFrom = (absent)
+[T12 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Jareth, Leonine Titan)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Jareth, Leonine Titan = (absent)
+
+[Expect]
+Turn = 12
+Bot2.Graveyard = Unsummon
