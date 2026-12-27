@@ -1,0 +1,64 @@
+# Covetous Elegy {4}{W}{B}: Bot1 keeps two of three creatures, not all three, then Bot2 keeps two of three and Bot3 its
+# only one, in turn order (CR 101.4); the rest is sacrificed. Then Bot1 creates a tapped Treasure for each creature its
+# opponents control now: three.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Mox Pearl
+Mox Jet
+Black Lotus
+Covetous Elegy
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp#1.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Covetous Elegy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter; Bot1.Battlefield.Phyrexian Walker)
+Bot1.Choose(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter)
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Choose(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Phyrexian Walker)
+Bot3.Choose(Bot3.Battlefield.Memnite)
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Covetous Elegy; Phyrexian Walker; Black Lotus
+Bot2.Graveyard = Memnite
+Bot3.Graveyard.Count = 0
+Bot3.Battlefield = Memnite
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = true
+Bot1.Battlefield.Treasure Token#3.Tapped = true
+Bot1.Battlefield.Treasure Token#4 = (absent)
