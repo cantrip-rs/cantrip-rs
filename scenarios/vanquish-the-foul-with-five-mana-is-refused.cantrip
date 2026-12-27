@@ -1,0 +1,44 @@
+# Vanquish the Foul costs six mana ({5}{W}, CR 601.2f): on turn 3 Bot1 has only five sources (Plains and four Moxen), so the cast on
+# Bot2's Juggernaut is refused, and the Juggernaut stays on Bot2's battlefield.
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Vanquish the Foul
+Lightning Bolt
+Island
+Island x12
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Juggernaut
+Plains
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Vanquish the Foul.Cast(Bot2.Battlefield.Juggernaut; Mana: short)
+
+[Expect]
+Bot2.Battlefield = Plains; Mox Pearl; Juggernaut
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Vanquish the Foul; Lightning Bolt; Island

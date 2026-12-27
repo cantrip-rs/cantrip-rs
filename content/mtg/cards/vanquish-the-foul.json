@@ -1,0 +1,6 @@
+{
+  "name": "Vanquish the Foul",
+  "manaCost": "{5}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature with power 4 or greater. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}
