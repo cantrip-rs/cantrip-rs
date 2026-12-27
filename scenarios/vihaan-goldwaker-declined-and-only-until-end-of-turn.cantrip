@@ -1,0 +1,46 @@
+# Vihaan, Goldwaker: on turn 3 Bot1 has its Treasure become a creature; on turn 4 it is only an artifact again. On turn
+# 5 Bot1 declines ("you may"), and it stays one.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Vihaan, Goldwaker
+Mox Ruby
+Strike It Rich
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Vihaan, Goldwaker.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Strike It Rich.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Treasure Token.Power = 3
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Treasure Token.Types = Artifact
+? Bot1.Battlefield.Treasure Token.Subtypes = Treasure
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot2.Life = 20
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
