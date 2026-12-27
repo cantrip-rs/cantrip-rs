@@ -13,7 +13,8 @@ pub(crate) fn mask(q: &dyn Query, cards: &CardTable) -> u8 {
     let interested = match s.hand_visibility_interest.get() {
         Some((epoch, interested)) if epoch == s.epoch => interested,
         _ => {
-            let interested = s.battlefield().iter().any(|&id| {
+            let emblems = s.zone(Zone::COMMAND).iter().filter(|&&id| cards.is_emblem(s.obj(id)));
+            let interested = s.battlefield().iter().chain(emblems).any(|&id| {
                 cards
                     .texts(s, s.obj(id))
                     .any(|c| cards.hand_visibility[c.0 as usize])
@@ -31,7 +32,7 @@ pub(crate) fn mask(q: &dyn Query, cards: &CardTable) -> u8 {
     }
     let mut mask = 0;
     for controller in s.apnap() {
-        permissions::each_play_rule_named(q, cards, controller, false, |source, ability, rule| {
+        permissions::each_play_rule_named(q, cards, controller, |source, ability, rule| {
             if let PlayRule::HandRevealed(applies) = rule {
                 let asker = permissions::play_rule_asker(q, cards, controller, Grant::new(source, ability));
                 for player in s.apnap() {

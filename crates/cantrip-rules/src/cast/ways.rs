@@ -826,7 +826,7 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
     // of the Locked Hothouse), each its own.
     if let Some(top) = library_top_castable(cx, player, barred) {
         let mut routes = Vec::new();
-        each_play_rule_named(cx, cx.cards(), player, false, |source, ability, rule| {
+        each_play_rule_named(cx, cx.cards(), player, |source, ability, rule| {
             routes.extend(Route::library_top(cx, cx.cards(), player, Grant::new(source, ability), rule));
         });
         if !routes.is_empty() {

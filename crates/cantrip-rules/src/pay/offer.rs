@@ -790,7 +790,7 @@ fn granted_takes(cx: &Cx, card: ObjectId, player: PlayerId) -> bool {
 fn top_rule_takes(cx: &Cx, card: ObjectId, player: PlayerId) -> bool {
     let mut takes = false;
     if cx.obj(card).zone == Zone::library(player) {
-        each_play_rule(cx, cx.cards(), player, false, |_, rule| {
+        each_play_rule(cx, cx.cards(), player, |_, rule| {
             takes |= matches!(rule, PlayRule::LibraryTopSpellsFor(_, cost) if takes_a_permanent(cost));
         });
     }

@@ -5851,7 +5851,7 @@ fn reveal_first_draw(cx: &mut Cx, player: PlayerId, card: ObjectId) {
         return;
     }
     let mut says = false;
-    crate::permissions::each_play_rule_named(&*cx, cx.cards(), player, false, |_, _, rule| says |= matches!(rule, PlayRule::RevealFirstDraw));
+    crate::permissions::each_play_rule_named(&*cx, cx.cards(), player, |_, _, rule| says |= matches!(rule, PlayRule::RevealFirstDraw));
     if says && crate::loops::settled_read(cx, |h| h.drawn(player) == 0, |&first| !first) {
         cx.emit(Event::Revealed { player, card });
     }

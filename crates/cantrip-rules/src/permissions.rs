@@ -116,7 +116,7 @@ pub(crate) fn hand_play(cx: &Cx, player: PlayerId) -> Vec<(PlayerId, Grant)> {
 }
 
 /// The play rules that apply to `player` now (`CardDef::play_rules`), each with the permanent whose rule it is: those of the
-/// permanents they control, and with `command` of the emblems they have (CR 114.4), that have not lost their abilities (CR
+/// permanents they control and of the emblems they have (CR 114.4), that have not lost their abilities (CR
 /// 613.1f). A rule under "as long as" (`PlayRule::While`) applies only while its condition holds for its permanent: a
 /// Case's "Solved - [static ability]" (CR 702.169b). A Room's are those of its unlocked doors: a locked door has no rules
 /// text (CR 709.5). Then the play rules the permanents they control were given (`AbilityDef::PlayRule`, CR 613.1f): each
@@ -124,14 +124,14 @@ pub(crate) fn hand_play(cx: &Cx, player: PlayerId) -> Vec<(PlayerId, Grant)> {
 /// 613.7) and one given after it stays; looked for only while one might have been given
 /// (`layers::play_rules_given_possible`). Last, the play rules resolved effects gave the player (`EffectKind::PlayerPlayRule`,
 /// CR 611.2a), each named by its `AbilityRef::delayed` with the effect's source: about the player, whatever the source is now.
-pub fn each_play_rule(q: &dyn Query, cards: &CardTable, player: PlayerId, command: bool, mut f: impl FnMut(ObjectId, &'static PlayRule)) {
-    each_play_rule_named(q, cards, player, command, |source, _, rule| f(source, rule));
+pub fn each_play_rule(q: &dyn Query, cards: &CardTable, player: PlayerId, mut f: impl FnMut(ObjectId, &'static PlayRule)) {
+    each_play_rule_named(q, cards, player, |source, _, rule| f(source, rule));
 }
 
 /// `each_play_rule`, each rule with the `AbilityRef` that names it (`AbilityRef::play_rule`: the card that has it, a Room's
 /// door for a door's, and its place among that card's rules, those under a `While` counted whether or not it holds; a given
 /// one by its `AbilityRef::delayed`, as it is among the permanent's abilities), which a `Grant` names it by.
-pub fn each_play_rule_named(q: &dyn Query, cards: &CardTable, player: PlayerId, command: bool, mut f: impl FnMut(ObjectId, AbilityRef, &'static PlayRule)) {
+pub fn each_play_rule_named(q: &dyn Query, cards: &CardTable, player: PlayerId, mut f: impl FnMut(ObjectId, AbilityRef, &'static PlayRule)) {
     #[allow(clippy::too_many_arguments)]
     fn walk(q: &dyn Query, cards: &CardTable, player: PlayerId, source: ObjectId, card: CardId, rules: &'static [PlayRule], k: &mut usize, holds: bool, f: &mut impl FnMut(ObjectId, AbilityRef, &'static PlayRule)) {
         for rule in rules {
@@ -156,8 +156,8 @@ pub fn each_play_rule_named(q: &dyn Query, cards: &CardTable, player: PlayerId, 
     let s = q.state();
     if cards.any_play_rules {
         // Of the command zone, the emblems alone: a commander's play rules function on the battlefield (CR 113.6).
-        let emblems: &[ObjectId] = if command { s.zone(Zone::COMMAND) } else { &[] };
-        for &id in s.battlefield().iter().chain(emblems.iter().filter(|&&id| cards.is_emblem(s.obj(id)))) {
+        let emblems = s.zone(Zone::COMMAND).iter().filter(|&&id| cards.is_emblem(s.obj(id)));
+        for &id in s.battlefield().iter().chain(emblems) {
             let obj = s.obj(id);
             if obj.controller != player || !cards.texts(s, obj).any(|c| cards.play_rules[c.0 as usize]) || q.lost_all_abilities(id) {
                 continue;
@@ -200,7 +200,7 @@ pub(crate) fn play_rule_asker(q: &dyn Query, cards: &CardTable, player: PlayerId
 pub(crate) fn reveals_cards_drawn(q: &dyn Query, cards: &CardTable, player: PlayerId) -> bool {
     let mut reveals = false;
     for controller in q.state().apnap() {
-        each_play_rule_named(q, cards, controller, false, |source, ability, rule| {
+        each_play_rule_named(q, cards, controller, |source, ability, rule| {
             if let PlayRule::RevealsCardsDrawn(applies) = rule {
                 reveals = reveals || applies(q, &play_rule_asker(q, cards, controller, Grant::new(source, ability)), player);
             }
@@ -285,7 +285,7 @@ pub(crate) struct LandRules {
 pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
     // "Until end of turn, you may play lands and cast spells from your graveyard" (CR 305.1, 601.3): Yawgmoth's Will.
     let mut rules = LandRules { graveyard: graveyard_play(cx, player, false), ..LandRules::default() };
-    each_play_rule_named(cx, cx.cards(), player, false, |source, ability, rule| match rule {
+    each_play_rule_named(cx, cx.cards(), player, |source, ability, rule| match rule {
         PlayRule::ExtraLandPlays(n) | PlayRule::PlayersExtraLandPlays(n) => rules.extra += *n as u32,
         PlayRule::AnyNumberOfLandPlays => rules.unlimited = true,
         PlayRule::HandForetell => {}
@@ -304,7 +304,7 @@ pub(crate) fn land_rules(cx: &Cx, player: PlayerId) -> LandRules {
     // "Each player may play an additional land on each of their turns" (CR 305.2): another player's permanent says so of
     // this one too. Whose turn it is is not asked here: nobody plays a land on another player's turn (CR 305.3).
     for controller in cx.s().apnap().filter(|&p| p != player) {
-        each_play_rule(cx, cx.cards(), controller, false, |_, rule| {
+        each_play_rule(cx, cx.cards(), controller, |_, rule| {
             if let PlayRule::PlayersExtraLandPlays(n) = rule {
                 rules.extra += *n as u32;
             }
@@ -343,7 +343,7 @@ pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
     }
     // Each player's permanents: "your maximum hand size" of `player`'s own, and of anyone's a rule that names `player`.
     for controller in cx.s().seats() {
-        each_play_rule_named(cx, cx.cards(), controller, true, |source, ability, rule| {
+        each_play_rule_named(cx, cx.cards(), controller, |source, ability, rule| {
             let says = match *rule {
                 PlayRule::MaximumHandSize(maximum) if controller == player => Says::Is(maximum),
                 PlayRule::MaximumHandSizeIncreased(by) if controller == player => Says::ChangedBy(i64::from(by)),
@@ -382,7 +382,7 @@ pub fn maximum_hand_size(cx: &Cx, player: PlayerId) -> Option<u32> {
 /// Remorseless).
 pub fn may_look_at_library_top(q: &dyn Query, cards: &CardTable, player: PlayerId) -> bool {
     let mut may = false;
-    each_play_rule(q, cards, player, false, |_, rule| may |= matches!(rule, PlayRule::LookAtLibraryTop));
+    each_play_rule(q, cards, player, |_, rule| may |= matches!(rule, PlayRule::LookAtLibraryTop));
     may
 }
 
@@ -397,7 +397,7 @@ pub fn may_look_at_face_down(q: &dyn Query, cards: &CardTable, player: PlayerId,
         return false;
     }
     let mut may = false;
-    each_play_rule_named(q, cards, player, false, |source, ability, rule| {
+    each_play_rule_named(q, cards, player, |source, ability, rule| {
         if let PlayRule::LookAtFaceDown(passes) = rule {
             may = may || passes(q, &play_rule_asker(q, cards, player, Grant::new(source, ability)), id);
         }

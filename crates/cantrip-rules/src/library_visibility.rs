@@ -9,7 +9,7 @@ use crate::{permissions, layers::live, ops, takeback, Cx, Game};
 /// What `controller`'s play rules reveal: (their own library's top, every player's).
 fn rules_of(game: &Game, controller: PlayerId) -> (bool, bool) {
     let (mut own, mut all) = (false, false);
-    permissions::each_play_rule(game, game.cards, controller, false, |_, rule| match rule {
+    permissions::each_play_rule(game, game.cards, controller, |_, rule| match rule {
         PlayRule::RevealLibraryTop => own = true,
         PlayRule::PlayersRevealLibraryTop => all = true,
         _ => {}

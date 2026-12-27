@@ -284,7 +284,7 @@ pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -
     let mut actions: Vec<OwnSpecialAction> = granted_special_actions(s, player).collect();
     if cards.any_play_rules && s.turn.active == player && s.turn.step().is_main() && s.stack.is_empty() {
         let mut plots = false;
-        each_play_rule(q, cards, player, false, |_, rule| plots |= matches!(rule, PlayRule::LibraryTopPlot));
+        each_play_rule(q, cards, player, |_, rule| plots |= matches!(rule, PlayRule::LibraryTopPlot));
         if plots && let Some(top) = s.library_top(player) && !q.chars(top).is(CardType::Land) {
             // A card with no mana cost has no plot cost equal to it: a cost based on a mana cost there is not can't be paid
             // (CR 118.6), so the rule's action is not offered for it (Lotus Bloom).
@@ -303,7 +303,7 @@ pub fn own_special_actions(q: &dyn Query, cards: &CardTable, player: PlayerId) -
     }
     if cards.any_play_rules && s.turn.active == player {
         let mut foretells = false;
-        each_play_rule(q, cards, player, false, |_, rule| foretells |= matches!(rule, PlayRule::HandForetell));
+        each_play_rule(q, cards, player, |_, rule| foretells |= matches!(rule, PlayRule::HandForetell));
         if foretells {
             let ability = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::FORETELL_FROM_HAND };
             for &card in s.zone(Zone::hand(player)) {
