@@ -1,0 +1,67 @@
+# Boneshard Slasher becomes the target as targets are chosen, before costs are paid (CR 601.2c, 601.2h). At six cards Bot1 targets it with
+# Waste Away and discards an Island, the seventh card: the Slasher had no triggered ability as it became the target, so only the spell is
+# on the stack.
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Jet
+Mox Emerald
+Sol Ring
+Boneshard Slasher
+Waste Away
+Mox Pearl
+Mox Ruby
+Forest
+Island
+Island x30
+
+[Bot2 Deck]
+Island
+Island x6
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boneshard Slasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Waste Away.Cast(Bot1.Battlefield.Boneshard Slasher)
+Bot1.Choose(Island)
+? Bot1.Graveyard.Count = 7
+? Stack.Count = 1
+
+[Expect]
+Bot1.Graveyard.Boneshard Slasher.Power = 1
+Bot1.Battlefield.Boneshard Slasher = (absent)
+Stack.Count = 0

@@ -1146,40 +1146,22 @@ pub fn players_its_linked_ability_targeted(q: &dyn Query, item: &StackItem) -> V
 /// The objects a spell targeted as it was cast, in the order it chose them (CR 601.2c), wherever they are now: "those
 /// permanents" of a trigger on the cast (Dack Fayden's emblem, "gain control of those permanents"; Storm, Windrider, "those
 /// creatures gain flying") are what the spell targeted when the ability triggered. A later change of targets (CR 115.7) is
-/// a separate event and changes none of them, and neither does the spell leaving the stack. Asked of the event history:
-/// the cast's own `BecameTarget` records (`by` the spell, not an ability's) are those with the same `Record::cause` as its
-/// `Cast` record: the player casting it. A change of targets happens while some spell or ability resolves, so its records
-/// have another cause, whatever else was recorded in between (a limited trigger's `Triggered`, mana abilities). Each object
-/// once, though it filled several slots (CR 115.3). A trigger on the cast is asked before those records are made, when the
-/// spell is just as cast: its stack item's targets stand in. A spell is cast and resolves in one turn.
+/// a separate event and changes none of them, and neither does the spell leaving the stack. Asked of the event history: the
+/// spell's `BecameTarget` records (`by` the spell, not an ability's) before its `Cast` record, made as its targets were
+/// announced; a change of targets comes after the cast. Each object once, though it filled several slots (CR 115.3). A spell
+/// is cast and resolves in one turn.
 pub fn objects_targeted_as_cast(q: &dyn Query, spell: ObjectId) -> Vec<ObjectId> {
     let turn = q.history().this_turn();
     let Some(cast) = turn.iter().rposition(|r| matches!(r.event, Event::Cast(c) if c.spell == spell)) else {
         return Vec::new();
     };
     let mut objects = Vec::new();
-    let mut recorded = false;
-    for r in turn[cast + 1..].iter().take_while(|r| r.cause == turn[cast].cause) {
-        if let Event::BecameTarget { target, by, ability: false, .. } = r.event
+    for r in &turn[..cast] {
+        if let Event::BecameTarget { target: Target::Object(id), by, ability: false, .. } = r.event
             && by == spell
+            && !objects.contains(&id)
         {
-            recorded = true;
-            if let Some(id) = target.object()
-                && !objects.contains(&id)
-            {
-                objects.push(id);
-            }
-        }
-    }
-    if !recorded {
-        // Not recorded yet: the cast is the event being answered.
-        let state = q.state();
-        if let Some(item) = state.stack.iter().find(|i| i.kind == StackKind::Spell && i.object == spell) {
-            for id in state.targets(item).iter().filter_map(|t| t.object()) {
-                if !objects.contains(&id) {
-                    objects.push(id);
-                }
-            }
+            objects.push(id);
         }
     }
     objects

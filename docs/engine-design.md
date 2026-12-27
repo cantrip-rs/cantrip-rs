@@ -1528,8 +1528,10 @@ turning up cannot suspend. Bubble Smuggler ("four +1/+1 counters") prints it; `c
 `cantrip-bench --games 128` measured 15.83 and 19.96 us per decision before and 16.27 and 16.70 after (a loaded shared machine,
 2026-11-17): a field read per turning up.
 
-Becoming a target is `Event::BecameTarget { target, by, controller }`, emitted by `ops::became_targets` as a spell is cast,
-an ability activated or put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7):
+Becoming a target is `Event::BecameTarget { target, by, controller }`, emitted by `ops::became_targets` as the targets
+of a spell being cast or an ability being activated are announced, before any cost is paid (CR 601.2c, 602.2b: what triggers on
+it triggers then, and waits; threshold reached by the cost comes too late, a creature the cost sacrifices was still targeted),
+as an ability is put on the stack, a copy put on the stack (CR 707.10) and targets changed or chosen anew (CR 115.7):
 once per distinct object or player, since one chosen for several instances of "target" (CR 115.3) becomes the target of that
 spell or ability once (CR 601.2c) - ward, Bonecrusher Giant and Pawpatch Recruit trigger once for it. The event also carries
 `serial`, the stack serial of that spell or ability: "that spell or ability" is the very stack item, so ward

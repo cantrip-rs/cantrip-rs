@@ -798,6 +798,15 @@ pub(crate) fn cast(
         }
     }
 
+    // CR 601.2c: each target becomes the target of this spell's own stack item now, and what triggers on that triggers at this
+    // point, before any cost is paid (601.2h): threshold a discard as a cost will give its creature is not there yet, and a
+    // creature the cost will sacrifice still is. The triggers wait until the spell has been cast; a cast taken back takes them with it.
+    if !targets.is_empty()
+        && let Some(&item) = cx.s().stack.iter().rfind(|i| i.kind == StackKind::Spell && i.object == spell)
+    {
+        ops::became_targets(cx, targets.iter().copied(), &item);
+    }
+
     // CR 601.6: the proposal (CR 601.2a-d) is complete; a spell with qualities a static ability forbids now (its X announced,
     // CR 202.3e), or a legendary instant or sorcery while its caster controls no legendary creature or planeswalker now (CR
     // 205.4e), may not be cast, and the cast is taken back. Once the proposal is legal, nothing that happens as its costs
@@ -1112,12 +1121,6 @@ pub(crate) fn cast(
         cx.record(Event::PaidRepeatedly { spell, place, times });
     }
     cx.emit(Event::SpellCast { spell, player, nth, options });
-    // Each target becomes the target of this spell's own stack item (CR 601.2c, 115.10).
-    if !targets.is_empty()
-        && let Some(&item) = cx.s().stack.iter().rfind(|i| i.kind == StackKind::Spell && i.object == spell)
-    {
-        ops::became_targets(cx, targets.iter().copied(), &item);
-    }
     ops::commit_crime(cx, player, spell, targets);
     Ok(())
 }

@@ -1,0 +1,54 @@
+# Goldspan Dragon triggers as it becomes the target, before the spell's costs are paid (CR 601.2c, 601.2h): Bot1 targets it with Vicious
+# Betrayal and sacrifices it as the additional cost. The trigger still makes a Treasure, and the spell, its target gone, does nothing.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Jet
+Swamp
+Goldspan Dragon
+Vicious Betrayal
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goldspan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Vicious Betrayal.Cast(Bot1.Battlefield.Goldspan Dragon)
+Bot1.PayCost(X: 1)
+Bot1.Choose(Goldspan Dragon)
+? Bot1.Battlefield.Goldspan Dragon = (absent)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Treasure Token.Tapped = false

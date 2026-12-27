@@ -1,0 +1,77 @@
+# An activated ability's targets are chosen before its costs are paid too (CR 602.2b, 601.2c). At six cards Bot1's Waterfront Bouncer
+# targets Boneshard Slasher and the Island discarded for it is the seventh card: nothing triggers. With seven cards two turns later the
+# same activation triggers the Slasher's ability.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Thought Scour
+Thought Scour
+Mox Jet
+Mox Emerald
+Sol Ring
+Boneshard Slasher
+Waterfront Bouncer
+Mox Pearl
+Island
+Island
+Stifle
+Island x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Boneshard Slasher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Waterfront Bouncer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Waterfront Bouncer.Activate(Bot1.Battlefield.Boneshard Slasher)
+Bot1.Choose(Island)
+? Bot1.Graveyard.Count = 7
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Stifle.Cast(Stack.Waterfront Bouncer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Boneshard Slasher.Power = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Waterfront Bouncer.Activate(Bot1.Battlefield.Boneshard Slasher)
+Bot1.Choose(Island)
+? Stack.Count = 2
+
+[Expect]
+Bot1.Graveyard.Boneshard Slasher.Power = 1
+Bot1.Battlefield.Boneshard Slasher = (absent)
+Stack.Count = 0

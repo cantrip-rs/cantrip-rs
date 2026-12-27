@@ -719,6 +719,11 @@ fn activate_worded(
         (targets, of) = choose_slots(cx, player, source, Some(AbilityInstance { ability, acquisition: item.instance }), def.targets, item.counted, 0, announced_x(&item), by)?;
         set_item_targets(cx, &targets, &of);
     }
+    // CR 601.2c by way of 602.2b: each target becomes the target of this ability's own stack item now, and what triggers on that
+    // triggers at this point, before any cost is paid, as for a spell (`cast`).
+    if !targets.is_empty() && let Some(&item) = cx.s().stack.last() {
+        ops::became_targets(cx, targets.iter().copied(), &item);
+    }
     // CR 107.3c, 601.2f by way of 602.2b: an X the text defines ("X is twice the mana value of that spell") is read as the
     // total cost is determined, once the targets are announced, and is the ability's X on the stack.
     if let Some(defined) = def.x_defined
@@ -809,7 +814,6 @@ fn activate_worded(
     cx.g.activation = None;
     cx.emit_by(Event::AbilityActivated { source, ability, player, by: Grant::of(granted), types }, item.instance);
 
-    ops::became_targets(cx, targets.iter().copied(), &with);
     ops::commit_crime(cx, player, source, &targets);
     Ok(())
 }
