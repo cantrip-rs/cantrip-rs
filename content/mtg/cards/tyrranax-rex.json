@@ -1,0 +1,14 @@
+{
+  "name": "Tyrranax Rex",
+  "manaCost": "{4}{G}{G}{G}",
+  "type": "Creature — Phyrexian Dinosaur",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "This spell can't be countered.\nTrample, ward {4}, haste\nToxic 4 (Players dealt combat damage by this creature also get four poison counters.)",
+  "keywords": [
+    "Trample",
+    "Haste",
+    "CantBeCountered",
+    "Toxic 4"
+  ]
+}
