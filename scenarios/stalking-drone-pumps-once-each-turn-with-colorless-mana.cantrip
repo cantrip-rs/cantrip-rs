@@ -1,0 +1,47 @@
+# Stalking Drone (2/2, devoid, {1}{G}) has "{C}: This creature gets +1/+2 until end of turn. Activate only once each turn." Bot1 pays {C}
+# with Wastes on turn 3 and the Drone becomes 3/4. A second {C} payment that same turn is refused by the once-each-turn limit, although
+# Mind Stone (colorless) is untapped and could pay it. The Drone is cast on turn 3 with Mox Emerald and the Swamp.
+
+[Bot1 Deck]
+Mox Emerald
+Wastes
+Mind Stone
+Stalking Drone
+Swamp x15
+
+[Bot2 Deck]
+Swamp x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Hand.Stalking Drone.Colors =
+Bot1.Hand.Stalking Drone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Stalking Drone.Activate
+Bot1.Battlefield.Wastes.Activate
+! Bot1.Battlefield.Stalking Drone.Activate
+
+
+[Expect]
+Bot1.Battlefield.Stalking Drone.Power = 3
+Bot1.Battlefield.Stalking Drone.Toughness = 4
