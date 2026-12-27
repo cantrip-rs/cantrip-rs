@@ -450,8 +450,8 @@ pub static ROBOT_1_1: CardDef = CardDef {
 /// Robotics Mastery create it.
 pub static ROBOT_1_1_FLYING: CardDef = CardDef { keywords: Keywords::of(&[Keyword::Flying]), ..ROBOT_1_1 };
 
-/// A colorless 3/3 Robot artifact creature token. Automated Assembly Line creates it. It shares its name with the 1/1
-/// and 2/2 Robots, a definition of its own.
+/// A colorless 3/3 Robot artifact creature token. Automated Assembly Line and Mr. House, President and CEO create it. It shares
+/// its name with the 1/1 and 2/2 Robots, a definition of its own.
 pub static ROBOT_3_3: CardDef = CardDef {
     colors: Some(ColorSet::NONE),
     types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
@@ -504,7 +504,7 @@ pub fn create_map(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend>
 }
 
 /// A colorless Junk artifact token with "{T}, Sacrifice this token: Exile the top card of your library. You may play that card
-/// this turn. Activate only as a sorcery." (CR 111.10t). Dogmeat, Ever Loyal and Junk Jet make it.
+/// this turn. Activate only as a sorcery." (CR 111.10t). Dogmeat, Ever Loyal, Junk Jet and Overencumbered make it.
 pub static JUNK: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Artifact]),
     abilities: &[ability(TAP.and(SACRIFICE_THIS), crate::library::exile_top_card_play_this_turn, "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.")
