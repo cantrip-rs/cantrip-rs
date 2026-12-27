@@ -1,0 +1,54 @@
+# Wayward Angel with threshold (CR 207.2c, 613.1): on turn 3 Bot1's graveyard reaches seven Black Lotuses, so the Angel is a 7/7 that is
+# black with trample. It attacks for 7 (Bot2 to 13). At turn 5's upkeep its granted trigger makes Bot1 sacrifice a creature (CR 701.21a);
+# the Angel is Bot1's only creature, so it is sacrificed and goes to the graveyard (eight cards).
+
+[Bot1 Deck]
+Wayward Angel
+Black Lotus x7
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Wayward Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Wayward Angel.Power = 7
+? Bot1.Battlefield.Wayward Angel.Toughness = 7
+? Bot1.Battlefield.Wayward Angel.Keywords = Flying; Trample; Vigilance
+? Bot1.Battlefield.Wayward Angel.Colors = Black
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wayward Angel)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 13
+Bot1.Battlefield.Wayward Angel = (absent)
+Bot1.Graveyard.Count = 8

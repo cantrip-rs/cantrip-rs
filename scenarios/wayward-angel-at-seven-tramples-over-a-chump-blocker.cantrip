@@ -1,0 +1,53 @@
+# Wayward Angel with threshold (CR 207.2c, 613.1e, 613.4c): on turn 3 Bot1's graveyard holds seven Black Lotuses, so the Angel is a 7/7
+# with trample. Bot2's Birds of Paradise (0/1 flier, cast on turn 2) blocks it. The Angel must assign lethal damage (1) to the Birds and the other
+# six to Bot2 (CR 702.19b), so Bot2 goes from 20 to 14. The Birds die; the Angel takes 0 and stays a 7/7.
+
+[Bot1 Deck]
+Wayward Angel
+Black Lotus x7
+Plains x20
+
+[Bot2 Deck]
+Birds of Paradise
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Wayward Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Wayward Angel.Power = 7
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wayward Angel > Bot2)
+Bot2.Block(Birds of Paradise > Wayward Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Life = 14
+Bot2.Graveyard = Birds of Paradise
+Bot1.Battlefield.Wayward Angel.Power = 7

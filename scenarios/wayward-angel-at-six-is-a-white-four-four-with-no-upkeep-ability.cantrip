@@ -1,0 +1,41 @@
+# With six cards in Bot1's graveyard Wayward Angel is the printed white 4/4 with flying and vigilance: no trample, and in Bot1's upkeep
+# nothing triggers.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Wayward Angel
+Black Lotus x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Wayward Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+? Bot1.Graveyard.Count = 6
+
+[Expect]
+Bot1.Battlefield.Wayward Angel.Power = 4
+Bot1.Battlefield.Wayward Angel.Toughness = 4
+Bot1.Battlefield.Wayward Angel.Colors = White
+Bot1.Battlefield.Wayward Angel.Keywords = Flying; Vigilance
