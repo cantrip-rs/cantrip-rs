@@ -1,0 +1,46 @@
+# Thought Monitor: "Affinity for artifacts" (CR 702.41a) takes {1} off for each artifact its caster controls. Bot1 has two
+# Moxen (noncreature artifacts) and an Ornithopter (an artifact creature), so {6}{U} is {3}{U}; Bot2's Mox Jet is not counted.
+# With the two Moxen and one Island (three mana) it is not offered; with a second Island it is cast for exactly four.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Thought Monitor
+Island x16
+
+[Bot2 Deck]
+Mox Jet
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Thought Monitor.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Thought Monitor.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thought Monitor.Types = Artifact; Creature
+Bot1.Battlefield.Thought Monitor.Subtypes = Construct
+Bot1.Battlefield.Thought Monitor.Colors = Blue
+Bot1.Battlefield.Thought Monitor.Power = 2
+Bot1.Battlefield.Thought Monitor.Toughness = 2
