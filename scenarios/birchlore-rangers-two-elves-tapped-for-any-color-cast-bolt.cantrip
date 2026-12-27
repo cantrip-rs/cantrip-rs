@@ -1,0 +1,41 @@
+# Birchlore Rangers: "Tap two untapped Elves you control: Add one mana of any color." Two Rangers cast face up for {G} each on turns 1
+# and 3. On turn 3 the first taps both (summoning sickness does not matter for the cost), and the one mana of red casts Lightning
+# Bolt at Bot2 (20 down to 17). Both Rangers are tapped, and no land is.
+
+[Bot1 Deck]
+Forest
+Forest
+Birchlore Rangers
+Birchlore Rangers
+Lightning Bolt
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Birchlore Rangers.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Birchlore Rangers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Birchlore Rangers#1.Activate(Color: Red)
+? Bot1.Mana = {R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Birchlore Rangers#1.Tapped = true
+Bot1.Battlefield.Birchlore Rangers#2.Tapped = true

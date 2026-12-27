@@ -1,0 +1,32 @@
+# Birchlore Rangers (Morph {G}, CR 702.37a): Black Lotus pays {3} for the face-down 2/2 on turn 1. Before a Forest is played, {G} is
+# refused (no source, CR 702.37e). Once the Forest is played it pays {G}, and the Rangers is a 1/1 Elf with no trigger.
+
+[Bot1 Deck]
+Black Lotus
+Birchlore Rangers
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Birchlore Rangers.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Birchlore Rangers.Power = 1
+Bot1.Battlefield.Birchlore Rangers.Toughness = 1
