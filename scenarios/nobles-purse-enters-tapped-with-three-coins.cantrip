@@ -1,0 +1,31 @@
+# Noble's Purse ({2}): "This artifact enters tapped and with three coin counters on it." Turn 1 Bot1 plays a Plains; turn 3 it plays
+# a second Plains and casts the Purse with both. It enters tapped with three coin counters (CR 614.1c, 122.6).
+
+[Bot1 Deck]
+Noble's Purse
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Noble's Purse.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Noble's Purse.Tapped = true
+Bot1.Battlefield.Noble's Purse.Counters.Coin = 3
+Bot1.Battlefield.Treasure Token = (absent)
