@@ -1,0 +1,39 @@
+# Sylvan Tutor: "Search your library for a creature card, reveal it, then shuffle and put that card on top." Lightning Bolt is
+# refused: it is not a creature card. Grizzly Bears is found and revealed; it does not go to the hand but on top of the
+# library after the shuffle, so it is the card drawn on turn 3.
+
+[Bot1 Deck]
+Mox Emerald
+Sylvan Tutor
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Lightning Bolt
+Grizzly Bears
+Grizzly Bears
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sylvan Tutor.Cast
+! Bot1.Search(Lightning Bolt)
+! Bot1.Search(Grizzly Bears; Grizzly Bears)
+Bot1.Search(Grizzly Bears)
+? Bot1.Revealed = Grizzly Bears
+? Bot1.Hand = Island; Island; Island; Island; Island
+? Bot1.Library.Count = 13
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Island; Island; Island; Island; Grizzly Bears
+Bot1.Graveyard = Sylvan Tutor
+Bot1.Shuffles = 1
