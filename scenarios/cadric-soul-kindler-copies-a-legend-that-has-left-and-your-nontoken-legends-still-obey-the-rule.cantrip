@@ -1,0 +1,67 @@
+# Bot1 exiles Isamaru in response to Cadric's ability and may still pay {1}: the token is a copy of it as it last was. Then two nontoken
+# Isamarus: the "legend rule" applies to them, and Bot1 keeps one of the two and the token. Bot2's Isamaru makes nothing trigger, and
+# Bot2's token copy of it, which Bot1 doesn't control, obeys the "legend rule": Bot2 keeps one of the two.
+
+[Variant]
+Bot2: hand 4; maximum 9
+Bot1: hand 9; maximum 14
+
+[Bot1 Deck]
+Black Lotus x4
+Cadric, Soul Kindler
+Isamaru, Hound of Konda x3
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Isamaru, Hound of Konda
+Mox Pearl
+Black Lotus
+Cackling Counterpart
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Cadric, Soul Kindler.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Swords to Plowshares.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+? Bot1.Battlefield.Isamaru, Hound of Konda.ManaValue = 1
+? Bot1.Battlefield.Isamaru, Hound of Konda.Token = true
+Bot1.Decline
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Isamaru, Hound of Konda#3)
+Bot1.Decline
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.ManaValue = 1
+? Bot1.Battlefield.Isamaru, Hound of Konda#3 = (absent)
+? Bot1.Graveyard.Count = 6
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.ManaValue = 1
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Cackling Counterpart.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Isamaru, Hound of Konda#2)
+? Bot2.Battlefield.Isamaru, Hound of Konda#2 = (absent)

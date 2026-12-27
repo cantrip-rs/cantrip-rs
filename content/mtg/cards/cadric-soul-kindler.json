@@ -1,0 +1,8 @@
+{
+  "name": "Cadric, Soul Kindler",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Dwarf Wizard",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "The \"legend rule\" doesn't apply to tokens you control.\nWhenever another nontoken legendary permanent you control enters, you may pay {1}. If you do, create a token that's a copy of it. That token gains haste. Sacrifice it at the beginning of the next end step."
+}
