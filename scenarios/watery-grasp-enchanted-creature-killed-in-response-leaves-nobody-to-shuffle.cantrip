@@ -1,7 +1,7 @@
 # Watery Grasp's "Waterbend {5}: Enchanted creature's owner shuffles it into their library" with the creature gone: Bot1 activates it,
 # paying with four taps (Mox Jet, Mox Pearl, Mox Emerald, Memnite) and an Island's {U}, then Bolts the enchanted Grizzly Bears in
-# response. The Bears die and the Grasp goes to the graveyard (CR 704.5m); the ability still resolves, finds the creature it names in
-# no library-bound place, and its owner Bot2 shuffles all the same (CR 701.24c, 608.2h): one shuffle, the Bears left in the graveyard.
+# response. The Bears die and the Grasp, attached to nothing, goes to the graveyard after them (CR 704.5m); as the ability resolves
+# there is no enchanted creature and so no owner to shuffle (CR 608.2h): no shuffle, the Bears left in the graveyard.
 
 [Bot1 Deck]
 Mox Sapphire
@@ -65,4 +65,4 @@ Bot2.Pass
 
 [Expect]
 Bot2.Graveyard = Grizzly Bears
-Bot2.Shuffles = 1
+Bot2.Shuffles = 0

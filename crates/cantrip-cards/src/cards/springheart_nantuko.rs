@@ -16,7 +16,7 @@ const COPY: Question = Question::new(
 /// while attached to a creature its controller controls.
 fn landfall_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let me = item.object;
-    let host = g.obj(me).attached_to;
+    let host = g.last_attached_to(me);
     let mut created = false;
     if let Some(host) = host
         && g.chars(host).is(CardType::Creature)

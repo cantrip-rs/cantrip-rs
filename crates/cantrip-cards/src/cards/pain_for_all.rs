@@ -11,7 +11,9 @@ fn any_target_but_the_enchanted_creature(q: &dyn Query, asker: &Asker, t: Target
 /// "Enchanted creature deals damage equal to its power to any other target" (CR 120.3): the creature is the source, so its
 /// keywords (deathtouch, lifelink, infect) count; its power is read as the ability resolves. If the creature has left the
 /// battlefield by then, it deals the damage as it last existed, its power from its last-known information (CR 608.2h, 113.7a); the
-/// ability still knows the creature the Aura was attached to when the Aura itself has gone too. Nothing happens if the target is no
+/// ability still knows the creature the Aura was attached to when the Aura itself has gone too,
+/// after the creature or with it: the card's 2025-07-25 ruling has a creature that left first deal the damage, so `attached_to` is
+/// read raw here and not through `last_attached_to`. Nothing happens if the target is no
 /// longer legal (CR 608.2b).
 fn enchanted_creature_deals_damage_equal_to_its_power(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(creature) = g.obj(item.object).attached_to

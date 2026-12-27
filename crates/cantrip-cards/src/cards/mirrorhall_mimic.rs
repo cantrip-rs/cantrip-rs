@@ -12,10 +12,11 @@ fn enter_as_copy(g: &mut dyn Game, entry: &mut Entering) -> Result<(), Suspend> 
 }
 
 /// "Create a token that's a copy of enchanted creature, except it's a Spirit in addition to its other types." (CR 707.2, 707.9b,
-/// 111.1): the creature this Aura is attached to as the ability resolves - the one it last enchanted if the Aura has left, as it
-/// last existed if that creature has left too (CR 608.2h, 113.7a).
+/// 111.1): the creature this Aura is attached to as the ability resolves, or was as it last existed if the Aura has left - a creature
+/// that left with it, or since, is copied as it last existed (CR 608.2h, 113.7a). An Aura whose creature left first is put away
+/// attached to nothing (CR 704.5m), and no token is created (Mechanized Production's rulings, the same words).
 fn copy_enchanted_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = g.obj(item.object).attached_to else { return Ok(()) };
+    let Some(creature) = g.last_attached_to(item.object) else { return Ok(()) };
     copy::create_token_copy_with_subtype(g, item.object, item.controller, creature, Subtype::Spirit, false)?;
     Ok(())
 }

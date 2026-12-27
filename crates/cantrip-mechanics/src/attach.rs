@@ -538,10 +538,12 @@ pub fn put_counter_on_that_creature(g: &mut dyn Game, item: &StackItem, kind: Co
 
 /// "Shuffle enchanted creature/permanent into its owner's library" as an effect of the Aura (CR 701.24, 303.4m, 608.2h): the permanent
 /// the Aura is attached to as the ability resolves goes into its owner's library, which is shuffled even if the permanent can't get
-/// there (CR 701.24c). If the Aura has left the battlefield by then, it is the permanent it was attached to as it left (CR 608.2h).
+/// there (CR 701.24c). If the Aura has left the battlefield by then, it is the permanent it was attached to as it left (CR 608.2h):
+/// nothing if that permanent had left first and the Aura was put away unattached (CR 704.5m), and then no library is shuffled, since no
+/// owner is named (as in the 2007-02-01 ruling on Followed Footsteps' "enchanted creature").
 /// Stay Hidden, Stay Silent and Dramatic Accusation print it.
 pub fn shuffle_enchanted_into_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(permanent) = g.obj(item.object).attached_to {
+    if let Some(permanent) = g.last_attached_to(item.object) {
         g.put_into_library(&[permanent], LibraryPlace::ShuffledIn);
     }
     Ok(())

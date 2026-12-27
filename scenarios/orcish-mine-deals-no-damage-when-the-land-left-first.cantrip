@@ -1,0 +1,57 @@
+# Orcish Mine enchants Bot2's Strip Mine and its last ore counter is removed by Vampire Hexmage. With the trigger on the stack
+# Bot2 taps and sacrifices the Strip Mine to destroy a Mountain (the Aura's trigger for the tap finds no counter to remove), and
+# the Aura, attached to nothing, is put into the graveyard after it (CR 704.5m). There is no enchanted land as the trigger
+# resolves, so nobody is dealt damage (CR 608.2h).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Orcish Mine
+Mountain x20
+
+[Bot2 Deck]
+Strip Mine
+Gleemox x2
+Vampire Hexmage
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Vampire Hexmage.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Orcish Mine.Cast(Bot2.Battlefield.Strip Mine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Orcish Mine)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain; Ability: Destroy target land)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Mountain; Orcish Mine; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

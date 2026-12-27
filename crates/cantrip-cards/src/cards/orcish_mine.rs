@@ -19,9 +19,11 @@ fn the_last_ore_counter_is_removed(_: &dyn Query, me: &Asker, event: &Event) -> 
 }
 
 /// "Destroy enchanted land and this Aura deals 2 damage to that land's controller" (CR 701.8a, 120.3): the damage is dealt
-/// whether or not the land was destroyed, to the player who controls it or controlled it as it left (CR 608.2h).
+/// whether or not the land was destroyed, to the player who controls it or controlled it as it left (CR 608.2h). If the land left
+/// before the Aura did, the Aura last existed attached to nothing (CR 704.5m): there is no enchanted land and no "that land's
+/// controller", so no damage is dealt (as in the 2007-02-01 ruling on Followed Footsteps' "enchanted creature").
 fn destroy_enchanted_land_and_deal_2(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(land) = g.obj(item.object).attached_to else { return Ok(()) };
+    let Some(land) = g.last_attached_to(item.object) else { return Ok(()) };
     attach::destroy_enchanted_land(g, item)?;
     g.damage(item.object, Target::Player(g.controller(land)), 2);
     Ok(())

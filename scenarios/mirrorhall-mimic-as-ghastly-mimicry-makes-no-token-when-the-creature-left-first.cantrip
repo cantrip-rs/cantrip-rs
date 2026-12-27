@@ -1,6 +1,6 @@
-# With Ghastly Mimicry's upkeep ability on the stack, Bot1 kills the enchanted Memnite, and the Aura is exiled instead
-# of going to the graveyard. The ability still makes a token copy of Memnite as it last existed (CR 608.2h), a Spirit in
-# addition.
+# With Ghastly Mimicry's upkeep ability on the stack, Bot1 kills the enchanted Memnite, and the Aura, attached to nothing, is
+# put away by the state-based action after it (CR 704.5m; exiled instead). There is no enchanted creature as the ability
+# resolves, so no token is created (CR 608.2h; the 2017-02-09 ruling on Mechanized Production, the same words).
 
 [Bot1 Deck]
 Gleemox x3
@@ -52,6 +52,6 @@ Bot1.Pass
 Bot2.Pass
 
 [Expect]
-Bot1.Battlefield.Memnite.Token = true
-Bot1.Battlefield.Memnite.Subtypes = Construct; Spirit
+Stack.Count = 0
+Bot1.Battlefield.Memnite = (absent)
 Exile = Mirrorhall Mimic
