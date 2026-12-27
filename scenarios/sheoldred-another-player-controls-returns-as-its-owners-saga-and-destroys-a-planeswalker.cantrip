@@ -1,0 +1,75 @@
+# Bot2 takes Bot1's Sheoldred with Act of Treason and activates its last ability, Bot1 having more than eight cards
+# in the graveyard. "Under its owner's control": The True Scriptures is Bot1's, and its first chapter destroys
+# Bot2's planeswalker Jace Beleren.
+
+[Bot1 Deck]
+Black Lotus
+Sheoldred
+Mox Jet
+Mox Sapphire
+Swamp
+Island
+Island
+Island x12
+Island x12
+
+[Bot2 Deck]
+Jace Beleren
+Black Lotus
+Black Lotus
+Act of Treason
+Glimpse the Unthinkable
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp
+Swamp
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sheoldred.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Glimpse the Unthinkable.Cast(Bot1)
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Sheoldred)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Battlefield.Sheoldred.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The True Scriptures.Transformed = true
+Bot1.Target(Bot2.Battlefield.Jace Beleren)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot1.Battlefield.The True Scriptures.Counters.Lore = 1

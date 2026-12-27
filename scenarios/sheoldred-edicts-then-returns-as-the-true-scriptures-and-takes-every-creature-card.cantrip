@@ -1,0 +1,144 @@
+# Sheoldred, three players. As it enters Bot2 chooses which nontoken creature to sacrifice, and Bot3, with two
+# Goblin tokens, its planeswalker. With Bot2's graveyard at eight or more it returns as The True Scriptures: I
+# destroys one creature of each opponent, a token here; II makes each discard three cards and mill three; III puts
+# the creature cards of every graveyard, its controller's too, onto the battlefield under Bot1's control, and
+# Sheoldred comes back and triggers again.
+
+[Bot1 Deck]
+Black Lotus
+Sheoldred
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Glimpse the Unthinkable
+Swamp
+Swamp
+Swamp
+Dragon Hatchling
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Grizzly Bears
+Forest
+Hill Giant
+Opt
+Duress
+Island
+Craw Wurm
+Shock
+Island x12
+Island x12
+
+[Bot3 Deck]
+Black Lotus
+Jace, the Mind Sculptor
+Mox Ruby
+Dragon Fodder
+Island
+Mox Jet
+Ornithopter
+Island
+Island
+Island
+Walking Corpse
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Dragon Fodder.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot3.Battlefield.Island.Activate
+Bot3.Hand.Jace, the Mind Sculptor.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Sheoldred.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Forest)
+Bot2.Choose(Memnite)
+? Bot2.Battlefield = Forest; Grizzly Bears
+? Bot3.Battlefield = Island; Mox Ruby; Mox Jet; Goblin Token; Goblin Token
+? Bot1.Battlefield.Sheoldred.Keywords = Menace
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard.Count = 12
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sheoldred.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.The True Scriptures.Transformed = true
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot3.Battlefield.Mox Jet)
+Bot1.Target(Bot3.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield = Forest
+? Bot3.Battlefield = Island; Mox Ruby; Mox Jet; Goblin Token
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Hill Giant; Opt; Duress)
+Bot3.Choose(Ornithopter; Island; Island)
+? Bot2.Graveyard.Count = 19
+? Bot3.Graveyard.Count = 9
+? Bot1.Hand.Count = 2
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Sheoldred.Transformed = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Swamp; Mox Jet; Mox Sapphire; Mox Ruby; Sheoldred; Memnite; Grizzly Bears; Hill Giant; Craw Wurm; Ornithopter; Walking Corpse
+Bot2.Battlefield = Forest
+Bot3.Battlefield = Island; Mox Ruby; Mox Jet; Goblin Token
+Bot1.Battlefield.Craw Wurm.Tapped = false
+Bot1.Hand.Count = 3
