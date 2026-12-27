@@ -1,0 +1,8 @@
+{
+  "name": "Flamekin Harbinger",
+  "manaCost": "{R}",
+  "type": "Creature — Elemental Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may search your library for an Elemental card, reveal it, then shuffle and put that card on top."
+}

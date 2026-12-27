@@ -1,0 +1,48 @@
+# "Elemental" is a creature type word in Flamekin Harbinger's text (CR 612.2): Artificial Evolution changes it to Elf on the spell, so
+# the permanent it becomes has the changed text (CR 612.1, 400.7a) and its search refuses Air Elemental and finds Llanowar Elves. Show
+# and Tell puts in Omniscience, which casts both for nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Flamekin Harbinger
+Artificial Evolution
+Island
+Island
+Island
+Air Elemental
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Opt x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Flamekin Harbinger.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Flamekin Harbinger; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Air Elemental)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Stack.Count = 0
+Bot1.Revealed = Llanowar Elves
+Bot1.Library.Top = Llanowar Elves
+Bot1.Shuffles = 1

@@ -1,0 +1,27 @@
+# Flamekin Harbinger, declined: Air Elemental is still on top, with no shuffle.
+
+[Bot1 Deck]
+Mountain
+Flamekin Harbinger
+Island x5
+Air Elemental
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flamekin Harbinger.Cast
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mountain; Flamekin Harbinger
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Top = Air Elemental
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot1.Revealed = (absent)
+Bot1.Searches = 0
