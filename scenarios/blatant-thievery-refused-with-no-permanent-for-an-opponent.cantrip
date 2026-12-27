@@ -1,0 +1,39 @@
+# Blatant Thievery: "For each opponent, gain control of target permanent that player controls." (CR 601.2c, 115.1d): the slot for the
+# opponent is required, so with Bot2 controlling no permanent there is no target to choose and the spell is refused, even with
+# seven Islands (seven mana) for Bot1 on turn 13.
+
+[Bot1 Deck]
+Island x6
+Blatant Thievery
+Island x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Blatant Thievery.Cast()
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Island; Island; Island
+Bot1.Life = 20
+Bot2.Life = 20

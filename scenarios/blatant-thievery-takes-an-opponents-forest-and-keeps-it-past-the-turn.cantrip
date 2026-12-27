@@ -1,0 +1,54 @@
+# Blatant Thievery: "For each opponent, gain control of target permanent that player controls." (CR 613.1b, 601.2c, 611.2a).
+# The target is a land: Bot2 controls two Forests on turn 13 and Bot1 takes one of them, leaving Bot2 the other Forest and the Elves.
+# Control has no end, so Bot1 still has the Forest on turn 14 (CR 611.2a).
+
+[Bot1 Deck]
+Island x6
+Blatant Thievery
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blatant Thievery.Cast()
+Bot1.Target(Bot2.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Blatant Thievery
+Bot1.Battlefield = Island; Island; Island; Island; Island; Island; Island; Forest
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 20
+Bot1.Life = 20

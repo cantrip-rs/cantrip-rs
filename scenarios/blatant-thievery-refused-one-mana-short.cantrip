@@ -1,0 +1,42 @@
+# Blatant Thievery costs {4}{U}{U}{U} (CR 601.2h, 601.2f): with six Islands Bot1 has six mana, one short, so the spell is refused and
+# stays in hand even though Bot2 has a legal permanent. Llanowar Elves stays with Bot2.
+
+[Bot1 Deck]
+Island x6
+Blatant Thievery
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Blatant Thievery.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield = Island; Island; Island; Island; Island; Island
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 20
+Bot1.Life = 20

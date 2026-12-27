@@ -1,0 +1,52 @@
+# Blatant Thievery: "For each opponent, gain control of target permanent that player controls." (CR 115.1, 115.1d, 601.2c): the slot is
+# for an opponent, so Bot1's own Island is not a legal target and the target is refused at the target question. Bot1 then chooses
+# Bot2's Llanowar Elves, the only permanent an opponent controls, and takes it.
+
+[Bot1 Deck]
+Island x6
+Blatant Thievery
+Island x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blatant Thievery.Cast()
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Blatant Thievery
+Bot1.Battlefield = Island; Island; Island; Island; Island; Island; Island; Llanowar Elves
+Bot2.Battlefield = Forest
+Bot2.Life = 20
+Bot1.Life = 20
