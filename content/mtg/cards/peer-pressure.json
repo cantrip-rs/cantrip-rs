@@ -1,0 +1,6 @@
+{
+  "name": "Peer Pressure",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose a creature type. If you control more creatures of that type than each other player, you gain control of all creatures of that type. (This effect lasts indefinitely.)"
+}
