@@ -1,0 +1,44 @@
+# Die Young: "You get {E}{E}, then you may pay any amount of {E}. The creature gets -1/-1 until end of turn for each {E} paid this
+# way." (CR 107.14, 608.2d, 611.2a). Bot1 gets two counters, pays one and then stops, so Bot2's 2/2 Grizzly Bears becomes 1/1 until
+# end of turn and survives; one counter stays with Bot1.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Die Young
+Swamp x4
+Swamp x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Die Young.Cast(Grizzly Bears)
+Bot1.Number(1)
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Battlefield.Grizzly Bears.Power = 1
+Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Graveyard = Die Young

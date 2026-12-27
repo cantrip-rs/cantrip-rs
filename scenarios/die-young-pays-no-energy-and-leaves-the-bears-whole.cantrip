@@ -1,0 +1,43 @@
+# Die Young: paying any amount includes none (CR 608.2d). Bot1 gets {E}{E} and pays 0, so Bot2's Grizzly Bears
+# keeps its 2/2 and Bot1 keeps both energy counters.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Die Young
+Swamp x4
+Swamp x14
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x5
+Forest x13
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Die Young.Cast(Grizzly Bears)
+Bot1.Number(0)
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Energy = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Graveyard = Die Young
