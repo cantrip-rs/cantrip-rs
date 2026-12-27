@@ -1,0 +1,59 @@
+# Midvast Protector (CR 603.1, 702.16a): "When this creature enters, target creature you control gains protection from the color of your
+# choice until end of turn." Bot2's Memnite is already on the battlefield when Midvast enters on turn 7. The trigger may only target
+# Bot1's creatures, so the Ornithopter gets protection from black (Bot1 chooses Black) and the Memnite gets none.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Plains
+Midvast Protector
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Midvast Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black
+? Bot2.Battlefield.Memnite.ProtectionFrom = (absent)
+
+[Expect]
+Turn = 7

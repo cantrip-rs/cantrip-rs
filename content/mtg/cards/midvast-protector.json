@@ -1,0 +1,8 @@
+{
+  "name": "Midvast Protector",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, target creature you control gains protection from the color of your choice until end of turn."
+}
