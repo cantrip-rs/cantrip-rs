@@ -1,0 +1,8 @@
+{
+  "name": "Triton Fortune Hunter",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Merfolk Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, draw a card."
+}

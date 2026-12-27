@@ -1,0 +1,37 @@
+# Triton Fortune Hunter says "you cast": Bot2 Bolts Bot1's Triton on Bot2's turn. Bot1's library stays at 8 (CR 603.2).
+
+[Bot1 Deck]
+Triton Fortune Hunter
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Triton Fortune Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Triton Fortune Hunter)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Library.Count = 8
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Graveyard = Triton Fortune Hunter; Black Lotus

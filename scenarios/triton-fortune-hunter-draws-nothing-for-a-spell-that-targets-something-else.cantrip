@@ -1,0 +1,45 @@
+# Triton Fortune Hunter says "this creature": Bot1 casts Lightning Bolt at Grizzly Bears, not at Triton. Triton stays on the battlefield and
+# the library stays at 8 (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Triton Fortune Hunter
+Black Lotus
+Mox Ruby
+Mox Emerald
+Lightning Bolt
+Grizzly Bears
+Mountain
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Triton Fortune Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 8
+? Bot1.Battlefield.Triton Fortune Hunter.Toughness = 2
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Battlefield.Triton Fortune Hunter.Toughness = 2
+Bot1.Graveyard = Grizzly Bears; Lightning Bolt; Black Lotus
