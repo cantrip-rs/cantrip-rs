@@ -1,0 +1,6 @@
+{
+  "name": "Followed Footsteps",
+  "manaCost": "{3}{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nAt the beginning of your upkeep, create a token that's a copy of enchanted creature."
+}
