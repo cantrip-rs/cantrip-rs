@@ -1,0 +1,56 @@
+# Crumble to Dust costs {3}{R}: refused with {G}{G}{G}{G}, and {G} is left over; a basic land is no target. Bot1 exiles
+# one of the two Wastelands in Bot2's graveyard and the one in its hand, and leaves the others (CR 701.23, 201.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Crumble to Dust
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Wasteland x4
+Island x15
+Wasteland
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Wasteland.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Wasteland.Play
+Bot2.Battlefield.Wasteland#1.Activate(Ability: Destroy; Bot2.Battlefield.Wasteland#2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Wasteland; Wasteland
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Wasteland.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Crumble to Dust.Cast(Bot2.Battlefield.Wasteland; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Crumble to Dust.Cast(Bot1.Battlefield.Swamp#1)
+Bot1.Hand.Crumble to Dust.Cast(Bot2.Battlefield.Wasteland)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bot2.Hand.Island)
+Bot1.Search(Bot2.Graveyard.Wasteland; Bot2.Hand.Wasteland)
+
+[Expect]
+Exile = Wasteland; Wasteland; Wasteland
+Bot2.Graveyard = Wasteland
+Bot2.Battlefield.Count = 0
+Bot1.Graveyard.Crumble to Dust.Colors =
