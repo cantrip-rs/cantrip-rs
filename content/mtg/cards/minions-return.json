@@ -1,0 +1,9 @@
+{
+  "name": "Minion's Return",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nWhen enchanted creature dies, return that card to the battlefield under your control.",
+  "keywords": [
+    "Flash"
+  ]
+}
