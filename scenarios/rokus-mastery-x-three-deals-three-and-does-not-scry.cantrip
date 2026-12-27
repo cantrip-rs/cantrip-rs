@@ -1,0 +1,37 @@
+# With X = 3 the Hatchling (0/4) survives with 3 damage, and X is less than 4, so there is no scry. X = 5 can't be paid with six mana.
+[Variant]
+Bot1: hand 5; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Roku's Mastery
+Kraken Hatchling
+Island
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kraken Hatchling.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Roku's Mastery.Cast(Bot1.Battlefield.Kraken Hatchling; X: 5)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Roku's Mastery.Cast(Bot1.Battlefield.Kraken Hatchling; X: 3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Kraken Hatchling.Damage = 3
+Bot1.Graveyard = Roku's Mastery; Black Lotus; Black Lotus
