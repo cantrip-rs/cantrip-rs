@@ -1,0 +1,75 @@
+# Cabal Torturer at seven cards in Bot1's graveyard, paid with exactly five mana: its threshold ability costs {3}{B}{B}, {T} (five mana,
+# CR 602.2b). Bot1 keeps one Black Lotus on the battlefield from turn 5 and taps it on turn 7, which puts the seventh card in the
+# graveyard and gives BBB; the two Forests (one played on turn 1, one drawn and played on turn 7) give GG. Five mana pays the cost
+# exactly, so a {4}{B}{B} cost (six mana) would be refused. Bot2's Wall of Wood (0/3) takes -2/-2 and ends with toughness 1.
+
+[Bot1 Deck]
+Cabal Torturer
+Black Lotus x5
+Forest
+Black Lotus x2
+Forest x13
+
+[Bot2 Deck]
+Wall of Wood
+Forest x19
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Cabal Torturer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Graveyard.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+? Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Cabal Torturer.Activate(Ability: {3}{B}{B}, {T}; Bot2.Battlefield.Wall of Wood)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Battlefield.Wall of Wood.Toughness = 1
+Bot1.Battlefield.Cabal Torturer.Tapped = true
+Bot1.Battlefield.Cabal Torturer.Toughness = 1
+Bot1.Graveyard.Count = 7
