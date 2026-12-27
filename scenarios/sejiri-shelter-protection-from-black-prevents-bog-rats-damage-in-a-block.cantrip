@@ -1,0 +1,72 @@
+# Sejiri Shelter (CR 115.1, 702.16a, 702.16e): Turn 2 Bot2 casts a 1/1 black Bog Rats. On Turn 6 (Bot2's turn) Bot1 casts the instant on its
+# 0/2 flying Ornithopter in Bot2's main phase and chooses Black. Bog Rats attacks, the Ornithopter blocks, and
+# the Rats' 1 damage is prevented because it is black. The Ornithopter has no power, so the Rats survive.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Plains
+Sejiri Shelter
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Bog Rats
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bog Rats.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sejiri Shelter.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Black
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Bog Rats > Bot1)
+Bot1.Block(Ornithopter > Bog Rats)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Bog Rats.Power = 1
+Prevented = 1 Bog Rats > Ornithopter by Ornithopter
