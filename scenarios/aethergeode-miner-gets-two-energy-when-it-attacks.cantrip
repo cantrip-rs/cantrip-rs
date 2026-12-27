@@ -1,0 +1,38 @@
+# Aethergeode Miner: "Whenever this creature attacks, you get {E}{E}" (CR 508.3, 603.2, 107.14). Cast on turn 3 with two Plains; it
+# attacks on turn 5, the trigger leaves two energy counters, and the 3 damage takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Aethergeode Miner
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aethergeode Miner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aethergeode Miner.Power = 3
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aethergeode Miner > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Energy = 2
+Bot2.Life = 17

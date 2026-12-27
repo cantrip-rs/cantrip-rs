@@ -1,0 +1,8 @@
+{
+  "name": "Aethergeode Miner",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dwarf Scout",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature attacks, you get {E}{E} (two energy counters).\nPay {E}{E}: Exile this creature, then return it to the battlefield under its owner's control."
+}
