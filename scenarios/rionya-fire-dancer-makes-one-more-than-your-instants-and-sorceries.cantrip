@@ -1,0 +1,61 @@
+# Bot1 casts Lightning Bolt in its main phase and another in response to the trigger: as it resolves that is two spells, so X is 3. The three
+# Grizzly Bears tokens have haste and attack for 6; they are exiled at the beginning of the end step.
+
+[Variant]
+Bot1: hand 13; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Rionya, Fire Dancer
+Grizzly Bears
+Lightning Bolt x2
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Rionya, Fire Dancer.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#4.Token = true
+? Bot1.Battlefield.Grizzly Bears#4.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears#5 = (absent)
+? Bot1.Battlefield.Grizzly Bears#1.Keywords = (absent)
+Bot1.Attack(Grizzly Bears#2; Grizzly Bears#3; Grizzly Bears#4)
+[T3 Bot1.Main2]
+? Bot2.Life = 8
+? Bot1.Battlefield.Grizzly Bears#4.Token = true
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Token = (absent)
+Bot1.Battlefield.Grizzly Bears#2 = (absent)
