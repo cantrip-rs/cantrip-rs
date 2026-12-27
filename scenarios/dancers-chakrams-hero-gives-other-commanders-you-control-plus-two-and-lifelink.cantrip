@@ -1,0 +1,70 @@
+# Dancer's Chakrams: job select, "+2/+2, lifelink and 'Other commanders you control get +2/+2 and have lifelink,' and is a
+# Performer" (CR 702.182a, 613.1f, the 2025-06-06 rulings). The Hero is a 3/3 lifelink Performer, not itself a commander; Bot1's
+# commander gets +2/+2 and lifelink, Bot2's doesn't. Equipped to the commander for {3}, it gets only the Equipment's +2/+2.
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot2 Commander]
+Happy Hogan, Dauntless Driver
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Dancer's Chakrams
+Mox Emerald
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Dancer's Chakrams.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Command.Happy Hogan, Dauntless Driver.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hero Token.Power = 3
+? Bot1.Battlefield.Hero Token.Toughness = 3
+? Bot1.Battlefield.Hero Token.Keywords = Lifelink
+? Bot1.Battlefield.Hero Token.Subtypes = Hero; Performer
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Lifelink
+? Bot2.Battlefield.Happy Hogan, Dauntless Driver.Power = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Dancer's Chakrams.Activate(Isamaru, Hound of Konda)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Lifelink
+Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog; Performer
+Bot1.Battlefield.Hero Token.Power = 1
+Bot1.Battlefield.Hero Token.Keywords = (absent)
