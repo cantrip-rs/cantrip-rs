@@ -1,0 +1,84 @@
+# Smoke Shroud gives Memnite +1/+1 and flying until Bot2's Lightning Bolt kills it. From the graveyard it triggers for a
+# Ninja Bot1 controls, not for Bot2's Ninja: declined for the first, it returns attached to the second (CR 303.4i).
+
+[Bot1 Deck]
+Smoke Shroud
+Memnite
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ninja of the Deep Hours
+Ninja of the Deep Hours
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Black Lotus
+Ninja of the Deep Hours
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Smoke Shroud.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Smoke Shroud; Memnite
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Ninja of the Deep Hours.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ninja of the Deep Hours.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Smoke Shroud = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ninja of the Deep Hours.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Smoke Shroud.AttachedTo = Ninja of the Deep Hours
+Bot1.Battlefield.Ninja of the Deep Hours#2.Power = 3
+Bot1.Battlefield.Ninja of the Deep Hours#2.Keywords = Flying
+Bot1.Battlefield.Ninja of the Deep Hours#1.Power = 2
