@@ -1,0 +1,32 @@
+# Pestilent Syphoner: flying keeps Memnite from blocking it (CR 702.9b), and toxic 1 gives Bot2 a poison counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Pestilent Syphoner
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pestilent Syphoner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Pestilent Syphoner > Bot2)
+! Bot2.Block(Memnite > Pestilent Syphoner)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 19

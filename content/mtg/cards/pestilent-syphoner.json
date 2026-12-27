@@ -1,0 +1,12 @@
+{
+  "name": "Pestilent Syphoner",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Phyrexian Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nToxic 1 (Players dealt combat damage by this creature also get a poison counter.)",
+  "keywords": [
+    "Flying",
+    "Toxic 1"
+  ]
+}
