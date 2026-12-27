@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Broodlings",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Phyrexian Minion",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}, Sacrifice a creature: Put a +1/+1 counter on this creature."
+}
