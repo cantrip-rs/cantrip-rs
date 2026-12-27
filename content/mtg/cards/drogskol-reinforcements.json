@@ -1,0 +1,8 @@
+{
+  "name": "Drogskol Reinforcements",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Spirit Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Melee (Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked this combat.)\nOther Spirits you control have melee.\nPrevent all noncombat damage that would be dealt to Spirits you control."
+}

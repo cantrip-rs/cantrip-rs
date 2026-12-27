@@ -1,0 +1,64 @@
+# Artificial Evolution makes every Spirit on Drogskol Reinforcements a Goblin (CR 612.1): "Other Goblins you control
+# have melee" and "Prevent all noncombat damage that would be dealt to Goblins you control." On turn 3 Mons's Goblin
+# Raiders (1/1) attacks beside Drogskol (2/2) and each gets +1/+1: Bot2 goes from 20 to 15. On turn 4 Bot2's Lightning
+# Bolt to the Raiders is prevented. Belfry Spirit is still a Spirit; it is not a Goblin and gets no melee, so it is
+# left out of the sum by staying home.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Drogskol Reinforcements
+Mons's Goblin Raiders
+Artificial Evolution
+Island x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drogskol Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Drogskol Reinforcements)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drogskol Reinforcements > Bot2; Mons's Goblin Raiders > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 15
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Mons's Goblin Raiders)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Mons's Goblin Raiders.Power = 1

@@ -1,0 +1,45 @@
+# Drogskol Reinforcements prevents noncombat damage only. It attacks on turn 3, and melee makes it 3/3. Bot2's Terrain
+# Elemental (3/2) blocks it: the 3 combat damage is dealt and Drogskol dies with its blocker (CR 510.2, 704.5g). A
+# Spirit that is not in combat damage's way would have survived 3 noncombat damage, as the Lightning Bolt scenario
+# shows.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Drogskol Reinforcements
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Terrain Elemental
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drogskol Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Terrain Elemental.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Drogskol Reinforcements > Bot2)
+Bot2.Block(Terrain Elemental > Drogskol Reinforcements)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Drogskol Reinforcements; Black Lotus
+Bot2.Graveyard = Terrain Elemental; Black Lotus

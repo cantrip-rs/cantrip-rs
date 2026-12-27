@@ -1,0 +1,51 @@
+# Drogskol Reinforcements is a Spirit, and "Prevent all noncombat damage that would be dealt to Spirits you control" (CR 615.1, 120.2a): Bot2's
+# Lightning Bolt (3 damage, not combat damage) dealt to it on turn 2 is prevented entirely, so the 2/2 Drogskol survives and is still
+# on the battlefield. Bot1 casts it on turn 1 with four Moxen.
+
+[Bot1 Deck]
+Drogskol Reinforcements
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Belfry Spirit
+Island x13
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Drogskol Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Target: Drogskol Reinforcements)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Drogskol Reinforcements.Power = 2
+Bot1.Battlefield.Drogskol Reinforcements.Toughness = 2
+Bot1.Life = 20

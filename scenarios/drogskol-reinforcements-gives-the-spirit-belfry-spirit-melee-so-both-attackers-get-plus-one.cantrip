@@ -1,0 +1,67 @@
+# Drogskol Reinforcements gives "other Spirits you control have melee" (CR 613.1f, 702.121a): Belfry Spirit (a 1/1 Spirit, flying) is cast on
+# turn 3 with five mana (four Moxen and Plains) and attacks on turn 5 beside Drogskol. Drogskol is 2/2 with its own melee, so it attacks
+# as 3/3; Belfry Spirit gets melee from Drogskol's static ability and attacks as 2/2 (melee lasts until cleanup, so it is still 2/2 in the second main phase). Bot2 has no creatures and goes from 20 to 15. Without
+# the granted melee, Bot2 would be at 16.
+
+[Bot1 Deck]
+Drogskol Reinforcements
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains
+Belfry Spirit
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Drogskol Reinforcements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Belfry Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Drogskol Reinforcements > Bot2; Belfry Spirit > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Belfry Spirit.Power = 2
