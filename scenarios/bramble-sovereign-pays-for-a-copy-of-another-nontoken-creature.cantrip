@@ -1,0 +1,44 @@
+# Bramble Sovereign doesn't trigger as it enters itself. Elvish Visionary: with {1}{G} paid a token enters and its own ability draws a
+# card too; the token doesn't make the Sovereign trigger again. For Memnite nothing is left to pay with, so there is no copy.
+
+[Variant]
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x3
+Bramble Sovereign
+Elvish Visionary
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bramble Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.PayCost
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Elvish Visionary#2.ManaValue = 2
+? Bot1.Battlefield.Elvish Visionary#3 = (absent)
+? Bot1.Battlefield.Elvish Visionary#2.Token = true
+? Bot1.Hand.Count = 3
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bramble Sovereign; Elvish Visionary; Elvish Visionary; Memnite
