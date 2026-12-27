@@ -1,0 +1,46 @@
+# Grisly Salvage: a land card may be taken, and the player may take none (CR 608.2d). The first cast takes Forest; the
+# second, with a creature among the five, takes nothing.
+
+[Bot1 Deck]
+Grisly Salvage
+Grisly Salvage
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Emerald
+Island
+Shock
+Forest
+Memnite
+Lightning Bolt
+Divination
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Grisly Salvage.Cast
+Bot1.Pass
+Bot1.Arrange(Forest | Shock; Memnite; Lightning Bolt; Divination)
+? Bot1.Hand = Forest; Grisly Salvage; Island
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grisly Salvage.Cast
+Bot1.Pass
+Bot1.Arrange( | Grizzly Bears; Island; Island; Island; Island)
+
+[Expect]
+Bot1.Hand = Forest; Island
+Bot1.Graveyard.Count = 11

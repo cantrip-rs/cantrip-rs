@@ -1,0 +1,35 @@
+# Grisly Salvage reveals the top five: a creature or land card may go to the hand (Shock may not), the other four go to the
+# graveyard with it (CR 701.20a, 404.3).
+
+[Bot1 Deck]
+Grisly Salvage
+Mox Jet
+Mox Emerald
+Island x4
+Shock
+Forest
+Grizzly Bears
+Lightning Bolt
+Divination
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grisly Salvage.Cast
+Bot1.Pass
+! Bot1.Arrange(Shock | Forest; Grizzly Bears; Lightning Bolt; Divination)
+Bot1.Arrange(Grizzly Bears | Shock; Forest; Lightning Bolt; Divination)
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island; Island; Island; Island
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 20
