@@ -1,0 +1,8 @@
+{
+  "name": "Phyrexian Defiler",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Phyrexian Carrier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn."
+}

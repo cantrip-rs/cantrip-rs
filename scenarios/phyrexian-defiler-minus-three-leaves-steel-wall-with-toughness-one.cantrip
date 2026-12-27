@@ -1,0 +1,55 @@
+# Phyrexian Defiler (3/3, {2}{B}{B}; "{T}, Sacrifice this creature: Target creature gets -3/-3 until end of turn.") is cast on turn 3 with two Swamps,
+# Mox Pearl and Mox Jet (the Pearl and Jet pay the generic part). Steel Wall (colorless 0/4, cast on turn 1) survives: on turn 5 its sacrifice
+# ability gives it -3/-3, so it is -3/1. Toughness 1 (a -2 would leave 2, a -4 would kill it) shows the exact -3, and the pool is empty after the payment.
+
+[Bot1 Deck]
+Phyrexian Defiler
+Steel Wall
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Defiler.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Phyrexian Defiler.Activate(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Power = -3
+Bot1.Battlefield.Steel Wall.Toughness = 1
+Bot1.Battlefield.Phyrexian Defiler = (absent)
+Bot1.Mana =
