@@ -1778,10 +1778,12 @@ impl<'s> Run<'s> {
                 self.casting = Some(casting);
             }
             // `Bot1.Accept(X: 5)`: a cast the "may" makes as it resolves announces that X (CR 107.3a), as a miracle cost that
-            // includes {X} does.
-            (RequestKind::May { .. }, None) if answer == Answer::Yes && step.named("X").is_some() => {
+            // includes {X} does. `Bot1.Accept(Convoke: Memnite)` taps those for it (CR 702.51a), as a madness cast may be.
+            (RequestKind::May { .. }, None) if answer == Answer::Yes && (step.named("X").is_some() || step.named("Convoke").is_some()) => {
                 self.end_casting()?;
-                self.casting = Some(Casting::of(step, request.player, x_of(step)?, spend_of(step)?, began));
+                let mut casting = Casting::of(step, request.player, x_of(step)?, spend_of(step)?, began);
+                casting.convoke = names_of(step, "Convoke");
+                self.casting = Some(casting);
             }
             // `Bot1.Choose(Burst Lightning; Kicked: 1)`: the card chosen to be cast as an effect resolves ("you may cast a
             // spell from your hand without paying its mana cost") announces that X or those kicks (CR 107.3a, 118.9d, 601.2b).
