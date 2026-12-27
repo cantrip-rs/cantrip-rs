@@ -1,0 +1,37 @@
+# Touch of the Void's 3 damage does not kill Bot2's Shield Sphere (0/6), but the creature "would die this turn" when Lightning Bolt
+# deals 3 more, so it is exiled (CR 614.1a).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Ruby
+Touch of the Void
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Touch of the Void.Cast(Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shield Sphere.Damage = 3
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+? Exile = Shield Sphere
+? Bot2.Graveyard.Count = 0
