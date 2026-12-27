@@ -1,0 +1,44 @@
+# Mindreaver's heroic trigger does not happen for Bot2's Lightning Bolt: Bot2 casts it at the Mindreaver on turn 2, and the Mindreaver dies
+# without any cards of Bot2's library being exiled. Bot2 has drawn one card on turn 2, so its library has 11 cards (CR 603.2, 601.2c).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mindreaver
+Brute Force
+Mox Ruby
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Mountain x7
+Lightning Bolt
+Lightning Bolt
+Mountain x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mindreaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mindreaver)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Mindreaver = (absent)
+Bot1.Graveyard.Count = 1
+Bot2.Graveyard.Count = 1
+Bot2.Library.Count = 11
