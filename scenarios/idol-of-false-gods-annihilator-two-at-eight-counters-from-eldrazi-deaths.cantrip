@@ -1,0 +1,194 @@
+# Idol of False Gods (CR 613.1d, 613.1f, 613.4c, 702.86a): Bot1 casts Mox Pearl, Sol Ring (paid by Mox Pearl), then the Idol (paid by
+# Sol Ring's two colorless). Each of Bot1's turns from turn 3, Sol Ring pays {1}{C} for the Idol's Spawn ability, and Bot1 sacrifices
+# the Spawn for its {C}; the Spawn dies, a counter goes on the Idol (the dies trigger). After seven counters (turn 15) the Idol is not
+# a creature; after the eighth (turn 17) it is an 8/8 creature (0/0 with eight counters) and it attacks with annihilator 2, so Bot2
+# sacrifices two of its eight Plains (six remain).
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Idol of False Gods
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Idol of False Gods.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Idol of False Gods.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Idol of False Gods.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Idol of False Gods.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Idol of False Gods.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Idol of False Gods.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Idol of False Gods.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Idol of False Gods.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Idol of False Gods.Counters.PlusOnePlusOne = 7
+? Bot1.Battlefield.Idol of False Gods.Power = (absent)
+[T16 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Idol of False Gods.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Idol of False Gods.Counters.PlusOnePlusOne = 8
+? Bot1.Battlefield.Idol of False Gods.Power = 8
+? Bot1.Battlefield.Idol of False Gods.Toughness = 8
+[T18 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T19 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Idol of False Gods > Bot2)
+Bot2.Choose(Plains; Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T19 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot2.Battlefield = Plains; Plains; Plains; Plains; Plains; Plains
+Bot1.Battlefield.Idol of False Gods.Counters.PlusOnePlusOne = 8
+Bot1.Battlefield.Idol of False Gods.Power = 8
+Bot1.Battlefield.Idol of False Gods.Toughness = 8

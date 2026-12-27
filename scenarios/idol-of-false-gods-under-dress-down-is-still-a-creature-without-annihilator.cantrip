@@ -1,0 +1,86 @@
+# Eight Eldrazi Spawns die and Idol of False Gods has eight +1/+1 counters: it is an 8/8 artifact creature. Dress Down then takes
+# its abilities, but the effect that made it a creature began in an earlier layer and goes on (CR 613.6), so it is still 8/8,
+# while annihilator 2 is lost to the later effect (CR 613.7). It attacks without a trigger: Bot2 keeps Ornithopter and takes 8.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Idol of False Gods
+Skittering Invasion
+Emrakul's Hatcher
+Dress Down
+Mass Hysteria
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Idol of False Gods.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Skittering Invasion.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Emrakul's Hatcher.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Idol of False Gods.Counters.PlusOnePlusOne = 8
+? Bot1.Battlefield.Idol of False Gods.Power = 8
+Bot1.Hand.Dress Down.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mass Hysteria.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Idol of False Gods.Power = 8
+? Bot1.Battlefield.Idol of False Gods.Toughness = 8
+Bot1.Attack(Idol of False Gods > Bot2)
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot2.Battlefield = Ornithopter
