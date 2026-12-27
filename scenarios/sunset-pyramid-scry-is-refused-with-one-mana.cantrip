@@ -1,0 +1,28 @@
+# {2}, {T}: Scry 1 needs two mana. On turn 1 the moxen pay the {2} cast and the Forest is the only untapped source, so the scry is refused: the Pyramid stays untapped with three brick counters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Sunset Pyramid
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sunset Pyramid.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sunset Pyramid.Activate(Ability: Scry 1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sunset Pyramid.Tapped = false
+Bot1.Battlefield.Sunset Pyramid.Counters.Brick = 3
+Bot1.Battlefield = Forest; Mox Ruby; Mox Jet; Sunset Pyramid

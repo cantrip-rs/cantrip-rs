@@ -1,0 +1,6 @@
+{
+  "name": "Sunset Pyramid",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three brick counters on it.\n{2}, {T}, Remove a brick counter from this artifact: Draw a card.\n{2}, {T}: Scry 1."
+}

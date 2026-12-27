@@ -1,0 +1,41 @@
+# One brick counter goes with each draw, on turns 1, 3 and 5. On turn 7 there is none left: the draw can't be paid for, the scry can.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Sunset Pyramid
+Island x3
+Swamp
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sunset Pyramid.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sunset Pyramid.Activate(Ability: Draw a card)
+? Bot1.Battlefield.Sunset Pyramid.Counters.Brick = 2
+Bot1.Hand.Mox Jet.Cast
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sunset Pyramid.Activate(Ability: Draw a card)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sunset Pyramid.Activate(Ability: Draw a card)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Sunset Pyramid.Counters.Brick = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Sunset Pyramid.Activate(Ability: Draw a card; Cost: short)
+Bot1.Battlefield.Sunset Pyramid.Activate(Ability: Scry 1)
+Bot1.Arrange( | Island)
+
+[Expect]
+Bot1.Battlefield.Sunset Pyramid.Tapped = true
