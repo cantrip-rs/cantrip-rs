@@ -1,0 +1,59 @@
+# Akroan Conscriptor: "gain control of another target creature until end of turn. Untap that creature. It gains haste
+# until end of turn." The Conscriptor itself can't be the target. Bot2's Savannah Lions attacked on turn 4 and are
+# still tapped on turn 5: the trigger untaps them, and with haste they attack Bot2 at once (CR 701.26b, 702.10b). On
+# turn 6 Bot2 has them back, without haste (CR 514.2).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Akroan Conscriptor
+Memnite
+Mountain
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Savannah Lions
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Akroan Conscriptor.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Savannah Lions.Tapped = true
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Akroan Conscriptor)
+! Bot1.Target(Bot1.Battlefield.Akroan Conscriptor)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot1.Battlefield.Savannah Lions.Keywords = Haste
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Savannah Lions > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Savannah Lions.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Battlefield.Savannah Lions.Keywords = (absent)
+Bot1.Battlefield.Savannah Lions = (absent)
