@@ -1,0 +1,44 @@
+# Jace kicked for {2}: the token is not legendary, so both stay, and it enters with loyalty 1. It was not kicked, and makes no token of its
+# own. The token's +1 scries 2 and gives it loyalty 2.
+
+[Bot1 Deck]
+Gleemox x5
+Jace, Mirror Mage
+Island x1
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Jace, Mirror Mage.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Jace, Mirror Mage#1.Supertypes = Legendary
+? Bot1.Battlefield.Jace, Mirror Mage#1.Counters.Loyalty = 4
+? Bot1.Battlefield.Jace, Mirror Mage#2.Supertypes = (absent)
+? Bot1.Battlefield.Jace, Mirror Mage#2.Counters.Loyalty = 1
+Bot1.Battlefield.Jace, Mirror Mage#2.Activate(Ability: Scry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | Island)
+
+[Expect]
+Bot1.Battlefield.Jace, Mirror Mage#2.Counters.Loyalty = 2
+Bot1.Battlefield.Jace, Mirror Mage#3 = (absent)

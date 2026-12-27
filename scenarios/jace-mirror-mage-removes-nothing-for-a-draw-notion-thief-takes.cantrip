@@ -1,0 +1,44 @@
+# Bot2's Notion Thief replaces the draw of Jace's 0 ability: Bot1 draws no card, so none is revealed and no counter is removed, whatever
+# Bot2 drew (the ruling).
+
+[Bot1 Deck]
+Gleemox x3
+Jace, Mirror Mage
+Island x3
+Island x2
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Notion Thief
+Island x2
+Hill Giant x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Jace, Mirror Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Notion Thief.Cast
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Jace, Mirror Mage.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Jace, Mirror Mage.Counters.Loyalty = 4
