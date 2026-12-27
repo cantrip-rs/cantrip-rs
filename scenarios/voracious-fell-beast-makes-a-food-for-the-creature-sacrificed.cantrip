@@ -1,0 +1,50 @@
+# Voracious Fell Beast ({4}{B}{B}): Bot2's only creature (Ornithopter) is sacrificed, so Bot1 makes one Food.
+
+[Bot1 Deck]
+Voracious Fell Beast
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Swamp x2
+Plains
+Forest x3
+[Bot2 Deck]
+Ornithopter
+Island x19
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Voracious Fell Beast.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Food Token; Mox Emerald; Mox Pearl; Mox Sapphire; Plains; Swamp; Swamp; Voracious Fell Beast
+Bot2.Graveyard = Ornithopter; Island
