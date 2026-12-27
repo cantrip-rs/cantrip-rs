@@ -3113,6 +3113,8 @@ pub enum SpellsAllowed {
     OfColor(Color),
     /// "You may cast an instant or sorcery spell from among those exiled cards": Chandra, Hope's Beacon.
     InstantOrSorcery,
+    /// "You may cast permanent spells from among them" (CR 110.4, 112.1): Arvinox, the Mind Flail.
+    Permanent,
 }
 
 /// Whether a permission casts a foretold card for a foretell cost (CR 702.143a), an alternative cost (CR 118.9).
