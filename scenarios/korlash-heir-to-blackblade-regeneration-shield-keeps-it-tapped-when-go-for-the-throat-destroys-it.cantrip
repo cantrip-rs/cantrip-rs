@@ -1,0 +1,65 @@
+# Korlash, Heir to Blackblade: "{1}{B}: Regenerate Korlash." Turn 1: Black Lotus (BBB) and a Swamp pay for Korlash
+# ({2}{B}{B}, a 1/1 with one Swamp). On turn 4 Bot2 casts Go for the Throat at Korlash, and Bot1 regenerates it in
+# response with Mox Jet and Mox Ruby. The shield resolves first, so instead of being destroyed Korlash is tapped and
+# stays on the battlefield (CR 701.19a). Go for the Throat goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Swamp
+Korlash, Heir to Blackblade
+Black Lotus
+Mox Jet
+Mox Ruby
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Swamp
+Swamp
+Go for the Throat
+Island
+Island
+Island
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Korlash, Heir to Blackblade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Korlash, Heir to Blackblade)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Korlash, Heir to Blackblade.Activate(Ability: Regenerate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Korlash, Heir to Blackblade.Tapped = true
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Go for the Throat
+Stack.Count = 0

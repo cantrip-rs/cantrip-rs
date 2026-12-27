@@ -1,0 +1,8 @@
+{
+  "name": "Korlash, Heir to Blackblade",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Zombie Warrior",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Korlash's power and toughness are each equal to the number of Swamps you control.\n{1}{B}: Regenerate Korlash.\nGrandeur — Discard another card named Korlash, Heir to Blackblade: Search your library for up to two Swamp cards, put them onto the battlefield tapped, then shuffle."
+}

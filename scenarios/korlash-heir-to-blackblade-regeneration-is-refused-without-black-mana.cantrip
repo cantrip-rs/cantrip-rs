@@ -1,0 +1,60 @@
+# Korlash, Heir to Blackblade: "{1}{B}: Regenerate Korlash." The same turn-1 build as the regeneration scenario, but Bot1's untapped
+# sources are Mox Ruby and Mox Pearl, which make only red and white. Regeneration needs {B}, so the activation is refused when Bot2
+# casts Go for the Throat on turn 4. Go for the Throat resolves and destroys Korlash, which goes to Bot1's graveyard beside Black Lotus.
+
+[Bot1 Deck]
+Swamp
+Korlash, Heir to Blackblade
+Black Lotus
+Mox Pearl
+Mox Ruby
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Swamp
+Swamp
+Go for the Throat
+Island
+Island
+Island
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Korlash, Heir to Blackblade.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Korlash, Heir to Blackblade)
+! Bot1.Battlefield.Korlash, Heir to Blackblade.Activate(Ability: Regenerate; Cost: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard = Go for the Throat
+Stack.Count = 0

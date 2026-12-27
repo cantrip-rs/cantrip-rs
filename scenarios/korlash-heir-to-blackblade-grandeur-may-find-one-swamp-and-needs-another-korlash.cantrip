@@ -1,0 +1,35 @@
+# Korlash's grandeur searches for "up to two Swamp cards": Bot1 takes only one, and Korlash grows from 1/1 to 2/2.
+# With no other card named Korlash, Heir to Blackblade in hand, the ability can't be activated again.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Korlash, Heir to Blackblade x2
+Island x3
+Swamp x3
+Island x20
+
+[Bot2 Deck]
+
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Korlash, Heir to Blackblade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Korlash, Heir to Blackblade.Power = 1
+Bot1.Battlefield.Korlash, Heir to Blackblade.Activate(Ability: Grandeur)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Swamp)
+! Bot1.Battlefield.Korlash, Heir to Blackblade.Activate(Ability: Grandeur; Cost: short)
+? Turn = 1
+
+[Expect]
+Bot1.Battlefield = Swamp; Korlash, Heir to Blackblade; Swamp
+Bot1.Battlefield.Korlash, Heir to Blackblade.Power = 2
+Bot1.Battlefield.Korlash, Heir to Blackblade.Toughness = 2
