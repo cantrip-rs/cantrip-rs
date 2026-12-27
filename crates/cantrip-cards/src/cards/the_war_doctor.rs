@@ -16,10 +16,10 @@ fn others_phase_out(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fi
 }
 
 /// "Whenever one or more other cards are put into exile from anywhere" (CR 603.2c, 406.2): any player's card from any zone. A
-/// token is not a card (CR 108.2, 111.1).
+/// token is not a card (CR 108.2, 111.1), nor is a copy of a spell that exiles itself (CR 707.10, 707.10a).
 fn other_cards_exiled(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::ZoneChange { old, new, to, .. } if to.is(ZoneKind::Exile) && *old != source && !q.obj(*new).token => Fired::PLAIN,
+        Event::ZoneChange { old, new, to, .. } if to.is(ZoneKind::Exile) && *old != source && q.obj(*new).is_card() => Fired::PLAIN,
         _ => None,
     }
 }

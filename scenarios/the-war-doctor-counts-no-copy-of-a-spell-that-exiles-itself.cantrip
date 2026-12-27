@@ -1,0 +1,54 @@
+# Fork copies Perch Protection. The copy makes four Birds and is put into exile, but it is no card (CR 707.10) and ceases to
+# exist there (CR 707.10a): The War Doctor doesn't trigger. Then the real Perch Protection exiles itself: one time counter.
+
+[Bot1 Deck]
+Black Lotus x4
+The War Doctor
+Perch Protection
+Fork
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.The War Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Perch Protection.Cast(Spend: W, W, W)
+Bot1.Decline
+Bot1.Hand.Fork.Cast(Stack.Perch Protection)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Bird Token; Bird Token; Bird Token; Bird Token; The War Doctor
+? Stack = Perch Protection
+? Exile.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Exile = Perch Protection
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.The War Doctor.Counters.Time = 1
