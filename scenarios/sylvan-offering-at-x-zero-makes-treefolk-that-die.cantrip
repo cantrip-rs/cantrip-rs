@@ -1,0 +1,26 @@
+# Sylvan Offering with X = 0 in a two-player game: no opponent is asked for, the 0/0 Treefolk die (CR 704.5f) and no Elf
+# Warrior is made.
+
+[Bot1 Deck]
+Black Lotus
+Sylvan Offering
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sylvan Offering.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield =
+Bot2.Battlefield =
+Bot1.Graveyard.Count = 2

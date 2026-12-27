@@ -1,0 +1,59 @@
+# Sylvan Offering with three players and X = 2: the opponent for the Treefolk and the one for the Elf Warriors are chosen
+# as it resolves, here two different ones (CR 608.2d; the ruling), and each pair gets its tokens: a 2/2 Treefolk each for
+# Bot1 and Bot2, two Elf Warriors each for
+# Bot1 and Bot3. A second copy with X = 1 chooses Bot3 both times (the ruling), whose Treefolk and Elf Warrior come together with
+# Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Sylvan Offering
+Black Lotus
+Sylvan Offering
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sylvan Offering.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot3)
+? Bot1.Battlefield = Elf Warrior Token; Elf Warrior Token; Treefolk Token
+? Bot2.Battlefield = Treefolk Token
+? Bot3.Battlefield = Elf Warrior Token; Elf Warrior Token
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sylvan Offering.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot1.ChoosePlayer(Bot3)
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield = Treefolk Token
+Bot3.Battlefield = Elf Warrior Token; Elf Warrior Token; Elf Warrior Token; Treefolk Token
+Bot3.Battlefield.Treefolk Token.Power = 1
+Bot2.Battlefield.Treefolk Token.Power = 2
+Bot2.Battlefield.Treefolk Token.Toughness = 2
+Bot2.Battlefield.Treefolk Token.Colors = Green
+Bot3.Battlefield.Elf Warrior Token#2.Power = 1
+Bot3.Battlefield.Elf Warrior Token#2.Colors = Green

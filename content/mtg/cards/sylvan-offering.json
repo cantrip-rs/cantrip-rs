@@ -1,0 +1,6 @@
+{
+  "name": "Sylvan Offering",
+  "manaCost": "{X}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose an opponent. You and that player each create an X/X green Treefolk creature token.\nChoose an opponent. You and that player each create X 1/1 green Elf Warrior creature tokens."
+}
