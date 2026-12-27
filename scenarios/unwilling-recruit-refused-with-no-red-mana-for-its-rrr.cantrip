@@ -1,0 +1,41 @@
+# Unwilling Recruit: "{X}{R}{R}{R}" is refused with four Forests on turn 7 and no red source: the {R}{R}{R} cannot be paid (CR 601.2f,
+# 601.2h), so the spell is not cast and Bot2's Llanowar Elves stays with Bot2, untouched.
+
+[Bot1 Deck]
+Forest x4
+Unwilling Recruit
+Forest x10
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Unwilling Recruit.Cast(X: 1; Mana: short)
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Forest; Forest
+Bot2.Battlefield = Forest; Llanowar Elves

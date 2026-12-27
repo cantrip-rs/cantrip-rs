@@ -1,0 +1,62 @@
+# Unwilling Recruit (X = 2): "Gain control of target creature until end of turn. Untap that creature. It gets +X/+0 and gains haste
+# until end of turn." Bot2's Llanowar Elves (1/1), tapped for mana on Bot2's turn 8, is taken on turn 9 with X = 2 paid by five
+# Mountains (CR 107.3a, 613.1b, 611.2a, 702.10): it is untapped, a 3/1 with haste, and it goes back to Bot2 at cleanup. The +X/+0 is
+# read from X, not a fixed 1: the check on turn 9 shows power 3, not 2.
+# A land is refused as the target first (CR 115.1).
+
+[Bot1 Deck]
+Mountain x5
+Unwilling Recruit
+Mountain x10
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Unwilling Recruit.Cast(Bot2.Battlefield.Forest; X: 2)
+Bot1.Hand.Unwilling Recruit.Cast(Bot2.Battlefield.Llanowar Elves; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Pass
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+
+[Expect]
+Bot1.Graveyard = Unwilling Recruit
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Llanowar Elves
