@@ -1,0 +1,56 @@
+# Bot1 targets itself with the cast trigger, so Bot2 keeps its creatures. Raging Goblin, cast this turn, attacks and is
+# blocked by Emrakul: its damage is prevented (CR 702.16e). On Bot2's next turn the Goblin's owner attacks with Hill
+# Giant, cast two turns before, and its 3 damage is dealt.
+
+[Bot1 Deck]
+Black Lotus x4
+Emrakul, the World Anew
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Raging Goblin
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emrakul, the World Anew.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 3
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Attack(Raging Goblin > Bot1)
+Bot1.Block(Emrakul, the World Anew > Raging Goblin)
+[T4 Bot2.Main2]
+? Bot2.Graveyard = Raging Goblin; Black Lotus
+? Bot1.Battlefield.Emrakul, the World Anew.Damage = 0
+[T6 Bot2.Main1]
+Bot2.Attack(Hill Giant > Bot1)
+Bot1.Block(Emrakul, the World Anew > Hill Giant)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Emrakul, the World Anew.Damage = 3
+Bot2.Graveyard = Hill Giant; Raging Goblin; Black Lotus
+Bot1.Life = 20

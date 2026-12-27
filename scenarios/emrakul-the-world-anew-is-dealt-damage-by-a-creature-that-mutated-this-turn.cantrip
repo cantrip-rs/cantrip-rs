@@ -1,0 +1,53 @@
+# Bot2 casts Cubwarden for its mutate cost over Ornithopter, cast two turns before. The merged creature is the same object
+# as before the merge (CR 731.2c), so it was not cast this turn: Emrakul has no protection from it, and is dealt its 3
+# damage.
+
+[Bot1 Deck]
+Black Lotus x4
+Emrakul, the World Anew
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Cubwarden
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emrakul, the World Anew.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Cubwarden.Cast(Ornithopter; Ability: Mutate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Cubwarden.Power = 3
+Bot2.Attack(Cubwarden > Bot1)
+Bot1.Block(Emrakul, the World Anew > Cubwarden)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Emrakul, the World Anew.Damage = 3
+Bot1.Life = 20

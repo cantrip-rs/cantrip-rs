@@ -1,0 +1,51 @@
+# Karakas is no spell and was not cast, so its ability can target Emrakul (CR 702.16b). Emrakul leaves the battlefield
+# without dying, and Bot1 still sacrifices all its creatures: Crimson Kobolds and Bot2's Memnite, but not Mox Ruby.
+
+[Bot1 Deck]
+Black Lotus x4
+Emrakul, the World Anew
+Crimson Kobolds
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Karakas
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emrakul, the World Anew.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Hand.Mox Ruby.Cast
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Karakas.Play
+Bot2.Battlefield.Karakas.Activate(Bot1.Battlefield.Emrakul, the World Anew; Ability: Return target legendary creature)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Crimson Kobolds.Power = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Emrakul, the World Anew.Power = 12
+Bot1.Battlefield = Mox Ruby
+Bot1.Graveyard.Crimson Kobolds.Power = 0
+Bot2.Graveyard = Memnite

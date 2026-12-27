@@ -1,0 +1,39 @@
+# Five colorless and three red mana can't pay six {C}: Emrakul can't be cast from exile and goes to its owner's
+# graveyard.
+
+[Bot1 Deck]
+Black Lotus x2
+Mana Vault
+Sol Ring
+Faithless Looting
+Emrakul, the World Anew
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mana Vault.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Bot1.Mana = {R}{R}{R}{C}{C}{C}{C}{C}
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Emrakul, the World Anew; Island)
+Bot1.Accept
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+[T2 Bot2.Main1]
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Emrakul, the World Anew; Faithless Looting; Island; Black Lotus; Black Lotus

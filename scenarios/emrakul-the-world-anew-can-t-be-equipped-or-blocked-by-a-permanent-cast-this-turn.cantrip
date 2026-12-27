@@ -1,0 +1,82 @@
+# Shuko, cast this turn, can be attached to Memnite and not to Emrakul (CR 702.16d); two turns later it can. Then
+# Emergence Zone lets Bot2 cast Ornithopter in Bot1's turn: it can't block Emrakul, and Air Elemental, cast on Bot2's
+# own turn, can (CR 702.16f).
+
+[Bot1 Deck]
+Black Lotus x4
+Emrakul, the World Anew
+Memnite
+Shuko
+Island
+Island x20
+
+[Bot2 Deck]
+Emergence Zone
+Mox Sapphire
+Black Lotus
+Mox Jet
+Air Elemental
+Ornithopter
+Mox Ruby
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Emergence Zone.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Emrakul, the World Anew.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Shuko.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Shuko.Activate(Bot1.Battlefield.Emrakul, the World Anew)
+Bot1.Battlefield.Shuko.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Air Elemental.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Shuko.Activate(Bot1.Battlefield.Emrakul, the World Anew)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Emrakul, the World Anew.Power = 13
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Emergence Zone.Activate(Ability: #2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Emrakul, the World Anew > Bot2)
+! Bot2.Block(Ornithopter > Emrakul, the World Anew)
+Bot2.Block(Air Elemental > Emrakul, the World Anew)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Battlefield.Emrakul, the World Anew.Damage = 4
