@@ -1,0 +1,51 @@
+# Elesh Norn triggers for the damage to its controller and to each permanent they control (CR 603.2c). Bot2's
+# Earthquake with X = 1 damages Bot1, Elesh Norn and Memnite, which dies: three triggers. Bot2 pays for none of them
+# and loses 2 life each time: 20 less 1 from Earthquake less 6 is 13.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Elesh Norn
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x3
+Earthquake
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Elesh Norn.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Earthquake.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot2.Life = 17
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Turn = 2
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 13
+Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Elesh Norn.Damage = 1

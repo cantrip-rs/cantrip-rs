@@ -1,0 +1,19 @@
+{
+  "name": "Elesh Norn",
+  "manaCost": "{2}{W}{W}",
+  "type": "Legendary Creature — Phyrexian Praetor",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Vigilance\nWhenever a source an opponent controls deals damage to you or a permanent you control, that source's controller loses 2 life unless they pay {1}.\n{2}{W}, Sacrifice three other creatures: Exile Elesh Norn, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery.",
+  "keywords": [
+    "Vigilance"
+  ],
+  "backFace": {
+    "name": "The Argent Etchings",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Enchantment — Saga",
+    "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Incubate 2 five times, then transform all Incubator tokens you control.\nII — Creatures you control get +1/+1 and gain double strike until end of turn.\nIII — Destroy all other permanents except for artifacts, lands, and Phyrexians. Exile this Saga, then return it to the battlefield (front face up)."
+  }
+}

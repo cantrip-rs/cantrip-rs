@@ -1,0 +1,67 @@
+# Elesh Norn, Phyrexian Praetor: "{2}{W}, Sacrifice three other creatures: Exile Elesh Norn, then return it to the
+# battlefield transformed under its owner's control. Activate only as a sorcery." On turn 5 Bot1 pays with a Plains
+# and Sol Ring and sacrifices three Memnites. The Argent Etchings enters with one lore counter, and chapter I,
+# "Incubate 2 five times, then transform all Incubator tokens you control", leaves Bot1 five 2/2 Phyrexian tokens and
+# no Incubator.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Sol Ring
+Elesh Norn
+Memnite
+Memnite
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Elesh Norn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Elesh Norn.Activate
+Bot1.Choose(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elesh Norn = (absent)
+Bot1.Battlefield.Phyrexian Token#1.Power = 2
+Bot1.Battlefield.Phyrexian Token#5.Power = 2
+Bot1.Battlefield.Phyrexian Token#5.Toughness = 2
+Bot1.Battlefield.Incubator Token = (absent)
+Bot1.Battlefield.The Argent Etchings.Counters.Lore = 1
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Count = 10

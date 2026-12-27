@@ -1,0 +1,56 @@
+# Elesh Norn, Phyrexian Praetor: damage dealt to a permanent its controller controls (here Elesh Norn itself) also triggers it.
+# Turn 4 Bot2 casts Lightning Bolt at Elesh Norn (3 damage, Elesh 3/5 survives). The trigger asks Bot2 to pay {1}; Bot2 declines and
+# loses 2 life (20 -> 18). Bot1 stays at 20 because the Bolt never hit Bot1.
+
+[Bot1 Deck]
+Plains
+Plains
+Mox Pearl
+Sol Ring
+Elesh Norn
+Island
+Island
+Plains
+Island x15
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Elesh Norn.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elesh Norn.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Elesh Norn)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elesh Norn.Damage = 3
+? Stack = Elesh Norn
+Bot2.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Elesh Norn.Power = 3
