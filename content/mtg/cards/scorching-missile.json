@@ -1,0 +1,6 @@
+{
+  "name": "Scorching Missile",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Scorching Missile deals 4 damage to target player or planeswalker.\nFlashback {9}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
