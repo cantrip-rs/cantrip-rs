@@ -1,0 +1,11 @@
+{
+  "name": "Pristine Skywise",
+  "manaCost": "{4}{W}{U}",
+  "type": "Creature — Dragon",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "Flying\nWhenever you cast a noncreature spell, untap this creature. It gains protection from the color of your choice until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

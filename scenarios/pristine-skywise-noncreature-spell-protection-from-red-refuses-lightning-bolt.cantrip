@@ -1,0 +1,86 @@
+# Pristine Skywise (CR 603.1, 702.16a, 611.2a): Turn 5 Bot1 attacks with Skywise, then casts Mox Ruby in its second main phase. The
+# trigger untaps Skywise and Bot1 chooses red. Bot2's red Lightning Bolt is refused on Turn 5. On
+# Turn 6 the protection has ended, so the Bolt deals its 3 damage to Skywise (6/4), which survives.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Plains
+Pristine Skywise
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pristine Skywise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Pristine Skywise > Bot2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Pristine Skywise.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Pristine Skywise.ProtectionFrom = Red
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pristine Skywise)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Pristine Skywise.ProtectionFrom = (absent)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pristine Skywise)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Pristine Skywise.Damage = 3
