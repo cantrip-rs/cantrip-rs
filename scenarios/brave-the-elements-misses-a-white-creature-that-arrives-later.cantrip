@@ -1,0 +1,49 @@
+# Brave the Elements, "White creatures you control gain protection" (CR 611.2c; ruling 2009-10-01): on turn 3 Bot1 casts it with Savannah
+# Lions on the battlefield and chooses blue. Elite Vanguard, another white creature, arrives later that turn and gets no protection:
+# Bot2's Unsummon can't target the Lions and returns the Vanguard.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Savannah Lions
+Elite Vanguard
+Brave the Elements
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brave the Elements.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.ProtectionFrom = Blue
+? Bot1.Battlefield.Elite Vanguard.ProtectionFrom = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Elite Vanguard)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Elite Vanguard = (absent)
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Unsummon

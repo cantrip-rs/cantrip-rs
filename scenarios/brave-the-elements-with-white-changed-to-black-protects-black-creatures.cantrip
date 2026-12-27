@@ -1,0 +1,47 @@
+# Brave the Elements, "White creatures you control": white is a word of its text (CR 612.2). On turn 3 Bot1 casts it and, with it on the
+# stack, Sleight of Mind changing white to black. Bot1 chooses red: the black Bog Rats gain protection from red, the white Savannah Lions
+# do not.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Savannah Lions
+Bog Rats
+Brave the Elements
+Sleight of Mind
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Brave the Elements.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Brave the Elements)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Battlefield.Bog Rats.ProtectionFrom = Red
+? Bot1.Battlefield.Savannah Lions.ProtectionFrom = (absent)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Brave the Elements; Sleight of Mind
