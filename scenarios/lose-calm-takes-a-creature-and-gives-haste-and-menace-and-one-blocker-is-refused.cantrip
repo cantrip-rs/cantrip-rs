@@ -1,0 +1,67 @@
+# Lose Calm: "Gain control of target creature until end of turn. Untap that creature. It gains haste and menace until end of turn." (CR
+# 613.1b, 611.2a, 702.10, 702.111). Bot2's Alpine Grizzly is the target, tapped from its attack on turn 6. On turn 7 Bot1 pays {3}{R}
+# with all four Mountains (CR 601.2h), leaving the pool empty. Bot1 attacks Bot2 with the Grizzly. Bot2's only untapped creature is the
+# Elves, and it may not block alone: a creature with menace can't be blocked except by two or more creatures (CR 702.111b). Bot2 takes
+# 4. Both keywords end at the cleanup step, so on turn 8 the Grizzly is Bot2's and has neither. A land is refused first, with the same
+# mana in the pool that then pays for the legal cast (CR 115.1).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Lose Calm
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Alpine Grizzly
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Attack(Alpine Grizzly > Bot1)
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Alpine Grizzly.Tapped = true
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Lose Calm.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Lose Calm.Cast(Bot2.Battlefield.Alpine Grizzly)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alpine Grizzly.Tapped = false
+? Bot1.Battlefield.Alpine Grizzly.Keywords = Haste; Menace
+Bot1.Attack(Alpine Grizzly > Bot2)
+! Bot2.Block(Llanowar Elves > Alpine Grizzly)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Alpine Grizzly.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Lose Calm
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Alpine Grizzly; Forest; Forest; Llanowar Elves
+Bot2.Life = 16
+Bot1.Life = 16
