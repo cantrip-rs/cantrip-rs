@@ -1,0 +1,55 @@
+# Villainous Wealth with X = 3 exiles an Island, Stream of Life ({X}{G}) and Altar's Reap ("As an additional cost to cast this
+# spell, sacrifice a creature"). A land is no spell; Altar's Reap can't be cast by Bot1, who controls no creature to sacrifice
+# (ruling: mandatory additional costs are paid), so choosing it casts nothing and it stays in exile (CR 734.1); Stream of Life is
+# cast with X = 0 (CR 107.3b, ruling), so Bot1 gains nothing. Bot1 then takes no more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Villainous Wealth
+Island x2
+Island x10
+
+[Bot2 Deck]
+Island x7
+Island
+Stream of Life
+Altar's Reap
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Villainous Wealth.Cast(Bot2; X: 3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Altar's Reap)
+? Exile = Island; Stream of Life; Altar's Reap
+Bot1.Choose(Stream of Life)
+Bot1.Target(Bot1)
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Exile = Island; Altar's Reap
+Bot2.Graveyard = Stream of Life

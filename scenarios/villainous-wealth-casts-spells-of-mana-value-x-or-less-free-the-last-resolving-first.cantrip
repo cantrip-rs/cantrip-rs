@@ -1,0 +1,67 @@
+# Villainous Wealth with X = 3 (CR 107.3, 608.2g): the opponent exiles exactly three cards - Grizzly Bears (mana value 2),
+# Divination (exactly 3) and Hill Giant (4, one past X) - and Serra Angel, fourth, stays in the library. Bot1 casts Divination,
+# then Bears, free, one at a time as the sorcery resolves, timing by card type ignored; the last cast resolves first (ruling),
+# and Bot1, not the card's owner, draws and controls. Hill Giant stays exiled and can't be cast later (rulings). {X}{B}{G}{U}
+# with X = 3 is Black Lotus's three blue and Jet, Emerald and Sapphire.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Villainous Wealth
+Island x2
+Island x10
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Divination
+Hill Giant
+Serra Angel
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Villainous Wealth.Cast(Bot2; X: 3)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+! Bot1.Choose(Hill Giant)
+! Bot1.Choose(Serra Angel)
+Bot1.Choose(Divination)
+Bot1.Choose(Grizzly Bears)
+? Stack.Count = 2
+? Bot2.Library.Count = 11
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+! Bot1.Exile.Hill Giant.Cast
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile = Hill Giant
+Bot2.Graveyard = Divination
+Bot1.Graveyard = Villainous Wealth; Black Lotus
+Bot2.Library.Count = 11

@@ -1,0 +1,48 @@
+# Villainous Wealth is "target opponent": Bot1 itself is refused, and in a three-player game only the chosen Bot3 exiles the top
+# X = 1 card of their library, Bot2's untouched. Bot1 may cast none of them (ruling: they stay in exile), even a castable
+# Lightning Bolt, and can't cast it later.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Villainous Wealth
+Island x2
+Island x10
+
+[Bot2 Deck]
+Island x7
+Grizzly Bears
+Island x10
+
+[Bot3 Deck]
+Island x7
+Lightning Bolt
+Grizzly Bears
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Villainous Wealth.Cast(Bot1)
+Bot1.Hand.Villainous Wealth.Cast(Bot3; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose()
+? Stack.Count = 0
+! Bot1.Exile.Lightning Bolt.Cast
+
+[Expect]
+Exile = Lightning Bolt
+Bot3.Life = 20
