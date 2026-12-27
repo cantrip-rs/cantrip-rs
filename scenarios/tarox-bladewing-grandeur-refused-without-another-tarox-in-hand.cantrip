@@ -1,0 +1,36 @@
+# Tarox Bladewing, Grandeur: "Discard another card named Tarox Bladewing". Bot1's opening hand is seven cards: the five listed, plus
+# two Islands drawn from the library. Turn 1 leaves Mountain and two Islands, and turn 3's draw adds a third Island. None is named
+# Tarox Bladewing, so the grandeur cannot be paid: it is refused and the 4/3 stays 4/3. The library starts at 20 and loses five
+# cards to the opening hand and turn 3's draw, leaving 17.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Mountain
+Tarox Bladewing
+Island x20
+
+[Bot2 Deck]
+Island x23
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Tarox Bladewing.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tarox Bladewing.Activate(Ability: Grandeur; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tarox Bladewing.Power = 4
+Bot1.Battlefield.Tarox Bladewing.Toughness = 3
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 17

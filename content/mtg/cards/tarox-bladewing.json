@@ -1,0 +1,12 @@
+{
+  "name": "Tarox Bladewing",
+  "manaCost": "{2}{R}{R}{R}",
+  "type": "Legendary Creature — Dragon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying, haste\nGrandeur — Discard another card named Tarox Bladewing: Tarox Bladewing gets +X/+X until end of turn, where X is its power.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
