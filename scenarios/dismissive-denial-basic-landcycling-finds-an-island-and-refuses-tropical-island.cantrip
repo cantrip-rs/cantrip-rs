@@ -1,0 +1,33 @@
+# Dismissive Denial's basic landcycling (CR 702.29e): a basic land card is found; Tropical Island has basic land types but is not a basic land (CR 205.4c), so it is refused.
+
+[Bot1 Deck]
+Dismissive Denial
+Island x2
+Forest x4
+Island
+Tropical Island
+Island x14
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Dismissive Denial.Activate(Ability: Basic landcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Dismissive Denial.Activate(Ability: Basic landcycling)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Search(Tropical Island)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Graveyard = Dismissive Denial
+Bot1.Hand = Forest; Forest; Forest; Forest; Island; Island
+Bot1.Shuffles = 1
+Bot1.Searches = 1

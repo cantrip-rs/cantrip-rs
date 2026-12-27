@@ -1,0 +1,42 @@
+# Dismissive Denial ({2}{U}{U}) counters Bot2's Duress on turn 2. Bot1 casts three moxes on turn 1 and plays an Island, so on Bot2's
+# turn it has four untapped mana sources: the Island and Mox Sapphire make the two blue pips, Mox Pearl and Mox Ruby pay the {2}.
+
+[Bot1 Deck]
+Dismissive Denial
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island x4
+Island x10
+
+[Bot2 Deck]
+Swamp
+Duress
+5 Swamp
+10 Swamp
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Duress.Cast(Bot1)
+? Stack = Duress
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dismissive Denial.Cast(Duress)
+? Stack = Dismissive Denial; Duress
+
+[Expect]
+Turn = 2
+ActivePlayer = Bot2
+Stack.Count = 0
+Bot1.Graveyard = Dismissive Denial
+Bot2.Graveyard = Duress
+Bot1.Hand = Island; Island
+Bot1.Battlefield = Island; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Mox Sapphire.Tapped = true
