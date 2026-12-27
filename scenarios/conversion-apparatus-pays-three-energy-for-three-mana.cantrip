@@ -1,0 +1,69 @@
+# Conversion Apparatus: "{T}, Pay {E}{E}{E}: Add three mana in any combination of colors." (CR 605.1a, 107.14). With three counters from
+# turn 7, on turn 9 four Islands and the Apparatus can make seven mana and no more: Ulamog's Crusher ({8}) cannot be cast and Guardian of
+# the Ages ({7}) can. The Apparatus spends all three counters for Red, Blue and Blue. On turn 11 Galvanic Discharge gives three and Bot1
+# pays one: with two counters, one short, the untapped Apparatus cannot make the mana.
+
+[Bot1 Deck]
+Conversion Apparatus
+Mox Ruby
+Galvanic Discharge
+Guardian of the Ages
+Ulamog's Crusher
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Conversion Apparatus.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Conversion Apparatus.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T9 Bot1.Main1]
+! Bot1.Hand.Ulamog's Crusher.Cast(Mana: short)
+Bot1.Hand.Guardian of the Ages.Cast
+Bot1.Battlefield.Conversion Apparatus.Activate(Ability: #3)
+Bot1.Colors(Red; Blue; Blue)
+? Bot1.Mana = {U}{U}{R}
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Guardian of the Ages.Tapped = false
+? Bot1.Energy = 0
+? Bot1.Battlefield.Conversion Apparatus.Tapped = true
+[T11 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(1)
+? Bot1.Energy = 2
+! Bot1.Battlefield.Conversion Apparatus.Activate(Ability: #3)
+? Bot1.Mana =
+
+[Expect]
+Turn = 11
+Bot1.Energy = 2
+Bot1.Battlefield.Conversion Apparatus.Tapped = false
