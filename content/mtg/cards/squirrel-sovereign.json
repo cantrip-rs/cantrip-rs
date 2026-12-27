@@ -1,0 +1,8 @@
+{
+  "name": "Squirrel Sovereign",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Squirrel Noble",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Squirrels you control get +1/+1."
+}

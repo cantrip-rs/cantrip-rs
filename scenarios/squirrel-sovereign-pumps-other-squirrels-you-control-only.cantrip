@@ -1,0 +1,38 @@
+# Squirrel Sovereign: "Other Squirrels you control get +1/+1." (CR 613.4c, 205.3m). Universal Automaton (changeling) is a
+# Squirrel; Bot2's is not Bot1's, the Sovereign is not "other", and a Grizzly Bears is no Squirrel.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Squirrel Sovereign
+Universal Automaton
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Island
+Mox Jet
+Universal Automaton
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Squirrel Sovereign.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Universal Automaton.Cast
+[T2 Bot2.End]
+
+[Expect]
+Bot1.Battlefield.Squirrel Sovereign.Power = 2
+Bot1.Battlefield.Squirrel Sovereign.Toughness = 2
+Bot1.Battlefield.Universal Automaton.Power = 2
+Bot1.Battlefield.Universal Automaton.Toughness = 2
+Bot2.Battlefield.Universal Automaton.Power = 1
+Bot1.Battlefield.Grizzly Bears.Power = 2
