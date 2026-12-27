@@ -236,6 +236,19 @@ pub fn prevent_the_next_damage_to_first_target<const N: u32>(g: &mut dyn Game, i
     Ok(())
 }
 
+/// "Prevent the next X damage that would be dealt this turn to any number of targets, divided as you choose" (CR 615.7, 601.2d):
+/// a shield for each target still legal, of the share announced for it. Serra's Hymn and Embolden print it; the card lists
+/// `ANY_DAMAGE` first in its `granted_preventions`.
+pub fn shield_each_target_its_share(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    instruction(g, |g| {
+        for slot in 0..item.target_count as usize {
+            let share = g.state().share(item, slot);
+            next_damage_to_target(g, item, slot, 0, share);
+        }
+    });
+    Ok(())
+}
+
 /// The sources of damage a player may choose for "a source of your choice" (CR 609.7a): every permanent; every spell on the
 /// stack, and every object an object on the stack refers to - an ability's source, if it has one (the monarch's, the
 /// initiative's, speed's and rad counters' have none: CR 726.2, 727.2, 702.179d, 729.1), the objects it targets or is about -
