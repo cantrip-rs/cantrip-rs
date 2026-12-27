@@ -1,0 +1,51 @@
+# Forerunner of Slaughter's haste may target an opponent's colorless creature (CR 115.1, 702.114a). Bot2 casts Memnite (colorless artifact creature) on
+# turn 2 with three Moxes. On turn 3 Bot1 pays {1} with Mox Sapphire and gives Bot2's Memnite haste until end of turn.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mountain
+Forerunner of Slaughter
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forerunner of Slaughter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forerunner of Slaughter.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Keywords = Haste
+Bot1.Battlefield.Forerunner of Slaughter.Keywords = (absent)

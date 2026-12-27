@@ -1,0 +1,40 @@
+# Forerunner of Slaughter: "Target colorless creature" (CR 115.1, 105.2c). Bot1's Grizzly Bears is a creature but green,
+# and its Mox Jet is colorless but no creature: both are refused. The Forerunner is both (devoid, CR 702.114a) and gains
+# haste.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Sapphire
+Mountain
+Grizzly Bears
+Forerunner of Slaughter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forerunner of Slaughter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Forerunner of Slaughter.Activate(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Battlefield.Forerunner of Slaughter.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Forerunner of Slaughter.Activate(Bot1.Battlefield.Forerunner of Slaughter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forerunner of Slaughter.Keywords = Haste
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
