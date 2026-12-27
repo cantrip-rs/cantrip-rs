@@ -1,0 +1,23 @@
+# Drannith Stinger: its own cycling {1} (CR 702.29a) is not "another card" and the Stinger is not on the battlefield to see it: cycled
+# from hand on turn 1, it goes to the graveyard, an Island is drawn, and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mountain
+Drannith Stinger
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Drannith Stinger.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Drannith Stinger
+Bot2.Life = 20
+Bot1.Hand.Count = 6

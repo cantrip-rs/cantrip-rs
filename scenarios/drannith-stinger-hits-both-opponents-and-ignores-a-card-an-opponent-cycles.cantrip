@@ -1,0 +1,50 @@
+# In a three-player game Bot1 cycles Djeru's Resolve with Drannith Stinger out: Bot2 and Bot3 each lose 1 and Bot1 none. Bot2
+# cycling its Hollow One on turn 2 does nothing ("whenever you cycle").
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Drannith Stinger
+Djeru's Resolve
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Hollow One
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Drannith Stinger.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Djeru's Resolve.Activate(Ability: Cycling)
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+? Bot3.Life = 19
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Hollow One.Activate(Ability: Cycling)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
+Bot2.Graveyard = Hollow One
