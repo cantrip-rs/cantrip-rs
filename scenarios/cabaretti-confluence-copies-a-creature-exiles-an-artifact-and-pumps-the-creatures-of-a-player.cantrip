@@ -1,0 +1,74 @@
+# Cabaretti Confluence with each mode once. Mode one refuses Bot2's Memnite and copies Hill Giant; mode two refuses a creature that is no
+# artifact and exiles Bot2's Sol Ring; mode three names Bot1. In that order: the token is there for the third mode, so it and Hill
+# Giant are 4/4 with first strike; only the token has haste. It attacks at once and is sacrificed at the beginning of the end step.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x10
+Cabaretti Confluence
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Sol Ring
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Cabaretti Confluence.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(1; 2; 3)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+! Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Exile = Sol Ring
+? Bot1.Battlefield.Hill Giant#1.Power = 4
+? Bot1.Battlefield.Hill Giant#1.Keywords = FirstStrike
+? Bot1.Battlefield.Hill Giant#2.Power = 4
+? Bot1.Battlefield.Hill Giant#2.Toughness = 4
+? Bot1.Battlefield.Hill Giant#2.Keywords = FirstStrike; Haste
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Hill Giant#2 > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Hill Giant#2 = (absent)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Hill Giant.Keywords = (absent)

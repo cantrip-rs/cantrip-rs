@@ -1,0 +1,6 @@
+{
+  "name": "Cabaretti Confluence",
+  "manaCost": "{3}{R}{G}{W}",
+  "type": "Sorcery",
+  "oracleText": "Choose three. You may choose the same mode more than once.\n• Create a token that's a copy of target creature you control. It gains haste. Sacrifice it at the beginning of the next end step.\n• Exile target artifact or enchantment.\n• Creatures target player controls get +1/+1 and gain first strike until end of turn."
+}
