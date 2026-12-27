@@ -1,0 +1,39 @@
+# Szat's Will with no commander: only one mode (CR 700.2), so choosing both is refused. The graveyard mode alone: the only
+# creature card in the opponent's graveyard is the Char-Rumbler Bot2 discarded, power -1, so X is 0 (CR 107.1b) and no Thrull
+# is made. The card is exiled all the same, and Bot2 sacrifices nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Szat's Will
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Char-Rumbler
+Island x20
+
+[Actions]
+[T4 Bot2.Main1]
+? Bot2.Graveyard = Char-Rumbler
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Szat's Will.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot2.Graveyard =
+Bot1.Battlefield =

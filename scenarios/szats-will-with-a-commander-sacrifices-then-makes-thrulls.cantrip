@@ -1,0 +1,105 @@
+# Szat's Will, three players, with a commander controlled (Raging Goblin: any commander counts, CR 903.3d), so both modes
+# (CR 700.2), cast at instant speed in Bot2's turn. Bot2's greatest creatures are a Memnite and a Dryad Arbor, power 1:
+# Bot2 picks the Arbor and keeps the Ornithopter. Bot3 sacrifices its only creature, a 5/5 Elephant token. Then both opponents'
+# graveyards are exiled (the cards just sacrificed included, the ruling) and X is the greatest power among their creature
+# cards as it was in the graveyard (the ruling): the Tarmogoyf Bot2 discarded, 4 with an artifact, a creature, a land (the
+# Arbor) and a sorcery there, though only 1 once it is exiled. The Elephant is no card, so its 5 does not count (the
+# ruling). Bot1's own graveyard stays.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Szat's Will
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Dryad Arbor
+Ornithopter
+Island x4
+Tarmogoyf
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Mammoth Bellow
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Hand.Mammoth Bellow.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot3.Battlefield.Elephant Token.Power = 5
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Dryad Arbor.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Szat's Will.Cast
+Bot1.Modes(1; 2)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Dryad Arbor)
+
+[Expect]
+Bot2.Battlefield = Memnite; Ornithopter
+Bot2.Graveyard =
+Bot3.Battlefield = Mox Ruby; Mox Sapphire
+Bot3.Graveyard =
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Thrull Token#1.Power = 0
+Bot1.Battlefield.Thrull Token#4.Toughness = 1
+Bot1.Battlefield.Thrull Token#4.Colors = Black
