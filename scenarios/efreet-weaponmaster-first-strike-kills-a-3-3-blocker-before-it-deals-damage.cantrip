@@ -1,0 +1,75 @@
+# Efreet Weaponmaster (First strike, Morph {2}{U}{R}{W}, CR 702.7b): turned up on turn 3 for exactly its morph cost, paid by five
+# differently named moxen (Sapphire blue, Ruby red, Pearl white, Jet and Emerald generic). On turn 5 it attacks as a 4/3, and
+# Bot2's 3/3 Albino Troll blocks it. First strike deals the damage first, so the Troll dies before it deals any damage and the
+# Weaponmaster survives (CR 510.4); without first strike it would take 3 and die.
+
+[Bot1 Deck]
+Black Lotus
+Efreet Weaponmaster
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Albino Troll
+Forest
+Mountain
+Forest x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Efreet Weaponmaster.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Albino Troll.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Efreet Weaponmaster > Bot2)
+Bot2.Block(Albino Troll > Efreet Weaponmaster)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Efreet Weaponmaster.Power = 4
+Bot1.Battlefield.Efreet Weaponmaster.Toughness = 3
+Bot2.Battlefield.Albino Troll = (absent)

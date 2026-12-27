@@ -1,0 +1,40 @@
+# Efreet Weaponmaster cast face up for {3}{U}{R}{W} on turn 1: two Black Lotus (blue, then white) and a Mountain for red, with
+# Memnite cast first. Its enters trigger gives Memnite +3/+0, so Memnite is 4/1 and Efreet Weaponmaster is its 4/3 first-strike
+# self.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Efreet Weaponmaster
+Memnite
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Efreet Weaponmaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Efreet Weaponmaster.Power = 4
+Bot1.Battlefield.Efreet Weaponmaster.Toughness = 3
+Bot1.Battlefield.Memnite.Power = 4

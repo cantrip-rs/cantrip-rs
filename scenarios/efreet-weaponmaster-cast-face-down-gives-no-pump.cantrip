@@ -1,0 +1,28 @@
+# Efreet Weaponmaster cast face down for {3} on turn 1. A face-down creature has no abilities, so its enters trigger does not
+# happen and Memnite stays a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Efreet Weaponmaster
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Efreet Weaponmaster.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
