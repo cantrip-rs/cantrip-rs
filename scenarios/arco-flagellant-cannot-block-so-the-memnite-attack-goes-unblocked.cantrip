@@ -1,0 +1,51 @@
+# Arco-Flagellant cast unkicked for {2}{B} (Mox Jet, Mox Pearl, Mox Ruby) has "This creature can't block" (CR 509.1a): when Bot2's Memnite
+# attacks Bot1 on turn 4, Arco-Flagellant is not a legal blocker, so the block is refused and Bot1 takes the 1 damage (20 to 19).
+
+[Bot1 Deck]
+Arco-Flagellant
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Arco-Flagellant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Arco-Flagellant > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Arco-Flagellant.Keywords = CantBlock

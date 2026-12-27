@@ -1,0 +1,8 @@
+{
+  "name": "Arco-Flagellant",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Squad {2} (As an additional cost to cast this spell, you may pay {2} any number of times. When this creature enters, create that many tokens that are copies of it.)\nThis creature can't block.\nEndurant — Pay 3 life: This creature gains indestructible until end of turn."
+}
