@@ -1,0 +1,11 @@
+{
+  "name": "Glory",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Incarnation",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\n{2}{W}: Choose a color. Creatures you control gain protection from the chosen color until end of turn. Activate only if this card is in your graveyard.",
+  "keywords": [
+    "Flying"
+  ]
+}
