@@ -533,7 +533,7 @@ fn merge_component(g: &mut Game, id: ObjectId, def: &'static CardDef, on_top: bo
     let card = g.cards.id_of(def);
     let prior = g.state.obj(id).copy;
     let part = cantrip_state::MergedPart {
-        card, face: card, token: false, commander_id: None, copy: None, on_top, timestamp: g.state.timestamp(), prior, melded: false,
+        card, face: card, token: false, commander_id: None, copy: None, on_top, timestamp: g.state.timestamp(), prior, melded: false, face_down: false,
     };
     let mut merged = g.state.merge_of(id).cloned().unwrap_or(cantrip_state::Merge {
         own_face: g.cards.current(g.state.obj(id)), own_token: g.state.obj(id).token, own_commander_id: None,

@@ -232,6 +232,9 @@ pub struct MergedPart {
     /// It is the counterpart a meld card melded with (CR 701.42a): the permanent has only the characteristics of the pair's
     /// combined back face, its own face (`Merge::own_face`), and none of this card's (CR 713.5c). Its `face` is its card's.
     pub melded: bool,
+    /// It is a face-down component: the merged permanent was turned face down as a whole (CR 731.2f). Under a face-up component it
+    /// stays so, with no characteristics to give (CR 731.2e, 708.2), until the permanent is turned face up or it leaves.
+    pub face_down: bool,
 }
 
 /// What a permanent is marked with: exerted (CR 701.43), monstrous (CR 701.37), solved (CR 720.3b), renowned (CR 702.112b),

@@ -1603,16 +1603,18 @@ impl GameState {
         links.sort_by_key(|&(_, t)| t);
         let mut parts = merge.parts.clone();
         let mut below: Option<Option<Copiable>> = None;
-        // Whether the values below are the permanent's own component's, unmerged and unchanged by a copy effect: a face-down
-        // one gives no abilities (CR 731.2e, 708.2).
-        let mut own_below = true;
+        // While the permanent itself is face down these are the values it has once turned face up, every component with it (CR
+        // 731.2f). While it is face up a face-down component gives no abilities (CR 731.2e, 708.2): whether the topmost one of the
+        // values below is one.
+        let all_up = self.obj(id).marks.face_down_as.is_some();
+        let mut top_down = !all_up && merge.own_face_down.is_some();
         let mut previous = 0u32;
         let mut result = None;
         for i in 0..parts.len() {
             let stamp = parts[i].timestamp;
             let copied_between = links.iter().any(|&(_, t)| t < stamp && (i == 0 || t > previous));
             if copied_between {
-                own_below = false;
+                top_down = false;
             }
             // The values just below: a merge's result, or - where a copy effect, or nothing, is just below - those the chain
             // gave this merge (`Part::prior`), which only a copy effect below it ending changes.
@@ -1627,21 +1629,23 @@ impl GameState {
                 Some(values) => values,
                 None => Copiable::of(merge.own_face),
             };
-            let base_gives = !(own_below && merge.own_face_down.is_some());
             let part = parts[i];
+            let part_down = !all_up && part.face_down;
             let values = part.copy.unwrap_or(Copiable::of(part.face));
             let mut sources: Vec<Copiable> = self.merged_sources(&base).iter().map(|s| s.exclude_cdas(base.merged_excluded_cdas())).collect();
             // A melded permanent is its combined face alone (CR 713.5c): its counterpart gives it nothing.
             let top = if part.melded {
                 base.unmerged()
             } else if part.on_top {
-                if base_gives {
+                if !top_down {
                     sources.insert(0, base.unmerged());
                 }
-                own_below = false;
+                top_down = part_down;
                 values.unmerged()
             } else {
-                sources.push(values.unmerged());
+                if !part_down {
+                    sources.push(values.unmerged());
+                }
                 base.unmerged()
             };
             let span = self.merged_sources_push(&sources);

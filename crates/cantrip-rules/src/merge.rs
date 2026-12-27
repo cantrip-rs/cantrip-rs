@@ -77,6 +77,7 @@ pub(crate) fn merge(cx: &mut Cx, item: &StackItem, target: ObjectId) -> R<()> {
         timestamp: 0,
         prior: permanent.copy,
         melded: false,
+        face_down: false,
     };
     // Of what a permanent spell hands on to the permanent it becomes (CR 400.7d), the permanent it merges with takes nothing: it
     // became no permanent, and the one there is the object it was (CR 731.2c), kicked or not as it was itself cast, with the X
@@ -106,8 +107,9 @@ pub(crate) fn merge(cx: &mut Cx, item: &StackItem, target: ObjectId) -> R<()> {
     if on_top {
         // A merged permanent is a token only while its topmost component is (CR 731.2d), and face down only while its topmost
         // component is (CR 731.2e): a face-down permanent a face-up card is put on top of is face up, though no effect counts it
-        // as turned face up, and its own card stays face down under it.
-        if permanent.marks.face_down_as.is_some() && merge.parts.iter().filter(|p| p.on_top).count() == 1 {
+        // as turned face up, and its own card stays face down under it, and so does every other that was turned face down with
+        // it (`MergedPart::face_down`).
+        if permanent.marks.face_down_as.is_some() {
             merge.own_face_down = permanent.marks.face_down_as;
         }
         cx.st().update_obj(target, |o| {
@@ -153,7 +155,7 @@ pub(crate) fn meld_with(cx: &mut Cx, permanent: ObjectId, card: ObjectId) -> Eve
         o.last_known = Some(row);
     });
     let timestamp = cx.st().timestamp();
-    let part = MergedPart { card: joining.card, face: joining.card, token: false, commander_id: joining.commander_id, copy: None, on_top: false, timestamp, prior: None, melded: true };
+    let part = MergedPart { card: joining.card, face: joining.card, token: false, commander_id: joining.commander_id, copy: None, on_top: false, timestamp, prior: None, melded: true, face_down: false };
     let own_commander_id = cx.s().obj(permanent).commander_id;
     cx.st().set_merge(permanent, Merge { own_face: into, own_token: false, own_face_down: None, own_commander_id, parts: vec![part] });
     Event::Melded { permanent, card }
@@ -209,7 +211,7 @@ pub(crate) fn components(cx: &Cx, id: ObjectId) -> Option<Vec<Component>> {
         top: top == 0,
     });
     for (i, p) in merge.parts.iter().enumerate() {
-        all.push(Component { card: p.card, commander_id: p.commander_id, token: p.token, face_down: obj.face_down, top: top == i + 1 });
+        all.push(Component { card: p.card, commander_id: p.commander_id, token: p.token, face_down: obj.face_down || p.face_down, top: top == i + 1 });
     }
     Some(all)
 }

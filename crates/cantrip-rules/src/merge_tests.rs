@@ -1177,3 +1177,33 @@ fn a_merged_permanent_with_a_double_faced_part_cannot_be_turned_face_down() {
         assert!(!g.state.obj(moth).face_down);
     }
 }
+
+/// CR 731.2e-f, 708.2: a merged permanent turned face down has every component turned face down, so once another card is put on
+/// top of it none of the ones under that gives an ability, whether it lay over or under before; turned face up as a whole instead,
+/// each has them again.
+#[test]
+fn the_components_of_a_merged_permanent_turned_face_down_give_nothing_under_a_face_up_one() {
+    for on_top in [true, false] {
+        let mut g = game();
+        let bear = put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+        let elk = put(&mut g, &ELK, YOU, Zone::hand(YOU));
+        add(&mut g, Mana::G, 10);
+        cast_mutating(&mut g, elk, bear);
+        resolve_all(&mut g, on_top);
+        let (bear_card, beast_card) = (g.cards.id_of(&BEAR), g.cards.id_of(&BEAST));
+        let from = |g: &Game, card: CardId| g.chars(bear).abilities().any(|a| a.card == card);
+        assert!(from(&g, bear_card) && g.chars(bear).has(Keyword::Flying), "both face up");
+        let morphed = g.cards.id_of(&cantrip_api::intrinsic::MORPHED);
+        assert_eq!(cantrip_api::Game::turn_face_down(&mut cx(&mut g), &[bear], morphed), vec![bear]);
+        crate::ops::turn_face_up(&mut cx(&mut g), bear, YOU);
+        assert!(from(&g, bear_card) && g.chars(bear).has(Keyword::Flying), "both face up again");
+        assert_eq!(cantrip_api::Game::turn_face_down(&mut cx(&mut g), &[bear], morphed), vec![bear]);
+        let beast = put(&mut g, &BEAST, YOU, Zone::hand(YOU));
+        add(&mut g, Mana::G, 2);
+        cast_mutating(&mut g, beast, bear);
+        resolve_all(&mut g, true);
+        assert!(!g.state.obj(bear).face_down && from(&g, beast_card), "face up, as the Beast on top is");
+        assert!(!from(&g, bear_card) && !g.chars(bear).has(Keyword::Flying), "the two under it are face down (Elk on top of the Bear: {on_top})");
+        assert_eq!(crate::merge::components(&cx(&mut g), bear).expect("merged").iter().map(|c| c.face_down).collect::<Vec<_>>(), [true, true, false]);
+    }
+}

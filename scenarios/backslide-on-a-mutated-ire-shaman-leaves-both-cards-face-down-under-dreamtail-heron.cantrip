@@ -1,0 +1,59 @@
+# Backslide turns a merged creature face down as a whole: Ire Shaman and the Sea-Dasher Octopus mutated on top of it are both
+# turned face down (CR 731.2f). Dreamtail Heron then mutates on top of the face-down creature, which is face up as its topmost
+# card is, while the two under it stay face down and give it nothing (CR 731.2e, 708.2): it has flying, not menace nor flash.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Ire Shaman
+Mox Ruby
+Sea-Dasher Octopus
+Backslide
+Dreamtail Heron
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ire Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sea-Dasher Octopus.Cast(Ire Shaman; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+? Bot1.Battlefield.Sea-Dasher Octopus.Keywords = Flash; Menace; Morph; Mutate
+Bot1.Hand.Backslide.Cast(Sea-Dasher Octopus)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dreamtail Heron.Cast(#1; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Dreamtail Heron.Keywords = Flying; Mutate

@@ -1626,6 +1626,11 @@ pub fn turn_face_down(cx: &mut Cx, ids: &[ObjectId], values: CardId) -> Vec<Obje
                     o.face_down = true;
                     o.marks.face_down_as = Some(values);
                 });
+                // CR 731.2f: each face-up component of a merged permanent is turned face down with it.
+                if let Some(mut merge) = cx.s().merge_of(id).cloned() {
+                    merge.parts.iter_mut().for_each(|p| p.face_down = true);
+                    cx.st().set_merge(id, merge);
+                }
                 cx.st().give_new_timestamp(id);
                 note_statics(cx, id);
             }
@@ -1698,8 +1703,10 @@ pub fn turn_face_up_as(cx: &mut Cx, id: ObjectId, player: PlayerId, megamorph: b
         o.marks.face_down_as = None;
     });
     // CR 731.2f: each face-down component of a merged permanent is turned face up with it, its own card under a face-up one too.
-    if let Some(merge) = cx.s().merge_of(id).filter(|m| m.own_face_down.is_some()).cloned() {
-        cx.st().set_merge(id, cantrip_state::Merge { own_face_down: None, ..merge });
+    if let Some(mut merge) = cx.s().merge_of(id).filter(|m| m.own_face_down.is_some() || m.parts.iter().any(|p| p.face_down)).cloned() {
+        merge.own_face_down = None;
+        merge.parts.iter_mut().for_each(|p| p.face_down = false);
+        cx.st().set_merge(id, merge);
     }
     cx.st().give_new_timestamp(id);
     note_statics(cx, id);

@@ -1986,10 +1986,10 @@ impl<'a> Projector<'a> {
             let mut shown = usize::from(!melded);
             for p in &merge.parts {
                 if p.on_top {
-                    stack.insert(0, (p.face, false));
+                    stack.insert(0, (p.face, p.face_down));
                     shown = 1;
                 } else {
-                    stack.push((p.face, false))
+                    stack.push((p.face, p.face_down))
                 }
             }
             view.merged_with = stack

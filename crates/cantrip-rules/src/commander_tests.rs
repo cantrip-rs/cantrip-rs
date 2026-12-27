@@ -125,7 +125,7 @@ fn merged_commander_game_topped(answer: Answer, token_top: bool) -> (Game, Objec
         own_face_down: None,
         parts: vec![cantrip_state::MergedPart {
             card: game.cards.id_of(&LEADER), face: game.cards.id_of(&LEADER), token: false,
-            commander_id: Some(commander), copy: None, on_top: false, timestamp: 1, prior: None, melded: false,
+            commander_id: Some(commander), copy: None, on_top: false, timestamp: 1, prior: None, melded: false, face_down: false,
         }],
     });
     game.state.update_obj(permanent, |obj| {
@@ -208,7 +208,7 @@ fn commander_identity_under_a_merged_top_is_snapshotted_for_damage_and_component
         own_token: false,
         own_commander_id: None,
         own_face_down: None,
-        parts: vec![cantrip_state::MergedPart { card, face: card, token: false, commander_id: Some(commander), copy: None, on_top: false, timestamp: 1, prior: None, melded: false }],
+        parts: vec![cantrip_state::MergedPart { card, face: card, token: false, commander_id: Some(commander), copy: None, on_top: false, timestamp: 1, prior: None, melded: false, face_down: false }],
     };
     game.state.set_merge(permanent, merge);
     game.state.update_obj(permanent, |obj| obj.commander = true);

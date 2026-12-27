@@ -392,7 +392,7 @@ fn a_merged_granter_gives_the_abilities_it_gave() {
         let found = finds_after(&mut g, bear, |g| {
             let (own_face, card) = (g.cards.id_of(&LORD), g.cards.id_of(&PLAIN));
             let timestamp = g.state.timestamp();
-            let part = cantrip_state::MergedPart { card, face: card, token: false, commander_id: None, copy: None, on_top, timestamp, prior: None, melded: false };
+            let part = cantrip_state::MergedPart { card, face: card, token: false, commander_id: None, copy: None, on_top, timestamp, prior: None, melded: false, face_down: false };
             g.state.set_merge(lord, cantrip_state::Merge { own_face, own_token: false, own_commander_id: None, own_face_down: None, parts: vec![part] });
         });
         assert_eq!(found, 1, "on top: {on_top}");
@@ -849,7 +849,7 @@ fn every_way_of_linking_is_remembered() {
                     g.state.update_obj(theirs, |o| o.token = way == 4);
                     let (own_face, card) = (g.cards.id_of(&BEAR), g.cards.id_of(&PLAIN));
                     let timestamp = g.state.timestamp();
-                    let part = cantrip_state::MergedPart { card, face: card, token: false, commander_id: None, copy: None, on_top: way == 1, timestamp, prior: None, melded: false };
+                    let part = cantrip_state::MergedPart { card, face: card, token: false, commander_id: None, copy: None, on_top: way == 1, timestamp, prior: None, melded: false, face_down: false };
                     g.state.set_merge(theirs, cantrip_state::Merge { own_face, own_token: way == 4, own_commander_id: None, own_face_down: None, parts: vec![part] });
                 }
                 cantrip_api::Game::destroy_all(&mut cx(&mut g), &[theirs]);
@@ -966,7 +966,7 @@ fn a_text_a_card_entered_with_as_a_copy_is_had_anew() {
         entered(&mut g, clone, copied);
         let other = g.cards.id_of(if std::ptr::eq(copied, &PAIRED) { &BEAR } else { &PAIRED });
         let timestamp = g.state.timestamp();
-        let part = cantrip_state::MergedPart { card: other, face: other, token: false, commander_id: None, copy: None, on_top: false, timestamp, prior: g.state.obj(clone).copy, melded: false };
+        let part = cantrip_state::MergedPart { card: other, face: other, token: false, commander_id: None, copy: None, on_top: false, timestamp, prior: g.state.obj(clone).copy, melded: false, face_down: false };
         let own_face = g.cards.id_of(&PLAIN);
         g.state.set_merge(clone, cantrip_state::Merge { own_face, own_token: false, own_commander_id: None, own_face_down: None, parts: vec![part] });
         g.state.rechain_merged(clone);

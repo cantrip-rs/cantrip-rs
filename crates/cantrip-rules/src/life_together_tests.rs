@@ -1861,7 +1861,7 @@ fn merged_token_land(g: &mut Game, controller: PlayerId) -> ObjectId {
     g.state.set_merge(land, cantrip_state::Merge {
         own_face: card, own_token: true, own_commander_id: None, own_face_down: None,
         parts: vec![cantrip_state::MergedPart { card, face: card, token: false, commander_id: None, copy: None,
-            on_top: false, timestamp: 0, prior: None, melded: false }],
+            on_top: false, timestamp: 0, prior: None, melded: false, face_down: false }],
     });
     land
 }
