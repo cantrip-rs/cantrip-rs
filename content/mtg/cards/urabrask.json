@@ -1,0 +1,19 @@
+{
+  "name": "Urabrask",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — Phyrexian Praetor",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "First strike\nWhenever you cast an instant or sorcery spell, Urabrask deals 1 damage to target opponent. Add {R}.\n{R}: Exile Urabrask, then return it to the battlefield transformed under its owner's control. Activate only as a sorcery and only if you've cast three or more instant and/or sorcery spells this turn.",
+  "keywords": [
+    "FirstStrike"
+  ],
+  "backFace": {
+    "name": "The Great Work",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Enchantment — Saga",
+    "oracleText": "(As this Saga enters and after your draw step, add a lore counter.)\nI — This Saga deals 3 damage to target opponent and each creature they control.\nII — Create three Treasure tokens.\nIII — Until end of turn, you may cast instant and sorcery spells from any graveyard. If a spell cast this way would be put into a graveyard, exile it instead. Exile this Saga, then return it to the battlefield (front face up)."
+  }
+}

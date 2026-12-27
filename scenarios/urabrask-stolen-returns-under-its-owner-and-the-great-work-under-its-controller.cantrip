@@ -1,0 +1,89 @@
+# Urabrask, borrowed by Bot2 with Act of Treason: that spell and two Shocks are three, and it returns transformed
+# under its owner's control, so Bot1's The Great Work deals the 3 damage to Bot2. Bot2 then takes the Saga with
+# Confiscate, and the third chapter, whose text names no player, returns Urabrask under the control of the player
+# whose ability it is.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Urabrask
+Island
+Island
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Black Lotus
+Act of Treason
+Shock
+Shock
+Confiscate
+Mountain
+Black Lotus
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Urabrask.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Urabrask)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {R}
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Mana = {R}
+? Bot1.Life = 14
+Bot2.Battlefield.Urabrask.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Great Work.Transformed = true
+? Bot2.Battlefield = Mountain; Mountain; Mox Ruby
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mountain; The Great Work; Treasure Token; Treasure Token; Treasure Token
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Confiscate.Cast(The Great Work)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.The Great Work.Counters.Lore = 2
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Urabrask.Transformed = (absent)
+Bot1.Battlefield.Urabrask = (absent)
+Bot2.Graveyard = Confiscate; Black Lotus; Shock; Shock; Act of Treason; Black Lotus

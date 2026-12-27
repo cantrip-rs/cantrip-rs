@@ -1,0 +1,175 @@
+# Urabrask, three players. Each instant or sorcery Bot1 casts deals 1 damage to an opponent and adds {R}; after two of
+# them its last ability is refused, after three it returns as The Great Work, once the stack is empty. I deals 3 damage
+# to Bot2 and to Bot2's creatures alone; II makes three Treasures; III, until end of turn, casts Lightning Bolt and Tome
+# Scour from Bot2's graveyard and Shock from Bot1's, each exiled afterwards, the countered one too, but no creature
+# card, and nothing on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Urabrask
+Mountain
+Shock
+Shock
+Shock
+Mountain
+Memnite
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Grizzly Bears
+Mox Ruby
+Lightning Bolt
+Island
+Counterspell
+Tome Scour
+Island
+Island
+Island x12
+
+[Bot3 Deck]
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island x12
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Tome Scour.Cast(Bot3)
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Urabrask.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Urabrask.Keywords = FirstStrike
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {R}
+? Bot3.Life = 19
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana = {R}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+! Bot1.Battlefield.Urabrask.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Urabrask.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+Bot1.Battlefield.Urabrask.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.The Great Work.Transformed = true
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 11
+? Bot3.Life = 17
+? Bot2.Battlefield = Island; Mox Ruby
+? Bot3.Battlefield = Memnite
+? Bot1.Battlefield = Mountain; Mountain; Mox Ruby; Memnite; The Great Work
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield = Mountain; Mountain; Mox Ruby; Memnite; The Great Work; Treasure Token; Treasure Token; Treasure Token
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Shock.Cast(Bot2)
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Urabrask.Transformed = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Memnite.Cast
+Bot1.Graveyard.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 8
+? Exile = Lightning Bolt
+Bot1.Battlefield.Treasure Token#1.Activate(Color: Blue)
+Bot1.Graveyard.Tome Scour.Cast(Bot3)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Graveyard.Shock.Cast(Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Shock)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Exile = Lightning Bolt; Shock; Tome Scour
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Graveyard.Shock.Cast(Bot2)
+
+[Expect]
+Bot2.Life = 8
+Bot3.Life = 11
+Bot1.Graveyard = Shock; Shock; Black Lotus
+Bot2.Graveyard = Counterspell; Grizzly Bears; Memnite; Black Lotus
