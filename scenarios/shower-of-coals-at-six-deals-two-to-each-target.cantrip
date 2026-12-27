@@ -1,0 +1,54 @@
+# With six cards in Bot1's graveyard, and Shower of Coals itself still on the stack as it resolves, there is no threshold (CR 608.2c):
+# 2 damage to Serra Angel, 2 to Elvish Mystic, which dies, and 2 to Bot2.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 5; maximum 30
+
+[Bot1 Deck]
+Shower of Coals
+Black Lotus x6
+Island x20
+
+[Bot2 Deck]
+Serra Angel
+Elvish Mystic
+Black Lotus x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Shower of Coals.Cast
+Bot1.Target(Bot2.Battlefield.Serra Angel; Bot2.Battlefield.Elvish Mystic; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Serra Angel.Damage = 2
+Bot2.Battlefield.Elvish Mystic = (absent)
+Bot1.Graveyard.Count = 7
