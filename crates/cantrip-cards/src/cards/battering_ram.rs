@@ -17,9 +17,7 @@ fn when_creature_becomes_blocked_by_wall(
     asker: &Asker,
     event: &Event,
 ) -> Option<Fired> {
-    let Event::Blocks { blocker, attacker, .. } = event else { return None };
-    let id = *attacker;
-    let other = *blocker;
+    let (other, id) = event.becomes_blocked_by()?;
     let subject = Target::Object(other);
     if asker.source == id
         && q.chars(other).has_subtype(q.words(asker.source).subtype(Subtype::Wall))

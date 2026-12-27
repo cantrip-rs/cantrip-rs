@@ -1491,11 +1491,12 @@ pub fn blocks_or_becomes_blocked_by_nonblack_creature(q: &dyn Query, asker: &Ask
 /// by one, that creature, still a creature as the block happens. Aisling Leprechaun, Cockatrice and Abomination ("whenever this
 /// creature blocks or becomes blocked by ...") print it; each adds its own condition on the other creature.
 pub fn other_creature_in_block_with_this(q: &dyn Query, source: ObjectId, event: &Event) -> Option<ObjectId> {
-    let Event::Blocks { blocker, attacker, .. } = event else { return None };
-    let other = if *blocker == source {
-        *attacker
-    } else if *attacker == source {
-        *blocker
+    let (blocker, attacker) = event.becomes_blocked_by()?;
+    let other = if attacker == source {
+        blocker
+    } else if blocker == source && matches!(event, Event::Blocks { .. }) {
+        // One that entered blocking is blocking and never "blocked" (CR 509.4).
+        attacker
     } else {
         return None;
     };
@@ -1518,8 +1519,7 @@ pub fn blocks_or_becomes_blocked_by_non_wall(q: &dyn Query, asker: &Asker, event
 /// being this creature). Viashino Weaponsmith, Rabid Wolverines, Cave Tiger, Pygmy Troll and Vicious Battlerager print it,
 /// Retaliation grants it, and Tel-Jilad Wolf asks it of artifact creatures.
 pub fn becomes_blocked_by_a_creature(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
-    let Event::Blocks { attacker, .. } = event else { return None };
-    if *attacker != asker.source {
+    if event.becomes_blocked_by()?.1 != asker.source {
         return None;
     }
     blocks_or_becomes_blocked(q, asker, event)
@@ -1549,8 +1549,8 @@ pub fn you_sacrifice_this(q: &dyn Query, asker: &Asker, event: &Event) -> Option
 /// white, Phyrexian Reaper with green.
 pub fn becomes_blocked_by_creature_of_color<const COLOR: u8>(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     let fired = becomes_blocked_by_a_creature(q, asker, event)?;
-    let Event::Blocks { blocker, .. } = event else { return None };
-    q.chars(*blocker).colors.has(q.words(asker.source).color(Color::ALL[COLOR as usize])).then_some(fired)
+    let (blocker, _) = event.becomes_blocked_by()?;
+    q.chars(blocker).colors.has(q.words(asker.source).color(Color::ALL[COLOR as usize])).then_some(fired)
 }
 
 /// "When this permanent enters and when you sacrifice it" (CR 603.2, 603.6a, 701.21a): one triggered ability with two conditions,

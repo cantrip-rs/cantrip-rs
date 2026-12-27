@@ -5,8 +5,8 @@ use cantrip_oracle as oracle;
 /// "Whenever a creature becomes blocked by a creature with lesser power" (CR 509.3d, 603.2): the blocking creature, about which the
 /// trigger is, when it has less power than the creature it blocks.
 fn blocked_by_lesser_power(q: &dyn Query, _: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Blocks { blocker, attacker, .. } if q.chars(*blocker).power < q.chars(*attacker).power => Fired::about(Target::Object(*blocker)),
+    match event.becomes_blocked_by() {
+        Some((blocker, attacker)) if q.chars(blocker).power < q.chars(attacker).power => Fired::about(Target::Object(blocker)),
         _ => None,
     }
 }

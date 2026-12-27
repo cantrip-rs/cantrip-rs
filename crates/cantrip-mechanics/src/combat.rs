@@ -395,7 +395,7 @@ pub fn remove_from_combat_and_unblock(g: &mut dyn Game, blocker: ObjectId) {
     let unblocked: Vec<ObjectId> = g.state().blocks.iter().filter(|b| b.blocker == blocker).map(|b| b.attacker).filter(|&attacker| {
         let mut seen = false;
         for record in crate::history::this_combat(g) {
-            if let Event::Blocks { blocker: other, attacker: blocked, .. } = record.event {
+            if let Some((other, blocked)) = record.event.becomes_blocked_by() {
                 if blocked == attacker {
                     if other != blocker { return false; }
                     seen = true;
