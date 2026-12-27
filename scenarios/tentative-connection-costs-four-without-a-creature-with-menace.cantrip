@@ -1,0 +1,49 @@
+# Tentative Connection: "This spell costs {3} less to cast if you control a creature with menace." Bot1 controls no creature, so the
+# spell costs its full {3}{R} (CR 601.2f, 118.7a): with three Mountains on turn 5 the cast is refused, with four on turn 7 it is paid
+# and the pool is empty. A land is refused as the target with those four mana. The Elves goes to Bot1 until end of turn.
+
+[Bot1 Deck]
+Mountain x3
+Tentative Connection
+Mountain x15
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Tentative Connection.Cast(Bot2.Battlefield.Llanowar Elves; Mana: short)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Tentative Connection.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Tentative Connection.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Llanowar Elves

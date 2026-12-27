@@ -1,0 +1,6 @@
+{
+  "name": "Tentative Connection",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {3} less to cast if you control a creature with menace.\nGain control of target creature until end of turn. Untap that creature. It gains haste until end of turn."
+}

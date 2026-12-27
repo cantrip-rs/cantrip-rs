@@ -1,0 +1,40 @@
+# Tentative Connection: "This spell costs {3} less to cast if you control a creature with menace." Bot1 controls Memnite, a creature
+# without menace, so the discount does not apply: the spell costs its full {3}{R} (CR 601.2f, 118.7a). On turn 5 Bot1 has only three
+# Mountains, so the cast is refused (CR 601.2h) and Bot2's Llanowar Elves stays with Bot2.
+
+[Bot1 Deck]
+Mountain x3
+Memnite
+Tentative Connection
+Mountain x5
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Tentative Connection.Cast(Bot2.Battlefield.Llanowar Elves; Mana: short)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Memnite
+Bot2.Battlefield = Forest; Llanowar Elves
