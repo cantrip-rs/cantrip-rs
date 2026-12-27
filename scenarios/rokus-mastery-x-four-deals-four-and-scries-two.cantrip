@@ -1,0 +1,33 @@
+# {X}{R}{R} with X = 4: six red mana. Kraken Hatchling (0/4) dies to exactly 4 damage, and as X is 4 or more Bot1 scries 2: Swamp stays, Forest
+# goes to the bottom.
+[Variant]
+Bot1: hand 5; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Roku's Mastery
+Kraken Hatchling
+Island
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kraken Hatchling.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Roku's Mastery.Cast(Bot1.Battlefield.Kraken Hatchling; X: 4)
+Bot1.Arrange(Swamp | Forest)
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield = Island
+Bot1.Library.Top = Swamp
