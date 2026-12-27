@@ -1,0 +1,5 @@
+{
+  "name": "The Seedcore",
+  "type": "Land — Sphere",
+  "oracleText": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast Phyrexian creature spells.\nCorrupted — {T}: Target 1/1 creature gets +2/+1 until end of turn. Activate only if an opponent has three or more poison counters."
+}

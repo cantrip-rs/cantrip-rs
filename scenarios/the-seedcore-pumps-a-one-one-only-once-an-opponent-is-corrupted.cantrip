@@ -1,0 +1,64 @@
+# The Seedcore's corrupted ability: with Bot2 at two poison counters it can't be activated; at three, it gives Memnite (1/1)
+# +2/+1 and won't target Grizzly Bears (2/2). Its first ability adds {C}.
+
+[Bot1 Deck]
+The Seedcore
+Black Lotus
+Black Lotus
+Memnite
+Prologue to Phyresis
+Prologue to Phyresis
+Prologue to Phyresis
+Mox Sapphire
+Mox Emerald
+Grizzly Bears
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.The Seedcore.Play
+Bot1.Pass
+Bot1.Battlefield.The Seedcore.Activate(Ability: {C})
+? Bot1.Mana = {C}
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.The Seedcore.Activate(Ability: +2/+1)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.The Seedcore.Activate(Bot1.Battlefield.Grizzly Bears; Ability: +2/+1)
+Bot1.Battlefield.The Seedcore.Activate(Bot1.Battlefield.Memnite; Ability: +2/+1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Poison = 3
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.The Seedcore.Tapped = true

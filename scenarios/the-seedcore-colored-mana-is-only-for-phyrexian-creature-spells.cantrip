@@ -1,0 +1,33 @@
+# The Seedcore's any-color mana (CR 106.6): it can't pay for Muck Rats, a creature but not Phyrexian, nor, beside
+# Mox Sapphire, for Nameless Inversion, a Phyrexian (changeling, CR 702.73a) that is no creature, and does pay for
+# Bilious Skulldweller, a Phyrexian creature.
+
+[Bot1 Deck]
+The Seedcore
+Muck Rats
+Bilious Skulldweller
+Nameless Inversion
+Mox Sapphire
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.The Seedcore.Play
+! Bot1.Hand.Muck Rats.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Battlefield.The Seedcore.Activate(Ability: any color; Color: Black)
+? Bot1.Mana = {B} (PhyrexianCreatureSpells)
+Bot1.Hand.Bilious Skulldweller.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bilious Skulldweller; Memnite; Mox Sapphire; The Seedcore
+Bot1.Mana =
