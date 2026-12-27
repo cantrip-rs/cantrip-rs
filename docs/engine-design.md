@@ -911,8 +911,10 @@ searches only the values those players have. An activated ability's defined X is
   reads (`CardDef::late_targets`) is asked for after them whatever the board; the face, and so its mana value, color and types,
   is the way's (bestow, an Adventure, a half). What is left is X, which counts in the spell's mana value (202.3e): while
   a protection from mana values is on the battlefield (`layers::targeting_reads_mana_value`), a spell with {X} in its mana cost
-  takes its target after X too, and is offered - with priority or as an effect resolves, whatever slots and modes it has - where
-  some X it could announce lets it (`cast::as_cast::legal_with_some_x`), whether or not that X could be paid. A permission to
+  takes its target after X too, and is offered - with priority or as an effect resolves, whatever slots it has - where
+  some X it could announce lets it (`cast::as_cast::legal_with_some_x`), whether or not that X could be paid. The modes of a
+  modal one are chosen before X, and `announce::choose_modes` judges their targets with X 0: a card with a mode only some X gives
+  a target needs the same question asked there. A permission to
   cast as though it had flash (601.3b, 601.3e) is judged the same way (`cast::as_cast::SpellsAsCast`, open while
   `priority_options` answers): where one exists (an effect's `CastAsThoughFlash`, a permanent's `flash_rules`) and the spell
   could differ from the card where it is - a static ability that functions outside the battlefield exists

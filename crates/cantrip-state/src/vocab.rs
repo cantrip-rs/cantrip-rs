@@ -234,7 +234,7 @@ impl ManaValueSet {
     /// Every even mana value, zero among them.
     pub const EVEN: ManaValueSet = ManaValueSet(0x5555_5555_5555_5555);
     /// The first of the values held by their parity alone.
-    const TAIL: u32 = 62;
+    pub const TAIL: u32 = 62;
 
     /// The bit `value` is held in.
     const fn bit(value: u32) -> u32 {

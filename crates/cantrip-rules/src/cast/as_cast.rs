@@ -701,14 +701,14 @@ fn allowed_with_some_x_as_cast(cx: &Cx, player: PlayerId, card: ObjectId, def: &
 /// Whether `legal` holds of `card`, a spell `player` begins to cast as `def` (on the stack for the question, `ops::as_cast`),
 /// with some X its proposal could announce (`x`): its modes and targets are chosen once X is (CR 601.2b-c), so where the mana
 /// value X gives it decides what it may target (CR 202.3e, `layers::targeting_reads_mana_value`), it may be begun if any X makes
-/// an announcement legal. Whether that X could be paid for is not asked: the payment finds it (CR 601.2h). The X's tried end at a mana
-/// value of `MOST_MANA_VALUE_TRIED`, past every one a protection printed tells from the ones below it.
+/// an announcement legal. Whether that X could be paid for is not asked: the payment finds it (CR 601.2h). The X's tried end two past
+/// the first value `ManaValueSet` holds by its parity alone, so they reach every mana value a protection can tell from another.
 pub(super) fn legal_with_some_x(cx: &mut Cx, player: PlayerId, card: ObjectId, def: &CardDef, x: AnnouncedX, legal: &mut dyn FnMut(&mut Cx) -> bool) -> bool {
     let per = u32::from(cx.mana_cost(card).x);
     if x == AnnouncedX::NONE || per == 0 || !layers::targeting_reads_mana_value(cx.cards(), cx.s(), &cx.g.log) {
         return legal(cx);
     }
-    let most = MOST_MANA_VALUE_TRIED.saturating_sub(cx.mana_value(card)) / per;
+    let most = ManaValueSet::TAIL.saturating_sub(cx.mana_value(card)) / per + 2;
     let most = if x.mana { most } else { most.min(x.measured) };
     let values = crate::x_rules::values(cx, &Asker::spell(card, player), def.x_rule, &[], least_x(def.x_cant_be_zero), most);
     for n in values {
@@ -1510,5 +1510,30 @@ mod view_text_tests {
         to_priority(&mut g);
         let options = crate::actions::priority_options(&mut cx(&mut g), YOU);
         assert!(options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)), "its mana value is 6");
+    }
+
+    /// "{X}{X}{X}{R}{R}: target creature": mana value 2, 5, ... 62, 65.
+    static TRIPLE_X: CardDef = CardDef { name: "Triple X Target Test Instant", cost: mana("{X}{X}{X}{R}{R}"), ..X_INSTANT };
+
+    fn from_all_but_the_great_odd(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+        chars.protect_from_mana_values(ManaValueSet::at_least(62).others().union(ManaValueSet::EVEN));
+    }
+
+    /// Protection from every mana value but the odd ones from 63 on.
+    static NEARLY_ALL: CardDef = CardDef {
+        name: "Triple X Target Test Shielded",
+        statics: &[static_ability(Layer::Ability, itself, from_all_but_the_great_odd, "Protection from nearly each mana value")],
+        ..SHIELDED
+    };
+
+    /// CR 601.2b-c, 202.3e: the X tried reach every mana value a protection can tell from the others, however much each X adds.
+    #[test]
+    fn every_mana_value_a_protection_tells_apart_is_tried() {
+        let mut g = game_with(&[&TRIPLE_X, &NEARLY_ALL]);
+        let card = put_in(&mut g, &TRIPLE_X, Zone::hand(YOU));
+        put(&mut g, &NEARLY_ALL);
+        to_priority(&mut g);
+        let options = crate::actions::priority_options(&mut cx(&mut g), YOU);
+        assert!(options.iter().any(|o| o.kind == ActionKind::CastSpell && o.source == Some(card)), "X = 21 makes it 65");
     }
 }
