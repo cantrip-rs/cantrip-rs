@@ -1,0 +1,36 @@
+# Mary Read and Anne Bonny: "Whenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token." Island and Black Lotus
+# pay for her on turn 1, and her loot draws a Plains and discards Hoard Hauler, a Vehicle artifact that is not a Pirate. The Treasure is
+# tapped (CR 111.10a, 701.9a). Mary's type is Pirate, so only the Vehicle clause can make this Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Mary Read and Anne Bonny
+Hoard Hauler
+Island
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mary Read and Anne Bonny.Cast
+Bot1.Battlefield.Mary Read and Anne Bonny.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hoard Hauler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Mary Read and Anne Bonny.Tapped = true
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Graveyard = Hoard Hauler; Black Lotus

@@ -1,0 +1,35 @@
+# Mary Read and Anne Bonny ({1}{U}{R}, haste): Island and a Black Lotus pay for her on turn 1, and her {T} loot works at once (haste). The
+# loot draws a Plains, and Bot1 discards the Island: "Whenever you discard an Island, Pirate, or Vehicle card" makes a tapped Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Mary Read and Anne Bonny
+Island
+Island
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mary Read and Anne Bonny.Cast
+Bot1.Battlefield.Mary Read and Anne Bonny.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Mary Read and Anne Bonny.Tapped = true
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Graveyard = Island; Black Lotus

@@ -1,0 +1,11 @@
+{
+  "name": "Mary Read and Anne Bonny",
+  "manaCost": "{1}{U}{R}",
+  "type": "Legendary Creature — Human Assassin Pirate",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\n{T}: Draw a card, then discard a card.\nWhenever you discard an Island, Pirate, or Vehicle card, create a tapped Treasure token.",
+  "keywords": [
+    "Haste"
+  ]
+}
