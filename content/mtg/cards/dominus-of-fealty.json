@@ -1,0 +1,11 @@
+{
+  "name": "Dominus of Fealty",
+  "manaCost": "{U/R}{U/R}{U/R}{U/R}{U/R}",
+  "type": "Creature — Spirit Avatar",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nAt the beginning of your upkeep, you may gain control of target permanent until end of turn. If you do, untap it and it gains haste until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
