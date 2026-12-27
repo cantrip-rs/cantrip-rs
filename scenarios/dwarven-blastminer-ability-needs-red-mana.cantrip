@@ -1,0 +1,48 @@
+# Dwarven Blastminer's ability costs {2}{R}: on turn 3 three moxen make three mana, the right amount, but no red, so it can't be
+# activated (CR 602.2b). With a Mox Ruby it can, and exactly {2}{R} is paid to destroy Bot2's Wasteland.
+
+[Bot1 Deck]
+Black Lotus
+Dwarven Blastminer
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Wasteland
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Blastminer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Wasteland.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+! Bot1.Battlefield.Dwarven Blastminer.Activate(Bot2.Battlefield.Wasteland; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dwarven Blastminer.Activate(Bot2.Battlefield.Wasteland)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Wasteland
+Bot1.Battlefield.Mox Pearl.Tapped = false

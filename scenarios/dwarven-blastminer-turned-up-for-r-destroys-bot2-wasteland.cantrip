@@ -1,0 +1,45 @@
+# Dwarven Blastminer (Morph {R}, CR 702.37a): two Black Lotus, each giving three red. The first pays {3} face down on turn 1, and
+# a Mountain turns it up for {R} the same turn. On turn 3 the second Lotus and a Mountain pay {2}{R} to tap it and destroy Bot2's
+# Wasteland (a nonbasic land).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dwarven Blastminer
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Wasteland
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Blastminer.Cast(Ability: Morph)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Wasteland.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Dwarven Blastminer.Activate(Target: Bot2.Battlefield.Wasteland)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Wasteland = (absent)
+Bot1.Battlefield.Dwarven Blastminer.Tapped = true
