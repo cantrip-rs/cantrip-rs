@@ -1,0 +1,8 @@
+{
+  "name": "Grim Hireling",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Tiefling Rogue",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever one or more creatures you control deal combat damage to a player, create two Treasure tokens.\n{B}, Sacrifice X Treasures: Target creature gets -X/-X until end of turn. Activate only as a sorcery."
+}
