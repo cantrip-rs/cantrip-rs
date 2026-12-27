@@ -1,0 +1,85 @@
+# Calamity of the Titans (CR 608.2h; rulings 2023-07-28): the colorless creature card revealed is Solemn Simulacrum (mana value
+# 4) - a colored creature card can't be. In response Merfolk Looter discards it; it is still read as it last existed, 4. Every
+# creature and planeswalker with mana value less than 4 is exiled, both players' (Looter, Bears, Jace at 3); Hill
+# Giant at 4 stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Sol Ring
+Merfolk Looter
+Calamity of the Titans
+Solemn Simulacrum
+Sol Ring
+Island
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Hill Giant
+Jace Beleren
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Merfolk Looter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Calamity of the Titans.Cast
+! Bot1.Choose(Island)
+Bot1.Choose(Solemn Simulacrum)
+? Bot1.Revealed = Solemn Simulacrum
+Bot1.Battlefield.Merfolk Looter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Solemn Simulacrum)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Hill Giant; Mox Ruby
+Bot1.Graveyard = Calamity of the Titans; Solemn Simulacrum
+Exile.Count = 3

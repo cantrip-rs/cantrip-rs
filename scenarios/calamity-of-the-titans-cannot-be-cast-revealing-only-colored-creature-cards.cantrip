@@ -1,0 +1,32 @@
+# Calamity of the Titans (CR 118.3, 105.2c): with only a green creature card in hand the additional cost can't be paid, though
+# the mana is there.
+
+[Bot1 Deck]
+Mox Sapphire
+Sol Ring
+Sol Ring
+Sol Ring
+Grizzly Bears
+Calamity of the Titans
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Calamity of the Titans.Cast(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Sol Ring; Sol Ring; Sol Ring
