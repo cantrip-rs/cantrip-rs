@@ -1,0 +1,11 @@
+{
+  "name": "Wingsteed Rider",
+  "manaCost": "{1}{W}{W}",
+  "type": "Creature — Human Knight",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nHeroic — Whenever you cast a spell that targets this creature, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
