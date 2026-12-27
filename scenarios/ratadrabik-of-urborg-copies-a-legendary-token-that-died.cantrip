@@ -1,0 +1,51 @@
+# Mythos of Illuna copies Isamaru, and Bot1 keeps the first one (the legend rule): the token dies, a legendary creature too, and is copied as
+# a Zombie that isn't legendary, so both stay.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x9
+Ratadrabik of Urborg
+Isamaru, Hound of Konda
+Mythos of Illuna
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Ratadrabik of Urborg.Cast
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Blue)
+Bot1.Hand.Mythos of Illuna.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Isamaru, Hound of Konda#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda#1.Token = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda#1.Supertypes = Legendary
+Bot1.Battlefield.Isamaru, Hound of Konda#2.Token = true
+Bot1.Battlefield.Isamaru, Hound of Konda#2.Subtypes = Dog; Zombie
