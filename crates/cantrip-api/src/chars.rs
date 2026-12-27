@@ -307,6 +307,13 @@ pub fn words_for_entry(cards: &CardTable, state: &GameState, entering: &crate::E
     after(base, text_changes(cards, state, entering.object, card, copy.as_ref()))
 }
 
+/// The face-down values of an object turned face down before it enters the battlefield or is put on the stack (CR 708.3,
+/// 708.4), if it was: a card has them for its copiable values until it does (`Obj::copy`), and a token is made with them. One
+/// made as a copy of a face-down object, or entering as one, has that nameless 2/2's values too, but face up (CR 707.2).
+pub fn turned_face_down(cards: &CardTable, obj: &Obj) -> Option<CardId> {
+    if obj.token { obj.face_down_values() } else { obj.copy.map(|c| c.card).filter(|&card| cards.get(card).face_down) }
+}
+
 /// The copy values of a token of `card` (`def`) that a text with `words` makes (CR 612.4, 707.2): the colors and subtypes
 /// the changed text names, and the name of a token named for its subtypes (CR 111.4, 612.2a). `None` for printed words: the
 /// token is its definition. A double-faced token's own definition (an Incubator, CR 111.10i) keeps both faces, each under

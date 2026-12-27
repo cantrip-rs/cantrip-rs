@@ -16,7 +16,7 @@ fn flying_counter_on_each_face_down_creature(g: &mut dyn Game, item: &StackItem)
 /// is about to enter under your control, whatever puts it there.
 fn face_down_creature_enters_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::ZoneChange(z)
-        if z.to.is(ZoneKind::Battlefield) && z.controller == asker.controller && face_down::creature(q, z.object))
+        if z.to.is(ZoneKind::Battlefield) && z.controller == asker.controller && face_down::creature_entering(q, z.object))
 }
 
 fn with_a_flying_counter(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {

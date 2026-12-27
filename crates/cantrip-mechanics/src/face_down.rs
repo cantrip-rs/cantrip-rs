@@ -13,12 +13,18 @@ pub static CYBERMAN: CardDef = CardDef {
     ..intrinsic::BARE
 };
 
-/// Whether a spell, or an object entering the battlefield, is a face-down creature (CR 708.2a, 708.4): what it is face down, a
-/// morphed, disguised, manifested or cloaked 2/2, and not the card underneath. A permanent on the battlefield is asked with
-/// `Obj::face_down`. Dream Chisel, Kadena, Slinking Sorcerer and Panoptic Projektor ask it of a spell, Veiled Ascension of a creature
-/// about to enter.
+/// Whether a spell being cast is a face-down creature spell (CR 708.2a, 708.4): what it is face down, and not the card underneath. A
+/// permanent on the battlefield is asked with `Obj::face_down`, an object about to enter with `creature_entering`. Dream Chisel,
+/// Kadena, Slinking Sorcerer and Panoptic Projektor ask it.
 pub fn creature(q: &dyn Query, id: ObjectId) -> bool {
     is_face_down_creature(q, &q.chars(id))
+}
+
+/// Whether `entering`, an object about to enter the battlefield, will be a face-down creature there (CR 708.3, 614.12): one turned face
+/// down before it enters, whatever puts it there. A Clone entering as a copy of a face-down creature, or a token made as one, has
+/// that creature's face-down values and is face up (CR 707.2). Veiled Ascension asks it.
+pub fn creature_entering(q: &dyn Query, entering: ObjectId) -> bool {
+    turned_face_down(q.card_table(), q.obj(entering)).is_some() && q.chars(entering).is(CardType::Creature)
 }
 
 fn is_face_down_creature(q: &dyn Query, chars: &Chars) -> bool {

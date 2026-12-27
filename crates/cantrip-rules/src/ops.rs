@@ -2633,11 +2633,9 @@ pub(crate) fn entering_card(cx: &Cx, entering: &Entering) -> CardId {
     cx.cards().half_up(card, entering.flipped)
 }
 
-/// The face-down values of an object turned face down before it enters the battlefield or is put on the stack (CR 708.3,
-/// 708.4), if it was: a card has them for its copiable values until it does (`Obj::copy`), and a token is made with them. One
-/// made as a copy of a face-down object has that nameless 2/2's values too, but face up (CR 707.2).
+/// `cantrip_api::turned_face_down`.
 pub(crate) fn turned_face_down(cx: &Cx, obj: &Obj) -> Option<CardId> {
-    if obj.token { obj.face_down_values() } else { obj.copy.map(|c| c.card).filter(|&card| cx.card(card).face_down) }
+    cantrip_api::turned_face_down(cx.cards(), obj)
 }
 
 /// What a permanent spell hands on to the permanent it becomes as it resolves (CR 400.7d, 608.3): what was chosen and paid as

@@ -1,0 +1,43 @@
+# Veiled Ascension: "Face-down creatures you control enter with a flying counter on them" (CR 614.12, 708.3). A Clone entering as a
+# copy of the face-down Zombie Cutthroat has its face-down values, a nameless 2/2, but is face up (CR 707.2): it gets no counter.
+
+[Bot1 Deck]
+Veiled Ascension
+Zombie Cutthroat
+Clone
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Veiled Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Zombie Cutthroat.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.#1.Counters.Flying = 1
+Bot1.Battlefield.#2.FaceDown = (absent)
+Bot1.Battlefield.#2.Counters.Flying = (absent)
