@@ -1,0 +1,43 @@
+# Forebear's Blade costs {3} to cast; turn 1 Bot1 taps three Moxes for it, leaving Mox Jet and a Plains untapped: two sources,
+# one short of Equip {3}. The equip is refused: the Blade stays unattached and the Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Forebear's Blade
+Ornithopter
+Plains x10
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forebear's Blade.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Forebear's Blade.Activate(Ability: Equip; Ornithopter; Mana: short)
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Forebear's Blade.AttachedTo = (absent)
