@@ -1,0 +1,35 @@
+# Electrodominance with X = 2 deals 2 damage to Bot2 and lets Bot1 cast a spell with mana value 2 or less from hand for
+# nothing (CR 608.2g): Grizzly Bears (2, X exactly), not Hill Giant (4).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Electrodominance
+Grizzly Bears
+Hill Giant
+Goblin War Strike
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Electrodominance.Cast(Bot2; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+! Bot1.Choose(Hill Giant)
+Bot1.Choose(Grizzly Bears)
+? Bot2.Life = 18
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand = Goblin War Strike; Hill Giant; Mox Emerald

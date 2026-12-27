@@ -1,0 +1,6 @@
+{
+  "name": "Electrodominance",
+  "manaCost": "{X}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Electrodominance deals X damage to any target. You may cast a spell with mana value X or less from your hand without paying its mana cost."
+}

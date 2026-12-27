@@ -1,0 +1,59 @@
+# Electrodominance: the damaged creature is still there while the spell is cast (the ruling), a sorcery may be cast as it
+# resolves, and the player may cast nothing. X = 1 kills Bot2's Llanowar Elves, and Goblin War Strike (mana value 1) is cast
+# for nothing while the Elves still stands; a second Electrodominance with X = 0 offers
+# Memnite and not the land (the ruling), and Bot1 casts nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Electrodominance
+Electrodominance
+Goblin War Strike
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Electrodominance.Cast(Bot2.Battlefield.Llanowar Elves; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Damage = 1
+Bot1.Choose(Goblin War Strike)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Electrodominance.Cast(Bot2; X: 0)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose()
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves
+Bot1.Graveyard.Count = 4
+Bot1.Hand = Island; Memnite
+Stack.Count = 0
