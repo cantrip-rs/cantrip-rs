@@ -1,0 +1,65 @@
+# Mizzium Mortars' plain cast ({1}{R}) deals 4 damage to the one creature it targets: on Turn 5 Bot1 targets Bot2's Acridian (2/4), which
+# dies. Bot1's Raging Goblin (1/1) and Bot2's Llanowar Elves (1/1) and Ornithopter (0/2) are not targeted and are left alone.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mizzium Mortars
+Raging Goblin
+Mountain
+Mountain
+Mountain
+Mountain
+Plains x14
+
+[Bot2 Deck]
+Forest
+Forest
+Acridian
+Llanowar Elves
+Ornithopter
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Acridian.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mizzium Mortars.Cast(Acridian)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Acridian
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Graveyard = Acridian
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Graveyard = Mizzium Mortars

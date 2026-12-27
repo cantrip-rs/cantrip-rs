@@ -1,0 +1,29 @@
+# Mizzium Mortars' plain cast deals exactly 4 damage to Bot2's Ancient Crab (1/5), which survives with 4 damage marked. Five would kill
+# it. Black Lotus pays {1}{R} for Bot1 (Color: Red) and Bot2 casts the Crab with Black Lotus (Color: Blue).
+
+[Bot1 Deck]
+Mizzium Mortars
+Black Lotus
+Mountain
+Plains x18
+
+[Bot2 Deck]
+Ancient Crab
+Black Lotus
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancient Crab.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mizzium Mortars.Cast(Bot2.Battlefield.Ancient Crab)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ancient Crab.Damage = 4
+Stack.Count = 0

@@ -1,0 +1,92 @@
+# Overloaded Mizzium Mortars costs {3}{R}{R}{R}, six mana. On Turn 9 Bot1 has five Mountains, all untapped, and the overloaded cast is
+# refused (`!`, Mana: short). On Turn 11, with a sixth Mountain, it is accepted: Bot2's Llanowar Elves and Ornithopter die to 4 damage each
+# (Bot2's Acridian was already sacrificed to its echo on Turn 6), and Bot1's Raging Goblin (1/1) is not dealt damage.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mizzium Mortars
+Raging Goblin
+Mountain
+Mountain
+Mountain
+Mountain
+Plains x14
+
+[Bot2 Deck]
+Forest
+Forest
+Acridian
+Llanowar Elves
+Ornithopter
+Island x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Acridian.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Mizzium Mortars.Cast(Ability: Overload; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mizzium Mortars.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 1
+
+[Expect]
+Turn = 11
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter; Llanowar Elves; Acridian
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Graveyard = Mizzium Mortars
