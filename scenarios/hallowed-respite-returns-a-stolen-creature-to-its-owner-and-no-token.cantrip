@@ -1,0 +1,66 @@
+# Bot1 has taken Memnite with Act of Treason. Hallowed Respite returns it under its owner's control, Bot2's, so it is tapped and
+# gets no counter. The legendary Isamaru is refused as the target. The flashback on a Goblin token exiles it, and a token
+# doesn't return (CR 111.7).
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Krenko's Command
+Isamaru, Hound of Konda
+Act of Treason
+Hallowed Respite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Krenko's Command.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Hallowed Respite.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot1.Hand.Hallowed Respite.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Graveyard.Hallowed Respite.Cast(Bot1.Battlefield.Goblin Token; Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Hallowed Respite
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Goblin Token#2 = (absent)
