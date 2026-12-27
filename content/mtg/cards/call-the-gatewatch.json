@@ -1,0 +1,6 @@
+{
+  "name": "Call the Gatewatch",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a planeswalker card, reveal it, put it into your hand, then shuffle."
+}
