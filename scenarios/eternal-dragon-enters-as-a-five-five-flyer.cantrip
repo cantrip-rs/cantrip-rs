@@ -1,0 +1,43 @@
+# Eternal Dragon ({5}{W}{W}) resolves as a 5/5 Flying Dragon Spirit. On turn 5 Bot1 has three Plains and four moxes (seven mana):
+# Mox Pearl and a Plains make the two white pips, the rest pay the generic cost. Its graveyard ability is not exercised here.
+
+[Bot1 Deck]
+Eternal Dragon
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Plains x3
+Plains x10
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Eternal Dragon.Cast
+
+[Expect]
+Bot1.Battlefield.Eternal Dragon.Power = 5
+Bot1.Battlefield.Eternal Dragon.Toughness = 5
+Bot1.Battlefield.Eternal Dragon.Keywords = Flying
+Bot1.Hand = Plains

@@ -1,0 +1,30 @@
+# Eternal Dragon's plainscycling (CR 702.29): no land card with the type is left in the library, so the search finds nothing; the card is still discarded for its cost and the library is still shuffled.
+
+[Bot1 Deck]
+Eternal Dragon
+Plains x2
+Island x4
+Tropical Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Eternal Dragon.Activate(Ability: Plainscycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Eternal Dragon.Activate(Ability: Plainscycling)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = Eternal Dragon
+Bot1.Hand = Island; Island; Island; Island; Tropical Island
+Bot1.Shuffles = 1
+Bot1.Searches = 1
