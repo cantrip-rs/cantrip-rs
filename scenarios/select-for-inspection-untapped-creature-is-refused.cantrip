@@ -1,0 +1,30 @@
+# Select for Inspection needs a tapped creature (CR 115.1): Bot1's Ornithopter is untapped in the first main phase of turn 3, so the cast
+# on it is refused and the card stays in hand.
+[Bot1 Deck]
+Island
+Ornithopter
+Select for Inspection
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Island
+Island
+Island x11
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Select for Inspection.Cast(Bot1.Battlefield.Ornithopter)
+
+[Expect]
+Bot1.Battlefield = Island; Ornithopter
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 0
