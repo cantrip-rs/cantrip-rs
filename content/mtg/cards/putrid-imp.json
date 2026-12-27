@@ -1,0 +1,8 @@
+{
+  "name": "Putrid Imp",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie Imp",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Discard a card: This creature gains flying until end of turn.\nThreshold — As long as there are seven or more cards in your graveyard, this creature gets +1/+1 and can't block."
+}

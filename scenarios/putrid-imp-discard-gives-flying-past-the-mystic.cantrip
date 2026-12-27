@@ -1,0 +1,64 @@
+# Putrid Imp's "Discard a card: This creature gains flying until end of turn" (CR 702.9a): on turn 5 Bot1 discards a Swamp, which puts the
+# graveyard at seven cards (CR 701.9a), so the threshold static also applies and the Imp is 2/2. The Imp flies, and Bot2's Elvish Mystic (no
+# flying or reach) cannot block it, so 2 damage goes through.
+
+[Bot1 Deck]
+Putrid Imp
+Black Lotus x7
+Swamp x20
+
+[Bot2 Deck]
+Elvish Mystic
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Putrid Imp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Putrid Imp.Activate(Ability: Discard a card)
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Putrid Imp.Power = 2
+? Bot1.Battlefield.Putrid Imp.Toughness = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Putrid Imp)
+! Bot2.Block(Elvish Mystic > Putrid Imp)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Putrid Imp.Tapped = true
