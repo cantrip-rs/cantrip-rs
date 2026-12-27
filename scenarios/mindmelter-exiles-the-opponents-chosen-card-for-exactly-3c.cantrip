@@ -1,0 +1,69 @@
+# Mindmelter's {3}{C} ability, paid with Island, two Swamps and Wastes (exactly four mana, one colorless from Wastes): Bot2 chooses
+# and exiles Memnite from its hand. Mindmelter is colorless (devoid), Bot1 is refused as the target ("target opponent"), and the
+# ability is refused during combat ("activate only as a sorcery").
+
+[Bot1 Deck]
+Island
+Swamp
+Swamp
+Mindmelter
+Wastes
+Island x20
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Mindmelter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+[T7 Bot1.DeclareAttackers]
+! Bot1.Battlefield.Mindmelter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Mindmelter.Colors = (absent)
+! Bot1.Battlefield.Mindmelter.Activate(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mindmelter.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite)
+? Exile = Memnite
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 20
