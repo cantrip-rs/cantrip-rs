@@ -1,0 +1,45 @@
+# Quandrix Cultivator reads the land types from its own text (CR 612.2): Magical Hack changes "Island" to "Swamp" in the spell
+# on the stack, and the creature it becomes keeps the change (CR 400.7a). The search refuses the Island and finds the Swamp.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Mox Sapphire
+Quandrix Cultivator
+Magical Hack
+Plains
+Plains
+Island
+Swamp
+Plains x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quandrix Cultivator.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Quandrix Cultivator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Swamp)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Swamp)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Sapphire; Island; Quandrix Cultivator; Swamp
+Bot1.Shuffles = 1
