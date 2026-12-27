@@ -1,0 +1,51 @@
+# Entrancing Melody: "Gain control of target creature with mana value X." (CR 115.1, 107.3a, 202.3, 611.2a). On turn 7 Bot1 pays {X}{U}{U}
+# with X = 1 and three Islands (CR 601.2f, 601.2h), taking Bot2's Llanowar Elves (mana value 1). Control has no duration, so the Elves
+# is still Bot1's after the cleanup step of turn 7 (CR 611.2a), and Bot2 keeps Alpine Grizzly.
+
+[Bot1 Deck]
+Island x4
+Entrancing Melody
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Alpine Grizzly
+Forest x18
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Entrancing Melody.Cast(X: 1)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Entrancing Melody
+Bot1.Battlefield = Island; Island; Island; Island; Llanowar Elves
+Bot2.Battlefield = Forest; Forest; Alpine Grizzly

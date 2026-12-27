@@ -1,0 +1,6 @@
+{
+  "name": "Entrancing Melody",
+  "manaCost": "{X}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of target creature with mana value X."
+}
