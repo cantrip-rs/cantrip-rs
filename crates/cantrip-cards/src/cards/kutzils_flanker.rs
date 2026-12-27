@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{effects, scry, targets};
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// Mode 1: "Put a +1/+1 counter on this creature for each creature that left the battlefield under your control this
@@ -23,15 +23,9 @@ fn counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// Mode 2: "You gain 2 life and scry 2." (CR 119.1, 701.22.)
-fn life_and_scry(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::gain_life(g, item, 2)?;
-    scry(g, item.controller, item.object, 2)
-}
-
 static MODAL: ModalDef = modes(&[
     mode(counters, "Put a +1/+1 counter on this creature for each creature that left the battlefield under your control this turn."),
-    mode(life_and_scry, "You gain 2 life and scry 2."),
+    mode(effects::gain_life_and_scry::<2, 2>, "You gain 2 life and scry 2."),
     mode(effects::exile_first_target_players_graveyard, "Exile target player's graveyard.").targets(&[targets::PLAYER]),
 ]);
 
