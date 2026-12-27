@@ -1,0 +1,61 @@
+# Elderfang Venom: "Attacking Elves you control have deathtouch. Whenever an Elf you control dies, each opponent loses 1
+# life and you gain 1 life." Llanowar Elves has no deathtouch until it attacks, then kills the Trained Armodon that blocks it,
+# and dies: Bot2 loses 1, Bot1 gains 1. Bot2's own Elf dying, bolted, drains no one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Elderfang Venom
+Llanowar Elves
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Trained Armodon
+Willow Elf
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elderfang Venom.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Willow Elf.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Willow Elf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+Bot1.Attack(Llanowar Elves > Bot2)
+? Bot1.Battlefield.Llanowar Elves.Keywords = Deathtouch
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Trained Armodon > Llanowar Elves)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21
+Bot2.Battlefield.Trained Armodon = (absent)

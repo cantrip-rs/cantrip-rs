@@ -1,0 +1,6 @@
+{
+  "name": "Elderfang Venom",
+  "manaCost": "{2}{B}{G}",
+  "type": "Enchantment",
+  "oracleText": "Attacking Elves you control have deathtouch.\nWhenever an Elf you control dies, each opponent loses 1 life and you gain 1 life."
+}
