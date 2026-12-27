@@ -1,0 +1,64 @@
+# Reborn Hero at threshold (CR 207.2c, 118.12, 603.10a, 400.7): by turn 5 Bot1's graveyard holds seven Black Lotuses, so the Hero has the
+# granted death trigger. It is blocked by Grizzly Bears and dies. Bot1 pays {W}{W} with its last Lotus (the eighth card, drawn on turn 5), so
+# the Hero returns to the battlefield under Bot1's control. Bot1's graveyard is then the eight Lotuses; the Hero is no longer in it.
+
+[Bot1 Deck]
+Reborn Hero
+Black Lotus x8
+Plains x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Reborn Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+? Bot1.Graveyard.Count = 7
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Graveyard.Count = 7
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Reborn Hero > Bot2)
+? Bot1.Battlefield.Reborn Hero.Tapped = false
+Bot2.Block(Grizzly Bears > Reborn Hero)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield.Reborn Hero.Power = 2
+Bot1.Graveyard.Count = 8

@@ -1,0 +1,63 @@
+# A token copy of Reborn Hero has the ability at threshold too. As the token dies Bot1 may pay {W}{W}, but there is no card to return:
+# the token is no more (CR 111.7).
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Reborn Hero
+Quasiduplicate
+Black Lotus x7
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Reborn Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Quasiduplicate.Cast(Bot1.Battlefield.Reborn Hero)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+? Bot1.Battlefield.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Reborn Hero#2)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot1.PayCost
+? Bot1.Mana =
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Reborn Hero.Power = 2
+Bot1.Graveyard.Count = 8

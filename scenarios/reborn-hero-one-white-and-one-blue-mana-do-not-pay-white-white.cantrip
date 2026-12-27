@@ -1,0 +1,56 @@
+# The payment is {W}{W}: with one white and one blue mana Bot1 can't pay it (CR 118.3), and Reborn Hero, dead at threshold, stays in the
+# graveyard.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Reborn Hero
+Black Lotus x7
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Reborn Hero.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Reborn Hero)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {W}{U}
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Reborn Hero = (absent)
+Bot1.Graveyard.Count = 8
