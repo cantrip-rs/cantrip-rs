@@ -1,0 +1,35 @@
+# Kor Cartographer searches for "a Plains card", any card with that land type (CR 205.3i): Savannah, a Forest Plains that is not
+# basic, is found and enters tapped. Two Plains cards are refused.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Kor Cartographer
+Island x4
+Savannah
+Plains
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kor Cartographer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Savannah; Plains)
+Bot1.Search(Savannah)
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Kor Cartographer; Savannah
+Bot1.Battlefield.Savannah.Tapped = true
+Bot1.Library.Count = 9
+Bot1.Shuffles = 1

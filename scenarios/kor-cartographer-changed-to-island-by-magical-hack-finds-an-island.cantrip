@@ -1,0 +1,43 @@
+# "Plains" is a land type word in Kor Cartographer's text (CR 612.2): Magical Hack changes it to Island on the spell, and the
+# permanent it becomes keeps the changed text (CR 400.7a). Its search refuses Plains and finds Island.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Kor Cartographer
+Mox Sapphire
+Magical Hack
+Forest x2
+Plains
+Island
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kor Cartographer.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Kor Cartographer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Plains)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Plains)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Kor Cartographer; Island
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Shuffles = 1
