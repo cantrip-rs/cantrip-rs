@@ -1,0 +1,59 @@
+# Mask of Griselbrand: Grizzly Bears (2/2) has flying and lifelink. When it dies, its controller pays exactly 2 life and draws
+# two cards (the 2021-09-24 rulings, CR 119.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Jet
+Mox Emerald
+Mox Emerald
+Mask of Griselbrand
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Mask of Griselbrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mask of Griselbrand.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying; Lifelink
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.PayCost
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Grizzly Bears

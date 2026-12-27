@@ -1,0 +1,6 @@
+{
+  "name": "Mask of Griselbrand",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Equipped creature has flying and lifelink.\nWhenever equipped creature dies, you may pay X life, where X is its power. If you do, draw X cards.\nEquip {3}"
+}
