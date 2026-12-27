@@ -1,0 +1,121 @@
+# Spawnsire of Ulamog (CR 702.86a, 111.1, 613.1d): Bot1 casts Mox Pearl and five Sol Rings from hand, and each Sol Ring is cast with
+# the mana of the one before. Turn 3 draws a Sol Ring and casts Spawnsire for {10}. Turn 5: the {4} ability makes two Spawns, both are
+# sacrificed, and Spawnsire (a 7/11) attacks with annihilator 1; Bot2 sacrifices one of its two Plains. Turn 5's mana is exactly four
+# (Mox Pearl, the new Sol Ring, and Sol Ring #1), so the {4} cost is checked exactly. While the {4} ability is on
+# the stack, and again after it resolves, the Eldrazi in Bot1's sideboard cannot be cast: the cast happens only while the {20}
+# ability is resolving. Exactly two Spawns exist: both are sacrificed, and the final battlefield holds no Spawn.
+
+[Bot1 Deck]
+Mox Pearl
+Sol Ring
+Sol Ring
+Sol Ring
+Sol Ring
+Sol Ring
+Spawnsire of Ulamog
+Sol Ring x30
+
+[Bot1 Sideboard]
+Kozilek's Channeler
+Lightning Bolt
+Forest
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#3.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#4.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#5.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Sol Ring#3.Activate
+Bot1.Battlefield.Sol Ring#4.Activate
+Bot1.Battlefield.Sol Ring#5.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#6.Activate
+Bot1.Hand.Spawnsire of Ulamog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#7.Activate
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Spawnsire of Ulamog.Activate(Ability: Create)
+! Bot1.Sideboard.Kozilek's Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Sideboard.Kozilek's Channeler.Cast
+Bot1.Battlefield.Eldrazi Spawn Token#1.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Spawnsire of Ulamog > Bot2)
+Bot2.Choose(Plains)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot2.Battlefield = Plains
+Bot1.Battlefield.Spawnsire of Ulamog.Power = 7
+Bot1.Battlefield.Spawnsire of Ulamog.Toughness = 11
+Bot1.Sideboard = Kozilek's Channeler; Lightning Bolt; Forest
+Bot1.Battlefield = Mox Pearl; Sol Ring; Sol Ring; Sol Ring; Sol Ring; Sol Ring; Sol Ring; Sol Ring; Spawnsire of Ulamog
+Stack.Count = 0

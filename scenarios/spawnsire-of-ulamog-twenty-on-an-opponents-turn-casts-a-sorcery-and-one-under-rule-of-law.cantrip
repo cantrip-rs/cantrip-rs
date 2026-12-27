@@ -1,0 +1,88 @@
+# Spells cast while Spawnsire of Ulamog's {20} ability resolves ignore the timing of their type (CR 608.2g): on Bot2's turn Bot1
+# casts the sorcery Skittering Invasion. Other restrictions still count (CR 601.3): under Rule of Law that is the one spell of the
+# turn, and Kozilek's Channeler can't follow it.
+
+[Variant]
+Bot1: hand 12; maximum 16
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Spawnsire of Ulamog
+Rule of Law
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot1 Sideboard]
+Skittering Invasion
+Kozilek's Channeler
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Spawnsire of Ulamog.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rule of Law.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Spawnsire of Ulamog.Activate(Ability: Cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Skittering Invasion)
+! Bot1.Choose(Kozilek's Channeler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Sideboard = Kozilek's Channeler
+Bot1.Battlefield.Eldrazi Spawn Token#5.Power = 0
