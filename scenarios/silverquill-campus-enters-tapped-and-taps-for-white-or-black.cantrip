@@ -1,0 +1,19 @@
+# Silverquill Campus enters tapped (CR 614.1d). On turn 3 it taps for {W} or {B} (CR 605.1a): the colour chosen as it is activated is
+# White, and Red is refused as not one of its colours.
+[Bot1 Deck]
+Silverquill Campus
+Island x19
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Silverquill Campus.Play
+? Bot1.Battlefield.Silverquill Campus.Tapped = true
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Silverquill Campus.Activate(Ability: {W} or {B}; Color: Red)
+Bot1.Battlefield.Silverquill Campus.Activate(Ability: {W} or {B}; Color: White)
+? Bot1.Mana = {W}
+[Expect]
+Turn = 3
+Bot1.Battlefield.Silverquill Campus.Tapped = true
+Bot1.Battlefield.Silverquill Campus.Types = Land
+Bot1.Battlefield.Silverquill Campus.Supertypes = (absent)
