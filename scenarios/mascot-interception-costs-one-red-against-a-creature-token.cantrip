@@ -1,0 +1,53 @@
+# Mascot Interception: "This spell costs {3} less to cast if it targets a creature token." (CR 601.2f, 118.7a). Bot2's Aviation Pioneer makes a
+# 1/1 Thopter token (CR 111.1). On turn 7 Bot1 targets that token and pays only {R} (one Mountain of four). The Thopter is Bot1's until the cleanup
+# step of turn 7 (CR 611.2a), gains haste until then (CR 702.10), and goes back to Bot2 with Aviation Pioneer kept there.
+
+[Bot1 Deck]
+Mountain x4
+Mascot Interception
+Mountain x12
+
+[Bot2 Deck]
+Island x3
+Aviation Pioneer
+Forest x13
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aviation Pioneer.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mascot Interception.Cast(Bot2.Battlefield.Thopter Token)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thopter Token.Keywords = Flying; Haste
+? Bot1.Battlefield.Thopter Token.Power = 3
+? Bot1.Battlefield.Thopter Token.Toughness = 1
+Bot1.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Mascot Interception
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Island; Island; Island; Aviation Pioneer; Thopter Token

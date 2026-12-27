@@ -1,0 +1,6 @@
+{
+  "name": "Mascot Interception",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {3} less to cast if it targets a creature token.\nGain control of target creature until end of turn. Untap that creature. It gets +2/+0 and gains haste until end of turn."
+}
