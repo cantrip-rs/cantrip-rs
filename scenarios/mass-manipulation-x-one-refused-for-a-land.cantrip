@@ -1,0 +1,59 @@
+# Mass Manipulation: "Gain control of X target creatures and/or planeswalkers." (CR 115.1, 601.2c, 608.2b). With X = 1 on turn 11, Bot1
+# pays {1}{1}{U}{U}{U}{U} with six Islands. Bot2's Forest is neither a creature nor a planeswalker, so it is refused as the one target;
+# Llanowar Elves is then taken for good, and Bot2 keeps its Forests and Ambush Wolf.
+
+[Bot1 Deck]
+Mass Manipulation
+Island x20
+
+[Bot2 Deck]
+Forest x3
+Llanowar Elves
+Ambush Wolf
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ambush Wolf.Cast()
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mass Manipulation.Cast(X: 1)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Island; Island; Island; Island; Island; Llanowar Elves
+? Bot2.Battlefield = Forest; Forest; Forest; Ambush Wolf
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Mass Manipulation
+Bot1.Battlefield = Island; Island; Island; Island; Island; Island; Llanowar Elves
+Bot2.Battlefield = Forest; Forest; Forest; Ambush Wolf
+Bot2.Life = 20
+Bot1.Life = 20

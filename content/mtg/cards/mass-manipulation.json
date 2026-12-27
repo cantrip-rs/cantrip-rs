@@ -1,0 +1,6 @@
+{
+  "name": "Mass Manipulation",
+  "manaCost": "{X}{X}{U}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Gain control of X target creatures and/or planeswalkers."
+}

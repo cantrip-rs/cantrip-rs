@@ -1,0 +1,55 @@
+# Mass Manipulation (X = 2) targets Bot2's Jace Beleren, a planeswalker, and Memnite. Bot2 returns Memnite to hand with Unsummon in
+# response; the spell still has one legal target, so it resolves and Bot1 gains control of Jace (CR 608.2b).
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mass Manipulation
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Memnite
+Island
+Unsummon
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mass Manipulation.Cast(X: 2)
+Bot1.Target(Bot2.Battlefield.Jace Beleren; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire; Mox Pearl; Mox Jet; Mox Ruby; Jace Beleren
+Bot2.Battlefield = Island
