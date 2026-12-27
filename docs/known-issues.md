@@ -115,8 +115,24 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-190](#ki-190-a-bestowed-aura-with-32-abilities-already-gets-no-enchant-creature) | A bestowed Aura with 32 abilities already gets no "enchant creature" | Pri-3 | Won't fix: beyond practical scale |
 | [KI-191](#ki-191-a-play-that-mana-abilities-acting-make-payable-looks-unpayable) | A play that mana abilities acting make payable looks unpayable | Pri-2 | By design |
 | [KI-192](#ki-192-the-naive-guess-of-what-looks-payable-misses-some-one-step-cost-facts) | The naive guess of what looks payable misses some one-step cost facts | Pri-2 | Open |
+| [KI-193](#ki-193-the-scenario-runner-loops-for-ever-when-its-default-answer-picks-a-card-that-cant-be-cast) | The scenario runner loops for ever when its default answer picks a card that can't be cast | Pri-2 | Open |
 
 ## Issues
+
+### KI-193: The scenario runner loops for ever when its default answer picks a card that can't be cast
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | harness (`crates/cantrip-script/src/run.rs`, `Run::default`) | 2026-12-27, implementation and review of Villainous Wealth |
+
+**Notes.** A spell cast as part of a resolution whose costs turn out not payable (Altar's Reap with no creature) is taken back
+and the choice is asked again, which is right: a player may then choose nothing. With no line answering, the general
+`ChooseCards` arm of `Run::default` picks the same card each time, so `corpus` never ends instead of failing. The fix is in
+that arm: an optional `Purpose::CastFree` choice is answered with none, as the `Enlist` and `Pair` arms above it do, or the
+run fails when a default answer comes back to the same question. The game itself is not affected.
+
+**Scenarios.** None (it would hang the suite): Villainous Wealth exiling only Altar's Reap, with no line for the choice.
+`villainous-wealth-casts-an-x-spell-with-x-zero-and-no-land-or-unpayable-additional-cost` answers it with `Bot1.Choose()`.
 
 ### KI-192: The naive guess of what looks payable misses some one-step cost facts
 
