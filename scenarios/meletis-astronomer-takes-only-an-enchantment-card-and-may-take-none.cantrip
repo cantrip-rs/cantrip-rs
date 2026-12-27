@@ -1,0 +1,56 @@
+# Meletis Astronomer: "You may reveal an enchantment card from among them." Of Exploration, Forest and Memnite only
+# Exploration may be taken, and Bot1 takes none: nothing is revealed and all three go to the bottom. The next look
+# sees the three cards below them, with no enchantment (CR 608.2d).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Meletis Astronomer
+Brute Force x2
+Island x7
+Exploration
+Forest
+Memnite
+Plains
+Swamp
+Mountain
+Holy Strength
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Meletis Astronomer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Meletis Astronomer)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Forest)
+! Bot1.Choose(Memnite)
+Bot1.Choose()
+Bot1.Arrange(Exploration; Forest; Memnite)
+? Stack.Count = 1
+? Bot1.Hand.Count = 8
+? Bot1.Revealed = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Meletis Astronomer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Swamp; Plains)
+? Bot1.Hand.Count = 7
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Holy Strength; Island; Island; Island; Island; Island; Island; Island
+Bot1.Revealed = (absent)
