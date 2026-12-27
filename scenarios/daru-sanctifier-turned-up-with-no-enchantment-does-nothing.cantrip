@@ -1,0 +1,39 @@
+# Daru Sanctifier: turned up on turn 3 with no enchantment on the battlefield. Its trigger has no legal target, so it does nothing and
+# the Sanctifier is a face-up 1/4 (CR 603.3d).
+
+[Bot1 Deck]
+Black Lotus
+Daru Sanctifier
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daru Sanctifier.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Daru Sanctifier.Power = 1
+Bot1.Battlefield.Daru Sanctifier.Toughness = 4

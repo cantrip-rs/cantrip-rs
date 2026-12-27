@@ -1,0 +1,49 @@
+# Daru Sanctifier, turned face up for {1}{W} on turn 3, destroys one target enchantment. Bot2's Memnite and Forest are no
+# enchantments and are refused; Bot2's Fastbond is destroyed and Bot1's own Fastbond stays.
+
+[Bot1 Deck]
+Black Lotus
+Daru Sanctifier
+Forest
+Fastbond
+Mox Pearl
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Daru Sanctifier.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fastbond.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = 
+! Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot2.Battlefield.Fastbond)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Forest; Memnite
+Bot2.Graveyard = Fastbond
+Bot1.Battlefield.Fastbond.Tapped = false

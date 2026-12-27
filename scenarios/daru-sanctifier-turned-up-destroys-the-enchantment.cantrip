@@ -1,0 +1,47 @@
+# Daru Sanctifier (Morph {1}{W}, CR 702.37a): on turn 2 Bot2 casts Memnite and then Pacifism on its own Memnite (Black Lotus pays
+# the white). Bot1 turns its face-down Sanctifier up on turn 3 with two Plains; the only enchantment is Pacifism, so the trigger
+# destroys it.
+
+[Bot1 Deck]
+Black Lotus
+Daru Sanctifier
+Plains
+Plains
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Pacifism
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daru Sanctifier.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Pacifism = (absent)
+Bot1.Battlefield.Daru Sanctifier.Power = 1
+Bot1.Battlefield.Daru Sanctifier.Toughness = 4
