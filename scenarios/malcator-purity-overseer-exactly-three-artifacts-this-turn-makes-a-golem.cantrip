@@ -1,0 +1,65 @@
+# Malcator, Purity Overseer: cast on turn 3 with Mox Pearl, Jet and Sapphire, so its own enter trigger makes Golem #1 that turn. That Golem is
+# an artifact that entered this turn, so it is counted on turn 3 (one artifact, no end step trigger) but not on turn 5.
+# On turn 5 exactly three artifacts (Mox Ruby, Emerald, Opal) enter under Bot1's control: three is enough (CR 603.4), so the end step trigger
+# goes on the stack and Golem #2 is made. A threshold of four, or of more than three, makes no golem.
+
+[Bot1 Deck]
+Malcator, Purity Overseer
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Opal
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Malcator, Purity Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+[T3 Bot1.End]
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Opal.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Golem Token#2.Power = 3
+
+[Expect]
+Bot1.Battlefield.Phyrexian Golem Token#2.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token#3 = (absent)
+Bot1.Battlefield.Mox Opal.Types = Artifact

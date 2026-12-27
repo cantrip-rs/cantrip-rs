@@ -1,0 +1,42 @@
+# Malcator, Purity Overseer ({1}{W}{U}), paid exactly by Mox Pearl (W), Mox Sapphire (U) and Mox Jet (B), with the pool empty afterwards. Its enters
+# trigger makes a 3/3 colorless Phyrexian Golem artifact creature token, and Malcator itself is a 1/1 creature.
+
+[Bot1 Deck]
+Malcator, Purity Overseer
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Malcator, Purity Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = 
+? Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+? Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Malcator, Purity Overseer.Power = 1
+Bot1.Battlefield.Malcator, Purity Overseer.Toughness = 1
+Bot1.Battlefield.Malcator, Purity Overseer.Types = Creature
+Bot1.Battlefield.Phyrexian Golem Token.Power = 3
+Bot1.Battlefield.Phyrexian Golem Token.Toughness = 3
+Bot1.Mana = 
