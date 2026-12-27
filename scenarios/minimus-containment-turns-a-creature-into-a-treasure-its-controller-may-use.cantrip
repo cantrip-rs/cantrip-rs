@@ -1,0 +1,45 @@
+# Minimus Containment {2}{W} on Bot2's Caelorna, Coral Tyrant: it is a Treasure artifact and nothing else, no longer a
+# creature (CR 613.1d, 205.1a), still blue, legendary and named Caelorna. It can't attack. Its controller, Bot2, may tap
+# and sacrifice it for one mana of any color (CR 111.10a), and then the Aura goes to the graveyard. {2}{W} needs white
+# mana.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Minimus Containment
+Island x20
+
+[Bot2 Deck]
+Caelorna, Coral Tyrant
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Minimus Containment.Cast(Caelorna, Coral Tyrant; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Minimus Containment.Cast(Caelorna, Coral Tyrant)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Types = Artifact
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Subtypes = Treasure
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Supertypes = Legendary
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Colors = Blue
+? Bot2.Battlefield.Caelorna, Coral Tyrant.Toughness = (absent)
+? Bot1.Battlefield.Minimus Containment.AttachedTo = Caelorna, Coral Tyrant
+Bot2.Battlefield.Caelorna, Coral Tyrant.Activate(Color: Red)
+? Bot2.Mana = {R}
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Caelorna, Coral Tyrant
+Bot1.Graveyard = Minimus Containment; Black Lotus
