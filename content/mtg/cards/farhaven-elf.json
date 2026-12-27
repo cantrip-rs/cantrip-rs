@@ -1,0 +1,8 @@
+{
+  "name": "Farhaven Elf",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle."
+}
