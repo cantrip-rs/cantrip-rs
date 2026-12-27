@@ -1,0 +1,47 @@
+# Dynacharge's {R} is refused with only a Plains untapped (`!`, Mana: short, wrong colour): on Turn 3 the one Mountain is tapped
+# for Raging Goblin, so the Plains is the only source left. On Turn 5 a second Mountain pays {R} exactly and Raging Goblin
+# gets +2/+0 (3/1).
+
+[Bot1 Deck]
+Plains
+Mountain
+Mountain
+Raging Goblin
+Dynacharge
+Goblin Piker
+Plains
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Dynacharge.Cast(Raging Goblin; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dynacharge.Cast(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Raging Goblin.Power = 3
+Bot1.Battlefield.Raging Goblin.Toughness = 1

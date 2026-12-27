@@ -1,0 +1,57 @@
+# Dynacharge overloaded on Turn 7 (CR 702.96a): Troll Ascetic has hexproof, which stops it being targeted, but overload targets
+# nothing, so "each creature you control" still gives it +2/+0 (3/2 becomes 5/2). Raging Goblin becomes 3/1 too, and Llanowar
+# Elves, an opponent's creature, stays 1/1.
+
+[Bot1 Deck]
+Mountain
+Forest
+Forest
+Mountain
+Raging Goblin
+Troll Ascetic
+Dynacharge
+Plains x14
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Troll Ascetic.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dynacharge.Cast(Ability: Overload)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Troll Ascetic.Power = 5
+Bot1.Battlefield.Troll Ascetic.Toughness = 2
+Bot1.Battlefield.Raging Goblin.Power = 3
+Bot2.Battlefield.Llanowar Elves.Power = 1
