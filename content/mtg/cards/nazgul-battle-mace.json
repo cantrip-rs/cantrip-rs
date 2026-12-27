@@ -1,0 +1,6 @@
+{
+  "name": "Nazgûl Battle-Mace",
+  "manaCost": "{5}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has menace, deathtouch, annihilator 1, and \"Whenever an opponent sacrifices a nontoken permanent, put that card onto the battlefield under your control unless that player pays 3 life.\" (Whenever a creature with annihilator 1 attacks, defending player sacrifices a permanent of their choice.)\nEquip {3}"
+}

@@ -1,0 +1,85 @@
+# Nazgûl Battle-Mace gives the equipped Elvish Mystic menace (CR 702.111b): two Memnites may block it together. Annihilator 1 makes Bot2
+# sacrifice its Forest, and Bot2 pays 3 life to keep it (20 to 17). The double block deals 2 damage to the 1/1 Mystic, which dies; its
+# deathtouch kills one Memnite, and no damage reaches Bot2.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Elvish Mystic
+Nazgûl Battle-Mace
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nazgûl Battle-Mace.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Nazgûl Battle-Mace.Activate(Bot1.Battlefield.Elvish Mystic; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Elvish Mystic > Bot2)
+Bot2.Choose(Forest)
+Bot2.Accept
+Bot2.Block(Memnite#1 > Elvish Mystic; Memnite#2 > Elvish Mystic)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite; Forest
+Bot1.Battlefield.Elvish Mystic = (absent)

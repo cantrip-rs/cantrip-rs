@@ -1,0 +1,72 @@
+# While Nazgûl Battle-Mace is attached Memnite has menace and deathtouch; the Mace's other bearer-to-be, Grizzly Bears, has
+# nothing. Sol Ring's two mana don't pay equip {3}. Once Shatter destroys the Mace, Memnite attacks without a trigger and Ornithopter blocks it alone.
+
+[Variant]
+Bot1: hand 10; maximum 14
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Grizzly Bears
+Nazgûl Battle-Mace
+Sol Ring
+Mox Jet
+Shatter
+Mass Hysteria
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nazgûl Battle-Mace.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+! Bot1.Battlefield.Nazgûl Battle-Mace.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nazgûl Battle-Mace.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch; Menace
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Nazgûl Battle-Mace; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Mass Hysteria.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+Bot2.Block(Ornithopter > Memnite)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Ornithopter
+Bot1.Battlefield.Memnite.Power = 1

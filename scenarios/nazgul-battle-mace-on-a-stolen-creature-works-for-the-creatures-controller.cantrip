@@ -1,0 +1,71 @@
+# The quoted ability of Nazgûl Battle-Mace is the equipped creature's, so its controller is "you" (CR 113.8). Bot2 takes the
+# equipped Memnite with Control Magic and attacks Bot1 with it: annihilator 1 makes Bot1 sacrifice Sol Ring, Bot1 is asked for 3
+# life, declines, and the Ring comes under Bot2's control, although the Mace is Bot1's.
+
+[Variant]
+Bot1: hand 8; maximum 12
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Nazgûl Battle-Mace
+Sol Ring
+Mox Jet
+Mass Hysteria
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nazgûl Battle-Mace.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mass Hysteria.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Nazgûl Battle-Mace.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Deathtouch; Haste; Menace
+[T2 Bot2.Main1]
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Sol Ring)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield = Omniscience; Control Magic; Memnite; Sol Ring
+Bot1.Battlefield = Omniscience; Nazgûl Battle-Mace; Mox Jet; Mass Hysteria
+Bot1.Life = 19
