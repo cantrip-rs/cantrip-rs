@@ -1,0 +1,35 @@
+# Minimus Containment on Bot2's Sol Ring: it loses "{T}: Add {C}{C}" and every other ability (CR 613.1f) and has only
+# the Treasure's, so it is sacrificed for one mana. A land is no legal target.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Minimus Containment
+Plains
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Minimus Containment.Cast(Plains)
+Bot1.Hand.Minimus Containment.Cast(Sol Ring)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Sol Ring.Subtypes = Treasure
+Bot2.Battlefield.Sol Ring.Activate(Color: Blue)
+? Bot2.Mana = {U}
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Sol Ring
+Bot1.Graveyard = Minimus Containment; Black Lotus
