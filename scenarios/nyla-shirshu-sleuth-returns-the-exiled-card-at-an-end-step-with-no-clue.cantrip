@@ -1,0 +1,73 @@
+# Nyla, Shirshu Sleuth exiles Memnite (mana value 0): no life lost, no Clue. Bot2's own Clue, from Thraben Inspector, is not Bot1's: at Bot1's end step Memnite
+# returns to Bot1's hand. Thraben Inspector itself, exiled by Swords to Plowshares, is no target then. A second Nyla that exiles nothing, "up to one", costs no life and makes no Clue.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Black Lotus
+Nyla, Shirshu Sleuth
+Memnite
+Shock
+Gleemox
+Swords to Plowshares
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Gleemox; Thraben Inspector; Clue Token
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Thraben Inspector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nyla, Shirshu Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Exile = Thraben Inspector; Memnite
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Nyla, Shirshu Sleuth
+[T4 Bot2.Main1]
+? Exile = Thraben Inspector
+? Bot1.Hand = Memnite
+
+[Expect]
+Turn = 4
+Bot1.Life = 20

@@ -1,0 +1,60 @@
+# Nyla, Shirshu Sleuth, "up to one target creature card": Bot1 chooses none though Hill Giant is there. No life is lost, no Clue made, and nothing returns at the end
+# step: Memnite, exiled by Swords to Plowshares, wasn't exiled with Nyla.
+[Bot1 Deck]
+Gleemox
+Gleemox
+Black Lotus
+Nyla, Shirshu Sleuth
+Faithless Looting
+Hill Giant
+Swords to Plowshares
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hill Giant; Island)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nyla, Shirshu Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot1.Battlefield = Gleemox; Gleemox; Nyla, Shirshu Sleuth
+[T4 Bot2.Main1]
+? Bot1.Hand = Island
+? Bot1.Graveyard = Black Lotus; Swords to Plowshares; Faithless Looting; Island; Hill Giant
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Exile = Memnite
+Bot1.Graveyard = Black Lotus; Swords to Plowshares; Faithless Looting; Island; Hill Giant
+Bot1.Hand = Island
