@@ -1,0 +1,8 @@
+{
+  "name": "Piper of the Swarm",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Rats you control have menace.\n{1}{B}, {T}: Create a 1/1 black Rat creature token.\n{2}{B}{B}, {T}, Sacrifice three Rats: Gain control of target creature."
+}

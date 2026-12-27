@@ -1,0 +1,55 @@
+# Artificial Evolution (CR 612.2) turns "Rat" into "Goblin" in Piper's text: Raging Goblin has menace, Typhoid Rats no
+# longer has, and the token is a Goblin.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Piper of the Swarm
+Typhoid Rats
+Mox Sapphire
+Artificial Evolution
+Raging Goblin
+Swamp
+Mox Ruby
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Piper of the Swarm.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Typhoid Rats.Keywords = Deathtouch; Menace
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Piper of the Swarm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rat)
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Typhoid Rats.Keywords = Deathtouch
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Piper of the Swarm.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Keywords = Haste; Menace
+Bot1.Battlefield.Goblin Token.Keywords = Menace
+Bot1.Battlefield.Goblin Token.Subtypes = Goblin

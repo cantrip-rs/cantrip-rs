@@ -1,0 +1,85 @@
+# {1}{B}, {T} creates a 1/1 black Rat token. Rats Bot1 controls have menace, so Grizzly Bears alone can't block Bog
+# Rats; Piper has none, nor has Bot2's Typhoid Rats. Two Rats don't pay for the last ability; three do, and Bot1 keeps
+# Grizzly Bears.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Piper of the Swarm
+Bog Rats
+Black Lotus
+Typhoid Rats
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Mox Jet
+Typhoid Rats
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Piper of the Swarm.Cast
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Piper of the Swarm.Activate(Ability: Create)
+? Bot1.Mana = {B}
+? Bot1.Battlefield.Piper of the Swarm.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rat Token.Power = 1
+? Bot1.Battlefield.Rat Token.Toughness = 1
+? Bot1.Battlefield.Rat Token.Colors = Black
+? Bot1.Battlefield.Rat Token.Keywords = Menace
+Bot1.Hand.Bog Rats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Piper of the Swarm.Keywords = (absent)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Piper of the Swarm.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Gain control; Cost: short)
+Bot1.Attack(Bog Rats > Bot2)
+! Bot2.Block(Grizzly Bears > Bog Rats)
+[T5 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Piper of the Swarm.Activate(Bot2.Battlefield.Grizzly Bears; Ability: Gain control)
+Bot1.Choose(Rat Token; Bog Rats; Typhoid Rats)
+? Bot1.Mana =
+? Bot1.Graveyard = Typhoid Rats; Bog Rats; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Typhoid Rats.Keywords = Deathtouch
+Bot1.Battlefield.Piper of the Swarm.Power = 1
