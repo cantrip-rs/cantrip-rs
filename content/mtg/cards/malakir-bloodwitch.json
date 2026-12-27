@@ -1,0 +1,11 @@
+{
+  "name": "Malakir Bloodwitch",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire Shaman",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, protection from white\nWhen this creature enters, each opponent loses life equal to the number of Vampires you control. You gain life equal to the life lost this way.",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,105 @@
+# Three players. Malakir Bloodwitch ({3}{B}{B}) enters and each opponent loses as much life as Bot1 has Vampires: the
+# Bloodwitch, Barony Vampire and Firdoch Core, a noncreature permanent with every creature type - three, not the two Vampire
+# creatures, and not Bot2's Falkenrath Reaver. Bot1 gains the life lost this way, three from each opponent (CR 119.3).
+# The cast is refused with one black mana and five others in the pool. Later the Bloodwitch attacks Bot2: Memnite can't block
+# it (flying, CR 702.9b), Lantern Kami can't either (protection from white, CR 702.16f), and Ornithopter can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Barony Vampire
+Firdoch Core
+Malakir Bloodwitch
+Swamp
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Plains
+Falkenrath Reaver
+Lantern Kami
+Memnite
+Ornithopter
+Island x12
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Barony Vampire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Falkenrath Reaver.Cast
+Bot2.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Lantern Kami.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: {T}; Color: White)
+! Bot1.Hand.Malakir Bloodwitch.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Malakir Bloodwitch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 26
+? Bot2.Life = 17
+? Bot3.Life = 17
+[T10 Bot1.DeclareAttackers]
+Bot1.Attack(Malakir Bloodwitch > Bot2)
+! Bot2.Block(Memnite > Malakir Bloodwitch)
+! Bot2.Block(Lantern Kami > Malakir Bloodwitch)
+Bot2.Block(Ornithopter > Malakir Bloodwitch)
+[T10 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield.Malakir Bloodwitch.Colors = Black
+Bot1.Battlefield.Malakir Bloodwitch.Types = Creature
+Bot1.Battlefield.Malakir Bloodwitch.Subtypes = Shaman; Vampire
+Bot1.Battlefield.Malakir Bloodwitch.Power = 4
+Bot1.Battlefield.Malakir Bloodwitch.Toughness = 4
+Bot1.Battlefield.Malakir Bloodwitch.Keywords = Flying
+Bot2.Graveyard = Ornithopter; Black Lotus

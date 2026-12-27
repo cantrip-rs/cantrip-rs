@@ -1,0 +1,56 @@
+# Artificial Evolution replaces Vampire with Elf in the Bloodwitch spell's text, its type line included (CR 612.1, 612.2), and
+# the permanent it becomes keeps the change (CR 400.7a). Its enters ability counts Elves: the Bloodwitch itself and Llanowar
+# Elves, two, not Vampire Cutthroat, which is still a Vampire.
+
+[Bot1 Deck]
+Vampire Cutthroat
+Llanowar Elves
+Malakir Bloodwitch
+Artificial Evolution
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Cutthroat.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Malakir Bloodwitch.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Malakir Bloodwitch)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Malakir Bloodwitch.Subtypes = Elf; Shaman
+Bot1.Life = 22
+Bot2.Life = 18

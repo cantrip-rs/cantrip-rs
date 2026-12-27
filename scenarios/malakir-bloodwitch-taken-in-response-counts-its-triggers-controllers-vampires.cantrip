@@ -1,0 +1,71 @@
+# Bot2 takes the Bloodwitch with Ray of Command while its enters trigger waits. "You" is still the trigger's controller, Bot1
+# (CR 603.3a), and the Vampires are counted as it resolves (CR 608.2h): Vampire Cutthroat and Bloodletter of Aclazotz, two, the
+# Bloodwitch no longer among them. It is Bot1's turn, so the Bloodletter doubles the loss: Bot2 loses four and Bot1 gains the
+# four lost, not two (CR 119.3).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Ruby
+Vampire Cutthroat
+Bloodletter of Aclazotz
+Swamp
+Mox Emerald
+Malakir Bloodwitch
+Island x10
+
+[Bot2 Deck]
+Island
+Black Lotus
+Ray of Command
+Island x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Cutthroat.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloodletter of Aclazotz.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Malakir Bloodwitch.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ray of Command.Cast(Bot1.Battlefield.Malakir Bloodwitch)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Malakir Bloodwitch.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
