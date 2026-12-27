@@ -1,0 +1,50 @@
+# Increasing Savagery cast from hand on Turn 7 (Grizzly Bears 2/2 becomes 7/7), then in the graveyard its flashback {5}{G}{G} is
+# refused with six Forests on Turn 11. On Turn 13 seven Forests pay exactly seven, and the flashback puts ten counters on the Bears:
+# 17/17. The spell is then exiled.
+
+[Bot1 Deck]
+Grizzly Bears
+Increasing Savagery
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Increasing Savagery.Cast(Bot1.Battlefield.Grizzly Bears)
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Graveyard.Increasing Savagery.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Flashback; Mana: short)
+[T13 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Forest#5.Activate
+Bot1.Battlefield.Forest#6.Activate
+Bot1.Battlefield.Forest#7.Activate
+Bot1.Graveyard.Increasing Savagery.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Flashback)
+
+[Expect]
+Turn = 13
+Exile = Increasing Savagery
+Bot1.Battlefield.Grizzly Bears.Power = 17
+Bot1.Battlefield.Grizzly Bears.Toughness = 17
+Bot1.Graveyard.Count = 0
