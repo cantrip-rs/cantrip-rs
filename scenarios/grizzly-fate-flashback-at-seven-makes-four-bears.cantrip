@@ -1,0 +1,61 @@
+# Grizzly Fate's flashback {5}{G}{G} from Bot1's graveyard, resolving with seven cards in the graveyard besides the Fate itself: the
+# flashback cast leaves the graveyard (CR 702.34a), so the threshold reads the other cards there (CR 608.2c). Turn 1: Grizzly Fate is
+# cast from hand on two Lotus of green mana, the threshold is not met, and two Bears are made; three Lotus stay on the battlefield.
+# Turn 5: those three, the turn-3 Lotus and the turn-5 Lotus are all sacrificed, so seven non-Fate cards are in the graveyard and the
+# flashback makes four Bears. Bot1 battlefield: two Bears from turn 1 plus four from flashback.
+
+[Bot1 Deck]
+Grizzly Fate
+Black Lotus x5
+Forest
+Black Lotus x2
+Forest x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Fate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+? Bot1.Graveyard.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Graveyard.Count = 3
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 8
+Bot1.Graveyard.Grizzly Fate.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard.Count = 7
+Exile = Grizzly Fate

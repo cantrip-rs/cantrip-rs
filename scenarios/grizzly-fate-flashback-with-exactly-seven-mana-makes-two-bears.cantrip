@@ -1,0 +1,49 @@
+# Grizzly Fate's flashback costs {5}{G}{G} (seven mana, CR 702.34a, 601.2h). Turn 1: Fate is cast from hand on two Lotus of green mana
+# (two Bears; the threshold is not met). Turn 3: Bot1 plays its Forest and casts a sixth Lotus, then sacrifices two Lotus for GGGGGG and
+# taps the Forest for G: exactly seven mana. The flashback cast leaves the graveyard with four other cards, so the threshold is not met
+# and two more Bears are made. The mutant {6}{G}{G} (eight mana) would be refused, leaving Fate in the graveyard.
+
+[Bot1 Deck]
+Grizzly Fate
+Black Lotus x5
+Forest
+Black Lotus x2
+Forest x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Fate.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 5
+? Bot1.Graveyard.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Graveyard.Grizzly Fate.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard.Count = 4
+Exile = Grizzly Fate
