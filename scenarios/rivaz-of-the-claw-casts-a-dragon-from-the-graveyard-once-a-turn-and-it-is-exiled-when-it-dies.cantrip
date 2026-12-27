@@ -1,0 +1,108 @@
+# Rivaz of the Claw: once during each of its controller's turns a Dragon creature spell may be cast from their graveyard, it
+# gains "When this creature dies, exile it" and the mana ability pays for it (CR 106.6, 601.3, 603.2). In the upkeep of turn 3,
+# the once unused, Bot2 may not cast Dragon Turtle (flash) from Bot2's graveyard: "you" is Bot1 (CR 109.5). Then Rivaz taps for
+# {R}{R} of Dragon mana and Dragon Hatchling ({1}{R}) is cast with it from Bot1's graveyard; a cast that is given up first
+# does not use the once (CR 734.1). Reckless Barbarian, another Dragon in the graveyard, is then refused though Moxen could pay.
+# On turn 5 the Barbarian is cast; Bot2's Lightning Bolt kills
+# the Hatchling, which is exiled instead of staying in the graveyard. Before Mox Ruby, Rivaz itself can't be cast for want of
+# {R}; its types, menace and size are read in the dump.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rivaz of the Claw
+Black Lotus
+Faithless Looting
+Mox Pearl
+Dragon Hatchling
+Reckless Barbarian
+Mox Emerald
+Swamp x20
+
+[Bot2 Deck]
+Mountain
+Faithless Looting
+Lightning Bolt
+Dragon Turtle
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Rivaz of the Claw.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rivaz of the Claw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dragon Hatchling; Reckless Barbarian)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Choose(Dragon Turtle; Mountain)
+[T3 Bot1.Upkeep]
+Bot1.Pass
+! Bot2.Graveyard.Dragon Turtle.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Graveyard.Dragon Hatchling.Cast(Ability: Once during each of your turns)
+Bot1.Cancel
+? Stack.Count = 0
+Bot1.Battlefield.Rivaz of the Claw.Activate(Ability: Add two mana in any combination of colors)
+Bot1.Colors(Red; Red)
+? Bot1.Mana = {R}{R} (DragonCreatureSpells)
+Bot1.Graveyard.Dragon Hatchling.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Graveyard.Reckless Barbarian.Cast
+? Bot1.Mana = {B}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Reckless Barbarian.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragon Hatchling)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Dragon Hatchling
+Bot1.Battlefield.Rivaz of the Claw.Types = Creature
+Bot1.Battlefield.Rivaz of the Claw.Subtypes = Lizard; Warlock
+Bot1.Battlefield.Rivaz of the Claw.Supertypes = Legendary
+Bot1.Battlefield.Rivaz of the Claw.Keywords = Menace
+Bot1.Battlefield.Rivaz of the Claw.Power = 3
+Bot1.Battlefield.Rivaz of the Claw.Toughness = 3
+Bot1.Graveyard = Faithless Looting; Black Lotus
+Bot2.Graveyard = Lightning Bolt; Faithless Looting; Mountain; Dragon Turtle

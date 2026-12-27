@@ -1,0 +1,64 @@
+# Rivaz of the Claw: the mana pays an alternative cost of a Dragon creature spell (ruling; CR 106.6, 118.9), and the
+# permission lets that alternative be paid for a spell cast from the graveyard (CR 601.3). On turn 3, after Mox Emerald was
+# cast (another spell this turn), Tyrant of Valakut is cast for its surge cost {3}{R}{R} with Rivaz's {R}{R} and three Moxen,
+# which is all the mana there is: its surge trigger deals 3 damage to Bot2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rivaz of the Claw
+Black Lotus
+Faithless Looting
+Mox Emerald
+Tyrant of Valakut
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rivaz of the Claw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Tyrant of Valakut; Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Rivaz of the Claw.Activate(Ability: Add two mana in any combination of colors)
+Bot1.Colors(Red; Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Tyrant of Valakut.Cast(Ability: Surge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Tyrant of Valakut.Power = 5

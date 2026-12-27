@@ -1,0 +1,11 @@
+{
+  "name": "Rivaz of the Claw",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Lizard Warlock",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Menace\n{T}: Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells.\nOnce during each of your turns, you may cast a Dragon creature spell from your graveyard.\nWhenever you cast a Dragon creature spell from your graveyard, it gains \"When this creature dies, exile it.\"",
+  "keywords": [
+    "Menace"
+  ]
+}

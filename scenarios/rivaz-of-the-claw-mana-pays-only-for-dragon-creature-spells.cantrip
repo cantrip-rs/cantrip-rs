@@ -1,0 +1,72 @@
+# Rivaz of the Claw: "Add two mana in any combination of colors. Spend this mana only to cast Dragon creature spells" (CR
+# 106.1b, 106.6, 205.3). On turn 5 Jet, Ruby and Sapphire are tapped in the upkeep, so their mana is gone, and Rivaz taps for {G}{B}.
+# With Mox Emerald's {G} each of Grizzly Bears ({1}{G}, no Dragon), Nameless Inversion ({1}{B}, a changeling Kindred instant:
+# a Dragon but no creature) and Claim Territory ({2}{G}, the sorcery omen half of the Dragon Bloomvine Regent) is short, as
+# the mana from Rivaz can't pay for it. Dragon Engine ({3}, an artifact Dragon creature) is paid with exactly the {G}{B}
+# and the {G}: two mana came from Rivaz. On turn 7, the Moxen's mana gone again, two mana from Rivaz
+# can't pay for Dragon Engine's {2} ability: a Dragon's ability is no spell. Before Mox Jet, Rivaz itself can't be cast for want of {B}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rivaz of the Claw
+Mox Emerald
+Nameless Inversion
+Bloomvine Regent
+Grizzly Bears
+Dragon Engine
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Rivaz of the Claw.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rivaz of the Claw.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Rivaz of the Claw.Activate(Ability: Add two mana in any combination of colors)
+Bot1.Colors(Green; Black)
+? Bot1.Mana = {B} (DragonCreatureSpells) {G} (DragonCreatureSpells)
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+! Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Rivaz of the Claw; Mana: short)
+! Bot1.Hand.Bloomvine Regent.Cast(Ability: Claim Territory; Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Engine.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Rivaz of the Claw.Activate(Ability: Add two mana in any combination of colors)
+Bot1.Colors(Green; Black)
+! Bot1.Battlefield.Dragon Engine.Activate(Mana: short)
+? Bot1.Mana = {B} (DragonCreatureSpells) {G} (DragonCreatureSpells)
+
+[Expect]
+Bot1.Battlefield.Dragon Engine.Power = 1

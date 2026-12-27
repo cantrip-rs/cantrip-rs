@@ -1,0 +1,68 @@
+# Rivaz of the Claw: "Dragon" is a word of its text in all three abilities (CR 612.2). On turn 3 Artificial Evolution changes
+# it to "Elf": Rivaz's mana now pays an Elf creature spell, Llanowar Elves in the graveyard may be cast and gains the ability,
+# and Dragon Hatchling in the graveyard is refused. Bot1's Lightning Bolt then kills the Elves, which are exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rivaz of the Claw
+Black Lotus
+Faithless Looting
+Artificial Evolution
+Llanowar Elves
+Dragon Hatchling
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rivaz of the Claw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Llanowar Elves; Dragon Hatchling)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Rivaz of the Claw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Rivaz of the Claw.Activate(Ability: Add two mana in any combination of colors)
+Bot1.Colors(Green; Green)
+? Bot1.Mana = {G}{G} (ElfCreatureSpells)
+! Bot1.Graveyard.Dragon Hatchling.Cast
+Bot1.Graveyard.Llanowar Elves.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Llanowar Elves

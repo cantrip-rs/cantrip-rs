@@ -1,0 +1,80 @@
+# Rivaz of the Claw: the permission is "during each of your turns", changes no timing (ruling; CR 601.3) and is for a Dragon
+# creature spell, judged as the card would be cast (CR 601.3e). On turn 3 Faithless Looting and Buried Alive fill Bot1's
+# graveyard. In Bot1's turn 5 upkeep Reckless Barbarian (no flash) is refused. In the main phase Grizzly Bears (no Dragon),
+# Nameless Inversion (a changeling Kindred instant, no creature) and Claim Territory (the sorcery omen half of the Dragon
+# Bloomvine Regent) are refused with the mana to pay for each. On Bot2's turn 6 Dragon Turtle (flash) is refused, though Black
+# Lotus and Mox Sapphire could pay; in Bot1's turn 7 upkeep it is cast, at instant speed, as its flash allows.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rivaz of the Claw
+Black Lotus
+Faithless Looting
+Mox Emerald
+Buried Alive
+Dragon Turtle
+Nameless Inversion
+Reckless Barbarian
+Bloomvine Regent
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rivaz of the Claw.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dragon Turtle; Nameless Inversion)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Reckless Barbarian; Bloomvine Regent; Grizzly Bears)
+[T5 Bot1.Upkeep]
+! Bot1.Graveyard.Reckless Barbarian.Cast
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Grizzly Bears.Cast
+! Bot1.Graveyard.Nameless Inversion.Cast
+! Bot1.Graveyard.Bloomvine Regent.Cast(Ability: Claim Territory)
+[T6 Bot2.Main1]
+Bot2.Pass
+! Bot1.Graveyard.Dragon Turtle.Cast
+[T7 Bot1.Upkeep]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Dragon Turtle.Cast(Ability: Once during each of your turns)
+? Turn = 7
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Dragon Turtle.Power = 3

@@ -1,0 +1,101 @@
+# Rivaz of the Claw: the ability a spell gains stays with the permanent after it stops being a Dragon and a creature (ruling;
+# CR 400.7a, 700.4), and a Rivaz that left and came back is a new object whose permission nobody has used (CR 400.7). On turn
+# 3 Dragon Hatchling is cast from the graveyard; on turn 5 Swift Reconfiguration makes it a Vehicle that is no creature. On
+# turn 7 Reckless Barbarian is cast with Rivaz's mana, Dragon Engine is then refused, Cloudshift returns Rivaz, and the Engine
+# is cast by the new Rivaz. On turn 9 Disenchant puts the Hatchling into the graveyard and it is exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rivaz of the Claw
+Black Lotus
+Faithless Looting
+Faithless Looting
+Dragon Hatchling
+Reckless Barbarian
+Dragon Engine
+Swamp
+Mox Pearl
+Swift Reconfiguration
+Cloudshift
+Disenchant
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rivaz of the Claw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dragon Hatchling; Reckless Barbarian)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dragon Engine; Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Rivaz of the Claw.Activate(Ability: Add two mana in any combination of colors)
+Bot1.Colors(Red; Red)
+Bot1.Graveyard.Dragon Hatchling.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swift Reconfiguration.Cast(Bot1.Battlefield.Dragon Hatchling)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Rivaz of the Claw.Activate(Ability: Add two mana in any combination of colors)
+Bot1.Colors(Red; Red)
+Bot1.Graveyard.Reckless Barbarian.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Graveyard.Dragon Engine.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Rivaz of the Claw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Dragon Engine.Cast(Ability: Once during each of your turns)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Dragon Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Dragon Hatchling
+Bot1.Battlefield.Dragon Engine.Power = 1

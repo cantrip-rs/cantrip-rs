@@ -1,0 +1,99 @@
+# Rivaz of the Claw: the last ability triggers for a Dragon creature spell cast from the graveyard by any permission and any
+# mana (rulings; CR 603.2), not for one cast from the hand or for another creature. On turn 5 Lurrus of the Dream-Den is cast.
+# On turn 7 Reckless Barbarian is cast by Lurrus with Jet and Ruby (a cast given up first leaves the card, CR 734.1), and it
+# triggers; Rivaz's once is not used, so Dragon Engine is cast by Rivaz with its own mana. The Barbarian is sacrificed and
+# exiled. On turn 9 Dragon Hatchling from the hand and Ornithopter by Lurrus trigger nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Rivaz of the Claw
+Black Lotus
+Faithless Looting
+Faithless Looting
+Reckless Barbarian
+Ornithopter
+Dragon Engine
+Swamp
+Mox Pearl
+Lurrus of the Dream-Den
+Dragon Hatchling
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rivaz of the Claw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Reckless Barbarian; Ornithopter)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Dragon Engine; Swamp)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lurrus of the Dream-Den.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Graveyard.Reckless Barbarian.Cast(Ability: you may cast a permanent spell)
+Bot1.Cancel
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Reckless Barbarian.Cast(Ability: you may cast a permanent spell)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Rivaz of the Claw.Activate(Ability: Add two mana in any combination of colors)
+Bot1.Colors(Black; Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Dragon Engine.Cast(Ability: you may cast a Dragon creature spell)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Reckless Barbarian.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Exile = Reckless Barbarian
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Graveyard.Ornithopter.Cast(Ability: you may cast a permanent spell)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+
+[Expect]
+Exile = Reckless Barbarian
