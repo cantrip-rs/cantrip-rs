@@ -1,0 +1,43 @@
+# Liliana's Shade: "When this creature enters, you may search your library for a Swamp card, reveal it, put it into your hand,
+# then shuffle." Bot1 accepts. Island is refused: it is no Swamp. Badlands is a Swamp card (Swamp Mountain): the card does not
+# say basic, so it is found. It is revealed and put into the hand, and the library is shuffled.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Liliana's Shade
+Island
+Island
+Island
+Badlands
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Liliana's Shade.Cast
+? Bot1.Mana =
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Badlands)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Badlands
+Bot1.Battlefield = Swamp; Mox Jet; Mox Sapphire; Mox Ruby; Liliana's Shade
+Bot1.Revealed = Badlands
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot1.Searches = 1
