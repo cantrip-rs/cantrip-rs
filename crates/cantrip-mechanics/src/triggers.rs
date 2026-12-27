@@ -993,6 +993,15 @@ pub fn this_attacks(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fi
     }
 }
 
+/// "Pack tactics \u{2014} Whenever this creature attacks, if you attacked with creatures with total power 6 or greater this
+/// combat" (CR 508.1, 603.4, 207.2c): the power each attacker has as it is declared, read once, as it attacks. What a player
+/// attacked with doesn't change, so the "if" is asked here and not again as the ability resolves. Intrepid Outlander and Battle
+/// Cry Goblin print it.
+pub fn this_attacks_having_attacked_with_total_power_six(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let total: i32 = q.state().attackers.iter().map(|a| q.chars(a.id).power.map_or(0, i32::from)).sum();
+    if total >= 6 { this_attacks(q, me.source, event) } else { None }
+}
+
 /// "Whenever a creature you control with flying attacks" (CR 508.1m, 603.2): each creature declared as an attacker that the
 /// source's controller controls and that has flying as the attack is declared, about that creature. With `once_per_batch` it is
 /// "whenever one or more creatures you control with flying attack" (CR 603.2c). Shadow Puppeteers prints the first, Teo, Spirited
