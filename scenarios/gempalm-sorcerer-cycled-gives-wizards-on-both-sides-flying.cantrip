@@ -1,0 +1,52 @@
+# Gempalm Sorcerer's cycling {2}{U} (CR 702.29a) and its trigger (CR 611.2c): Snapcaster Mage (Human Wizard) on each side gains flying
+# until end of turn; Snapcaster Mage's power stays 2, since the trigger only grants flying. Bot1 pays with three Islands on turn 5.
+
+[Bot1 Deck]
+Island
+Snapcaster Mage
+Gempalm Sorcerer
+Island
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island
+Snapcaster Mage
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Snapcaster Mage.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Snapcaster Mage.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Gempalm Sorcerer.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Gempalm Sorcerer
+Bot1.Battlefield.Snapcaster Mage.Keywords = Flash; Flying
+Bot1.Battlefield.Snapcaster Mage.Power = 2
+Bot2.Battlefield.Snapcaster Mage.Keywords = Flash; Flying
+Bot2.Battlefield.Snapcaster Mage.Power = 2
+Bot1.Battlefield.Snapcaster Mage.Toughness = 1
+Bot2.Battlefield.Snapcaster Mage.Toughness = 1

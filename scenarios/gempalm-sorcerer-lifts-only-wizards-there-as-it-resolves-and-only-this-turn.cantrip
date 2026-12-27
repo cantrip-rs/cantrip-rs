@@ -1,0 +1,45 @@
+# Gempalm Sorcerer's trigger is for the Wizard creatures on the battlefield as it resolves (CR 611.2c): the first Snapcaster Mage
+# gains flying; Memnite, no Wizard, and the Mage cast afterwards do not. On turn 4 the first Mage no longer flies.
+
+[Bot1 Deck]
+Island
+Snapcaster Mage
+Snapcaster Mage
+Black Lotus
+Mox Sapphire
+Memnite
+Gempalm Sorcerer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Snapcaster Mage.Cast
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gempalm Sorcerer.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Snapcaster Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Snapcaster Mage#1.Keywords = Flash; Flying
+? Bot1.Battlefield.Snapcaster Mage#2.Keywords = Flash
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Snapcaster Mage#1.Keywords = Flash
