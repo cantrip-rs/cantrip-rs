@@ -607,6 +607,10 @@ const INERT: &[(&str, &str)] = &[
         "Tangleweave Armor",
         "its effect reads the mana values of its controller's commanders, and no synthetic object is a commander; its scenarios show the greatest among them in any zone, none of an opponent's, not a phased-out one, and +0/+0 with none",
     ),
+    (
+        "Rolling Hamsphere",
+        "its effect counts the Hamsters its controller controls, and the synthetic boards hold none; its scenario shows +1/+1 for each of six Hamsters",
+    ),
 ];
 
 /// The contract of every static ability's effect (`StaticApply`), across the whole card table: applied to synthetic objects

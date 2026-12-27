@@ -1,0 +1,47 @@
+# Under Doubling Season the attack makes six Hamsters, and X is counted after they are made (CR 608.2c, 608.2h): the
+# Hamsphere deals 6 damage to Bot2 and is 4/4 plus 6, a 10/10 that deals 10 combat damage.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Memnite x3
+Rolling Hamsphere
+Black Lotus x2
+Doubling Season
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rolling Hamsphere.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+Bot1.Battlefield.Rolling Hamsphere.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Rolling Hamsphere > Bot2)
+Bot1.Target(Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 4
+Bot1.Battlefield.Rolling Hamsphere.Power = 10
+Bot1.Battlefield.Rolling Hamsphere.Toughness = 10
