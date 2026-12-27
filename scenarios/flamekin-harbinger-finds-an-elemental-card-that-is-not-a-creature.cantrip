@@ -1,0 +1,33 @@
+# Flamekin Harbinger looks for "an Elemental card", not a creature card: Nameless Inversion, a Kindred Instant with changeling (CR
+# 702.73a), is one too (CR 205.3m, 109.2a), and is put on top.
+
+[Bot1 Deck]
+Mountain
+Flamekin Harbinger
+Island x5
+Island
+Island
+Nameless Inversion
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Flamekin Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Nameless Inversion)
+
+[Expect]
+Stack.Count = 0
+Bot1.Revealed = Nameless Inversion
+Bot1.Library.Top = Nameless Inversion
+Bot1.Library.Count = 13
+Bot1.Shuffles = 1
