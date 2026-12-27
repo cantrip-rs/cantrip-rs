@@ -1,0 +1,31 @@
+# Hornswoggle ({2}{U}, instant): "Counter target creature spell. You create a Treasure token." The Treasure is checked on turn 2, before Bot1's
+# untap step on turn 3 could untap it. A Treasure created tapped would still be tapped at that point (CR 111.10a). Bot2 casts Memnite,
+# and Bot1 counters it with Hornswoggle paid for by Black Lotus's blue.
+
+[Bot1 Deck]
+Black Lotus
+Hornswoggle
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Hornswoggle.Cast(Stack.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Hornswoggle; Black Lotus
+Bot1.Battlefield.Treasure Token.Tapped = false
