@@ -1,0 +1,8 @@
+{
+  "name": "Foreboding Steamboat",
+  "manaCost": "{3}{B}{B}",
+  "type": "Artifact — Vehicle",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "When this Vehicle enters, each player chooses two nontoken, non-Vehicle creatures they control. Exile them until this Vehicle leaves the battlefield.\nWhenever this Vehicle attacks, put a card exiled with it into its owner's graveyard. If you do, investigate.\nCrew 2"
+}
