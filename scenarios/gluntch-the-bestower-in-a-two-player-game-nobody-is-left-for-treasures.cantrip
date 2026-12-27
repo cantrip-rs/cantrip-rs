@@ -1,0 +1,34 @@
+# Gluntch, the Bestower in a two-player game: Bot1 chooses Bot2 first, who controls no creature and puts no counters
+# anywhere (the ruling allows that choice), then only Bot1 is left to draw a card, and there is no third player to
+# create Treasures.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Gluntch, the Bestower
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gluntch, the Bestower.Cast
+Bot1.ChoosePlayer(Bot2)
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Gluntch, the Bestower.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Treasure Token = (absent)
