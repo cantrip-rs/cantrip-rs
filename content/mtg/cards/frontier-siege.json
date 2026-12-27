@@ -1,0 +1,6 @@
+{
+  "name": "Frontier Siege",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose Khans or Dragons.\n• Khans — At the beginning of each of your main phases, add {G}{G}.\n• Dragons — Whenever a creature you control with flying enters, you may have it fight target creature you don't control."
+}

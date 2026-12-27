@@ -1,0 +1,58 @@
+# Frontier Siege's ruling (2014-11-24): a permanent that enters as a copy of a Siege makes its own choice. The Siege chooses
+# Khans; Copy Enchantment copies it and chooses Dragons. In turn 3's first main phase there is one Khans trigger and {G}{G}, and
+# the Wind Drake then entering triggers the copy's Dragons ability once.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Frontier Siege
+Copy Enchantment
+Wind Drake
+Island x12
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Swamp x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Frontier Siege.Cast
+Bot1.Name(Khans)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Copy Enchantment.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Name(Dragons)
+? Bot1.Battlefield.Frontier Siege#1.ChosenOption = Khans
+? Bot1.Battlefield.Frontier Siege#2.ChosenOption = Dragons
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wind Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Wind Drake.Damage = 1

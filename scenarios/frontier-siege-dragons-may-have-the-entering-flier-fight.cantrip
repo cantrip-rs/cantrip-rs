@@ -1,0 +1,99 @@
+# Frontier Siege, Dragons: "Whenever a creature you control with flying enters, you may have it fight target creature you don't
+# control." The Wind Drake (a flier that is no Dragon: the anchor word has nothing to do with the creature type, ruling) enters;
+# Bot1's own Memnite is no target, the fight is chosen as the ability resolves (ruling) and Drake and Bears kill each other
+# (CR 701.14a). A Suntail Hawk enters and Bot1 declines: nothing is dealt. A Memnite (no flying) and Bot2's Hawk trigger nothing,
+# and no main phase gives {G}{G} (Khans is not this Siege's ability).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Frontier Siege
+Memnite
+Wind Drake
+Suntail Hawk
+Island x2
+Island x10
+
+[Bot2 Deck]
+Grizzly Bears
+Hill Giant
+Memnite
+Forest x2
+Mountain x2
+Suntail Hawk
+Plains x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Frontier Siege.Cast
+Bot1.Name(Dragons)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Hill Giant.Cast
+[T9 Bot1.Main1]
+? Bot1.Mana =
+? Stack.Count = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wind Drake.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Wind Drake)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Graveyard = Wind Drake; Black Lotus
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot2.Battlefield.Hill Giant.Damage = 0
+[T12 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 12
+Stack.Count = 0
+Bot1.Battlefield.Suntail Hawk.Damage = 0
+Bot2.Battlefield.Hill Giant.Damage = 0
+Bot1.Battlefield.Frontier Siege.ChosenOption = Dragons
