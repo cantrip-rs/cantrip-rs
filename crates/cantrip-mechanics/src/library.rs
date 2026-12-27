@@ -1529,7 +1529,11 @@ fn look_at_top_put_up_to_back(g: &mut dyn Game, item: &StackItem, count: usize, 
     Ok(())
 }
 
-fn top_take_one_rest_to_graveyard(
+/// "Reveal the top `count` cards of your library. Put a [wanted] card from among them into your hand and the rest into your
+/// graveyard" (CR 701.20a, 404.3), or, not `reveal`, the same of cards looked at: between `min` and `max` of the cards that pass
+/// `wanted` are taken, fewer when fewer pass (CR 609.3). The wrappers above fix the shapes several cards print; Tracker's
+/// Instincts reveals four and must take a creature card if there is one.
+pub fn top_take_one_rest_to_graveyard(
     g: &mut dyn Game,
     player: PlayerId,
     source: ObjectId,
