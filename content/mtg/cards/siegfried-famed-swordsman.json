@@ -1,0 +1,11 @@
+{
+  "name": "Siegfried, Famed Swordsman",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Human Warrior Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace\nWhen Siegfried enters, mill three cards. Then put X +1/+1 counters on Siegfried, where X is twice the number of creature cards in your graveyard.",
+  "keywords": [
+    "Menace"
+  ]
+}

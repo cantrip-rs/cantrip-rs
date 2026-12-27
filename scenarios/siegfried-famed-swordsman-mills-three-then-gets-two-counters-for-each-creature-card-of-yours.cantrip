@@ -1,0 +1,47 @@
+# Siegfried: it mills three first, so the two milled creature cards count: X = 2 x 2 = 4 counters. Bot2's discarded creature card is
+# not counted.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Siegfried, Famed Swordsman
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Siegfried, Famed Swordsman.Cast
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Siegfried, Famed Swordsman.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Siegfried, Famed Swordsman.Power = 6
+Bot1.Battlefield.Siegfried, Famed Swordsman.Keywords = Menace
+Bot1.Graveyard = Hill Giant; Island; Grizzly Bears; Black Lotus
+Bot2.Graveyard = Grizzly Bears
