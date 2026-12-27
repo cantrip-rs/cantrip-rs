@@ -1,0 +1,44 @@
+# Enormous Energy Blade {2}{B}, Equip {2}: on turn 1 Swamp, Mox Ruby and Mox Pearl pay the exact {2}{B} for the Blade, and Mox
+# Jet is left untapped. The equip to Memnite is one mana short of {2} (Mox Jet is the only source). It is refused: Memnite stays
+# 1/1, untapped, and the Blade is unattached. A {1} equip would be payable here, so the refusal also pins the cost at {2}.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Pearl
+Memnite
+Enormous Energy Blade
+Swamp
+Swamp x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Enormous Energy Blade.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Enormous Energy Blade.Activate(Ability: Equip; Memnite; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Enormous Energy Blade.AttachedTo = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Tapped = false
