@@ -1,0 +1,26 @@
+# Prosperous Partnership ({1}{R}{W}): "When this enchantment enters, create two 1/1 green and white Citizen creature tokens." Turn 1 Bot1
+# plays a Plains, casts a Black Lotus and sacrifices it for red, and taps Plains for white; that pays {1}{R}{W}, and two Citizens appear.
+
+[Bot1 Deck]
+Black Lotus
+Prosperous Partnership
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Prosperous Partnership.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Plains; Prosperous Partnership; Citizen Token; Citizen Token
+Bot1.Battlefield.Citizen Token#1.Power = 1
+Bot1.Battlefield.Citizen Token#2.Power = 1

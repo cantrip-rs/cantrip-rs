@@ -1,0 +1,6 @@
+{
+  "name": "Prosperous Partnership",
+  "manaCost": "{1}{R}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create two 1/1 green and white Citizen creature tokens.\nTap three untapped creatures you control: Create a Treasure token."
+}

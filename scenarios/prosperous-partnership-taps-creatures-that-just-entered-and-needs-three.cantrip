@@ -1,0 +1,40 @@
+# Prosperous Partnership: "Tap three untapped creatures you control: Create a Treasure token." With only its two Citizens the ability is refused.
+# Memnite is the third. The cost has no {T}, so creatures that came under Bot1's control this turn can be tapped for it (CR 302.6). With all
+# three tapped it can't be activated again.
+
+[Bot1 Deck]
+Black Lotus
+Prosperous Partnership
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Prosperous Partnership.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citizen Token#2.Tapped = false
+! Bot1.Battlefield.Prosperous Partnership.Activate(Cost: short)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prosperous Partnership.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Prosperous Partnership.Activate(Cost: short)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Citizen Token#2.Tapped = true
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
