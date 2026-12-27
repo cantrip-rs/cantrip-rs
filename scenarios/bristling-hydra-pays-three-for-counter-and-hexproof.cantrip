@@ -1,0 +1,61 @@
+# Bristling Hydra: "Pay {E}{E}{E}: Put a +1/+1 counter on this creature. It gains hexproof until end of turn." (CR 122.1a, 702.11b). One
+# activation on turn 9 spends all three counters: the Hydra is 5/4 and Bot2 cannot target it with Shock. On turn 10 hexproof has ended
+# and Bot2 can; the counter stays, so on turn 11 the Hydra is still 5/4.
+
+[Bot1 Deck]
+Bristling Hydra
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bristling Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T9 Bot1.Main1]
+Bot1.Battlefield.Bristling Hydra.Activate(Ability: #2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+? Bot1.Battlefield.Bristling Hydra.Power = 5
+? Bot1.Battlefield.Bristling Hydra.Toughness = 4
+? Bot1.Battlefield.Bristling Hydra.Keywords = Hexproof
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Bristling Hydra)
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Bristling Hydra)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Bristling Hydra.Damage = 2
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Bristling Hydra.Keywords = (absent)
+? Bot1.Battlefield.Bristling Hydra.Power = 5
+? Bot1.Battlefield.Bristling Hydra.Toughness = 4
+
+[Expect]
+Turn = 11
+Bot1.Energy = 0
+Bot1.Battlefield.Bristling Hydra.Power = 5
+Bot1.Battlefield.Bristling Hydra.Toughness = 4

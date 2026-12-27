@@ -1,0 +1,53 @@
+# Bristling Hydra: "Pay {E}{E}{E}" (CR 602.2, 118.3). One activation spends the three counters of the enters trigger. Galvanic Discharge
+# then gives three and Bot1 pays one: with two counters, one short, a second activation is refused and the Hydra keeps its one +1/+1 counter.
+
+[Bot1 Deck]
+Bristling Hydra
+Mox Ruby
+Galvanic Discharge
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bristling Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+[T9 Bot1.Main1]
+Bot1.Battlefield.Bristling Hydra.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(1)
+? Bot1.Energy = 2
+! Bot1.Battlefield.Bristling Hydra.Activate(Ability: #2; Cost: short)
+? Bot1.Energy = 2
+? Bot1.Battlefield.Bristling Hydra.Power = 5
+? Bot1.Battlefield.Bristling Hydra.Toughness = 4
+
+[Expect]
+Turn = 9
+Bot1.Energy = 2
+Bot1.Battlefield.Bristling Hydra.Power = 5

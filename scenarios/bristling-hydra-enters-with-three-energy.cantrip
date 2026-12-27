@@ -1,0 +1,37 @@
+# Bristling Hydra: "When this creature enters, you get {E}{E}{E} (three energy counters)." (CR 603.6a, 107.14). Cast on turn 7 for {2}{G}{G}
+# with four Forests; the trigger leaves three energy counters, and the Hydra is its printed 4/3 with no counter yet.
+
+[Bot1 Deck]
+Bristling Hydra
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bristling Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+? Bot1.Battlefield.Bristling Hydra.Power = 4
+? Bot1.Battlefield.Bristling Hydra.Toughness = 3
+
+[Expect]
+Turn = 7
+Bot1.Energy = 3
+Bot1.Battlefield.Bristling Hydra.Power = 4
