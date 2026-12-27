@@ -1,0 +1,6 @@
+{
+  "name": "Elven Bow",
+  "manaCost": "{G}",
+  "type": "Artifact — Equipment",
+  "oracleText": "When this Equipment enters, you may pay {2}. If you do, create a 1/1 green Elf Warrior creature token, then attach this Equipment to it.\nEquipped creature gets +1/+2 and has reach.\nEquip {3}"
+}
