@@ -1,0 +1,42 @@
+# Drannith Stinger: "Whenever you cycle another card, this creature deals 1 damage to each opponent" (CR 702.29d). Turn 3 the Stinger is
+# cast with two Mountains. On turn 5 Bot1 cycles Djeru's Resolve for {2} (Mountain and Plains); the trigger deals 1: Bot2 goes to 19.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Plains
+Drannith Stinger
+Djeru's Resolve
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Drannith Stinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Djeru's Resolve.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Djeru's Resolve
+Bot1.Battlefield.Drannith Stinger.Power = 2
