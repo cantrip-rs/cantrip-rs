@@ -1,0 +1,8 @@
+{
+  "name": "Cleaver Skaab",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Zombie Horror",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "{3}, {T}, Sacrifice another Zombie: Create two tokens that are copies of the sacrificed creature."
+}
