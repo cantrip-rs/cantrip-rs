@@ -1,0 +1,81 @@
+# Wake the Dragon {4}{B}{R} makes a 6/6 black and red Dragon with flying and menace. It deals combat damage to Bot2, and Bot1
+# gains control of target artifact that player controls: Bot1's own Gleemox is refused, Bot2's Darksteel Ingot is taken for
+# good. The flashback {6}{B}{R} takes eight mana (seven is not enough), makes another Dragon, and the spell is exiled (CR
+# 702.34a).
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Wake the Dragon
+Gleemox
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Darksteel Ingot
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Wake the Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Token.Power = 6
+? Bot1.Battlefield.Dragon Token.Toughness = 6
+? Bot1.Battlefield.Dragon Token.Colors = Black; Red
+? Bot1.Battlefield.Dragon Token.Keywords = Flying; Menace
+? Bot1.Battlefield.Dragon Token.Subtypes = Dragon
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Darksteel Ingot.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Dragon Token > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot1.Battlefield.Gleemox)
+Bot1.Target(Bot2.Battlefield.Darksteel Ingot)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Battlefield.Darksteel Ingot.Tapped = false
+[T3 Bot1.Main2]
+! Bot1.Graveyard.Wake the Dragon.Cast(Ability: Flashback; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Graveyard.Wake the Dragon.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Exile = Wake the Dragon
+Bot1.Battlefield.Dragon Token#2.Power = 6
+Bot1.Battlefield.Darksteel Ingot.Tapped = false
+Bot2.Battlefield.Count = 3
