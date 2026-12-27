@@ -1,0 +1,41 @@
+# Fledgling Mawcor (Morph {U}{U}, CR 702.37a): Black Lotus pays {3} face down on turn 1. Bot2's Memnite (1/1) comes down on turn 2.
+# On turn 3 a second Black Lotus pays {U}{U} to turn it up; its {T} ability then deals 1 damage to the Memnite and kills it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Fledgling Mawcor
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fledgling Mawcor.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = {U}
+Bot1.Battlefield.Fledgling Mawcor.Activate(Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Fledgling Mawcor.Power = 2
+Bot1.Battlefield.Fledgling Mawcor.Tapped = true
