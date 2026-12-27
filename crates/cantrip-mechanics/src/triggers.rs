@@ -1917,6 +1917,19 @@ pub fn an_opponent_makes_you_discard_this(q: &dyn Query, source: ObjectId, event
 /// `an_opponent_makes_you_discard_this` as a trigger condition.
 pub const AN_OPPONENT_MAKES_YOU_DISCARD_THIS: Trigger = when(EventMask::DISCARDED, an_opponent_makes_you_discard_this);
 
+/// "When you discard this card" (CR 701.9a, 603.2, 113.6k): this card is discarded, whoever or whatever made its owner
+/// discard it. The event names the card in the zone it ended in, so the ability must function there: `functions_in(WHERE_A_DISCARD_ENDS)`.
+/// Bartered Cow and Titanbones, Towering Heart print it.
+pub fn you_discard_this(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Discarded { card, .. } if *card == source => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// `you_discard_this` as a trigger condition.
+pub const YOU_DISCARD_THIS: Trigger = when(EventMask::DISCARDED, you_discard_this);
+
 /// "When you cycle this card" (CR 702.29c): "When you discard this card to pay an activation cost of a cycling ability",
 /// typecycling's included (CR 702.29f), from whatever zone the card winds up in (`WHERE_A_DISCARD_ENDS`). `Event::Cycled`
 /// names the card where the discard put it, which is the ability's source. The ability is about the card cycled; `data[0]`
