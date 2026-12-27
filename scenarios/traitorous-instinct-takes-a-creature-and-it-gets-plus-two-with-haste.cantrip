@@ -1,0 +1,59 @@
+# Traitorous Instinct: "Gain control of target creature until end of turn. Untap that creature. Until end of turn, it gets +2/+0 and
+# gains haste." (CR 613.1b, 611.2a, 613.4c, 702.10). A land is not a creature, so Bot1 may not target Bot2's Forest (CR 115.1). On turn 7
+# Bot1 casts it for {3}{R} with four Mountains (CR 601.2h), takes Bot2's tapped Elves (base 1/1), and the Elves becomes 3/1 with haste.
+# It attacks Bot2 for 3 (CR 302.6). On turn 8 the control effect and the +2/+0 have ended (CR 514.2), so the Elves is Bot2's 1/1 again.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Traitorous Instinct
+Mountain x13
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Traitorous Instinct.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Traitorous Instinct.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Attack(Llanowar Elves > Bot2)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Traitorous Instinct
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 17
+Bot1.Life = 20

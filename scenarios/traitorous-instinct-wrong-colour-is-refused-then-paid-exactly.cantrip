@@ -1,0 +1,61 @@
+# Traitorous Instinct costs {3}{R} (CR 202.2): on turn 7 Bot1 has four lands, but all four are Forests, so no red mana can be made and the
+# cast is refused (CR 601.2h). On turn 9 Bot1 plays a Mountain and pays the cost exactly with that Mountain plus three Forests, so the pool
+# is empty afterwards (CR 106.4). The Elves, with +2/+0 and haste, attacks Bot2 for 3 (CR 302.6).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Traitorous Instinct
+Mountain
+Mountain
+Mountain x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Traitorous Instinct.Cast(Bot2.Battlefield.Llanowar Elves; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Traitorous Instinct.Cast(Bot2.Battlefield.Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Attack(Llanowar Elves > Bot2)
+[T10 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Traitorous Instinct
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Mountain
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 17
+Bot1.Life = 20
