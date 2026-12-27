@@ -1,0 +1,73 @@
+# Anthousa, Setessan Hero's heroic trigger targets up to three lands, so Bot1 may choose none: Bot1's Brute Force on Anthousa
+# still makes Anthousa 7/8 (CR 115.1, 603.2), and no land becomes a creature. A minimum of one target would refuse the empty answer.
+
+[Bot1 Deck]
+Anthousa, Setessan Hero
+Black Lotus
+Mox Emerald
+Mox Ruby
+Brute Force
+Forest
+Plains
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Anthousa, Setessan Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Anthousa, Setessan Hero)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Anthousa, Setessan Hero.Power = 7
+Bot1.Battlefield.Anthousa, Setessan Hero.Toughness = 8
+Bot1.Battlefield.Forest.Power = (absent)
+Bot1.Battlefield.Plains.Power = (absent)
+Bot1.Battlefield.Island.Power = (absent)

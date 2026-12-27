@@ -1,0 +1,90 @@
+# Anthousa, Setessan Hero's heroic trigger targets up to three lands, not four: Bot1 is refused the four-land answer, then answers
+# with three. Forest, Plains and Island become 2/2 Warriors until end of turn; the Mountain, which was not chosen, stays a land
+# (CR 115.1, 603.2).
+
+[Bot1 Deck]
+Anthousa, Setessan Hero
+Black Lotus
+Mox Emerald
+Mox Ruby
+Brute Force
+Forest
+Plains
+Island
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Anthousa, Setessan Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Anthousa, Setessan Hero)
+! Bot1.Target(Bot1.Battlefield.Forest; Bot1.Battlefield.Plains; Bot1.Battlefield.Island; Bot1.Battlefield.Mountain)
+Bot1.Target(Bot1.Battlefield.Forest; Bot1.Battlefield.Plains; Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Anthousa, Setessan Hero.Power = 7
+Bot1.Battlefield.Anthousa, Setessan Hero.Toughness = 8
+Bot1.Battlefield.Forest.Power = 2
+Bot1.Battlefield.Plains.Power = 2
+Bot1.Battlefield.Island.Power = 2
+Bot1.Battlefield.Mountain.Power = (absent)

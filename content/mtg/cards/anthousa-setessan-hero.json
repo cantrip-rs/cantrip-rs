@@ -1,0 +1,8 @@
+{
+  "name": "Anthousa, Setessan Hero",
+  "manaCost": "{3}{G}{G}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Heroic — Whenever you cast a spell that targets Anthousa, up to three target lands you control each become 2/2 Warrior creatures until end of turn. They're still lands."
+}

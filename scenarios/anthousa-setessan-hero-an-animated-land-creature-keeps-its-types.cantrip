@@ -1,0 +1,46 @@
+# Anthousa: "up to three target lands you control each become 2/2 Warrior creatures until end of turn. They're still
+# lands." The 1/1 Dryad Arbor becomes 2/2 and is a Warrior besides being a Forest and a Dryad (CR 205.1b). On the next
+# turn it is a 1/1 Forest Dryad again (CR 514.2).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Anthousa, Setessan Hero
+Dryad Arbor
+Brute Force
+Island x30
+
+[Bot2 Deck]
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Dryad Arbor.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Dryad Arbor.Activate
+Bot1.Hand.Anthousa, Setessan Hero.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Anthousa, Setessan Hero)
+Bot1.Target(Bot1.Battlefield.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Forest; Warrior
+? Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+? Bot1.Battlefield.Dryad Arbor.Power = 2
+? Bot1.Battlefield.Dryad Arbor.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Dryad Arbor.Subtypes = Dryad; Forest
+Bot1.Battlefield.Dryad Arbor.Power = 1
