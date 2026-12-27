@@ -1,0 +1,38 @@
+# "Each creature your opponents control", with two opponents: Bot2's Memnite dies, Bot3's Ornithopter has 1 damage, Bot1's own Memnite has none.
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Scouring Sands
+Island x3
+Forest x2
+Swamp
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Bot3 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scouring Sands.Cast
+Bot1.Arrange(Swamp | )
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot3.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield = Memnite; Mox Ruby; Mox Jet
+Bot1.Library.Top = Swamp

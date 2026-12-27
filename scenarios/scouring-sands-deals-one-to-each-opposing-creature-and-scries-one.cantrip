@@ -1,0 +1,39 @@
+# Scouring Sands ({1}{R}, "deals 1 damage to each creature your opponents control. Scry 1."): Mountain and Mox Ruby pay on turn 3. Bot2's
+# Ornithopter (0/2) takes 1 and survives, and Bot1's own creatures are untouched. The scry 1 bottoms the Island on top.
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Scouring Sands
+Lightning Bolt
+Mountain
+Island
+Mountain
+Island
+Island
+Mountain
+Island x10
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Scouring Sands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Life = 20
+Bot1.Graveyard = Scouring Sands
+Bot1.Hand = Lightning Bolt; Mountain; Island; Mountain; Island
