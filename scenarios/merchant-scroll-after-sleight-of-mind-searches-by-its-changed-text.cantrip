@@ -1,0 +1,43 @@
+# Merchant Scroll reads the color word from its own text (CR 612.2): Sleight of Mind changes "Blue" to "Red" in the spell on
+# the stack. The search is now for red: Ancestral Recall is refused and Lightning Bolt is found.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Ruby
+Merchant Scroll
+Sleight of Mind
+Island
+Island
+Ancestral Recall
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Merchant Scroll.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Merchant Scroll)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Ancestral Recall)
+Bot1.Search(Lightning Bolt)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Lightning Bolt
+Bot1.Revealed = Lightning Bolt
+Bot1.Shuffles = 1
