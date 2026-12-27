@@ -1,0 +1,52 @@
+# Buy Your Silence ({4}{W}, sorcery): "Exile target nonland permanent. Its controller creates a Treasure token." Turn 3 Bot1 steals Bot2's
+# Grizzly Bears with Act of Treason, so Bot1 controls a creature Bot2 owns. Buy Your Silence then exiles the Bears (a creature, not an
+# artifact), and the Treasure goes to Bot1, the controller, not to Bot2, the owner (CR 111.10a, 608.2h). Lotus red pays Act, Lotus white
+# plus Mountain and Plains pay Buy Your Silence's five.
+
+[Bot1 Deck]
+Mountain
+Plains
+Black Lotus x2
+Act of Treason
+Buy Your Silence
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Buy Your Silence.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false

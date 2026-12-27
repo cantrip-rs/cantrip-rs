@@ -1,0 +1,33 @@
+# Buy Your Silence ({4}{W}, sorcery): "Exile target nonland permanent. Its controller creates a Treasure token." Bot2's Memnite is
+# exiled, and the Treasure goes to Bot2, the permanent's controller, not to Bot1 who cast the spell (CR 111.10a, 608.2h).
+# Black Lotus pays WWW, two Plains the rest.
+
+[Bot1 Deck]
+Black Lotus
+Buy Your Silence
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Buy Your Silence.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Treasure Token.Token = true
+Bot2.Battlefield.Count = 1
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Graveyard = Buy Your Silence; Black Lotus
