@@ -1,0 +1,45 @@
+# Brutalizer Exarch, {5}{G}, cast on turn 1 with three Moxen and Black Lotus (green). Its first mode searches for a creature card; Zombie
+# Scavengers is found, the library is shuffled, and the card goes on top, so it is the next card drawn.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Black Lotus
+Brutalizer Exarch
+Island
+Island
+Memnite
+Zombie Scavengers
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Brutalizer Exarch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Search your library for a creature card)
+! Bot1.Search(Island)
+! Bot1.Search(Zombie Scavengers; Memnite)
+Bot1.Search(Zombie Scavengers)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Mox Pearl; Brutalizer Exarch
+Bot1.Battlefield.Brutalizer Exarch.Power = 3
+Bot1.Library.Top = Zombie Scavengers
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Zombie Scavengers
