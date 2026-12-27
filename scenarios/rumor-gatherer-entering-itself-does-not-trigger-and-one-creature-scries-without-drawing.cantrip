@@ -1,0 +1,41 @@
+# Rumor Gatherer does not trigger on its own entering ("another creature"). With one Memnite entering after it, Alliance scries 1
+# once and draws nothing: the top card, Forest, goes to the bottom, and the hand holds only Island and the second Memnite.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Rumor Gatherer
+Memnite
+Memnite
+Island
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rumor Gatherer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+
+[Expect]
+Bot1.Battlefield.Rumor Gatherer.Power = 2
+Bot1.Hand = Memnite; Island
+Bot1.Hand.Count = 2

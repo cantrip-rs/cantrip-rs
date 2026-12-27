@@ -1,0 +1,45 @@
+# Rumor Gatherer ({1}{W}{W}, 2/1; Alliance): whenever another creature you control enters, scry 1; the second time this ability
+# resolves this turn, draw a card instead. Turn 1: Plains, two Mox Pearls pay {1}{W}{W} for Gatherer. Memnite #1 entering scries
+# (the top card, Forest, goes to the bottom), and Memnite #2 entering is the second resolution, so Bot1 draws the next card, Swamp.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Pearl
+Rumor Gatherer
+Memnite
+Memnite
+Island
+Forest
+Swamp
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rumor Gatherer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Rumor Gatherer.Power = 2
+Bot1.Hand = Island; Swamp
+Bot1.Hand.Count = 2
