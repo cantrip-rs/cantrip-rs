@@ -1,0 +1,31 @@
+# Transgress the Mind costs {1}{B}: one Swamp is one mana, one short of the two the spell needs, so the cast is refused and
+# Bot2's hand is untouched.
+
+[Bot1 Deck]
+Swamp
+Transgress the Mind
+Swamp x10
+
+[Bot2 Deck]
+Grizzly Bears
+Llanowar Elves
+Sol Ring
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Transgress the Mind.Cast(Bot2; Mana: short)
+[T3 Bot1.Main2]
+
+? Turn = 3
+? Bot2.Hand.Count = 7
+? Exile.Count = 0
+? Bot1.Graveyard.Count = 0

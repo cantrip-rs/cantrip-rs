@@ -1,0 +1,32 @@
+# Transgress the Mind costs {1}{B}: two blue mana (two Islands) pays the generic part but never the {B}, so the cast is refused
+# (the coloured cost needs coloured mana). Nothing is revealed, chosen or exiled.
+
+[Bot1 Deck]
+Island
+Transgress the Mind
+Island
+Swamp x10
+
+[Bot2 Deck]
+Llanowar Elves
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Transgress the Mind.Cast(Bot2; Mana: short)
+[T3 Bot1.Main2]
+
+? Turn = 3
+? Bot2.Hand.Count = 7
+? Exile.Count = 0
+? Bot1.Graveyard.Count = 0

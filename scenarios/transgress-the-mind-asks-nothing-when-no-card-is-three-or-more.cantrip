@@ -1,0 +1,36 @@
+# Transgress the Mind against a hand with nothing of mana value 3 or greater: Grizzly Bears (2), Llanowar Elves (1), Sol Ring (1)
+# and Islands (0). The reveal is the looking, so Bot1 is asked nothing (the refused Choose) and nothing is exiled.
+
+[Bot1 Deck]
+Swamp
+Transgress the Mind
+Swamp x10
+
+[Bot2 Deck]
+Grizzly Bears
+Llanowar Elves
+Sol Ring
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Transgress the Mind.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+[T3 Bot1.Main2]
+
+? Turn = 3
+? Bot1.Graveyard = Transgress the Mind
+? Bot2.Hand.Count = 7
+? Exile.Count = 0
