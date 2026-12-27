@@ -1,0 +1,38 @@
+# Void Shatter ({1}{U}{U}) counters any spell. On turn 2 one Island and two Mox Jets give only one blue, so it is refused against Bot2's
+# Black Lotus; on turn 4, with a second Island, it counters and exiles Bot2's Mox Ruby.
+
+[Bot1 Deck]
+Island
+Island
+Mox Jet
+Mox Jet
+Void Shatter
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+? Stack = Black Lotus
+! Bot1.Hand.Void Shatter.Cast(Stack.Black Lotus; Mana: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+? Stack = Mox Ruby
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Void Shatter.Cast(Stack.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Exile = Mox Ruby
+? Bot2.Graveyard.Count = 0
+? Bot2.Battlefield = Black Lotus
