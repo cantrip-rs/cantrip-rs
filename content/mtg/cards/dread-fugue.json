@@ -1,0 +1,6 @@
+{
+  "name": "Dread Fugue",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Cleave {2}{B} (You may cast this spell for its cleave cost. If you do, remove the words in square brackets.)\nTarget player reveals their hand. You choose a nonland card from it [with mana value 2 or less]. That player discards that card."
+}

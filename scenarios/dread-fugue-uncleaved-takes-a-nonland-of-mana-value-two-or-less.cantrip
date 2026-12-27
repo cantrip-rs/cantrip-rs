@@ -1,0 +1,28 @@
+# Dread Fugue, uncleaved ({B}): "You choose a nonland card [with mana value 2 or less]. That player discards that card." Bot2's
+# opening hand is seven: Sunfall (mana value 5), Plains (land), Grizzly Bears (mana value 2), Act of Treason (mana value 3), and three
+# Islands drawn from the library. Only Grizzly Bears can be chosen; the other three are refused. Bot2 keeps six cards.
+
+[Bot1 Deck]
+Swamp
+Dread Fugue
+Island x20
+
+[Bot2 Deck]
+Sunfall
+Plains
+Grizzly Bears
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dread Fugue.Cast(Bot2)
+! Bot1.Choose(Sunfall)
+! Bot1.Choose(Plains)
+! Bot1.Choose(Act of Treason)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Hand.Count = 6

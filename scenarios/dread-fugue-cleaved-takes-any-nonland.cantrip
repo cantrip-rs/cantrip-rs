@@ -1,0 +1,37 @@
+# Dread Fugue, cleave ({2}{B}): the bracketed "with mana value 2 or less" is removed, so Sunfall (mana value 5) can be chosen.
+# Turn 1: Swamp, Mox Jet and Mox Emerald. Turn 3: second Swamp, then three mana (Mox Jet, Swamp, Swamp) pay the cleave cost. Bot2's
+# opening hand is seven (three listed, four Islands). On turn 2 Bot2 draws to eight and, at cleanup, discards one card to seven: an
+# Island, which goes to the graveyard. Sunfall, chosen by Bot1, is the second card there; Bot2 holds six.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Emerald
+Dread Fugue
+Island x20
+
+[Bot2 Deck]
+Sunfall
+Plains
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dread Fugue.Cast(Ability: Cleave; Bot2)
+! Bot1.Choose(Plains)
+Bot1.Choose(Sunfall)
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 6
