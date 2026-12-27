@@ -1,0 +1,38 @@
+# Parasitic Grasp's only target, Bot2's Elite Vanguard, is returned to its owner's hand by Unsummon in response. Every
+# target is illegal, so the spell doesn't resolve (CR 608.2b): Bot1 gains no life.
+
+[Bot1 Deck]
+Gleemox x2
+Parasitic Grasp
+Island x20
+
+[Bot2 Deck]
+Gleemox x2
+Elite Vanguard
+Unsummon
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Parasitic Grasp.Cast(Bot2.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Elite Vanguard)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Hand.Elite Vanguard.Power = 2
+Bot1.Graveyard = Parasitic Grasp
+Bot2.Graveyard = Unsummon
