@@ -1,0 +1,70 @@
+# Grizzly Bears, a creature but no artifact, is not one of the four: with three Memnites and the Bears the ability is not
+# payable. Borg tokens are artifact creatures: two of them and two Memnites pay it, and the tokens never come back. Doubling Season makes two Mechtitans, the legend rule puts one into the graveyard, and
+# that token leaving returns the cards (CR 603.7b-c, 704.5j).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Memnite x3
+Mechtitan Core
+Black Lotus
+Grizzly Bears
+Black Lotus
+Doubling Season
+Black Lotus
+Borg Incursion
+Island x14
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mechtitan Core.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T11 Bot1.Main1]
+! Bot1.Battlefield.Mechtitan Core.Activate(Ability: Exile; Cost: short)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: W)
+Bot1.Hand.Borg Incursion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mechtitan Core.Activate(Ability: Exile)
+Bot1.Choose(Borg Token#1; Borg Token#2; Memnite#1; Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mechtitan.Power = 10
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot1.Battlefield.Memnite#2.Tapped = true
+Bot1.Battlefield.Memnite#3.Tapped = true
+Bot1.Battlefield.Borg Token#2.Power = 1
+Bot1.Battlefield.Borg Token#3 = (absent)
+Exile = Mechtitan Core
