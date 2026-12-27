@@ -1,0 +1,35 @@
+# Orcish Siegemaster under Weakness is a -2/4, Bot1's only creature: the greatest power among Bot1's creatures is -2, so X is 0
+# (CR 107.1b) and it attacks as a -2/4.
+
+[Bot1 Deck]
+Black Lotus
+Orcish Siegemaster
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Weakness
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Orcish Siegemaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Weakness.Cast(Bot1.Battlefield.Orcish Siegemaster)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Orcish Siegemaster > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Orcish Siegemaster.Power = -2
+Bot1.Battlefield.Orcish Siegemaster.Toughness = 4

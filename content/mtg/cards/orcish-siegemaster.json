@@ -1,0 +1,11 @@
+{
+  "name": "Orcish Siegemaster",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Orc Soldier",
+  "power": 0,
+  "toughness": 5,
+  "oracleText": "Trample\nOther Orcs and Goblins you control have trample.\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest power among creatures you control.",
+  "keywords": [
+    "Trample"
+  ]
+}
