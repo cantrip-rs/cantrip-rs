@@ -1,0 +1,12 @@
+{
+  "name": "Vampire Charmseeker",
+  "manaCost": "{6}{U}{B}",
+  "type": "Creature — Vampire Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Assist (Another player can pay up to {6} of this spell's cost.)\nFlying\nWhen this creature enters, return target instant, sorcery, or creature card from a graveyard to its owner's hand.",
+  "keywords": [
+    "Flying"
+  ],
+  "assist": true
+}

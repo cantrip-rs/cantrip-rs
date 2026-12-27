@@ -1,0 +1,71 @@
+# Vampire Charmseeker, {6}{U}{B}: Bot2 pays {3} with Black Lotus through assist (CR 702.132a) and Bot1 pays the rest
+# with its own Lotus and two Moxes. "Target instant, sorcery, or creature card from a graveyard": Bot2's Black Lotus
+# (an artifact card) and Bot1's Glorious Anthem (an enchantment card) are refused. Careful Study, a sorcery card in
+# Bot2's graveyard, is named and returned to its owner's hand. Bot2 discarded Memnite and Ornithopter to it, which are
+# legal targets too.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Lion's Eye Diamond
+Glorious Anthem
+Island
+Vampire Charmseeker
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Careful Study
+Memnite
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Hand.Vampire Charmseeker.Cast
+Bot1.Accept
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot2.PayCost(X: 3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Black Lotus)
+! Bot1.Target(Glorious Anthem)
+Bot1.Target(Careful Study)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand = Careful Study; Island; Island; Island; Island; Island
+Bot2.Graveyard.Count = 3
+Bot1.Hand.Count = 0
