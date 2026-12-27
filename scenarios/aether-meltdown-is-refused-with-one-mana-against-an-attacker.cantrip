@@ -1,0 +1,51 @@
+# Aether Meltdown ({1}{U}, flash) is refused with one Island untapped: Bot2's Grizzly Bears attacks on turn 6, a legal creature to
+# enchant, and Bot1 could cast it with two mana but has only one. Nothing is enchanted and no energy is gained, so the Bears deal 2.
+
+[Bot1 Deck]
+Island
+Aether Meltdown
+Island
+Island
+Island
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+! Bot1.Hand.Aether Meltdown.Cast(Bot2.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Life = 18
+Bot1.Energy = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2

@@ -1,0 +1,9 @@
+{
+  "name": "Aether Meltdown",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash (You may cast this spell any time you could cast an instant.)\nEnchant creature or Vehicle\nWhen this Aura enters, you get {E}{E} (two energy counters).\nEnchanted creature gets -4/-0.",
+  "keywords": [
+    "Flash"
+  ]
+}
