@@ -1,0 +1,24 @@
+# Sigil of the Nayan Gods' cycling ({G/W}, discard: draw a card) is paid with the G from Mox Emerald; the card goes to the graveyard
+# and Bot1 draws one card (library 20 after the 7-card opening hand from a 27-card deck, 19 after the cycle draw).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Memnite x2
+Sigil of the Nayan Gods
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sigil of the Nayan Gods.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Sigil of the Nayan Gods
+Bot1.Library.Count = 19
