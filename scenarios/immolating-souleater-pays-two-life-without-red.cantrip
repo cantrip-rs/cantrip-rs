@@ -1,0 +1,33 @@
+# Immolating Souleater's {R/P} is paid with 2 life when no red mana is available (CR 107.4f). Mox Emerald gives green, which
+# cannot pay the red symbol, so Bot1 goes 20 to 18 and the green is left in the pool until the end of the phase.
+[Bot1 Deck]
+Black Lotus
+Immolating Souleater
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Immolating Souleater.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Immolating Souleater.Activate
+Bot1.Modes(1)
+? Bot1.Life = 18
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Immolating Souleater.Power = 2
