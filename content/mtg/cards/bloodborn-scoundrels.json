@@ -1,0 +1,9 @@
+{
+  "name": "Bloodborn Scoundrels",
+  "manaCost": "{5}{B}",
+  "type": "Creature — Vampire Rogue",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Assist (Another player can pay up to {5} of this spell's cost.)\nWhen this creature enters, target opponent loses 2 life and you gain 2 life.",
+  "assist": true
+}
