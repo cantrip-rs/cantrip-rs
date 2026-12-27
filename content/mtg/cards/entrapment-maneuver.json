@@ -1,0 +1,6 @@
+{
+  "name": "Entrapment Maneuver",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Target player sacrifices an attacking creature of their choice. You create X 1/1 white Soldier creature tokens, where X is that creature's toughness."
+}

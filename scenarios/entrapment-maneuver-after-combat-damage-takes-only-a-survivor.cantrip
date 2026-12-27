@@ -1,0 +1,48 @@
+# Entrapment Maneuver cast once combat damage has been dealt (the rulings): Bot2 attacked with a Memnite, which died in combat
+# with Bot1's Memnite, and an Ornithopter, which survived and is still attacking (CR 511.3). Shield Sphere did not attack, so
+# the Ornithopter is the only creature Bot2 can sacrifice and nothing is asked: two Soldiers for its toughness.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Black Lotus
+Entrapment Maneuver
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Shield Sphere.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Ornithopter > Bot1)
+Bot1.Block(Memnite > Memnite)
+[T4 Bot2.CombatDamage]
+Bot2.Pass
+? Bot2.Battlefield = Ornithopter; Shield Sphere
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Entrapment Maneuver.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Shield Sphere
+Bot1.Battlefield = Soldier Token; Soldier Token
