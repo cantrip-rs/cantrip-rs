@@ -1,0 +1,82 @@
+# Dread Defiler's {3}{C} is refused with coloured mana only (Mana: short, CR 106.1, 602.2b): no Sol Ring is ever played, so the only mana is
+# Swamp and Mountain. Reaver Drone is in Bot1's graveyard (Lightning Bolt on turn 5), so the creature-card half of the cost is available,
+# and the refusal is for the {C}. Bot2 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Reaver Drone
+Lightning Bolt
+Mountain
+Dread Defiler
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Mountain x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Reaver Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reaver Drone)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Battlefield.Swamp#6.Activate
+Bot1.Hand.Dread Defiler.Cast
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+! Bot1.Battlefield.Dread Defiler.Activate(Bot2; Mana: short)
+? Bot2.Life = 20
+? Bot1.Battlefield.Dread Defiler.Power = 6
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 15
+? Bot2.Life = 20
+? Bot1.Battlefield.Dread Defiler.Power = 6

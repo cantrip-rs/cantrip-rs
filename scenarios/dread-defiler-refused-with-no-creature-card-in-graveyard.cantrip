@@ -1,0 +1,71 @@
+# Dread Defiler's cost needs a creature card in YOUR graveyard (CR 118.3, 601.2h). Reaver Drone stays on the battlefield (Lightning Bolt is
+# never cast), so the graveyard has no creature card. With {C}{C}{B}{B} in the pool the activation is refused for the cost; Bot2 stays at 20.
+
+[Bot1 Deck]
+Swamp
+Sol Ring
+Reaver Drone
+Lightning Bolt
+Mountain
+Dread Defiler
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Mountain x10
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Reaver Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Dread Defiler.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Dread Defiler.Activate(Bot2; Cost: short)
+? Bot1.Battlefield.Reaver Drone.Power = 2
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 11
+? Bot1.Battlefield.Reaver Drone.Power = 2
+? Bot2.Life = 20
+? Exile.Count = 0
