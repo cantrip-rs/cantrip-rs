@@ -1,0 +1,50 @@
+# Distorted Curiosity: with Bot2 at two poison counters a lone Mox Sapphire can't pay its {2}{U}; at three it costs {U} (CR
+# 601.2f) and that one Sapphire casts it, drawing two cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Prologue to Phyresis
+Prologue to Phyresis
+Distorted Curiosity
+Mox Sapphire
+Prologue to Phyresis
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Distorted Curiosity.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prologue to Phyresis.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Distorted Curiosity.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Poison = 3
+Bot1.Graveyard.Count = 7
+Bot1.Hand.Count = 5

@@ -1,0 +1,6 @@
+{
+  "name": "Distorted Curiosity",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Corrupted — This spell costs {2} less to cast if an opponent has three or more poison counters.\nDraw two cards."
+}
