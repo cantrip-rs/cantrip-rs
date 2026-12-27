@@ -1,0 +1,54 @@
+# God-Pharaoh's Gift: at combat Bot1 exiles Llanowar Elves, not Buried Alive, which is no creature card. The token is a 4/4 black Zombie, no
+# green Elf Druid (CR 707.9d), has haste and attacks for 4; on turn 2 it has haste no longer. On turn 3 Bot1 exiles nothing.
+
+[Variant]
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x4
+God-Pharaoh's Gift
+Buried Alive
+Island
+Llanowar Elves
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Llanowar Elves; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.God-Pharaoh's Gift.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Buried Alive)
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield.Llanowar Elves.Power = 4
+? Bot1.Battlefield.Llanowar Elves.Toughness = 4
+? Bot1.Battlefield.Llanowar Elves.Colors = Black
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Zombie
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+[T1 Bot1.Attackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Llanowar Elves
+Bot1.Battlefield = God-Pharaoh's Gift; Llanowar Elves
