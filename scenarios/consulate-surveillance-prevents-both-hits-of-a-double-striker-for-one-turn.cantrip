@@ -1,0 +1,52 @@
+# Consulate Surveillance: "Prevent all damage that would be dealt to you this turn by a source of your choice" (CR 609.7a, 615.1). Bot2's
+# Fencing Ace (1/1 double strike) attacks on turn 4. Bot1 chooses it once: both hits are prevented, though each is its own damage event.
+# On turn 6 the effect has ended (CR 514.2), and the two hits take Bot1 to 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Consulate Surveillance
+Island x25
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Fencing Ace
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Pearl#4.Activate
+Bot1.Hand.Consulate Surveillance.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Fencing Ace.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Fencing Ace > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Consulate Surveillance.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot2.Battlefield.Fencing Ace)
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot1.Energy = 2
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Fencing Ace > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 18
+Bot1.Energy = 2
