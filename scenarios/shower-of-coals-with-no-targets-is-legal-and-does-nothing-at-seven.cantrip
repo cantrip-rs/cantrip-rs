@@ -1,0 +1,47 @@
+# Shower of Coals takes up to three targets (CR 601.2c): with seven cards in Bot1's graveyard, choosing zero targets is legal and the spell
+# does nothing. Bot2 has no creature, and the spell goes to Bot1's graveyard as the eighth card. Bot1 is at 20 and Bot2 at 20.
+# Bot1 casts six Black Lotuses on turn 1, the seventh on turn 3, and sacrifices all seven for red mana.
+
+[Bot1 Deck]
+Shower of Coals
+Black Lotus x7
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Shower of Coals.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 8
