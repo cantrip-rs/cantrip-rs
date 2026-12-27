@@ -1,0 +1,57 @@
+# Refused in Bot1's own main phase, and on Bot2's turn in the declare attackers step and after combat. Bot1 has the mana all the time. In
+# Bot2's declare blockers step on turn 6 it is accepted.
+
+[Bot1 Deck]
+Gleemox x6
+Mirror Match
+Island x30
+
+[Bot2 Deck]
+Hill Giant
+Gleemox x4
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+! Bot1.Hand.Mirror Match.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant)
+Bot2.Pass
+! Bot1.Hand.Mirror Match.Cast
+[T4 Bot2.Main2]
+Bot2.Pass
+! Bot1.Hand.Mirror Match.Cast
+? Bot1.Life = 17
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant)
+[T6 Bot2.DeclareBlockers]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Hand.Mirror Match.Cast
+Bot1.Pass
+Bot2.Pass
+? Combat.Blocks = Hill Giant > Hill Giant
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Hill Giant
