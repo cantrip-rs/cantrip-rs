@@ -1,0 +1,39 @@
+# Momo's Heist: "Gain control of target artifact." A land is not an artifact, so it is not a legal target. Bot1 has its three Mountains
+# tapped for {R}{R}{R} and still cannot cast Momo's Heist at Bot2's Island: the cast is not offered at all, and Bot2's Island stays put.
+
+[Bot1 Deck]
+Mountain x3
+Momo's Heist
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x21
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+! Bot1.Hand.Momo's Heist.Cast(Bot2.Battlefield.Island)
+? Bot2.Battlefield.Island.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain
+Bot2.Battlefield = Island
