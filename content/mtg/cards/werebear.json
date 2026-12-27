@@ -1,0 +1,8 @@
+{
+  "name": "Werebear",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Bear Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}.\nThreshold — This creature gets +3/+3 as long as there are seven or more cards in your graveyard."
+}

@@ -1,0 +1,24 @@
+# Werebear's first ability, "{T}: Add {G}", on turn 1 after Black Lotus gives {G}{G}{G}: casting the Werebear for {1}{G} leaves
+# exactly {G} in the pool (the ? line). On turn 3 the Werebear, not summoning sick, taps for {G} alone (the second ? line).
+
+[Bot1 Deck]
+Werebear
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Werebear.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Werebear.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Werebear.Power = 1
