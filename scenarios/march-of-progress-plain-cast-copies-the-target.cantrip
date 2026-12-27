@@ -1,0 +1,33 @@
+# March of Progress ({2}{U}) chooses Bot1's Memnite (1/1 artifact creature): a token copy of it comes under Bot1's control (CR 111.1).
+# Black Lotus pays {2}{U} for blue on turn 3, so the spell is cast for its normal cost without overload.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+March of Progress
+Island x4
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.March of Progress.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite#2.Token = true
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Battlefield.Memnite#2.Toughness = 1
+Bot1.Battlefield.Memnite#3 = (absent)
+Bot1.Graveyard.Count = 2
+Stack.Count = 0

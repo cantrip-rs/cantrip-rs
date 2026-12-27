@@ -1,0 +1,6 @@
+{
+  "name": "March of Progress",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose target artifact creature you control. For each creature chosen this way, create a token that's a copy of it.\nOverload {6}{U} (You may cast this spell for its overload cost. If you do, change its text by replacing all instances of \"target\" with \"each.\")"
+}
