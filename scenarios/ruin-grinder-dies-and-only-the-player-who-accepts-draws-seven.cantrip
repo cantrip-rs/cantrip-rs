@@ -1,0 +1,38 @@
+# Ruin Grinder dies to Murder: "each player may discard their hand and draw seven cards." Bot1 accepts: its two cards are
+# discarded and it draws seven. Bot2 declines and keeps its hand of six.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ruin Grinder
+Murder
+Swamp
+Forest
+Island x12
+
+[Bot2 Deck]
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Ruin Grinder.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Ruin Grinder; Ability: Without paying)
+Bot1.Accept
+Bot2.Decline
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Island; Island; Island; Island; Island; Island
+Bot1.Graveyard.Count = 6
+Bot1.Library.Count = 5
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 14

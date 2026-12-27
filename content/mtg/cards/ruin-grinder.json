@@ -1,0 +1,11 @@
+{
+  "name": "Ruin Grinder",
+  "manaCost": "{5}{R}",
+  "type": "Artifact Creature — Construct",
+  "power": 7,
+  "toughness": 4,
+  "oracleText": "Menace\nWhen this creature dies, each player may discard their hand and draw seven cards.\nMountaincycling {2} ({2}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)",
+  "keywords": [
+    "Menace"
+  ]
+}

@@ -1,0 +1,30 @@
+# Ruin Grinder's mountaincycling (CR 702.29e): no Mountain card is left in the library, so nothing is found; the card is still discarded for its cost and the library is still shuffled.
+
+[Bot1 Deck]
+Ruin Grinder
+Mountain x2
+Grizzly Bears x4
+Tropical Island x15
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Ruin Grinder.Activate(Ability: Mountaincycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Ruin Grinder.Activate(Ability: Mountaincycling)
+Bot1.Pass
+? Bot1.Mana =
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = Ruin Grinder
+Bot1.Hand = Grizzly Bears; Grizzly Bears; Grizzly Bears; Grizzly Bears; Tropical Island
+Bot1.Shuffles = 1
+Bot1.Searches = 1
