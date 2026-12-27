@@ -1,0 +1,6 @@
+{
+  "name": "Riddle of Lightning",
+  "manaCost": "{3}{R}{R}",
+  "type": "Instant",
+  "oracleText": "Choose any target. Scry 3, then reveal the top card of your library. Riddle of Lightning deals damage equal to that card's mana value to that permanent or player."
+}

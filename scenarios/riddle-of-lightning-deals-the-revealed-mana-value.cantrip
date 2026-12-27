@@ -1,0 +1,46 @@
+# Riddle of Lightning ({3}{R}{R}) at Bot2 on turn 3: five mana from Mountain, Mountain, Mox Ruby, Mox Pearl and Mox Jet. Scry 3 keeps Grizzly Bears
+# (mana value 2) on top, so Bot2 takes 2 (20 to 18).
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Riddle of Lightning
+Mountain
+Island
+Island
+Grizzly Bears
+Island
+Island
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Riddle of Lightning.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Island; Island)
+[T3 Bot1.Main2]
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Riddle of Lightning
