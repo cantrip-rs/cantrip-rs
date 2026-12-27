@@ -1,0 +1,53 @@
+# Ashiok's Adept: "each opponent discards a card." In a three-player game Bot2 and Bot3 each discard one card, the one
+# they choose, and Bot1 discards none (CR 101.4, 701.9b).
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 8; maximum 30
+Bot3: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Ashiok's Adept
+Mountain
+Brute Force
+Memnite
+Island x30
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x6
+Island x30
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x6
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashiok's Adept.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Brute Force.Cast(Bot1.Battlefield.Ashiok's Adept)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+Bot3.Choose(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 9
+Bot1.Graveyard = Brute Force; Black Lotus
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Ornithopter
+Bot3.Hand.Count = 7
+Bot3.Graveyard = Memnite
