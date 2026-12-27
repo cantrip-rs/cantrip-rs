@@ -1,0 +1,60 @@
+# Toxic Stench at seven cards in Bot1's graveyard destroys Bot2's Cudgel Troll (4/3, nonblack, {G}: Regenerate) with no regeneration
+# (CR 608.2c, 701.8, 701.19c). Bot2 casts its Black Lotus on turn 2, plays a second Forest on turn 4, and casts the Troll with the Lotus
+# (three green) and one Forest, leaving the second Forest untapped. On turn 5 Bot1 sacrifices seven Lotuses for black mana and casts
+# Toxic Stench at the Troll; Bot2 holds a regeneration shield for it with the untapped Forest, and the shield must not save it.
+[Bot1 Deck]
+Toxic Stench
+Black Lotus x7
+Swamp x13
+
+[Bot2 Deck]
+Black Lotus
+Cudgel Troll
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Cudgel Troll.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 7
+Bot1.Hand.Toxic Stench.Cast(Bot2.Battlefield.Cudgel Troll)
+Bot1.Pass
+Bot2.Battlefield.Cudgel Troll.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 8

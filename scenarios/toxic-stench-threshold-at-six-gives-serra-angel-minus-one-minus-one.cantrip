@@ -1,0 +1,45 @@
+# Toxic Stench at exactly six cards in Bot1's graveyard is not threshold: Bot2's Serra Angel (4/4) gets -1/-1 until end of turn and
+# is a 3/3 that survives (CR 608.2c, 613.4c). Bot1 casts six Black Lotuses on turn 1 and sacrifices all six on turn 3 for black mana;
+# the eighth card is a Swamp. Bot2's graveyard afterwards holds only its two Lotuses.
+[Bot1 Deck]
+Toxic Stench
+Black Lotus x6
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus x2
+Serra Angel
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Toxic Stench.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Power = 3
+Bot2.Battlefield.Serra Angel.Toughness = 3
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 7

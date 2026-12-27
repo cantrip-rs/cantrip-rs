@@ -1,0 +1,6 @@
+{
+  "name": "Toxic Stench",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Target nonblack creature gets -1/-1 until end of turn.\nThreshold — If there are seven or more cards in your graveyard, instead destroy that creature. It can't be regenerated."
+}
