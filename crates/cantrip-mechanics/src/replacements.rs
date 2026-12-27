@@ -132,8 +132,8 @@ pub fn plus_that_many(q: &dyn Query, me: &Asker, token: &'static CardDef, count:
 }
 
 /// "... twice that many of those tokens are created instead." Plain arithmetic: the core hands an effect no more tokens than a
-/// creation makes a player (`MOST_TOKENS_A_PLAYER_CONTROLS`, RX-11).
-fn twice_that_many_tokens(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+/// creation makes a player (`MOST_TOKENS_A_PLAYER_CONTROLS`, RX-11). Kaya, Geist Hunter applies it through an effect of its own.
+pub fn twice_that_many_tokens(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::TokenCreation(t) = proposal {
         t.count *= 2;
     }
@@ -340,6 +340,15 @@ pub fn card_to_an_opponents_graveyard(q: &dyn Query, asker: &Asker, proposal: &P
 pub fn card_or_token_to_your_graveyard(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::ZoneChange(z)
         if z.to.is(ZoneKind::Graveyard) && z.to.player == asker.controller && (z.is_card || q.obj(z.object).token))
+}
+
+/// "If a spell cast this way would be put into your graveyard" (CR 614.1a): the condition of a replacement effect about the spell a
+/// permission cast (`GrantedWay::spell_replacement`), so only that spell's move from the stack (CR 400.7) into the graveyard of the
+/// permission's controller ("your graveyard") is changed. Another card put into the graveyard meanwhile, such as a creature
+/// sacrificed as an additional cost, is not. It is made as the spell is put on the stack (CR 601.2a), so it applies though the
+/// permission's source has left. Maestros Ascendancy and Jaya Ballard's emblem print it.
+pub fn cast_spell_would_go_to_your_graveyard(_: &dyn Query, asker: &Asker, affected: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.object == affected && z.is_card && z.from.is(ZoneKind::Stack) && z.to == Zone::graveyard(asker.controller))
 }
 
 /// "If a nontoken creature an opponent controls would die" (CR 614.1a, 700.4, 111.1): `opponents_creature_would_die`, of a
