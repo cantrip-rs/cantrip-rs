@@ -1,0 +1,38 @@
+# Daredevil's Billy Club: its ETB trigger is "any target", so here Bot1 aims it at its own Ornithopter (0/2): 2 damage kills it
+# (CR 120.3, 704.5g), and Bot1 takes 1 (CR 119.3). Bot2 stays at 20.
+# Hand: 7 opening, Mountain + Ornithopter = 5, +1 draw = 6, Island played = 5, Billy Club cast = 4. Library 20 - 7 - 1 = 12.
+
+[Bot1 Deck]
+Mountain
+Island
+Daredevil's Billy Club
+Ornithopter
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Daredevil's Billy Club.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ornithopter)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Life = 20
+Bot1.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 12

@@ -1,0 +1,32 @@
+# Daredevil's Billy Club, Equip {2}: two of three Moxes pay for it, and the one left cannot pay the equip (CR 702.6a, 118.3).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Daredevil's Billy Club
+Memnite
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Daredevil's Billy Club.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Daredevil's Billy Club.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Daredevil's Billy Club.AttachedTo = (absent)
+Bot2.Life = 18
+Bot1.Life = 19

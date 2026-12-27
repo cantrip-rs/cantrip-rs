@@ -1,0 +1,51 @@
+# Daredevil's Billy Club, Equip {2} paid exactly: Ornithopter (0/2 flying) is cast on turn one. Billy Club is cast on turn
+# three for {1}{R} (Mountain, Island); its ETB deals 2 to Bot2 and 1 to Bot1 (Bot1 targets Bot2). On turn five Bot1 plays a
+# Plains and pays exactly {2} from Mountain and Plains (Island stays untapped), and the equip attaches the Billy Club to the
+# Ornithopter: +1/+0 and menace (CR 702.6a, 601.2h). The empty-pool check after the equip shows that a cost one smaller than
+# {2} would leave mana behind. Hand: 7 opening, Mountain + Ornithopter = 5, +1 draw, Island/Billy Club = 4, +1 draw, Plains = 4.
+
+[Bot1 Deck]
+Mountain
+Island
+Daredevil's Billy Club
+Ornithopter
+Plains
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Daredevil's Billy Club.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Daredevil's Billy Club.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Daredevil's Billy Club.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Menace
+Bot2.Life = 18
+Bot1.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 11
