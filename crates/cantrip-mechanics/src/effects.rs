@@ -6617,6 +6617,42 @@ pub fn target_creature_you_control_gains_protection_from_chosen_color(g: &mut dy
     Ok(())
 }
 
+/// "Target creature gains protection from the color of your choice until end of turn" (CR 702.16, 611.2c): as
+/// `target_creature_you_control_gains_protection_from_chosen_color`, the target being any creature. Stave Off, Stormscape
+/// Master and Thornscape Master print it.
+pub fn target_creature_gains_protection_from_chosen_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_creature_you_control_gains_protection_from_chosen_color(g, item)
+}
+
+/// "Target creature gains protection from [card type] until end of turn" (CR 702.16a, 611.2a), `TYPE` a `CardType` as `u8`: nothing
+/// happens if the creature is no longer a legal target (CR 608.2b). Tel-Jilad Defiance (artifacts) and Seasoned Dungeoneer
+/// (creatures) print it.
+pub fn target_creature_gains_protection_from_type<const TYPE: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let types = CardType::ALL.iter().filter(|&&t| t as u8 == TYPE).fold(TypeSet::NONE, |set, &t| set.with(t));
+    g.add_effect(item.object, creature, EffectKind::ProtectionFromTypes(types), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "This creature gains protection from the color of your choice until end of turn" (CR 702.16a, 611.2a): the color is chosen as the
+/// text is carried out (CR 608.2d). Cartel Aristocrat, Jareth, Knight of Dawn, Kami of the Painted Road, Pristine Skywise,
+/// Rappelling Scouts and Resilient Wanderer print it.
+pub fn this_creature_gains_protection_from_chosen_color(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let color = crate::choose_color(g, item.controller, item.object)?;
+    g.add_effect(item.object, item.object, EffectKind::Protection(ColorSet::of(color)), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "Creatures you control gain protection from the chosen color until end of turn" (CR 702.16a, 611.2c): the color is chosen first
+/// (CR 608.2d), then `creatures_you_control_where_gain_protection` gives it to the creatures there at that moment. `only` is a color
+/// the creatures must have, already read through the source's own words by the card (Brave the Elements' "white creatures",
+/// CR 612.2); none means all of them (Glory).
+pub fn creatures_you_control_gain_protection_from_chosen_color(g: &mut dyn Game, item: &StackItem, only: Option<Color>) -> Result<(), Suspend> {
+    let color = crate::choose_color(g, item.controller, item.object)?;
+    creatures_you_control_where_gain_protection(g, item, ColorSet::of(color), |g, id| only.is_none_or(|c| g.chars(id).colors.has(c)));
+    Ok(())
+}
+
 /// "This creature gets +`P`/+`T` until end of turn and can't be blocked this turn" (CR 611.2a, 509.1b): one instruction of two
 /// continuous effects from the ability's source on the same creature, both of which do nothing once it has left the battlefield
 /// (CR 400.7). Otter-Penguin (+1/+2) and Merfolk Cave-Diver (+1/+0) print it.
