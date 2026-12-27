@@ -1,0 +1,98 @@
+# Eldrazi Obligator's cast trigger: Bot1 pays {1}{C} (Wastes and Mountain) and gains control of Bot2's Memnite until end of turn,
+# choosing it over Bot2's Wall of Omens. Memnite attacked on turn 8, so it is tapped; the steal untaps it and gives it haste, so it
+# attacks Bot2 for 1 on turn 9. It goes back to Bot2 at the end of turn 9 (CR 611.2a), still tapped until Bot2's untap step on turn 10.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Wastes
+Plains
+Plains
+Eldrazi Obligator
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Wall of Omens
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.BeginCombat]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main2]
+? Bot1.Life = 19
+? Bot2.Battlefield.Memnite.Tapped = true
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Eldrazi Obligator.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Eldrazi Obligator.Keywords = Haste
+? Bot1.Battlefield.Eldrazi Obligator.Colors = (absent)
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot2.Battlefield.Memnite = (absent)
+? Bot2.Battlefield.Wall of Omens.Power = 0
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
