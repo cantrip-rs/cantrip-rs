@@ -1,0 +1,34 @@
+# Call the Scions ({2}{G}, sorcery, devoid CR 702.114a): it creates two 1/1 colorless Eldrazi Scion tokens as one event (CR 111.1). Bot1 casts it on turn 1
+# with Forest and two Moxes, so the Forest's green pays the {G}. Two Scions and the two Moxes and Forest are on the battlefield afterwards: five permanents.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Sapphire
+Call the Scions
+Island
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Call the Scions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Eldrazi Scion Token#2.Power = 1
+Bot1.Graveyard.Call the Scions.Colors =
