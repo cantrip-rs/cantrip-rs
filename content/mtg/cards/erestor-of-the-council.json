@@ -1,0 +1,8 @@
+{
+  "name": "Erestor of the Council",
+  "manaCost": "{1}{G}{U}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever players finish voting, each opponent who voted for a choice you voted for creates a Treasure token. You scry X, where X is the number of opponents who voted for a choice you didn't vote for. Draw a card."
+}
