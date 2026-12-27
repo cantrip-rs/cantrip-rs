@@ -1,0 +1,42 @@
+# Bot1 attacks Bot2: Bot3's Mox Jet is no legal target, Bot2's Mox Ruby is.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Kukemssa Pirates
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot3 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kukemssa Pirates.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Kukemssa Pirates > Bot2)
+! Bot1.Target(Bot3.Battlefield.Mox Jet)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot3.Battlefield.Mox Jet.Tapped = false
+Bot2.Life = 20
