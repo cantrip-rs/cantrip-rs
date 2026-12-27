@@ -1,0 +1,75 @@
+# Krosan Reclamation: "Target player shuffles up to two target cards from their graveyard into their library." Bot1 casts one Memnite on
+# each of turns 1, 3 and 5; Bot2's Lightning Bolts kill them on turns 2, 4 and 6, so Bot1's graveyard holds three Memnites. On turn 7 Bot1
+# hand-casts Krosan Reclamation for {1}{G} (two Forests): three cards are refused (up to two), then two are chosen. The third Memnite and
+# Krosan Reclamation itself stay in the graveyard.
+
+[Bot1 Deck]
+Forest
+Memnite
+Memnite
+Memnite
+Krosan Reclamation
+Forest
+Forest
+Forest
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Krosan Reclamation.Cast
+Bot1.Target(Bot1)
+! Bot1.Target(Bot1.Graveyard.Memnite#1; Bot1.Graveyard.Memnite#2; Bot1.Graveyard.Memnite#3)
+Bot1.Target(Bot1.Graveyard.Memnite#1; Bot1.Graveyard.Memnite#2)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 2
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Life = 20

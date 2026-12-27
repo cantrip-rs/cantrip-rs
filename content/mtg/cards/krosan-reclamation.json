@@ -1,0 +1,6 @@
+{
+  "name": "Krosan Reclamation",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target player shuffles up to two target cards from their graveyard into their library.\nFlashback {1}{G} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

@@ -1,0 +1,78 @@
+# Krosan Reclamation on Bot2: a creature is no player, and the cards must be in Bot2's graveyard, so Bot1's Memnite is refused.
+# Bot2's two cards go to its library (16 to 18 cards). On turn 5 the flashback, on Bot1, shuffles in Memnite and Ornithopter (18
+# to 20) and leaves Bot1's other cards, and Krosan Reclamation is exiled (CR 702.34a).
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Memnite
+Ornithopter
+Lightning Bolt
+Mox Emerald
+Krosan Reclamation
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite; Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot2.Library.Count = 16
+Bot1.Hand.Krosan Reclamation.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2)
+! Bot1.Target(Bot1.Graveyard.Memnite)
+Bot1.Target(Bot2.Graveyard.Lightning Bolt; Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot2.Graveyard.Count = 0
+? Bot2.Library.Count = 18
+[T5 Bot1.Main1]
+? Bot1.Library.Count = 18
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Krosan Reclamation.Cast(Ability: Flashback)
+Bot1.Target(Bot1)
+Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 5
+Exile = Krosan Reclamation
+Bot1.Graveyard = Lightning Bolt; Faithless Looting
+Bot1.Library.Count = 20
