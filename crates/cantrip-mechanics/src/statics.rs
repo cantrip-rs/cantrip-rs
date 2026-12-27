@@ -1668,6 +1668,22 @@ pub fn has_activated_abilities_of_cards_exiled_with_it(view: &dyn LayerQuery, so
     grant_activated_abilities_from(view, &cards, chars);
 }
 
+/// "... have all activated abilities of all creature cards exiled with [this]" (CR 602.1, 607.2a, 613.1f), a layer-6 apply: each
+/// activated ability of each creature card still exiled with the source by its linked ability is the affected object's own as
+/// written, so it is the ability's source and "this creature" means it (CR 113.7). A noncreature card exiled the same way gives
+/// nothing; a creature card is one that is a creature in exile, as Grist, the Hunger Tide is (its ruling), not one
+/// whose printed types say so. The same ability twice is two abilities (CR 602.5c). Agatha's Soul Cauldron (creatures with
+/// +1/+1 counters) and Hazel's Brewmaster (Foods) print it.
+pub fn has_activated_abilities_of_creature_cards_exiled_with_it(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    let cards: Vec<_> = view
+        .exiled_with(view.linked_to(source))
+        .into_iter()
+        .filter(|&c| view.chars(c).is(CardType::Creature))
+        .map(|c| (c, view.state().obj(c).card))
+        .collect();
+    grant_activated_abilities_from(view, &cards, chars);
+}
+
 /// "Has all activated and triggered abilities of [the card]" (CR 602.1, 603.1, 613.1f), a layer-6 apply for the one card `donor`: its
 /// activated abilities as `grant_activated_abilities_from` gives them, then each triggered ability it prints, as written, each lent with
 /// the card as its donor (CR 113.2c). Koh, the Face Stealer (the last chosen card) and Idris, Soul of the TARDIS (the exiled card)
