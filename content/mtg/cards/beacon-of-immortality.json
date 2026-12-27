@@ -1,0 +1,6 @@
+{
+  "name": "Beacon of Immortality",
+  "manaCost": "{5}{W}",
+  "type": "Instant",
+  "oracleText": "Double target player's life total. Shuffle Beacon of Immortality into its owner's library."
+}

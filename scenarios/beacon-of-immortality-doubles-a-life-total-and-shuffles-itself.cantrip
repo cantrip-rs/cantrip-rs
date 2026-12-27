@@ -1,0 +1,35 @@
+# Beacon of Immortality doubles target player's life total (Bot2, at 18 after Shock, becomes 36), then shuffles itself into its
+# owner's library (CR 701.10d, 701.24a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Shock
+Beacon of Immortality
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Beacon of Immortality.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 36
+Bot1.Graveyard = Black Lotus; Black Lotus; Shock
+Bot1.Shuffles = 1
