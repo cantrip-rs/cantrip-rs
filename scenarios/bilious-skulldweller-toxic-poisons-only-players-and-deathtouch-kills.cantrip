@@ -1,0 +1,44 @@
+# Bilious Skulldweller's toxic 1 gives a poison counter with its combat damage to a player, and none with its damage to a
+# creature (the 2023-02-04 ruling), where deathtouch kills Hill Giant.
+
+[Bot1 Deck]
+Mox Jet
+Bilious Skulldweller
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bilious Skulldweller.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Bilious Skulldweller > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Poison = 1
+? Bot2.Life = 19
+[T5 Bot1.Main1]
+Bot1.Attack(Bilious Skulldweller > Bot2)
+Bot2.Block(Hill Giant > Bilious Skulldweller)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Poison = 1
+Bot2.Life = 19
+Bot2.Graveyard = Hill Giant; Black Lotus
+Bot1.Graveyard = Bilious Skulldweller
