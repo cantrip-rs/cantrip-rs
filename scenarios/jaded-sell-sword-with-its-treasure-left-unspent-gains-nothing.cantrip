@@ -1,0 +1,37 @@
+# Jaded Sell-Sword: Bot1 controls a Treasure but pays {3}{R} with a Black Lotus and a Mox. No mana from a Treasure was
+# spent, so the ability doesn't trigger (CR 603.4) and it can't attack this turn. {3}{R} needs red: {G}{G}{G}{W} doesn't
+# cast it.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Black Lotus
+Strike It Rich
+Mox Ruby
+Jaded Sell-Sword
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Jaded Sell-Sword.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Jaded Sell-Sword.Power = 4
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Jaded Sell-Sword.Keywords = (absent)
+Bot1.Battlefield.Jaded Sell-Sword.SummoningSick = true
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
