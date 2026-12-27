@@ -1,0 +1,54 @@
+# Disfigure makes Wall of Omens a -2/2. Sacrificed to Corpse Cobble together with Trained Armodon (3/3) it counts as -2, its
+# power as it last was on the battlefield (CR 608.2h, 107.1b), so the Zombie is 1/1.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Wall of Omens
+Trained Armodon
+Disfigure
+Corpse Cobble
+Island x30
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Trained Armodon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Omens.Power = -2
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Corpse Cobble.Cast(X: 2)
+Bot1.Choose(Trained Armodon; Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Token.Power = 1
+Bot1.Battlefield.Zombie Token.Toughness = 1
