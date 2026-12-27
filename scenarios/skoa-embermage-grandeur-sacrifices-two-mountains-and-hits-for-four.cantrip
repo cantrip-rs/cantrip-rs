@@ -1,0 +1,53 @@
+# Skoa, Embermage grandeur: "Discard another card named Skoa, Embermage, Sacrifice two Mountains: Skoa deals 4 damage to any target."
+# Turn 1 Bot1 casts Skoa from Black Lotus (3), Mountain, Mox Ruby and Mox Jet; the ETB hits Bot2 (20 -> 16). The second Skoa stays in hand.
+# Turn 3 Bot1 plays its second Mountain, then pays grandeur: discards the second Skoa, sacrifices both Mountains, and Bot2 takes 4 (16 -> 12).
+# Graveyard then holds Black Lotus, two Mountains and the discarded Skoa.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Skoa, Embermage
+Skoa, Embermage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skoa, Embermage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Skoa, Embermage.Activate(Ability: Grandeur; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 12
+Bot1.Battlefield.Skoa, Embermage.Power = 4
+Bot1.Battlefield.Mountain = (absent)
+Bot1.Hand.Skoa, Embermage = (absent)
+Bot1.Graveyard.Count = 4
