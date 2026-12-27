@@ -1,0 +1,35 @@
+# Land Grant: "If you have no land cards in hand, you may reveal your hand rather than pay this spell's mana cost." Bot1 holds
+# an Island, so the free way is refused; Mox Emerald and Mox Ruby pay {1}{G} instead and the Forest is found. Only the Forest
+# is revealed, not the hand.
+
+[Bot1 Deck]
+Land Grant
+Mox Emerald
+Mox Ruby
+Island
+Air Elemental
+Air Elemental
+Air Elemental
+Forest
+Air Elemental x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Land Grant.Cast(Ability: Reveal your hand)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Land Grant.Cast
+? Bot1.Mana =
+Bot1.Search(Forest)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island; Air Elemental; Air Elemental; Air Elemental; Forest
+Bot1.Revealed = Forest
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1

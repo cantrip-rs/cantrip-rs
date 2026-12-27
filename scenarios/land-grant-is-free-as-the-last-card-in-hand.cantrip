@@ -1,0 +1,33 @@
+# Land Grant: "If you have no land cards in hand, you may reveal your hand rather than pay this spell's mana cost." With Land
+# Grant the only card in hand there is no land card to stop the free way: an empty hand can be revealed. The Forest is found.
+
+[Bot1 Deck]
+Land Grant
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Memnite
+Forest
+Air Elemental x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Land Grant.Cast(Ability: Reveal your hand)
+Bot1.Search(Forest)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Hand = Forest
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Shuffles = 1
