@@ -1,0 +1,67 @@
+# The Crowd Goes Wild with X = 1 (CR 701.41a, 611.2c): one counter, on the Bears only ({1}{G}, paid by Mox Emerald and Mox Pearl). The Bears
+# becomes 3/3 with trample. Bot2's Memnite has no counter and stays a 1/1, so it blocks the Bears and 2 of the 3 power tramples over:
+# Bot2 goes from 20 to 18. The Memnite dies to the 1 lethal damage assigned to it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Forest
+Grizzly Bears
+The Crowd Goes Wild
+Forest
+Mox Jet
+Forest x12
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.The Crowd Goes Wild.Cast(X: 1)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = Trample

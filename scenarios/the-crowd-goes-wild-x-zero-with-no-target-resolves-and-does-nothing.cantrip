@@ -1,0 +1,26 @@
+# The Crowd Goes Wild with X = 0 (CR 107.3, 601.2b): the cost is {G}, paid by Mox Emerald. Its target is "up to X" creatures, so with X = 0
+# the cast takes no target (CR 115.1): no counters are put, no creature gains trample, and the spell resolves and is put into the
+# graveyard (CR 608.2b). No creature is on either battlefield, so there is no target to choose: a spell that needed one target could not
+# be cast at all.
+
+[Bot1 Deck]
+Mox Emerald
+The Crowd Goes Wild
+Forest
+Forest x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Crowd Goes Wild.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = The Crowd Goes Wild
+Bot1.Battlefield = Mox Emerald

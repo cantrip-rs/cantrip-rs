@@ -1,0 +1,46 @@
+# The Crowd Goes Wild with X = 2 names Bot1's Memnite and Ornithopter. Bot2 kills the Memnite with Lightning Bolt in
+# response. One target is still legal, so the spell resolves (CR 608.2b): the Ornithopter gets its counter and
+# trample.
+
+[Bot1 Deck]
+Black Lotus
+The Crowd Goes Wild
+Memnite
+Ornithopter
+Forest x15
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Crowd Goes Wild.Cast(X: 2)
+Bot1.Target(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+Bot1.Graveyard.Count = 3

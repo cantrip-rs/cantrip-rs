@@ -1,0 +1,62 @@
+# The Crowd Goes Wild with X = 0 puts no counter anywhere, and its last sentence still gives trample to each creature
+# with a +1/+1 counter on it, whoever controls it: Bot2's Memnite got a counter from Snakeskin Veil on turn 2. Bot2's
+# Ornithopter has none and gains nothing. The set is fixed as the spell resolves (CR 611.2c): Bot1's Memnite gets a
+# counter from Snakeskin Veil later that turn and no trample.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+The Crowd Goes Wild
+Memnite
+Snakeskin Veil
+Forest x15
+
+[Bot2 Deck]
+Mox Emerald
+Memnite
+Ornithopter
+Snakeskin Veil
+Forest x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Snakeskin Veil.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.The Crowd Goes Wild.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Trample
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Snakeskin Veil.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Keywords = Hexproof
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Keywords = Trample
