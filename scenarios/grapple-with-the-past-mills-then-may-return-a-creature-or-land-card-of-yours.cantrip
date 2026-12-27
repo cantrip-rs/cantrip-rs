@@ -1,0 +1,57 @@
+# Grapple with the Past mills three first, so a card just milled may come back (the 2016 ruling). The first copy returns Grizzly
+# Bears; an instant card isn't offered. The second, on turn 3, returns nothing though lands are there, and Bot2's Grizzly Bears
+# is not offered.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Grapple with the Past
+Grapple with the Past
+Island
+Island
+Island
+Grizzly Bears
+Island
+Lightning Bolt
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grapple with the Past.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Hand.Grizzly Bears.Colors = Green
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grapple with the Past.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot2.Graveyard = Grizzly Bears
+Bot1.Hand.Grizzly Bears.Colors = Green
