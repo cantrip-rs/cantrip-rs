@@ -1,0 +1,39 @@
+# Sticky Fingers {R} on Bot1's Memnite: it has menace, so Bot2's lone Ornithopter could block the Phyrexian Walker but
+# not it (CR 702.111b), and "Whenever this creature deals combat damage to a player, create a Treasure token" (CR
+# 510.3a). {R} needs red mana and the Aura needs a creature.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Memnite
+Sticky Fingers
+Phyrexian Walker
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Sticky Fingers.Cast(Memnite; Mana: short)
+! Bot1.Hand.Sticky Fingers.Cast(Mox Pearl)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sticky Fingers.Cast(Memnite)
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Keywords = Menace
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite; Phyrexian Walker)
+! Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
