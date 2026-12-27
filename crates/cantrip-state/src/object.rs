@@ -3115,6 +3115,8 @@ pub enum SpellsAllowed {
     InstantOrSorcery,
     /// "You may cast permanent spells from among them" (CR 110.4, 112.1): Arvinox, the Mind Flail.
     Permanent,
+    /// "You may cast it if it's a creature spell": Vivien, Champion of the Wilds.
+    Creature,
 }
 
 /// Whether a permission casts a foretold card for a foretell cost (CR 702.143a), an alternative cost (CR 118.9).
