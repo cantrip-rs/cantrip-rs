@@ -1,0 +1,12 @@
+{
+  "name": "Ulamog's Nullifier",
+  "manaCost": "{2}{U}{B}",
+  "type": "Creature — Eldrazi Processor",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Devoid (This card has no color.)\nFlash\nFlying\nWhen this creature enters, you may put two cards your opponents own from exile into their owners' graveyards. If you do, counter target spell.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

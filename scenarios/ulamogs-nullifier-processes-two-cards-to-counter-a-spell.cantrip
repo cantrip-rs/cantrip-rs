@@ -1,0 +1,57 @@
+# Bot2's three Lotus Petals were exiled by Tormod's Crypt. Flashed in over Memnite, the Nullifier counters it once two
+# of them are put into Bot2's graveyard (CR 608.2d, 701.6a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Tormod's Crypt
+Ulamog's Nullifier
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Lotus Petal
+Lotus Petal
+Lotus Petal
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Battlefield.Lotus Petal#1.Activate(Color: Blue)
+Bot2.Battlefield.Lotus Petal#1.Activate(Color: Blue)
+Bot2.Battlefield.Lotus Petal#1.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lotus Petal; Lotus Petal; Lotus Petal
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulamog's Nullifier.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Choose(Lotus Petal; Lotus Petal)
+
+[Expect]
+Bot2.Graveyard = Memnite; Lotus Petal; Lotus Petal
+Exile = Lotus Petal
+Stack.Count = 0
+Bot1.Battlefield.Ulamog's Nullifier.Keywords = Flash; Flying
+Bot1.Battlefield.Ulamog's Nullifier.Colors = (absent)
