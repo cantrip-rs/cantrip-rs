@@ -1,0 +1,72 @@
+# Spider Spawning: "Create a 1/2 green Spider creature token with reach for each creature card in your graveyard." Bolt kills
+# Memnite on turn 2, so one creature card is in Bot1's graveyard. On turn 5 Bot1 casts Spider Spawning from hand with five mana
+# and one Spider appears (1/2). On turn 7 the flashback {6}{B} is paid by four Forests and three Moxes; the Memnite card still
+# gives one more Spider, and the card is exiled. Battlefield: 9 = 4 Forests + 3 Moxes + 2 Spiders.
+
+[Bot1 Deck]
+Forest
+Memnite
+Mox Emerald
+Spider Spawning
+Forest
+Mox Jet
+Forest
+Mox Pearl
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Spider Spawning.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Spider Token.Toughness = 2
+? Bot1.Battlefield.Spider Token.Power = 1
+? Bot1.Battlefield.Spider Token.Keywords = Reach
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Graveyard.Spider Spawning.Cast(Ability: Flashback)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Count = 9
+
+[Expect]
+Exile = Spider Spawning
+Bot1.Battlefield.Count = 9

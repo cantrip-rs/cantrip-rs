@@ -1,0 +1,44 @@
+# Spider Spawning: "Create a 1/2 green Spider creature token with reach for each creature card in your graveyard." No creature has
+# died, so Bot1's graveyard holds none and the cast on turn 5 makes no Spider: Battlefield stays at 5 (three Forests, two Moxes).
+# Cast from hand for {4}{G}, paid exactly by the three Forests and Mox Emerald and Mox Jet.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Spider Spawning
+Mox Emerald
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Spider Spawning.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Count = 5
+? Bot1.Graveyard.Count = 1
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard.Count = 1
