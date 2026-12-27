@@ -1,0 +1,6 @@
+{
+  "name": "Fell the Pheasant",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Fell the Pheasant deals 5 damage to target creature with flying. Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")"
+}
