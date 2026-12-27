@@ -1,0 +1,8 @@
+{
+  "name": "Sludge Crawler",
+  "manaCost": "{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\nIngest (Whenever this creature deals combat damage to a player, that player exiles the top card of their library.)\n{2}: This creature gets +1/+1 until end of turn."
+}

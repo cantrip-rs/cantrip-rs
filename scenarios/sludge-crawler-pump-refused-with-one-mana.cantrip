@@ -1,0 +1,32 @@
+# Sludge Crawler's {2} pump is refused when Bot1 has only one mana (Mox Pearl's white): the cost needs two mana. It stays 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Sludge Crawler
+Island x16
+
+[Bot2 Deck]
+Swamp x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sludge Crawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Sludge Crawler.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sludge Crawler.Power = 1
+Bot1.Battlefield.Sludge Crawler.Toughness = 1
