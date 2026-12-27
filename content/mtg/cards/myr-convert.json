@@ -1,0 +1,11 @@
+{
+  "name": "Myr Convert",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Phyrexian Myr",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Toxic 1 (Players dealt combat damage by this creature also get a poison counter.)\n{T}, Pay 2 life: Add one mana of any color.",
+  "keywords": [
+    "Toxic 1"
+  ]
+}

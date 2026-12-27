@@ -1,0 +1,31 @@
+# Myr Convert: toxic 1 gives Bot2 a poison counter with its 2 combat damage (CR 702.164c), and its mana ability costs {T}
+# and 2 life and makes one mana of any color.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Myr Convert
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myr Convert.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Myr Convert > Bot2)
+[T5 Bot1.Main1]
+? Bot2.Life = 18
+? Bot2.Poison = 1
+Bot1.Battlefield.Myr Convert.Activate(Color: Red)
+? Bot1.Mana = {R}
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Battlefield.Myr Convert.Tapped = true
+Bot1.Battlefield.Myr Convert.Types = Artifact; Creature
