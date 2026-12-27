@@ -1,0 +1,30 @@
+# Infected Vermin's first ability costs {2}{B} (CR 602.2b): Bot1 is refused it with two Swamps on turn 3 and pays it with three on turn 5.
+[Bot1 Deck]
+Infected Vermin
+Black Lotus
+Swamp x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Infected Vermin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Infected Vermin.Activate(Ability: {2}{B}; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Infected Vermin.Activate(Ability: {2}{B})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot2.Life = 19
