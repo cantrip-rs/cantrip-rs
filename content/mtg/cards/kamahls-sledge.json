@@ -1,0 +1,6 @@
+{
+  "name": "Kamahl's Sledge",
+  "manaCost": "{5}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Kamahl's Sledge deals 4 damage to target creature.\nThreshold — If there are seven or more cards in your graveyard, instead Kamahl's Sledge deals 4 damage to that creature and 4 damage to that creature's controller."
+}

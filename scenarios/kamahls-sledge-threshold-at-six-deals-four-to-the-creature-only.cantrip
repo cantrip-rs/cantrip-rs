@@ -1,0 +1,44 @@
+# Kamahl's Sledge at exactly six cards in Bot1's graveyard is not threshold: its 4 damage goes only to Bot2's Serra Angel (4/4,
+# which dies), and Bot2 stays at 20 life (CR 608.2c). Bot1 casts six Black Lotuses on turn 1 and sacrifices all six on turn 3 for
+# red mana; the eighth card is a Mountain.
+[Bot1 Deck]
+Kamahl's Sledge
+Black Lotus x6
+Mountain x14
+
+[Bot2 Deck]
+Black Lotus x2
+Serra Angel
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 6
+Bot1.Hand.Kamahl's Sledge.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard.Count = 7
