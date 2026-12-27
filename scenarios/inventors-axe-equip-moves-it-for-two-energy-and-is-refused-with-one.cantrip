@@ -1,0 +1,68 @@
+# Inventor's Axe's "Equip—Pay {E}{E}" (CR 702.6a): the two counters from the enters trigger are the whole equip cost, and no mana is paid.
+# The Axe attaches to the Ornithopter on its enters trigger (the only creature then). Memnite (1/1) is cast after that and the Axe moves to
+# it for two energy: Memnite 3/1, Ornithopter back to 0/2. Galvanic Discharge
+# then gives three and Bot1 pays two: with one counter, one short, a second equip is refused.
+
+[Bot1 Deck]
+Ornithopter
+Memnite
+Mox Ruby
+Inventor's Axe
+Mox Ruby
+Galvanic Discharge
+Island x25
+
+[Bot2 Deck]
+Ornithopter
+Island x25
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Inventor's Axe.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(you get; attach it)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inventor's Axe.AttachedTo = Ornithopter
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inventor's Axe.Activate(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Galvanic Discharge.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Number(2)
+? Bot1.Energy = 1
+! Bot1.Battlefield.Inventor's Axe.Activate(Bot1.Battlefield.Ornithopter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Battlefield.Inventor's Axe.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter.Toughness = 2
