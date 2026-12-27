@@ -1,0 +1,42 @@
+# After attacking on turn 3 the Spiritbinder untaps on turn 5: the ability is put on the stack in the upkeep. It can't target the
+# Spiritbinder itself; Bot2's Memnite is chosen, and Bot1 declines to pay, so there is no token.
+
+[Variant]
+Bot2: hand 1; maximum 6
+Bot1: hand 6; maximum 11
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Felhide Spiritbinder
+Ornithopter
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Felhide Spiritbinder.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Felhide Spiritbinder > Bot2)
+[T5 Bot1.Upkeep]
+! Bot1.Target(Felhide Spiritbinder)
+Bot1.Target(Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Decline
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Felhide Spiritbinder; Mox Emerald; Mox Ruby; Ornithopter
