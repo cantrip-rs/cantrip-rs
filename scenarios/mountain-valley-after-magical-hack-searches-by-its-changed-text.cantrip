@@ -1,0 +1,38 @@
+# Mountain Valley reads the land types from its own text (CR 612.2): Magical Hack changes "Mountain" to "Plains" on the land,
+# so the ability refuses the Mountain and finds the Plains.
+
+[Bot1 Deck]
+Mountain Valley
+Mox Sapphire
+Magical Hack
+Island
+Island
+Island
+Island
+Island
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain Valley.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Mountain Valley)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Plains)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain Valley.Activate(Ability: {T}, Sacrifice this land)
+! Bot1.Search(Mountain)
+Bot1.Search(Plains)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Sapphire; Plains
+Bot1.Shuffles = 1
