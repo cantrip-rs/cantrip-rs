@@ -1,0 +1,41 @@
+# Crack Open ({2}{G}): "Destroy target artifact or enchantment. Create a Treasure token." Turn 2 Bot2 casts Memnite and puts Most Wanted, an
+# enchantment Aura, on it, paid for by Black Lotus. On turn 3 Black Lotus pays {G}{G}{G}, and Crack Open destroys Most Wanted (an enchantment,
+# not an artifact), so the Memnite survives. Bot1 gets the Treasure (CR 111.10a).
+
+[Bot1 Deck]
+Black Lotus
+Crack Open
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Most Wanted
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Most Wanted.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Crack Open.Cast(Bot2.Battlefield.Most Wanted)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Most Wanted = (absent)
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Crack Open; Black Lotus
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false
