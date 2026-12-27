@@ -1,0 +1,51 @@
+# Animist's Awakening: the top X cards are revealed, every land among them enters tapped and the rest go to the bottom. With
+# one instant or sorcery card in the graveyard they stay tapped, the Awakening itself, still on the stack, not counted; with
+# exactly two (spell mastery) those lands, both of them, are untapped - and only those: the Forest tapped for mana stays so.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Animist's Awakening
+Animist's Awakening
+Shock
+Mox Ruby
+Memnite
+Forest
+Grizzly Bears
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Animist's Awakening.Cast(X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Shuffles = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Animist's Awakening.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Grizzly Bears = (absent)
