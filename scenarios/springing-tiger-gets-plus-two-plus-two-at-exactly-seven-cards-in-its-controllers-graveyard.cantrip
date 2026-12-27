@@ -1,0 +1,43 @@
+# Springing Tiger, a 3/3: "Threshold — This creature gets +2/+2 as long as there are seven or more cards in your graveyard" (CR 207.2c,
+# 604.1). Six Black Lotuses are sacrificed on turn 1 for {G} each, then the Tiger is cast: six cards, so it is still 3/3 (the ? lines).
+# Turn 3 draws the seventh Lotus, sacrificed for {G}: seven cards, so it is 5/5.
+
+[Bot1 Deck]
+Springing Tiger
+Black Lotus x7
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Springing Tiger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+? Bot1.Battlefield.Springing Tiger.Power = 3
+? Bot1.Battlefield.Springing Tiger.Toughness = 3
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot1.Graveyard.Count = 7
+? Bot1.Battlefield.Springing Tiger.Power = 5
+? Bot1.Battlefield.Springing Tiger.Toughness = 5
+
+[Expect]
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Springing Tiger.Power = 5
+Bot1.Battlefield.Springing Tiger.Toughness = 5
