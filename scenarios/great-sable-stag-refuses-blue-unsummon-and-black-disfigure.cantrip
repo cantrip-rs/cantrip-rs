@@ -1,0 +1,61 @@
+# Great Sable Stag (3/3, {1}{G}{G}): "Protection from blue and from black" (CR 702.16a, 702.16e). Turn 5: Forest, Forest and Plains pay
+# for the Stag. Turn 6 (Bot2's turn): Bot2's blue Unsummon (Island untapped) and black Disfigure (Swamp untapped) are both refused as
+# targets of the Stag. The Stag stays on the battlefield with protection from blue.
+
+[Bot1 Deck]
+Forest
+Forest
+Plains
+Great Sable Stag
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island
+Swamp
+Unsummon
+Disfigure
+Island
+Swamp
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Great Sable Stag.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot1.Battlefield.Great Sable Stag.ProtectionFrom = Black; Blue
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Great Sable Stag)
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Great Sable Stag)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Great Sable Stag.Damage = 0
