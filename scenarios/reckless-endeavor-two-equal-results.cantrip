@@ -1,0 +1,40 @@
+# Reckless Endeavor: two 4s. "The other result" is the other die's 4, so there is nothing to choose: 4 damage and four
+# Treasures.
+
+[Bot1 Deck]
+Mana Crypt
+Mana Crypt
+Black Lotus
+Reckless Endeavor
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4; 4
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Endeavor.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Memnite; Reckless Endeavor; Black Lotus
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Battlefield.Treasure Token#4.Tapped = false
+Bot1.Battlefield.Treasure Token#5 = (absent)

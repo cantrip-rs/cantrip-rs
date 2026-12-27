@@ -1,0 +1,60 @@
+# Reckless Endeavor {5}{R}{R}: two d12, a 2 and a 5. Bot1 takes the higher result as damage: 5 to each creature, its own
+# too, and two Treasures. Six other mana and one {R} don't cast it.
+
+[Bot1 Deck]
+Mana Crypt
+Mana Crypt
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Memnite
+Reckless Endeavor
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Caelorna, Coral Tyrant
+Island x20
+
+[Dice]
+1; 1; 2; 5
+
+[Actions]
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Reckless Endeavor.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Reckless Endeavor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Deal damage equal to the higher result)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.DiceRolled = d12: 2; d12: 5
+Bot1.Graveyard = Memnite; Reckless Endeavor
+Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 5
+Bot2.Life = 20
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)
