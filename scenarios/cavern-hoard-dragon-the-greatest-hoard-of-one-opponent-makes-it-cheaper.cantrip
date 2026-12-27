@@ -1,0 +1,63 @@
+# Cavern-Hoard Dragon {7}{R}{R}: Bot2 controls three artifacts and Bot3 two, so X is 3, the most a single opponent
+# controls, not the sum and not Bot1's own six (CR 601.2f). It costs {4}{R}{R}: five mana are too few and six are exact.
+# With flying, trample and haste it hits Bot3 at once, and Bot1 creates a Treasure for each of Bot3's artifacts as the
+# ability resolves (CR 608.2h): one is left after Bot3 uses the Lotus Petal.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Cavern-Hoard Dragon
+Ornithopter
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Welding Jar
+Memnite
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Lotus Petal
+Welding Jar
+Swamp x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Welding Jar.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Lotus Petal.Cast
+Bot3.Hand.Welding Jar.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Cavern-Hoard Dragon.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cavern-Hoard Dragon.Cast
+? Bot1.Mana =
+[T4 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Cavern-Hoard Dragon.Keywords = Flying; Haste; Trample
+Bot1.Attack(Cavern-Hoard Dragon > Bot3)
+[T4 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot3.Battlefield.Lotus Petal.Activate(Color: Red)
+[T4 Bot1.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Life = 20
+Bot3.Life = 14
+Bot3.Graveyard = Lotus Petal
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
