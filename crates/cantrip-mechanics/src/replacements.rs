@@ -393,6 +393,20 @@ pub fn exile_instead_apply_granted(q: &dyn Query, asker: &Asker, _: ObjectId, pr
     exile_instead_apply(q, asker, proposal);
 }
 
+fn the_spell_would_go_to_a_graveyard(_: &dyn Query, _: &Asker, spell: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.object == spell && z.from.is(ZoneKind::Stack) && z.to.is(ZoneKind::Graveyard))
+}
+
+/// "If a spell cast this way would be put into a graveyard, exile it instead" (CR 614.1a, 608.2n, 701.6a): any graveyard, as the spell
+/// resolves or as it is countered. A way's `spell_replacement`. Bösium Strip and Urabrask's The Great Work print it.
+pub const SPELL_EXILED_INSTEAD_OF_A_GRAVEYARD: GrantedReplacementDef = granted_replacement(
+    ReplacementKind::ZoneChange,
+    the_spell_would_go_to_a_graveyard,
+    exile_instead_apply_granted,
+    "exiled instead of put into a graveyard",
+)
+.text("If a spell cast this way would be put into a graveyard, exile it instead.");
+
 /// "If that creature would die this turn, exile it instead" (CR 614.1a, 700.4, 611.2c): a replacement effect the spell or
 /// ability makes about one object for the turn, not an ability the creature gains. "Dies" means a move from the battlefield
 /// to a graveyard (CR 700.4); the bound object remains covered after losing its creature type, but not when returned to hand.
