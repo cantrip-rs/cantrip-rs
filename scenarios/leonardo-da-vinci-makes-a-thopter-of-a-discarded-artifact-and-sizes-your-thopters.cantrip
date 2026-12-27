@@ -1,0 +1,78 @@
+# {2}{U}, {T}: Bot1 draws, discards Ichor Wellspring and exiles it for a token that is a 0/2 Thopter artifact creature with flying and draws
+# a card as it enters. Then {3}{U}{U} with four cards in hand: the token is 4/4 until end of turn, though Bot1 then casts Ornithopter from
+# its hand (X was fixed). That Ornithopter, which came later, and Bot2's stay 0/2, and Leonardo stays 3/3.
+
+[Variant]
+Bot1: hand 14; maximum 40
+
+[Bot1 Deck]
+Gleemox x11
+Leonardo da Vinci
+Ichor Wellspring
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Leonardo da Vinci.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Leonardo da Vinci.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ichor Wellspring)
+? Bot1.Battlefield.Ichor Wellspring.Token = true
+? Exile = Ichor Wellspring
+? Bot1.Graveyard.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ichor Wellspring.Types = Artifact; Creature
+? Bot1.Battlefield.Ichor Wellspring.Subtypes = Thopter
+? Bot1.Battlefield.Ichor Wellspring.Colors = (absent)
+? Bot1.Battlefield.Ichor Wellspring.Keywords = Flying
+? Bot1.Battlefield.Ichor Wellspring.Power = 0
+? Bot1.Battlefield.Ichor Wellspring.Toughness = 2
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Blue)
+Bot1.Battlefield.Leonardo da Vinci.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.Ichor Wellspring.Power = 4
+? Bot1.Battlefield.Ichor Wellspring.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Leonardo da Vinci.Power = 3
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ichor Wellspring.Power = 0
+Bot1.Battlefield.Ichor Wellspring.Toughness = 2
