@@ -1,0 +1,30 @@
+# Deadeye Plunderers ({3}{U}{B}, 3/3, +1/+1 for each artifact you control): two Black Lotuses make blue and black for five mana, and
+# both are sacrificed, so no artifact is left and Deadeye stays 3/3.
+
+[Bot1 Deck]
+Black Lotus x2
+Deadeye Plunderers
+Swamp
+Island
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#2.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Deadeye Plunderers.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Deadeye Plunderers.Power = 3
+Bot1.Battlefield.Deadeye Plunderers.Toughness = 3
+Bot1.Graveyard = Black Lotus; Black Lotus
