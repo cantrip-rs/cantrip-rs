@@ -1,0 +1,79 @@
+# Crawl from the Cellar hand-cast on Turn 3 (Gravecrawler A back to hand; Gravecrawler B gets its counter, 3/2). Bot2 Bolts B on Turn 4,
+# and Bot1 recasts A on Turn 5 with three Swamps (flashback refused with mana short). On Turn 7, with four Swamps, flashback {3}{B}:
+# B (in the graveyard) returns to hand, A (the Zombie) gets the counter (3/2), and Crawl is exiled.
+
+[Bot1 Deck]
+Swamp
+Gravecrawler
+Crawl from the Cellar
+Gravecrawler
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Crawl from the Cellar.Cast
+Bot1.Target(Bot1.Graveyard.Gravecrawler)
+Bot1.Target(Bot1.Battlefield.Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gravecrawler)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Graveyard.Crawl from the Cellar.Cast(Ability: Flashback; Mana: short)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gravecrawler.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Graveyard.Crawl from the Cellar.Cast(Ability: Flashback)
+Bot1.Target(Bot1.Graveyard.Gravecrawler)
+Bot1.Target(Bot1.Battlefield.Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Exile = Crawl from the Cellar
+Bot1.Battlefield.Gravecrawler.Power = 3
+Bot1.Battlefield.Gravecrawler.Toughness = 2
+Bot1.Graveyard.Count = 0
