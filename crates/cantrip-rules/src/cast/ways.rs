@@ -591,9 +591,10 @@ impl<'a> Ways<'a> {
         // A way a permanent gives that is a permission to cast cards from a graveyard (Lurrus of the Dream-Den) or from outside
         // the game (The Holodeck, CR 400.11b), judged on each face: from a sideboard it is the only thing that lets a card be
         // cast (CR 601.3, 604.1).
-        if own && matches!(zone.kind(), ZoneKind::Graveyard | ZoneKind::Sideboard) {
+        // Another player's graveyard is open only to a way that names any graveyard (`GrantedWay::any_graveyard`).
+        if own && zone.is(ZoneKind::Sideboard) || zone.is(ZoneKind::Graveyard) {
             for way in self.granted() {
-                if way.what.permission && way.what.from == zone.kind() {
+                if way.what.permission && way.what.from == zone.kind() && (own || way.what.any_graveyard) {
                     routes.push(Route::granted(way));
                 }
             }
@@ -807,7 +808,7 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
         return false;
     }
     let ways = Ways::new(cx, player, When::Priority { instants }, Vec::new());
-    for zone in cast_zones(cx, player, barred) {
+    for zone in cast_zones(cx, player, barred, ways.granted()) {
         for &card in cx.s().zone(zone) {
             if zone.is(ZoneKind::Command) && (cx.s().obj(card).owner != player || !cx.s().obj(card).commander) {
                 continue;
@@ -849,14 +850,16 @@ fn each_way(cx: &Cx, player: PlayerId, instants: bool, f: &mut dyn FnMut(ObjectI
 
 /// The zones `player` may cast from other than a library (CR 601.3): any player's exile, for a card a permission lets them
 /// cast from there; their own hand and graveyard; another player's hand an effect lets them play from (Sen Triplets); and
-/// another player's graveyard when an explicit permission covers a card there (Havengul Lich, CR 601.3). A zone a rule forbids
-/// them to cast from (`barred`, CR 101.2) is not looked in.
-fn cast_zones<'a>(cx: &'a Cx, player: PlayerId, barred: static_rules::CastBarred) -> impl Iterator<Item = Zone> + 'a {
-    let borrowed = (!cx.s().permissions.is_empty()).then(|| {
+/// another player's graveyard when an explicit permission covers a card there (Havengul Lich, CR 601.3) or one of the ways
+/// given (`granted`) casts from any graveyard (`GrantedWay::any_graveyard`: The Great Work). A zone a rule forbids them to
+/// cast from (`barred`, CR 101.2) is not looked in.
+fn cast_zones<'a>(cx: &'a Cx, player: PlayerId, barred: static_rules::CastBarred, granted: &[Given<GrantedWay>]) -> impl Iterator<Item = Zone> + 'a {
+    let any = granted.iter().any(|w| w.what.permission && w.what.any_graveyard);
+    let borrowed = (any || !cx.s().permissions.is_empty()).then(|| {
         cx.s().seats().filter(move |&owner| {
-            owner != player && cx.s().permissions.iter().any(|p| {
+            owner != player && (any || cx.s().permissions.iter().any(|p| {
                 p.player == player && matches!(p.what, Playable::Card(card) if cx.s().obj(card).zone == Zone::graveyard(owner))
-            })
+            }))
         }).map(Zone::graveyard)
     }).into_iter().flatten();
     let hands = cx.s().seats().filter(move |&owner| {
