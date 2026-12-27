@@ -1,0 +1,8 @@
+{
+  "name": "Elite Skirmisher",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Heroic — Whenever you cast a spell that targets this creature, you may tap target creature."
+}
