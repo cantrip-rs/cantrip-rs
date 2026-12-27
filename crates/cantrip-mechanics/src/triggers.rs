@@ -1983,6 +1983,15 @@ pub const fn cycling(mana: ManaCost, text: &'static str) -> AbilityDef {
         .cycling()
 }
 
+/// Cycling whose cost is no mana (CR 702.29a): "[price], Discard this card: Draw a card", from the hand. `price` is all of the cost
+/// but the discard, `text` the ability's full text. Street Wraith ("Cycling—Pay 2 life") and Edge of Autumn
+/// ("Cycling—Sacrifice a land") print it.
+pub const fn cycling_with_cost(price: Cost, text: &'static str) -> AbilityDef {
+    ability(price.and(part(&crate::cycling::DISCARD, 1)), cycle_draw, text)
+        .from(ZoneKind::Hand)
+        .cycling()
+}
+
 /// "Whenever a creature you control becomes blocked" (CR 509.1h, 603.2), as General Marhault Elsdragon, Gustcloak Savior and Cunning
 /// Evasion print it: once for each creature of yours that becomes blocked, however
 /// many creatures block it, that creature the subject; with `once_per_batch`, "whenever one or more creatures you control become
@@ -5813,6 +5822,13 @@ fn cast_this_spell_or_this_attacks(q: &dyn Query, source: ObjectId, event: &Even
 }
 pub const CAST_THIS_SPELL_OR_THIS_ATTACKS: Trigger = when(EventMask(EventMask::SPELL_CAST.0 | EventMask::ATTACKS.0), cast_this_spell_or_this_attacks)
     .functions_in(ZoneKinds(ON_THE_STACK.0 | ON_THE_BATTLEFIELD.0));
+/// "When you cast or cycle this card" (CR 603.2, 702.29c, 113.6k): one ability with two trigger conditions, the first functioning
+/// from the stack and the second from whatever zone the cycled card winds up in. Drownyard Lurker and Warped Tusker print it.
+fn you_cast_or_cycle_this(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    cast_this_spell(q, me.source, event).or_else(|| you_cycle_this_card(q, me, event))
+}
+pub const YOU_CAST_OR_CYCLE_THIS: Trigger = when_asked(EventMask(EventMask::SPELL_CAST.0 | EventMask::CYCLED.0), you_cast_or_cycle_this)
+    .functions_in(ZoneKinds(ON_THE_STACK.0 | WHERE_A_DISCARD_ENDS.0));
 pub const THIS_ENTERS_OR_ATTACKS: Trigger = when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::ATTACKS.0), this_enters_or_attacks);
 pub const THIS_ENTERS_OR_BECOMES_MONSTROUS: Trigger =
     when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::MONSTROUS.0), this_enters_or_becomes_monstrous);

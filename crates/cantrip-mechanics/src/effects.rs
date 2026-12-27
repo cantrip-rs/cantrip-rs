@@ -6720,7 +6720,8 @@ pub fn damage_each_creature_with_flying_and_each_player(g: &mut dyn Game, item: 
 }
 
 /// "[This] deals `N` damage to each creature with flying and each player" as a spell's or ability's whole effect:
-/// `damage_each_creature_with_flying_and_each_player` for a printed number. Cloudthresher (2) and Ifh-Bíff Efreet (1) print it.
+/// `damage_each_creature_with_flying_and_each_player` for a printed number. Cloudthresher (2), Ifh-Bíff Efreet (1) and Claws of
+/// Wirewood (3) print it.
 pub fn deals_to_each_creature_with_flying_and_each_player<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     damage_each_creature_with_flying_and_each_player(g, item, N);
     Ok(())
@@ -7007,8 +7008,8 @@ pub fn gain_indestructible_until_end_of_turn(g: &mut dyn Game, source: ObjectId,
 }
 
 /// "Target creature gains indestructible until end of turn" (CR 702.12b, 611.2a), the creature being the ability's first target;
-/// nothing if it is no longer a legal target as the spell or ability resolves (CR 608.2b). Valorous Stance's first mode and
-/// Burdened Stoneback print it.
+/// nothing if it is no longer a legal target as the spell or ability resolves (CR 608.2b). Valorous Stance's first mode,
+/// Burdened Stoneback and Without Weakness (a creature you control) print it.
 pub fn target_creature_gains_indestructible(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     first_target_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::Indestructible]).0 }>(g, item)
 }

@@ -108,6 +108,13 @@ fn enchanted_object_leaves(condition: &str) -> bool {
 
 /// The zones one trigger condition functions in (`said_zones`); `text` is the whole ability's.
 fn condition_zones(condition: &str, text: &str, name: &str) -> ZoneKinds {
+    // One condition of two events, the cast on the stack and the cycling where the card winds up (CR 702.29c): "when you cast or
+    // cycle [this card]" (Drownyard Lurker).
+    if let Some(what) = condition.strip_prefix("when you cast or cycle ") {
+        if what == "this card" || what == name {
+            return ON_THE_STACK.union(WHERE_A_DISCARD_ENDS);
+        }
+    }
     if condition.contains("cast this spell") || (condition == "when you do" && text.contains("this spell")) {
         return ON_THE_STACK;
     }
@@ -236,6 +243,9 @@ fn the_reader_reads_the_printed_forms() {
         ("When a spell or ability an opponent controls causes you to discard this card, return it to your hand.", "Quagnoth", WHERE_A_DISCARD_ENDS),
         // Not CR 113.6m's graveyard alone: the discard is the event, wherever the card went.
         ("When a spell or ability an opponent controls causes you to discard this card, return this card from your graveyard to the battlefield with a +1/+1 counter on it at the beginning of the next end step.", "Sand Golem", WHERE_A_DISCARD_ENDS),
+        ("When you cast or cycle Drownyard Lurker, draw a card.", "Drownyard Lurker", ON_THE_STACK.union(WHERE_A_DISCARD_ENDS)),
+        ("When you cast or cycle this card, draw a card.", "Test", ON_THE_STACK.union(WHERE_A_DISCARD_ENDS)),
+        ("When you cast or cycle another card, draw a card.", "Test", ON_THE_BATTLEFIELD),
         ("Whenever you cycle or discard another card, scry 1.", "Test", ON_THE_BATTLEFIELD),
         ("Offspring {2} (You may pay an additional {2} as you cast this spell.)", "Pawpatch Recruit", ON_THE_BATTLEFIELD),
         ("Whenever you cast a colorless spell, exile up to one target permanent that's one or more colors.", "Ugin, Eye of the Storms", ON_THE_BATTLEFIELD),
