@@ -1,0 +1,8 @@
+{
+  "name": "Wernog, Rider's Chaplain",
+  "manaCost": "{W}{B}",
+  "type": "Legendary Creature — Human",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When Wernog, Rider's Chaplain enters or leaves the battlefield, each opponent may investigate. Each opponent who doesn't loses 1 life. You investigate X times, where X is one plus the number of opponents who investigated this way.\nPartner—Friends forever (You can have two commanders if both have this ability.)"
+}
