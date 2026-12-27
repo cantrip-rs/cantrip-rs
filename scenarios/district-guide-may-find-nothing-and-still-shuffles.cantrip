@@ -1,0 +1,31 @@
+# District Guide: Bot1 accepts the search and finds nothing although a Forest and a Gate are there (CR 701.23b); nothing is revealed
+# and the library is still shuffled.
+
+[Bot1 Deck]
+Black Lotus
+District Guide
+Plains x5
+Forest
+Azorius Guildgate
+Plains x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.District Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 10
+Bot1.Revealed = (absent)
+Bot1.Searches = 1
+Bot1.Shuffles = 1

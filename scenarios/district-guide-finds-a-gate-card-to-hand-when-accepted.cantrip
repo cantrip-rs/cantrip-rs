@@ -1,0 +1,33 @@
+# District Guide, {2}{G} creature: "When this creature enters, you may search your library for a basic land card or Gate card, reveal
+# it, put it into your hand, then shuffle." (CR 603.6a, 701.23). Paid with Black Lotus (three green). Bot1 accepts; the Tropical
+# Island is refused (neither basic nor a Gate), and Azorius Guildgate (a Gate card, nonbasic) is found.
+
+[Bot1 Deck]
+Black Lotus
+District Guide
+Plains x5
+Azorius Guildgate
+Tropical Island
+Island
+Forest
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.District Guide.Cast
+Bot1.Pass
+Bot1.Accept
+! Bot1.Search(Tropical Island)
+Bot1.Search(Azorius Guildgate)
+
+[Expect]
+Bot1.Battlefield = District Guide
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Azorius Guildgate
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = Azorius Guildgate
