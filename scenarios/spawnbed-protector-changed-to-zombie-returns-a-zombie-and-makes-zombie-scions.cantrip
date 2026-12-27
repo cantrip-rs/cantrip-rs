@@ -1,0 +1,62 @@
+# Artificial Evolution changes "Eldrazi" to "Zombie" in Spawnbed Protector's text (CR 612.2): it now returns a Zombie
+# creature card, not an Eldrazi one, and its new tokens are Zombie Scions. Its first two end steps make Eldrazi Scions.
+
+[Bot1 Deck]
+Underground Sea
+Black Lotus
+Black Lotus
+Black Lotus
+Spawnbed Protector
+Walking Corpse
+Dread Drone
+One with Nothing
+Artificial Evolution
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Underground Sea.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Spawnbed Protector.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Underground Sea.Activate(Ability: {B})
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+[T5 Bot1.Main1]
+Bot1.Battlefield.Underground Sea.Activate(Ability: {U})
+Bot1.Hand.Artificial Evolution.Cast(Spawnbed Protector)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Eldrazi)
+Bot1.Modes(Zombie)
+! Bot1.Target(Dread Drone)
+Bot1.Target(Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Hand.Walking Corpse.Power = 2
+Bot1.Graveyard.Dread Drone.Power = 4
+Bot1.Battlefield.Spawnbed Protector.Subtypes = Zombie
+Bot1.Battlefield.Zombie Scion Token#2.Subtypes = Scion; Zombie
+Bot1.Battlefield.Eldrazi Scion Token#4.Power = 1
+Bot1.Battlefield.Count = 8

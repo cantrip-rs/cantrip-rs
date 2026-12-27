@@ -1,0 +1,53 @@
+# Spawnbed Protector's ruling (2024-06-07): a chosen target that is illegal as the ability resolves means none of its
+# effects happen (CR 608.2b). Tormod's Crypt exiles the targeted Dread Drone in response, and no Scion is made.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+One with Nothing
+Dread Drone
+Tormod's Crypt
+Spawnbed Protector
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+# Six mana is one short of {7}.
+! Bot1.Hand.Spawnbed Protector.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spawnbed Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Dread Drone)
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Exile = Black Lotus; Black Lotus; Black Lotus; Dread Drone; One with Nothing; Tormod's Crypt
+Bot1.Hand.Count = 0
+Bot1.Battlefield = Spawnbed Protector

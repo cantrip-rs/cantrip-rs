@@ -1,0 +1,80 @@
+# "Up to one": Bot1 has an Eldrazi creature card at its first end step, chooses none and still gets two Scions. Bot2 then
+# steals the Protector with Act of Treason: at Bot2's end step "your graveyard" and "your hand" are Bot2's, and the Scions
+# are Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+One with Nothing
+Dread Drone
+Spawnbed Protector
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Act of Treason
+One with Nothing
+Mist Intruder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Spawnbed Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Dread Drone.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Spawnbed Protector)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Target(Bot1.Graveyard.Dread Drone)
+Bot2.Target(Mist Intruder)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Spawnbed Protector.Power = 6
+Bot1.Battlefield.Eldrazi Scion Token#2.Power = 1
+Bot1.Battlefield.Eldrazi Scion Token#3 = (absent)
+Bot2.Battlefield.Eldrazi Scion Token#2.Power = 1
+Bot2.Battlefield.Eldrazi Scion Token#3 = (absent)
+Bot2.Hand.Mist Intruder.Power = 1
+Bot1.Graveyard.Dread Drone.Power = 4

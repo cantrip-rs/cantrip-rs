@@ -1,0 +1,84 @@
+# Spawnbed Protector costs {7} and is a colorless 6/8 Eldrazi. At its controller's end step it returns up to one Eldrazi
+# creature card from that player's graveyard (not Bot2's, not the Kindred Eldritch Immunity, not Memnite, and not two) and
+# makes two 1/1 colorless Eldrazi Scions that sacrifice for {C}. Bot2's end step does nothing.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+One with Nothing
+Dread Drone
+Mist Intruder
+Eldritch Immunity
+Memnite
+Black Lotus
+Spawnbed Protector
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+One with Nothing
+Dread Drone
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Spawnbed Protector.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Dread Drone)
+! Bot1.Target(Eldritch Immunity)
+! Bot1.Target(Memnite)
+! Bot1.Target(Dread Drone; Mist Intruder)
+Bot1.Target(Dread Drone)
+? Step = End
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Scion Token#2.Power = 1
+[T7 Bot1.Main1]
+# The Protector, Mox Jet and two Scions: none was made at Bot2's end step.
+? Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Scion Token#1.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Hand.Dread Drone.Power = 4
+Bot1.Battlefield.Spawnbed Protector.Power = 6
+Bot1.Battlefield.Spawnbed Protector.Toughness = 8
+Bot1.Battlefield.Spawnbed Protector.Types = Creature
+Bot1.Battlefield.Spawnbed Protector.Subtypes = Eldrazi
+Bot1.Battlefield.Spawnbed Protector.Colors = (absent)
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Battlefield.Eldrazi Scion Token.Toughness = 1
+Bot1.Battlefield.Eldrazi Scion Token.Colors = (absent)
+Bot1.Battlefield.Eldrazi Scion Token.Subtypes = Eldrazi; Scion
+Bot2.Battlefield.Eldrazi Scion Token = (absent)
+Bot2.Graveyard.Dread Drone.Power = 4
