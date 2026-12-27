@@ -1,0 +1,37 @@
+# Assassin Gauntlet, Equip {2}: three of four Moxes pay for it, and it attaches to Memnite as it enters. The one Mox left cannot
+# pay the equip onto Ornithopter (CR 118.3), so it stays on Memnite.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Assassin Gauntlet
+Memnite
+Ornithopter
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Assassin Gauntlet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Assassin Gauntlet.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Assassin Gauntlet.AttachedTo = Memnite
+Bot1.Battlefield.Ornithopter.Power = 0
