@@ -1,0 +1,53 @@
+# The first Shadow finds a counter and Bot1 removes none: no card, no life. After the Ballista pings Bot2 with its counter and
+# dies, the second finds no counters and asks nothing (CR 107.1c).
+
+[Bot1 Deck]
+Eventide's Shadow
+Eventide's Shadow
+Walking Ballista
+Black Lotus
+Black Lotus
+Mox Jet
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Eventide's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters()
+? Bot1.Life = 20
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Walking Ballista.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Eventide's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Stack.Count = 0
+Bot1.Graveyard.Count = 5

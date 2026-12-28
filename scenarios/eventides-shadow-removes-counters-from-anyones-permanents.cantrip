@@ -1,0 +1,54 @@
+# Eventide's Shadow takes all of Jace's loyalty and one of the two +1/+1 counters on Bot1's Walking Ballista: Bot1 draws
+# four and loses 4 life, Jace, with no loyalty, dies, and the Ballista keeps its other counter (CR 122.1, 704.5i).
+# Eventide's Shadow {4}{B}: Sorcery - Remove any number of counters from among permanents on the battlefield. You draw cards
+# and lose life equal to the number of counters removed this way.
+
+[Bot1 Deck]
+Eventide's Shadow
+Walking Ballista
+Black Lotus
+Black Lotus
+Mox Jet
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Jace Beleren
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Eventide's Shadow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters(Jace Beleren: 3; Walking Ballista: 1)
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard = Jace Beleren; Black Lotus
+Bot1.Graveyard = Eventide's Shadow; Black Lotus; Black Lotus
