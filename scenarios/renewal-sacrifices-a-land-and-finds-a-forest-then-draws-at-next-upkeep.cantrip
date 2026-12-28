@@ -1,0 +1,50 @@
+# Renewal: "As an additional cost to cast this spell, sacrifice a land" (CR 118.8). Bot1 plays a Forest, pays {2}{G} with three
+# Moxen, sacrifices that Forest, and finds a basic Forest that enters untapped; the library is shuffled. The draw comes at the
+# next turn's upkeep (Bot2's T2 upkeep, not Bot1's own) and only once: T3's draw is the normal one. Bot2's library is untouched.
+
+[Bot1 Deck]
+Forest
+Renewal
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island
+Plains
+Forest
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Renewal.Cast
+Bot1.Search(Forest)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Shuffles = 1
+? Bot1.Hand.Count = 2
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 3
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Sapphire; Forest
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Graveyard = Renewal; Forest
+Bot1.Library.Count = 9
+Bot2.Library.Count = 12
+Bot2.Shuffles = 0

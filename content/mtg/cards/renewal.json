@@ -1,0 +1,6 @@
+{
+  "name": "Renewal",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, sacrifice a land.\nSearch your library for a basic land card, put that card onto the battlefield, then shuffle.\nDraw a card at the beginning of the next turn's upkeep."
+}
