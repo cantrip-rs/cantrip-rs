@@ -1,0 +1,61 @@
+# Duggan's power and toughness are each equal to its hand size, a characteristic-defining ability (CR 613.4a, 604.3). If Duggan loses
+# all abilities, that ability is gone and its printed P/T is 0/0 (lost_pt(0, 0), as Tishana). Abigale, Eloquent First-Year's ETB
+# ("up to one other target creature loses all abilities") targets Duggan on turn 5 with Mox Jet and Mox Pearl, so Duggan becomes 0/0
+# and dies as a state-based action (CR 704.5f). Duggan's cast on turn 3 gives it a Clue; the Clue is not checked here.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Duggan, Private Detective
+Abigale, Eloquent First-Year
+Island
+Island x12
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Duggan, Private Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Abigale, Eloquent First-Year.Cast
+Bot1.Target(Duggan, Private Detective)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Duggan, Private Detective

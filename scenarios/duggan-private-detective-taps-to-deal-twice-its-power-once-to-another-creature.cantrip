@@ -1,0 +1,78 @@
+# The Most Important Punch in History ({1}{G}, {T}): "Duggan deals damage equal to twice its power to another target creature.
+# Activate only once." (CR 120.3, 602.5b, 608.2h). On turn 5 Bot1 has played an Island, so Duggan is 3/3 (hand: Island, Forest,
+# Plains) and deals 6 to Bot2's Tasseled Dromedary (0/4, so 3 damage would not kill it), which dies. Duggan cannot target itself (it is not "another" creature).
+# Bot2 cast Tasseled Dromedary ({W}) on turn 4 with its second Plains. On turn 7 Duggan is untapped, the mana is there and
+# Memnite is a legal target, but the ability has been activated once (CR 602.5b).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Duggan, Private Detective
+Island
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Tasseled Dromedary
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Duggan, Private Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Tasseled Dromedary.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Duggan, Private Detective.Activate(Bot1.Battlefield.Duggan, Private Detective)
+Bot1.Battlefield.Duggan, Private Detective.Activate(Bot2.Battlefield.Tasseled Dromedary)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Tasseled Dromedary
+? Stack.Count = 0
+? Bot1.Battlefield.Duggan, Private Detective.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Duggan, Private Detective.Tapped = false
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Duggan, Private Detective.Activate(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot2.Battlefield = Plains; Plains; Memnite
+Bot2.Graveyard = Tasseled Dromedary

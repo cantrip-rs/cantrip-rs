@@ -1,0 +1,52 @@
+# Duggan, Private Detective ({2}{G}{U}): "Duggan's power and toughness are each equal to the number of cards in your hand." and
+# "Whenever Duggan enters or attacks, investigate." (CR 613.4a/b, 603.2, 701.16a). Bot1 casts four moxen on turn 1 (hand: Duggan,
+# Island, Forest), draws Plains on turn 3, taps the moxen for {2}{G}{U} and casts Duggan: the hand is Island, Forest, Plains,
+# so Duggan is 3/3 and the enters trigger makes one Clue for Bot1.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Duggan, Private Detective
+Island
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Duggan, Private Detective.Cast
+? Bot1.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Duggan, Private Detective.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Clue Token; Duggan, Private Detective; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Duggan, Private Detective.Power = 3
+Bot1.Battlefield.Duggan, Private Detective.Toughness = 3
+Bot1.Hand.Count = 3
+Stack.Count = 0
