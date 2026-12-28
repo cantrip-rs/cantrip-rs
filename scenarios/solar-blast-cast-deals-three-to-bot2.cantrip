@@ -1,0 +1,27 @@
+# Solar Blast costs {3}{R}: Black Lotus (RRR) and a Mountain are four mana. Bot1 casts it at Bot2, which takes 3 (20 -> 17).
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Solar Blast
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Solar Blast.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Graveyard.Count = 2
