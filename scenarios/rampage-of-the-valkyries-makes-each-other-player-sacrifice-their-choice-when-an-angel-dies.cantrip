@@ -1,0 +1,92 @@
+# Rampage of the Valkyries: an entering Angel (4/4 white, flying and vigilance), and "Whenever an Angel you control
+# dies, each other player sacrifices a creature of their choice." Bot3 Murders the Angel on Bot3's turn: the active
+# player chooses first, then Bot2 in turn order (CR 101.4, the ruling), and the chosen creatures go together. Bot1's
+# Memnite stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rampage of the Valkyries
+Memnite
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x15
+
+[Bot3 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Murder
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Rampage of the Valkyries.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Angel Token.Keywords = Flying; Vigilance
+? Bot1.Battlefield.Angel Token.Power = 4
+? Bot1.Battlefield.Angel Token.Colors = White
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Murder.Cast(Bot1.Battlefield.Angel Token)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Choose(Memnite)
+? Bot3.Chose = Memnite
+? Bot3.Battlefield.Memnite.Power = 1
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter = (absent)
+Bot3.Battlefield.Memnite = (absent)
+Bot3.Battlefield.Ornithopter.Power = 0
+Stack.Count = 0

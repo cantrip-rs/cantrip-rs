@@ -1,0 +1,6 @@
+{
+  "name": "Rampage of the Valkyries",
+  "manaCost": "{3}{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create a 4/4 white Angel creature token with flying and vigilance.\nWhenever an Angel you control dies, each other player sacrifices a creature of their choice."
+}
