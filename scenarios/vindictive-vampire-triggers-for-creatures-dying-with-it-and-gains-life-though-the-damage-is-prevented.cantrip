@@ -1,0 +1,85 @@
+# Vindictive Vampire: "Whenever another creature you control dies, this creature deals 1 damage to each opponent and you
+# gain 1 life." Bot2 Bolts one of Bot1's Memnites: Bot2 takes 1 and Bot1 gains 1. Bot2's Wrath of God then kills the Vampire,
+# Bot1's other Memnite and Bot2's Memnite: one trigger (Bot1's Memnite; the ruling), none for itself or Bot2's creature. Bot2
+# answers with Healing Salve, preventing the damage; Bot1 still gains the life (CR 608.2c).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Vindictive Vampire
+Memnite
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Ruby
+Memnite
+Wrath of God
+Healing Salve
+Lightning Bolt
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vindictive Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot1.Life = 21
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 22
+Stack.Count = 0
