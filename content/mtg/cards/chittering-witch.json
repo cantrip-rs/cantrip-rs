@@ -1,0 +1,8 @@
+{
+  "name": "Chittering Witch",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, create a number of 1/1 black Rat creature tokens equal to the number of opponents you have.\n{1}{B}, Sacrifice a creature: Target creature gets -2/-2 until end of turn."
+}
