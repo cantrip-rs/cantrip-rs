@@ -1,0 +1,75 @@
+# Storm King's Thunder ({X}{R}{R}{R}): "When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose
+# new targets for the copies." Bot1 casts it for X = 2 on turn 5 with three Mountains and two Moxen (Mox Sapphire, Mox Jet) for the
+# {2}{R}{R}{R}, and Mox Ruby pays the {R} of the Lightning Bolt it casts the same turn. The delayed ability carries 2, so the Bolt is copied
+# twice (CR 603.7b, 707.10c); each copy is aimed at Bot2 again. Bot2 goes 20 to 11: the original and both copies deal 3 each.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Storm King's Thunder
+Lightning Bolt
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain#1.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Storm King's Thunder.Cast(X: 2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 11
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 11
+Bot1.Graveyard = Lightning Bolt; Storm King's Thunder

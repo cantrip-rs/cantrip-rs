@@ -1,0 +1,6 @@
+{
+  "name": "Storm King's Thunder",
+  "manaCost": "{X}{R}{R}{R}",
+  "type": "Instant",
+  "oracleText": "When you next cast an instant or sorcery spell this turn, copy that spell X times. You may choose new targets for the copies."
+}
