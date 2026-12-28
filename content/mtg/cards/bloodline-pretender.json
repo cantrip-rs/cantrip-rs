@@ -1,0 +1,11 @@
+{
+  "name": "Bloodline Pretender",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Shapeshifter",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Changeling (This card is every creature type.)\nAs this creature enters, choose a creature type.\nWhenever another creature you control of the chosen type enters, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Changeling"
+  ]
+}
