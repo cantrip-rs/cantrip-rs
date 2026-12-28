@@ -1,0 +1,28 @@
+# Fledgling Imp: "{B}, Discard a card". Bot1 has cards to discard, but the one mana in its pool is red: the ability can't
+# be paid.
+
+[Bot1 Deck]
+Fledgling Imp
+Black Lotus
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fledgling Imp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Fledgling Imp.Activate(Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Fledgling Imp.Keywords = (absent)
+Bot1.Hand.Count = 4
