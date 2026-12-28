@@ -1,0 +1,34 @@
+# In a three-player game Bot1 casts Winds of Rebuke on Ornithopter, and in response a second Winds of Rebuke on the same
+# Ornithopter; an Island is refused as a target. The second one resolves first: Ornithopter goes to hand and all three players
+# mill two. The first has no legal target left, so it doesn't resolve and nobody mills again (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Ornithopter
+Winds of Rebuke x2
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Winds of Rebuke.Cast(Bot1.Battlefield.Island)
+Bot1.Hand.Winds of Rebuke#1.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Winds of Rebuke.Cast(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 2
+
+[Expect]
+Bot1.Battlefield = Island; Mox Sapphire
+Bot1.Graveyard.Count = 5
+Bot2.Graveyard.Count = 2
+Bot3.Graveyard.Count = 2
