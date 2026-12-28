@@ -1,0 +1,43 @@
+# Ignite Memories with no earlier spell this turn (CR 702.40a): no copy. Bot2's hand is all Serra Angel (mana value 5), so the
+# revealed card is a Serra Angel and Bot2 takes 5 damage (20 to 15) (CR 202.3). Bot1 takes nothing.
+
+[Bot1 Deck]
+Mountain
+Island
+Island
+Island
+Island
+Mox Ruby
+Ignite Memories
+Lightning Bolt x30
+
+[Bot2 Deck]
+Serra Angel x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Ignite Memories.Cast(Bot2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot2.Revealed = Serra Angel
+Bot1.Graveyard.Count = 1
+Stack.Count = 0
