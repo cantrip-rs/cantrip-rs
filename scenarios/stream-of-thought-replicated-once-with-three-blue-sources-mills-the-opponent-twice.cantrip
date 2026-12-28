@@ -1,0 +1,46 @@
+# Stream of Thought replicated once (CR 702.56a): Bot1 pays {U} and the replicate {2}{U}{U} with five mana, three of it blue (Mox
+# Sapphire and two Islands) and two generic (Mox Jet, Mox Ruby). The copy resolves too (CR 707.10c), so the opponent mills 4 twice.
+# Bot2 draws on turn 2 (library 12), then loses 8 cards: 4 left.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island
+Island
+Stream of Thought
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Stream of Thought.Cast(Bot2; Kicked: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 4
+Bot1.Graveyard = Stream of Thought
+Bot1.Graveyard.Count = 1
+Stack.Count = 0
