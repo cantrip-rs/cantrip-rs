@@ -1,0 +1,62 @@
+# Assassinate {2}{B} (sorcery, "Destroy target tapped creature", CR 701.8a): Bot2's Llanowar Elves is tapped for mana on turn 4 and is destroyed on turn 5.
+# Refused: Bot2's untapped Ornithopter and Bot1's own untapped Ornithopter. Paid exactly by Mox Jet ({B}) and two off-colour moxen for {2}; Swamp stays untapped.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Assassinate
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Assassinate.Cast(Bot2.Battlefield.Ornithopter)
+! Bot1.Hand.Assassinate.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Assassinate.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield = Forest; Ornithopter
+Bot1.Graveyard = Assassinate
+Bot1.Battlefield = Swamp; Mox Jet; Mox Sapphire; Mox Emerald; Ornithopter
