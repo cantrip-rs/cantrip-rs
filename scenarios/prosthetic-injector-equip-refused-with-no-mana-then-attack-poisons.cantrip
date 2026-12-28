@@ -1,0 +1,53 @@
+# Prosthetic Injector (+0/+2 and toxic 1; equip {1}). Turn 1: Mox Pearl pays for the Injector, so the equip of Memnite is refused with no
+# mana. Turn 3 Mox Pearl equips Memnite (1/1 to 1/3 with toxic 1), and Memnite attacks an empty board: Bot2 takes 1 damage and gets 1 poison.
+
+[Bot1 Deck]
+Mox Pearl
+Prosthetic Injector
+Memnite
+Ornithopter
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prosthetic Injector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Prosthetic Injector.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Prosthetic Injector.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Prosthetic Injector.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot2.Life = 19
+Bot2.Poison = 1
