@@ -1,0 +1,59 @@
+# Auditore Ambush: "choose one or both" refuses choosing no mode and choosing one mode twice (CR 700.2d). With only the first mode chosen
+# Bot2's Memnite returns to Bot2's hand, and nobody is asked to search.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Auditore Ambush
+Swamp
+Swamp
+Swamp
+Swamp
+Island x9
+Forest
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x9
+Forest
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Auditore Ambush.Cast
+! Bot1.Modes(Count: 0)
+! Bot1.Modes(1; 1)
+! Bot1.Modes(1; 2; 2)
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Count = 0
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot1.Graveyard = Auditore Ambush; Black Lotus

@@ -1,0 +1,57 @@
+# Auditore Ambush ({2}{U}{B}) paid exactly with Black Lotus (UUU) and Mox Jet (B). Both modes are chosen: mode 1 returns Memnite to Bot1's hand, and
+# mode 2 makes Bot1 (the target player) search for Ezio, Blade of Vengeance. The mandatory search (Accept, then "Search both") finds nothing and
+# shuffles, so the last-listed library card (Plains) goes on top (CR 700.2, 701.23, 701.24).
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Auditore Ambush
+Memnite
+Island
+Swamp
+Forest
+Mountain
+Plains
+Island
+Forest
+Mountain
+Plains
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Auditore Ambush.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Memnite; Swamp
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 6
+Bot1.Library.Top = Plains
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 1
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1

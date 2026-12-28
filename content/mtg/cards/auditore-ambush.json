@@ -1,0 +1,6 @@
+{
+  "name": "Auditore Ambush",
+  "manaCost": "{2}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose one or both —\n• Return target creature to its owner's hand.\n• Target player searches their library and/or graveyard for a card named Ezio, Blade of Vengeance, reveals it, and puts it into their hand. If they search their library this way, they shuffle."
+}
