@@ -1,0 +1,8 @@
+{
+  "name": "Keldon Arsonist",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}, Sacrifice two lands: Destroy target land."
+}

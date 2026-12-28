@@ -1,0 +1,52 @@
+# Keldon Arsonist: "{1}, Sacrifice two lands: Destroy target land." Bot1 has three lands and chooses the Forest and the
+# Island to sacrifice; the Mountain stays.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Keldon Arsonist
+Forest
+Island
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Gleemox x6
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Keldon Arsonist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Keldon Arsonist.Activate(Bot2.Battlefield.Swamp)
+Bot1.Choose(Forest; Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Graveyard = Swamp
+Bot1.Battlefield.Mountain.Tapped = false
+Bot1.Battlefield.Forest = (absent)
+Bot1.Battlefield.Island = (absent)
