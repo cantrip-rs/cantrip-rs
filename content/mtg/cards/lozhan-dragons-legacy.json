@@ -1,0 +1,11 @@
+{
+  "name": "Lozhan, Dragons' Legacy",
+  "manaCost": "{3}{U}{R}",
+  "type": "Legendary Creature — Dragon Shaman",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you cast an Adventure or Dragon spell, Lozhan deals damage equal to that spell's mana value to any target that isn't a commander.",
+  "keywords": [
+    "Flying"
+  ]
+}

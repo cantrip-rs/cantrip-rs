@@ -1,0 +1,94 @@
+# Lozhan, Dragons' Legacy: Stomp, the Adventure of Bonecrusher Giant, has mana value 2 (the ruling), and Lozhan deals that
+# much to any target but a commander: Bot2's commander Isamaru is refused, Bot2 (a player) is taken. Bot2's Force of Will (1 life)
+# counters Stomp first, and its mana value as it last was on the stack, 2, still counts, not the Giant card's 3. Dragon Hatchling (a
+# Dragon spell, mana value 2) kills Grizzly Bears. The other Bonecrusher Giant cast as a creature spell is neither (the
+# ruling), and nothing triggers.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Lozhan, Dragons' Legacy
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Bonecrusher Giant
+Swamp
+Dragon Hatchling
+Bonecrusher Giant
+Swamp x14
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Forest
+Grizzly Bears
+Force of Will
+Ancestral Recall
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Command.Lozhan, Dragons' Legacy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonecrusher Giant.Cast(Bot2; Ability: Adventure)
+! Bot1.Target(Isamaru, Hound of Konda)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Stack.Stomp; Ability: exile a blue card)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bonecrusher Giant.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot2.Life = 37
+Bot2.Graveyard = Grizzly Bears; Force of Will
+Bot2.Battlefield.Isamaru, Hound of Konda.Damage = 0
