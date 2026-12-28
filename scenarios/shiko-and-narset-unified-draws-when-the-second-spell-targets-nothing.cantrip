@@ -1,0 +1,68 @@
+# Shiko and Narset, Unified: "If you don't copy a spell this way, draw a card." The second spell this turn is Divination, which targets nothing,
+# so it is not copied and Bot1 draws a card for Shiko, then Divination draws two: the library goes from 19 to 16 (a copied spell would leave 17).
+# T5: the first Bolt (Mountain#1) puts Bot2 at 17; then Divination {2}{U} is paid with Mox Sapphire, Mox Ruby and Mox Pearl.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Shiko and Narset, Unified
+Lightning Bolt
+Divination
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shiko and Narset, Unified.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Library.Count = 19
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Divination.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 18
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 16
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Library.Count = 16
+Bot1.Battlefield.Count = 6

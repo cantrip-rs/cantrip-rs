@@ -1,0 +1,75 @@
+# Shiko and Narset, Unified: "copy that spell if it targets a permanent or player" is read as the ability resolves (CR 608.2c). On turn 5 the
+# second Lightning Bolt targets Bot2's Ornithopter, and with the trigger waiting Bot1 returns that Ornithopter to Bot2's hand. The Bolt's
+# only target is then no permanent and is ignored (CR 110.1, 115.9b), so the Bolt is not copied and Bot1 draws a card; the Bolt itself does not resolve.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Shiko and Narset, Unified
+Lightning Bolt
+Lightning Bolt
+Mountain
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shiko and Narset, Unified.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt#1.Cast(Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain#2.Activate
+? Stack.Count = 2
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter = (absent)
+? Stack.Count = 2
+? Bot1.Library.Count = 20
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Library.Count = 19
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Library.Count = 19

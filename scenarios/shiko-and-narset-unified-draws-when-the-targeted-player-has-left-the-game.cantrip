@@ -1,0 +1,51 @@
+# Shiko and Narset, Unified: on turn 4 Bot1's second spell, Lightning Bolt, targets Bot3, who concedes with the flurry trigger on the stack.
+# A target no longer in the game is ignored (CR 115.9b), so the Bolt is not copied and Bot1 draws a card. The Bolt then has no legal target.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Shiko and Narset, Unified
+Ornithopter
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Bot3 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shiko and Narset, Unified.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+? Stack.Count = 2
+? Bot1.Library.Count = 18
+Bot3.Concede
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Library.Count = 17
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 17
+Bot2.Life = 20
+Bot3.LostTo = Conceded

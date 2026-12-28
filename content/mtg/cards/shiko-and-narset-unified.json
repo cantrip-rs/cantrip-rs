@@ -1,0 +1,12 @@
+{
+  "name": "Shiko and Narset, Unified",
+  "manaCost": "{1}{U}{R}{W}",
+  "type": "Legendary Creature — Human Spirit Dragon",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, vigilance\nFlurry — Whenever you cast your second spell each turn, copy that spell if it targets a permanent or player, and you may choose new targets for the copy. If you don't copy a spell this way, draw a card.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
