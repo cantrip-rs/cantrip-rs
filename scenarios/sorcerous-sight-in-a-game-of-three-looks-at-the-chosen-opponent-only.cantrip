@@ -1,0 +1,45 @@
+# Omniscience makes every spell free. Three players: Bot1 names Bot3 and sees Bot3's six cards, none of Bot2's; Bot2
+# sees nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sorcerous Sight
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot3.Choose(Island)
+Bot1.Hand.Sorcerous Sight.Cast(Bot3; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Looked = (absent)
+Bot1.Looked = Memnite; Island; Island; Island; Island; Island
+Bot1.Library.Count = 18

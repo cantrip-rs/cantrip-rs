@@ -1,0 +1,6 @@
+{
+  "name": "Sorcerous Sight",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Look at target opponent's hand.\nDraw a card."
+}
