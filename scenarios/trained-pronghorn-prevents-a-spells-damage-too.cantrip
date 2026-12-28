@@ -1,0 +1,58 @@
+# Trained Pronghorn's "Discard a card" ability prevents all damage dealt to it this turn from any source (CR 615.1, 615.6): on turn 4,
+# after Bot1 blocks Savannah Lions with it and the ability resolves, Bot2 casts Lightning Bolt at the Pronghorn. The Bolt's 3 damage is
+# prevented, so the Pronghorn (toughness 1) survives the spell, and the blocked Lions still die to its 1 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Trained Pronghorn
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Trained Pronghorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Trained Pronghorn > Savannah Lions)
+Bot1.Battlefield.Trained Pronghorn.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Trained Pronghorn)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.EndCombat]
+? Bot1.Battlefield.Trained Pronghorn.Damage = 0
+? Bot2.Graveyard = Savannah Lions; Lightning Bolt
+
+[Expect]
+Bot1.Battlefield.Trained Pronghorn.Power = 1
+Bot1.Life = 20
+Bot2.Graveyard = Savannah Lions; Lightning Bolt

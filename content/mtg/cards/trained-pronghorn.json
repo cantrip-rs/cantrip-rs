@@ -1,0 +1,8 @@
+{
+  "name": "Trained Pronghorn",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Antelope",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Discard a card: Prevent all damage that would be dealt to this creature this turn."
+}

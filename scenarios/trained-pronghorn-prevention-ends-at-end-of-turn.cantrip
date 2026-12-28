@@ -1,0 +1,55 @@
+# Trained Pronghorn's discard ability is "this turn" (CR 611.2a): Bot1 activates it on its own turn 3, discarding an Island. The
+# prevention has ended by turn 4, when Savannah Lions attacks and the Pronghorn blocks it. The Lions' 2 damage now kills the Pronghorn
+# (toughness 1), and the Pronghorn's 1 damage kills the Lions.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Trained Pronghorn
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Trained Pronghorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Trained Pronghorn.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Trained Pronghorn > Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.EndCombat]
+? Bot2.Graveyard = Savannah Lions
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Trained Pronghorn; Island
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Trained Pronghorn; Island
+Bot2.Graveyard = Savannah Lions
