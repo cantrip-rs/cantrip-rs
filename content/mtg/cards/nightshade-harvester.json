@@ -1,0 +1,8 @@
+{
+  "name": "Nightshade Harvester",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a land an opponent controls enters, that player loses 1 life. Put a +1/+1 counter on this creature."
+}

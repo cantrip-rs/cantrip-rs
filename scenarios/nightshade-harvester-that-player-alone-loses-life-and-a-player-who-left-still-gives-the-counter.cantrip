@@ -1,0 +1,47 @@
+# Nightshade Harvester with three players: Bot2's land costs Bot2 the life ("that player"), not Bot3. Bot3 then plays a land and concedes with
+# the trigger on the stack: nobody loses life, and the counter is put on the Harvester all the same (CR 608.2c, 800.4a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nightshade Harvester
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nightshade Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot3.Life = 20
+? Bot1.Battlefield.Nightshade Harvester.Counters.PlusOnePlusOne = 1
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+? Stack.Count = 1
+Bot3.Concede
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot3.Status = Lost
+Bot1.Life = 20
+Bot2.Life = 19
+Bot1.Battlefield.Nightshade Harvester.Counters.PlusOnePlusOne = 2

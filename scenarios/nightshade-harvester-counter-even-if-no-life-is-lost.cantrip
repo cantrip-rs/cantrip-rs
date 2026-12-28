@@ -1,0 +1,67 @@
+# Nightshade Harvester: "Whenever a land an opponent controls enters, that player loses 1 life. Put a +1/+1 counter on this creature."
+# Your own land does nothing. Bot2's first land: Bot2 19, one counter. Bot2 then has Platinum Emperion ("your life total can't
+# change") and plays another land: no life is lost but the counter is still put.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nightshade Harvester
+Swamp
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Platinum Emperion
+Swamp
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nightshade Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp#1.Play
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Nightshade Harvester.Counters.PlusOnePlusOne = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Platinum Emperion.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Nightshade Harvester.Counters.PlusOnePlusOne = 2
