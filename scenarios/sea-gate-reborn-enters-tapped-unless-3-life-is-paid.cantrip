@@ -1,0 +1,20 @@
+# Sea Gate, Reborn: "As this land enters, you may pay 3 life. If you don't, it enters tapped." "{T}: Add {U}."
+[Bot1 Deck]
+Sea Gate Restoration
+Sea Gate Restoration
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Sea Gate Restoration.Play(Ability: back face)
+Bot1.Accept
+Bot1.Battlefield.Sea Gate, Reborn.Activate
+? Bot1.Mana = {U}
+[T3 Bot1.Main1]
+Bot1.Hand.Sea Gate Restoration.Play(Ability: back face)
+Bot1.Decline
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Sea Gate, Reborn#1.Tapped = false
+Bot1.Battlefield.Sea Gate, Reborn#2.Tapped = true

@@ -1,0 +1,12 @@
+{
+  "name": "Sea Gate Restoration",
+  "manaCost": "{4}{U}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw cards equal to the number of cards in your hand plus one. You have no maximum hand size for the rest of the game.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Sea Gate, Reborn",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {U}."
+  }
+}
