@@ -1,0 +1,11 @@
+{
+  "name": "Majestic Heliopterus",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature attacks, another target Dinosaur you control gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

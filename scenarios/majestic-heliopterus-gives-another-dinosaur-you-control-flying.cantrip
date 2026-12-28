@@ -1,0 +1,59 @@
+# Majestic Heliopterus attacks: the target is another Dinosaur its controller has - not itself, not Bot2's Raptor
+# Companion, not Bot1's Memnite. The chosen Raptor gains flying until end of turn; the other doesn't.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Majestic Heliopterus
+Raptor Companion
+Raptor Companion
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Raptor Companion
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Majestic Heliopterus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Raptor Companion.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Majestic Heliopterus > Bot2)
+! Bot1.Target(Majestic Heliopterus)
+! Bot1.Target(Bot2.Battlefield.Raptor Companion)
+! Bot1.Target(Memnite)
+Bot1.Target(Bot1.Battlefield.Raptor Companion#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raptor Companion#1.Keywords = Flying
+? Bot1.Battlefield.Raptor Companion#2.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Raptor Companion#1.Keywords = (absent)
+Bot1.Battlefield.Majestic Heliopterus.Keywords = Flying
+Bot2.Life = 18
