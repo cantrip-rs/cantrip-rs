@@ -1,0 +1,70 @@
+# Power Conduit: turn 1 takes Scholar of New Horizons' last +1/+1 counter and puts a charge counter on the Conduit itself;
+# turn 3 takes a loyalty counter from Liliana of the Veil and puts a +1/+1 counter on Grizzly Bears; turn 5 takes that charge
+# counter and puts another on Bears.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Emerald
+Power Conduit
+Scholar of New Horizons
+Liliana of the Veil
+Grizzly Bears
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Power Conduit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Scholar of New Horizons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana of the Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Power Conduit.Activate
+Bot1.Modes(1)
+Bot1.Target(Power Conduit)
+Bot1.RemoveCounters(Scholar of New Horizons: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Power Conduit.Counters.Charge = 1
+? Bot1.Battlefield.Scholar of New Horizons.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Power Conduit.Activate
+Bot1.Modes(2)
+Bot1.Target(Grizzly Bears)
+Bot1.RemoveCounters(Liliana of the Veil: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Power Conduit.Activate
+Bot1.Modes(2)
+Bot1.Target(Grizzly Bears)
+Bot1.RemoveCounters(Power Conduit: 1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Power Conduit.Counters.Charge = (absent)
+Bot1.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
