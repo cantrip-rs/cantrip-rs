@@ -1,0 +1,8 @@
+{
+  "name": "Lord of the Undead",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Other Zombie creatures get +1/+1.\n{1}{B}, {T}: Return target Zombie card from your graveyard to your hand."
+}

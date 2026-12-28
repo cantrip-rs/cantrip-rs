@@ -1,0 +1,67 @@
+# Lord of the Undead gives other Zombie creatures +1/+1, both players' (Bot2's Walking Corpse), not itself. Its ability returns
+# any Zombie card from its controller's graveyard: Firdoch Core, a noncreature card with every creature type (changeling),
+# but not Grizzly Bears nor a Zombie card in Bot2's graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Lord of the Undead
+One with Nothing
+Island
+Firdoch Core
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Walking Corpse
+Walking Corpse
+One with Nothing
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Lord of the Undead.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Walking Corpse.Power = 3
+? Bot1.Battlefield.Lord of the Undead.Power = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Lord of the Undead.Activate(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Battlefield.Lord of the Undead.Activate(Bot2.Graveyard.Walking Corpse)
+Bot1.Battlefield.Lord of the Undead.Activate(Bot1.Graveyard.Firdoch Core)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Firdoch Core.Colors =
+Bot1.Battlefield.Lord of the Undead.Tapped = true
+Bot2.Battlefield.Walking Corpse.Toughness = 3
