@@ -1,0 +1,58 @@
+# Spawn-Gang Commander's ability "{1}{C}, Sacrifice an Eldrazi: deals 2 damage to any target" (CR 602.2): cast in Bot1's main phase as in the cast scenario, with
+# Mox Emerald left untapped. In the same main phase the Emerald's {G} pays the {1} and a Spawn's "Sacrifice this token: Add {C}" pays the {C}
+# (CR 605.1a); a second Spawn is sacrificed as the cost (the Eldrazi subtype, CR 701.21a) and deals 2 to Bot2 (18 life). The third Spawn stays.
+
+[Bot1 Deck]
+Spawn-Gang Commander
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spawn-Gang Commander.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Eldrazi Spawn Token#1.Activate
+Bot1.Battlefield.Spawn-Gang Commander.Activate(Ability: deals 2 damage; Bot2; Sacrifice: Eldrazi Spawn Token#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana =
+Bot2.Life = 18
+Bot1.Battlefield.Spawn-Gang Commander.Power = 2
+Bot1.Battlefield.Eldrazi Spawn Token#2 = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+Bot1.Battlefield.Count = 8
