@@ -1,0 +1,8 @@
+{
+  "name": "Pheres-Band Raiders",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Centaur Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, you may pay {2}{G}. If you do, create a 3/3 green Centaur enchantment creature token."
+}
