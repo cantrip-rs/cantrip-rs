@@ -1,0 +1,47 @@
+# Goatnapper's trigger takes a Goat its own controller controls (the target is any Goat, CR 115.1): Bot1's Mountain Goat, cast on turn 1,
+# is untapped, and until end of turn it has haste (CR 702.10). Bot1 attacks Bot2 with it for 1. On Bot2's turn 6 the haste has ended
+# (CR 514.2), and the Goat is still Bot1's: it was Bot1's all along.
+
+[Bot1 Deck]
+Mountain x3
+Mountain Goat
+Goatnapper
+Mountain x15
+
+[Bot2 Deck]
+Mountain
+Mountain Goat
+Mountain x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mountain Goat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mountain Goat.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goatnapper.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot1.Battlefield.Mountain Goat)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain Goat.Keywords = Haste; Mountainwalk
+? Bot2.Battlefield.Mountain Goat.Keywords = Mountainwalk
+Bot1.Attack(Mountain Goat > Bot2)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Mountain Goat.Keywords = Mountainwalk
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain Goat; Goatnapper
+Bot2.Battlefield = Mountain; Mountain Goat
+Bot2.Life = 19
