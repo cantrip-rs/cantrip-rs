@@ -1,0 +1,5 @@
+{
+  "name": "Duskmantle, House of Shadow",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{U}{B}, {T}: Target player mills a card."
+}
