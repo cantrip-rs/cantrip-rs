@@ -1,0 +1,46 @@
+# Shredded Sails mode 2, "4 damage to target creature with flying", against a 5-toughness flier. Bot2 taps Black Lotus (UUU) and one
+# Island on turn 4 to cast Silent Observer ({3}{U}, a 1/5 flier). On turn 5 Bot1 taps its two Mountains and casts the Sails in mode 2 at it.
+# The 4 damage leaves the 1/5 alive with Damage = 4; a 5-damage mutant kills it.
+
+[Bot1 Deck]
+Mountain x2
+Shredded Sails
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Silent Observer
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Silent Observer.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shredded Sails.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Shredded Sails
+Bot2.Battlefield.Silent Observer.Damage = 4

@@ -1,0 +1,47 @@
+# Shredded Sails mode 2, "4 damage to target creature with flying", against a 4-toughness flier. Bot2 taps Black Lotus (UUU) and two
+# Islands on turn 4 to cast Air Elemental (4/4 flying). On turn 5 Bot1 taps its two Mountains and casts the Sails in mode 2 at it.
+# The 4 damage kills the 4/4, so a 3-damage mutant would leave it alive.
+
+[Bot1 Deck]
+Mountain x2
+Shredded Sails
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Air Elemental
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Air Elemental.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shredded Sails.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Shredded Sails
+Bot2.Battlefield.Air Elemental = (absent)
