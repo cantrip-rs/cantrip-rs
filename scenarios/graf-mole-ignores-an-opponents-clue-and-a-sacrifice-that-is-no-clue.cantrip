@@ -1,0 +1,64 @@
+# Graf Mole: "Whenever YOU sacrifice a CLUE, you gain 3 life." (CR 701.21a). Bot2 sacrifices its own Clue on turn 2 and Bot1 its Memnite to Atog on turn 3: Bot1's life stays 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Graf Mole
+Atog
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Sol Ring
+Plains
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Graf Mole.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Clue Token.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Pearl; Sol Ring; Plains; Thraben Inspector
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Atog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Atog.Activate(Sacrifice: Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Graf Mole; Atog
