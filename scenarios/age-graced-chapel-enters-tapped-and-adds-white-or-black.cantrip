@@ -1,0 +1,24 @@
+# Glasswing Grace's back face, Age-Graced Chapel: played as a land it enters tapped (CR 614.1d), and on the next turn taps for
+# {B}; a second one for {W}.
+
+[Bot1 Deck]
+Glasswing Grace
+Glasswing Grace
+Swamp x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Glasswing Grace.Play(Ability: back face)
+? Bot1.Battlefield.Age-Graced Chapel.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Age-Graced Chapel.Activate(Color: B)
+? Bot1.Mana = {B}
+Bot1.Hand.Glasswing Grace.Play(Ability: back face)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Age-Graced Chapel#2.Activate(Color: W)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Age-Graced Chapel#1.Types = Land

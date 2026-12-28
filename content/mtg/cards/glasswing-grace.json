@@ -1,0 +1,12 @@
+{
+  "name": "Glasswing Grace",
+  "manaCost": "{3}{W/B}{W/B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +2/+2 and has flying and lifelink.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Age-Graced Chapel",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {W} or {B}."
+  }
+}
