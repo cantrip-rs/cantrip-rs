@@ -1,0 +1,40 @@
+# Moonglove Extract sacrifices itself to deal 2 damage to Bot2's Ornithopter (0/2): the Ornithopter dies. Turn 1: three moxen pay for the Extract;
+# turn 2: Bot2 casts the Ornithopter; turn 3: the sacrifice kills it.
+
+[Bot1 Deck]
+Moonglove Extract
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moonglove Extract.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Moonglove Extract.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 20
+Bot1.Graveyard = Moonglove Extract
