@@ -1,0 +1,59 @@
+# Omniscience makes every spell free. Bot1's Renegade Tactics names Bot2's Memnite; a land and a player are refused. This turn
+# the Memnite can't block Bot1's Phyrexian Walker, while Bot2's Ornithopter can. On Bot1's next turn the Memnite blocks again
+# ("this turn" is over).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Renegade Tactics
+Phyrexian Walker
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Phyrexian Walker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Renegade Tactics.Cast(Bot2; Ability: Without paying)
+! Bot1.Hand.Renegade Tactics.Cast(Bot1.Battlefield.Island; Ability: Without paying)
+Bot1.Hand.Renegade Tactics.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Memnite > Phyrexian Walker)
+Bot2.Block(Ornithopter > Phyrexian Walker)
+[T5 Bot1.Main1]
+Bot1.Attack(Phyrexian Walker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Phyrexian Walker)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Library.Count = 17
