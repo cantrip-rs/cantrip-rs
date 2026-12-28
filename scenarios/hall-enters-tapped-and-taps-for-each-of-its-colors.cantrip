@@ -1,0 +1,25 @@
+# Hall enters tapped, so it cannot tap for mana on the turn it is played. Once it has untapped it taps for {R}, and on a
+# later turn for {W}; a color it does not make (Blue) is refused.
+
+[Bot1 Deck]
+Hall
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Hall.Play
+? Bot1.Battlefield.Hall.Tapped = true
+! Bot1.Battlefield.Hall.Activate(Color: Red)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Hall.Tapped = false
+! Bot1.Battlefield.Hall.Activate(Color: Blue)
+Bot1.Battlefield.Hall.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Hall.Activate(Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Bot1.Battlefield.Hall.Tapped = true

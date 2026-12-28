@@ -1,0 +1,5 @@
+{
+  "name": "Hall",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {R} or {W}.\n{4}, {T}: Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}
