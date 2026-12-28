@@ -1,0 +1,70 @@
+# Eloise, Nephalia Sleuth: "Whenever you sacrifice a token, surveil 1" (CR 701.25a, 603.2, 111.7). Bot1 gets a Clue as in the first
+# scenario (Bot2's bolt kills Bot1's Memnite on turn 2). On turn 3 Bot1 pays {2} and sacrifices the Clue (a token) to draw a card.
+# The sacrifice trigger goes on the stack above the Clue's ability, so surveil 1 resolves first: the top card is an Island, which Bot1
+# puts into the graveyard. The draw then takes the next card.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Eloise, Nephalia Sleuth
+Memnite
+Island x25
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eloise, Nephalia Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot1.Arrange( | Island)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Graveyard = Island; Memnite
+Bot1.Hand.Count = 2
