@@ -1,0 +1,56 @@
+# Champion of the Perished: "Whenever another Zombie you control enters, put a +1/+1 counter on this creature." The Champion's
+# own entry is no trigger. On turn 2 Bot2's Walking Corpse, a Zombie under their control, adds nothing; on turn 3 Bot1's
+# Memnite, not a Zombie, adds nothing, and Bot1's Walking Corpse adds one counter (CR 603.6a).
+
+[Bot1 Deck]
+Champion of the Perished
+Mox Jet
+Memnite
+Walking Corpse
+Swamp x20
+
+[Bot2 Deck]
+Walking Corpse
+Mox Jet
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Champion of the Perished.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Champion of the Perished.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Champion of the Perished.Power = 2
+Bot1.Battlefield.Champion of the Perished.Toughness = 2
+Bot1.Battlefield.Champion of the Perished.Subtypes = Zombie
+Bot1.Battlefield.Champion of the Perished.Colors = Black
