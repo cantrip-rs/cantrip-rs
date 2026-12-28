@@ -2505,7 +2505,7 @@ fn artifact_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> b
 pub const ARTIFACT_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_card_in_your_graveyard);
 
 /// "Target artifact or creature card from your graveyard" (CR 115.1, 404.1): a card of either type. Restoration Gearsmith,
-/// Interceptor Mechan and Dukhara Scavenger print it.
+/// Interceptor Mechan, Dukhara Scavenger and Ayara, Furnace Queen print it.
 pub const ARTIFACT_OR_CREATURE_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(artifact_or_creature_card_in_your_graveyard);
 
 fn artifact_or_creature_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {

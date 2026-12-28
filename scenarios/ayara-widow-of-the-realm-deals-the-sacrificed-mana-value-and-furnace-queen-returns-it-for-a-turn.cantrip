@@ -1,0 +1,64 @@
+# Walking Corpse, sacrificed, has mana value 2: 2 damage and 2 life. Transformed for five mana and 2 life, Ayara, Furnace Queen
+# returns it at combat with haste, so it attacks the turn it comes back, and it is exiled at the beginning of the next end step. Two
+# turns later she returns Black Lotus, an artifact card that is no creature.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Sol Ring
+Mana Vault
+Ayara, Widow of the Realm
+Walking Corpse
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Ayara, Widow of the Realm.Cast
+Bot1.Hand.Mana Vault.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ayara, Widow of the Realm.Activate(Bot2; Ability: Sacrifice; Sacrifice: Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 22
+Bot1.Battlefield.Ayara, Widow of the Realm.Activate(Ability: Transform)
+Bot1.Modes(1)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Ayara, Furnace Queen.Tapped = true
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Graveyard.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Keywords = Haste
+Bot1.Attack(Walking Corpse)
+[T4 Bot2.Main1]
+? Bot1.Exile.Walking Corpse.Power = 2
+[T5 Bot1.BeginCombat]
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Black Lotus.Types = Artifact
+
+[Expect]
+Bot2.Life = 16
+Exile.Count = 1
+Bot1.Battlefield.Ayara, Furnace Queen.Power = 4
