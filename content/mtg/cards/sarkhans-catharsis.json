@@ -1,0 +1,6 @@
+{
+  "name": "Sarkhan's Catharsis",
+  "manaCost": "{4}{R}",
+  "type": "Instant",
+  "oracleText": "Sarkhan's Catharsis deals 5 damage to target player or planeswalker."
+}

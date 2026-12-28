@@ -1,0 +1,25 @@
+# Sarkhan's Catharsis deals 5 damage to Bot2, the target player: 20 - 5 = 15. Black Lotus (red) and two moxen pay {4}{R} on turn 1.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Sarkhan's Catharsis
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sarkhan's Catharsis.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
