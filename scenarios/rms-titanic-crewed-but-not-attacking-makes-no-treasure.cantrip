@@ -1,0 +1,47 @@
+# RMS Titanic crewed by Olivia on turn 3 but not attacking: it deals no combat damage to a player, so it is not sacrificed and no
+# Treasure is created. It stays on the battlefield as an artifact creature until the end of the turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Plains
+RMS Titanic
+Olivia, Opulent Outlaw
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.RMS Titanic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Olivia, Opulent Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.RMS Titanic.Activate(Ability: Crew)
+Bot1.Choose(Olivia, Opulent Outlaw)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.RMS Titanic.Types = Artifact; Creature
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.RMS Titanic.Keywords = Flying; Trample

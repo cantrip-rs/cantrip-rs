@@ -1,0 +1,54 @@
+# RMS Titanic (7/1 flying trample Vehicle, Crew 3): cast on turn 1 with three Moxes and a Plains. On turn 3 Olivia (power 3, summoning sick,
+# which does not matter for a crew cost) is cast and crews it. The Titanic attacks Bot2 in the air for 7, so it is sacrificed and seven
+# Treasures are created (CR 701.21a). The Titanic is no outlaw, so Olivia adds no
+# eighth Treasure.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Plains
+RMS Titanic
+Olivia, Opulent Outlaw
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.RMS Titanic.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Olivia, Opulent Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.RMS Titanic.Activate(Ability: Crew)
+Bot1.Choose(Olivia, Opulent Outlaw)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.RMS Titanic.Types = Artifact; Creature
+Bot1.Attack(RMS Titanic > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Treasure Token#7.Token = true
+Bot1.Battlefield.Treasure Token#7.Tapped = false
+Bot1.Battlefield.Treasure Token#8 = (absent)
+Bot1.Graveyard = RMS Titanic
