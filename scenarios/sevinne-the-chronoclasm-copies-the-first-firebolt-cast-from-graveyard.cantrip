@@ -1,0 +1,73 @@
+# Sevinne, the Chronoclasm: "Whenever you cast your first instant or sorcery spell from your graveyard each turn, copy that spell. You may choose
+# new targets for the copy." Bot1 casts Sevinne on turn 1. On turn 3 Bot1 casts Firebolt from hand at Bot2 (20 to 18), then flashes it back
+# for {4}{R} (CR 702.34a). It is the first instant or sorcery cast from Bot1's graveyard this turn, so Sevinne copies it and Bot1 aims the copy
+# at Bot2 too: the copy deals 2 and the original deals 2 (18 to 14).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Sol Ring
+Sevinne, the Chronoclasm
+Firebolt
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sevinne, the Chronoclasm.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Firebolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Graveyard.Firebolt.Cast(Bot2; Ability: Flashback)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
+Bot1.Life = 20
+Exile = Firebolt

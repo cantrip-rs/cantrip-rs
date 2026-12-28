@@ -1,0 +1,73 @@
+# Sevinne, the Chronoclasm: "from your graveyard". On turn 3 Bot1's Arcane Heist casts the Lightning Bolt in Bot2's graveyard (19 to 16): it is
+# not cast from Bot1's graveyard (CR 404.1), so it is not copied and is not the turn's first such spell either. Lava Dart, flashed back
+# afterwards, is the first, so it is copied: the copy and the Dart deal 1 each (16 to 14).
+
+[Bot1 Deck]
+Badlands
+Mox Sapphire
+Mox Pearl
+Island
+Black Lotus
+Sevinne, the Chronoclasm
+Lava Dart
+Arcane Heist
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Badlands.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sevinne, the Chronoclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Badlands.Activate(Ability: {R})
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Badlands.Activate(Ability: {R})
+Bot1.Hand.Arcane Heist.Cast(Bot2.Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+Bot1.Choose(Sevinne, the Chronoclasm)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Choose(Badlands)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 14
