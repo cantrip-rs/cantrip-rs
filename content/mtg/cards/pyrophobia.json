@@ -1,0 +1,6 @@
+{
+  "name": "Pyrophobia",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Pyrophobia deals 3 damage to target creature. Cowards can't block this turn."
+}

@@ -1,0 +1,57 @@
+# Artificial Evolution changes Coward to Construct in Pyrophobia's text while it is on the stack (CR 612.2): Memnite, a
+# Construct, can't block, and Shield Sphere, a Coward by Reprobation, blocks.
+
+[Bot1 Deck]
+Gleemox x5
+Pyrophobia
+Artificial Evolution
+Reprobation
+Raging Goblin
+Mountain x13
+
+[Bot2 Deck]
+Kraken Hatchling
+Gleemox
+Shield Sphere
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Reprobation.Cast(Bot2.Battlefield.Shield Sphere)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pyrophobia.Cast(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Pyrophobia)
+Bot1.Modes(Coward)
+Bot1.Modes(Construct)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+! Bot2.Block(Memnite > Raging Goblin)
+Bot2.Block(Shield Sphere > Raging Goblin)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Damage = 3
+Bot2.Battlefield.Memnite.Damage = 0
+Bot2.Life = 20

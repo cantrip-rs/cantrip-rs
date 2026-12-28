@@ -1,0 +1,48 @@
+# Bot2 returns Pyrophobia's only target to hand, so the spell does not resolve and Shield Sphere, a Coward by Reprobation,
+# blocks this turn (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox x4
+Pyrophobia
+Reprobation
+Raging Goblin
+Mountain x13
+
+[Bot2 Deck]
+Gleemox
+Shield Sphere
+Memnite
+Unsummon
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Reprobation.Cast(Bot2.Battlefield.Shield Sphere)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Pyrophobia.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin > Bot2)
+Bot2.Block(Shield Sphere > Raging Goblin)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Shield Sphere; Unsummon
+Bot1.Graveyard = Reprobation; Pyrophobia
