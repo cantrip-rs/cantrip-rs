@@ -1,0 +1,6 @@
+{
+  "name": "Vraska's Stoneglare",
+  "manaCost": "{4}{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. You gain life equal to its toughness. You may search your library and/or graveyard for a card named Vraska, Regal Gorgon, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
