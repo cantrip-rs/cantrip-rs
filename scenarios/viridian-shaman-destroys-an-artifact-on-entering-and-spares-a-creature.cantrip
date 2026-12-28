@@ -1,0 +1,65 @@
+# Viridian Shaman's enters trigger destroys the one artifact chosen: Bot2's Memnite dies. The refused target is Bot2's Grizzly
+# Bears, a creature that is not an artifact. Bot2 also controls Ornithopter, a second artifact, so the trigger asks for its
+# target.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Viridian Shaman
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Grizzly Bears
+Ornithopter
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+Bot1.Hand.Viridian Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Forest; Forest; Forest; Viridian Shaman
+Bot2.Battlefield = Forest; Forest; Grizzly Bears; Ornithopter
+Bot2.Graveyard = Memnite
