@@ -1,0 +1,42 @@
+# Gempalm Polluter's cycling costs {B}{B} (CR 702.29a). When it is cycled, its trigger asks the may as it resolves; accepted, the
+# target player loses life equal to the Zombies on the battlefield, of any controller (CR 119.3). Bot1 cast Zombie Cannibal on turn
+# 1 and Bot2 cast its own on turn 2, so two Zombies are out. Bot1 cycles on turn 3 with two Swamps and targets Bot2, which goes to 18.
+
+[Bot1 Deck]
+Zombie Cannibal
+Swamp x2
+Gempalm Polluter
+Island x20
+
+[Bot2 Deck]
+Zombie Cannibal
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Zombie Cannibal.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gempalm Polluter.Activate(Ability: Cycling)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Graveyard = Gempalm Polluter

@@ -1,0 +1,36 @@
+# The trigger's "may" (CR 603.5): with Zombie Cannibal out, Bot1 cycles Gempalm Polluter on turn 3 and targets Bot2, then declines
+# on resolution. Nothing is lost: Bot2 stays at 20, Bot1 at 20, and the Polluter is in the graveyard by cycling.
+
+[Bot1 Deck]
+Zombie Cannibal
+Swamp x2
+Gempalm Polluter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gempalm Polluter.Activate(Ability: Cycling)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Life = 20
+Bot1.Graveyard = Gempalm Polluter

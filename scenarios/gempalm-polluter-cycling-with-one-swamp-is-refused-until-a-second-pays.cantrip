@@ -1,0 +1,36 @@
+# Cycling costs {B}{B} (CR 602.2b). Bot1 taps one Swamp on turn 3, and cycling with that single black is refused; the second Swamp is
+# played then, and the two black pay the cost. Zombie Cannibal (Bot1's, cast on turn 1) makes the count 1, so Bot2 goes from 20 to 19.
+
+[Bot1 Deck]
+Zombie Cannibal
+Swamp x2
+Gempalm Polluter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Zombie Cannibal.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Gempalm Polluter.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Gempalm Polluter.Activate(Ability: Cycling)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Graveyard = Gempalm Polluter
