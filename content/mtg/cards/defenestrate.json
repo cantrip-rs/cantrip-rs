@@ -1,0 +1,6 @@
+{
+  "name": "Defenestrate",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature without flying."
+}
