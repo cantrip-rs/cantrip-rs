@@ -1,0 +1,8 @@
+{
+  "name": "Bant Sojourners",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When you cycle this card and when this creature dies, you may create a 1/1 white Soldier creature token.\nCycling {2}{W} ({2}{W}, Discard this card: Draw a card.)"
+}

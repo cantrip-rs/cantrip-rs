@@ -1,0 +1,50 @@
+# Bant Sojourners (2/4) costs {1}{G}{W}{U}: on turn 3 Bot1 casts it with Black Lotus (G), Plains (W) and Island (U). On turn 4
+# Bot2 casts two Lightning Bolts at it (3 + 3 damage); it dies. Bot1 accepts the "may" trigger and gets a 1/1 Soldier.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Island
+Bant Sojourners
+Island x20
+
+[Bot2 Deck]
+Mountain x2
+Lightning Bolt x2
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Bant Sojourners.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bant Sojourners)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bant Sojourners)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Graveyard.Count = 2
