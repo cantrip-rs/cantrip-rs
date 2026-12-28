@@ -1,0 +1,41 @@
+# Scorch the Fields ({4}{R}): "Destroy target land. Scorch the Fields deals 1 damage to each Human creature." Black Lotus (red) with Mox Ruby and Mox Jet pays five.
+# Bot2's Mountain is destroyed and its Agent of Stromgald (Human Knight 1/1) dies. Bot2's Memnite is not Human, so it is not dealt damage: it is still on the battlefield.
+# Both players stay at 20 (no player is damaged).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Scorch the Fields
+Island x20
+[Bot2 Deck]
+Agent of Stromgald
+Memnite
+Mountain
+Island x18
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Agent of Stromgald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Scorch the Fields.Cast(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Agent of Stromgald = (absent)
+Bot2.Battlefield.Mountain = (absent)
