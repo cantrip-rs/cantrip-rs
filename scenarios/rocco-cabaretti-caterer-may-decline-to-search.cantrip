@@ -1,0 +1,38 @@
+# Rocco's search is a "may": cast with X = 2 and declined, nothing is searched or shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Rocco, Cabaretti Caterer
+Grizzly Bears
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rocco, Cabaretti Caterer.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Battlefield.Rocco, Cabaretti Caterer.Toughness = 1
