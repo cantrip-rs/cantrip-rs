@@ -1,0 +1,39 @@
+# Kari Zev's Expertise targets a creature or Vehicle (CR 115.1): a Forest on Bot2's battlefield is refused as its target, the
+# cast is not made, and the Mountains stay unspent. Then Bot1 casts it on Bot2's Llanowar Elves, and declines the free cast,
+# which has no spell in hand to take (CR 118.9).
+
+[Bot1 Deck]
+Mountain x3
+Kari Zev's Expertise
+Mountain x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Kari Zev's Expertise.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Kari Zev's Expertise.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Kari Zev's Expertise
+Bot2.Battlefield = Forest; Llanowar Elves
