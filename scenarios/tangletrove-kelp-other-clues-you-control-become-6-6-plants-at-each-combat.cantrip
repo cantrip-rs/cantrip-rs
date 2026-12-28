@@ -1,0 +1,109 @@
+# Tangletrove Kelp, "At the beginning of each combat, other Clues you control become 6/6 Plant creatures in addition to their other
+# types until end of turn." (CR 603.2, 205.1b, 613.1d, 613.4b, 611.2c). Bot1 makes two Clues from Thraben Inspector on turns 3 and 5 and
+# casts Kelp on turn 7 with four lands and Black Lotus (seven mana). At Bot1's combat on turn 7 both Bot1 Clues become 6/6 Plants; Bot2's
+# Clue, made by its own Thraben on turn 4, stays an artifact (you control). At Bot2's combat on turn 8 the trigger fires again (each),
+# after the turn-7 effects have ended (until end of turn): Bot1's Clues are not creatures at Bot2's main phase, and are 6/6 at its combat.
+
+[Bot1 Deck]
+Plains
+Plains
+Thraben Inspector
+Thraben Inspector
+Black Lotus
+Tangletrove Kelp
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Plains
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Tangletrove Kelp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tangletrove Kelp.Power = 6
+? Bot1.Battlefield.Tangletrove Kelp.Toughness = 6
+? Bot1.Battlefield.Tangletrove Kelp.Types = Artifact; Creature
+? Bot1.Battlefield.Tangletrove Kelp.Subtypes = Clue; Plant
+[T7 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token#1.Power = 6
+? Bot1.Battlefield.Clue Token#2.Power = 6
+? Bot1.Battlefield.Clue Token#1.Subtypes = Clue; Plant
+? Bot1.Battlefield.Clue Token#2.Subtypes = Clue; Plant
+? Bot1.Battlefield.Clue Token#1.Toughness = 6
+? Bot1.Battlefield.Clue Token#2.Toughness = 6
+? Bot1.Battlefield.Thraben Inspector#1.Power = 1
+? Bot1.Battlefield.Plains#1.Power = (absent)
+? Bot2.Battlefield.Clue Token.Power = (absent)
+? Bot2.Battlefield.Clue Token.Subtypes = Clue
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Clue Token#1.Power = (absent)
+? Bot1.Battlefield.Clue Token#2.Power = (absent)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Clue Token#1.Power = 6
+? Bot1.Battlefield.Clue Token#2.Power = 6
+? Bot1.Battlefield.Clue Token#1.Subtypes = Clue; Plant
+? Bot1.Battlefield.Clue Token#2.Subtypes = Clue; Plant
+? Bot1.Battlefield.Clue Token#1.Toughness = 6
+? Bot1.Battlefield.Clue Token#2.Toughness = 6
+? Bot2.Battlefield.Clue Token.Power = (absent)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
