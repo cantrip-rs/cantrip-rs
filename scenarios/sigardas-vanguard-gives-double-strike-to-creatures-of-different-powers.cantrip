@@ -1,0 +1,95 @@
+# "Whenever this creature enters or attacks, choose any number of creatures with different powers. Those creatures gain double strike
+# until end of turn." (CR 608.2c-d, 702.4). Entering, Memnite (1), Grizzly Bears (2) and Bot2's Hill Giant (3) are chosen as the
+# ability resolves; two creatures of power 1 (Memnite and Raging Goblin) can't both be. On attacking two turns later
+# Mutagenic Growth in response makes the Goblin 3/3: powers are compared on resolving, so Memnite and Goblin are chosen, and not the
+# Goblin with the Giant. They strike twice (2 + 6) and the Vanguard, not chosen, once (3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Black Lotus
+Memnite
+Raging Goblin
+Grizzly Bears
+Mox Ruby
+Sigarda's Vanguard
+Mutagenic Growth
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sigarda's Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite; Raging Goblin)
+Bot1.Choose(Memnite; Grizzly Bears; Hill Giant)
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot2.Battlefield.Hill Giant.Keywords = DoubleStrike
+? Bot1.Battlefield.Grizzly Bears.Keywords = DoubleStrike
+[T7 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Sigarda's Vanguard > Bot2; Memnite > Bot2; Raging Goblin > Bot2)
+Bot1.Hand.Mutagenic Growth.Cast(Raging Goblin)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Raging Goblin.Power = 3
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Raging Goblin; Hill Giant)
+Bot1.Choose(Memnite; Raging Goblin)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sigarda's Vanguard.Power = 3
+Bot1.Battlefield.Sigarda's Vanguard.Toughness = 3
+Bot1.Battlefield.Sigarda's Vanguard.Keywords = Flash; Flying
+Bot2.Life = 9

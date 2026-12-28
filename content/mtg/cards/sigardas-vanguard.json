@@ -1,0 +1,12 @@
+{
+  "name": "Sigarda's Vanguard",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nFlying\nWhenever this creature enters or attacks, choose any number of creatures with different powers. Those creatures gain double strike until end of turn.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}
