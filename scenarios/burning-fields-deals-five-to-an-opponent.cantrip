@@ -1,0 +1,53 @@
+# Burning Fields deals 5 to Bot2, and a second one to Bot2's Jace Beleren, whose 3 loyalty counters are gone. Bot1 itself
+# and a creature are refused.
+
+[Bot1 Deck]
+Gleemox x5
+Burning Fields x2
+Mountain x13
+
+[Bot2 Deck]
+Gleemox x3
+Jace Beleren
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Burning Fields.Cast(Bot1)
+Bot1.Hand.Burning Fields.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Burning Fields.Cast(Bot2.Battlefield.Shield Sphere)
+Bot1.Hand.Burning Fields.Cast(Bot2.Battlefield.Jace Beleren)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Bot2.Graveyard = Jace Beleren
+Bot2.Battlefield.Shield Sphere.Damage = 0
