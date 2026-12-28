@@ -1,0 +1,6 @@
+{
+  "name": "Rebuke",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target attacking creature."
+}
