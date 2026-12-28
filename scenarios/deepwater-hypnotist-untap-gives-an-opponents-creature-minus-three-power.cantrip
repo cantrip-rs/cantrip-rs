@@ -1,0 +1,72 @@
+# Deepwater Hypnotist {1}{U} (two Moxen, turn 1): "Inspired — Whenever this creature becomes untapped, target creature an opponent
+# controls gets -3/-0 until end of turn" (CR 603.2, 611.2a). It attacks Bot2 on turn 4 and untaps in Bot1's untap step of turn 7:
+# the trigger waits for the upkeep (Stack.Count 1). Bot1's own Memnite is refused as a target; Bot3's Ornithopter (0/2) becomes -3/2
+# while Bot3's Memnite stays 1/1. On turn 8 the -3/-0 has ended (CR 514.2).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Deepwater Hypnotist
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Ornithopter
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deepwater Hypnotist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Ornithopter.Cast
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Deepwater Hypnotist > Bot2)
+[T7 Bot1.Upkeep]
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot3.Battlefield.Ornithopter.Power = -3
+? Bot3.Battlefield.Ornithopter.Toughness = 2
+? Bot3.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Power = 1
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot3.Battlefield.Ornithopter.Power = 0
+Bot3.Battlefield.Ornithopter.Toughness = 2
+Bot3.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 18
