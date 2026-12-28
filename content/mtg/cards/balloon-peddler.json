@@ -1,0 +1,8 @@
+{
+  "name": "Balloon Peddler",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Human Spellshaper",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{U}, {T}, Discard a card: Target creature gains flying until end of turn."
+}
