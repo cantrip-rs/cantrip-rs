@@ -272,6 +272,15 @@ fn nonlegendary_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool
 /// Mirrorweave and Yoshimaru, Scrappy Stray print it; checked again as the ability resolves (CR 608.2b).
 pub const NONLEGENDARY_CREATURE: TargetSpec = target(nonlegendary_creature_filter);
 
+fn nonred_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).colors.has(q.words(asker.source).color(Color::Red)))
+}
+
+/// "Target nonred creature" (CR 115.1, 105.2): a creature on the battlefield that is not red as the layers give it now, a colorless
+/// one included; the color is a word of the asking object's text (CR 612.2). Checked again as the ability resolves (CR 608.2b).
+/// Strafe prints it.
+pub const NONRED_CREATURE: TargetSpec = target(nonred_creature_filter);
+
 fn nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).colors.has(q.words(asker.source).color(Color::Black)))
 }
