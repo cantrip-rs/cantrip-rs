@@ -1734,6 +1734,7 @@ impl<'a> Projector<'a> {
             Some(PlayCondition::AttackedWithAtLeastThisTurn(count)) => {
                 text.push_str(&format!(", during any turn {who} attacked with {count} or more creatures"))
             }
+            Some(PlayCondition::AttackedWithACommanderThisTurn) => text.push_str(&format!(", during any turn {who} attacked with a commander")),
             Some(PlayCondition::DuringYourTurn) => text.push_str(&format!(", during {whose} turn")),
             Some(PlayCondition::CastASpellThisTurn) => text.push_str(&format!(", if {who} cast another spell this turn")),
             None => {}
