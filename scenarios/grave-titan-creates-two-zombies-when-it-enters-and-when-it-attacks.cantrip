@@ -1,0 +1,35 @@
+# Grave Titan (deathtouch) makes two 2/2 black Zombie tokens when it enters and two more when it attacks.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grave Titan
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grave Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Grave Titan; Zombie Token; Zombie Token
+[T3 Bot1.Main1]
+Bot1.Attack(Grave Titan > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Grave Titan; Zombie Token; Zombie Token; Zombie Token; Zombie Token
+Bot1.Battlefield.Grave Titan.Keywords = Deathtouch
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Zombie Token#1.Toughness = 2
+Bot1.Battlefield.Zombie Token#1.Colors = Black
