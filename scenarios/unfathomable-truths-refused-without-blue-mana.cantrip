@@ -1,0 +1,31 @@
+# Unfathomable Truths costs {4}{U} (CR 107.4, 118.3). Bot1 floats five mana, none of it blue: the cast is refused, and
+# nothing is drawn or made.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mountain
+Unfathomable Truths
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Unfathomable Truths.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 2

@@ -1,0 +1,56 @@
+# The Eldrazi Spawn that Unfathomable Truths creates has "Sacrifice this token: Add {C}." (CR 605.1a, 111.4): after the spell resolves, sacrificing
+# it adds exactly one colorless mana (CR 106.4) and the token leaves the battlefield (CR 701.21a). The same setup as the draw scenario.
+
+[Bot1 Deck]
+Unfathomable Truths
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain
+Forest
+Swamp
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Unfathomable Truths.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Eldrazi Spawn Token.Activate
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Eldrazi Spawn Token = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Plains; Swamp
+Bot1.Battlefield.Count = 6
+Bot1.Mana =
+Bot2.Life = 20

@@ -1,0 +1,6 @@
+{
+  "name": "Unfathomable Truths",
+  "manaCost": "{4}{U}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nDraw three cards and create a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\""
+}
