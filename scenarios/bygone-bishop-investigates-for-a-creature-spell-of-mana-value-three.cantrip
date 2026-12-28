@@ -1,0 +1,45 @@
+# Bygone Bishop triggers on a creature spell with mana value 3 or less, and 3 is inside the limit (CR 603.2, 202.3): the second Bishop
+# costs {2}{W}, mana value 3, so casting it while the first Bishop is out makes Bot1 a Clue. No Clue is made by the first Bishop, which
+# is cast while no Bishop is on the battlefield (CR 603.2).
+
+[Bot1 Deck]
+Bygone Bishop x2
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bygone Bishop.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bygone Bishop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#2 = (absent)
+Bot1.Battlefield.Clue Token.Token = true

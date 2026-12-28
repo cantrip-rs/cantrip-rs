@@ -1,0 +1,11 @@
+{
+  "name": "Bygone Bishop",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you cast a creature spell with mana value 3 or less, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+  "keywords": [
+    "Flying"
+  ]
+}

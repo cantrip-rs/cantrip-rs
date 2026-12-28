@@ -1,0 +1,42 @@
+# Bygone Bishop triggers only on a creature spell its controller casts (CR 603.2): Bot1's Mox Ruby is a noncreature spell, and Bot2's
+# Ornithopter is a creature spell cast by the opponent. Neither makes Bot1 a Clue.
+
+[Bot1 Deck]
+Bygone Bishop
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bygone Bishop.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Clue Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot2.Battlefield.Ornithopter.Types = Artifact; Creature
+Bot1.Battlefield.Bygone Bishop.Keywords = Flying
