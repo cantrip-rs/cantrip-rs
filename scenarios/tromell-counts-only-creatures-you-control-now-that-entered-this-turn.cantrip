@@ -1,0 +1,70 @@
+# Tromell's X (his 2025-06-06 ruling): Earthbending Student and the Forest it earthbent, played this turn and no creature as it
+# entered, count. Bot2's Memnite, stolen this turn, entered on turn 2, and the Ornithopter that entered this turn is dead by the
+# time the ability resolves (CR 608.2h): X = 2. Memnite, which entered under Bot2's control, has no counter.
+
+[Bot1 Deck]
+Black Lotus
+Tromell, Seymour's Butler
+Black Lotus
+Earthbending Student
+Mox Ruby
+Claim the Firstborn
+Forest
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tromell, Seymour's Butler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Claim the Firstborn.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Earthbending Student.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 2
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Tromell, Seymour's Butler.Activate
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Forest; Bot1.Battlefield.Earthbending Student)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Earthbending Student.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)

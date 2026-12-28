@@ -1,0 +1,8 @@
+{
+  "name": "Tromell, Seymour's Butler",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Elf Advisor",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Each other nontoken creature you control enters with an additional +1/+1 counter on it.\n{1}, {T}: Proliferate X times, where X is the number of nontoken creatures you control that entered this turn. (To proliferate, choose any number of permanents and/or players, then give each another counter of each kind already there.)"
+}
