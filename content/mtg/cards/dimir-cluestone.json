@@ -1,0 +1,6 @@
+{
+  "name": "Dimir Cluestone",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U} or {B}.\n{U}{B}, {T}, Sacrifice this artifact: Draw a card."
+}
