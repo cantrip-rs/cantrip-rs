@@ -1,0 +1,46 @@
+# Mogg Raider's cost is "Sacrifice a Goblin" (CR 118.3, 701.21a). Mogg Raider and Goblin Sledder are both Goblins and Bot1 also has an Ornithopter, which is not
+# a Goblin. Choosing the Ornithopter as the sacrifice is refused; the Goblin Sledder is sacrificed and the targeted Ornithopter is 1/3 until end of turn (CR 611.2a).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mogg Raider
+Goblin Sledder
+Ornithopter
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mogg Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Sledder.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mogg Raider.Activate(Target: Ornithopter)
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Goblin Sledder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
