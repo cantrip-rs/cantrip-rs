@@ -1,0 +1,46 @@
+# Pirate is a creature type word in Ramirez's text (CR 612.2). Changed to Goblin, a Goblin token's combat damage exiles the top card of
+# Bot2's library.
+
+[Bot1 Deck]
+Gleemox x4
+Ramirez DePietro, Pillager
+Artificial Evolution
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Island x9
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ramirez DePietro, Pillager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Artificial Evolution.Cast(Ramirez DePietro, Pillager)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pirate)
+Bot1.Modes(Goblin)
+Bot1.Hand.Dragon Fodder.Cast
+[T5 Bot1.Attackers]
+Bot1.Attack(Goblin Token#1 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Exile = Memnite

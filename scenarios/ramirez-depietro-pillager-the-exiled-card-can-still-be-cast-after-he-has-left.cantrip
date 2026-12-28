@@ -1,0 +1,45 @@
+# "You may cast that card for as long as it remains exiled": Ramirez hits Bot2 on turn 3 and exiles Memnite. On turn 5 he is back in
+# Bot1's hand, and Bot1 still casts Memnite from exile.
+
+[Bot1 Deck]
+Gleemox x4
+Ramirez DePietro, Pillager
+Unsummon
+Island x25
+
+[Bot2 Deck]
+Island x8
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ramirez DePietro, Pillager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Ramirez DePietro, Pillager > Bot2)
+[T3 Bot1.Main2]
+? Exile = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Ramirez DePietro, Pillager)
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Exile.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
