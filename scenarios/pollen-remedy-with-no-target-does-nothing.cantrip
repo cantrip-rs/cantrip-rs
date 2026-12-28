@@ -1,0 +1,33 @@
+# "Any number of targets" may be none: Pollen Remedy resolves and shields nothing from Shock.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x2
+Pollen Remedy
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Pollen Remedy.Cast
+Bot1.Divide()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Pollen Remedy
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 18
+Prevented = (absent)
