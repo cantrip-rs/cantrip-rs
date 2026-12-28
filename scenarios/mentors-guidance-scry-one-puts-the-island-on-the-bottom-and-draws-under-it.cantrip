@@ -1,0 +1,53 @@
+# Mentor's Guidance: Bot1 controls no planeswalker and no listed creature type, so the spell is not copied. It scries 1 then draws 1.
+# The scry sees the Island on top and Bot1 puts it on the bottom (Arrange( | Island)): the draw takes the Mox Ruby beneath it, and
+# the top is then Plains. A scry of 0 or 2 would draw the Island or ask for two cards, so this kills both count mutants.
+# Deck order (no shuffle): opening hand Mox Sapphire x2, Island, Forest, Mentor's Guidance, Plains x2; turn 3 draws Plains;
+# then the scried Island (9), Mox Ruby (10), Plains (11...).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Island
+Forest
+Mentor's Guidance
+Plains
+Plains
+Plains
+Island
+Mox Ruby
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mentor's Guidance.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Mentor's Guidance
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Island
+Bot1.Library.Top = Plains
+Bot1.Hand.Count = 5

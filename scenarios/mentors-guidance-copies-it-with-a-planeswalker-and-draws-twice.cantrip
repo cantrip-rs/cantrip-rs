@@ -1,0 +1,51 @@
+# Mentor's Guidance: Bot1 controls Tezzeret, Cruel Captain, a planeswalker that is not a creature and has no listed creature type,
+# so the cast trigger copies the spell. The copy and the original each scry 1 then draw 1. Every card in the library is a Plains,
+# so the scries keep the top card with no question, and the library shrinks by two draws after Bot1's turn-3 draw.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Tezzeret, Cruel Captain
+Forest
+Island
+Mentor's Guidance
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Tezzeret, Cruel Captain.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mentor's Guidance.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Mentor's Guidance
+Bot1.Library.Count = 10
