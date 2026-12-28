@@ -1,0 +1,66 @@
+# Yanling's Harbinger enters and triggers. With the enters trigger on the stack Bot1 activates Lion's Eye Diamond, which discards the hand,
+# Mu Yanling, Celestial Wind with it. Bot1 accepts the "may" and searches only the graveyard: an Island there is refused, Mu Yanling,
+# Celestial Wind is found and revealed, and the library is neither searched nor shuffled (CR 701.23, 701.24), so it keeps its order.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Yanling's Harbinger
+Lion's Eye Diamond
+Mu Yanling, Celestial Wind
+Swamp
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Yanling's Harbinger.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Mu Yanling, Celestial Wind)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Yanling's Harbinger.Power = 2
+Bot1.Hand = Mu Yanling, Celestial Wind
+Bot1.Revealed = Mu Yanling, Celestial Wind
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest

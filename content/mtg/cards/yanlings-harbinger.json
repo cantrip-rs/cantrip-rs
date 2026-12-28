@@ -1,0 +1,11 @@
+{
+  "name": "Yanling's Harbinger",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Bird",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you may search your library and/or graveyard for a card named Mu Yanling, Celestial Wind, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
