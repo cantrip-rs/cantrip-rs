@@ -1,0 +1,6 @@
+{
+  "name": "Devastation",
+  "manaCost": "{5}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures and lands."
+}
