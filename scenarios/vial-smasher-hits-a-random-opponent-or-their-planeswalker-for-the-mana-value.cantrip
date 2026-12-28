@@ -1,0 +1,84 @@
+# Vial Smasher the Fierce (CR 603.2, 202.3e, 608.2d): "Whenever you cast your first spell each turn, choose an opponent at random.
+# Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls." A Mox cast
+# after her on turn 1 is not the first spell (the Lotus was, before she arrived). On Bot2's turn a Shock hits Bot3 (the die: 2)
+# for 1; on Bot3's turn another goes to Bot3's Liliana of the Veil; a Fireball with X = 3 has mana value 4 and hits Bot2.
+
+[Dice]
+2; 2; 1
+
+[Bot1 Deck]
+Vial Smasher the Fierce
+Black Lotus
+Mox Jet
+Mox Ruby
+Shock
+Shock
+Black Lotus
+Black Lotus
+Fireball
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Liliana of the Veil
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vial Smasher the Fierce.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Bot3.Life = 19
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Black)
+Bot3.Hand.Liliana of the Veil.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3.Battlefield.Liliana of the Veil)
+? Bot3.Battlefield.Liliana of the Veil.Counters.Loyalty = 2
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireball.Cast(X: 3)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2)
+? Bot2.Life = 12
+
+[Expect]
+Bot2.Life = 12
+Bot3.Life = 16

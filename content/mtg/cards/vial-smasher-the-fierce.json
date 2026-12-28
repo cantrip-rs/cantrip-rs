@@ -1,0 +1,8 @@
+{
+  "name": "Vial Smasher the Fierce",
+  "manaCost": "{1}{B}{R}",
+  "type": "Legendary Creature — Goblin Berserker",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cast your first spell each turn, choose an opponent at random. Vial Smasher deals damage equal to that spell's mana value to that player or a planeswalker that player controls.\nPartner (You can have two commanders if both have partner.)"
+}
