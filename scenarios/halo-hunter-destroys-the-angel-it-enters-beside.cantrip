@@ -1,0 +1,69 @@
+# Halo Hunter ({2}{B}{B}{B} 6/3, Intimidate): "When this creature enters, destroy target Angel." Bot2 casts Angel of Condemnation
+# (white, no enter-the-battlefield trigger) on turn 8 with four Plains. On turn 9 Bot1 casts Halo Hunter with five Swamps, and its trigger
+# targets the Angel, which is destroyed and goes to Bot2's graveyard. Halo Hunter itself keeps its printed Intimidate.
+
+[Bot1 Deck]
+Swamp x5
+Halo Hunter
+Island x20
+
+[Bot2 Deck]
+Plains x4
+Angel of Condemnation
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Plains#3.Activate
+Bot2.Battlefield.Plains#4.Activate
+Bot2.Hand.Angel of Condemnation.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+? Bot2.Battlefield.Angel of Condemnation.Power = 3
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Battlefield.Swamp#5.Activate
+Bot1.Hand.Halo Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Halo Hunter.Power = 6
+Bot1.Battlefield.Halo Hunter.Keywords = Intimidate
