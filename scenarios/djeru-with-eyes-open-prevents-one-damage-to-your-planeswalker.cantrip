@@ -1,0 +1,58 @@
+# Djeru, With Eyes Open (CR 615.1): Bot1 has Djeru (vigilance) and Teyo, the Shieldmage (loyalty 5). On turn 4 Bot2 casts
+# Lightning Bolt at Teyo: 1 of the 3 damage is prevented, so Teyo is left with loyalty 3. A second Lightning Bolt at Djeru, who
+# is a 4/3 and no planeswalker, deals its full 3 and destroys Djeru. Djeru's trigger is declined.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Djeru, With Eyes Open
+Plains
+Teyo, the Shieldmage
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Djeru, With Eyes Open.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Teyo, the Shieldmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Teyo, the Shieldmage.Counters.Loyalty = 5
+? Bot1.Battlefield.Djeru, With Eyes Open.Keywords = Vigilance
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Teyo, the Shieldmage)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Djeru, With Eyes Open)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Teyo, the Shieldmage.Counters.Loyalty = 3
+Bot1.Graveyard = Djeru, With Eyes Open; Black Lotus
+Stack.Count = 0
