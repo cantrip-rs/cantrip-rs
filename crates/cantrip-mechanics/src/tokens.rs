@@ -391,6 +391,16 @@ pub static POWERSTONE: CardDef = CardDef {
     ..token!(Powerstone)
 };
 
+/// A Vibranium artifact token: an artifact with indestructible and "{T}: Add {C}. This mana can't be spent to cast a
+/// nonartifact spell." (CR 111.10w, 106.6, 702.12b). Shuri's Fabricator and Vibranium Mining Mech make it, tapped.
+pub static VIBRANIUM: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact]),
+    keywords: Keywords::of(&[Keyword::Indestructible]),
+    abilities: &[mana_ability(TAP, add_n(Mana::C, 1).only_for(ManaRestriction::NotNonartifactSpells), "{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.")],
+    text: "Indestructible\n{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.",
+    ..token!(Vibranium)
+};
+
 /// Creates a tapped Powerstone token (CR 111.10h) under `controller`: "creates a tapped Powerstone token" as the Brothers'
 /// War cards print it (the token itself is not defined as entering tapped).
 pub fn create_tapped_powerstone(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend> {

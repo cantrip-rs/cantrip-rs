@@ -2797,6 +2797,16 @@ pub fn creature_card_in_that_players_graveyard(q: &dyn Query, _: &Asker, t: Targ
     }
 }
 
+/// "Target instant or sorcery card from that player's graveyard" (CR 115.1, 400.7, 205.2a): the card is in the graveyard of
+/// the player the trigger is about (its subject: the player combat damage was dealt to), an instant or sorcery card.
+/// Wrexial, the Risen Deep and Deluxe Dragster print it.
+pub fn instant_or_sorcery_card_in_that_players_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    match (t, q.event_subject()) {
+        (Target::Object(id), Target::Player(p)) => card_in_graveyard(q, t, &[CardType::Instant, CardType::Sorcery]) && q.obj(id).zone == Zone::graveyard(p),
+        _ => false,
+    }
+}
+
 /// "Up to one target creature card from that player's graveyard": see `creature_card_in_that_players_graveyard`.
 pub const UP_TO_ONE_CREATURE_CARD_IN_THAT_PLAYERS_GRAVEYARD: TargetSpec = target(creature_card_in_that_players_graveyard).optional();
 
