@@ -1,0 +1,41 @@
+# Ranger's Path with no Forest cards chosen: "up to two" allows none (CR 701.23b), and the library is still shuffled. The same
+# turn-1 mana as the other Ranger's Path scenario pays for it. Nothing enters the battlefield, and the library keeps all 14 cards.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Ruby
+Ranger's Path
+Island
+Forest
+Plains
+Breeding Pool
+Forest
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ranger's Path.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Ruby
+Bot1.Graveyard = Ranger's Path
+Bot1.Library.Count = 14
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
