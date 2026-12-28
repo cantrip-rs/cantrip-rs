@@ -1,0 +1,8 @@
+{
+  "name": "Soulreaper of Mogis",
+  "manaCost": "{2}{B}",
+  "type": "Enchantment Creature — Minotaur Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{2}{B}, Sacrifice a creature: Draw a card."
+}
