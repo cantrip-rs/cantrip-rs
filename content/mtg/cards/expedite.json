@@ -1,0 +1,6 @@
+{
+  "name": "Expedite",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gains haste until end of turn.\nDraw a card."
+}
