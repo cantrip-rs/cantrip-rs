@@ -1,0 +1,6 @@
+{
+  "name": "Artificer's Epiphany",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Draw two cards. If you control no artifacts, discard a card."
+}

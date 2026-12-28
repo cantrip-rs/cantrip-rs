@@ -1,0 +1,33 @@
+# "If you control no artifacts, discard a card" (CR 109.5) reads its controller's artifacts alone. On turn 2 Bot2 has a
+# Memnite, an artifact, and Bot1 none, as Black Lotus is sacrificed for the mana. Bot1 draws a Swamp and a Forest, then
+# discards the Swamp it just drew.
+
+[Bot1 Deck]
+Black Lotus
+Artificer's Epiphany
+Plains x5
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificer's Epiphany.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp)
+
+[Expect]
+Turn = 2
+Bot1.Hand = Plains; Plains; Plains; Plains; Plains; Forest
+Bot1.Graveyard = Artificer's Epiphany; Swamp; Black Lotus
