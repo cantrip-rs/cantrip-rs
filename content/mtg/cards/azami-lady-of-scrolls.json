@@ -1,0 +1,8 @@
+{
+  "name": "Azami, Lady of Scrolls",
+  "manaCost": "{2}{U}{U}{U}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Tap an untapped Wizard you control: Draw a card."
+}
