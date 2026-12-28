@@ -1,0 +1,22 @@
+# Neutralizing Blast is refused against Ornithopter, a colorless spell (CR 105.2c).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Neutralizing Blast
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+! Bot1.Hand.Neutralizing Blast.Cast(Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Ornithopter
