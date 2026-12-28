@@ -1,0 +1,72 @@
+# Verdant Command gives each player two Squirrels. Perplexing Test's first mode returns all four tokens, which cease to exist,
+# and leaves the Grizzly Bears and Ornithopter (CR 704.5d).
+# Perplexing Test {3}{U}{U}: Instant - Choose one: return all creature tokens to their owners' hands; or return all nontoken
+# creatures to their owners' hands.
+
+[Bot1 Deck]
+Perplexing Test
+Verdant Command
+Verdant Command
+Mox Emerald
+Mox Sapphire
+Sol Ring
+Black Lotus
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Verdant Command.Cast
+Bot1.Modes(1; 4)
+Bot1.Target(Bot1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Verdant Command.Cast
+Bot1.Modes(1; 4)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Perplexing Test.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token = (absent)
+
+[Expect]
+Bot2.Battlefield.Squirrel Token = (absent)
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2

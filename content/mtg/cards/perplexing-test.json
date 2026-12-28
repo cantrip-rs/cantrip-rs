@@ -1,0 +1,6 @@
+{
+  "name": "Perplexing Test",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Return all creature tokens to their owners' hands.\n• Return all nontoken creatures to their owners' hands."
+}
