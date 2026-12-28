@@ -1,0 +1,78 @@
+# Decorated Griffin (2/3, Flying): on turn 3 (Bot1's turn) Bot1 pays {1}{W} with Mox Pearl and Mox Jet to activate its shield, then
+# attacks Bot2 with the Griffin. Bot2's Grizzly Bears (cast on turn 2) cannot block it: Flying (refused block shown). The shield
+# prevents combat damage to Bot1 only, so Bot2 takes the full 2 (20 to 18) and Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Decorated Griffin
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Decorated Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Decorated Griffin.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Decorated Griffin > Bot2)
+! Bot2.Block(Grizzly Bears > Decorated Griffin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18

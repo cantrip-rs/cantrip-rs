@@ -1,0 +1,99 @@
+# Decorated Griffin (4W, 2/3, Flying): "{1}{W}: Prevent the next 1 combat damage that would be dealt to you this turn."
+# Turn 4 (Bot2's turn): Bot1 pays {1}{W} with Mox Pearl (white) and Mox Jet, then Grizzly Bears (2/2) attacks. Bot1 does not
+# block, so the 2 combat damage is reduced by 1: Bot1 goes 20 to 19. Turn 6 (Bot2's turn, no activation): the same attack deals
+# 2, so Bot1 goes 19 to 17. The shield was for turn 4 only.
+# Griffin is cast on turn 1 with the four Moxen and a Plains (5 mana); the second Plains and Mox Sapphire/Mox Ruby stay untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Decorated Griffin
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Decorated Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Decorated Griffin.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Prevented = 1 Grizzly Bears > Bot1 by Decorated Griffin
+? Bot1.Life = 19
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+? Bot1.Life = 17
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Decorated Griffin.Damage = 0
