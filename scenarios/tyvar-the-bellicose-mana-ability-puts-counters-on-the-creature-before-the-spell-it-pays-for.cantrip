@@ -1,0 +1,69 @@
+# Tyvar the Bellicose gives each creature its controller controls the ability; it is no mana ability (CR 605.1b).
+# Llanowar Elves tapped while Bonesplitter is being cast: the trigger waits until the spell is cast and goes on the
+# stack above it (CR 603.3), so its +1/+1 counter is there while the spell still waits (the ruling). Elvish Archdruid's
+# one ability adds {G} for each Elf, three here: three counters. Bot2's Llanowar Elves has no such ability.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Mox Emerald
+Mox Jet
+Tyvar the Bellicose
+Llanowar Elves
+Bonesplitter
+Elvish Archdruid
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tyvar the Bellicose.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Archdruid.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Battlefield.Llanowar Elves.Activate
+? Stack = Llanowar Elves; Bonesplitter
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+? Stack = Bonesplitter
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Elvish Archdruid.Activate
+? Bot1.Mana = {G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Archdruid.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tyvar the Bellicose.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
