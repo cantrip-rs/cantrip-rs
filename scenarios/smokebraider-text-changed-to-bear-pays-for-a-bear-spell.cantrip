@@ -1,0 +1,46 @@
+# Smokebraider with "Elemental" changed to "Bear" by Artificial Evolution (CR 612.2): its mana now casts Grizzly Bears, and no
+# longer Flamekin Brawler, an Elemental.
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Smokebraider
+Mox Sapphire
+Artificial Evolution
+Grizzly Bears
+Flamekin Brawler
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smokebraider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Smokebraider)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Bear)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Smokebraider.Activate
+Bot1.Colors(Red; Green)
+! Bot1.Hand.Flamekin Brawler.Cast(Mana: short)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Mana =

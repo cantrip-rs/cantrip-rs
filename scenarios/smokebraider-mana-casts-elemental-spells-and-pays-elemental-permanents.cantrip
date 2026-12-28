@@ -1,0 +1,54 @@
+# Smokebraider: "{T}: Add two mana in any combination of colors. Spend this mana only to cast Elemental spells or activate
+# abilities of Elementals." Turn 3, with your other sources tapped: two different colors are chosen; they cast no Grizzly
+# Bears (no Elemental) and cycle no Elemental card in hand (its ruling). Turn 5: two red cast Flamekin Brawler and pay the
+# Brawler's {R} ability. Turn 7: with Mox Ruby they pay Mulldrifter's evoke cost (its ruling).
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Smokebraider
+Grizzly Bears
+Flamekin Brawler
+Lava Serpent
+Mulldrifter
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smokebraider.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Smokebraider.Activate
+Bot1.Colors(Red; Green)
+? Bot1.Mana = {R} (ElementalSpellsOrAbilitiesOfPermanents) {G} (ElementalSpellsOrAbilitiesOfPermanents)
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+! Bot1.Hand.Lava Serpent.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Smokebraider.Activate
+Bot1.Colors(Red; Red)
+Bot1.Hand.Flamekin Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Flamekin Brawler.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flamekin Brawler.Power = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Smokebraider.Activate
+Bot1.Colors(Blue; Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mulldrifter.Cast(Ability: Evoke)
+[T7 Bot1.Main2]
+[Expect]
+Bot1.Graveyard = Mulldrifter
+Bot1.Mana =
+Bot1.Battlefield.Smokebraider.Tapped = true
