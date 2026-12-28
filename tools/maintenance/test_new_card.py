@@ -49,5 +49,16 @@ class Striations(unittest.TestCase):
         self.assertEqual(face["keywords"], ["Trample"])
 
 
+class KeywordLines(unittest.TestCase):
+    def setUp(self):
+        warnings.simplefilter("ignore", ResourceWarning)
+
+    def test_keywords_parted_by_a_semicolon_are_each_read(self):
+        """Angel of Salvation prints "Flash; convoke" on one line: a core keyword and a flag, as if a comma parted them."""
+        face = drafted("Semicolon Test", "Creature — Angel", "Flash; convoke (Your creatures can help cast this spell.)\nFlying", "5", "5")
+        self.assertEqual(face["keywords"], ["Flash", "Flying"])
+        self.assertTrue(face["convoke"])
+
+
 if __name__ == "__main__":
     unittest.main()
