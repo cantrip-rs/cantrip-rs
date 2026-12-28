@@ -1,0 +1,32 @@
+# Razortip Whip in a three-player game: Bot1 names Bot3, who is dealt 1; Bot2 is dealt nothing.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+Bot3: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Razortip Whip
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Razortip Whip.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Razortip Whip.Activate(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Turn = 1
+Bot2.Life = 20
+Bot3.Life = 19

@@ -1,0 +1,33 @@
+# Razortip Whip at a planeswalker: Ajani Resolute loses 1 of its 2 loyalty counters (CR 120.3c) and Bot2 is dealt nothing.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x2
+Razortip Whip
+Mountain x20
+[Bot2 Deck]
+Gleemox x2
+Ajani Resolute
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Razortip Whip.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Razortip Whip.Activate(Bot2.Battlefield.Ajani Resolute)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Ajani Resolute.Counters.Loyalty = 1
+Turn = 3
