@@ -1,0 +1,100 @@
+# Hateful Eidolon: an opponent's creature with two of its controller's Auras and one of the opponent's dies: two cards. Then
+# Akroma's Vengeance destroys the Eidolon and the Aura on it at once: it still draws one (the rulings).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Hateful Eidolon
+Pacifism
+Unholy Strength
+Black Lotus
+Unholy Strength
+Go for the Throat
+Island
+Akroma's Vengeance
+Island x6
+
+[Bot2 Deck]
+Mox Jet
+Diregraf Ghoul
+Swamp
+Unholy Strength
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hateful Eidolon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength#1.Cast(Bot2.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot2.Battlefield.Diregraf Ghoul)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Library.Count = 8
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Go for the Throat.Cast(Bot2.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 6
+Bot1.Attack(Hateful Eidolon > Bot2)
+[T7 Bot1.Main1]
+? Bot1.Life = 21
+? Bot2.Life = 19
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unholy Strength.Cast(Bot1.Battlefield.Hateful Eidolon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hateful Eidolon.Power = 3
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Akroma's Vengeance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hateful Eidolon = (absent)
+Bot1.Library.Count = 4
