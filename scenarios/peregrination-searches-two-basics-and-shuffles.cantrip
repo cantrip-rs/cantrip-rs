@@ -1,0 +1,42 @@
+# Peregrination: the search finds up to two basic lands, and a third is refused (CR 701.23). Forest and Island are found; the
+# Forest goes onto the battlefield tapped and the Island into the hand (the player chooses which one). Then the library is
+# shuffled, then scried 1. Only Plains are left in the library, so whatever the shuffle puts on top is a Plains, and the scry
+# question names it: kept on top. Black Lotus pays three of the {3}{G}, the Forest one more.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Peregrination
+Plains
+Plains
+Plains
+Plains
+Forest
+Island
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Peregrination.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest; Island; Plains)
+Bot1.Search(Forest; Island)
+Bot1.Choose(Forest)
+Bot1.Arrange(Plains | )
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Peregrination; Black Lotus
+Bot1.Battlefield = Forest; Forest
+Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Forest#2.Tapped = true
+Bot1.Hand = Plains; Plains; Plains; Plains; Island
+Bot1.Library.Count = 15
