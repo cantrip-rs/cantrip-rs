@@ -1,0 +1,8 @@
+{
+  "name": "Niambi, Faithful Healer",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When Niambi enters, you may search your library and/or graveyard for a card named Teferi, Timebender, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
