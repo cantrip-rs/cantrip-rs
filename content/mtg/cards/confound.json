@@ -1,0 +1,6 @@
+{
+  "name": "Confound",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell that targets a creature.\nDraw a card."
+}
