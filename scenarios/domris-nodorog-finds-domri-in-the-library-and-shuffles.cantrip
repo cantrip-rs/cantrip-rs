@@ -1,0 +1,53 @@
+# Domri's Nodorog: Bot1 casts Black Lotus and Mox Ruby, plays a Forest and casts Domri's Nodorog ({3}{R}{G}) from Lotus (green), Ruby and the Forest.
+# Bot1 accepts the may and answers "Search both": Domri, City Smasher is found on the library and put into the hand, and the library is shuffled
+# (CR 701.23, 701.24). Reverse puts the last-listed card, the Forest, on top. Island is refused: only a card named Domri may be taken.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Domri's Nodorog
+Forest
+Mountain
+Plains
+Swamp
+Domri, City Smasher
+Island x3
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Domri's Nodorog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Domri, City Smasher)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Domri, City Smasher; Mountain; Plains; Swamp
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 6
+Bot1.Library.Top = Forest
+Bot1.Revealed = Domri, City Smasher
+Bot1.Shuffles = 1

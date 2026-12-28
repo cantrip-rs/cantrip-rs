@@ -1,0 +1,11 @@
+{
+  "name": "Domri's Nodorog",
+  "manaCost": "{3}{R}{G}",
+  "type": "Creature — Beast",
+  "power": 5,
+  "toughness": 2,
+  "oracleText": "Trample\nWhen this creature enters, you may search your library and/or graveyard for a card named Domri, City Smasher, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "keywords": [
+    "Trample"
+  ]
+}

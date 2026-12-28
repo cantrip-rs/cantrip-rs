@@ -1,0 +1,68 @@
+# Domri's Nodorog: Wheel of Fortune ({2}{R}, paid with Mox Jet, Mox Sapphire and Mox Ruby) makes Bot1 discard Domri, City Smasher into its graveyard and
+# draw seven. Bot1 plays a Mountain and casts Domri's Nodorog ({3}{R}{G}) from Black Lotus (green), Mox Pearl and the Mountain, and answers "Graveyard
+# only", so the library is not searched and not shuffled (CR 701.23, 701.24): Domri is found in the graveyard and put into the hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Wheel of Fortune
+Domri, City Smasher
+Domri's Nodorog
+Mountain
+Island
+Island
+Forest
+Swamp
+Plains
+Island
+Island
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Domri's Nodorog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Choose(Domri, City Smasher)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Domri, City Smasher; Forest; Island; Island; Plains; Swamp
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Black Lotus; Wheel of Fortune
+Bot1.Library = Island; Island
+Bot1.Revealed = Domri, City Smasher
+Bot1.Shuffles = 0
