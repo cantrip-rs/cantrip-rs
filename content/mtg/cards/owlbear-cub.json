@@ -1,0 +1,8 @@
+{
+  "name": "Owlbear Cub",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Bird Bear",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Mama's Coming — Whenever this creature attacks a player who controls eight or more lands, look at the top eight cards of your library. You may put a creature card from among them onto the battlefield tapped and attacking that player. Put the rest on the bottom of your library in a random order."
+}
