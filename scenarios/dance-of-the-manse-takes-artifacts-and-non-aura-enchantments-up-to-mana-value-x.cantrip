@@ -1,0 +1,89 @@
+# A sorcery: refused in the upkeep with {W}{U} there (CR 307.1). X = 2 limits each mana value and the number of targets: Glorious
+# Anthem (mana value 3), Pacifism (an Aura) and Entomb (neither an artifact nor an enchantment card) are refused, and so are three
+# at once. Sol Ring and Exploration return as themselves, not creatures (X is below 6).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Entomb
+Entomb
+Entomb
+Entomb
+Entomb
+Dance of the Manse
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Swamp x6
+Sol Ring
+Howling Mine
+Glorious Anthem
+Pacifism
+Exploration
+Swamp x10
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Sol Ring)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Howling Mine)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Glorious Anthem)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Pacifism)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Exploration)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T11 Bot1.Upkeep]
+! Bot1.Hand.Dance of the Manse.Cast
+[T11 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dance of the Manse.Cast(X: 2)
+Bot1.Choose(Confirm X)
+! Bot1.Target(Glorious Anthem)
+! Bot1.Target(Pacifism)
+! Bot1.Target(Entomb#1)
+! Bot1.Target(Sol Ring; Howling Mine; Exploration)
+Bot1.Target(Sol Ring; Exploration)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Types = Artifact
+Bot1.Battlefield.Exploration.Types = Enchantment
+Bot1.Graveyard.Count = 11

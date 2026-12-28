@@ -1,0 +1,96 @@
+# X = 6: the artifact and enchantment cards come back as 4/4 creatures (CR 205.1b, 613.4b) and enter as creatures (CR 611.2e, the
+# ruling), so Soul Warden gains 1 for each of the four; Ornithopter keeps flying. It has no duration: on Bot1's next turn they
+# still are, and Bonesplitter's equip ability can be activated but does not attach it (CR 301.5c, the ruling).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Black Lotus
+Entomb
+Soul Warden
+Entomb
+Entomb
+Entomb
+Dance of the Manse
+Swamp x10
+Sol Ring
+Bonesplitter
+Exploration
+Ornithopter
+Swamp x10
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Sol Ring)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Bonesplitter)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Exploration)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Ornithopter)
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dance of the Manse.Cast(X: 6)
+Bot1.Choose(Confirm X)
+Bot1.Target(Sol Ring; Bonesplitter; Exploration; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot1.Life = 24
+[T11 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Soul Warden)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot1.Battlefield.Bonesplitter.Power = 4
+Bot1.Battlefield.Soul Warden.Power = 1
+Bot1.Battlefield.Sol Ring.Types = Artifact; Creature
+Bot1.Battlefield.Sol Ring.Power = 4
+Bot1.Battlefield.Sol Ring.Toughness = 4
+Bot1.Battlefield.Exploration.Types = Enchantment; Creature
+Bot1.Battlefield.Exploration.Power = 4
+Bot1.Battlefield.Ornithopter.Power = 4
+Bot1.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Ornithopter.Subtypes = Thopter
+Bot1.Battlefield.Ornithopter.Keywords = Flying
