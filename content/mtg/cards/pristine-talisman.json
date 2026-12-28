@@ -1,0 +1,6 @@
+{
+  "name": "Pristine Talisman",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {C}. You gain 1 life."
+}
