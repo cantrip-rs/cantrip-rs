@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, top_of_library};
+use cantrip_mechanics::{effects, library};
 use cantrip_oracle as oracle;
 
 const MAY_REVEAL: Question = Question::new(
@@ -14,12 +14,7 @@ const MAY_REVEAL: Question = Question::new(
 /// 701.20a, 121.1): the card revealed is the one the scry left on top, and stays there unless it is drawn.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::scry(g, item, 3)?;
-    let player = item.controller;
-    let Some(&top) = top_of_library(g, player, 1).first() else { return Ok(()) };
-    if !effects::ask_may(g, player, item.object, Purpose::Ask(&MAY_REVEAL))? {
-        return Ok(());
-    }
-    g.reveal(player, &[top]);
+    let Some(top) = library::may_reveal_top_card(g, item, &MAY_REVEAL)? else { return Ok(()) };
     if g.chars(top).is(CardType::Creature) { effects::draw(g, item, 1) } else { Ok(()) }
 }
 
