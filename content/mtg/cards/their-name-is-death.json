@@ -1,0 +1,6 @@
+{
+  "name": "Their Name Is Death",
+  "manaCost": "{3}{B}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all nonartifact creatures."
+}
