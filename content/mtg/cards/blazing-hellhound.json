@@ -1,0 +1,8 @@
+{
+  "name": "Blazing Hellhound",
+  "manaCost": "{2}{B}{R}",
+  "type": "Creature — Elemental Dog",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "{1}, Sacrifice another creature: This creature deals 1 damage to any target."
+}
