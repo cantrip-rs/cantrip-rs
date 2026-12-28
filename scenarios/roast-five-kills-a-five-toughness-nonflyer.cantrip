@@ -1,0 +1,42 @@
+# Roast ({1}{R}): 5 damage to target creature without flying. Turn 2: Bot2 has Dragon Turtle (blue, 3/5, no flying).
+# Turn 3: Mountain and Mox Ruby pay {1}{R} and the Turtle takes 5 and dies. A 4-damage Roast would leave it alive.
+
+[Bot1 Deck]
+Roast
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Dragon Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Roast.Cast(Bot2.Battlefield.Dragon Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Dragon Turtle
+Bot1.Graveyard = Roast

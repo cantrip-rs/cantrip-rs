@@ -1,0 +1,6 @@
+{
+  "name": "Roast",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Roast deals 5 damage to target creature without flying."
+}
