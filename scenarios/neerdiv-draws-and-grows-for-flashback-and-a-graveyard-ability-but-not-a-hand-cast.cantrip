@@ -1,0 +1,74 @@
+# Neerdiv (CR 601.2a, 602.2, 603.2): Think Twice cast from hand and Reassembling Skeleton cast from hand trigger nothing; Think
+# Twice's flashback and the Skeleton's graveyard ability each draw a card and put a +1/+1 counter on Neerdiv, before they resolve (the ruling). The activation
+# and the Skeleton's sacrifice to Carrion Feeder leave Neerdiv untapped.
+
+[Bot1 Deck]
+Neerdiv, Devious Diver
+Think Twice
+Reassembling Skeleton
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island
+Carrion Feeder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Neerdiv, Devious Diver.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reassembling Skeleton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Neerdiv, Devious Diver.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Carrion Feeder.Activate
+Bot1.Choose(Reassembling Skeleton)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Neerdiv, Devious Diver.Power = 3
+? Stack = Think Twice
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Graveyard.Reassembling Skeleton.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Neerdiv, Devious Diver.Power = 4
+Bot1.Battlefield.Reassembling Skeleton.Tapped = true

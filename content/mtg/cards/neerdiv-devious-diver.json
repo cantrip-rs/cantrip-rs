@@ -1,0 +1,8 @@
+{
+  "name": "Neerdiv, Devious Diver",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Merfolk Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Neerdiv becomes tapped, target player mills cards equal to its power.\nWhenever you cast a spell from your graveyard or activate an ability of a card in your graveyard, draw a card and put a +1/+1 counter on Neerdiv."
+}
