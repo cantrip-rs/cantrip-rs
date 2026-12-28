@@ -1,0 +1,59 @@
+# Subira, Tulzidi Caravanner: "{1}{R}, {T}, Discard your hand: Until end of turn, whenever a creature you control with power 2 or
+# less deals combat damage to a player, draw a card." (CR 603.7b; the 2020-06-23 rulings). The power is read as damage is dealt:
+# Giant Growth, cast before the ability and resolving after it, makes Ornithopter 3/5, which draws nothing. Raging Goblin was on
+# the stack, so it arrived after the ability, and counts. Isamaru, power 2, draws too. Turn 9 draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Subira, Tulzidi Caravanner
+Ornithopter
+Isamaru, Hound of Konda
+Raging Goblin
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Subira, Tulzidi Caravanner.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Subira, Tulzidi Caravanner.Activate(Ability: Discard your hand)
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Ornithopter > Bot2; Isamaru, Hound of Konda > Bot2; Raging Goblin > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Hand.Count = 2
+[T9 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Life = 12

@@ -1,0 +1,57 @@
+# Subira, Tulzidi Caravanner: "{1}: Another target creature with power 2 or less can't be blocked this turn." (CR 115.1,
+# 509.1b). Subira herself (power 2, but not "another") and Hill Giant (power 3) are refused. Bot2's Ornithopter may be targeted,
+# whoever controls it. Isamaru, power exactly 2, can't be blocked by Ornithopter this turn, and may be on the next.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Subira, Tulzidi Caravanner
+Isamaru, Hound of Konda
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Subira, Tulzidi Caravanner.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hill Giant.Cast
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Subira, Tulzidi Caravanner.Activate(Ability: Another; Subira, Tulzidi Caravanner)
+! Bot1.Battlefield.Subira, Tulzidi Caravanner.Activate(Ability: Another; Hill Giant)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Subira, Tulzidi Caravanner.Activate(Ability: Another; Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Subira, Tulzidi Caravanner.Activate(Ability: Another; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+! Bot2.Block(Ornithopter > Isamaru, Hound of Konda)
+[T5 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+Bot2.Block(Ornithopter > Isamaru, Hound of Konda)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
