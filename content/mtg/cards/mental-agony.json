@@ -1,0 +1,6 @@
+{
+  "name": "Mental Agony",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards two cards and loses 2 life."
+}
