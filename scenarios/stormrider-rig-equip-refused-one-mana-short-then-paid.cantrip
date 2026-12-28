@@ -1,0 +1,61 @@
+# Stormrider Rig {2}, Equip {2} (CR 601.2f, 602.2b): turn 1 two moxen pay for the Rig and the third mana source is a
+# Plains, so one mana is left in the pool when the Equip is tried against Memnite: one short, refused. The Memnite
+# entering is declined. Turn 2: Bot2's Ornithopter enters and nothing triggers, for it is not a creature Bot1 controls.
+# Turn 3 two moxen pay the Equip {2}, and Memnite is a 2/2.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Stormrider Rig
+Memnite
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stormrider Rig.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Decline
+! Bot1.Battlefield.Stormrider Rig.Activate(Ability: Equip; Memnite; Mana: short)
+? Bot1.Battlefield.Stormrider Rig.AttachedTo = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Stormrider Rig.AttachedTo = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Stormrider Rig.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stormrider Rig.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+
+[Expect]
+Bot1.Battlefield.Stormrider Rig.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
