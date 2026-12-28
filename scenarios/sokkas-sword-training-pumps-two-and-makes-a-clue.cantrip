@@ -1,0 +1,32 @@
+# Sokka's Sword Training (CR 611.2a, 111.10f): "Target creature gets +2/+2 until end of turn. Create a Clue token." Bot1 casts Ornithopter (0/2)
+# on turn 1 with Mox Pearl and Mox Jet, then on turn 3 pays {1}{W} with the same two Moxen to target it: it becomes 2/4, and one Clue is made.
+
+[Bot1 Deck]
+Sokka's Sword Training
+Ornithopter
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sokka's Sword Training.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 4
