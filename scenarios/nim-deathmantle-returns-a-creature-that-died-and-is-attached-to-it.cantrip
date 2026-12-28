@@ -1,0 +1,55 @@
+# Nim Deathmantle: Bot2 bolts Bot1's Memnite on turn 4. Three mana do not pay {4}; four do, and the card returns to the battlefield with the
+# Deathmantle attached to it (CR 118.12, 400.7e): a 3/3 black Zombie artifact creature with intimidate.
+
+[Bot1 Deck]
+Gleemox x6
+Nim Deathmantle
+Memnite
+Forest x12
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Nim Deathmantle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+! Bot1.PayCost
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.PayCost
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Turn = 4
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Nim Deathmantle.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = Intimidate
+Bot1.Battlefield.Memnite.Colors = Black
+Bot1.Battlefield.Memnite.Subtypes = Zombie
