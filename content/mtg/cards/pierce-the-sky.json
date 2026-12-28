@@ -1,0 +1,6 @@
+{
+  "name": "Pierce the Sky",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Pierce the Sky deals 7 damage to target creature with flying."
+}
