@@ -1,0 +1,53 @@
+# Myrsmith (CR 603.2, 608.2d, 118.12, 111.1): "Whenever you cast an artifact spell, you may pay {1}. If you do, create a 1/1
+# colorless Myr artifact creature token." Bot1 pays {1} once for the Memnite - one question, so one Myr (the ruling) - declines for
+# the Ornithopter, and a creature spell that is no artifact (Savannah Lions) and Bot2's artifact spell trigger nothing.
+
+[Bot1 Deck]
+Myrsmith
+Mox Pearl
+Mox Sapphire
+Plains
+Memnite
+Ornithopter
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Myrsmith.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.PayCost
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Token.Types = Artifact; Creature
+Bot1.Battlefield.Myr Token.Colors = (absent)
+Bot1.Battlefield.Myr Token.Power = 1
+Bot1.Battlefield.Myr Token.Toughness = 1
+Bot1.Battlefield.Count = 8

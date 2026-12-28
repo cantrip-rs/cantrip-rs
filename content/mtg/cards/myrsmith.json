@@ -1,0 +1,8 @@
+{
+  "name": "Myrsmith",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an artifact spell, you may pay {1}. If you do, create a 1/1 colorless Myr artifact creature token."
+}
