@@ -1,0 +1,48 @@
+# Sorin's Guide: Bot1 casts it off Black Lotus (black) and two Moxen, then searches its library and graveyard. Sorin, Vampire Lord is on top of
+# the library, so it is found there and put into the hand, and the library is shuffled (CR 701.23, 701.24). The shuffle turns the library
+# over (Reverse), so the Forest at its bottom is on top afterwards. Island is refused: only a card named Sorin may be taken.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Sorin's Guide
+Island
+Island
+Island
+Sorin, Vampire Lord
+Island x8
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin's Guide.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Sorin, Vampire Lord
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Sorin, Vampire Lord)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Sorin, Vampire Lord
+Bot1.Battlefield.Sorin's Guide.Power = 4
+Bot1.Library.Count = 9
+Bot1.Library.Top = Forest
+Bot1.Revealed = Sorin, Vampire Lord
+Bot1.Shuffles = 1

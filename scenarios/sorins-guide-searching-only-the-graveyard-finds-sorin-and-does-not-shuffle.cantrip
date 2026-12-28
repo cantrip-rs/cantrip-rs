@@ -1,0 +1,68 @@
+# Sorin's Guide: Wheel of Fortune ({2}{R}, paid with Jet, Sapphire and Ruby) makes Bot1 discard Sorin, Vampire Lord into its graveyard. Bot1
+# plays a Swamp and casts Sorin's Guide ({3}{B}{B}) from Black Lotus (black, BBB), Mox Pearl and the Swamp. Bot1 answers "Graveyard only", so the
+# library is not searched and not shuffled (CR 701.23, 701.24): Sorin is found in the graveyard and put into the hand, and the library keeps its order.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Sorin, Vampire Lord
+Wheel of Fortune
+Sorin's Guide
+Island x4
+Swamp x2
+Forest x2
+Mountain
+Plains x2
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sorin's Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Choose(Sorin, Vampire Lord)
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard = Black Lotus; Wheel of Fortune
+? Bot1.Library = Forest; Forest; Mountain; Plains; Plains
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Sorin, Vampire Lord; Swamp
+Bot1.Battlefield.Sorin's Guide.Power = 4
+Bot1.Graveyard = Black Lotus; Wheel of Fortune
+Bot1.Library = Forest; Forest; Mountain; Plains; Plains
+Bot1.Revealed = Sorin, Vampire Lord
+Bot1.Shuffles = 0

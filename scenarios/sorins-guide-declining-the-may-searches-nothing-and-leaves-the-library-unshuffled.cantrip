@@ -1,0 +1,43 @@
+# Sorin's Guide: Bot1 declines the "may" when its enters trigger resolves, so it searches nothing (CR 701.23). The library is not
+# searched and so not shuffled (CR 701.24): Sorin, Vampire Lord stays on top, and Bot1 takes no card into its hand.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Sorin's Guide
+Island
+Island
+Island
+Sorin, Vampire Lord
+Island x8
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sorin's Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Sorin's Guide.Power = 4
+Bot1.Library.Count = 10
+Bot1.Library.Top = Sorin, Vampire Lord
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
