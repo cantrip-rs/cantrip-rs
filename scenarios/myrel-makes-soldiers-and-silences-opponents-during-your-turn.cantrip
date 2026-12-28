@@ -1,0 +1,69 @@
+# Myrel, Shield of Argive: attacking makes one Soldier artifact token for each Soldier Bot1 controls (herself and Yotian Soldier:
+# two). During Bot1's turn Bot2 can neither cast spells nor activate abilities of artifacts (mana abilities too, CR 602.5); on
+# Bot2's own turn they can. A land's abilities are not barred, but once Mishra's Factory is a creature its mana ability is.
+
+[Bot1 Deck]
+Myrel, Shield of Argive
+Yotian Soldier
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Mountain
+Mishra's Factory
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Myrel, Shield of Argive.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yotian Soldier.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Pass
+! Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Myrel, Shield of Argive > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token#1.Token = true
+? Bot1.Battlefield.Soldier Token#2.Token = true
+? Bot1.Battlefield.Soldier Token#3 = (absent)
+? Combat.Attackers = Myrel, Shield of Argive > Bot2
+[T4 Bot2.Main1]
+Bot2.Hand.Mishra's Factory.Play
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: {1})
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mishra's Factory.Power = 2
+Bot1.Pass
+! Bot2.Battlefield.Mishra's Factory.Activate(Ability: Add)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Soldier Token#1.Tapped = false
