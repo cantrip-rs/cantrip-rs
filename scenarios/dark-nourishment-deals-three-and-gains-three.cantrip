@@ -1,0 +1,41 @@
+# Dark Nourishment deals 3 to Bot2, then a second one deals 3 to Bot2's Shield Sphere; Bot1 gains 3 life each time.
+
+[Bot1 Deck]
+Gleemox x5
+Dark Nourishment x2
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Dark Nourishment.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 23
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Dark Nourishment.Cast(Bot2.Battlefield.Shield Sphere)
+
+[Expect]
+Bot2.Battlefield.Shield Sphere.Damage = 3
+Bot2.Life = 17
+Bot1.Life = 26
