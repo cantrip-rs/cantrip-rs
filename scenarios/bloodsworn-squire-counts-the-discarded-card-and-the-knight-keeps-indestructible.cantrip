@@ -1,0 +1,83 @@
+# Bloodsworn Squire becomes indestructible and is tapped with three creature cards in the graveyard, no more. With the fourth, the
+# one discarded for the cost, it transforms and is still indestructible that turn (the ruling). The Knight counts creature
+# cards; when Dress Down takes its abilities the stars are 0 (CR 208.2a), and Short Sword keeps it alive as a 1/1.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Bloodsworn Squire
+Swamp
+One with Nothing
+Memnite
+Ornithopter
+Grizzly Bears
+Elvish Visionary
+Raging Goblin
+Short Sword
+Mox Sapphire
+Dress Down
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bloodsworn Squire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bloodsworn Squire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodsworn Squire.Keywords = Indestructible
+? Bot1.Battlefield.Bloodsworn Squire.Tapped = true
+? Bot1.Graveyard.Count = 5
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Bloodsworn Squire.Keywords = (absent)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bloodsworn Squire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodsworn Knight.Keywords = Indestructible
+? Bot1.Battlefield.Bloodsworn Knight.Tapped = true
+? Bot1.Battlefield.Bloodsworn Knight.Power = 4
+? Bot1.Battlefield.Bloodsworn Knight.Toughness = 4
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bloodsworn Knight.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodsworn Knight.Keywords = Indestructible
+? Bot1.Battlefield.Bloodsworn Knight.Tapped = true
+? Bot1.Battlefield.Bloodsworn Knight.Power = 5
+? Bot1.Battlefield.Bloodsworn Knight.Toughness = 5
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Short Sword.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Short Sword.Activate(Bloodsworn Knight)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodsworn Knight.Power = 6
+[T13 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dress Down.Cast
+
+[Expect]
+Bot1.Battlefield.Bloodsworn Knight.Power = 1
+Bot1.Battlefield.Bloodsworn Knight.Toughness = 1

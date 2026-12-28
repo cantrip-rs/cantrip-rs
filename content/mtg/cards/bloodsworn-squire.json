@@ -1,0 +1,18 @@
+{
+  "name": "Bloodsworn Squire",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Vampire Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{1}{B}, Discard a card: This creature gains indestructible until end of turn. Tap it. Then if there are four or more creature cards in your graveyard, transform this creature. (Damage and effects that say \"destroy\" don't destroy it.)",
+  "backFace": {
+    "name": "Bloodsworn Knight",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Creature — Vampire Knight",
+    "power": "*",
+    "toughness": "*",
+    "oracleText": "Bloodsworn Knight's power and toughness are each equal to the number of creature cards in your graveyard.\n{1}{B}, Discard a card: This creature gains indestructible until end of turn. Tap it. (Damage and effects that say \"destroy\" don't destroy it.)"
+  }
+}
