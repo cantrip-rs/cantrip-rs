@@ -1,0 +1,57 @@
+# Obelisk Spider (ruling 2017-07-14): dealt lethal damage as it deals its own. Bot2's Hill Giant and Memnite block it: it deals 1 to
+# the Giant and dies of 4. Its first ability still puts a -1/-1 counter on the Giant; its second no longer triggers.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Obelisk Spider
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Hill Giant
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Obelisk Spider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Battlefield.Mox Ruby#4.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Obelisk Spider > Bot2)
+Bot2.Block(Hill Giant > Obelisk Spider; Memnite > Obelisk Spider)
+Bot1.AssignDamage(Obelisk Spider > Hill Giant: 1)
+[T3 Bot1.CombatDamage]
+? Bot1.Graveyard = Obelisk Spider
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Counters.MinusOneMinusOne = 1
+Bot1.Life = 20
+Bot2.Life = 20

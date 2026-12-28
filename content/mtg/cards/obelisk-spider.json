@@ -1,0 +1,11 @@
+{
+  "name": "Obelisk Spider",
+  "manaCost": "{1}{B}{G}",
+  "type": "Creature — Spider",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Reach\nWhenever this creature deals combat damage to a creature, put a -1/-1 counter on that creature.\nWhenever you put one or more -1/-1 counters on a creature, each opponent loses 1 life and you gain 1 life.",
+  "keywords": [
+    "Reach"
+  ]
+}
