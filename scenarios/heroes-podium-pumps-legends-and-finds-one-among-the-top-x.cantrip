@@ -1,0 +1,89 @@
+# Heroes' Podium: "Each legendary creature you control gets +1/+1 for each other legendary creature you control. {X}, {T}: Look
+# at the top X cards of your library. You may reveal a legendary creature card from among them and put it into your hand. Put the
+# rest on the bottom of your library in a random order." (CR 205.4a, 613.4c). X of 0 looks at nothing. Isamaru alone gets
+# nothing; with Goro-Goro each gets +1/+1, Bot2's own Isamaru counting for nothing. X of 3 sees Memnite, Ayara and Island and not
+# Jasmine Boreal under them: only Ayara may be taken. Memnite, not legendary, gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain
+Heroes' Podium
+Isamaru, Hound of Konda
+Goro-Goro, Disciple of Ryusei
+Black Lotus
+Memnite
+Ayara, First of Locthwain
+Island
+Jasmine Boreal
+Memnite
+Island x10
+
+[Bot2 Deck]
+Plains
+Isamaru, Hound of Konda
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Heroes' Podium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Heroes' Podium.Activate(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goro-Goro, Disciple of Ryusei.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 3
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 3
+? Bot1.Battlefield.Goro-Goro, Disciple of Ryusei.Power = 3
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Heroes' Podium.Activate(X: 3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Jasmine Boreal)
+Bot1.Choose(Ayara, First of Locthwain)
+? Bot1.Hand = Ayara, First of Locthwain
+? Bot1.Revealed = Ayara, First of Locthwain
+? Bot1.Library.Top = Jasmine Boreal
+? Bot1.Battlefield.Heroes' Podium.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1

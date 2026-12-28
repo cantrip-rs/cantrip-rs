@@ -640,6 +640,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the players who have lost the game, and the synthetic boards hold none; its scenario shows 13/13 once one of three players has conceded",
     ),
     (
+        "Heroes' Podium",
+        "its effect counts the other legendary creatures its controller controls, and the synthetic boards hold none; its scenario shows nothing for one legendary creature alone and +1/+1 each for two",
+    ),
+    (
         "Dollhouse of Horrors (copy exception)",
         "its effect counts the Constructs its controller controls, and the synthetic boards hold none; its scenarios show +1/+1 for the token itself, one more for another Construct, and 3/3 each for the token and its copy",
     ),
