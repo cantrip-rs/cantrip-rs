@@ -4602,6 +4602,15 @@ pub fn destroy_first_target_and_create_a_treasure(g: &mut dyn Game, item: &Stack
     crate::tokens::create_a_treasure(g, item)
 }
 
+/// "Destroy target [thing]. Draw a card." (CR 701.8, 121.1, 608.2b): the card is drawn whether or not the target was destroyed
+/// (indestructible, regenerated); with its only target illegal the spell does nothing at all, so no card is drawn. Aura Blast,
+/// Bright Reprisal, Implode and Smash print it, and a loyalty ability of Garruk, Cursed Huntsman and of Nicol Bolas, the Deceiver.
+pub fn destroy_first_target_and_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    destroy_first_target(g, item)?;
+    g.end_sentence();
+    draw(g, item, 1)
+}
+
 /// "Destroy target [thing]. Scry N" (CR 701.8, 701.22, 608.2c): the scry follows whether or not the target was destroyed (indestructible,
 /// regenerated); with its only target illegal the spell does neither (CR 608.2b). Get the Point and Expose to Daylight (one), Guiding
 /// Bolt and Artisan's Sorrow (two) print it.
