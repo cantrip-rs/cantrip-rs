@@ -1,0 +1,34 @@
+# Vial of Dragonfire deals 2 damage, not 3: Bot2's Phyrexian Walker (0/3) survives with 2 damage. Black Lotus pays the cast on turn 1; on turn 3
+# Mountain and Mox Ruby pay the {2}, and the Vial goes to Bot1's graveyard (CR 120.3e).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Vial of Dragonfire
+Island x20
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vial of Dragonfire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Vial of Dragonfire.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Graveyard = Vial of Dragonfire; Black Lotus
