@@ -240,6 +240,14 @@ pub fn look_at_target_players_hand(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "Look at target player's hand. Draw a card." (CR 701.20e, 121.1) as a spell's whole effect: the ability's controller alone sees the
+/// hand, then draws, even when the hand was empty; with its only target illegal the spell does not resolve at all (CR 608.2b).
+/// Peek, Gitaxian Probe and Sorcerous Sight (an opponent's hand) print it.
+pub fn look_at_target_players_hand_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    look_at_target_players_hand(g, item)?;
+    crate::effects::draw(g, item, 1)
+}
+
 /// "Look at target player's hand. You may choose a card from it": Deep-Cavern Bat and Oildeep Gearhulk (CR 701.20e, 608.2d).
 pub fn look_and_may_choose(
     g: &mut dyn Game,
