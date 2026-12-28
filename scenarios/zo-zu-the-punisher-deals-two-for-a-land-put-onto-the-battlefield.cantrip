@@ -1,0 +1,38 @@
+# Zo-Zu triggers for a land that enters without being played: Bot2's Rampant Growth puts a Forest onto the battlefield, and Bot2, its
+# controller, is dealt 2.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Zo-Zu the Punisher
+Mountain x20
+[Bot2 Deck]
+Gleemox x2
+Rampant Growth
+Forest x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Zo-Zu the Punisher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Rampant Growth.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Forest)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield.Forest.Tapped = true
