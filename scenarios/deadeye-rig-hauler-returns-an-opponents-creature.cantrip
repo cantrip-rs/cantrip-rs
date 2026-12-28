@@ -1,0 +1,39 @@
+# Fanatical Firebrand attacks on turn 3, so Deadeye Rig-Hauler may return any creature: Bot1 chooses Bot2's Memnite, which goes to its
+# owner's hand.
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Black Lotus
+Island
+Deadeye Rig-Hauler
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Fanatical Firebrand > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deadeye Rig-Hauler.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Hand.Memnite.Power = 1
+Bot1.Battlefield.Fanatical Firebrand.Power = 1
