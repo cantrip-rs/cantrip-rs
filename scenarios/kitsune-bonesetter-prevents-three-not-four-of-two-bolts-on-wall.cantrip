@@ -1,0 +1,72 @@
+# Kitsune Bonesetter's shield prevents the next 3 damage to target creature this turn; the target may be any creature (Bot2's Wall of
+# Stone, 0/8). Bot2 casts two Lightning Bolts at the Wall on turn 8, and Bonesetter's shield resolves before the first one. The first
+# Bolt's 3 are all prevented; the second deals 3 to the Wall, so Damage = 3. A 4-point shield would prevent 1 of the second Bolt: Damage 2.
+# Bot1 holds 7 cards on turn 8 and Bot2 holds 6 (Bot2 cast a Bolt at Bot1 on turn 4 and the Wall on turn 6; Bot2 has three Bolts), so the condition holds.
+
+[Bot1 Deck]
+Black Lotus
+Kitsune Bonesetter
+Plains x5
+Plains x20
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Wall of Stone
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kitsune Bonesetter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Wall of Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Wall of Stone)
+Bot1.Battlefield.Kitsune Bonesetter.Activate(Bot2.Battlefield.Wall of Stone)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Wall of Stone)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Wall of Stone.Damage = 3

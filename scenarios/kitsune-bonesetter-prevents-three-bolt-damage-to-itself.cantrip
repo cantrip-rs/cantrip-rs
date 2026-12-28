@@ -1,0 +1,47 @@
+# Kitsune Bonesetter's {T} ability on turn 7, targeting itself: Bot1 has 8 cards in hand (it plays no land and casts nothing after turn 1),
+# Bot2 has at most 7, so the condition holds (CR 602.5b). The shield is set and resolves before Bot2's Lightning Bolt (3 damage) resolves,
+# so the Bolt's 3 is prevented: Bonesetter (0/1) takes no damage and survives, and it is tapped as the cost.
+
+[Bot1 Deck]
+Black Lotus
+Kitsune Bonesetter
+Plains x5
+Plains x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kitsune Bonesetter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 8
+Bot1.Battlefield.Kitsune Bonesetter.Activate(Bot1.Battlefield.Kitsune Bonesetter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kitsune Bonesetter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Kitsune Bonesetter.Damage = 0
+Bot1.Battlefield.Kitsune Bonesetter.Tapped = true

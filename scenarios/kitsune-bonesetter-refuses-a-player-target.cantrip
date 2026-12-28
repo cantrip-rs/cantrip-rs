@@ -1,0 +1,39 @@
+# Kitsune Bonesetter's {T} ability targets a creature, so it cannot target an opponent (CR 115.1): on turn 7, with more cards in hand than
+# Bot2, Bot1's activation aimed at Bot2 is refused and Bonesetter stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Kitsune Bonesetter
+Plains x5
+Plains x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kitsune Bonesetter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 8
+! Bot1.Battlefield.Kitsune Bonesetter.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kitsune Bonesetter.Tapped = false
+Bot1.Life = 20
