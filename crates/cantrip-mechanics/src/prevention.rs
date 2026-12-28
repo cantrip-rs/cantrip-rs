@@ -196,6 +196,14 @@ pub fn all_to_target_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
+/// "Prevent all [such damage] that would be dealt to this creature this turn" (CR 615.1, 611.2a): on the permanent whose ability this
+/// is, until end of turn. What damage it is about is what the card lists first in its `granted_preventions`. Trained Pronghorn (any
+/// damage) and Oketra's Avenger (combat damage) print it.
+pub fn all_to_this_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_turn(g, item, Target::Object(item.object), 0, Shield::All);
+    Ok(())
+}
+
 /// "Prevent the next 1 damage that would be dealt to this creature this turn" (CR 615.7): a shield of 1 on the permanent whose
 /// ability this is, until end of turn. Balduvian Hydra (for a +1/+0 counter) and Rock Hydra (for {R}) print it; the card lists
 /// `ANY_DAMAGE` first in its `granted_preventions`.
@@ -412,6 +420,17 @@ pub fn next_time_source_would_damage_you(g: &mut dyn Game, item: &StackItem, ind
     Ok(Some(source))
 }
 
+/// "Prevent all damage a source of your choice would deal to you this turn" (CR 609.7a, 615.1), as the whole of a resolving ability's
+/// effect: the source is chosen as the ability resolves, and until end of turn all damage it would deal to the ability's controller
+/// is prevented; nothing if there is no source to choose. The card lists `FROM_CHOSEN_SOURCE` first (index 0) in its
+/// `granted_preventions`. Auriok Replica and Consulate Surveillance print it.
+pub fn all_damage_to_you_from_chosen_source_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(source) = choose_source(g, item, SOURCE)? else { return Ok(()) };
+    let to = Target::Player(item.controller);
+    g.add_effect(item.object, source, EffectKind::Prevention { card: item.ability.card, index: 0, to, shield: Shield::All }, Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "The next time a source of your choice would deal damage to any target this turn, prevent that damage" (CR 609.7a, 615.8), as the
 /// whole of a resolving ability's effect: "any target" is the ability's first target, chosen as it was activated (CR 602.2b, 601.2c),
 /// and with it illegal the ability does nothing (CR 608.2b); the source is no target, but chosen as the ability resolves
@@ -619,6 +638,16 @@ pub const ALL_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
     amount: PreventionAmount::All,
     then: None,
 };
+
+/// "Until end of turn, this creature loses 'Prevent all damage that would be dealt to this creature.'" (CR 113.10, 611.2a, 613.1f): the
+/// prevention its card lists first in its `preventions`, and no other ability of the source (`EffectKind::LosePrevention`). Glittering
+/// Lion and Glittering Lynx print it.
+pub fn this_loses_its_first_prevention_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object) {
+        g.add_effect(item.object, item.object, EffectKind::LosePrevention { card: item.ability.card, index: 0 }, Duration::EndOfTurn);
+    }
+    Ok(())
+}
 
 /// "Prevent all damage that would be dealt to you" (CR 615.1) as a `CardDef::preventions` entry: the damage dealt to the permanent's
 /// controller, from any source, combat damage or not. Glacial Chasm and Solitary Confinement print it.
