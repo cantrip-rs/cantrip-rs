@@ -1,0 +1,57 @@
+# Mystic Reflection ({1}{U}) chooses Hill Giant in Bot2's turn. Bot2's Fugitive Wizard enters as a copy of it, a 3/3 Hill Giant
+# under Bot2's control (CR 616.1c); the effect is used up, and the next Memnite is a Memnite. The Giant itself is unchanged.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Gleemox x7
+Mystic Reflection
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Fugitive Wizard
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mystic Reflection.Cast(Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Fugitive Wizard = (absent)
+? Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Hill Giant.Power = 3
