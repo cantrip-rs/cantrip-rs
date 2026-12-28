@@ -1,0 +1,8 @@
+{
+  "name": "Bloodrage Brawler",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, discard a card."
+}

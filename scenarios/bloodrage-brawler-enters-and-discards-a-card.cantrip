@@ -1,0 +1,30 @@
+# Bloodrage Brawler: "When this creature enters, discard a card." Turn 1 Bot1 casts Bloodrage Brawler from Mox Ruby and Mox
+# Sapphire; on entering, the trigger makes Bot1 discard the Island it chooses, and the other three Islands stay in hand.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Bloodrage Brawler
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bloodrage Brawler.Cast
+Bot1.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Battlefield.Bloodrage Brawler.Power = 4
+Bot1.Graveyard = Island
+Bot1.Hand.Count = 3

@@ -1,0 +1,39 @@
+# Bloodrage Brawler: "When this creature enters, discard a card." Bot1 casts it as its last card: the ability resolves
+# with nothing to discard (CR 609.3), and Bot2's hand is not touched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island
+Bloodrage Brawler
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bloodrage Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Bloodrage Brawler.Toughness = 3
+Bot2.Hand.Count = 7
