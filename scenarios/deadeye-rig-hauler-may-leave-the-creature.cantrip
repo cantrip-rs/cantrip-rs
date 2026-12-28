@@ -1,0 +1,33 @@
+# Fanatical Firebrand attacks on turn 1 and is Deadeye Rig-Hauler's target, but "you may" is declined, so it stays.
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Black Lotus
+Island
+Deadeye Rig-Hauler
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Attack(Fanatical Firebrand > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deadeye Rig-Hauler.Cast
+Bot1.Target(Fanatical Firebrand)
+Bot1.Decline
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Fanatical Firebrand.Power = 1
+Bot1.Battlefield.Deadeye Rig-Hauler.Toughness = 2
