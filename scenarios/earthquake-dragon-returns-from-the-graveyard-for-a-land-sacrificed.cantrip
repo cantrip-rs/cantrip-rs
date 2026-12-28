@@ -1,0 +1,47 @@
+# The ability is activated from the graveyard only, with a land sacrificed as its cost (CR 602.2b): refused while Bot1 has
+# mana but no land.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Entomb
+Forest
+Swamp
+Earthquake Dragon
+Swamp x25
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Earthquake Dragon)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Earthquake Dragon.Activate(Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Earthquake Dragon.Activate
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest = (absent)
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Earthquake Dragon.Power = 10
+Bot1.Graveyard = Forest; Entomb

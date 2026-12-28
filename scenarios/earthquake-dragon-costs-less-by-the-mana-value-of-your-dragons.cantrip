@@ -1,0 +1,76 @@
+# Bot1's two Shivan Dragons total mana value 12, so the {14}{G} spell costs {2}{G} (CR 601.2f): refused with two green mana -
+# Bot2's Shivan Dragon takes nothing off - and cast with three. Then a second copy, with Dragons of mana value 27, costs {G}: the
+# reduction takes generic mana only (CR 118.7a, the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Shivan Dragon
+Shivan Dragon
+Earthquake Dragon
+Mox Emerald
+Forest
+Forest
+Earthquake Dragon
+Swamp x25
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Shivan Dragon
+Island x30
+
+[Actions]
+? Bot1.Hand.Earthquake Dragon.Subtypes = Dragon; Elemental
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Shivan Dragon.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Shivan Dragon.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+! Bot1.Hand.Earthquake Dragon.Cast(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Earthquake Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Earthquake Dragon.Cast
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Earthquake Dragon#2.Power = 10
+Bot1.Battlefield.Earthquake Dragon#2.Toughness = 10
+Bot1.Battlefield.Earthquake Dragon#2.Keywords = Flying; Trample

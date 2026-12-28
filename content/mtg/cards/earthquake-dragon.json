@@ -1,0 +1,12 @@
+{
+  "name": "Earthquake Dragon",
+  "manaCost": "{14}{G}",
+  "type": "Creature — Elemental Dragon",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "This spell costs {X} less to cast, where X is the total mana value of Dragons you control.\nFlying, trample\n{2}{G}, Sacrifice a land: Return this card from your graveyard to your hand.",
+  "keywords": [
+    "Flying",
+    "Trample"
+  ]
+}
