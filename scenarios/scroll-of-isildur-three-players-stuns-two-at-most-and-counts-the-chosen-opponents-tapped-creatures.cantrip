@@ -1,0 +1,80 @@
+# Three players. Chapter I (T1) takes no artifact. Chapter II (T4) refuses three targets and stuns Bot2's Hill Giant and Bot3's Memnite. On T6 Bot3
+# taps Elvish Mystic for mana. Chapter III (T7) refuses Bot1 and targets Bot3, who controls two tapped creatures: Bot1 draws two cards. Neither
+# Bot2's tapped Hill Giant nor the tapped Mox Jet of Bot3, which is no creature, counts.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Grizzly Bears
+Scroll of Isildur
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Bot3 Deck]
+Memnite
+Forest
+Elvish Mystic
+Mox Jet
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot3.Choose(Memnite)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Scroll of Isildur.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Grizzly Bears)
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Mox Jet.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears; Bot2.Battlefield.Hill Giant; Bot3.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Hill Giant; Bot3.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield.Memnite.Counters.Stun = 1
+[T6 Bot3.Main1]
+Bot3.Battlefield.Elvish Mystic.Activate
+Bot3.Battlefield.Mox Jet.Activate
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot1.Hand.Count = 5
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 7
+? Bot1.Battlefield.Scroll of Isildur = (absent)
+? Stack.Count = 0
