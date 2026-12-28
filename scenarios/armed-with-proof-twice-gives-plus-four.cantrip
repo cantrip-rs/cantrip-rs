@@ -1,0 +1,47 @@
+# Two Armed with Proof: a creature equipped with one Clue gets +2/+0 for each of them (the ruling), and the equip cost is
+# still {2}. Memnite is 5/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Armed with Proof
+Armed with Proof
+Memnite
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Armed with Proof.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Armed with Proof.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Clue Token#1.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Clue Token#4.Token = true
+Bot1.Battlefield.Clue Token#5 = (absent)
