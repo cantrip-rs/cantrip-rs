@@ -1,0 +1,57 @@
+# Boggart Trawler: "When this creature enters, exile target player's graveyard." The opponent's graveyard (a Lightning Bolt)
+# is exiled; yours (another, and Black Lotus) stays. A second Trawler targets you: yours is exiled.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Boggart Trawler
+Lightning Bolt
+Boggart Trawler
+Black Lotus
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Forest x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Boggart Trawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+? Bot2.Graveyard =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Boggart Trawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Graveyard =
+Bot1.Battlefield.Boggart Trawler#1.Power = 3
+Bot1.Battlefield.Boggart Trawler#1.Toughness = 1

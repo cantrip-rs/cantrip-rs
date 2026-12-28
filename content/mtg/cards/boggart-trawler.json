@@ -1,0 +1,14 @@
+{
+  "name": "Boggart Trawler",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Goblin",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "When this creature enters, exile target player's graveyard.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Boggart Bog",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {B}."
+  }
+}

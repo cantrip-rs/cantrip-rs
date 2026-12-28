@@ -1,0 +1,21 @@
+# Boggart Trawler's back face, Boggart Bog: "As this land enters, you may pay 3 life. If you don't, it enters tapped."
+# "{T}: Add {B}." Paid on turn 1 it is untapped and adds {B}; declined on turn 3 the second enters tapped.
+[Bot1 Deck]
+Boggart Trawler
+Boggart Trawler
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Boggart Trawler.Play(Ability: back face)
+Bot1.Accept
+Bot1.Battlefield.Boggart Bog.Activate
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Hand.Boggart Trawler.Play(Ability: back face)
+Bot1.Decline
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Boggart Bog#1.Tapped = false
+Bot1.Battlefield.Boggart Bog#2.Tapped = true
