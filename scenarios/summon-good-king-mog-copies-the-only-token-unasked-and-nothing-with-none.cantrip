@@ -1,0 +1,57 @@
+# Summon: Good King Mog XII: with one non-Saga token the copy is made without a question, and with none nothing happens.
+# Bot2 bolts one Moogle on turn 2, so after chapter II Mox Jet copies the other unasked. Bot2 bolts both on turn 4, and
+# after chapter III Mox Emerald copies nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Summon: Good King Mog XII
+Plains
+Plains
+Plains
+Mox Jet
+Mox Emerald
+Plains x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt x3
+Mountain
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Summon: Good King Mog XII.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Moogle Token#1)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moogle Token#2.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Moogle Token#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Moogle Token)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5

@@ -1,0 +1,74 @@
+# Summon: Good King Mog XII. Chapter I makes two 1/2 white Moogles with lifelink. After chapter II on turn 3, Dragon Fodder
+# (a noncreature spell) makes Bot1 copy a non-Saga token before the Goblins exist. On turn 5 (chapter III) Quasiduplicate
+# copies the Mog into a Saga token after its own trigger copied a Goblin. On turn 7 chapter IV puts two +1/+1 counters on
+# each other Moogle and the Mog is sacrificed; the token Mog's chapter II watches, Krenko's Command triggers it and the Saga
+# token is never a choice. Memnite, a creature spell, copies nothing.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Summon: Good King Mog XII
+Dragon Fodder
+Krenko's Command
+Island
+Quasiduplicate
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Summon: Good King Mog XII.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Fodder.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Moogle Token#1)
+? Bot1.Battlefield.Count = 7
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 9
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quasiduplicate.Cast(Summon: Good King Mog XII)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Krenko's Command.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Summon: Good King Mog XII)
+Bot1.Choose(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Moogle Token#1.Power = 3
+Bot1.Battlefield.Moogle Token#1.Toughness = 4
+Bot1.Battlefield.Moogle Token#1.Keywords = Lifelink
+Bot1.Battlefield.Summon: Good King Mog XII.Counters.PlusOnePlusOne = 2

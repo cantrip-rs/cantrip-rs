@@ -1,0 +1,12 @@
+{
+  "name": "Summon: Good King Mog XII",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment Creature — Saga Moogle",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after IV.)\nI — Create two 1/2 white Moogle creature tokens with lifelink.\nII, III — Whenever you cast a noncreature spell this turn, create a token that's a copy of a non-Saga token you control.\nIV — Put two +1/+1 counters on each other Moogle you control.\nFlying, lifelink",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
