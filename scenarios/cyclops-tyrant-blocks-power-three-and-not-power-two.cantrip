@@ -1,0 +1,63 @@
+# Cyclops Tyrant (CR 509.1b): "This creature can't block creatures with power 2 or less." Bot2 casts it on turn 4 (Black Lotus, Mox Ruby and two
+# Mountains). On turn 5 Bot1 attacks with Savannah Lions (power 2) and Hill Giant (power 3): the Tyrant may not block the Lions (refused), and
+# blocks Hill Giant. Hill Giant dies and the unblocked Lions deal 2.
+
+[Bot1 Deck]
+Plains
+Plains
+Savannah Lions
+Black Lotus
+Hill Giant
+Plains x2
+Plains x17
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mox Ruby
+Black Lotus
+Cyclops Tyrant
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Cyclops Tyrant.Cast
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Savannah Lions > Bot2; Hill Giant > Bot2)
+! Bot2.Block(Cyclops Tyrant > Savannah Lions)
+Bot2.Block(Cyclops Tyrant > Hill Giant)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard = Hill Giant; Black Lotus

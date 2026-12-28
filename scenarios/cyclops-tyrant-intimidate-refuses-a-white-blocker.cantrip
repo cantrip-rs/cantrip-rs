@@ -1,0 +1,49 @@
+# Cyclops Tyrant has intimidate (printed; CR 702.13): it can't be blocked except by artifact creatures and/or creatures that share a color with it.
+# Bot2 casts the Tyrant on turn 4 (Black Lotus, Mox Ruby, two Mountains) and attacks on turn 6. Bot1's only creature, Savannah Lions, is white,
+# so the block is refused and the Tyrant's 3 damage goes through: Bot1 goes from 20 to 17.
+
+[Bot1 Deck]
+Plains
+Plains
+Savannah Lions
+Plains x2
+Plains x17
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mox Ruby
+Black Lotus
+Cyclops Tyrant
+Island x2
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Cyclops Tyrant.Cast
+Bot2.Pass
+[T6 Bot2.BeginCombat]
+Bot2.Attack(Cyclops Tyrant > Bot1)
+! Bot1.Block(Savannah Lions > Cyclops Tyrant)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Battlefield.Savannah Lions.Power = 2
