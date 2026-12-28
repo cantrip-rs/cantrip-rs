@@ -1617,10 +1617,15 @@ pub fn you_control_a_creature_with_flying(q: &dyn Query, asker: &Asker) -> bool 
 /// asker's controller controls a permanent that is a planeswalker of the Gideon type, Gideon read through the source's words
 /// (CR 612.2). Gideon of the Trials's emblem and Companion of the Trials print it.
 pub fn you_control_a_gideon_planeswalker(q: &dyn Query, asker: &Asker) -> bool {
-    let gideon = q.words(asker.source).subtype(Subtype::Gideon);
-    q.state().battlefield().iter().any(|&id| {
-        q.controller(id) == asker.controller && q.chars(id).has_subtype(gideon) && q.chars(id).is(CardType::Planeswalker)
-    })
+    you_control_a_planeswalker_of_type::<{ lands::sub(Subtype::Gideon) }>(q, asker)
+}
+
+/// "If you control a [planeswalker type] planeswalker" (CR 109.5, 205.3j): the asker's controller controls a permanent that is a
+/// planeswalker and has the type `TYPE` (`lands::sub(Subtype::Nissa)`), the word read through the source's words (CR 612.2).
+/// Avid Reclaimer prints it with Nissa; `you_control_a_gideon_planeswalker` is it with Gideon.
+pub fn you_control_a_planeswalker_of_type<const TYPE: u16>(q: &dyn Query, asker: &Asker) -> bool {
+    let word = lands::word(q, asker.source, TYPE);
+    q.permanents_of(asker.controller).into_iter().any(|id| q.chars(id).has_subtype(word) && q.chars(id).is(CardType::Planeswalker))
 }
 
 /// Deals damage to the target in `slot`, if it is still legal.

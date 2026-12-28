@@ -29,6 +29,40 @@ pub fn opponents_land_colors(q: &dyn Query, me: &Asker) -> ColorSet {
     colors
 }
 
+/// "any color that a land you control could produce" (CR 106.7): a mana ability's `colors_from`, the colors the abilities of the
+/// asker's controller's lands could make now, never minding their costs or whether the land is tapped. Colorless is no color
+/// (CR 106.1b) and is left out; with no color the ability is still offered and adds nothing (CR 106.5). Harvester Druid prints it
+/// ("any type" is `choose_a_type_a_land_you_control_could_produce`).
+pub fn your_land_colors(q: &dyn Query, me: &Asker) -> ColorSet {
+    let mut colors = ColorSet::NONE;
+    for land in q.permanents_of(me.controller) {
+        if q.chars(land).is(CardType::Land) {
+            colors.0 |= q.producible_types(land).0.0;
+        }
+    }
+    colors
+}
+
+/// "Two mana of different colors" (CR 105.1, 106.1a): the ten pairs of two colors, for `add_one_bundle_of`, which has the player
+/// choose the pair as one choice. The card's `labels` are `TWO_DIFFERENT_COLORS_LABELS`, in the same order. Component Pouch and
+/// Firemind Vessel print it.
+pub const TWO_DIFFERENT_COLORS: &[ManaPool] = &[
+    ManaPool([1, 1, 0, 0, 0, 0]),
+    ManaPool([1, 0, 1, 0, 0, 0]),
+    ManaPool([1, 0, 0, 1, 0, 0]),
+    ManaPool([1, 0, 0, 0, 1, 0]),
+    ManaPool([0, 1, 1, 0, 0, 0]),
+    ManaPool([0, 1, 0, 1, 0, 0]),
+    ManaPool([0, 1, 0, 0, 1, 0]),
+    ManaPool([0, 0, 1, 1, 0, 0]),
+    ManaPool([0, 0, 1, 0, 1, 0]),
+    ManaPool([0, 0, 0, 1, 1, 0]),
+];
+
+/// What each pair of `TWO_DIFFERENT_COLORS` is called where it is chosen, in the same order.
+pub const TWO_DIFFERENT_COLORS_LABELS: &[&str] =
+    &["Add {W}{U}", "Add {W}{B}", "Add {W}{R}", "Add {W}{G}", "Add {U}{B}", "Add {U}{R}", "Add {U}{G}", "Add {B}{R}", "Add {B}{G}", "Add {R}{G}"];
+
 /// "You don't lose unspent red mana as steps and phases end" (CR 106.4, 500.5): the red mana of the permanent's controller,
 /// restricted or not, stays in their pool while the permanent is on the battlefield; once it leaves, it is lost as the step or
 /// phase that is under way ends. "Red" is a color word, read through the permanent's words (CR 612.1, 612.2): a text change makes

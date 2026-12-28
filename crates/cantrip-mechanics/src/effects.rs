@@ -143,6 +143,26 @@ pub fn gain_control_of_targets_for_good(g: &mut dyn Game, item: &StackItem) -> R
     Ok(())
 }
 
+/// "Each player gains control of all creatures they own." (CR 613.1b, 108.3): for each player in turn order from the
+/// controller, every creature that player owns on the battlefield comes back to them, all as one instruction, with no duration
+/// (CR 611.2a). Sense the Good (Alicia Masters, Skilled Sculptor's end-step trigger) and Homeward Path's {T} ability print it.
+pub fn each_player_gains_control_of_the_creatures_they_own(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().turn_order_from(item.controller).collect();
+    g.one_instruction(&mut |g| {
+        for &player in &players {
+            let owned: Vec<ObjectId> = g
+                .state()
+                .battlefield()
+                .iter()
+                .copied()
+                .filter(|&id| g.obj(id).owner == player && g.chars(id).is(CardType::Creature))
+                .collect();
+            g.gain_control_of_all(item.object, &owned, player, Duration::Indefinite);
+        }
+        Ok(())
+    })
+}
+
 /// "Gain control of target creature. It becomes a [creature type] in addition to its other types." Two sentences, two
 /// continuous effects: the control change (layer 2, CR 613.1b) and then, at a later timestamp, the added type `TYPE`
 /// (`lands::sub(..)`; layer 4, CR 613.1d, 205.1b), read through the words of the source's text (CR 612.2). Neither has a
