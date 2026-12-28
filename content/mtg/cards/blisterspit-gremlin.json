@@ -1,0 +1,8 @@
+{
+  "name": "Blisterspit Gremlin",
+  "manaCost": "{R}",
+  "type": "Creature — Gremlin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}, {T}: This creature deals 1 damage to each opponent.\nWhenever you cast a noncreature spell, untap this creature."
+}
