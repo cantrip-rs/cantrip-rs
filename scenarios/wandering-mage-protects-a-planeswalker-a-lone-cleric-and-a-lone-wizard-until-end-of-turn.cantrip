@@ -1,0 +1,86 @@
+# The {U} ability takes Bot2's Fugitive Wizard and Bot1's Cabal Evangel (a Cleric). The {B} ability takes Bot1's Jace Beleren: Shock
+# takes no loyalty this turn. On Bot1's next turn the unused shield on the Evangel is gone: Shock deals 2 and kills it.
+
+[Variant]
+Bot1: hand 18; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Gleemox x12
+Wandering Mage
+Cabal Evangel
+Jace Beleren
+Shock x3
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Fugitive Wizard
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Wandering Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Cabal Evangel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Fugitive Wizard.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Wandering Mage.Activate(Bot2.Battlefield.Fugitive Wizard; Ability: Wizard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Wandering Mage.Activate(Cabal Evangel; Ability: Wizard)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Fugitive Wizard)
+Bot1.Pass
+Bot2.Pass
+? Prevented = 1 Shock > Fugitive Wizard by Wandering Mage
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Wandering Mage.Activate(Jace Beleren; Ability: counter)
+Bot1.Choose(Cabal Evangel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Cabal Evangel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Cabal Evangel; Shock; Shock; Shock
+Bot2.Graveyard = Fugitive Wizard
