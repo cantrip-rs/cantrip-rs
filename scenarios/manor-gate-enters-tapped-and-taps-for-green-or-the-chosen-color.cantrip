@@ -1,0 +1,24 @@
+# It enters tapped and chooses a color other than green (CR 614.12a); it then adds green or that color. It is a Gate.
+
+[Bot1 Deck]
+Manor Gate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Manor Gate.Play
+! Bot1.Colors(Green)
+Bot1.Colors(Red)
+? Bot1.Battlefield.Manor Gate.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Manor Gate.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Manor Gate.Activate(Color: Blue)
+Bot1.Battlefield.Manor Gate.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Manor Gate.Subtypes = Gate
