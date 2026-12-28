@@ -1,0 +1,89 @@
+# Mana Echoes: the entering Goblin Assailant (Goblin Warrior) shares Goblin with Goblin Bully and Warrior with Dromoka
+# Warrior: three creatures, itself included, counted once each and not by types shared (its ruling); Bot2's
+# Goblin isn't Bot1's to count. Bot2's Goblin entering gives Bot1 two, and declining the next adds nothing; a Goblin that is shocked in response
+# is judged as it last existed and not counted itself (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Goblin Bully
+Dromoka Warrior
+Mana Echoes
+Mox Ruby
+Goblin Assailant
+Mons's Goblin Raiders
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mons's Goblin Raiders
+Mons's Goblin Raiders
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bully.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dromoka Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Echoes.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Goblin Assailant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {C}{C}{C}
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Mana = {C}{C}
+Bot2.Hand.Mons's Goblin Raiders.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Mana = {C}{C}
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Bot1.Graveyard.Mons's Goblin Raiders.Power = 1

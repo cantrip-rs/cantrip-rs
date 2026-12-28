@@ -1,0 +1,55 @@
+# Mana Echoes: a creature shares its types with itself (its ruling), so a lone Memnite adds one {C}. A face-down creature has no
+# creature type (CR 708.2a) and shares with nothing, and Bot2's Ornithopter shares none with Bot1's creatures and isn't Bot1's
+# to count: the ability triggers and nothing is asked.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mana Echoes
+Black Lotus
+Canyon Lurkers
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mana Echoes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Canyon Lurkers.Cast(Ability: Morph)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 4
