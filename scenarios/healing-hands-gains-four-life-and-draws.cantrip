@@ -1,0 +1,39 @@
+# Healing Hands: "Target player gains 4 life. Draw a card." Bot1 casts it on turn 5 targeting Bot2: Bot2 goes from 20 to 24 and Bot1 draws (library 17).
+
+[Bot1 Deck]
+Healing Hands
+Plains x6
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Healing Hands.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 24
+Bot1.Graveyard = Healing Hands
+Bot1.Library.Count = 17

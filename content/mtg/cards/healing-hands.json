@@ -1,0 +1,6 @@
+{
+  "name": "Healing Hands",
+  "manaCost": "{2}{W}",
+  "type": "Sorcery",
+  "oracleText": "Target player gains 4 life.\nDraw a card."
+}
