@@ -1,0 +1,29 @@
+# With no artifact land card in the library, artifact landcycling searches and finds nothing (CR 701.23 search, 702.29e): the library holds
+# only Islands, so the hand gains nothing. Sojourner's Companion is discarded on turn 3 and Bot1 holds five cards.
+
+[Bot1 Deck]
+Sojourner's Companion
+Island x27
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sojourner's Companion.Activate(Ability: Artifact landcycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Sojourner's Companion
+Bot1.Hand.Count = 5

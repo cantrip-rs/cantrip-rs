@@ -1,0 +1,36 @@
+# Affinity for artifacts (CR 702.41a) takes {1} off the {7} for each artifact its controller controls. With three Moxen the cost is {4}:
+# Bot1 taps all three, which is three mana, one too few, so the cast is refused. Mox Ruby is cast after that refusal, making four
+# artifacts and a cost of {3}, which the mana of the three tapped Moxen in the pool pays. Sojourner's Companion enters as a 4/4.
+
+[Bot1 Deck]
+Sojourner's Companion
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Sojourner's Companion.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Sojourner's Companion.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sojourner's Companion.Power = 4
+Bot1.Battlefield.Sojourner's Companion.Toughness = 4
