@@ -1,0 +1,26 @@
+# Whitesun's Passage: {1}{W}, instant: "You gain 5 life." Two Plains pay the cost and Bot1 goes from 20 to 25.
+
+[Bot1 Deck]
+Plains
+Whitesun's Passage
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Whitesun's Passage.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 25
+Bot2.Life = 20
+Bot1.Graveyard = Whitesun's Passage
