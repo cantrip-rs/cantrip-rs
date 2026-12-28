@@ -1,0 +1,54 @@
+# Urborg Phantom ({2}{B}, 3/1, can't block; "{U}: Prevent all combat damage that would be dealt to and dealt by this creature this turn."
+# CR 615.1). On turn 3 Bot1 attacks with the Phantom and Bot2 blocks with Savannah Lions. Bot1 pays {U} with its Island during the
+# declare blockers step: the Lions' 2 damage to the Phantom and the Phantom's 3 damage to the Lions are both prevented, so both survive.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Ruby
+Urborg Phantom
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Urborg Phantom.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Urborg Phantom > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Savannah Lions > Urborg Phantom)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Urborg Phantom.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.EndCombat]
+? Bot1.Battlefield.Urborg Phantom.Damage = 0
+? Bot2.Battlefield.Savannah Lions.Damage = 0
+
+[Expect]
+Bot1.Battlefield.Urborg Phantom.Damage = 0
+Bot2.Battlefield.Savannah Lions.Damage = 0
+Bot2.Life = 20

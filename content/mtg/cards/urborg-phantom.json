@@ -1,0 +1,8 @@
+{
+  "name": "Urborg Phantom",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Spirit Minion",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "This creature can't block.\n{U}: Prevent all combat damage that would be dealt to and dealt by this creature this turn."
+}

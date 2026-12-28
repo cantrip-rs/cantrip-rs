@@ -1,0 +1,57 @@
+# Urborg Phantom's prevention covers only the combat damage dealt to and by it (CR 615.1). Bot1 casts Savannah Lions on turn 3, then on
+# turn 5 attacks Bot2 with the Phantom and the Lions, neither blocked. Bot1 pays {U} with its Island, so the Phantom's 3 combat damage is
+# prevented, but the Lions' 2 combat damage is not: Bot2 drops to 18. A prevention that covered all combat damage would leave Bot2 at 20.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Ruby
+Urborg Phantom
+Savannah Lions
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Urborg Phantom.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Urborg Phantom; Savannah Lions > Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Urborg Phantom.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Urborg Phantom.Damage = 0
+Bot1.Battlefield.Savannah Lions.Damage = 0
