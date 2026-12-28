@@ -1,0 +1,41 @@
+# Alarum's target must be a creature that is not attacking (CR 115.1, 508.1k). On turn 2 Bot2's Raging Goblin attacks and its Memnite stays home: with the
+# mana ready Bot1 is refused the Goblin and may take the Memnite, an opponent's creature, which is 2/4. Bot1's own Ornithopter was a legal target too.
+
+[Bot1 Deck]
+Black Lotus
+Alarum
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Alarum.Cast(Target: Bot2.Battlefield.Raging Goblin)
+Bot1.Hand.Alarum.Cast(Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 4
+? Bot2.Battlefield.Raging Goblin.Toughness = 1
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
