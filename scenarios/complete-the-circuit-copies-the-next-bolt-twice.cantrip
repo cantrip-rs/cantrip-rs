@@ -1,0 +1,78 @@
+# Complete the Circuit ({5}{U}, convoke): Bot1 casts it on turn 5 with three Islands, Mox Sapphire, Mox Pearl and Mox Jet (six mana),
+# keeping Mox Ruby for Lightning Bolt. It resolves first, so the next instant or sorcery Bot1 casts this turn is copied twice (CR 603.7b).
+# Bot1 casts Lightning Bolt at Bot2; the two copies are each aimed at Bot1 (CR 707.10c). They resolve first (Bot1 takes 6), then the
+# original (Bot2 takes 3).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Complete the Circuit
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Complete the Circuit.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Target(Bot1)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+? Bot1.Graveyard.Count = 2
+? Turn = 5
+? Bot1.Graveyard = Lightning Bolt; Complete the Circuit
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 14
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Complete the Circuit
