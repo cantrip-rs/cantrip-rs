@@ -1,0 +1,6 @@
+{
+  "name": "Stensia Masquerade",
+  "manaCost": "{2}{R}",
+  "type": "Enchantment",
+  "oracleText": "Attacking creatures you control have first strike.\nWhenever a Vampire you control deals combat damage to a player, put a +1/+1 counter on it.\nMadness {2}{R} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)"
+}
