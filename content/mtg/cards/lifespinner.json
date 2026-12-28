@@ -1,0 +1,8 @@
+{
+  "name": "Lifespinner",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice three Spirits: Search your library for a legendary Spirit permanent card, put it onto the battlefield, then shuffle."
+}
