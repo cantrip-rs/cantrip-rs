@@ -1,0 +1,56 @@
+# Jaya's Firenado (sorcery {4}{R}): "deals 5 damage to target creature or planeswalker. Scry 1." Bot1 casts five Moxen on turn 1
+# and activates them on turn 3 for {4}{R} (Mox Ruby is the red). Bot2 plays Savannah Lions on turn 2 and it is the target: it dies
+# (a 2/1 takes 5), Bot2 keeps its Plains, and Bot1 scries one: the Swamp on top stays on top.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Jaya's Firenado
+Swamp x10
+
+[Bot2 Deck]
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jaya's Firenado.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp)
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot2.Battlefield.Count = 1
+Bot1.Library.Top = Swamp
