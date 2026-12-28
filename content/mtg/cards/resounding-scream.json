@@ -1,0 +1,6 @@
+{
+  "name": "Resounding Scream",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards a card at random.\nCycling {5}{U}{B}{R} ({5}{U}{B}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, target player discards two cards at random."
+}
