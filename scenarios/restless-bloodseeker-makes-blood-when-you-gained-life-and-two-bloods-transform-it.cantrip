@@ -1,0 +1,67 @@
+# A Blood token comes at the end step only of a turn in which its controller gained life; one Blood token and a Plant token don't
+# pay the cost, two Blood tokens do. Bloodsoaked Reveler makes one too, from the life of its own ability, which takes 2 from each opponent.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Restless Bloodseeker
+Healing Salve
+Healing Salve
+Khalni Garden
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Restless Bloodseeker.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+[T4 Bot1.Main1]
+? Bot1.Battlefield = Blood Token; Mox Jet; Mox Pearl; Restless Bloodseeker; Swamp
+Bot1.Hand.Khalni Garden.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Battlefield.Restless Bloodseeker.Activate(Cost: short)
+[T7 Bot1.Main1]
+? Bot1.Battlefield = Blood Token; Khalni Garden; Mox Jet; Mox Pearl; Plant Token; Restless Bloodseeker; Swamp
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+[T10 Bot1.Main1]
+? Bot1.Battlefield.Blood Token#2.Token = true
+Bot1.Battlefield.Restless Bloodseeker.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Bloodsoaked Reveler.Power = 3
+? Bot1.Battlefield = Bloodsoaked Reveler; Khalni Garden; Mox Jet; Mox Pearl; Plant Token; Swamp; Swamp
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Khalni Garden.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Bloodsoaked Reveler.Activate
+[T13 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 28
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Battlefield = Blood Token; Bloodsoaked Reveler; Khalni Garden; Mox Jet; Mox Pearl; Plant Token; Swamp; Swamp; Swamp
+Bot1.Battlefield.Bloodsoaked Reveler.ManaValue = 2
