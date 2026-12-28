@@ -1,0 +1,57 @@
+# Two Palaces' mana spent on one commander give a counter each for its one cast (as the 2020-11-10 ruling says of two mana), and
+# Hardened Scales adds one more to them. Returned to its owner's hand and cast from there, that cast is not counted: one mana, one
+# counter for the earlier cast, and the Scales' one.
+
+[Format]
+Commander
+[Bot1 Commander]
+Sram, Senior Edificer
+[Bot1 Deck]
+Opal Palace
+Opal Palace
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Hardened Scales
+Unsummon
+Forest x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Opal Palace.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Opal Palace.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Opal Palace#1.Activate(Ability: commander's; Color: White)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Opal Palace#2.Activate(Ability: commander's; Color: White; Spend: R)
+Bot1.Command.Sram, Senior Edificer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sram, Senior Edificer.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Sram, Senior Edificer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Opal Palace#1.Activate(Ability: commander's; Color: White)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Sram, Senior Edificer.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sram, Senior Edificer.Counters.PlusOnePlusOne = 2

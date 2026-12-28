@@ -1,0 +1,58 @@
+# {1}, {T}: a color of your commander's identity. Spent on your commander, it enters with a +1/+1 counter for each time it has
+# been cast from the command zone, this one included (the 2020-11-10 ruling); no trigger is put on the stack. A creature that is
+# not your commander gets none.
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot1 Deck]
+Opal Palace
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Savannah Lions
+Lightning Bolt
+Forest x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Opal Palace.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Opal Palace.Activate(Ability: commander's; Color: White)
+? Bot1.Mana = {W}
+Bot1.Command.Isamaru, Hound of Konda.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Opal Palace.Activate(Ability: commander's; Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Opal Palace.Activate(Ability: commander's; Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4

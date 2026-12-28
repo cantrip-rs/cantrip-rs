@@ -1,0 +1,53 @@
+# "This mana" is the mana Opal Palace's own last ability made (CR 106.6): its {W} goes to Savannah Lions, Candelabra of Tawnos
+# untaps the Palace, and the {W} it makes with the ability Chromatic Lantern gives it casts the commander, with no counters.
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot1 Deck]
+Opal Palace
+Black Lotus
+Mox Ruby
+Chromatic Lantern
+Candelabra of Tawnos
+Savannah Lions
+Mountain
+Forest x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Opal Palace.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Chromatic Lantern.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Candelabra of Tawnos.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Opal Palace.Activate(Ability: commander's; Color: White)
+? Bot1.Mana = {W}
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Battlefield.Candelabra of Tawnos.Activate(X: 1)
+Bot1.Target(Opal Palace)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Opal Palace.Activate(Ability: any color.; Color: White)
+? Bot1.Mana = {W}
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2

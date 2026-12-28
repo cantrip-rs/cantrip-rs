@@ -1,0 +1,55 @@
+# The effect is the mana's, for as long as it lasts (CR 106.6): kept through the turns by Upwelling (CR 500.5), it still gives Bot1's
+# commander its counter. Bot2's own Palace does the same for Bot2's commander.
+
+[Format]
+Commander
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot1 Deck]
+Opal Palace
+Black Lotus
+Mox Emerald
+Mox Ruby
+Upwelling
+Forest x30
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+[Bot2 Deck]
+Opal Palace
+Mox Ruby
+Island x40
+
+[Actions]
+Bot1.Hand.Opal Palace.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Upwelling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Opal Palace.Activate(Ability: commander's; Color: White)
+? Bot1.Mana = {W}
+[T2 Bot2.Main1]
+Bot2.Hand.Opal Palace.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Opal Palace.Activate(Ability: commander's; Color: White)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+? Bot1.Mana = {W}
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
