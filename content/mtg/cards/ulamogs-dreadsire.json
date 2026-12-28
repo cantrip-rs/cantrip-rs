@@ -1,0 +1,11 @@
+{
+  "name": "Ulamog's Dreadsire",
+  "manaCost": "{10}",
+  "type": "Creature — Eldrazi",
+  "power": 10,
+  "toughness": 10,
+  "oracleText": "Vigilance\nWard—Sacrifice a permanent with mana value 1 or greater.\n{T}: Create a 10/10 colorless Eldrazi creature token.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

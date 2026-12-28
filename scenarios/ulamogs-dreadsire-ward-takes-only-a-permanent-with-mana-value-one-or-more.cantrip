@@ -1,0 +1,99 @@
+# Ulamog's Dreadsire: "Ward-Sacrifice a permanent with mana value 1 or greater." (CR 702.21a). The first Bolt comes from a
+# player with only lands and Moxen (mana value 0, the rulings): countered with no question. The second, with a Llanowar Elves (1),
+# is paid by sacrificing it; the third is let be countered with a Grizzly Bears there. Its {T} makes a 10/10 Eldrazi, after a
+# vigilant attack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Sol Ring
+Ulamog's Dreadsire
+Wastes x1
+Wastes x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Llanowar Elves
+Grizzly Bears
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Wastes.Activate
+Bot1.Hand.Ulamog's Dreadsire.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ulamog's Dreadsire)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Accept
+? Stack.Count = 0
+? Bot1.Battlefield.Ulamog's Dreadsire.Damage = 0
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.End]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ulamog's Dreadsire > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Ulamog's Dreadsire.Tapped = false
+Bot1.Battlefield.Ulamog's Dreadsire.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ulamog's Dreadsire)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ulamog's Dreadsire.Damage = 3
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Ulamog's Dreadsire)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Grizzly Bears; Mountain; Mox Emerald; Mox Ruby
+Bot1.Battlefield.Ulamog's Dreadsire.Damage = 0
+Bot1.Battlefield.Eldrazi Token.Colors = (absent)
+Bot1.Battlefield.Eldrazi Token.Power = 10
+Bot1.Battlefield.Eldrazi Token.Toughness = 10
+Bot2.Life = 10
+Stack.Count = 0
