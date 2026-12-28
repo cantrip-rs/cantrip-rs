@@ -1,0 +1,88 @@
+# Vampire Socialite. Turn 1: no opponent has lost life as she enters, so nothing triggers (CR 603.4). Turn 5: Bot2 has lost life, and Living
+# Death returns her and a Vampire of the Dire Moon together: her replacement effect isn't there yet as it enters (CR 614.12), so it has
+# only the one counter her enters ability puts on it. Turn 11: Artificial Evolution made her text say Goblin (CR 612.2), and Goblin Piker
+# enters with a counter once the attack has cost Bot2 life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Swamp
+Black Lotus
+Faithless Looting
+Vampire of the Dire Moon
+Vampire Socialite
+Living Death
+Vampire of the Dire Moon
+Vampire Socialite
+Lightning Bolt
+Artificial Evolution
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Vampire Socialite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Vampire of the Dire Moon.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Vampire of the Dire Moon; Vampire Socialite)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Vampire of the Dire Moon.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire of the Dire Moon.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Vampire Socialite.Counters.PlusOnePlusOne = (absent)
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Vampire Socialite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire of the Dire Moon > Bot2)
+[T11 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Goblin Piker.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,82 @@
+# Vampire Socialite: after Bot2 lost life (Lightning Bolt), its entry puts a counter on your other Vampire (not itself, not Bot2's), and
+# another Vampire entering under you the same turn enters with one. Turn 4: Bot2 Bolts itself on its own turn, and its own
+# Vampire gets none. Turn 5: no life was lost this turn, so your next Vampire enters with none. Menace.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Vampire Neonate
+Vampire Socialite
+Vampire of the Dire Moon
+Lightning Bolt
+Island
+Vampire of the Dire Moon
+Island x20
+
+[Bot2 Deck]
+Swamp
+Vampire of the Dire Moon
+Vampire of the Dire Moon
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Neonate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Vampire of the Dire Moon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Socialite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Neonate.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Vampire Socialite.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Vampire of the Dire Moon.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire of the Dire Moon.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Vampire of the Dire Moon.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Vampire of the Dire Moon#2.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vampire of the Dire Moon#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Vampire of the Dire Moon#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Vampire Neonate.Power = 1
+Bot1.Battlefield.Vampire Socialite.Keywords = Menace
+Bot2.Life = 14
