@@ -1,0 +1,11 @@
+{
+  "name": "Mischievous Chimera",
+  "manaCost": "{U}{R}",
+  "type": "Enchantment Creature — Chimera",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you cast your first spell during each opponent's turn, this creature deals 1 damage to each opponent. Scry 1.",
+  "keywords": [
+    "Flying"
+  ]
+}

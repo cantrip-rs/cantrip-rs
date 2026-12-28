@@ -1,0 +1,91 @@
+# Mischievous Chimera with three players: "Whenever you cast your first spell during each opponent's turn, this creature deals 1 damage
+# to each opponent. Scry 1." Bot1's Mox Ruby in its own turn does not trigger. In Bot2's turn the first Shock does (1 to Bot2 and to
+# Bot3), the second does not. In Bot2's next turn a first spell does again.
+
+[Bot1 Deck]
+Mischievous Chimera
+Black Lotus
+Mox Ruby
+Mox Ruby
+Shock
+Shock
+Plains
+Mountain
+Shock
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mischievous Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Arrange(Shock | )
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Bot3.Life = 19
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 15
+? Bot3.Life = 19
+[T5 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Arrange( | Swamp)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 12
+Bot3.Life = 18
+Bot1.Library.Top = Forest
