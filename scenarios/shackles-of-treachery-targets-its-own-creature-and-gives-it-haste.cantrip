@@ -1,0 +1,42 @@
+# Shackles of Treachery's "target creature" includes a creature you already control (CR 115.1). On turn 3 Bot1 casts its own Phyrexian
+# Walker (0/3, cast for {0}) and then Shackles targets that Walker. The Walker keeps its controller, gains haste (so it can attack the
+# turn it was cast), and it attacks for 0. Bot2 has no creatures, so nothing blocks.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Phyrexian Walker
+Shackles of Treachery
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Shackles of Treachery.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Phyrexian Walker.SummoningSick = false
+? Bot1.Battlefield.Phyrexian Walker.Keywords = Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Power = 0
+Bot2.Life = 20
