@@ -1,0 +1,45 @@
+# Awaken the Sleeper, the equipped case, accepted: on turn 2 Bot2 casts Memnite and Bone Saw, plays an Island and equips Bone Saw to Memnite.
+# On turn 3 Bot1 casts Awaken the Sleeper on that Memnite (a Black Lotus given red and a Mountain pay {3}{R}), accepts the "may destroy all
+# Equipment" question, and attacks with the Memnite, which has haste and is untapped: 1 damage (Bone Saw is gone, so no +1/+0). Bone Saw
+# goes to Bot2's graveyard, and Memnite goes back to Bot2 at the end of turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Awaken the Sleeper
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Bone Saw
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Bone Saw.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Bone Saw.Activate(Ability: Equip; Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Awaken the Sleeper.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Bone Saw
+Bot2.Battlefield = Memnite; Island
