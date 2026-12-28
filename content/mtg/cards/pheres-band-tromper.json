@@ -1,0 +1,8 @@
+{
+  "name": "Pheres-Band Tromper",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Centaur Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, put a +1/+1 counter on it."
+}

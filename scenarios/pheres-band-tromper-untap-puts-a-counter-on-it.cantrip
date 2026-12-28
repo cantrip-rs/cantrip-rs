@@ -1,0 +1,45 @@
+# Pheres-Band Tromper {3}{G} (Moxen Sapphire, Ruby and Jet and a Forest, turn 1): "Inspired — Whenever this creature becomes untapped, put a
+# +1/+1 counter on it" (CR 603.2, 122.1). It attacks Bot2 on turn 3 for 3 and untaps in Bot1's untap step of turn 5: the trigger waits for the
+# upkeep (Stack.Count 1). The counter makes it a 4/4 that stays 4/4 (a counter does not end at cleanup).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Forest
+Pheres-Band Tromper
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Pheres-Band Tromper.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Pheres-Band Tromper > Bot2)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Pheres-Band Tromper.Power = 4
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Pheres-Band Tromper.Power = 4
+Bot1.Battlefield.Pheres-Band Tromper.Toughness = 4
+Bot1.Battlefield.Pheres-Band Tromper.Tapped = false
