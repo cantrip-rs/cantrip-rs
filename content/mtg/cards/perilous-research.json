@@ -1,0 +1,6 @@
+{
+  "name": "Perilous Research",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Draw two cards, then sacrifice a permanent."
+}

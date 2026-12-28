@@ -1,0 +1,43 @@
+# Omniscience makes every spell free. The cards are drawn first, then Bot1 chooses among its own permanents: a land will do,
+# Bot2's Memnite will not.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Perilous Research
+Ornithopter
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Perilous Research.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Battlefield = Omniscience; Ornithopter
+Bot1.Graveyard = Perilous Research; Island; Show and Tell; Black Lotus
+Bot2.Battlefield = Memnite
+Bot1.Library.Count = 18
