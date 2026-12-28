@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{tokens, triggers};
+use cantrip_mechanics::{effects, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "At the beginning of your upkeep, put two descent counters on this enchantment. Then each player creates X Treasure tokens and
@@ -10,8 +10,7 @@ fn put_descent_counters_then_treasures_and_damage(g: &mut dyn Game, item: &Stack
     g.add_counters(item.object, CounterKind::Descent, 2);
     let x = g.obj(item.object).counters(CounterKind::Descent).max(0) as u32;
     tokens::each_player_creates(g, &tokens::TREASURE, x)?;
-    let hits: Vec<(ObjectId, Target, u32)> = g.state().apnap().map(|player| (item.object, Target::Player(player), x)).collect();
-    g.damage_together(&hits);
+    effects::damage_each_player(g, item, x);
     Ok(())
 }
 
