@@ -1,0 +1,6 @@
+{
+  "name": "Thoughtbind",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell with mana value 4 or less."
+}
