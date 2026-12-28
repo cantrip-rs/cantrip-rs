@@ -1,0 +1,40 @@
+# Two Memnites attack on turn 3 and each trades with a Memnite of Bot2. The two attackers die together, so Brazen Cannonade
+# triggers twice, 2 damage each (20 to 16). The blockers that die with them are not attacking and are Bot2's, so they add nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Brazen Cannonade
+Memnite
+Memnite
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Brazen Cannonade.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot2.Block(Memnite#1 > Memnite#1; Memnite#2 > Memnite#2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 16
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)
