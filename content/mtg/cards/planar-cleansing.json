@@ -1,0 +1,6 @@
+{
+  "name": "Planar Cleansing",
+  "manaCost": "{3}{W}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all nonland permanents."
+}
