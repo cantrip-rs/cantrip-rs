@@ -1,0 +1,72 @@
+# Smash to Dust, one cast of each mode (CR 700.2). The artifact mode destroys Bot2's Mox Emerald. The defender mode takes a
+# creature with defender and not Elvish Mystic, which has none (CR 115.1). The damage mode deals 1 to each creature Bot2 controls,
+# killing the 1/1 Mystic and marking 1 on the 0/3 Wall of Wood, and leaves Bot1's own 0/4 and 1/1 undamaged.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Steel Wall
+Memnite
+Black Lotus
+Smash to Dust
+Smash to Dust
+Smash to Dust
+Mountain
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Wall of Wood
+Wall of Wood
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Smash to Dust.Cast
+Bot1.Modes(Destroy target artifact)
+Bot1.Target(Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Emerald = (absent)
+Bot1.Hand.Smash to Dust.Cast
+Bot1.Modes(Destroy target creature with defender)
+! Bot1.Target(Elvish Mystic)
+Bot1.Target(Bot2.Battlefield.Wall of Wood#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Smash to Dust.Cast
+Bot1.Modes(deals 1 damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 4
+Bot2.Battlefield.Elvish Mystic = (absent)
+Bot2.Battlefield.Wall of Wood.Damage = 1
+Bot1.Battlefield.Steel Wall.Damage = 0
+Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Life = 20
