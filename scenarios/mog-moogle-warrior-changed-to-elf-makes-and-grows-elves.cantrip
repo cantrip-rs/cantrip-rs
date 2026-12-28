@@ -1,0 +1,43 @@
+# Mog with Moogle changed to Elf by Artificial Evolution: the token made is an Elf (CR 612.2a) and gets a counter, and so
+# does Mog, whose type line is changed too: an Elf Warrior.
+
+[Bot1 Deck]
+Mog, Moogle Warrior
+Artificial Evolution
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mog, Moogle Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Mog, Moogle Warrior)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Moogle)
+Bot1.Modes(Elf)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot2.Choose(Island)
+
+[Expect]
+Bot1.Battlefield.Elf Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Elf Token.Power = 2
+Bot1.Battlefield.Mog, Moogle Warrior.Subtypes = Elf; Warrior
+Bot1.Battlefield.Mog, Moogle Warrior.Counters.PlusOnePlusOne = 1

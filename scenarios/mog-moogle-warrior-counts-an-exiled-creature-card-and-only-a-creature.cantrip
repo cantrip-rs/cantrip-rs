@@ -1,0 +1,43 @@
+# With Rest in Peace the discarded Ornithopter is exiled instead and still counts as a creature card, though not as a
+# noncreature one (it is both artifact and creature): a Moogle token is made and no counter is put.
+
+[Bot1 Deck]
+Mog, Moogle Warrior
+Rest in Peace
+Black Lotus
+Black Lotus
+Mox Pearl
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mog, Moogle Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+Bot2.Choose()
+
+[Expect]
+Bot1.Exile.Ornithopter.Colors.Count = 0
+Bot1.Battlefield.Moogle Token.Power = 1
+Bot1.Battlefield.Moogle Token.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mog, Moogle Warrior.Counters.PlusOnePlusOne = (absent)

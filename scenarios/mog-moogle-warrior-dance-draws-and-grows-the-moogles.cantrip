@@ -1,0 +1,50 @@
+# Mog's Dance at Bot1's end step: Bot1 discards a creature card (Memnite) and Bot2 a land (Island). Both draw, Bot1 creates a
+# Moogle token, and Mog and the token each get a +1/+1 counter. Next, only a noncreature card (Island) is discarded: counters,
+# no token. At the third end step both decline: nothing happens.
+
+[Bot1 Deck]
+Mog, Moogle Warrior
+Black Lotus
+Mox Pearl
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mog, Moogle Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot2.Choose(Island)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot2.Choose()
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot2.Choose()
+
+[Expect]
+Bot1.Battlefield.Mog, Moogle Warrior.Subtypes = Moogle; Warrior
+Bot1.Battlefield.Mog, Moogle Warrior.Supertypes = Legendary
+Bot1.Battlefield.Mog, Moogle Warrior.Power = 3
+Bot1.Battlefield.Mog, Moogle Warrior.Toughness = 4
+Bot1.Battlefield.Mog, Moogle Warrior.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Moogle Token.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Moogle Token.Power = 3
+Bot1.Battlefield.Moogle Token.Toughness = 4
+Bot1.Battlefield.Moogle Token.Keywords = Lifelink

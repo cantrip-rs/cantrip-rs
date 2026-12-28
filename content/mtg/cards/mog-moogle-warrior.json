@@ -1,0 +1,11 @@
+{
+  "name": "Mog, Moogle Warrior",
+  "manaCost": "{1}{R}{W}",
+  "type": "Legendary Creature — Moogle Warrior",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Lifelink\nDance — At the beginning of your end step, each player may discard a card. Each player who discarded a card this way draws a card. If a creature card was discarded this way, you create a 1/2 white Moogle creature token with lifelink. Then if a noncreature card was discarded this way, put a +1/+1 counter on each Moogle you control.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
