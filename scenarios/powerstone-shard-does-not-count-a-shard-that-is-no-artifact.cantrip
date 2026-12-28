@@ -1,0 +1,63 @@
+# "Add {C} for each artifact you control named Powerstone Shard": March of the Machines makes both Shards creatures, and
+# Kenrith's Transformation then makes one of them an Elk creature and nothing else. It keeps its name but is no artifact, so the
+# other Shard adds only {C} on turn 5.
+
+[Bot1 Deck]
+Powerstone Shard
+Powerstone Shard
+March of the Machines
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Kenrith's Transformation
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Powerstone Shard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Powerstone Shard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.March of the Machines.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Powerstone Shard#1.Activate
+? Bot1.Mana = {G}{C}{C}
+Bot1.Hand.Kenrith's Transformation.Cast(Bot1.Battlefield.Powerstone Shard#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Powerstone Shard#1.Types = Creature
+[T5 Bot1.Main2]
+? Bot1.Mana =
+Bot1.Battlefield.Powerstone Shard#2.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Powerstone Shard#2.Types = Artifact; Creature

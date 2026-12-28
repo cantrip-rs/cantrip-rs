@@ -1,0 +1,27 @@
+# "{T}: Add {C} for each artifact you control named Powerstone Shard" (CR 605.1a, 106.4): the Shard counts itself, so alone it adds
+# {C}. Bot1 pays {3} with three Moxen on turn 1, and an artifact needs no turn of waiting to tap (CR 302.6 applies to creatures only).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Powerstone Shard
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Powerstone Shard.Cast
+Bot1.Battlefield.Powerstone Shard.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Powerstone Shard.Tapped = true
