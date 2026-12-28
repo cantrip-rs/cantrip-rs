@@ -1,0 +1,6 @@
+{
+  "name": "Mindculling",
+  "manaCost": "{5}{U}",
+  "type": "Sorcery",
+  "oracleText": "You draw two cards and target opponent discards two cards."
+}
