@@ -3128,7 +3128,13 @@ impl<'a> Cx<'a> {
     pub(crate) fn record_batch(&mut self, events: &[Event]) -> usize {
         ops::settle_at_once(self);
         let start = self.g.log.len();
+        // Attachments that became attached in one event say so of all but the first (`Event::Attached`).
+        let mut attached = false;
         for &event in events {
+            let event = match event {
+                Event::Attached { attachment, to, .. } => Event::Attached { attachment, to, together: std::mem::replace(&mut attached, true) },
+                event => event,
+            };
             self.record_only(event);
         }
         if self.s().settle_held.get() == 0 { world::sync(self); }
@@ -5186,7 +5192,11 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool {
-        ops::attach(self, attachment, host)
+        ops::attach_all(self, &[(attachment, host)])
+    }
+
+    fn attach_all(&mut self, attaching: &[(ObjectId, ObjectId)]) -> bool {
+        ops::attach_all(self, attaching)
     }
 
     fn attach_to_player(&mut self, aura: ObjectId, player: PlayerId) -> bool {

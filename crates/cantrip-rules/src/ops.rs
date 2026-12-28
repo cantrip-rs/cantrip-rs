@@ -1353,24 +1353,39 @@ pub fn attachable(cx: &Cx, attachment: ObjectId, host: ObjectId) -> bool {
         && cx.s().obj(host).zone.is(ZoneKind::Battlefield)
 }
 
-/// Attaches an Aura or Equipment to a permanent (CR 701.3a). Nothing happens when it could not be attached there
-/// (CR 701.3b) or already is (`attachable`). Attaching reassigns its timestamp (CR 701.3c, 613.7e), and it has become
-/// attached (`Event::Attached`), what this returns.
+/// Attaches Auras and Equipment to permanents (CR 701.3a), each of `attaching` an attachment and its host, together: `Game::attach_all`.
+/// Nothing happens to one that could not be attached there (CR 701.3b) or already is (`attachable`), judged of each before any is
+/// attached. Attaching reassigns its timestamp (CR 701.3c, 613.7e), in the order they are named, and each has become attached
+/// (`Event::Attached`); whether any did.
+pub fn attach_all(cx: &mut Cx, attaching: &[(ObjectId, ObjectId)]) -> bool {
+    let attaching: Vec<(ObjectId, ObjectId)> = attaching.iter().copied().filter(|&(attachment, host)| attachable(cx, attachment, host)).collect();
+    // Moving one off what it was on unattaches it from that first (CR 701.3d).
+    let left: Vec<Event> = attaching.iter().filter_map(|&(attachment, _)| {
+        let from = cx.s().obj(attachment).attached_to?;
+        (live(cx.s(), from) && cx.s().obj(from).zone.is(ZoneKind::Battlefield)).then_some(Event::Unattached { attachment, from, equipped_left: false })
+    }).collect();
+    emit_together(cx, &left);
+    for &(attachment, host) in &attaching {
+        cx.st().update_obj(attachment, |o| o.attached_to = Some(host));
+        cx.st().give_new_timestamp(attachment);
+    }
+    let became: Vec<Event> = attaching.iter().map(|&(attachment, host)| Event::Attached { attachment, to: Target::Object(host), together: false }).collect();
+    emit_together(cx, &became);
+    !attaching.is_empty()
+}
+
+/// Announces `events`, which happened together: one alone as any event is, two or more as a batch (CR 603.2c).
+fn emit_together(cx: &mut Cx, events: &[Event]) {
+    match *events {
+        [] => {}
+        [event] => cx.emit(event),
+        _ => cx.emit_batch(events, None),
+    }
+}
+
+/// `attach_all` of one attachment.
 pub fn attach(cx: &mut Cx, attachment: ObjectId, host: ObjectId) -> bool {
-    if !attachable(cx, attachment, host) {
-        return false;
-    }
-    // Moving it off what it was on unattaches it from that first (CR 701.3d).
-    if let Some(old) = cx.s().obj(attachment).attached_to
-        && live(cx.s(), old)
-        && cx.s().obj(old).zone.is(ZoneKind::Battlefield)
-    {
-        cx.emit(Event::Unattached { attachment, from: old, equipped_left: false });
-    }
-    cx.st().update_obj(attachment, |o| o.attached_to = Some(host));
-    cx.st().give_new_timestamp(attachment);
-    cx.emit(Event::Attached { attachment, to: Target::Object(host) });
-    true
+    attach_all(cx, &[(attachment, host)])
 }
 
 /// Attaches an Aura to a player (CR 701.3a), as `attach` does to a permanent: not one they already are enchanted by, and not
@@ -1389,7 +1404,7 @@ pub fn attach_to_player(cx: &mut Cx, aura: ObjectId, player: PlayerId) -> bool {
     }
     cx.st().update_obj(aura, |o| (o.attached_to, o.attached_player) = (None, Some(player)));
     cx.st().give_new_timestamp(aura);
-    cx.emit(Event::Attached { attachment: aura, to: Target::Player(player) });
+    cx.emit(Event::Attached { attachment: aura, to: Target::Player(player), together: false });
     true
 }
 
@@ -1402,7 +1417,7 @@ fn entered_attached(cx: &Cx, id: ObjectId) -> Option<Event> {
         (None, Some(p)) => Target::Player(p),
         (None, None) => return None,
     };
-    Some(Event::Attached { attachment: id, to })
+    Some(Event::Attached { attachment: id, to, together: false })
 }
 
 /// A state-based action takes `attachment` off what it is attached to (CR 704.5n, 704.5p): `unattach`, and a bestowed Aura attached to

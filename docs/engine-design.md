@@ -624,7 +624,7 @@ searches only the values those players have. An activated ability's defined X is
   leaves out a banned keyword that only the exceptions give; one that is copied is in the copiable values still.
 - **New timestamps (613.7d-g).** An object's timestamp (`Obj::timestamp`) is given as it enters a zone, and given anew,
   on the battlefield, by `GameState::give_new_timestamp` alone, from each event the rules name: an Aura, Equipment or
-  Fortification becoming attached (`ops::attach`, 613.7e), a permanent turned face up (`ops::turn_face_up_as`, 613.7f)
+  Fortification becoming attached (`ops::attach_all`, all one instruction attaches at once, 613.7e), a permanent turned face up (`ops::turn_face_up_as`, 613.7f)
   and a double-faced permanent transformed or converted (`ops::turn_over`, 613.7g; not a merged permanent, 731.2i, nor
   one phasing in, which the rules give none). Every effect of its static abilities reads it (613.7a, the later of it and
   a giver's), so they all move with it; keyword counters it entered with, which read it, keep the old one as their own

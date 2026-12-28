@@ -593,7 +593,9 @@ pub enum Event {
     /// `attachment`. Never for an attach to what it is already attached to, which does nothing (CR 701.3b), nor for
     /// phasing in attached (CR 702.26j). The state is as the attachment left it: "whenever this Equipment becomes attached
     /// to a creature" reads `to` as it is now.
-    Attached { attachment: ObjectId, to: Target },
+    /// `together`: in one event with the `Attached` before it in the history (CR 701.3a: one instruction attached them, or they
+    /// entered together), as the recorder of a batch says of all but its first.
+    Attached { attachment: ObjectId, to: Target, together: bool },
     /// A spell's characteristics as it became cast (CR 601.2i), recorded just before its `SpellCast`: what "the second
     /// creature spell you cast this turn" reads.
     Cast(Cast),
@@ -1151,7 +1153,7 @@ impl Event {
             Event::Mutated { permanent, spell, .. } => permanent == object || spell == object,
             Event::Melded { permanent, card } => permanent == object || card == object,
             Event::Unattached { attachment, from, .. } => attachment == object || from == object,
-            Event::Attached { attachment, to } => attachment == object || to == Target::Object(object),
+            Event::Attached { attachment, to, .. } => attachment == object || to == Target::Object(object),
             Event::ManaSpent { source, on, .. } => source == object || on == object,
             Event::SpentOnX { on, .. } => on == object,
             Event::Convoked { creature, spell } | Event::TappedForTeamwork { creature, spell } => creature == object || spell == object,

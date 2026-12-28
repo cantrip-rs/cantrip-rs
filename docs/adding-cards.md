@@ -693,6 +693,8 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   ("for as long as this creature remains tapped and ...") is `Duration::AsLongAs(g.card_id(&CARD), i)` with the condition
   the card's `lasting[i]`, its `text` the client's words (`{source}` for the source's name). "You may choose not to untap
   this ... during your untap step" is `may_not_untap: true`.
+- **Attaching** several permanents by one instruction is `attach::attach_together` (to one host) or `Game::attach_all` (each its own):
+  at once, so none keeps another off (CR 701.3a).
 - **Printed "protection from [color]"** is `CardDef::protection` (White Knight); a text change reaches it, and a printed
   landwalk (Bog Wraith), in layer 3 (CR 612.2).
 

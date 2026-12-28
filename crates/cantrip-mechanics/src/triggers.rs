@@ -1668,7 +1668,7 @@ pub fn enchanted_creature_you_control_deals_combat_damage_to_player(q: &dyn Quer
 /// Shared Souls, Enormous Energy Blade, Inchblade Companion and Killer Cosplay print it.
 pub fn this_becomes_attached_to_a_creature(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
     match event {
-        Event::Attached { attachment, to: Target::Object(host) }
+        Event::Attached { attachment, to: Target::Object(host), .. }
             if *attachment == source && q.is_on_battlefield(*host) && q.chars(*host).is(CardType::Creature) =>
         {
             Fired::about(Target::Object(*host))

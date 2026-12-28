@@ -391,3 +391,24 @@ fn what_an_instance_spares_is_exact_for_any_two_ids() {
     auras.add(white, TypeSet::NONE, Spares::Auras);
     assert!(!removes(&auras, 0) && !removes(&auras, u32::MAX));
 }
+
+/// One instruction attaches Black Ward and a black Aura to a creature at once (CR 701.3a, `ops::attach_all`): the protection the first
+/// gives keeps the second off no more than if it came alone, and takes it off as a state-based action. Their records say they are one
+/// event, and one attached apart from them says it is not.
+#[test]
+fn attachments_one_instruction_attaches_do_not_keep_each_other_off() {
+    let mut g = game();
+    let (bear, other) = (put(&mut g, &BEAR, Zone::BATTLEFIELD), put(&mut g, &BEAR, Zone::BATTLEFIELD));
+    let ward = attached(&mut g, &WHITE_WARD, other);
+    g.state.update_obj(ward, |o| o.attached_to = Some(other));
+    let white = put(&mut g, &WHITE_AURA, Zone::BATTLEFIELD);
+    assert!(crate::ops::attach_all(&mut cx(&mut g), &[(ward, bear), (white, bear)]));
+    let together: Vec<bool> = g.log.iter().filter_map(|r| if let Event::Attached { together, .. } = r.event { Some(together) } else { None }).collect();
+    assert_eq!(together, [false, true]);
+    assert_eq!(g.state.obj(white).attached_to, Some(bear));
+    let blue = put(&mut g, &BLUE_AURA, Zone::BATTLEFIELD);
+    assert!(crate::ops::attach(&mut cx(&mut g), blue, bear));
+    assert!(matches!(g.log.iter().last().map(|r| r.event), Some(Event::Attached { together: false, .. })));
+    state_based_actions(&mut g);
+    assert!(stays(&g, ward, bear) && stays(&g, blue, bear) && went_to_the_graveyard(&g, white));
+}

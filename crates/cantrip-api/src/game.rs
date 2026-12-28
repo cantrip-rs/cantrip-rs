@@ -2502,6 +2502,11 @@ pub trait Game: Query {
     /// (CR 701.3b) or already is. It becomes a new object with respect to what it is attached to (CR 701.3c, 613.7e).
     /// Returns whether it became attached (`Event::Attached`): "when one or more Equipment become attached this way".
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool;
+    /// `attach` of each of `attaching`, an attachment and its host, as one instruction does it (CR 701.3a, 608.2c): at once, so whether
+    /// each may be attached is judged before any is - protection one of them gives a host keeps none of the others off it, though
+    /// it may put them off as a state-based action (CR 702.16c-d). In the order of their new timestamps, `timestamp_order`'s.
+    /// Returns whether any became attached.
+    fn attach_all(&mut self, attaching: &[(ObjectId, ObjectId)]) -> bool;
     /// Attaches an Aura on the battlefield to a player (CR 701.3a): "attach this Aura to another one of your opponents". Nothing
     /// happens if it could not enchant them (CR 701.3b) or already does. Returns whether it became attached
     /// (`Event::Attached`).

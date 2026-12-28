@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 /// attached as an Aura spell resolves, or moved - to a permanent that is not a land and that an opponent of theirs controls,
 /// both read as they are once it is attached. About that permanent; the Aura rides in the data ("that Aura").
 fn aura_you_control_becomes_attached_to_a_cheaper_opponents_permanent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let Event::Attached { attachment: aura, to: Target::Object(host) } = *event else { return None };
+    let Event::Attached { attachment: aura, to: Target::Object(host), .. } = *event else { return None };
     let theirs = q.state().opponents(me.controller).any(|p| p == q.controller(host));
     let qualifies = q.is_on_battlefield(host)
         && q.chars(aura).has_subtype(q.words(me.source).subtype(Subtype::Aura))

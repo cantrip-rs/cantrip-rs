@@ -187,7 +187,7 @@ fn it_enters_attached_to_a_legal_host_as_a_non_creature_aura() {
     assert!(chars.has(Keyword::Trample));
     assert!(chars.abilities.contains(&Some(AbilityRef::delayed(g.cards.id_of(&TROLL), 0))));
     assert!(g.state.triggers.is_empty(), "it never entered as a creature");
-    assert!(g.log.iter().any(|r| matches!(r.event, Event::Attached { attachment, to: Target::Object(host) } if attachment == aura && host == forest)));
+    assert!(g.log.iter().any(|r| matches!(r.event, Event::Attached { attachment, to: Target::Object(host), .. } if attachment == aura && host == forest)));
 
     // The watcher does see a creature enter: the check above is a real one.
     let other = put(&mut g, &TROLL, YOU, Zone::graveyard(YOU));
