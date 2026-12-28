@@ -2910,6 +2910,11 @@ pub mod filters {
     pub fn nonland(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
         !q.chars(id).is(CardType::Land)
     }
+    /// "Another nonland permanent" (CR 109.1, 701.21a): a nonland permanent other than the source of the cost. Gluttonous Troll and
+    /// Shredder's Armor sacrifice one.
+    pub fn another_nonland_permanent(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+        id != asker.source && nonland(q, asker, id)
+    }
     /// An artifact or a land. Marwyn, the Clearcutter and Grabby Giant sacrifice one.
     pub fn artifact_or_land(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
         let c = q.chars(id);
