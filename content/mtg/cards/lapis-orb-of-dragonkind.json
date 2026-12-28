@@ -1,0 +1,6 @@
+{
+  "name": "Lapis Orb of Dragonkind",
+  "manaCost": "{2}{U}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U}. When you spend this mana to cast a Dragon creature spell, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)"
+}

@@ -1,0 +1,57 @@
+# Lapis Orb of Dragonkind's trigger is a delayed one, set up as its mana is made (CR 603.7a): Bot1 taps the Orb with its own Abrade on
+# the stack, Abrade destroys the Orb, and the {U} left in the pool then helps cast Dragon Hatchling. The scry 2 still happens.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mountain
+Lapis Orb of Dragonkind
+Dragon Hatchling
+Abrade
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lapis Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Abrade.Cast
+Bot1.Modes(Destroy target artifact)
+Bot1.Target(Bot1.Battlefield.Lapis Orb of Dragonkind)
+? Bot1.Mana =
+Bot1.Battlefield.Lapis Orb of Dragonkind.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lapis Orb of Dragonkind = (absent)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Dragon Hatchling.Power = 0
+Bot1.Library.Top = Plains
