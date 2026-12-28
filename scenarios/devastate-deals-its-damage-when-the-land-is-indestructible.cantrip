@@ -1,0 +1,49 @@
+# Devastate on Darksteel Citadel: the land is indestructible and stays (CR 702.12b), and the damage follows all the same: 1 to each
+# creature, Bot1's own Memnite too, and 1 to each player.
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x5
+Devastate
+Memnite
+Mountain x20
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Darksteel Citadel
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Devastate.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Battlefield.Darksteel Citadel.Types = Artifact; Land
+Bot2.Battlefield.Hill Giant.Damage = 1
+Bot1.Graveyard = Memnite; Devastate
+Turn = 3

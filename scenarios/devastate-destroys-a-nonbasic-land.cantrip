@@ -1,0 +1,32 @@
+# Devastate ({3}{R}{R}): "Destroy target land. Devastate deals 1 damage to each creature and each player." Bot2's Mishra's Factory, a nonbasic
+# land, is a legal target and is destroyed. Both players go from 20 to 19 (CR 115.1, 120.2).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Devastate
+Island x20
+[Bot2 Deck]
+Mishra's Factory
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Devastate.Cast(Bot2.Battlefield.Mishra's Factory)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Battlefield.Mishra's Factory = (absent)
