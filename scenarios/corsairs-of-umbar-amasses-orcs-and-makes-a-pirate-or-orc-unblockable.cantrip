@@ -1,0 +1,79 @@
+# Corsairs of Umbar. Turn 3: its ability targets the Corsairs (a Pirate) and refuses Bot1's Memnite (none of Goblin, Orc, Pirate);
+# Bot2's Memnite can't block it; its combat damage amasses Orcs 3 (a 0/0 Orc Army with three counters). Turn 5: the Army is an Orc,
+# so it can be targeted. Turn 7: so can Scuzzback Scrapper, a Goblin.
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Memnite
+Corsairs of Umbar
+Plains
+Scuzzback Scrapper
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Corsairs of Umbar.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Corsairs of Umbar.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Corsairs of Umbar.Activate(Bot1.Battlefield.Corsairs of Umbar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Corsairs of Umbar > Bot2)
+! Bot2.Block(Memnite > Corsairs of Umbar)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Orc Army Token.Counters.PlusOnePlusOne = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Corsairs of Umbar.Activate(Bot1.Battlefield.Orc Army Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Orc Army Token > Bot2)
+! Bot2.Block(Memnite > Orc Army Token)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Scuzzback Scrapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Corsairs of Umbar.Activate(Bot1.Battlefield.Scuzzback Scrapper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Scuzzback Scrapper > Bot2)
+! Bot2.Block(Memnite > Scuzzback Scrapper)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
