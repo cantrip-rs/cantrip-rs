@@ -1921,6 +1921,16 @@ pub fn destroy_all_of_two_types<const A: u8, const B: u8>(g: &mut dyn Game, _: &
     Ok(())
 }
 
+/// "Destroy all non[type] permanents", `TYPE` a `CardType` as `u8`: every permanent without that type as the spell or ability
+/// resolves, whoever controls it, destroyed at once (CR 701.8a, 608.2c); a land that is also a creature is a land. Planar Cleansing,
+/// Hour of Revelation, Devastating Mastery, Ondu Inversion, Boompile, Coercive Portal and Urza, Planeswalker (nonland) and
+/// Soulscour (nonartifact) print it.
+pub fn destroy_all_permanents_not_of_type<const TYPE: u8>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let doomed: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).types.0 & (1 << TYPE) == 0).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
 /// "Destroy all artifacts, creatures, and enchantments" (CR 701.8a): every one of them on the battlefield, whoever controls it,
 /// destroyed at once, the source too if it is one. Magus of the Disk and Nevinyrral's Disk print it.
 pub fn destroy_all_artifacts_creatures_and_enchantments(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{triggers, vote};
+use cantrip_mechanics::{effects, triggers, vote};
 use cantrip_oracle as oracle;
 
 /// "If carnage gets more votes, sacrifice this artifact and destroy all nonland permanents. If homage gets more votes or the
@@ -7,8 +7,7 @@ use cantrip_oracle as oracle;
 fn carnage_or_homage(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if vote::first_option_wins(g, item, &CARD)? {
         g.sacrifice(item.controller, &[item.object]);
-        let nonland: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| !g.chars(id).is(CardType::Land)).collect();
-        g.destroy_all(&nonland);
+        effects::destroy_all_permanents_not_of_type::<{ CardType::Land as u8 }>(g, item)?;
     } else {
         g.draw(item.controller, 1);
     }

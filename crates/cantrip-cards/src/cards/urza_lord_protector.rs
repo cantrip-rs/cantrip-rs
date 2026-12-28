@@ -51,9 +51,7 @@ fn protect_then_destroy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
         g.chars(id).is(CardType::Artifact) || g.chars(id).is(CardType::Planeswalker)
     });
     g.end_sentence();
-    let doomed: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| !g.chars(id).is(CardType::Land)).collect();
-    g.destroy_all(&doomed);
-    Ok(())
+    effects::destroy_all_permanents_not_of_type::<{ CardType::Land as u8 }>(g, item)
 }
 
 /// The meld card of Urza, Lord Protector and The Mightstone and Weakstone (CR 713.1a): a combined back face, which has no

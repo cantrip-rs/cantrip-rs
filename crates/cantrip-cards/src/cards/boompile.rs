@@ -7,7 +7,7 @@ use cantrip_oracle as oracle;
 fn flip_coin_if_win_flip(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.flip_coin(item.controller) {
         g.end_sentence();
-        effects::destroy_nonland_permanents_with_mana_value_at_most(g, u32::MAX);
+        effects::destroy_all_permanents_not_of_type::<{ CardType::Land as u8 }>(g, item)?;
     }
     Ok(())
 }
