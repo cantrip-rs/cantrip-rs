@@ -1,0 +1,8 @@
+{
+  "name": "Bane of Bala Ged",
+  "manaCost": "{7}",
+  "type": "Creature — Eldrazi",
+  "power": 7,
+  "toughness": 5,
+  "oracleText": "Whenever this creature attacks, defending player exiles two permanents they control."
+}

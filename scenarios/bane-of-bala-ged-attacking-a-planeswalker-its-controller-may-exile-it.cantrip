@@ -1,0 +1,69 @@
+# Bane of Bala Ged attacks Bot2's Jace Beleren: Bot2, its controller, is the defending player (CR 508.5) and exiles the Jace
+# and a Memnite. The Bane is still attacking and is blocked as normal (the 2015-08-25 ruling). On turn 5 Bot2 exiles the Bane
+# with Swords to Plowshares before the trigger resolves: the player it was attacking still exiles two.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Bane of Bala Ged
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Jace Beleren
+Memnite
+Memnite
+Ornithopter
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bane of Bala Ged.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Bane of Bala Ged > Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Jace Beleren; Memnite#1)
+Bot2.Block(Ornithopter > Bane of Bala Ged)
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot2.Battlefield = Memnite; Mox Pearl
+? Bot2.Graveyard = Ornithopter; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Bane of Bala Ged > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Bane of Bala Ged)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Mox Pearl)
+
+[Expect]
+Bot2.Battlefield = Island
+Bot2.Life = 20
+Exile = Bane of Bala Ged; Jace Beleren; Memnite; Memnite; Mox Pearl

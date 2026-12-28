@@ -1,0 +1,45 @@
+# Bane of Bala Ged attacks: Bot2, the defending player, chooses two of its three permanents and they are exiled before
+# blockers (the 2015-08-25 ruling), so the Ornithopter left over can block.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Bane of Bala Ged
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bane of Bala Ged.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Bane of Bala Ged > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Memnite; Island)
+? Exile.Count = 2
+Bot2.Block(Ornithopter > Bane of Bala Ged)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0
+Exile = Island; Memnite
