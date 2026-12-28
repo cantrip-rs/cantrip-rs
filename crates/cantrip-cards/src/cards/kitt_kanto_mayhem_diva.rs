@@ -12,12 +12,6 @@ const TAP_TWO: Question = Question::new(
     "Don't tap",
 );
 
-/// "When Kitt Kanto enters, create a 1/1 green and white Citizen creature token." (CR 111.4)
-fn citizen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &CITIZEN, 1)?;
-    Ok(())
-}
-
 /// "At the beginning of combat on each player's turn, you may tap two untapped creatures you control. When you do, ..." (CR 118.12,
 /// 603.12): the reflexive ability is put on the stack about the turn's player (`Target::Player`), so its target is one of their creatures.
 fn may_tap_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -45,7 +39,7 @@ pub static EXTRA: &[&CardDef] = &[&CITIZEN];
 
 pub static CARD: CardDef = CardDef {
     abilities: &[
-        triggered(THIS_ENTERS, citizen, "When Kitt Kanto enters, create a 1/1 green and white Citizen creature token."),
+        triggered(THIS_ENTERS, tokens::create_a_citizen, "When Kitt Kanto enters, create a 1/1 green and white Citizen creature token."),
         triggered(
             EACH_PLAYERS_BEGINNING_OF_COMBAT,
             may_tap_two,
