@@ -1,0 +1,39 @@
+# Latulla, Keldon Overseer ({X}{R}, {T}, discard two cards): X = 1 aimed at Bot2's Memnite (1/1) is legal, so the Memnite dies. On turn 3
+# Mountain, Mox Ruby and an Island pay {1}{R}; Bot1 discards two Islands (CR 115.1, 120.3e).
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Latulla, Keldon Overseer
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Latulla, Keldon Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Latulla, Keldon Overseer.Activate(Bot2.Battlefield.Memnite; X: 1)
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Graveyard.Count = 3
+Bot2.Life = 20

@@ -1,0 +1,32 @@
+# Latulla, Keldon Overseer with X = 0: the cost is {R} plus discarding two cards, and it deals 0 damage. Bot2 stays at 20; the two
+# Islands go to Bot1's graveyard.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Latulla, Keldon Overseer
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Latulla, Keldon Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Latulla, Keldon Overseer.Activate(Bot2; X: 0)
+Bot1.Choose(Island; Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard.Count = 3
