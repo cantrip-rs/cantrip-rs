@@ -1941,6 +1941,15 @@ pub fn proliferate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.proliferate(item.controller, item.object)
 }
 
+/// "Proliferate twice" (CR 701.34a): the whole action done, then done again, each with its own choice of permanents and players,
+/// the counters the first gave there for the second to read; nobody gets priority between (Contagion Engine's rulings). Agent
+/// Frank Horrigan, Contagion Engine and Ezuri, Stalker of Spheres print it.
+pub fn proliferate_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    proliferate(g, item)?;
+    g.end_sentence();
+    proliferate(g, item)
+}
+
 /// "Proliferate. Draw a card." (CR 701.34a, 121.1): two sentences, followed in the order written (CR 608.2c); the card is drawn
 /// whatever was chosen, nothing included. Contentious Plan and Steady Progress print it.
 pub fn proliferate_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

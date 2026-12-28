@@ -8,8 +8,7 @@ const PAY_TO_PROLIFERATE: Question = Question::new("Pay", "pay {cost} to prolife
 /// (CR 118.12, 608.2d); each proliferate is its own choice (CR 701.34a), so the second can choose what the first left.
 fn pay_to_proliferate_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.may_pay(g.item_asker(item, item.controller), item.object, cost("{3}"), &PAY_TO_PROLIFERATE)? {
-        effects::proliferate(g, item)?;
-        effects::proliferate(g, item)?;
+        effects::proliferate_twice(g, item)?;
     }
     Ok(())
 }
