@@ -1,0 +1,61 @@
+# Canopy Gargantuan: at Bot1's upkeep, each other creature Bot1 controls gets counters equal to its toughness, not its
+# power (Wall of Wood is 0/3), the Gargantuan itself none and Bot2's Memnite none. On turn 4 Bot2's Shock at the Gargantuan
+# is countered by ward {2}, Bot2 having no mana left to pay.
+
+[Bot1 Deck]
+Canopy Gargantuan
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Wall of Wood
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Shock
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Canopy Gargantuan.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Wall of Wood.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Canopy Gargantuan.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Canopy Gargantuan)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Canopy Gargantuan.Subtypes = Dragon
+Bot1.Battlefield.Canopy Gargantuan.Power = 7
+Bot1.Battlefield.Canopy Gargantuan.Toughness = 7
+Bot1.Battlefield.Canopy Gargantuan.Damage = 0
+Bot2.Graveyard.Shock.Colors = Red
+Bot1.Battlefield.Wall of Wood.Toughness = 6
