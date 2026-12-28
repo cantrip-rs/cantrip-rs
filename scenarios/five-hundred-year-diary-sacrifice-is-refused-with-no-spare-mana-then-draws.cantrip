@@ -1,0 +1,48 @@
+# Five Hundred Year Diary: "{2}, Sacrifice Five Hundred Year Diary: Draw a card." (CR 602.2, 701.21). Turn 1: the four mana sources pay for the
+# Diary, so no mana is left and the sacrifice is refused (`Mana: short`), and the Diary stays. Turn 3: three blue in the pool pay exactly {2}
+# and draw the top card (Swamp); one {U} is left, which pins the cost at two.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Five Hundred Year Diary
+Island
+Island
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Five Hundred Year Diary.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Five Hundred Year Diary.Activate(Ability: Sacrifice; Mana: short)
+? Bot1.Battlefield.Five Hundred Year Diary.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Five Hundred Year Diary.Activate(Ability: Sacrifice)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield = Island; Island; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Mana = {U}
+Bot1.Graveyard = Five Hundred Year Diary
+Bot1.Hand = Island; Plains; Swamp

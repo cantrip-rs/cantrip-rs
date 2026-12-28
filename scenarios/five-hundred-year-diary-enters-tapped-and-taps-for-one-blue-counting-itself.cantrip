@@ -1,0 +1,49 @@
+# Five Hundred Year Diary ({3}{U} legendary artifact, Book Clue): "enters tapped" (CR 614.1d), and "{T}: Add {U} for each Clue you control"
+# counts the Diary itself, because it is a Clue (CR 205.3). Turn 1: Mox Sapphire, Mox Jet, Mox Pearl and an Island pay for it, so the pool is
+# empty after the cast and the Diary is tapped as it enters. With only three mana (Island and two moxes) the cast is refused (`Mana: short`). Turn 3: its controller untaps and it taps for exactly one {U}.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Five Hundred Year Diary
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Five Hundred Year Diary.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Five Hundred Year Diary.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Five Hundred Year Diary.Tapped = false
+Bot1.Battlefield.Five Hundred Year Diary.Activate(Ability: Add)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Five Hundred Year Diary.Tapped = true
+Bot1.Battlefield.Five Hundred Year Diary.Types = Artifact
+Bot1.Battlefield.Five Hundred Year Diary.Subtypes = Book; Clue
+Bot1.Mana = {U}
