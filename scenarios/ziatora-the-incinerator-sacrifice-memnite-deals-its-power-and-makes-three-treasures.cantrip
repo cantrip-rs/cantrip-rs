@@ -1,0 +1,73 @@
+# Ziatora, the Incinerator: "At the beginning of your end step, you may sacrifice another creature. When you do, Ziatora deals damage
+# equal to that creature's power to any target and you create three Treasure tokens" (CR 603.12, 701.21a, 120.3, 111.10a).
+# Bot1 casts Memnite on turn 1 and Ziatora on turn 3 with five moxes and a Forest. At the end of turn 3 Bot1 sacrifices the Memnite
+# (power 1) and aims the damage at Bot2, so Bot2 goes 20 to 19, and Bot1 gets three untapped Treasures.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Memnite
+Ziatora, the Incinerator
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ziatora, the Incinerator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Ziatora, the Incinerator.Power = 6
+Bot1.Battlefield.Treasure Token#3.Token = true
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Battlefield.Treasure Token#4 = (absent)
