@@ -1,0 +1,70 @@
+# Origin of Thor in a three-player game. Chapter I (T7) is declined, so nothing is discarded. Chapter II (T10) makes no cast.
+# Chapter III (T13) has Bot1's only creature, Llanowar Elves, deal its power, 1, to each opponent: Bot2 and Bot3 each go from
+# 20 to 19 in one damage event. The Saga is sacrificed after III. Bot1 has the turns T1, T4, T7, T10 and T13.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Origin of Thor
+Mountain
+Mountain
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Origin of Thor.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Origin of Thor.Counters.Lore = 1
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Origin of Thor.Counters.Lore = 2
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Battlefield.Origin of Thor = (absent)
+Bot1.Graveyard = Origin of Thor
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 19
+Bot3.Life = 19
+Stack.Count = 0
