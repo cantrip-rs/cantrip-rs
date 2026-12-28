@@ -1,0 +1,62 @@
+# Tesak, Judith's Hellhound (3/3): "Unleash. Other Dogs you control have unleash. Creatures you control with counters on them
+# have haste. Whenever Tesak attacks, add {R} for each attacking creature." Tesak declines its counter. Alpine Watchdog takes one
+# as it enters (from unleash, granted), so has haste and attacks at once. Warclamp Mastiff, also a Dog, declines its counter and
+# Memnite (no Dog) is not asked. On turn 3 Tesak and the Watchdog attack: {R}{R}, one spent on a Lightning Bolt. On turn 4 the
+# Watchdog, with its counter, can't block Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus x3
+Tesak, Judith's Hellhound
+Alpine Watchdog
+Warclamp Mastiff
+Memnite
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Tesak, Judith's Hellhound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alpine Watchdog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Alpine Watchdog.Keywords = CantBlock; Haste; Vigilance
+Bot1.Hand.Warclamp Mastiff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Warclamp Mastiff.Keywords = FirstStrike
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Alpine Watchdog > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tesak, Judith's Hellhound; Alpine Watchdog > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+! Bot1.Block(Alpine Watchdog > Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Tesak, Judith's Hellhound.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Tesak, Judith's Hellhound.Keywords = (absent)

@@ -1,0 +1,55 @@
+# Artificial Evolution changes "Dogs" to "Bears" on the Tesak spell (CR 612.2, 400.7a): then Grizzly Bears may enter with a
+# +1/+1 counter and, with it, can't block, and Alpine Watchdog, a Dog, is offered none.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Mox Ruby
+Tesak, Judith's Hellhound
+Artificial Evolution
+Grizzly Bears
+Alpine Watchdog
+Plains x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tesak, Judith's Hellhound.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Tesak, Judith's Hellhound)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dog)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alpine Watchdog.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Keywords = CantBlock; Haste
+Bot1.Battlefield.Alpine Watchdog.Keywords = Vigilance
