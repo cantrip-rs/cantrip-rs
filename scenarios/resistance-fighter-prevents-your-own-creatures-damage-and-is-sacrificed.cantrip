@@ -1,0 +1,44 @@
+# Resistance Fighter may target your own creature: Bot1 sacrifices it to prevent all combat damage its attacking Memnite would deal
+# this turn, so Bot2 takes no damage. The sacrifice is the cost, so the Fighter is in Bot1's graveyard afterwards (CR 602.2, 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Memnite
+Resistance Fighter
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Resistance Fighter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Resistance Fighter.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Life = 20
+? Bot1.Graveyard = Resistance Fighter
+
+[Expect]
+Bot1.Graveyard = Resistance Fighter
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 20
