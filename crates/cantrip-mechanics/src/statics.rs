@@ -352,6 +352,15 @@ pub fn minus_x_x_where_x_is_your_life_total(q: &dyn LayerQuery, source: ObjectId
     chars.toughness = chars.toughness.map(|v| v - x);
 }
 
+/// "As long as your life total is less than or equal to half your starting life total, [this creature] has ..." (CR 604.2,
+/// 613.1f) as `StaticDef::affects`: only the source itself, while its controller's life total is at most half the one they started
+/// with (CR 103.4). Asked again whenever characteristics are computed, so it turns on and off with the life total. Bhaal, Lord of
+/// Murder and Myrkul, Lord of Bones print it.
+pub fn itself_at_most_half_starting_life(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    let player = q.state().player(q.controller(source));
+    source == affected && player.life as i64 * 2 <= player.starting_life as i64
+}
+
 /// How far a source's controller's life total is above the life total they started the game with (CR 103.4); negative below
 /// it. Elenda, Saint of Dusk and Righteous Valkyrie ask it for "at least N more than your starting life total".
 pub fn life_above_starting_life(q: &dyn LayerQuery, source: ObjectId) -> i32 {

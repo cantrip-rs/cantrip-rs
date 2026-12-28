@@ -4996,6 +4996,18 @@ pub fn may_exile_it_when_you_do(g: &mut dyn Game, item: &StackItem, card: &'stat
     Ok(())
 }
 
+/// "Whenever another nontoken creature [you control] dies, you may exile it. If you do, ..." (CR 608.2d, 118.12): `may_exile_it` of
+/// the creature the trigger is about (`StackItem::subject`), not of the ability's own source. The objects now in exile, each card of
+/// a merged permanent (CR 731.3c), which "that card" means; none when the player declined or the card had left the graveyard (CR
+/// 400.7), and then nothing follows. Nightmare Shepherd, Brenard, Ginger Sculptor and Myrkul, Lord of Bones print it.
+pub fn may_exile_that_creature(g: &mut dyn Game, item: &StackItem) -> Result<Vec<ObjectId>, Suspend> {
+    let Target::Object(creature) = item.subject else { return Ok(Vec::new()) };
+    if g.found_all_after_move(creature).is_empty() || !ask_may(g, item.controller, item.object, Purpose::Optional)? {
+        return Ok(Vec::new());
+    }
+    Ok(exile_what_it_became(g, creature))
+}
+
 /// "Untap it" or "Untap that [permanent]" (CR 701.26b): the permanent the trigger is about (`StackItem::subject`); one that has left
 /// the battlefield by now is a new object, and nothing happens (CR 400.7). Amulet of Vigor and Tiller Engine print it.
 pub fn untap_the_subject(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

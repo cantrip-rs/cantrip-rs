@@ -8373,8 +8373,9 @@ fn enter_attacking_each(cx: &mut Cx, created: &[ObjectId], places: &[Option<usiz
 const ATTACKS: &str = "Choose what it attacks as it enters attacking: a player, a planeswalker or a battle.";
 
 /// What a permanent entering attacking attacks, or the attacker one entering blocking blocks, chosen by its controller among
-/// `candidates` (CR 508.4, 509.4), `label` saying which: asked only when there is a choice, and the first candidate when the question cannot be answered yet, the run going on and being
-/// replayed with the answer (`Cx::ask_rule`, as the graveyard order is). None when there is nothing to attack or block.
+/// `candidates` (CR 508.4, 509.4), `label` saying which: asked only when there is a choice, and the first candidate when the
+/// question cannot be answered yet, the run going on and being replayed with the answer (`Cx::ask_rule`, as the graveyard order is).
+/// None when there is nothing to attack or block.
 pub(crate) fn choose_entering_combat(cx: &mut Cx, id: ObjectId, controller: PlayerId, candidates: Vec<Target>, label: &'static str) -> Option<Target> {
     match candidates[..] {
         [] => None,
