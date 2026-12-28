@@ -1,0 +1,6 @@
+{
+  "name": "To Arms!",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Untap all creatures you control.\nDraw a card."
+}
