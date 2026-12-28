@@ -1,0 +1,75 @@
+# Sadistic Shell Game (CR 101.4, 608.2d): Bot2 chooses first, then Bot3, then the caster, each a creature Bot1 doesn't control.
+# Bot2 may take its own but never Bot1's Savannah Lions. Bot2 chooses its Grizzly Bears, Bot3 its own Memnite and Bot1 the Bears
+# again, so two die and Bot3's Ornithopter lives.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Savannah Lions
+Sadistic Shell Game
+Mox Jet
+Mox Jet
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Hill Giant
+Island x15
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Sadistic Shell Game.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot2.Choose(Bot1.Battlefield.Savannah Lions)
+Bot2.Choose(Grizzly Bears)
+Bot3.Choose(Memnite)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield =
+Bot3.Battlefield = Ornithopter
+Bot2.Graveyard.Grizzly Bears.Colors = Green
