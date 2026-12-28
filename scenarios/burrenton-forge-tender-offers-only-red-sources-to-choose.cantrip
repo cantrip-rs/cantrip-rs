@@ -1,0 +1,66 @@
+# Burrenton Forge-Tender: on turn 6 Bot2 attacks with a red Goblin Piker (2/1) and a green Llanowar Elves (1/1). When Bot1 sacrifices the Forge-Tender
+# the choice of "a red source of your choice" offers only the Piker: the Elves cannot be chosen (refused below). Choosing the Piker prevents its 2
+# damage; the Elves' 1 damage goes through, so Bot1 goes 20 to 19.
+
+[Bot1 Deck]
+Plains
+Burrenton Forge-Tender
+Plains
+Island x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mountain
+Mountain
+Goblin Piker
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Burrenton Forge-Tender.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker; Llanowar Elves > Bot1)
+Bot1.Battlefield.Burrenton Forge-Tender.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+? Prevented = 2 Goblin Piker > Bot1 by Burrenton Forge-Tender
+? Bot1.Life = 19
+? Bot1.Graveyard = Burrenton Forge-Tender
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Burrenton Forge-Tender

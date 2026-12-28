@@ -1,0 +1,70 @@
+# Burrenton Forge-Tender (Sacrifice this creature: prevent all damage a red source of your choice would deal this turn): on turn 6 Bot2's
+# Goblin Piker (2/1, red) is blocked by Bot1's Savannah Lions (2/1). Bot1 sacrifices the Forge-Tender and chooses the Piker as the red source,
+# so the Piker's 2 damage to the Lions is prevented: the Lions survive, and the Lions' 2 damage kills the Piker. Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Burrenton Forge-Tender
+Savannah Lions
+Plains
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Goblin Piker
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Burrenton Forge-Tender.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Savannah Lions > Goblin Piker)
+Bot1.Battlefield.Burrenton Forge-Tender.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+? Prevented = 2 Goblin Piker > Savannah Lions by Burrenton Forge-Tender
+? Bot1.Life = 20
+? Bot1.Battlefield.Savannah Lions.Tapped = false
+? Bot2.Graveyard = Goblin Piker
+? Bot1.Graveyard = Burrenton Forge-Tender
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot2.Graveyard = Goblin Piker
+Bot1.Graveyard = Burrenton Forge-Tender
