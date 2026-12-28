@@ -1,0 +1,55 @@
+# Infantry Veteran: "{T}: Target attacking creature gets +1/+1 until end of turn." Turn 1 Black Lotus pays {W} for the Veteran and Llanowar Elves
+# is cast with the Forest. On turn 3 Elves attacks and the Veteran taps in the declare attackers step to give it +1/+1 (CR 115.1, 602.2b,
+# 611.2a). Elves deals 2 damage to the unblocked opponent, and on turn 5 it is a 1/1 again.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Llanowar Elves
+Infantry Veteran
+Forest
+Plains
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Infantry Veteran.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves)
+Bot1.Battlefield.Infantry Veteran.Activate(Target: Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Infantry Veteran.Tapped = true
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
