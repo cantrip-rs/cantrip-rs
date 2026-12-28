@@ -1,0 +1,78 @@
+# At level 1 the upkeep makes a Fish; at level 2 it makes a 3/3 blue Shark instead, and at level 3 an 8/8 blue Octopus, one
+# token each time (CR 614.5, 616.1f). Bot2's own level-1 Talent makes a Fish all the while: "you" is Bot1. Each level is paid
+# exactly from two and then four moxen.
+
+[Bot1 Deck]
+Black Lotus
+Fisher's Talent
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fisher's Talent
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fisher's Talent.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Fisher's Talent.Cast
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Fisher's Talent.Activate(Ability: Level 2)
+? Bot1.Mana =
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot2.Accept
+? Bot2.Battlefield.Fish Token.Power = 1
+[T5 Bot1.Upkeep]
+Bot1.Accept
+? Bot1.Battlefield.Shark Token.Power = 3
+? Bot1.Battlefield.Shark Token.Toughness = 3
+? Bot1.Battlefield.Shark Token.Colors = Blue
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Fisher's Talent.Activate(Ability: Level 3)
+? Bot1.Mana =
+Bot1.Pass
+[T6 Bot2.Upkeep]
+Bot2.Decline
+[T7 Bot1.Upkeep]
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Octopus Token.Power = 8
+Bot1.Battlefield.Octopus Token.Toughness = 8
+Bot1.Battlefield.Octopus Token.Colors = Blue
+Bot1.Battlefield = Fisher's Talent; Fish Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire; Octopus Token; Shark Token
+Bot2.Battlefield.Fish Token.Power = 1

@@ -1,0 +1,44 @@
+# Fisher's Talent's upkeep: a land on top is revealed (a Fish, then the draw), a yes to a nonland card reveals nothing and
+# makes no Fish, and a land kept hidden makes none either. The card is drawn each time (CR 701.20a, 603.3).
+
+[Bot1 Deck]
+Black Lotus
+Fisher's Talent
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island
+Ornithopter
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fisher's Talent.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot1.Hand.Count = 4
+Bot1.Accept
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Fish Token.Power = 1
+? Bot1.Battlefield.Fish Token.Colors = Blue
+[T5 Bot1.Upkeep]
+Bot1.Accept
+? Bot1.Battlefield.Count = 3
+[T7 Bot1.Upkeep]
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Revealed = Island
