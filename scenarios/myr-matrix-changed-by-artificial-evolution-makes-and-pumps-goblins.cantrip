@@ -1,0 +1,69 @@
+# Myr Matrix after Artificial Evolution, Myr to Goblin (CR 612.2): it makes a Goblin token (CR 612.2a) and gives +1/+1 to it and to
+# Raging Goblin, and none to Iron Myr.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Myr Matrix
+Artificial Evolution
+Raging Goblin
+Iron Myr
+Forest x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Myr Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Myr Matrix)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Myr)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Myr Matrix.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Iron Myr.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token.Power = 2
+Bot1.Battlefield.Goblin Token.Types = Artifact; Creature
+Bot1.Battlefield.Goblin Token.Colors = (absent)
+Bot1.Battlefield.Raging Goblin.Power = 2
+Bot1.Battlefield.Iron Myr.Power = 1

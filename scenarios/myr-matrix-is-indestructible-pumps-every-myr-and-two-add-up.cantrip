@@ -1,0 +1,88 @@
+# Myr Matrix: "Indestructible. Myr creatures get +1/+1. {5}: Create a 1/1 colorless Myr artifact creature token." Every Myr
+# creature gets it, the opponent's too (CR 613.4c), a Grizzly Bears none; two Matrices give +2/+2; Shatter destroys neither.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Myr Matrix
+Myr Matrix
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Iron Myr
+Grizzly Bears
+Shatter
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Myr Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Iron Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Iron Myr.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Myr Matrix.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Myr Token.Power = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shatter.Cast(Myr Matrix)
+Bot2.Pass
+Bot1.Pass
+? Turn = 4
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Myr Matrix.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Myr Token.Power = 3
+Bot1.Battlefield.Myr Token.Toughness = 3
+Bot1.Battlefield.Myr Token.Types = Artifact; Creature
+Bot2.Battlefield.Iron Myr.Toughness = 3
+Bot2.Battlefield.Grizzly Bears.Power = 2
