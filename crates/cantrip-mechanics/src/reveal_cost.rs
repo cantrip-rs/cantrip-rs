@@ -44,6 +44,14 @@ pub const fn reveal_a_card(filter: ObjectFilter, quality: &'static str) -> Cost 
     Cost { parts: PayParts::of(part), ..Cost::NONE }
 }
 
+/// "If you revealed a [quality] card [as you cast this spell]" of the permanent `asker` is about, whose spell had `reveal_a_card` as its
+/// optional additional cost: whether that cost was paid, and nothing else (CR 607.2i, 400.7d). So a copy of the spell has it when
+/// the original did (CR 707.10, the rulings), and so does a spell another player has taken control of; a permanent that was
+/// never cast has not. Orator of Ojutai and Scaleguard Sentinels print it.
+pub fn revealed(q: &dyn Query, asker: &Asker) -> bool {
+    q.obj(asker.source).paid > 0
+}
+
 /// "Reveal N cards from your hand that [a rule of the cards together]" as a cost (CR 602.2b, 601.2h): `rule` is the set rule every
 /// card chosen must keep with the others (`PayPart::together`), and a hand with no such N cards can't pay (CR 118.3). Illuminated
 /// Folio prints it with two cards that share a color.
