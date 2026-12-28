@@ -1,0 +1,39 @@
+# Second Guess: it doesn't matter how many spells were cast after the second, as long as that one is still on the stack (the ruling).
+# Bot2's Ornithopter follows its Black Lotus, and Bot1's Opt is the third: refused against Opt, legal against Ornithopter.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Opt
+Second Guess
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Second Guess.Cast(Opt)
+Bot1.Hand.Second Guess.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Black Lotus
+Bot1.Graveyard = Opt; Second Guess
