@@ -1,0 +1,42 @@
+# Song of Eärendil chapter I (CR 715.2b, 701.22, 121.1): "Scry 2, then draw two cards." Bot1 casts it on turn 1 with five Gleemox
+# mana. Chapter I triggers as it enters; the scry sees Island and Island, which both go to the bottom, so the draw takes the next two
+# cards, Phyrexian Walker and Ornithopter (the scry comes first: a draw first would take the two Islands and the scry would see the rest).
+
+[Bot1 Deck]
+Gleemox x5
+Song of Eärendil
+Memnite
+Island
+Island
+Phyrexian Walker
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Song of Eärendil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island; Island)
+? Stack.Count = 0
+? Bot1.Library.Top = Forest
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Top = Forest
+Bot1.Battlefield.Song of Eärendil.Counters.Lore = 1
