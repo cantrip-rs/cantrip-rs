@@ -1,0 +1,79 @@
+# Sister Hospitaller returns Serra Angel and gains its mana value (5) in life. A second Sister targets Grizzly Bears, which
+# Bot2 exiles with Coffin Purge in response: the ability doesn't resolve, so nothing returns and no life is gained (CR
+# 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Buried Alive
+Sister Hospitaller
+Sister Hospitaller
+Serra Angel
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Coffin Purge
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Serra Angel; Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sister Hospitaller.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sister Hospitaller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Coffin Purge.Cast(Bot1.Graveyard.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot1.Battlefield.Serra Angel.Keywords = Flying; Vigilance
+Bot1.Battlefield.Grizzly Bears = (absent)
+Exile = Grizzly Bears
