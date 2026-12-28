@@ -1,0 +1,6 @@
+{
+  "name": "Soul Shred",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Soul Shred deals 3 damage to target nonblack creature. You gain 3 life."
+}
