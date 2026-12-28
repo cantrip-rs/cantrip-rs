@@ -1,0 +1,59 @@
+# Pyreswipe Hawk is a 4/4 with flying and haste (CR 702.9, 702.10). Bot1 spends six mana on turn 3 (as in the expend-six scenario),
+# so the Hawk's expend trigger takes Bot2's Memnite, and the Lightning Bolt deals 3 to Bot2. The Hawk then attacks on the turn it
+# was cast (haste). Its attack trigger gives it +X/+0 where X is the greatest mana value among artifacts Bot1 controls: Sol Ring
+# (mana value 1) is the greatest, so it attacks as a 5/4. Bot2's Phyrexian Walker has no flying and cannot block it: the block is
+# refused. Bot2 goes 20, then 17 (the Bolt), then 12 (the Hawk).
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Black Lotus
+Pyreswipe Hawk
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyreswipe Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+? Bot1.Battlefield.Pyreswipe Hawk.Keywords = Flying; Haste
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pyreswipe Hawk > Bot2)
+! Bot2.Block(Phyrexian Walker > Pyreswipe Hawk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Pyreswipe Hawk.Power = 5
+? Bot2.Life = 12
+? Bot1.Battlefield.Memnite.Power = 1
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 12

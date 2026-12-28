@@ -1,0 +1,51 @@
+# Pyreswipe Hawk's control lasts for as long as Bot1 controls the Hawk (CR 611.2b). Bot1 expends 6 on turn 3 (five mana for the
+# Hawk, one for Lightning Bolt), its own Sol Ring being a legal target too, and takes Memnite. On turn 4 Bot2 returns the Hawk
+# to its owner's hand with Boomerang and the Memnite is Bot2's again.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Black Lotus
+Pyreswipe Hawk
+Lightning Bolt
+Island x22
+
+[Bot2 Deck]
+Memnite
+Black Lotus
+Boomerang
+Island x24
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyreswipe Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+! Bot1.Target(Bot1.Battlefield.Pyreswipe Hawk)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Pyreswipe Hawk)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Mountain; Sol Ring
+Bot2.Battlefield = Memnite
