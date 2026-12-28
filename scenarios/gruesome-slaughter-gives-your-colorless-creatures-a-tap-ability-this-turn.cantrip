@@ -1,0 +1,105 @@
+# Gruesome Slaughter (CR 611.2c, 613.1f): the colorless creatures you control as it resolves gain "{T}: This creature deals damage
+# equal to its power to target creature" - not your Grizzly Bears (green) and not Bot2's Ornithopter (not yours), nor a Memnite cast
+# afterwards. Wicker Witch (3/1) deals its power, 3, to Bot2's Hill Giant (3/3), and the ability is gone on the next turn.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Wicker Witch
+Grizzly Bears
+Gruesome Slaughter
+Forest x2
+Memnite
+Forest x18
+
+[Bot2 Deck]
+Gleemox x4
+Ornithopter
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Wicker Witch.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Gruesome Slaughter.Cast
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Gruesome Slaughter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Grizzly Bears.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Ornithopter.Activate
+Bot2.Pass
+[T9 Bot1.Main2]
+! Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Battlefield.Wicker Witch.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+! Bot1.Battlefield.Wicker Witch.Activate
+
+[Expect]
+Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Wicker Witch.Damage = 0
