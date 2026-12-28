@@ -1,0 +1,67 @@
+# Spawn-Gang Commander {3}{R}{R}, a devoid 2/2 Eldrazi Goblin (colorless, CR 702.114a): with only one red source (Mox Ruby) the cast is refused
+# (Mana: short, the second {R} missing, CR 601.2f-h); once the Mountain is played it is cast with exactly five mana (the pool is empty after,
+# Mox Emerald stays untapped), and its cast trigger (CR 603.2) creates three 0/1 colorless Eldrazi Spawn creature tokens (CR 111.4, 701.7a) - three,
+# no more. The cast trigger goes above the spell and resolves first.
+
+[Bot1 Deck]
+Spawn-Gang Commander
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Spawn-Gang Commander.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spawn-Gang Commander.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+? Stack.Count = 1
+? Bot1.Battlefield.Eldrazi Spawn Token#1.Power = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 10
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield.Spawn-Gang Commander.Types = Creature
+Bot1.Battlefield.Spawn-Gang Commander.Subtypes = Eldrazi; Goblin
+Bot1.Battlefield.Spawn-Gang Commander.Colors = (absent)
+Bot1.Battlefield.Spawn-Gang Commander.Power = 2
+Bot1.Battlefield.Spawn-Gang Commander.Toughness = 2
+Bot1.Battlefield.Eldrazi Spawn Token#1.Types = Creature
+Bot1.Battlefield.Eldrazi Spawn Token#1.Subtypes = Eldrazi; Spawn
+Bot1.Battlefield.Eldrazi Spawn Token#1.Colors = (absent)
+Bot1.Battlefield.Eldrazi Spawn Token#1.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token#1.Toughness = 1
+Bot1.Battlefield.Eldrazi Spawn Token#3.Power = 0
+Bot1.Battlefield.Eldrazi Spawn Token#4 = (absent)
+Bot2.Life = 20

@@ -1,0 +1,8 @@
+{
+  "name": "Spawn-Gang Commander",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Eldrazi Goblin",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\nWhen you cast this spell, create three 0/1 colorless Eldrazi Spawn creature tokens with \"Sacrifice this token: Add {C}.\"\n{1}{C}, Sacrifice an Eldrazi: This creature deals 2 damage to any target."
+}
