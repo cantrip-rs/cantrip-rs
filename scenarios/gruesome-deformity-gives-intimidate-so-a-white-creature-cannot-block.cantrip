@@ -1,0 +1,44 @@
+# Gruesome Deformity ({B} Aura): "Enchanted creature has intimidate" (CR 702.13, 303.4). Pain Seer (black) is cast on turn 3. On turn 5 the Aura is
+# cast on it with a Swamp, and Pain Seer attacks. Bot2's Savannah Lions is white, shares no colour with Pain Seer, and is not an artifact, so the
+# block is refused and Pain Seer's 2 damage goes through: Bot2 goes from 20 to 18.
+
+[Bot1 Deck]
+Swamp x3
+Pain Seer
+Gruesome Deformity
+Island x2
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Pain Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Gruesome Deformity.Cast(Pain Seer)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Pain Seer > Bot2)
+! Bot2.Block(Savannah Lions > Pain Seer)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Pain Seer.Keywords = Intimidate
