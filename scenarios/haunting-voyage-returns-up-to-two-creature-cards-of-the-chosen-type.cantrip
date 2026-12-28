@@ -1,0 +1,59 @@
+# A sorcery: refused in the upkeep with seven mana there (CR 307.1). Cast normally, Ogre is chosen as it resolves, then up to two of
+# the three Gray Ogres return (three are refused). Hill Giant is no Ogre.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Entomb
+Haunting Voyage
+Gray Ogre
+Gray Ogre
+Gray Ogre
+Hill Giant
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre; Gray Ogre; Gray Ogre)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Hand.Haunting Voyage.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Haunting Voyage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ogre)
+! Bot1.Choose(Gray Ogre#1; Gray Ogre#2; Gray Ogre#3)
+Bot1.Choose(Gray Ogre#1; Gray Ogre#2)
+
+[Expect]
+Bot1.Battlefield = Gray Ogre; Gray Ogre; Mox Jet
+Bot1.Graveyard = Haunting Voyage; Black Lotus; Black Lotus; Entomb; Hill Giant; Buried Alive; Gray Ogre; Black Lotus

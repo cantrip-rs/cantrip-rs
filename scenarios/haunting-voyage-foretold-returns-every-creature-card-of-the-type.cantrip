@@ -1,0 +1,59 @@
+# Foretold on turn 1 for {2} and cast on turn 3 for {5}{B}{B} (CR 702.143a): all three Gray Ogres return, with no choice to make.
+# Firdoch Core, an Ogre by its changeling, is no creature card and stays.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Haunting Voyage
+Entomb
+Black Lotus
+Gray Ogre
+Gray Ogre
+Gray Ogre
+Firdoch Core
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Haunting Voyage.Foretell
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Firdoch Core)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre; Gray Ogre; Gray Ogre)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Haunting Voyage.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ogre)
+
+[Expect]
+Bot1.Battlefield = Gray Ogre; Gray Ogre; Gray Ogre; Mox Jet
