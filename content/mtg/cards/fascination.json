@@ -1,0 +1,6 @@
+{
+  "name": "Fascination",
+  "manaCost": "{X}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Each player draws X cards.\n• Each player mills X cards."
+}

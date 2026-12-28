@@ -1,0 +1,27 @@
+# Fascination, first mode (CR 121.2c): each player draws X = 2.
+
+[Bot1 Deck]
+Fascination
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fascination.Cast(X: 2)
+Bot1.Modes(draws)
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 9
+Bot1.Library.Count = 14
+Bot2.Library.Count = 11
