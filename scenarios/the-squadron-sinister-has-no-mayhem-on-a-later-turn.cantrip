@@ -1,0 +1,35 @@
+# Mayhem works only in the turn the card was discarded (CR 702.187a): discarded on turn 1, it can't be cast from the
+# graveyard on turn 3, with mana for it.
+
+[Bot1 Deck]
+The Squadron Sinister
+Tormenting Voice
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tormenting Voice.Cast
+Bot1.Choose(The Squadron Sinister)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Graveyard.The Squadron Sinister.Cast(Ability: Mayhem)
+
+[Expect]
+Turn = 3
+Bot1.Graveyard.Count = 4

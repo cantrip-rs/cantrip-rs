@@ -1,0 +1,12 @@
+{
+  "name": "The Squadron Sinister",
+  "manaCost": "{5}{U}{R}",
+  "type": "Legendary Creature — Human Villain",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying, haste\nOther Villains you control get +2/+2 and have flying and haste.\nMayhem {3}{U}{R} (You may cast this card from your graveyard for {3}{U}{R} if you discarded it this turn. Timing rules still apply.)",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
