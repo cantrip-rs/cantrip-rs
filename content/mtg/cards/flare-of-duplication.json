@@ -1,0 +1,6 @@
+{
+  "name": "Flare of Duplication",
+  "manaCost": "{1}{R}{R}",
+  "type": "Instant",
+  "oracleText": "You may sacrifice a nontoken red creature rather than pay this spell's mana cost.\nCopy target instant or sorcery spell. You may choose new targets for the copy."
+}
