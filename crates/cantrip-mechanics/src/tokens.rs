@@ -3846,3 +3846,23 @@ pub static CAT_WARRIOR_FORESTWALK: CardDef = CardDef {
     text: "Forestwalk",
     ..token!(Cat Warrior)
 };
+
+/// The green and white Elemental creature token with "This token's power and toughness are each equal to the number of
+/// creatures you control" (CR 111.1, 111.4, 604.3): its size counts its own controller's creatures, itself included.
+/// Voice of Resurgence and Vernal Sovereign make it.
+pub static ELEMENTAL_SIZED_BY_CREATURES_YOU_CONTROL: CardDef = CardDef {
+    // White (bit 0) and green (bit 4).
+    colors: Some(ColorSet(0b10001)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(0),
+    statics: &[characteristic_defining(Layer::PtDefine, crate::lands::power_and_toughness_are_creatures_you_control, "This token's power and toughness are each equal to the number of creatures you control.").lost_pt(0, 0)],
+    ..token!(Elemental)
+};
+
+/// "Create a green and white Elemental creature token with ..." (CR 111.2: under the ability's controller): one
+/// `ELEMENTAL_SIZED_BY_CREATURES_YOU_CONTROL`. Voice of Resurgence and Vernal Sovereign print it.
+pub fn create_an_elemental_sized_by_creatures_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &ELEMENTAL_SIZED_BY_CREATURES_YOU_CONTROL, 1)?;
+    Ok(())
+}
