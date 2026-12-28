@@ -1,0 +1,11 @@
+{
+  "name": "Lord Jyscal Guado",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Creature — Spirit Cleric",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nAt the beginning of each end step, if you put a counter on a creature this turn, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+  "keywords": [
+    "Flying"
+  ]
+}
