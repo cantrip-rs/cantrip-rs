@@ -1,0 +1,8 @@
+{
+  "name": "Thorin, King of Durin's Folk",
+  "manaCost": "{3}{R}{W}",
+  "type": "Legendary Creature — Dwarf Noble",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever Thorin or another Dwarf you control enters, create a Treasure token.\nOther Dwarves you control get +1/+0 for each artifact token you control."
+}

@@ -1,0 +1,53 @@
+# Dwarf is a creature type word in both abilities (CR 612.2). Artificial Evolution changes it to Goblin: Dragon Fodder's two Goblins
+# make two more Treasures and get +1/+0 for each of the three.
+
+[Bot1 Deck]
+Gleemox x5
+Thorin, King of Durin's Folk
+Artificial Evolution
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Thorin, King of Durin's Folk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Artificial Evolution.Cast(Thorin, King of Durin's Folk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dwarf)
+Bot1.Modes(Goblin)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Treasure Token#3.Token = true
+Bot1.Battlefield.Treasure Token#4 = (absent)
+Bot1.Battlefield.Goblin Token#1.Power = 4
+Bot1.Battlefield.Goblin Token#2.Power = 4
+Bot1.Battlefield.Goblin Token#2.Toughness = 1
