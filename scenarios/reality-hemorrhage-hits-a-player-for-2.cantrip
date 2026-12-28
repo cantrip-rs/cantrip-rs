@@ -1,0 +1,28 @@
+# "Reality Hemorrhage deals 2 damage to any target." ({1}{R}, devoid CR 702.114a). Bot2 loses exactly 2 life (CR 120.3a). The instant goes to
+# Bot1's graveyard colorless.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Reality Hemorrhage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reality Hemorrhage.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Reality Hemorrhage
+Bot1.Graveyard.Reality Hemorrhage.Colors =
