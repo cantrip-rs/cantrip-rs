@@ -3780,7 +3780,7 @@ pub fn you_skip_your_next_turns<const N: u32>(g: &mut dyn Game, item: &StackItem
 }
 
 /// "You get {E}..." (CR 107.14, 122.1), `N` energy counters, as an ability's whole effect. Primal Prayers and Gonti's Aether Heart
-/// (two) print it.
+/// (two) print it, and other cards that enter with energy.
 pub fn you_get_energy<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.change_energy(item.controller, N);
     Ok(())
@@ -5154,7 +5154,8 @@ pub fn may_pay_x_then_when_you_do(g: &mut dyn Game, item: &StackItem, card: &'st
 /// `delayed` one) triggers then, its targets chosen as it goes on the stack; with none to choose it is simply removed (CR 603.3d),
 /// the payment staying paid. Declining pays nothing and triggers nothing. Ant-Man, Colony Commander, Ty Lee, Artful Acrobat,
 /// Passenger Ferry, Zoraline, Cosmos Caller, Speed, Young Avenger, Weapons Vendor, Lich's Relic and Sylvia Tilly, Joy of
-/// Discovery print it; `question` is the card's own wording of the payment.
+/// Discovery print it, and with energy as the cost Voltstorm Angel, Cyclops Superconductor, Saheeli, Radiant Creator, The Motherlode,
+/// Excavator and Blaster Hulk; `question` is the card's own wording of the payment.
 pub fn may_pay_then_when_you_do(g: &mut dyn Game, item: &StackItem, card: &'static CardDef, payment: Cost, question: &'static Question) -> Result<(), Suspend> {
     if g.may_pay(g.item_asker(item, item.controller), item.object, payment, question)? {
         let this = g.card_id(card);
@@ -5628,7 +5629,8 @@ pub fn ask_may(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Pu
 
 /// "You may pay any amount of {E}" (CR 107.14, 608.2d): the resolving item's controller chooses how many of their energy counters to
 /// pay, from none to all they have then, and pays that many at once. How many were paid; none is not paying. Galvanic Discharge,
-/// Die Young and Aether Spike print it, and Territorial Aetherkite as "one or more {E}".
+/// Die Young, Aether Spike, Wheel of Potential and Suppression Ray print it, and as "one or more {E}" Territorial Aetherkite, Rampaging
+/// Aetherhood, Localized Destruction, Aether Refinery and Pia Nalaar, Chief Mechanic.
 pub fn pay_any_energy(g: &mut dyn Game, item: &StackItem) -> Result<u32, Suspend> {
     let you = item.controller;
     let most = g.state().player(you).energy();
