@@ -1,0 +1,59 @@
+# Nissa's Renewal, {5}{G} sorcery: "Search your library for up to three basic land cards, put them onto the battlefield tapped, then
+# shuffle. You gain 7 life." Bot1 pays six with five moxen and a Forest on turn 1, then finds three basic lands (a Forest, an Island
+# and a Plains) and no more than three: four basic land cards are refused. Bot1 goes from 20 to 27 life, and Bot2's library, with
+# Forests of its own, is not searched.
+
+[Bot1 Deck]
+Nissa's Renewal
+Forest
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Forest
+Island
+Plains
+Forest
+Island
+Forest
+Plains
+Island
+Forest
+Plains
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nissa's Renewal.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest#1; Forest#2; Forest#3; Island)
+Bot1.Search(Forest#1; Island; Plains)
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Plains
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Plains.Tapped = true
+Bot1.Life = 27
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Nissa's Renewal
+Bot1.Library.Count = 7
+Bot1.Shuffles = 1
+Bot2.Library.Count = 13
+Bot2.Shuffles = 0
+Stack.Count = 0
