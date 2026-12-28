@@ -1,0 +1,69 @@
+# Origin of Captain America with no creature on either side. Bot1 casts it on T5 with three Plains. Chapter I has no creature to target,
+# so it does nothing, and the lore counter still advances. Chapter II (T7) makes an unattached Sturdy Shield. Chapter III (T9) has no
+# creature to tap: "up to one target" lets it choose none, so it does nothing, and the Saga is sacrificed after it.
+# Permanents at the end: 3 Plains + Sturdy Shield = 4.
+
+[Bot1 Deck]
+Plains
+Plains
+Origin of Captain America
+Plains
+Forest
+Forest
+Forest
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Origin of Captain America.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Captain America.Counters.Lore = 1
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Captain America.Counters.Lore = 2
+? Bot1.Battlefield.Sturdy Shield.Subtypes = Equipment
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Captain America = (absent)
+
+[Expect]
+Bot1.Battlefield.Origin of Captain America = (absent)
+Bot1.Graveyard = Origin of Captain America
+Bot1.Battlefield.Sturdy Shield.Subtypes = Equipment
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield.Count = 2
+Stack.Count = 0
