@@ -1,0 +1,35 @@
+# Leap of Flame {U}{R} may target any creature: Bot2's Memnite is a 2/1 with flying and first strike until end of turn,
+# and a plain 1/1 on the next turn (CR 514.2).
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Leap of Flame
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Leap of Flame.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 1
+? Bot2.Battlefield.Memnite.Keywords = FirstStrike; Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Memnite.Keywords = (absent)

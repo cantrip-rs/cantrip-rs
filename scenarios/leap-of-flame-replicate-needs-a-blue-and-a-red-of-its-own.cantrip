@@ -1,0 +1,40 @@
+# Leap of Flame with four mana, one of it red: {U}{R} and the replicate {U}{R} need two {R}, so the replicated cast
+# can't be paid and is cancelled (CR 702.56a). Cast without replicate it pumps only its target.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Memnite
+Memnite
+Leap of Flame
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leap of Flame.Cast(Bot1.Battlefield.Memnite#1; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Leap of Flame.Cast(Bot1.Battlefield.Memnite#1)
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite#1.Power = 2
+Bot1.Battlefield.Memnite#2.Power = 1
+Bot1.Graveyard = Leap of Flame
