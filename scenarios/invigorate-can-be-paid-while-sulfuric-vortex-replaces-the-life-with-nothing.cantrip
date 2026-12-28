@@ -1,0 +1,31 @@
+# Sulfuric Vortex replaces a gain of life with nothing, which doesn't stop Invigorate's alternative cost from being paid (the
+# 2020-08-07 ruling; CR 118.11): Bot2 gains no life and the Memnite gets +4/+4.
+
+[Bot1 Deck]
+Black Lotus
+Sulfuric Vortex
+Tropical Island
+Memnite
+Invigorate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Sulfuric Vortex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Invigorate.Cast(Bot1.Battlefield.Memnite; Ability: Have)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 5
+Bot1.Battlefield.Memnite.Toughness = 5
+Bot1.Battlefield.Tropical Island.Tapped = false

@@ -1,0 +1,28 @@
+# With a Forest but no opponent able to gain life (Skullcrack), Invigorate's alternative cost can't be paid (CR 119.7, 118.3).
+
+[Bot1 Deck]
+Invigorate
+Tropical Island
+Mox Ruby
+Black Lotus
+Memnite
+Skullcrack
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tropical Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Skullcrack.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Invigorate.Cast(Mana: short)
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand = Invigorate; Island; Mox Ruby
