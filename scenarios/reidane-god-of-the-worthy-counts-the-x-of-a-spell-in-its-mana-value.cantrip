@@ -1,0 +1,67 @@
+# The value chosen for X counts in a spell's mana value (CR 202.3e). Earthquake ({X}{R}) with X = 2 has mana value 3 and costs Bot2
+# three mana; with X = 3 it has mana value 4 and costs {2} more: refused with five, cast with six. Reidane flies and is not hurt.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 12; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Reidane, God of the Worthy
+Island x30
+
+[Bot2 Deck]
+Gleemox x8
+Earthquake x2
+Island
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Reidane, God of the Worthy.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Earthquake.Cast(X: 2)
+Bot2.Choose(Confirm X)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Earthquake.Cast(X: 3)
+Bot2.Choose(Confirm X)
+! Bot2.PayCost(Mana: short)
+Bot2.Cancel
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Earthquake.Cast(X: 3)
+Bot2.Choose(Confirm X)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Life = 15
+Bot2.Life = 15
+Bot1.Battlefield.Reidane, God of the Worthy.Damage = 0
