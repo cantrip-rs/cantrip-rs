@@ -1,0 +1,8 @@
+{
+  "name": "Flamewave Invoker",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Mutant",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{7}{R}: This creature deals 5 damage to target player or planeswalker."
+}
