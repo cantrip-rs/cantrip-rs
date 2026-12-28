@@ -1,0 +1,37 @@
+# Viridian Scout deals 2 damage, not 3: Bot1's own PuPu UFO (0/4, flying) takes 2 and survives with Damage 2. On turn 1 Black Lotus (green) and a
+# Forest pay the Scout; Mox Pearl and Mox Ruby pay PuPu UFO. On turn 3 Forest, Mox Pearl and Mox Ruby pay {2}{G}.
+[Bot1 Deck]
+Black Lotus
+Forest
+Mox Pearl
+Mox Ruby
+Viridian Scout
+PuPu UFO
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Viridian Scout.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.PuPu UFO.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Viridian Scout.Activate(Bot1.Battlefield.PuPu UFO)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.PuPu UFO.Damage = 2
+Bot1.Life = 20

@@ -1,0 +1,45 @@
+# Viridian Scout's target must have flying (CR 115.1): Bot2's Memnite is refused, and for the same cost Bot2's Ornithopter, a 0/2 flyer,
+# is a legal target.
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x7
+Viridian Scout
+Forest x20
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Viridian Scout.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+! Bot1.Battlefield.Viridian Scout.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Viridian Scout.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite.Damage = 0
+Bot1.Graveyard = Viridian Scout
+Bot2.Graveyard = Ornithopter
+Turn = 3
