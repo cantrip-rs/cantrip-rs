@@ -1,0 +1,56 @@
+# Luck Bobblehead with Barbarian Class: two Bobbleheads are one roll of two dice, so one die more is rolled in all, and the lowest of the three
+# is ignored (CR 706.6): of 2, 4 and 1 the 1 never happened, and the two even results make two Treasures. The 5 is never rolled.
+
+[Bot1 Deck]
+Mana Crypt
+Mana Crypt
+Mox Ruby
+Mox Pearl
+Mox Jet
+Luck Bobblehead
+Luck Bobblehead
+Mountain
+Barbarian Class
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Dice]
+2; 4; 1; 5
+
+[Actions]
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Luck Bobblehead#1.Cast(Spend: C, C, R)
+Bot1.Hand.Luck Bobblehead.Cast(Spend: C, C, W)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Barbarian Class.Cast(Spend: R)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Luck Bobblehead#1.Activate(Ability: Roll X)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 1
+Bot1.DiceRolled = d6: 2; d6: 4
+Result = InProgress
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = true
+Bot1.Battlefield.Treasure Token#3 = (absent)

@@ -3,12 +3,12 @@ use cantrip_mechanics::{effects, permanents_with_subtype_you_control, tokens};
 use cantrip_oracle as oracle;
 
 /// "Roll X six-sided dice, where X is the number of Bobbleheads you control. Create a tapped Treasure token for each even result. If you
-/// rolled 6 exactly seven times, you win the game." (CR 706.2, 104.2b): X is counted once, and only the dice of this resolution count
+/// rolled 6 exactly seven times, you win the game." (CR 706.2, 104.2b): the dice are one roll, X is counted once, and only the dice of this resolution count
 /// (the rulings).
 fn roll_the_dice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let x = permanents_with_subtype_you_control(g, you, g.words(item.object).subtype(Subtype::Bobblehead));
-    let results: Vec<i32> = g.roll_die_each(&vec![you; x as usize], 6).iter().map(|roll| roll.result).collect();
+    let results: Vec<i32> = g.roll_dice(you, 6, x as u32).iter().map(|roll| roll.result).collect();
     g.end_sentence();
     let even = results.iter().filter(|&&result| result % 2 == 0).count();
     tokens::create_tapped(g, you, &tokens::TREASURE, even as u32)?;

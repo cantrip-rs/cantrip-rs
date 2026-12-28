@@ -1,0 +1,52 @@
+# Reckless Endeavor with Barbarian Class: the two d12 are one roll, so three are rolled and the lowest is ignored (CR 706.6). Of 3, 5 and 1 the
+# 1 never happened, and the choice is between the two left: Bot1 takes the lower, 3 damage to each creature, and five Treasures. The 9 is never rolled.
+
+[Bot1 Deck]
+Mana Crypt
+Mana Crypt
+Black Lotus
+Reckless Endeavor
+Mountain
+Barbarian Class
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Pearl
+Caelorna, Coral Tyrant
+Island x20
+
+[Dice]
+2; 2; 3; 5; 1; 9
+
+[Actions]
+Bot1.Hand.Mana Crypt#1.Cast
+Bot1.Hand.Mana Crypt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Caelorna, Coral Tyrant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mana Crypt#1.Activate
+Bot1.Battlefield.Mana Crypt#2.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Reckless Endeavor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Deal damage equal to the lower result)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.DiceRolled = d12: 3; d12: 5
+Bot2.Battlefield.Caelorna, Coral Tyrant.Damage = 3
+Bot1.Battlefield.Treasure Token#5.Tapped = false
+Bot1.Battlefield.Treasure Token#6 = (absent)
