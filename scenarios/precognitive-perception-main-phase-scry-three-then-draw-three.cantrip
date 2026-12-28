@@ -1,0 +1,37 @@
+# Precognitive Perception cast in Bot1's own main phase: the addendum holds, so it scries 3 first, then draws 3. Two Black
+# Lotuses pay {3}{U}{U} (six blue). The top three cards, Forest, Island, Mountain, are kept on top and drawn; Swamp and the
+# Plains below are left in the library.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Precognitive Perception
+Plains
+Plains
+Plains
+Plains
+Forest
+Island
+Mountain
+Swamp
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Precognitive Perception.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest; Island; Mountain | )
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Precognitive Perception; Black Lotus; Black Lotus
+Bot1.Hand = Plains; Plains; Plains; Plains; Forest; Island; Mountain
+Bot1.Library.Count = 16
