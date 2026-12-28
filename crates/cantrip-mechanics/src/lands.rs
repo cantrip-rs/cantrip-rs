@@ -1152,3 +1152,13 @@ pub const fn storage_land<const M: u8>(text: &'static str) -> [AbilityDef; 2] {
         .x_is_mana_amount(),
     ]
 }
+
+/// "Destroy target land. [Card] deals N damage to that land's controller": the controller the land had as it last existed
+/// (CR 608.2h, 701.8a), read after the destruction. Melt Terrain, Poison the Well, Cryoclasm and Peak Eruption print it.
+/// Nothing happens if the land is no longer a legal target (CR 608.2b).
+pub fn destroy_target_then_damage_its_controller<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(land) = crate::destroy_target(g, item, 0) else { return Ok(()) };
+    g.end_sentence();
+    g.damage(item.object, Target::Player(g.controller(land)), N);
+    Ok(())
+}
