@@ -1,0 +1,61 @@
+# On turn 3 Bot1 has a Memnite from turn 1, two new Ornithopters and a new white Isamaru. The counter goes only on a colorless
+# creature that entered this turn (CR 105.2c, 400.7). On turn 6 it goes on Bot2's Mishra's Factory, which entered that turn as a land
+# that was no creature and has become a colorless one (the 2016-01-22 ruling).
+
+[Bot1 Deck]
+Ruins of Oran-Rief
+Memnite
+Ornithopter
+Ornithopter
+Mox Pearl
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Mishra's Factory
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Ruins of Oran-Rief.Play
+? Bot1.Battlefield.Ruins of Oran-Rief.Tapped = true
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ruins of Oran-Rief.Activate(Isamaru, Hound of Konda; Ability: +1/+1)
+! Bot1.Battlefield.Ruins of Oran-Rief.Activate(Memnite; Ability: +1/+1)
+Bot1.Battlefield.Ruins of Oran-Rief.Activate(Ornithopter#1; Ability: +1/+1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Ruins of Oran-Rief.Activate(Ability: +1/+1)
+[T6 Bot2.Main1]
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ruins of Oran-Rief.Activate(Bot2.Battlefield.Mishra's Factory; Ability: +1/+1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mishra's Factory.Counters.PlusOnePlusOne = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ruins of Oran-Rief.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Ornithopter#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ruins of Oran-Rief.Types = Land
