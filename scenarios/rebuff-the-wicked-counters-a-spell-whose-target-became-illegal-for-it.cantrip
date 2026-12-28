@@ -1,0 +1,42 @@
+# Rebuff the Wicked: a permanent you control that becomes an illegal target for the spell, but stays on the battlefield under your control,
+# still makes that spell a legal target (CR 115.9b and the ruling). Bot1 gives Ornithopter protection from red in response, and Forked
+# Bolt, which targets Bot1 too, is countered: Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Ornithopter
+Rebuff the Wicked
+Gods Willing
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Forked Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Bot1: 1; Bot1.Battlefield.Ornithopter: 1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rebuff the Wicked.Cast(Forked Bolt)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gods Willing.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Battlefield.Ornithopter.ProtectionFrom = Red
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Forked Bolt
+Bot1.Graveyard = Rebuff the Wicked; Gods Willing

@@ -1,0 +1,41 @@
+# Rebuff the Wicked can target a spell with several targets, one of them a permanent you control, and that spell is no longer a legal target
+# once the permanent has left the battlefield (both rulings). Bot1 returns Ornithopter to hand in response, so Forked Bolt still hits Bot1.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Ornithopter
+Rebuff the Wicked
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Forked Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Forked Bolt.Cast
+Bot2.Divide(Bot1: 1; Bot1.Battlefield.Ornithopter: 1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rebuff the Wicked.Cast(Forked Bolt)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unsummon.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Forked Bolt.Controller = Bot2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot1.Graveyard = Rebuff the Wicked; Unsummon
