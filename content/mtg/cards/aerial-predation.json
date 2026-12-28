@@ -1,0 +1,6 @@
+{
+  "name": "Aerial Predation",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with flying. You gain 2 life."
+}
