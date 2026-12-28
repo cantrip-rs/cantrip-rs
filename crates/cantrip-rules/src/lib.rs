@@ -5637,7 +5637,7 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn echo_for_nothing(&self, player: PlayerId) -> bool {
         let mut free = false;
-        permissions::each_play_rule(self, self.g.cards, player, false, |_, rule| free |= matches!(rule, PlayRule::EchoForNothing));
+        permissions::each_play_rule(self, self.g.cards, player, |_, rule| free |= matches!(rule, PlayRule::EchoForNothing));
         free
     }
 

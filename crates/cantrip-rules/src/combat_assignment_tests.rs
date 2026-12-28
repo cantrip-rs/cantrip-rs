@@ -799,7 +799,7 @@ fn lethal_damage_is_measured_by_power_only_for_the_rules_creatures() {
         let measured = |cx: &Cx, id| static_rules::lethal_damage_to(cx, id, &cx.chars(id));
         assert_eq!(measured(&cx, ids[0]), lethal, "power {power}");
         assert_eq!(measured(&cx, ids[1]), 4, "an opponent's creature");
-        let excess = cantrip_api::Game::damage_result(&mut cx, ids[1], Target::Object(ids[0]), 7).expect("damage was dealt").excess;
+        let excess = cantrip_api::Game::damage_result(&mut cx, ids[1], Target::Object(ids[0]), 7).excess();
         assert_eq!(excess, 7 - lethal as u32, "power {power}");
         cantrip_api::Game::add_effect(&mut cx, ids[2], ids[2], EffectKind::LoseAllAbilities, Duration::EndOfTurn);
         assert_eq!(measured(&cx, ids[0]), 4, "the rule's source lost its abilities");

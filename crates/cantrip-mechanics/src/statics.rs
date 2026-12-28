@@ -1003,8 +1003,8 @@ pub fn have_shroud(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Shroud);
 }
 
-/// "... has intimidate" (CR 702.13, layer 6) as a static ability's `StaticDef::apply`. Cavern Lampad's enchanted creature and
-/// Nuka-Nuke Launcher's equipped creature print it.
+/// "... has intimidate" (CR 702.13, layer 6) as a static ability's `StaticDef::apply`. Cavern Lampad's enchanted creature,
+/// Nuka-Nuke Launcher's and Executioner's Hood's equipped creatures print it.
 pub fn have_intimidate(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Intimidate);
 }
@@ -1031,12 +1031,6 @@ pub fn have_nonbasic_landwalk(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars
 /// and Great Ugly-Looking Goblin's creatures with +1/+1 counters print it.
 pub fn have_menace(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Menace);
-}
-
-/// "... has intimidate" (CR 702.13, layer 6) as a static ability's `StaticDef::apply`. Executioner's Hood's equipped creature
-/// and Cavern Lampad's enchanted creature have it.
-pub fn have_intimidate(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
-    chars.keywords = chars.keywords.with(Keyword::Intimidate);
 }
 
 /// "... has deathtouch" (CR 702.2, layer 6) as a static ability's `StaticDef::apply`. Bow of Nylea's attacking creatures and
