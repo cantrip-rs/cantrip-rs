@@ -1,0 +1,6 @@
+{
+  "name": "Nature's Ruin",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all green creatures."
+}
