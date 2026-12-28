@@ -1,0 +1,5 @@
+{
+  "name": "Oran-Rief, the Vastwood",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {G}.\n{T}: Put a +1/+1 counter on each green creature that entered this turn."
+}
