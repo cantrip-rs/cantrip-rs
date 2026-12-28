@@ -124,13 +124,15 @@ fn permanents(cx: &Cx) -> Vec<Bound> {
         .collect()
 }
 
-/// Whether `bound` has the face up that day or night doesn't agree with, and could be turned over.
+/// Whether `bound` has the face up that day or night doesn't agree with, and could be turned over: a static ability may say it
+/// can't transform (CR 101.2, `CardDef::transform_bans`), and then it stays as it is until none does.
 fn disagrees(cx: &Cx, bound: &Bound) -> bool {
     let obj = cx.s().obj(bound.id);
     let designation = cx.s().turn.day_night;
     live(cx.s(), bound.id)
         && obj.zone.is(ZoneKind::Battlefield)
         && double_faced(cx, bound.id)
+        && !crate::static_rules::cant_transform(cx, cx.cards(), bound.id)
         && ((bound.daybound && !obj.transformed && designation == DayNight::Night) || (!bound.daybound && obj.transformed && designation == DayNight::Day))
 }
 
