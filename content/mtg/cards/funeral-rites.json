@@ -1,0 +1,6 @@
+{
+  "name": "Funeral Rites",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "You draw two cards, lose 2 life, then mill two cards."
+}
