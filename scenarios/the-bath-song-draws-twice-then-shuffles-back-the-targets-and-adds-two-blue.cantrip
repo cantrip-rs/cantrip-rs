@@ -1,0 +1,47 @@
+# Chapters I and II each draw two and discard one (CR 714.2b). III shuffles the two targeted cards from the graveyard into the
+# library and adds {U}{U}; then the Saga is sacrificed (CR 704.5s).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+The Bath Song
+Swamp
+Swamp
+Swamp
+Swamp
+Gray Ogre
+Island
+Mountain
+Grizzly Bears
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Bath Song.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.The Bath Song.Types = Enchantment
+? Bot1.Battlefield.The Bath Song.Subtypes = Saga
+Bot1.Target(Gray Ogre; Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Bot1.Graveyard = The Bath Song; Black Lotus
+Bot1.Hand.Count = 8
