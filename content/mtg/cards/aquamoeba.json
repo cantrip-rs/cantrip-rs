@@ -1,0 +1,8 @@
+{
+  "name": "Aquamoeba",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Elemental Beast",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Discard a card: Switch this creature's power and toughness until end of turn."
+}

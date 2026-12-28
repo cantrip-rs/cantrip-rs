@@ -1,0 +1,22 @@
+# Aquamoeba costs {1}{U}. Mox Ruby and Mox Jet make two mana, enough in number, but none is blue: the cast can't be paid.
+
+[Bot1 Deck]
+Aquamoeba
+Mox Ruby
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Aquamoeba.Cast(Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Aquamoeba = (absent)
+Bot1.Hand.Count = 5
