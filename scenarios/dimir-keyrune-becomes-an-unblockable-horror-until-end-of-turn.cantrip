@@ -1,0 +1,55 @@
+# Dimir Keyrune: {U}{B} makes it a 2/2 blue and black Horror artifact creature that can't be blocked this turn (CR 205.1b,
+# 509.1b). Bot2's Memnite may block the Grizzly Bears beside it but not the Keyrune. On turn 4 it is a colorless artifact again,
+# and on turn 5 it taps for {B}.
+
+[Bot1 Deck]
+Black Lotus
+Dimir Keyrune
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dimir Keyrune.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dimir Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dimir Keyrune.Power = 2
+? Bot1.Battlefield.Dimir Keyrune.Toughness = 2
+? Bot1.Battlefield.Dimir Keyrune.Colors = Black; Blue
+? Bot1.Battlefield.Dimir Keyrune.Subtypes = Horror
+? Bot1.Battlefield.Dimir Keyrune.Types = Artifact; Creature
+Bot1.Attack(Dimir Keyrune > Bot2; Grizzly Bears > Bot2)
+! Bot2.Block(Memnite > Dimir Keyrune)
+Bot2.Block(Memnite > Grizzly Bears)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dimir Keyrune.Types = Artifact
+? Bot1.Battlefield.Dimir Keyrune.Colors = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Dimir Keyrune.Activate(Ability: Add; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 5
+Bot2.Life = 18

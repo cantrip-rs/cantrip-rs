@@ -1,0 +1,36 @@
+# Sleight of Mind changes "blue" to "red" in Dimir Keyrune's text (CR 612.2): the creature it becomes is black and red.
+
+[Bot1 Deck]
+Black Lotus
+Dimir Keyrune
+Mox Sapphire
+Sleight of Mind
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dimir Keyrune.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Dimir Keyrune)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dimir Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Dimir Keyrune.Colors = Black; Red
+Bot1.Battlefield.Dimir Keyrune.Subtypes = Horror
