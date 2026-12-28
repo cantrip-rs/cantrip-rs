@@ -1,0 +1,59 @@
+# The Chain Veil: "if you didn't activate a loyalty ability of a planeswalker this turn" (CR 603.4). On turn 1 Bot1 activates a loyalty ability of
+# Kaito, Bane of Nightmares, a creature and no planeswalker on Bot1's turn: 2 life lost, and the Veil's other ability, "for each planeswalker you
+# control", allows no second activation of him. On turn 3 the only loyalty ability activated is Bot2's, of The Wandering Emperor: 2 more life lost.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Kaito, Bane of Nightmares
+The Chain Veil
+Black Lotus
+Black Lotus
+Island x40
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+The Wandering Emperor
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Kaito, Bane of Nightmares.Cast(Ability: Without paying)
+Bot1.Hand.The Chain Veil.Cast(Ability: Without paying)
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Battlefield.Kaito, Bane of Nightmares.Activate(Ability: You get an emblem)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.The Chain Veil.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kaito, Bane of Nightmares.Activate
+[T2 Bot2.Main1]
+? Bot1.Life = 18
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.The Wandering Emperor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.The Wandering Emperor.Activate(Ability: Create a 2/2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.The Wandering Emperor.Counters.Loyalty = 2
+Bot1.Life = 16

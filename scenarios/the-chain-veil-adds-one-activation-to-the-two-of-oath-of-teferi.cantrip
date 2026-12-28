@@ -1,0 +1,48 @@
+# "An additional time" (The Chain Veil's ruling) is on top of "twice each turn rather than only once" (Oath of Teferi): with both, Jace Beleren's
+# loyalty abilities are activated three times on turn 3 (CR 606.3), and not a fourth.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sol Ring
+The Chain Veil
+Jace Beleren
+Memnite
+Black Lotus
+Black Lotus
+Oath of Teferi
+Island x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Chain Veil.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Oath of Teferi.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.The Chain Veil.Activate
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 11
