@@ -1,0 +1,45 @@
+# Putrefaction: "Whenever a player casts a green or white spell, that player discards a card." On turn 3 Bot1, who
+# controls Putrefaction, casts the green Grizzly Bears and discards a card. The ability resolves before the Bears does (CR
+# 603.3b).
+
+[Bot1 Deck]
+Putrefaction
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Emerald
+Grizzly Bears
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Putrefaction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 2
+Bot1.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Swamp; Black Lotus
+Bot1.Hand.Count = 0
+Bot2.Hand.Count = 7
+Bot1.Battlefield.Grizzly Bears.Power = 2

@@ -1,0 +1,64 @@
+# The same with the other color word: Sleight of Mind changes "white" to "red" in Putrefaction's text (CR 612.1, 612.2). On turn 2
+# Bot2's red Raging Goblin makes it discard a card, and its white Savannah Lions does not.
+
+[Bot1 Deck]
+Putrefaction
+Black Lotus
+Mox Jet
+Mox Pearl
+Sleight of Mind
+Island
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Raging Goblin
+Savannah Lions
+Plains
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Putrefaction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Putrefaction)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Swamp)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Graveyard = Swamp
+Bot2.Battlefield.Savannah Lions.Power = 2

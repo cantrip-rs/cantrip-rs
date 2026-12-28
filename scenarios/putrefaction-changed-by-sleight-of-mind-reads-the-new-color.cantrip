@@ -1,0 +1,66 @@
+# Sleight of Mind changes "green" to "red" in Putrefaction's text (CR 612.1, 612.2). On turn 2 Bot2's red Raging Goblin
+# makes it discard a card, and its green Grizzly Bears does not.
+
+[Bot1 Deck]
+Putrefaction
+Black Lotus
+Mox Jet
+Mox Pearl
+Sleight of Mind
+Island
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Raging Goblin
+Grizzly Bears
+Forest
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Putrefaction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Putrefaction)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Swamp)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Graveyard = Swamp
+Bot2.Battlefield.Grizzly Bears.Power = 2
