@@ -1,0 +1,74 @@
+# Go-Shintai: at turn 1's end step Bot1 pays {1} and puts two counters (Go-Shintai and The Spirit Oasis) on the Oasis, which is
+# no creature (its 2022-02-18 ruling). At turn 3 the Oasis is destroyed in response to the reflexive ability, so Go-Shintai gets
+# one (the count is taken as it resolves). At turn 5 Bot1 declines.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Go-Shintai of Boundless Vigor
+The Spirit Oasis
+Forest
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Go-Shintai of Boundless Vigor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.The Spirit Oasis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+Bot1.Target(Bot1.Battlefield.The Spirit Oasis)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.The Spirit Oasis.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+Bot1.Target(Bot1.Battlefield.Go-Shintai of Boundless Vigor)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(The Spirit Oasis)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Go-Shintai of Boundless Vigor.Counters.PlusOnePlusOne = 1
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Go-Shintai of Boundless Vigor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Go-Shintai of Boundless Vigor.Power = 2
+Bot1.Graveyard = The Spirit Oasis; Black Lotus; Black Lotus

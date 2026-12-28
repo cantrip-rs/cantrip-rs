@@ -1,0 +1,11 @@
+{
+  "name": "Go-Shintai of Boundless Vigor",
+  "manaCost": "{1}{G}",
+  "type": "Legendary Enchantment Creature — Shrine",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Trample\nAt the beginning of your end step, you may pay {1}. When you do, put a +1/+1 counter on target Shrine for each Shrine you control.",
+  "keywords": [
+    "Trample"
+  ]
+}
