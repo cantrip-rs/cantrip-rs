@@ -1,0 +1,6 @@
+{
+  "name": "Dismal Failure",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Its controller discards a card."
+}
