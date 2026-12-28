@@ -1,0 +1,62 @@
+# Wing Shards {1}{W}{W}: Bot2 attacks with Llanowar Elves and Grizzly Bears. Two attackers, so Bot2 chooses which one is sacrificed (CR 701.21a):
+# it chooses the Bears, and the Elves remain.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Plains
+Plains
+Wing Shards
+Plains x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Mox Emerald
+Llanowar Elves
+Grizzly Bears
+Mox Jet
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1; Grizzly Bears > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Hand.Wing Shards.Cast(Bot2)
+? Bot1.Mana =
+Bot2.Choose(Grizzly Bears)
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Battlefield = Forest; Mox Emerald; Mox Emerald; Llanowar Elves
+Bot1.Graveyard = Wing Shards
