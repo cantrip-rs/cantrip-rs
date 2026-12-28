@@ -1,0 +1,61 @@
+# Silverstrike: "Destroy target attacking creature. You gain 3 life." Bot2's Demon Wall (not attacking) is refused; its Llanowar Elves, attacking Bot1, is destroyed before damage and Bot1 goes to 23.
+# Bot1 spends nothing on turn 3 so its five Moxen are untapped for the instant on turn 4.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Swamp
+Silverstrike
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Demon Wall
+Swamp
+Swamp x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Demon Wall.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Silverstrike.Cast(Bot2.Battlefield.Demon Wall)
+Bot1.Hand.Silverstrike.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Llanowar Elves
+Bot1.Life = 23
+Bot1.Graveyard = Silverstrike
