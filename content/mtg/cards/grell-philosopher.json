@@ -1,0 +1,8 @@
+{
+  "name": "Grell Philosopher",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Horror Wizard",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Aberrant Tinkering — When this creature enters and at the beginning of your upkeep, each Horror you control gains all activated abilities of target artifact an opponent controls until end of turn. You may spend blue mana as though it were mana of any color to activate those abilities."
+}
