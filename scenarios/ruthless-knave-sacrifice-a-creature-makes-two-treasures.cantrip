@@ -1,0 +1,54 @@
+# "{2}{B}, Sacrifice a creature: Create two Treasure tokens."
+# Turn 3 Bot1 casts Ruthless Knave with Mox Jet, Mox Pearl and Mox Ruby, then casts Ornithopter for {0}. On turn 5 the first ability is
+# activated with Mox Jet, Swamp and Swamp#2 paying {2}{B}, and the Ornithopter is sacrificed: two Treasure tokens are created.
+# With only those two Treasures, the other ability (sacrifice three Treasures: draw a card) is refused.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Ruthless Knave
+Ornithopter
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ruthless Knave.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ruthless Knave.Activate(Ability: Sacrifice a creature; Sacrifice: Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ruthless Knave.Activate(Ability: Sacrifice three; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Treasure Token#1.Token = true
+Bot1.Battlefield.Treasure Token#2.Token = true
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = Ornithopter

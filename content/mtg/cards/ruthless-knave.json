@@ -1,0 +1,8 @@
+{
+  "name": "Ruthless Knave",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Orc Pirate",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "{2}{B}, Sacrifice a creature: Create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\nSacrifice three Treasures: Draw a card."
+}
