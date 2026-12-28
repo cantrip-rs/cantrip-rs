@@ -1,0 +1,62 @@
+# April O'Neil, Live on the Scene: "Whenever a Mutant, Ninja, or Turtle you control enters, investigate." (CR 603.6a, 701.16a). April,
+# a Human Detective, makes no Clue as she enters. Universal Automaton is all three types (CR 702.73a) and still triggers her once.
+# Turtle-Duck (Turtle) and Mutant Surveyor (Mutant) make one Clue each, Memnite (Construct) none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+April O'Neil, Live on the Scene
+Universal Automaton
+Turtle-Duck
+Mutant Surveyor
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.April O'Neil, Live on the Scene.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Mox Jet; April O'Neil, Live on the Scene
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; April O'Neil, Live on the Scene; Universal Automaton; Clue Token
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turtle-Duck.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Jet; April O'Neil, Live on the Scene; Universal Automaton; Turtle-Duck; Clue Token; Clue Token
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mutant Surveyor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Jet; April O'Neil, Live on the Scene; Universal Automaton; Turtle-Duck; Mutant Surveyor; Memnite; Clue Token; Clue Token; Clue Token

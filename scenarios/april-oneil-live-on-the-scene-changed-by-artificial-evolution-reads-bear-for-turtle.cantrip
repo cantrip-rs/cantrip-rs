@@ -1,0 +1,46 @@
+# April O'Neil, Live on the Scene: the creature types in her text are words of it (CR 612.2). Artificial Evolution replaces Turtle with Bear:
+# Turtle-Duck then makes no Clue and Grizzly Bears makes one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+April O'Neil, Live on the Scene
+Artificial Evolution
+Turtle-Duck
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.April O'Neil, Live on the Scene.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.April O'Neil, Live on the Scene)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Turtle)
+Bot1.Modes(Bear)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turtle-Duck.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = April O'Neil, Live on the Scene; Turtle-Duck
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = April O'Neil, Live on the Scene; Turtle-Duck; Grizzly Bears; Clue Token

@@ -1,0 +1,8 @@
+{
+  "name": "April O'Neil, Live on the Scene",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Creature — Human Detective",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever a Mutant, Ninja, or Turtle you control enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nPartner—Character select"
+}
