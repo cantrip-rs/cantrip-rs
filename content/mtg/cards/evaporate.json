@@ -1,0 +1,6 @@
+{
+  "name": "Evaporate",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Evaporate deals 1 damage to each white and/or blue creature."
+}
