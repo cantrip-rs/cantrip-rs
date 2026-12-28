@@ -1,0 +1,5 @@
+{
+  "name": "Blast Zone",
+  "type": "Land",
+  "oracleText": "This land enters with a charge counter on it.\n{T}: Add {C}.\n{X}{X}, {T}: Put X charge counters on this land.\n{3}, {T}, Sacrifice this land: Destroy each nonland permanent with mana value equal to the number of charge counters on this land."
+}
