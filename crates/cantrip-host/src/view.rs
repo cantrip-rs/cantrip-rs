@@ -1190,6 +1190,12 @@ impl<'a> Projector<'a> {
                 // "You may cast [sorcery] spells as though they had flash" (CR 702.8a, 611.2c): a permission about the player, on no
                 // object (Borne Upon a Wind, Teferi, Time Raveler's +1).
                 EffectKind::CastAsThoughFlash(types) if e.controller == p => format!("{you} may cast {} as though they had flash", flash_spells_text(types)),
+                // "The next spell of the chosen type you cast this turn can be cast as though it had flash": used up by that spell, so
+                // two of them are two lines (Progenitor's Icon).
+                EffectKind::NextSpellAsThoughFlash(subtype) if e.controller == p => {
+                    summary.pending_effects.push(format!("The next {} spell {} cast this turn can be cast as though it had flash.", subtype.name(), you.to_lowercase()));
+                    continue;
+                }
                 _ => continue,
             };
             summary.pending_effects.push(format!("{text}{}.", self.effect_until_text(e)));

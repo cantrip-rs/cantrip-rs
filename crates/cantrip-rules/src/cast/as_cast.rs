@@ -64,9 +64,9 @@ pub(crate) struct SpellsAsCast {
     /// The question is asked with sorcery timing (CR 307.5): whether a cast is as though it had flash changes only which
     /// pass of the offer makes it, so it is not judged.
     sorcery: bool,
-    /// The card types an effect lets the player cast as though they had flash (`static_rules::flash_types`), and the
+    /// Whether an effect lets the player cast some spells as though they had flash (`static_rules::flash_effects`), and the
     /// permanents whose static abilities may let them (`static_rules::flash_granters`).
-    flash_types: TypeSet,
+    flash_effects: bool,
     granters: Vec<crate::static_rules::RuleText>,
     /// Each card and face (`None`: the card itself) judged: whether a permission lets it be cast as though it had flash, and
     /// the characteristics of the spell, where they are not those of the card where it is.
@@ -88,7 +88,7 @@ impl SpellsAsCast {
             player,
             everywhere: spells_changed(cx),
             sorcery: sorcery_timing(cx, player),
-            flash_types: static_rules::flash_types(cx, player),
+            flash_effects: static_rules::flash_effects(cx, player).next().is_some(),
             granters: static_rules::flash_granters(cx),
             ..SpellsAsCast::default()
         }
@@ -131,7 +131,7 @@ pub(crate) fn as_though_flash(cx: &Cx, card: ObjectId, face: Option<CardId>) -> 
 pub(crate) fn as_though_flash_judged(cx: &Cx, card: ObjectId, face: Option<CardId>) -> Option<bool> {
     let t = cx.g.spells_as_cast.borrow();
     let key = (card, face, t.way);
-    if !t.open || (t.granters.is_empty() && t.flash_types == TypeSet::NONE) {
+    if !t.open || (t.granters.is_empty() && !t.flash_effects) {
         return Some(false);
     }
     if !t.judged(cx, card) {

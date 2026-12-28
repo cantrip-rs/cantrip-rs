@@ -927,7 +927,7 @@ searches only the values those players have. An activated ability's defined X is
   modal one are chosen before X, and `announce::choose_modes` judges their targets with X 0: a card with a mode only some X gives
   a target needs the same question asked there. A permission to
   cast as though it had flash (601.3b, 601.3e) is judged the same way (`cast::as_cast::SpellsAsCast`, open while
-  `priority_options` answers): where one exists (an effect's `CastAsThoughFlash`, a permanent's `flash_rules`) and the spell
+  `priority_options` answers): where one exists (an effect's `CastAsThoughFlash` or `NextSpellAsThoughFlash`, a permanent's `flash_rules`) and the spell
   could differ from the card where it is - a static ability that functions outside the battlefield exists
   (`layers::statics_everywhere`), or the card has a characteristic-defining ability - the offer takes a cast it has not
   judged as having no permission, asks for it where a cast at instant speed could be paid, and is made again once a
@@ -3592,7 +3592,10 @@ CR 611.2c, 101.2): `resolve::can_be_countered` asks its set of each spell as a c
 the stack as the effect began and one cast later alike, judged on who controls the spell then; the counterspell still resolves
 and does the rest. A rule about spells (`LastingRuleKind::about_spells`) takes in nothing off the stack, and the client shows
 it on the spells it takes in. "The next spell you cast this turn can't be countered" (Mistrise Village) is different - one
-spell, marked as it is cast and used up (`EffectKind::NextSpellCantBeCountered`).
+spell, marked as it is cast and used up (`EffectKind::NextSpellCantBeCountered`). So is "the next spell of the chosen type
+you cast this turn can be cast as though it had flash" (Progenitor's Icon): `EffectKind::NextSpellAsThoughFlash(subtype)` is a
+permission like `CastAsThoughFlash` (`static_rules::flash_effects`) until a spell of the type is cast, which uses up every one of
+them, needed or not (`cast::apply_next_spell_effects`).
 
 A static ability may forbid some payments of the costs to cast spells and activate abilities (CR 101.2, 118.3, 601.2h, 602.2b:
 `CardDef::cost_bans`, a `CostBan` asked of the payer, what the cost is for - `CostFor::Spell`, `Ability` or `ManaAbility` - and the

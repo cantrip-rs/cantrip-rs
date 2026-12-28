@@ -1242,7 +1242,7 @@ fn allowed_with_some_x(q: &dyn Query, asker: &Asker, f: fn(&dyn Query, &Asker, O
 
 /// The permissions other than the card's own "you may cast this spell as though it had flash" that let `player` cast
 /// `spell` (`whole`, cast by `way` as itself) now, at a time a sorcery couldn't have been cast (CR 601.3, 307.5): each by the
-/// card that gives it - an effect's (`static_rules::flash_type_grants`), a permanent's static ability (Valley Floodcaller),
+/// card that gives it - an effect's (`static_rules::flash_effects`), a permanent's static ability (Valley Floodcaller),
 /// an alternative cost that says so (Primal Prayers) - or none for a rule of the spell's own (an instant, flash, a way of its
 /// own cast whenever an instant could be). One entry for each card. A permission for "a spell with certain qualities" is
 /// judged on the spell as it is on the stack, under its caster, with the effects that apply to it there (CR 601.2a,
@@ -1270,13 +1270,13 @@ pub(crate) fn other_flash_permissions(cx: &Cx, player: PlayerId, spell: ObjectId
 }
 
 /// The sources of the permissions that let `player` cast `spell` as though it had flash (CR 307.5, 601.3b, 702.8a), read
-/// through `q`: an effect's for some card types (`static_rules::flash_type_grants`: Teferi, Time Raveler's "sorcery
-/// spells"), and one of the `granters`' static abilities (`static_rules::flash_granters`: Valley Floodcaller's "noncreature
+/// through `q`: a resolved effect's (`static_rules::flash_effects`: Teferi, Time Raveler's "sorcery spells", Progenitor's Icon's
+/// "next spell of the chosen type"), and one of the `granters`' static abilities (`static_rules::flash_granters`: Valley Floodcaller's "noncreature
 /// spells", Rattlechains's "Spirit spells"). Asked of the spell on the stack, as it is cast (`other_flash_permissions`) or as
 /// it would be (`SpellsAsCast`), or of the card where it is where that is the same.
 pub(crate) fn flash_permissions(cx: &Cx, q: &dyn Query, granters: &[crate::static_rules::RuleText], player: PlayerId, spell: ObjectId) -> Vec<ObjectId> {
-    let types = q.chars(spell).types;
-    let mut by: Vec<ObjectId> = static_rules::flash_type_grants(cx, player).filter(|&(_, t)| types.0 & t.0 != 0).map(|(source, _)| source).collect();
+    let chars = q.chars(spell);
+    let mut by: Vec<ObjectId> = static_rules::flash_effects(cx, player).filter(|(_, spells)| spells.has(&chars)).map(|(source, _)| source).collect();
     by.extend(granters.iter().filter(|&&granter| static_rules::grants_flash(q, &[granter], player, spell)).map(|t| t.id));
     by
 }
@@ -1285,6 +1285,29 @@ pub(crate) fn flash_permissions(cx: &Cx, q: &dyn Query, granters: &[crate::stati
 mod tests {
     use super::*;
     use crate::given_words_tests::{cx, game_with, put, BEAR, YOU};
+
+    static ELF_SPELL: CardDef = CardDef { name: "Permission Elf Spell", types: TypeSet::of(&[CardType::Sorcery]), subtypes: SubtypeSet::of(&[Subtype::Elf]), ..CardDef::BLANK };
+
+    /// CR 601.3b, 611.2c: "the next spell of the chosen type you cast this turn can be cast as though it had flash" is of a spell
+    /// with that type, creature or not, that the effect's controller casts; the first one they cast uses up every such effect, and
+    /// neither a spell of another type nor an opponent's does.
+    #[test]
+    fn the_next_spell_of_a_type_uses_up_each_permission_to_cast_it_as_though_it_had_flash() {
+        let mut game = game_with(&[&ELF_SPELL]);
+        let bear = put(&mut game, &BEAR);
+        let elf = put(&mut game, &ELF_SPELL);
+        let mut cx = cx(&mut game);
+        for _ in 0..2 {
+            cx.add_player_effect(YOU, bear, EffectKind::NextSpellAsThoughFlash(Subtype::Elf), Duration::EndOfTurn);
+        }
+        let by = |cx: &Cx, player, spell| flash_permissions(cx, cx, &[], player, spell).len();
+        assert_eq!((by(&cx, YOU, elf), by(&cx, YOU, bear), by(&cx, PlayerId(1), elf)), (2, 0, 0));
+        crate::cast::apply_next_spell_effects(&mut cx, YOU, bear);
+        crate::cast::apply_next_spell_effects(&mut cx, PlayerId(1), elf);
+        assert_eq!(by(&cx, YOU, elf), 2);
+        crate::cast::apply_next_spell_effects(&mut cx, YOU, elf);
+        assert_eq!(by(&cx, YOU, elf), 0);
+    }
 
     /// CR 508.1a, 611.2: "during any turn you attacked with this creature" is asked of the turn's attack declarations: by
     /// the permitted player, with that very object. Another creature's attack, or this one's under another player, opens

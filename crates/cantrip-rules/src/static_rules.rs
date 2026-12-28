@@ -1210,16 +1210,31 @@ pub fn tapped_power(cx: &Cx, creature: ObjectId, power: i32, permanent: ObjectId
     })
 }
 
-/// The card types `player` may cast as though they had flash (CR 307.5, 702.8): from effects that gave them that.
-pub fn flash_types(cx: &Cx, player: PlayerId) -> TypeSet {
-    flash_type_grants(cx, player).fold(TypeSet::NONE, |types, (_, t)| TypeSet(types.0 | t.0))
+/// The spells an effect lets a player cast as though they had flash (CR 307.5, 702.8, `flash_effects`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FlashSpells {
+    /// Those with one of these card types (`EffectKind::CastAsThoughFlash`).
+    OfTypes(TypeSet),
+    /// The next one with this subtype (`EffectKind::NextSpellAsThoughFlash`): the effect is gone once it has been cast.
+    NextOf(Subtype),
 }
 
-/// Each effect that lets `player` cast spells of some card types as though they had flash (CR 307.5, 702.8): its source and
-/// the types.
-pub fn flash_type_grants<'a>(cx: &'a Cx, player: PlayerId) -> impl Iterator<Item = (ObjectId, TypeSet)> + 'a {
-    cx.s().effects.iter().filter_map(move |e| match e.kind {
-        EffectKind::CastAsThoughFlash(t) if e.controller == player => Some((e.source, t)),
+impl FlashSpells {
+    /// Whether a spell with these characteristics is one of them.
+    pub fn has(self, spell: &Chars) -> bool {
+        match self {
+            FlashSpells::OfTypes(types) => spell.types.0 & types.0 != 0,
+            FlashSpells::NextOf(subtype) => spell.has_subtype(subtype),
+        }
+    }
+}
+
+/// Each resolved effect that lets `player` cast some spells as though they had flash (CR 307.5, 702.8): its source and the
+/// spells.
+pub fn flash_effects<'a>(cx: &'a Cx, player: PlayerId) -> impl Iterator<Item = (ObjectId, FlashSpells)> + 'a {
+    cx.s().effects.iter().filter(move |e| e.controller == player).filter_map(|e| match e.kind {
+        EffectKind::CastAsThoughFlash(t) => Some((e.source, FlashSpells::OfTypes(t))),
+        EffectKind::NextSpellAsThoughFlash(t) => Some((e.source, FlashSpells::NextOf(t))),
         _ => None,
     })
 }

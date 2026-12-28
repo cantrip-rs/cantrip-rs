@@ -2509,6 +2509,11 @@ pub enum EffectKind {
     /// "You may cast [spells of these types] as though they had flash" (CR 307.5, 702.8): the effect's controller may
     /// cast them whenever they could cast an instant. Outlives its `affected` object, the source.
     CastAsThoughFlash(TypeSet),
+    /// "The next spell of the chosen type you cast this turn can be cast as though it had flash" (CR 601.3b, 611.2c, 702.8a;
+    /// Progenitor's Icon): the effect's controller may cast a spell with this subtype whenever they could cast an instant, and
+    /// the first such spell they cast uses the permission up, whether or not it needed it. It gives the spell nothing. The type is
+    /// the one chosen as the ability resolved. Outlives its `affected` object, the source.
+    NextSpellAsThoughFlash(Subtype),
     /// "You may activate loyalty abilities of [Jace] planeswalkers you control on any player's turn any time you could cast
     /// an instant" (CR 606.3, 611.2c; Jace's Machinations): the effect's controller may activate the loyalty abilities of the
     /// planeswalkers they control that have this planeswalker type (every planeswalker for `None`) whenever they have
@@ -2842,6 +2847,7 @@ impl EffectKind {
                 | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
+                | EffectKind::NextSpellAsThoughFlash(_)
                 | EffectKind::InstantLoyalty(_)
                 | EffectKind::LoyaltyTwice
                 | EffectKind::MaximumHandSize(_)
