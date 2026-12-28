@@ -1,0 +1,25 @@
+# Zuko with no experience counters firebends 0 (CR 702.189a): the attack adds no mana.
+
+[Bot1 Deck]
+Black Lotus
+Zuko, Firebending Master
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Zuko, Firebending Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zuko, Firebending Master > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Mana =

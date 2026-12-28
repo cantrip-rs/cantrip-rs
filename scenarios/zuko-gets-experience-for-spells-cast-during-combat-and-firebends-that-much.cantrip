@@ -1,0 +1,82 @@
+# Zuko, Firebending Master: "Firebending X, where X is the number of experience counters you have" and "Whenever you cast
+# a spell during combat, you get an experience counter." A Shock during Bot2's combat counts (CR 506.1), one in Bot1's
+# main phase does not, and neither does Bot2's own. A Shock cast in response to the attack trigger raises X to 2 before it
+# resolves (CR 608.2h); the firebent {R}{R} lasts until the combat phase ends (CR 702.189a): one pays for a Shock in the declare blockers step.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Black Lotus
+Zuko, Firebending Master
+Shock
+Shock
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Zuko, Firebending Master.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T2 Bot2.BeginCombat]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Experience = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Zuko, Firebending Master > Bot2)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R} lasting {R}{R}
+Bot1.Pass
+Bot2.Pass
+? Step = Blockers
+? Bot1.Mana = {R}{R} lasting {R}{R}
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R} lasting {R}
+[T3 Bot1.Main2]
+? Bot1.Mana =
+
+[Expect]
+Bot1.Experience = 3
+Bot1.Battlefield.Zuko, Firebending Master.Keywords = FirstStrike
+Bot1.Life = 18
+Bot2.Life = 10
