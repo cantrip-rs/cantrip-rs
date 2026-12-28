@@ -1,0 +1,36 @@
+# Carth the Lion: "Planeswalkers' loyalty abilities" (CR 606.2): on his controller's turn Kaito, Bane of Nightmares is a Ninja creature
+# that's not a planeswalker, so his "+1" costs [+1], four counters to five.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Carth the Lion
+Kaito, Bane of Nightmares
+Swamp
+Swamp
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Carth the Lion.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kaito, Bane of Nightmares.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kaito, Bane of Nightmares.Types = Creature
+? Bot1.Battlefield.Kaito, Bane of Nightmares.Counters.Loyalty = 4
+Bot1.Battlefield.Kaito, Bane of Nightmares.Activate(Ability: You get an emblem)
+? Bot1.Battlefield.Kaito, Bane of Nightmares.Counters.Loyalty = 5
+
+[Expect]
+Turn = 1

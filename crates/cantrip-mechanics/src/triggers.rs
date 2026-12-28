@@ -4225,6 +4225,7 @@ pub mod types {
     pub const ENCHANTMENT: u16 = TypeSet::of(&[CardType::Enchantment]).0;
     pub const INSTANT: u16 = TypeSet::of(&[CardType::Instant]).0;
     pub const LAND: u16 = TypeSet::of(&[CardType::Land]).0;
+    pub const PLANESWALKER: u16 = TypeSet::of(&[CardType::Planeswalker]).0;
 }
 
 /// Which objects of a kind a trigger condition names: "a [kind]", "another [kind]" or "this [permanent] or another [kind]".

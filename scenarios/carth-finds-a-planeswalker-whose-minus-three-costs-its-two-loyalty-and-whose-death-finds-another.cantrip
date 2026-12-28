@@ -1,0 +1,59 @@
+# Carth the Lion: as he enters Bot1 looks at seven cards and takes Mu Yanling, not Ornithopter. Her "-3" costs one [-2] (CR 606.5, his
+# ruling), so her two loyalty counters pay for it on turn 3. She dies with none, which triggers Carth above the ability (CR 603.10a)
+# and finds Jace Beleren; then her Bird is made.
+
+[Bot1 Deck]
+Gleemox x4
+Carth the Lion
+Swamp
+Swamp
+Ornithopter
+Mu Yanling, Sky Dancer
+Plains x5
+Forest
+Jace Beleren
+Mountain x6
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Carth the Lion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Ornithopter | Mu Yanling, Sky Dancer; Plains; Plains; Plains; Plains; Plains)
+Bot1.Arrange(Mu Yanling, Sky Dancer | Ornithopter; Plains; Plains; Plains; Plains; Plains)
+? Bot1.Revealed = Mu Yanling, Sky Dancer
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Mu Yanling, Sky Dancer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mu Yanling, Sky Dancer.Counters.Loyalty = 2
+Bot1.Battlefield.Mu Yanling, Sky Dancer.Activate(Ability: Create a 4/4)
+? Bot1.Graveyard = Mu Yanling, Sky Dancer
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Jace Beleren | Mountain; Mountain; Mountain; Mountain; Mountain; Mountain)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Jace Beleren; Forest; Swamp; Swamp
+Bot1.Battlefield.Elemental Bird Token.Power = 4
