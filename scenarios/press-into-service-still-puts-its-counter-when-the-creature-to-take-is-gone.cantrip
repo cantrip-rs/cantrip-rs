@@ -1,0 +1,44 @@
+# Press into Service targets Bot1's Memnite with support and Bot2's Grizzly Bears with the steal. Bot2 answers with Murder on
+# its own Bears: there is no creature to take, and the Memnite still gets its counter (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Press into Service
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Murder
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Press into Service.Cast(Ability: Without paying)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Hand.Murder.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield = Omniscience; Memnite
+Bot2.Battlefield = Omniscience
+Bot2.Graveyard = Murder; Grizzly Bears

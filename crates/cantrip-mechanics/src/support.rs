@@ -5,6 +5,7 @@
 //! | Oracle text | Written as |
 //! | --- | --- |
 //! | "Support X." of a spell | `support::X_TARGETS` among its targets, and `support::support(g, item)?` where the text says it |
+//! | "Support N." of a spell that has other targets | `CREATURE.between(0, N)` among its targets, and `support::support_targets_of(g, item, spec)` |
 //! | "When this [permanent] enters, support X." | `support::enters_support_x(text)` among its abilities |
 //! | "When this [permanent] enters, support N." | `support::enters_support::<N>(text)` among its abilities (Together Forever) |
 
@@ -22,6 +23,19 @@ const X_OTHER_TARGETS: &[TargetSpec] = &[targets::OTHER_CREATURE.between(0, Targ
 /// spell or ability whose only targets are those supported.
 pub fn support(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::effects::plus_one_counter_on_each_target(g, item)
+}
+
+/// `support` for a spell or ability with other targets too: those supported are the targets of its `spec`th `TargetSpec` alone. A card
+/// finds its other targets before it calls this, since every target is judged once, as the resolution begins (CR 608.2b). Press into
+/// Service prints it.
+pub fn support_targets_of(g: &mut dyn Game, item: &StackItem, spec: usize) {
+    let supported: Vec<(ObjectId, CounterKind, i32)> = g
+        .state()
+        .spec_targets(item, spec)
+        .filter_map(|slot| targets::object(g, item, slot))
+        .map(|creature| (creature, CounterKind::PlusOne, 1))
+        .collect();
+    g.add_counters_together(&supported);
 }
 
 /// X as the permanent was cast (CR 107.3m): the permanent keeps the value, 0 for one that was not cast.
