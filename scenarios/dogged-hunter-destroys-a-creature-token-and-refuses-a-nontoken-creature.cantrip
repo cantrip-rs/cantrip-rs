@@ -1,0 +1,59 @@
+# Dogged Hunter ("{T}: Destroy target creature token."): Bot1 destroys Bot2's Ornithopter with Bovine Intervention on turn 3, which gives Bot2
+# an Ox token, and Dogged Hunter, cast on turn 1, then destroys that token. Refused: Bot2's Llanowar Elves, a creature that is no token.
+
+[Bot1 Deck]
+Plains
+Mox Jet
+Mox Emerald
+Dogged Hunter
+Bovine Intervention
+Ornithopter
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Dogged Hunter.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Bovine Intervention.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Dogged Hunter.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Dogged Hunter.Activate(Bot2.Battlefield.Ox Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot1.Graveyard = Bovine Intervention
+Bot1.Battlefield = Plains; Mox Jet; Mox Emerald; Ornithopter; Dogged Hunter
