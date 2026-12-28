@@ -2278,7 +2278,8 @@ pub enum Label {
     /// flips are `called` (CR 705.2), and otherwise heads.
     CoinFlip { called: bool, coin: usize, set: Vec<Option<bool>> },
     /// What the result of a die just rolled is to be (CR 706.2a): `result` as it is, with no `cost`, or changed to `result`
-    /// by an ability that has the roller pay `cost` for it, in its own words ("Pay 1 life").
+    /// by an ability that has the roller pay `cost` for it, in its own words ("Pay 1 life"). Also one of the results of several
+    /// dice, with no `cost`, where a card has the roller "choose one result" (Valiant Endeavor).
     DieResult { result: i32, cost: Option<&'static str> },
     /// A card label in the captured words of the text offering it (CR 612).
     /// The card and printed index remain the option's identity.
