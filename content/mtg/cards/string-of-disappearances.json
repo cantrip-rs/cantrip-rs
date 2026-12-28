@@ -1,0 +1,6 @@
+{
+  "name": "String of Disappearances",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature to its owner's hand. Then that creature's controller may pay {U}{U}. If the player does, they may copy this spell and may choose a new target for that copy."
+}
