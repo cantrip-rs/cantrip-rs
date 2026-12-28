@@ -1,0 +1,89 @@
+# Burning Vengeance {2}{R}: "Whenever you cast a spell from your graveyard, this enchantment deals 2 damage to any
+# target" (CR 601.2a, 603.2). Think Twice from hand does nothing; its flashback casts trigger, the first aimed at Bot1's
+# own Ornithopter and the second at Bot2. Bot2's flashback cast gives Bot1's enchantment nothing.
+
+[Bot1 Deck]
+Burning Vengeance
+Black Lotus x3
+Think Twice x2
+Ornithopter
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Think Twice
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burning Vengeance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Think Twice.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Target(Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Think Twice.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Think Twice.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Count = 2
