@@ -50,6 +50,19 @@ pub fn discard_chosen_from_revealed_hand(
     discard_chosen_from_revealed_hand_of_kind(g, item, player, purpose, "", eligible)
 }
 
+/// "Draw a card, then exile a card from your hand face down" (CR 406.3, 607.2a): the card, which the ability's controller
+/// chooses, is exiled with this permanent, whose controller may look at it. An empty hand exiles nothing. Bane Alley Broker
+/// and Jacob Hauken, Inspector print it.
+pub fn draw_then_exile_a_card_face_down_with_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    crate::effects::draw(g, item, 1)?;
+    let hand = g.state().zone(Zone::hand(you)).to_vec();
+    let chosen = choose::select(g, you, item.object, Purpose::Exile, hand, crate::select::cards(crate::select::as_many_as_can(1)))?;
+    let exiled = g.exile_face_down(&chosen, Some(g.linked(item)));
+    g.controller_may_look(&exiled);
+    Ok(())
+}
+
 /// `discard_chosen_from_revealed_hand` for a card that says what may be taken ("nonland"): Thoughtseize, Grief and Humiliate.
 pub fn discard_chosen_from_revealed_hand_of_kind(
     g: &mut dyn Game,
