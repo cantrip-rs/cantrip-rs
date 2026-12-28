@@ -1,0 +1,6 @@
+{
+  "name": "Galvanic Relay",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Exile the top card of your library. During your next turn, you may play that card.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)"
+}
