@@ -1,0 +1,53 @@
+# Nissa's Revelation {5}{G}{G} (seven mana: five Moxen, two Forests) scries 5 (CR 701.22a): Glasspool Mimic is on top of Bot1's
+# library and Bot1 keeps it there. The top card is a creature card with power 0 and toughness 0, so Bot1 draws no cards
+# and gains no life: Bot1 stays at 20.
+
+[Bot1 Deck]
+Nissa's Revelation
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forest
+Forest
+Glasspool Mimic
+Island x4
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Nissa's Revelation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Glasspool Mimic | Island; Island; Island; Island)
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Life = 20
+? Stack.Count = 0
