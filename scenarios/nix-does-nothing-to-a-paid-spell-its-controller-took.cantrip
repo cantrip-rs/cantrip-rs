@@ -1,0 +1,41 @@
+# Nix asks whether mana was spent to cast the spell, not whether its controller spent any: Bot1 takes the Lightning Bolt Bot2 paid {R} for
+# with Commandeer, paying no mana itself, and its own Nix does not counter it. The Bolt still hits Bot1.
+
+[Bot1 Deck]
+Island
+Commandeer
+Opt
+Brainstorm
+Nix
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Hand.Commandeer.Cast(Stack.Lightning Bolt; Ability: Exile two blue)
+Bot1.Choose(Opt; Brainstorm)
+Bot1.Pass
+Bot2.Pass
+? Stack.Lightning Bolt.Controller = Bot1
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Nix.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack = Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Graveyard = Nix; Commandeer
+Bot2.Graveyard = Lightning Bolt

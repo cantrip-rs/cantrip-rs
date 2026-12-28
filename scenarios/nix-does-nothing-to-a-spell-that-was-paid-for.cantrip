@@ -1,0 +1,54 @@
+# Nix does nothing to Lightning Bolt: Bot2 paid {R} with a Mountain, so Nix's condition is false and the Bolt resolves and hits Bot1.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Nix
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Nix.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Nix
+Bot1.Life = 17
