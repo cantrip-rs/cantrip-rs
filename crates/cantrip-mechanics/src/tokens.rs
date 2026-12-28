@@ -1,7 +1,8 @@
 //! The tokens the rules define by name (CR 111.10), as the C# `PredefinedTokens` names them.
 
 use cantrip_api::*;
-use crate::statics::itself;
+use crate::attach::{attached_object, equip};
+use crate::statics::{itself, plus_pt};
 
 /// A 1/1 colorless Thopter artifact creature token with flying (CR 111).
 /// Pia, Determined Rebuilder and Retrofitter Foundry create this exact token.
@@ -1462,6 +1463,30 @@ pub fn create_an_ally(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
     Ok(())
 }
 
+/// The colorless Equipment artifact token named Sturdy Shield, "Equipped creature gets +1/+2" and equip {2}: the token's name is
+/// "Sturdy Shield" (CR 111.4), it has no mana cost or color, and its subtype is Equipment (CR 301.5). Origin of Captain America
+/// creates it unattached and U.S.Agent, John Walker attaches it to himself; each card file lists `STURDY_SHIELD` in its `EXTRA`.
+pub static STURDY_SHIELD: CardDef = CardDef {
+    name: "Sturdy Shield",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Artifact]),
+    subtypes: SubtypeSet::of(&[Subtype::Equipment]),
+    abilities: &[equip(mana("{2}"), "Equip {2}")],
+    statics: &[static_ability(Layer::PtModify, attached_object, plus_pt::<1, 2>, "Equipped creature gets +1/+2.")],
+    text: "Equipped creature gets +1/+2.\nEquip {2}",
+    ..CardDef::BLANK
+};
+
+/// The 2/1 white Cat Warrior creature token (CR 111.4), made by Ajani, Nacatl Pariah and Ajani Fells the Godsire; each card file
+/// lists `CAT_WARRIOR` in its `EXTRA`. Jedit Ojanen's green 2/2 Cat Warrior is another token and stays on its card.
+pub static CAT_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(1),
+    ..token!(Cat Warrior)
+};
+
 /// "Create [COUNT] 1/1 red Goblin creature tokens" (CR 701.7, 111.1) as an ability's or spell's whole effect: every token is made
 /// at once under the controller of the resolving object, the card file listing `GOBLIN` in its `EXTRA`. Searslicer Goblin and
 /// Underfoot Underdogs make one; Frontline Rush and Goblin Surprise two; Goblin Warrens three.
@@ -1720,7 +1745,7 @@ pub static WALL_1_3_WHITE_DEFENDER: CardDef = CardDef {
     ..token!(Wall)
 };
 
-/// The 1/1 black Assassin creature token with menace. Rooftop Bypass makes it.
+/// The 1/1 black Assassin creature token with menace. Rooftop Bypass and Origin of the Hidden Ones make it.
 pub static ASSASSIN_1_1_BLACK_MENACE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),
     types: TypeSet::of(&[CardType::Creature]),
@@ -2424,6 +2449,18 @@ pub static HUMAN_SOLDIER: CardDef = CardDef {
     power: Some(1),
     toughness: Some(1),
     ..token!(Human Soldier)
+};
+
+/// The 2/2 red Human Knight creature token with trample and haste (CR 111.4). Forth Eorlingas! makes X of them, Oath of Eorl and
+/// Riders of Rohan two.
+pub static HUMAN_KNIGHT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Trample, Keyword::Haste]),
+    text: "Trample, haste",
+    ..token!(Human Knight)
 };
 
 /// The 2/1 red Dwarf Berserker creature token (CR 111.4, 205.3m). Dwarven Reinforcements creates two; Fearless Liberator's boast creates one.
