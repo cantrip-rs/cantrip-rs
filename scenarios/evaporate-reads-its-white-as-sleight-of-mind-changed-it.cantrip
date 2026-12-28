@@ -1,0 +1,57 @@
+# Evaporate's "white" is a color word of its text (CR 612.2). Bot1 casts it and, holding priority, changes that word to "red" with
+# Sleight of Mind. Bot2's red Monastery Swiftspear (1/2) is dealt 1, its Cloud Sprite (1/1), of the color not changed, dies, and its
+# Benalish Hero (1/1), of the color that was changed, is dealt nothing.
+
+[Bot1 Deck]
+Evaporate
+Sleight of Mind
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Pearl
+Mox Sapphire
+Benalish Hero
+Cloud Sprite
+Monastery Swiftspear
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Benalish Hero.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Cloud Sprite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evaporate.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Evaporate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Monastery Swiftspear.Damage = 1
+Bot2.Battlefield.Benalish Hero.Damage = 0
+Bot2.Graveyard = Cloud Sprite
+Bot1.Graveyard = Evaporate; Sleight of Mind
