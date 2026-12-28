@@ -1,0 +1,45 @@
+# Warchanter of Mogis: the Inspired trigger needs a becomes-untapped event (CR 603.2, 701.26). The Warchanter is cast on turn 1 with Black
+# Lotus, Mox Jet and a Swamp, never attacks, and so is never tapped; on turn 5 nothing goes on the stack and Memnite keeps no intimidate.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Warchanter of Mogis
+Memnite
+Swamp x3
+Swamp x6
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Warchanter of Mogis.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+
+[Expect]
+Turn = 5
+Bot2.Life = 20
+Bot1.Battlefield.Warchanter of Mogis.Keywords = (absent)

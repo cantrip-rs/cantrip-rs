@@ -1,0 +1,8 @@
+{
+  "name": "Warchanter of Mogis",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Minotaur Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, target creature you control gains intimidate until end of turn. (A creature with intimidate can't be blocked except by artifact creatures and/or creatures that share a color with it.)"
+}
