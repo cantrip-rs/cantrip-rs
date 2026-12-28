@@ -1,0 +1,9 @@
+{
+  "name": "Tectonic Split",
+  "manaCost": "{4}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "As an additional cost to cast this spell, sacrifice half the lands you control, rounded up.\nHexproof\nLands you control have \"{T}: Add three mana of any one color.\"",
+  "keywords": [
+    "Hexproof"
+  ]
+}

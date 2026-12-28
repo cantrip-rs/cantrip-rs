@@ -2822,7 +2822,8 @@ pub type ModeCondition = fn(&dyn Query, &Asker) -> bool;
 /// cast, so whether you controlled a Dragon won't matter".
 pub type CastFact = fn(&dyn Query, &Asker) -> u32;
 
-/// An additional cost worked out from a spell's announced targets (`CardDef::cost_of_targets`, CR 601.2f).
+/// An additional cost worked out from a spell's announced targets, or from the game, as its total cost is determined
+/// (`CardDef::cost_of_targets`, CR 601.2f).
 pub type TargetedCost = fn(&dyn Query, &Asker, &[Target]) -> Cost;
 
 /// The cost a card in a graveyard or a hand may be cast for by a static ability's say-so (CR 113.6, 118.9), or none when it
@@ -4942,7 +4943,9 @@ pub struct CardDef {
     /// An additional cost that depends on the targets announced (CR 601.2b-c, 601.2f): "as an additional cost to cast this
     /// spell, collect evidence X, where X is the total mana value of the permanents this spell targets" (Urgent Necropsy).
     /// Asked of the spell (`Asker::source`) and its caster with the targets in slot order once they are chosen, and added to
-    /// the total cost determined then; a total its caster can't pay takes the cast back (CR 601.2h).
+    /// the total cost determined then; a total its caster can't pay takes the cast back (CR 601.2h). So is a cost that reads the
+    /// game rather than targets, which is asked once and locked in: "sacrifice half the lands you control, rounded up" (Tectonic
+    /// Split) is a number of lands no mana ability activated while paying changes (CR 601.2f-g).
     pub cost_of_targets: Option<TargetedCost>,
     /// Its targets are chosen after the kicker and X are announced, because what may be targeted depends on them
     /// (CR 601.2b-c): Bloodchief's Thirst's kicked target.

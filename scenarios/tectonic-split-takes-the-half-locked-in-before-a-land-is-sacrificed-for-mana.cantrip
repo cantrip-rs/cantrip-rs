@@ -1,0 +1,51 @@
+# Tectonic Split with five lands, one a Crystal Vein sacrificed for {C}{C} while paying: the total cost - three lands - was
+# locked in before the mana abilities (CR 601.2f-h), so three of the four Forests go. It has hexproof, and the Forest left
+# taps for three mana of one color.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Crystal Vein
+Tectonic Split
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest#1.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Crystal Vein.Play
+Bot1.Hand.Tectonic Split.Cast
+Bot1.Battlefield.Crystal Vein.Activate(Ability: Sacrifice)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Choose(Forest#1; Forest#2; Forest#3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T10 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+! Bot2.Hand.Disenchant.Cast(Tectonic Split)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate(Ability: #2; Color: Blue)
+? Bot1.Mana = {U}{U}{U}
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Tectonic Split.Keywords = Hexproof
+Bot1.Graveyard.Count = 4

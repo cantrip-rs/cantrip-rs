@@ -3083,7 +3083,8 @@ with too few the cast is taken back. The advice counts every card that could be 
 value on the stack is X plus 1 whatever was paid (the ruling).
 
 An additional cost the targets define ("collect evidence X, where X is the total mana value of the permanents this spell
-targets", Urgent Necropsy) is `CardDef::cost_of_targets`, asked once the targets are chosen and added to the total then
+targets", Urgent Necropsy), or whose number the board gives as the total is locked in ("sacrifice half the lands you control",
+Tectonic Split), is `CardDef::cost_of_targets`, asked once the targets are chosen and added to the total then
 (CR 601.2c, 601.2f); one its caster can't pay takes the cast back (CR 601.2h). A batch of zone changes moves an object once
 however many times it is named (`move_together`), by the first of its moves (a later one to another zone is dropped): a
 permanent a spell targets in two slots is destroyed once.
