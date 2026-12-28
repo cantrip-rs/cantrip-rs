@@ -1,0 +1,6 @@
+{
+  "name": "Burning Fields",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Burning Fields deals 5 damage to target opponent or planeswalker."
+}
