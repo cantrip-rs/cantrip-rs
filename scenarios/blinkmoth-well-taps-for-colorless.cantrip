@@ -1,0 +1,15 @@
+# Blinkmoth Well taps for {C} as an ordinary land.
+[Bot1 Deck]
+Blinkmoth Well
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Well.Play
+Bot1.Battlefield.Blinkmoth Well.Activate(Ability: {T})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Blinkmoth Well

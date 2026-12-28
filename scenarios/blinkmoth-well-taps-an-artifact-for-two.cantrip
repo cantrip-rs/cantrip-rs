@@ -1,0 +1,31 @@
+# Blinkmoth Well pays {2} from two Forests to tap Mox Pearl, a noncreature artifact.
+[Bot1 Deck]
+Blinkmoth Well
+Mox Pearl
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Blinkmoth Well.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Blinkmoth Well.Activate(Ability: Tap target noncreature artifact.; Bot1.Battlefield.Mox Pearl)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+? Bot1.Battlefield.Blinkmoth Well.Tapped = true
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Blinkmoth Well; Forest; Forest; Mox Pearl
