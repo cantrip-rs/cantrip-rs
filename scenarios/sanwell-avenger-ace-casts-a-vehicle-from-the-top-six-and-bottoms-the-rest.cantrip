@@ -1,0 +1,61 @@
+# Sanwell, Avenger Ace becomes tapped as he attacks: the top six cards are exiled and Bot1 may cast one Vehicle or artifact creature
+# spell from among them, paying its cost. Sol Ring (an artifact, no creature), Grizzly Bears (no artifact) and the instant are
+# refused; Smuggler's Copter is cast for {2}. The other five go to the bottom of the library.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Sanwell, Avenger Ace
+Island
+Forest
+Plains
+Mountain
+Sol Ring
+Memnite
+Smuggler's Copter
+Lightning Bolt
+Grizzly Bears
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sanwell, Avenger Ace.Cast
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+? Bot1.Hand = Island; Forest; Plains; Mountain
+Bot1.Attack(Sanwell, Avenger Ace > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Sol Ring)
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Smuggler's Copter; Memnite)
+Bot1.Choose(Smuggler's Copter)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Tapped = false
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Exile =
+Bot1.Graveyard =
+Bot1.Library.Count = 35
+Bot2.Life = 17
