@@ -1,0 +1,32 @@
+# Lunge deals 2 damage to Bot2's Steel Wall (0/4, survives with 2 damage) and 2 damage to Bot2 (20 -> 18). Black Lotus (red) pays
+# {2}{R}; Bot2 casts Steel Wall on turn 2 with an Island.
+[Bot1 Deck]
+Black Lotus
+Lunge
+Mountain x20
+[Bot2 Deck]
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lunge.Cast
+Bot1.Target(Bot2.Battlefield.Steel Wall)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield.Steel Wall.Damage = 2
