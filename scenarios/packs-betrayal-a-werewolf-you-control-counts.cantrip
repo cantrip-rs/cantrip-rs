@@ -1,0 +1,39 @@
+# Pack's Betrayal: "If you control a Wolf or Werewolf, scry 2." Bot1's Lesser Werewolf is a Werewolf and no Wolf, and the stolen
+# Grizzly Bears is neither: Bot1 scries 2 (CR 701.22a), leaving Lightning Bolt on top with the Island on the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lesser Werewolf
+Pack's Betrayal
+Island x4
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Lesser Werewolf.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Pack's Betrayal.Cast(Bot2.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Island)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+
+[Expect]
+Bot1.Library.Top = Lightning Bolt
+Bot1.Battlefield = Omniscience; Lesser Werewolf; Grizzly Bears
