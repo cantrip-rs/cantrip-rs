@@ -1,0 +1,62 @@
+# "The amount of mana spent" (CR 601.2h): Gut Shot paid with 2 life puts no counter on Smoldering Egg, Dismember paid with one mana and
+# 4 life puts one, though its mana value is 3. Blaze with X = 6 makes it eight, and all eight are removed.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Smoldering Egg
+Gut Shot
+Dismember
+Sol Ring
+Mana Vault
+Mountain
+Blaze
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Smoldering Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Modes(1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smoldering Egg.Counters.Ember = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dismember.Cast(Memnite)
+Bot1.Modes(1; 2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Smoldering Egg.Counters.Ember = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Hand.Blaze.Cast(Bot2; X: 6)
+
+[Expect]
+Bot1.Battlefield.Ashmouth Dragon.Counters.Ember = (absent)
+Bot1.Battlefield.Ashmouth Dragon.Transformed = true
+Bot1.Life = 14
+Bot2.Life = 13

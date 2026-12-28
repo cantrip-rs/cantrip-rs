@@ -1,0 +1,90 @@
+# Shock for one mana and Fire Ambush for two put one and two ember counters on Smoldering Egg. With the seventh they are removed and it
+# transforms before that Shock resolves; Ashmouth Dragon attacks for 4 and deals 2 damage with the next spell.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Black Lotus
+Smoldering Egg
+Shock
+Fire Ambush
+Fire Ambush
+Mountain
+Shock
+Shock
+Shock
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Life]
+Bot2: 40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Smoldering Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smoldering Egg.Counters.Ember = 1
+? Bot1.Battlefield.Smoldering Egg.Keywords = Defender
+Bot1.Hand.Fire Ambush.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smoldering Egg.Counters.Ember = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Fire Ambush.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smoldering Egg.Counters.Ember = 6
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ashmouth Dragon.Counters.Ember = (absent)
+? Bot1.Battlefield.Ashmouth Dragon.Keywords = Flying
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 28
+Bot1.Attack(Ashmouth Dragon)
+[T9 Bot1.Main1]
+? Bot2.Life = 24
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ashmouth Dragon.Power = 4
+? Bot2.Life = 22
+
+[Expect]
+Bot2.Life = 20
+Stack.Count = 0
