@@ -1,0 +1,70 @@
+# Ajani's Aid under an opponent's Ashiok, Dream Render ("Spells and abilities your opponents control can't cause their controller to
+# search their library"): the library can't be searched (CR 101.2), but "you may search your library and/or graveyard" still offers the
+# graveyard (CR 701.23). Bot1 wheels Ajani, Valiant Protector into Bot2's graveyard and casts Ashiok; Bot2 accepts, isn't asked about the
+# library and takes Ajani from the graveyard; nothing is shuffled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Wheel of Fortune
+Island x3
+Mox Jet
+Mox Sapphire
+Black Lotus
+Ashiok, Dream Render
+Island x15
+
+[Bot2 Deck]
+Ajani, Valiant Protector
+Island x6
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Ajani's Aid
+Island
+Island
+Hill Giant
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ashiok, Dream Render.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ajani's Aid.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Choose(Ajani, Valiant Protector)
+
+[Expect]
+Turn = 2
+Bot2.Hand = Ajani, Valiant Protector; Hill Giant; Island; Island
+Bot2.Revealed = Ajani, Valiant Protector
+Bot2.Searches = 0
+Bot2.Shuffles = 0
