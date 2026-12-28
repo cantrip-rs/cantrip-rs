@@ -1,0 +1,55 @@
+# Urgent Exorcism reads the word Spirit from its text (CR 612.1). In response to it Artificial Evolution changes Spirit to
+# Goblin in the spell on the stack, so its target, the Spirit Ageless Guardian, is illegal and lives (CR 608.2b).
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Urgent Exorcism
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Gleemox x6
+Ageless Guardian
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Urgent Exorcism.Cast(Bot2.Battlefield.Ageless Guardian)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Urgent Exorcism)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Goblin)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Ageless Guardian.Power = 1
+Bot1.Graveyard = Urgent Exorcism; Artificial Evolution
