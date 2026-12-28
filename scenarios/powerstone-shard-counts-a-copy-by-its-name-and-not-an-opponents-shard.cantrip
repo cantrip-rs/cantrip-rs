@@ -1,0 +1,66 @@
+# "Add {C} for each artifact you control named Powerstone Shard": Sculpting Steel enters as a copy of the Shard and so has its
+# name (CR 707.2), and Bot1's Shard adds {C}{C}. Bot1's three Moxen have other names, and Bot2's Shard is not Bot1's: neither
+# counts.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Powerstone Shard
+Sculpting Steel
+Forest x15
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Powerstone Shard
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Powerstone Shard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Powerstone Shard.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sculpting Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Powerstone Shard)
+Bot1.Battlefield.Powerstone Shard#1.Activate
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Pearl; Mox Jet; Mox Emerald; Powerstone Shard; Powerstone Shard
