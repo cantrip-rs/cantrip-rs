@@ -1,0 +1,6 @@
+{
+  "name": "Douse in Gloom",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Douse in Gloom deals 2 damage to target creature and you gain 2 life."
+}
