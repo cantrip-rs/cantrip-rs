@@ -1,0 +1,6 @@
+{
+  "name": "You Happen On a Glade",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Journey On — Search your library for up to two basic land cards, reveal them, put them into your hand, then shuffle.\n• Make Camp — Return target permanent card from your graveyard to your hand."
+}
