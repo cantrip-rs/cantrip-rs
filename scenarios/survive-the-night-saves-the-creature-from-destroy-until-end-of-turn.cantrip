@@ -1,0 +1,52 @@
+# Survive the Night: "gains indestructible until end of turn" (CR 702.12b, 611.2a). On turn 2 Bot2's Murder targets Bot1's
+# Memnite and Bot1 answers with Survive the Night: Memnite is 2/1 and is not destroyed, and Bot1 has a Clue. On turn 3 the
+# effect is over, Memnite is 1/1 again, and on turn 4 a second Murder destroys it.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Survive the Night
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Murder
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Survive the Night.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Murder; Black Lotus
+? Bot1.Battlefield.Memnite.Power = 2
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Clue Token#2 = (absent)
