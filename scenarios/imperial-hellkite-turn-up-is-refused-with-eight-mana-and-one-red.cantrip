@@ -1,0 +1,64 @@
+# Imperial Hellkite, morph {6}{R}{R} (CR 702.37a, 702.37e): on turn 1 four Moxen and Sol Ring pay the {3} to cast it face down,
+# and Mox Pearl is cast and kept. On turn 3 the untapped sources are five Moxen, Sol Ring and an Island: 8 mana, enough in
+# number, but only Mox Ruby gives red. {6}{R}{R} needs two red, so the special action is refused and the creature stays face
+# down as a 2/2.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mox Pearl
+Sol Ring
+Imperial Hellkite
+Island
+Amethyst Dragon
+Island x8
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Imperial Hellkite.Cast(Ability: Morph)
+? Stack..FaceDown = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Power = 2
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 8
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 9
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0

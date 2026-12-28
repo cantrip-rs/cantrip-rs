@@ -1,0 +1,30 @@
+# Imperial Hellkite cast face up (through Omniscience) enters face up, which is not being turned face up (CR 708.8): its
+# ability does not trigger, nothing is asked, and the library with a Dragon in it is not shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Imperial Hellkite
+Island x4
+Amethyst Dragon
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Imperial Hellkite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Imperial Hellkite; Omniscience
+Bot1.Battlefield.Imperial Hellkite.Power = 6
+Bot1.Shuffles = 0
+Bot1.Battlefield.Imperial Hellkite.Keywords = Flying; Morph
