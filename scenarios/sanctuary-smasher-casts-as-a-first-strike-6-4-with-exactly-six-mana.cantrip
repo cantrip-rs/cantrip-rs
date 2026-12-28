@@ -1,0 +1,47 @@
+# Sanctuary Smasher costs {4}{R}{R} and is a 6/4 with first strike (the oracle keyword, CR 702.7). Bot1 taps four Moxen and two
+# Mountains, one red from Mox Ruby and one from a Mountain. Five mana is one too few and the cast is refused; the second Mountain is
+# played only after that refusal, then its mana makes the cost exact, the pool is empty after the cost, and the Smasher is on the
+# battlefield with first strike.
+
+[Bot1 Deck]
+Sanctuary Smasher
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mountain x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain#1.Activate
+! Bot1.Hand.Sanctuary Smasher.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Sanctuary Smasher.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Sanctuary Smasher.Power = 6
+Bot1.Battlefield.Sanctuary Smasher.Toughness = 4
+Bot1.Battlefield.Sanctuary Smasher.Keywords = FirstStrike

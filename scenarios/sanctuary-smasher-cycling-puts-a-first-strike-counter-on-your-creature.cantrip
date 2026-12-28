@@ -1,0 +1,50 @@
+# Sanctuary Smasher's cycling costs {2}{R} (CR 702.29a); cycling it puts a first strike counter on target creature you control
+# (CR 603.2, 601.2c). Bot1 casts both its Ornithopters on turn 1, so the trigger has two creatures of Bot1's to choose from. Bot1
+# pays with Mox Ruby (red), Mox Pearl and Mox Jet and discards the Smasher. The refusals: Bot2's Ornithopter (not yours) and Bot1's
+# Mox Pearl (not a creature). Bot1 chooses its second Ornithopter; the first stays bare. Ornithopter is 0/2 and stays 0/2.
+
+[Bot1 Deck]
+Ornithopter x2
+Sanctuary Smasher
+Mox Ruby
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sanctuary Smasher.Activate(Ability: Cycling)
+? Bot1.Mana =
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Mox Pearl)
+Bot1.Target(Bot1.Battlefield.Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Sanctuary Smasher
+Bot1.Battlefield.Ornithopter#2.Counters.FirstStrike = 1
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot1.Battlefield.Ornithopter#2.Toughness = 2
+Bot1.Battlefield.Ornithopter#1.Counters.FirstStrike = (absent)
+Bot2.Battlefield.Ornithopter.Counters.FirstStrike = (absent)
+Bot1.Battlefield.Mox Pearl.Counters.FirstStrike = (absent)

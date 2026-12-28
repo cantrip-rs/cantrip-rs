@@ -1,0 +1,11 @@
+{
+  "name": "Sanctuary Smasher",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Rhino Beast",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "First strike\nCycling {2}{R} ({2}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, put a first strike counter on target creature you control.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
