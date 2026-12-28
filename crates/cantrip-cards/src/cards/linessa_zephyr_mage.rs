@@ -4,12 +4,6 @@ use cantrip_oracle as oracle;
 
 const NAME: &str = "Linessa, Zephyr Mage";
 
-/// "Target creature with mana value X" (CR 107.3a, 202.3, 115.1): X is announced before the target is chosen (CR 601.2b-c)
-/// and judged again as the ability resolves (CR 608.2b). Before X is announced, every creature is allowed.
-fn creature_with_mana_value_x(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    targets::creature_filter(q, asker, t) && matches!(t, Target::Object(id) if targets::mana_value_is_x(q, id))
-}
-
 /// "Discard another card named Linessa, Zephyr Mage" (CR 701.9a): a card of the activator's hand with that name (CR 201.2a).
 /// This permanent is on the battlefield, so any card of the hand is another.
 fn card_named_linessa(q: &dyn Query, _: &Asker, card: ObjectId) -> bool {
@@ -43,7 +37,7 @@ pub static CARD: CardDef = CardDef {
             effects::return_each_target_to_hand,
             "{X}{U}{U}, {T}: Return target creature with mana value X to its owner's hand.",
         )
-        .targets(&[target(creature_with_mana_value_x)])
+        .targets(&[targets::CREATURE_WITH_MANA_VALUE_X])
         .targets_after_x(),
         ability(
             discard(1, card_named_linessa),
