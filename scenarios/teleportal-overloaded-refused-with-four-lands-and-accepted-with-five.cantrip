@@ -69,12 +69,12 @@ Bot1.Hand.Teleportal.Cast(Ability: Overload)
 Bot1.Pass
 Bot2.Pass
 ? Bot1.Battlefield.Raging Goblin.Power = 2
-? Bot1.Battlefield.Raging Goblin.CantBeBlocked = true
+? Bot1.Battlefield.Raging Goblin.LastingRules = Each creature you control can't be blocked this turn.
 
 [Expect]
 Turn = 9
 Stack.Count = 0
 Bot1.Battlefield.Raging Goblin.Power = 2
-Bot1.Battlefield.Raging Goblin.CantBeBlocked = true
+Bot1.Battlefield.Raging Goblin.LastingRules = Each creature you control can't be blocked this turn.
 Bot2.Battlefield.Llanowar Elves.Power = 1
 Bot1.Graveyard = Teleportal
