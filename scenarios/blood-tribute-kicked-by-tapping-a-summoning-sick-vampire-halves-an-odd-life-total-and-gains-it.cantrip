@@ -1,0 +1,51 @@
+# Bot2 is at 17 after a Lightning Bolt. Bot1 casts Blood Tribute, kicked by tapping the Vampire Interloper cast this turn
+# (no {T} symbol, CR 302.6): Bot2 loses half rounded up, 9, and Bot1 gains the 9 lost.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Lightning Bolt
+Vampire Interloper
+Blood Tribute
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Vampire Interloper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Blood Tribute.Cast(Bot2)
+Bot1.Modes(Kicker—Tap an untapped Vampire you control)
+Bot1.Pass
+? Bot1.Battlefield.Vampire Interloper.Tapped = true
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Bot1.Life = 29
