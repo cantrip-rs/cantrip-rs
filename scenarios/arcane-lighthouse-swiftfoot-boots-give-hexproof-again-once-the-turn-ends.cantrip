@@ -1,0 +1,45 @@
+# Arcane Lighthouse's ruling on static abilities (CR 113.11, 611.3a): Swiftfoot Boots give Memnite haste but no hexproof while the effect
+# lasts, and hexproof again once the turn has ended.
+
+[Bot1 Deck]
+Arcane Lighthouse
+Gleemox
+Island x40
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Swiftfoot Boots
+Island x40
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Swiftfoot Boots.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Swiftfoot Boots.Activate(Memnite)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Keywords = Haste; Hexproof
+Bot1.Hand.Arcane Lighthouse.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcane Lighthouse.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Memnite.Keywords = Haste; Hexproof

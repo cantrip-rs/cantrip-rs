@@ -1,0 +1,85 @@
+# Arcane Lighthouse and Lazav, Dimir Mastermind (CR 113.11, 707.9a): on turn 3 Lazav can't have hexproof as his ability makes him a copy of
+# Memnite, "except [...] he has hexproof and this ability": that part of the effect doesn't apply, so he has no hexproof on turn 4 either,
+# while the rest does - his name, legendary and the ability, which on turn 5 makes him a copy of Gladecover Scout, again with the
+# Lighthouse's effect on him. The Scout's own hexproof is copied (CR 707.2) and he has it once that effect has ended, on turn 6.
+
+[Bot1 Deck]
+Arcane Lighthouse
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Gladecover Scout
+Shock
+Shock
+Island x40
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Lazav, Dimir Mastermind
+Island x40
+
+[Actions]
+Bot1.Hand.Arcane Lighthouse.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Gladecover Scout.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot2.Hand.Lazav, Dimir Mastermind.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Lazav, Dimir Mastermind.Keywords = Hexproof
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Arcane Lighthouse.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Battlefield.Lazav, Dimir Mastermind.Types = Artifact; Creature
+? Bot2.Battlefield.Lazav, Dimir Mastermind.Supertypes = Legendary
+? Bot2.Battlefield.Lazav, Dimir Mastermind.Keywords = (absent)
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Lazav, Dimir Mastermind.Types = Artifact; Creature
+? Bot2.Battlefield.Lazav, Dimir Mastermind.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Arcane Lighthouse.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Gladecover Scout)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Turn = 5
+? Bot2.Battlefield.Lazav, Dimir Mastermind.Subtypes = Elf; Scout
+? Bot2.Battlefield.Lazav, Dimir Mastermind.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot2.Battlefield.Lazav, Dimir Mastermind.Keywords = Hexproof

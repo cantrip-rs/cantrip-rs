@@ -1,0 +1,54 @@
+# Arcane Lighthouse's rulings (CR 113.11, 611.2c): once its ability has resolved, an effect of a resolving spell that would give an
+# affected creature hexproof isn't created, and the rest of the spell applies: Heroic Intervention gives Memnite indestructible
+# alone. Ambush Viper, cast after the resolution, isn't affected and gains both, as does Gleemox, no creature.
+
+[Bot1 Deck]
+Arcane Lighthouse
+Gleemox
+Island x40
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Ambush Viper
+Heroic Intervention
+Island x40
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Arcane Lighthouse.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcane Lighthouse.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Hand.Heroic Intervention.Cast
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+? Bot2.Battlefield.Memnite.Keywords = Indestructible
+? Bot2.Battlefield.Ambush Viper.Keywords = Deathtouch; Flash; Hexproof; Indestructible
+? Bot2.Battlefield.Gleemox#1.Keywords = Hexproof; Indestructible
+
+[Expect]
+Bot2.Graveyard = Heroic Intervention

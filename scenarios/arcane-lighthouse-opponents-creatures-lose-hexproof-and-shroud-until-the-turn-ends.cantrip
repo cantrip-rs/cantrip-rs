@@ -1,0 +1,63 @@
+# Arcane Lighthouse (CR 113.10, 702.11, 702.18): on turn 3 Bot2's Gladecover Scout (hexproof) and Elvish Lookout (shroud) can't be
+# targeted by Shock; once "{1}, {T}" has resolved they have neither, and Shock kills the Lookout. Bot1's own Scout keeps
+# hexproof, and on turn 4 Bot2's has it again. On turn 1 the land taps for {C}.
+
+[Bot1 Deck]
+Arcane Lighthouse
+Gleemox
+Gleemox
+Gleemox
+Gladecover Scout
+Shock
+Forest
+Island x40
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gladecover Scout
+Elvish Lookout
+Forest
+Forest
+Forest
+Island x40
+
+[Actions]
+Bot1.Hand.Arcane Lighthouse.Play
+Bot1.Battlefield.Arcane Lighthouse.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Gladecover Scout.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Elvish Lookout.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+! Bot1.Hand.Shock.Cast(Bot2.Battlefield.Gladecover Scout)
+! Bot1.Hand.Shock.Cast(Bot2.Battlefield.Elvish Lookout)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Arcane Lighthouse.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Gladecover Scout.Keywords = (absent)
+? Bot2.Battlefield.Elvish Lookout.Keywords = (absent)
+? Bot1.Battlefield.Gladecover Scout.Keywords = Hexproof
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Elvish Lookout)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Elvish Lookout
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Gladecover Scout.Keywords = Hexproof
