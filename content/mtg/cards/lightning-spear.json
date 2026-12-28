@@ -1,0 +1,6 @@
+{
+  "name": "Lightning Spear",
+  "manaCost": "{1}{R}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+0 and has trample.\n{2}{R}, Sacrifice this Equipment: It deals 3 damage to any target.\nEquip {1}"
+}
