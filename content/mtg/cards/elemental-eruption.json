@@ -1,0 +1,6 @@
+{
+  "name": "Elemental Eruption",
+  "manaCost": "{4}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Create a 4/4 red Dragon Elemental creature token with flying and prowess.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)"
+}
