@@ -1,0 +1,46 @@
+# Femeref Archers needs an attacking creature with flying (CR 115.1). On turn 4 Bot2 has two flyers and attacks with Dancing Scimitar
+# only: Ornithopter, which stayed home, is refused, and the Scimitar is a legal target for the same cost.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Femeref Archers
+Forest x20
+[Bot2 Deck]
+Gleemox x4
+Dancing Scimitar
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Femeref Archers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Dancing Scimitar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dancing Scimitar > Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Femeref Archers.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Femeref Archers.Activate(Bot2.Battlefield.Dancing Scimitar)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Battlefield.Dancing Scimitar.Damage = 4
+Turn = 4
