@@ -1,0 +1,6 @@
+{
+  "name": "Emmessi Tome",
+  "manaCost": "{4}",
+  "type": "Artifact — Book",
+  "oracleText": "{5}, {T}: Draw two cards, then discard a card."
+}
