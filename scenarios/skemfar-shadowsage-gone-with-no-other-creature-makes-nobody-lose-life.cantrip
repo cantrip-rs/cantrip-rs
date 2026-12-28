@@ -1,0 +1,43 @@
+# Skemfar Shadowsage (its ruling): Unsummoned with its ability on the stack, it leaves Bot1 no creature, so X is 0; Bot2's own
+# Memnite is not counted.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Skemfar Shadowsage
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Unsummon
+Memnite
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skemfar Shadowsage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Skemfar Shadowsage)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield = Mox Jet
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

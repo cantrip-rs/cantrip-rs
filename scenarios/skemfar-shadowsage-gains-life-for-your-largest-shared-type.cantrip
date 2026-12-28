@@ -1,0 +1,48 @@
+# Skemfar Shadowsage, "you gain X life": two Humans are the largest group (the Shadowsage is an Elf Cleric alone, a Memnite a
+# Construct, and the opponent's Elves count for nothing), so X is 2.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Elite Vanguard
+Eager Cadet
+Memnite
+Skemfar Shadowsage
+Island x8
+
+[Bot2 Deck]
+Black Lotus
+Willow Elf
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Eager Cadet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Willow Elf.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skemfar Shadowsage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20

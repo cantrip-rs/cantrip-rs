@@ -1,0 +1,56 @@
+# Skemfar Shadowsage, "each opponent loses X life" (CR 205.3m, 702.73a, its ruling): three Elves count - the Shadowsage, a
+# Willow Elf and a Changeling Outcast - and no type is chosen; each of two opponents loses 3, the opponent's Elf not counted.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Willow Elf
+Changeling Outcast
+Skemfar Shadowsage
+Island x8
+
+[Bot2 Deck]
+Black Lotus
+Willow Elf
+Island x12
+
+[Bot3 Deck]
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Changeling Outcast.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Willow Elf.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skemfar Shadowsage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Life = 20
