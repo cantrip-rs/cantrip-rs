@@ -1,0 +1,8 @@
+{
+  "name": "Rakish Heir",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a Vampire you control deals combat damage to a player, put a +1/+1 counter on it."
+}
