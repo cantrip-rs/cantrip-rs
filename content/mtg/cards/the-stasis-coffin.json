@@ -1,0 +1,6 @@
+{
+  "name": "The Stasis Coffin",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact",
+  "oracleText": "{2}, {T}, Exile The Stasis Coffin: You gain protection from everything until your next turn."
+}
