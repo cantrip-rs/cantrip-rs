@@ -1,0 +1,76 @@
+# Witches' Eye equipped to Memnite on turn 1 gives Memnite "{1}, {T}: Scry 1." (granted at layer 6, CR 613.1f). T3:
+# Memnite pays {1} with Jet and scries (Bot1 keeps the Lightning Bolt on top). Then Equip {1} (Ruby) moves the Eye to
+# the Ornithopter. Mox Pearl's mana is lost with the phase (CR 500.5), so the Ornithopter's own {1}, {T} is refused with
+# nothing to pay it. T5: Memnite, now without the ability, is refused with mana available; the Ornithopter scries and
+# the Eye's own scry keeps the top card, the Island, on top.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Memnite
+Ornithopter
+Witches' Eye
+Island
+Island
+Lightning Bolt
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Witches' Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Witches' Eye.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Witches' Eye.AttachedTo = Memnite
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | )
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Witches' Eye.Activate(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Witches' Eye.AttachedTo = Ornithopter
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main2]
+? Bot1.Mana =
+! Bot1.Battlefield.Ornithopter.Activate(Mana: short)
+? Bot1.Battlefield.Ornithopter.Tapped = false
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Memnite.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ornithopter.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+
+[Expect]
+Bot1.Battlefield.Witches' Eye.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Life = 20
