@@ -1,0 +1,39 @@
+# Olivia's Dragoon: "Discard a card: This creature gains flying until end of turn." On turn 3 it gains flying and attacks;
+# Bot2's Memnite may not block it (CR 702.9b), so Bot2 goes to 18. On turn 4 the Dragoon has no flying.
+
+[Bot1 Deck]
+Olivia's Dragoon
+Mox Jet
+Mox Ruby
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Olivia's Dragoon.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Olivia's Dragoon.Keywords = (absent)
+Bot1.Battlefield.Olivia's Dragoon.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Olivia's Dragoon > Bot2)
+! Bot2.Block(Memnite > Olivia's Dragoon)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Olivia's Dragoon.Keywords = (absent)
+Bot1.Graveyard = Plains
