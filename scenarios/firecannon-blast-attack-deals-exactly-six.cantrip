@@ -1,0 +1,31 @@
+# Fanatical Firebrand attacks on turn 1, so Firecannon Blast deals 6: Wall of Ice (0/7) lives with 6 damage marked on it.
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Black Lotus
+Wall of Ice
+Black Lotus
+Firecannon Blast
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Attack(Fanatical Firebrand > Bot2)
+[T1 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wall of Ice.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firecannon Blast.Cast(Bot1.Battlefield.Wall of Ice)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Wall of Ice.Damage = 6

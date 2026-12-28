@@ -1,0 +1,24 @@
+# Bot1 has not attacked, so Firecannon Blast deals 3, which is lethal to Phyrexian Walker (0/3).
+
+[Bot1 Deck]
+Black Lotus
+Phyrexian Walker
+Firecannon Blast
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firecannon Blast.Cast(Bot1.Battlefield.Phyrexian Walker)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Phyrexian Walker = (absent)

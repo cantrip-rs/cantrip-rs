@@ -1,0 +1,26 @@
+# Bot1 has not attacked, so Firecannon Blast deals 3: Steel Wall (0/4) lives with 3 damage marked on it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Steel Wall
+Firecannon Blast
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Firecannon Blast.Cast(Bot1.Battlefield.Steel Wall)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Steel Wall.Damage = 3
