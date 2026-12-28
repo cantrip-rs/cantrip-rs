@@ -1,0 +1,91 @@
+# Necromantic Selection (CR 701.8a, 614.12, 205.1b): all creatures are destroyed at once; the indestructible Darksteel Myr stays
+# and Bot1's Soldier token is no creature card. Bot1 chooses among the creature cards that died and takes Bot2's Hill Giant, which
+# enters under Bot1's control as a black Zombie besides its red Giant. The spell exiles itself.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Mox Jet
+Black Lotus
+Necromantic Selection
+March of the Multitudes
+Mox Jet
+Mox Jet
+Mox Jet
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Hill Giant
+Darksteel Myr
+Mountain
+Mountain x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.March of the Multitudes.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Hand.Necromantic Selection.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Soldier Token)
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Hill Giant.Colors = Black; Red
+Bot1.Battlefield.Hill Giant.Subtypes = Giant; Zombie
+Bot1.Battlefield.Soldier Token = (absent)
+Bot2.Battlefield = Darksteel Myr; Mountain
+Bot2.Graveyard.Grizzly Bears.Colors = Green
+Exile = Necromantic Selection

@@ -1,0 +1,62 @@
+# "A creature card put into a graveyard this way" (CR 701.8a, 903.9a): Bot2's commander, Grizzly Bears, is in its graveyard while the
+# spell resolves, so Bot1 may take it. Mishra's Factory, a creature as it was destroyed, is no creature card there and may not be taken.
+
+[Format]
+Commander
+[Bot1 Commander]
+Kytheon, Hero of Akros
+[Bot2 Commander]
+Grizzly Bears
+[Bot1 Deck]
+Mishra's Factory
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Necromantic Selection
+Mountain x33
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x37
+
+[Actions]
+Bot1.Hand.Mishra's Factory.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Command.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mishra's Factory.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Necromantic Selection.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Mishra's Factory)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Zombie
+Bot1.Battlefield.Mishra's Factory = (absent)
+Bot1.Graveyard.Mishra's Factory.Colors =
+Bot2.Battlefield =
+Exile = Necromantic Selection
