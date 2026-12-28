@@ -1,0 +1,35 @@
+# Oreskos Explorer with four players: Bot2 and Bot3 each control a land and Bot1 and Bot4 none, so X, "the number of players who
+# control more lands than you", is 2: three Plains cards are refused and two are found.
+
+[Bot1 Deck]
+Black Lotus
+Oreskos Explorer
+Island x6
+Plains x5
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Bot4 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oreskos Explorer.Cast
+! Bot1.Search(Plains#1; Plains#2; Plains#3)
+Bot1.Search(Plains#1; Plains#2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Revealed = Plains; Plains
+Bot1.Searches = 1
+Bot1.Shuffles = 1
