@@ -1546,7 +1546,8 @@ pub fn plus_one_counter_on_this_and_draw_a_card(g: &mut dyn Game, item: &StackIt
 /// "Put a +1/+1 counter on [this creature], then scry N" and "... and scry N" (CR 122.1, 701.22, 608.2c). The counter goes on only while
 /// the source is still the permanent that triggered (CR 400.7), the scry is done whatever became of it. Tenth District Legionnaire,
 /// Trelasarra, Moon Dancer, Neva, Stalked by Nightmares, Syr Ginger, the Meal Ender, Colleen Wing, Street Samurai, Falcon, Joaquin
-/// Torres, Battlewise Hoplite, Warden of the Inner Sky and Poised Practitioner (one each) print it.
+/// Torres, Battlewise Hoplite, Warden of the Inner Sky, Poised Practitioner, Littjara Kinseekers and Hawkeye, Bowslinger (one each)
+/// print it.
 pub fn plus_one_counter_on_this_and_scry<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     plus_one_counter_on_this(g, item)?;
     g.end_sentence();
@@ -2011,8 +2012,8 @@ pub fn gain_life_then_draw<const LIFE: i32, const CARDS: u32>(g: &mut dyn Game, 
 }
 
 /// "You gain LIFE life and scry N" (CR 119.3, 701.22, 608.2c): the controller gains the life, then scries. Kutzil's Flanker and Senu,
-/// Keen-Eyed Protector (two and two), Holy Cow (two and one) and Compassionate Healer, Fleshtaker, Samite Herbalist and Wakandan Tusker
-/// (one and one) print it.
+/// Keen-Eyed Protector and Oji, the Exquisite Blade (two and two), Holy Cow (two and one) and Compassionate Healer, Fleshtaker, Samite
+/// Herbalist, Wakandan Tusker and Krydle of Baldur's Gate (one and one) print it.
 pub fn gain_life_and_scry<const LIFE: i32, const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     gain_life(g, item, LIFE)?;
     scry(g, item, N)
@@ -3596,12 +3597,31 @@ pub fn scry_then_reveal_top<const N: usize>(g: &mut dyn Game, item: &StackItem) 
     Ok(Some(top))
 }
 
+/// "Scry N, then reveal the top card of your library. [This] deals damage equal to that card's mana value to that [target]" (CR 701.22,
+/// 701.20a, 202.3, 608.2c): the card the scry left on top is revealed and stays there, and its mana value as it is in the library is the
+/// damage dealt to the first target. An empty library reveals nothing, so no damage is dealt. Riddle of Lightning and Judge Unworthy
+/// (three each) print it.
+pub fn scry_then_damage_first_target_by_top_mana_value<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(top) = scry_then_reveal_top::<N>(g, item)? else { return Ok(()) };
+    let mana_value = g.mana_value(top);
+    g.end_sentence();
+    crate::damage_target(g, item, 0, mana_value);
+    Ok(())
+}
+
 /// "Scry N, then draw a card" (CR 701.22, 121.1): the scry is done in full, then the card is drawn. Opt, Preordain, Omen of the Sea,
 /// The Legend of Kuruk's chapters and the Shard token print it.
 pub fn scry_then_draw<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     scry(g, item, N)?;
     g.end_sentence();
     draw(g, item, 1)
+}
+
+/// "Tap target creature. Scry N. Draw a card." (CR 701.26a, 701.22, 121.1): the targets still legal are tapped, then `scry_then_draw`.
+/// A spell with "up to one target" and none chosen still scries and draws. Plunge into Winter and Hithlain Knots print it.
+pub fn tap_targets_then_scry_and_draw<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    tap_targets(g, item)?;
+    scry_then_draw::<N>(g, item)
 }
 
 /// "Scry N, then draw two cards" (CR 701.22, 121.1): `scry_then_draw` with two cards drawn. Foresee (four), Arwen's Gift and Behold the
@@ -3938,7 +3958,8 @@ pub fn damage_first_target<const N: u32>(g: &mut dyn Game, item: &StackItem) -> 
 
 /// "[Source] deals D damage to target [thing]. Scry N" (CR 120.3, 701.22, 608.2c): the damage, then the scry, which follows whatever
 /// became of the damage (prevented, or none of it lethal). A spell or ability whose only target is illegal on resolution does neither
-/// (CR 608.2b). Bolt of Keranos and Fateful End (three, scry one) and Iron Fist Pulverizer (two, scry one) print it.
+/// (CR 608.2b). Bolt of Keranos, Fateful End, Jaya's Greeting and Lightning Javelin (three, scry one), Jaya's Firenado (five, scry one),
+/// Magma Jet (two, scry two), Iron Fist Pulverizer and Piercing Light (two, scry one) print it.
 pub fn damage_first_target_then_scry<const D: u32, const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     damage_first_target::<D>(g, item)?;
     scry(g, item, N)
