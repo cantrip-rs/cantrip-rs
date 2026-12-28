@@ -1,0 +1,8 @@
+{
+  "name": "Reflective Golem",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Golem",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant or sorcery spell that targets only this creature, you may pay {2}. If you do, copy that spell. You may choose new targets for the copy."
+}
