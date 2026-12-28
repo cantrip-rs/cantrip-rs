@@ -1,0 +1,36 @@
+# Keeper of Kookus: "protection from red" names a color word of its text (CR 612.2). Sleight of Mind changes it to blue, so the ability, still paid
+# with {R}, gives protection from blue.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Keeper of Kookus
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Keeper of Kookus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Keeper of Kookus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Keeper of Kookus.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Keeper of Kookus.ProtectionFrom = Blue

@@ -1,0 +1,51 @@
+# Bot2's black Disfigure is cast at Keeper of Kookus on turn 4; Bot1 responds with the {R} ability giving protection from red.
+# Protection from red does not stop black, so Disfigure resolves: -2/-2 kills the 1/1.
+
+[Bot1 Deck]
+Mountain
+Keeper of Kookus
+Mountain
+Mountain
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Swamp
+Lightning Bolt
+Mountain
+Disfigure
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Keeper of Kookus.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Keeper of Kookus)
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Keeper of Kookus.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Keeper of Kookus
+Bot2.Graveyard = Disfigure
