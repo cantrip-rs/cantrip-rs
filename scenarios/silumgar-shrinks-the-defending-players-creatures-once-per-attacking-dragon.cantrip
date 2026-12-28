@@ -1,0 +1,96 @@
+# Silumgar (CR 508.5, 611.2c): each attacking Dragon (Universal Automaton is one, a changeling) shrinks the creatures of the player
+# it attacks, -1/-1 per Dragon (the card's ruling), the one attacking Bot3 too though Lightning Bolt kills it in response: Bot3 is the
+# player it was attacking (CR 508.5a). The set is fixed as the ability resolves: Ambush Viper flashed in afterwards is unchanged.
+
+[Bot1 Deck]
+Silumgar, the Drifting Death
+Universal Automaton
+Universal Automaton
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x30
+
+[Bot2 Deck]
+Hill Giant
+Ambush Viper
+Black Lotus
+Mox Ruby
+Mox Emerald
+Island x30
+
+[Bot3 Deck]
+Hill Giant
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Silumgar, the Drifting Death.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Hill Giant.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Universal Automaton.Cast
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Silumgar, the Drifting Death > Bot2; Universal Automaton#1 > Bot2; Universal Automaton#2 > Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Universal Automaton#2)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Combat.Attackers = Silumgar, the Drifting Death > Bot2; Universal Automaton > Bot2
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Hill Giant.Power = 1
+? Bot2.Battlefield.Hill Giant.Toughness = 1
+? Bot3.Battlefield.Hill Giant.Power = 2
+? Bot3.Battlefield.Hill Giant.Toughness = 2
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+? Bot2.Battlefield.Ambush Viper.Toughness = 1
+[T8 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Silumgar, the Drifting Death.Keywords = Flying; Hexproof
