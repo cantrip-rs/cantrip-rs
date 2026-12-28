@@ -1,0 +1,6 @@
+{
+  "name": "Sunlance",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Sunlance deals 3 damage to target nonwhite creature."
+}

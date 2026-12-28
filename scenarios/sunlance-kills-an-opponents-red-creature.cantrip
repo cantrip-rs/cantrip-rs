@@ -1,0 +1,31 @@
+# Sunlance ({W}, 3 damage to a nonwhite creature): Bot2's Monastery Swiftspear (red 1/2, not white) dies to it. Bot2's life stays at 20:
+# the spell targets creatures only. Mox Pearl pays the one white mana.
+
+[Bot1 Deck]
+Mox Pearl
+Sunlance
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunlance.Cast(Bot2.Battlefield.Monastery Swiftspear)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Monastery Swiftspear
+Bot2.Battlefield = Mountain
+Bot2.Life = 20
+Bot1.Graveyard = Sunlance
