@@ -1,0 +1,8 @@
+{
+  "name": "Samite Censer-Bearer",
+  "manaCost": "{W}",
+  "type": "Creature — Human Rebel Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{W}, Sacrifice this creature: Prevent the next 1 damage that would be dealt to each creature you control this turn."
+}

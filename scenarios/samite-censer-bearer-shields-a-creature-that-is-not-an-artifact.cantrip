@@ -1,0 +1,57 @@
+# Samite Censer-Bearer ({W}, sacrifice): "Prevent the next 1 damage that would be dealt to each creature you control this turn."
+# Ageless Guardian is a creature but not an artifact (Steel Wall is an artifact creature, so the other scenario cannot tell the
+# two apart). The Censer-Bearer is cast on turn 1 and sacrificed on Bot2's turn 4 in response to Bot2's Lightning Bolt at the
+# Guardian. The shield of 1 applies, so the Bolt deals 2 (3 - 1) and the Guardian (toughness 4) survives with 2 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Ageless Guardian
+Samite Censer-Bearer
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Ageless Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Samite Censer-Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ageless Guardian)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Samite Censer-Bearer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ageless Guardian.Damage = 2
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Samite Censer-Bearer
+Bot1.Battlefield.Ageless Guardian.Damage = 0
