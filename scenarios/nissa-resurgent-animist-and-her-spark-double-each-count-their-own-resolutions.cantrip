@@ -1,0 +1,69 @@
+# Nissa, Resurgent Animist and a Spark Double of her: each ability counts its own resolutions (CR 113.2c), so the first land of
+# turn 5, resolving both, reveals nothing. On the second each reveals: the first takes the Willow Elf, the library's only
+# Elf or Elemental, and the other reveals the whole library, takes nothing and puts it all back (its ruling).
+
+[Bot1 Deck]
+Black Lotus
+Nissa, Resurgent Animist
+Black Lotus
+Spark Double
+Exploration
+Forest
+Forest
+Forest
+Swamp
+Island
+Willow Elf
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nissa, Resurgent Animist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spark Double.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Mana = {R}{R}
+? Bot1.Library.Count = 12
+? Bot1.Revealed = (absent)
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot1.Library.Count = 11
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+
+[Expect]
+Turn = 5
+Bot1.Mana = {W}{W}{R}{R}
+Bot1.Hand = Swamp; Willow Elf
+Bot1.Library.Count = 11
+Bot1.Shuffles = 0

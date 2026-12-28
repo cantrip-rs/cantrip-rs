@@ -1,0 +1,57 @@
+# Nissa, Resurgent Animist: each land of Bot1's adds a mana of any color; the second resolution of the turn also reveals
+# down to the first Elf or Elemental card and takes it (CR 608.2c, 701.20). The third just adds mana (its ruling). The
+# mana ability is none: it uses the stack. Two Explorations let three Forests be played on turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Nissa, Resurgent Animist
+Black Lotus
+Exploration
+Exploration
+Forest
+Forest
+Forest
+Island
+Willow Elf
+Air Elemental
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nissa, Resurgent Animist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Exploration.Cast
+Bot1.Hand.Exploration.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Mana = {R}{G}
+? Bot1.Library.Count = 23
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Mana = {U}{R}{G}
+? Bot1.Library.Count = 22
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot1.Mana = {W}{U}{R}{G}
+
+[Expect]
+Bot1.Hand = Willow Elf
+Bot1.Battlefield.Count = 6
+Bot1.Library.Count = 22
