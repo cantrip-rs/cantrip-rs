@@ -1,0 +1,70 @@
+# Predator's Gambit ({B} Aura): "Enchanted creature gets +2/+1." and "Enchanted creature has intimidate as long as its controller controls no other
+# creatures." Grizzly Bears is cast on turn 3 with two Forests. On turn 5 the Gambit is cast on it with Swamp: Bears is alone, so it is 4/3 with
+# intimidate, and Savannah Lions (white, no shared colour) cannot block it: Bot2 goes 20 to 16. On turn 7 Llanowar Elves enters under Bot1's
+# control, so Bears is no longer alone and loses intimidate.
+
+[Bot1 Deck]
+Forest
+Forest
+Grizzly Bears
+Swamp
+Predator's Gambit
+Llanowar Elves
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Predator's Gambit.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Intimidate
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Savannah Lions > Grizzly Bears)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Life = 16
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
