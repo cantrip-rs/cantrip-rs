@@ -1,0 +1,41 @@
+# Elspeth's Devotee: Bot1 declines the "may" when its enters trigger resolves, so it searches nothing (CR 701.23). The library is not
+# searched and so not shuffled (CR 701.24): Elspeth, Undaunted Hero stays on top, and Bot1 takes no card into its hand.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Elspeth's Devotee
+Island
+Island
+Island
+Island
+Elspeth, Undaunted Hero
+Island x4
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Elspeth's Devotee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Elspeth's Devotee.Power = 3
+Bot1.Library.Count = 6
+Bot1.Library.Top = Elspeth, Undaunted Hero
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
