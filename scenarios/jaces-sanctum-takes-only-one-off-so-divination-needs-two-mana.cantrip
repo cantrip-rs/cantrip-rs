@@ -1,0 +1,51 @@
+# Jace's Sanctum takes {1} off instant and sorcery spells, and only that: Divination ({2}{U}) costs {1}{U}. Bot1 pays the Sanctum
+# with Mox Sapphire, Mox Pearl, Mox Jet and Mox Emerald and keeps one Sapphire open, a single blue mana. Divination is refused
+# (two mana needed), so no card is drawn and there is no Sanctum scry.
+
+[Bot1 Deck]
+Jace's Sanctum
+Mox Sapphire
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Divination
+Swamp x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jace's Sanctum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+! Bot1.Hand.Divination.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Divination.Colors = Blue
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 8
