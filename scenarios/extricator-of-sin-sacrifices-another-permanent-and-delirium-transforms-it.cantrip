@@ -1,0 +1,63 @@
+# Extricator of Sin's controller sacrifices Mox Pearl for a 3/2 Eldrazi Horror. With an artifact, a creature, a land and an instant
+# card in the graveyard it transforms in the upkeep: Eldrazi have vigilance, and only a creature that isn't one pays for another.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Extricator of Sin
+Mox Jet
+One with Nothing
+Memnite
+Swamp
+Swamp
+Ornithopter
+Sol Ring
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Extricator of Sin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Extricator of Sin)
+! Bot1.Choose(Mox Jet; Mox Pearl)
+Bot1.Choose(Mox Pearl)
+? Bot1.Battlefield.Eldrazi Horror Token.Power = 3
+? Bot1.Battlefield.Eldrazi Horror Token.Colors = (absent)
+? Bot1.Battlefield.Eldrazi Horror Token.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Extricator of Sin.Toughness = 3
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Extricator of Flesh.Power = 3
+? Bot1.Battlefield.Extricator of Flesh.Toughness = 5
+? Bot1.Battlefield.Extricator of Flesh.Keywords = Vigilance
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Attack(Eldrazi Horror Token)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Eldrazi Horror Token.Tapped = false
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Extricator of Flesh.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Eldrazi Horror Token; Eldrazi Horror Token; Extricator of Flesh; Mox Jet; Sol Ring
+Bot1.Battlefield.Eldrazi Horror Token#1.Subtypes = Eldrazi; Horror

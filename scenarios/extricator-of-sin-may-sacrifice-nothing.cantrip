@@ -1,0 +1,25 @@
+# "You may sacrifice another permanent. If you do": with nothing sacrificed there is no Eldrazi Horror.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Extricator of Sin
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Extricator of Sin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield = Extricator of Sin; Mox Pearl
