@@ -1,0 +1,8 @@
+{
+  "name": "Latulla, Keldon Overseer",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Human Spellshaper",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{X}{R}, {T}, Discard two cards: Latulla deals X damage to any target."
+}
