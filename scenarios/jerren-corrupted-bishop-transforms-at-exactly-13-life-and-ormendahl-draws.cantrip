@@ -1,0 +1,56 @@
+# From 14 life Jerren's first ability leaves 13. At the end step its controller may pay {4}{B}{B}: Ormendahl, the Corrupter, who
+# sacrifices the Human token to draw a card.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Sol Ring
+Mana Vault
+Jerren, Corrupted Bishop
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Life]
+Bot1: 14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Jerren, Corrupted Bishop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 13
+? Bot1.Battlefield.Human Token.Colors = White
+Bot1.Hand.Mana Vault.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.PayCost
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Ormendahl, the Corrupter.Power = 6
+? Bot1.Battlefield.Ormendahl, the Corrupter.Keywords = Flying; Lifelink; Trample
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Ormendahl, the Corrupter.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Mana Vault; Mox Jet; Ormendahl, the Corrupter; Sol Ring; Swamp
