@@ -1,0 +1,54 @@
+# "Activate only if you have no cards in hand" (CR 602.5b): refused with a card in hand. With none, both Wreckages are activated,
+# the second in response to the first, and each draws as it resolves, whatever is in the hand by then (the ruling of 2016-01-22).
+
+[Bot1 Deck]
+Sea Gate Wreckage
+Sol Ring
+Sol Ring
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Sea Gate Wreckage
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Sea Gate Wreckage.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring#1.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sea Gate Wreckage.Activate(Ability: Draw)
+[T3 Bot1.Main1]
+Bot1.Hand.Sea Gate Wreckage.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sea Gate Wreckage#1.Activate(Ability: Draw)
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sea Gate Wreckage#2.Activate(Ability: Draw)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sea Gate Wreckage#1.Activate(Ability: {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Sea Gate Wreckage#1.Tapped = true
