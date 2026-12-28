@@ -1,0 +1,57 @@
+# Ingenious Mastery for its alternative cost {2}{U} with three players: "an opponent creates two Treasure tokens and they scry 2". The
+# controller chooses which opponent does it as the spell resolves (the rulings; CR 608.2d): here Bot3, not Bot2. The first player skips
+# its first draw only in a two-player game (CR 103.8a), so Bot1 draws on turn 1 and again on turn 4. Hand: 7, draw on turn 1 (8), three
+# Moxen cast (5), draw on turn 4 (6), Mastery cast (5), three drawn from the cast (8). Library: 16 - 7 = 9, then 8, 7, and 4 after the draw.
+# Bot3 scries Swamp, Island as Bot2 did in the two-player scenario.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Ingenious Mastery
+Swamp x12
+
+[Bot2 Deck]
+Island x7
+Mountain
+Swamp
+Island x12
+
+[Bot3 Deck]
+Island x7
+Mountain
+Swamp
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ingenious Mastery.Cast(Ability: {2}{U})
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot3)
+Bot3.Arrange(Swamp | Island)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Library.Count = 4
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield.Count = 2
+Bot3.Battlefield.Treasure Token#2.Token = true
+Bot3.Library.Top = Swamp
