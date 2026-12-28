@@ -1,0 +1,8 @@
+{
+  "name": "Army Ants",
+  "manaCost": "{1}{B}{R}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}, Sacrifice a land: Destroy target land."
+}
