@@ -1,0 +1,35 @@
+# Scion of Darkness costs {5}{B}{B}{B} (eight mana): four Moxes and Black Lotus (three black) make seven, one short, so the cast is
+# refused (CR 601.2h). The Scion stays in hand; the Lotus is sacrificed for its mana, which was spent on nothing.
+
+[Bot1 Deck]
+Scion of Darkness
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Scion of Darkness.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Count = 4

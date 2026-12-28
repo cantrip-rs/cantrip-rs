@@ -1,0 +1,56 @@
+# The same turn-3 attack as the accepting scenario: Scion of Darkness's trample damage still gets through (Bot2 to 15), but Bot1
+# declines the "you may": the Memnite that blocked and died stays in Bot2's graveyard and nothing comes onto Bot1's battlefield.
+
+[Bot1 Deck]
+Scion of Darkness
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scion of Darkness.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Scion of Darkness > Bot2)
+[T3 Bot1.Blockers]
+Bot2.Block(Memnite > Scion of Darkness)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 15
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Emerald; Mox Sapphire; Scion of Darkness

@@ -1,0 +1,25 @@
+# Scion of Darkness's cycling costs {3}: two Moxes (Mox Jet and Mox Pearl) make two mana, one short, so the cycling is refused
+# (CR 601.2h, 602.2b). The Scion stays in hand, nothing is discarded and no card is drawn.
+
+[Bot1 Deck]
+Scion of Darkness
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Scion of Darkness.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 5
