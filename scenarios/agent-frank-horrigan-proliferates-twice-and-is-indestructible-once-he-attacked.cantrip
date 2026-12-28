@@ -1,0 +1,61 @@
+# Agent Frank Horrigan: entering, he proliferates twice, choosing anew each time (the ruling): one Chalice, then the other. He is
+# indestructible only after being declared as an attacker, for the rest of that turn, and attacking proliferates twice again.
+
+[Bot1 Deck]
+Agent Frank Horrigan
+Everflowing Chalice
+Everflowing Chalice
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Agent Frank Horrigan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice#1)
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice#2)
+? Bot1.Battlefield.Everflowing Chalice#1.Counters.Charge = 2
+? Bot1.Battlefield.Everflowing Chalice#2.Counters.Charge = 2
+? Bot1.Battlefield.Agent Frank Horrigan.Keywords = Trample
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Agent Frank Horrigan > Bot2)
+? Bot1.Battlefield.Agent Frank Horrigan.Keywords = Indestructible; Trample
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target(Bot1.Battlefield.Everflowing Chalice#2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Agent Frank Horrigan.Keywords = Indestructible; Trample
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Agent Frank Horrigan.Keywords = Trample
+
+[Expect]
+Bot1.Battlefield.Everflowing Chalice#1.Counters.Charge = 2
+Bot1.Battlefield.Everflowing Chalice#2.Counters.Charge = 3
