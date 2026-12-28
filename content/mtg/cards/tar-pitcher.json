@@ -1,0 +1,8 @@
+{
+  "name": "Tar Pitcher",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Goblin Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Sacrifice a Goblin: This creature deals 2 damage to any target."
+}
