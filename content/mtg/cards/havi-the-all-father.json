@@ -1,0 +1,8 @@
+{
+  "name": "Havi, the All-Father",
+  "manaCost": "{3}{R}{G}{W}",
+  "type": "Legendary Creature — God Warrior",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Havi has indestructible as long as there are four or more historic cards in your graveyard. (Artifacts, legendaries, and Sagas are historic.)\nSage Project — Whenever Havi or another legendary creature you control dies, return target legendary creature card with lesser mana value from your graveyard to the battlefield tapped."
+}
