@@ -2,14 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{choose, damage_each_target, library, select, targets, top_of_library};
 use cantrip_oracle as oracle;
 
-/// "Up to one target creature that player or that planeswalker's controller controls" (CR 115.1, 601.2c): a creature controlled
-/// by the player the first slot chose, or by the controller of the planeswalker it chose.
-fn creature_controlled_by_first_target_or_its_controller(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    let controlled_by = |p: PlayerId| matches!(t, Target::Object(id) if q.controller(id) == p);
-    let first_controls = |&first: &Target| matches!(first, Target::Player(p) if controlled_by(p)) || matches!(first, Target::Object(walker) if controlled_by(q.controller(walker)));
-    (targets::CREATURE.filter)(q, asker, t) && q.chosen_targets().first().is_some_and(first_controls)
-}
-
 /// "+1: Chandra deals 1 damage to target player or planeswalker and 1 damage to up to one target creature that player or that
 /// planeswalker's controller controls. That creature can't block this turn." The damage is dealt to each target still legal
 /// at once (CR 120.3, 608.2b). The second sentence is the creature targeted, if it is still legal as this resolves, and
@@ -47,7 +39,7 @@ fn ultimate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(loyalty(1), pressure, "+1: Chandra deals 1 damage to target player or planeswalker and 1 damage to up to one target creature that player or that planeswalker's controller controls. That creature can't block this turn.")
-            .targets(&[targets::PLAYER_OR_PLANESWALKER, up_to_one(creature_controlled_by_first_target_or_its_controller)]),
+            .targets(&[targets::PLAYER_OR_PLANESWALKER, up_to_one(targets::creature_controlled_by_first_target_or_its_controller)]),
         ability(loyalty(0), library::exile_top_card_play_this_turn, "0: Exile the top card of your library. You may play it this turn."),
         ability(loyalty(-7), ultimate, "\u{2212}7: Exile the top ten cards of your library. Choose an instant or sorcery card exiled this way and copy it three times. You may cast the copies without paying their mana costs."),
     ],

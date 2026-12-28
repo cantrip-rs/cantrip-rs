@@ -593,6 +593,16 @@ fn opponent_or_planeswalker_filter(q: &dyn Query, asker: &Asker, t: Target) -> b
 /// "Target opponent or planeswalker" (CR 115.1, 109.5): a player other than the spell's controller, or a planeswalker on the
 /// battlefield, whoever controls it. Bedeck // Bedazzle and Eternal Flame print it.
 pub const OPPONENT_OR_PLANESWALKER: TargetSpec = target(opponent_or_planeswalker_filter);
+
+/// "Up to one target creature that player or that planeswalker's controller controls" (CR 115.1, 601.2c): a creature controlled
+/// by the player the first slot chose, or by the controller of the planeswalker it chose. Chandra, Pyromaster and Ravager of the
+/// Fells (Huntmaster of the Fells) print it.
+pub fn creature_controlled_by_first_target_or_its_controller(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    let controlled_by = |p: PlayerId| matches!(t, Target::Object(id) if q.controller(id) == p);
+    let first_controls = |&first: &Target| matches!(first, Target::Player(p) if controlled_by(p)) || matches!(first, Target::Object(walker) if controlled_by(q.controller(walker)));
+    creature_filter(q, asker, t) && q.chosen_targets().first().is_some_and(first_controls)
+}
+
 pub const CREATURE_YOU_CONTROL: TargetSpec = target(creature_you_control_filter);
 
 /// "Target creature you control other than that creature" for a triggered ability about a creature (CR 115.1, 603.3d): one its
