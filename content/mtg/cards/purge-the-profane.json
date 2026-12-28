@@ -1,0 +1,6 @@
+{
+  "name": "Purge the Profane",
+  "manaCost": "{2}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent discards two cards and you gain 2 life."
+}
