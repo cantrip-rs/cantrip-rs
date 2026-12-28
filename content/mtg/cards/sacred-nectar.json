@@ -1,0 +1,6 @@
+{
+  "name": "Sacred Nectar",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 4 life."
+}
