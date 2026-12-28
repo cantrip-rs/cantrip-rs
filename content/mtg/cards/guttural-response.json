@@ -1,0 +1,6 @@
+{
+  "name": "Guttural Response",
+  "manaCost": "{R/G}",
+  "type": "Instant",
+  "oracleText": "Counter target blue instant spell."
+}
