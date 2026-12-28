@@ -1,0 +1,8 @@
+{
+  "name": "Weaponcraft Enthusiast",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Aetherborn Artificer",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)"
+}
