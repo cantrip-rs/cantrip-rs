@@ -3006,6 +3006,15 @@ pub fn you_cast_a_spell_of_color<const COLOR: u8>(q: &dyn Query, me: &Asker, eve
     }
 }
 
+/// "Whenever you cast a [color] permanent spell" (CR 603.2, 601.2i, 110.4a): `you_cast_a_spell_of_color` of a spell that is a permanent
+/// spell too. Defiler of Vigor (green) and Defiler of Flesh (black) print it.
+pub fn you_cast_a_permanent_spell_of_color<const COLOR: u8>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && crate::cost_reduction::is_permanent_spell_of_color::<COLOR>(q, me.source, *spell) => Fired::PLAIN,
+        _ => None,
+    }
+}
+
 /// "Whenever you cast a [color] spell or a [subtype] you control enters" (CR 603.2, 601.2i, 603.6a): one triggered ability with two
 /// conditions, either a spell of `COLOR` its controller casts (`you_cast_a_spell_of_color`) or a permanent of `SUBTYPE` that enters
 /// under its controller's control (`of_subtype_you_control_enters`, the type read through the source's text, CR 612). `COLOR` is a
