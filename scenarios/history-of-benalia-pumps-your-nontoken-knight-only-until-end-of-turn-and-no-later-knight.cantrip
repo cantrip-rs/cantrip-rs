@@ -1,0 +1,51 @@
+# Chapter III (T5) pumps the Knights Bot1 controls as it resolves: Silver Knight, no token, is a 4/3. Bot2's White Knight stays 2/2, and so does the second
+# Silver Knight, cast after the chapter resolved. On T6 the first one is a 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Silver Knight
+History of Benalia
+Silver Knight
+Island x20
+
+[Bot2 Deck]
+White Knight
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(White Knight)
+Bot1.Hand.Silver Knight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.History of Benalia.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silver Knight.Power = 4
+? Bot1.Battlefield.Silver Knight.Toughness = 3
+? Bot2.Battlefield.White Knight.Power = 2
+Bot1.Hand.Silver Knight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Silver Knight#2.Power = 2
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Silver Knight#1.Power = 2
+? Bot1.Battlefield.Silver Knight#1.Toughness = 2
+? Bot1.Battlefield.Knight Token#1.Power = 2
