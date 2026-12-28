@@ -104,6 +104,14 @@ pub fn target_opponent_gains_control_of_target(g: &mut dyn Game, item: &StackIte
     Ok(())
 }
 
+/// "You may choose new targets for target spell" (CR 115.7d-f), or "for target spell or ability", or "You may change any targets of"
+/// one (CR 115.7c), the first target being it: the resolving spell's controller may leave any of its targets as they are, even illegal
+/// ones, or change them to legal ones, only the final set being judged; a division stays as it was. Redirect, Deflecting Swat,
+/// Insidious Will and Sideswipe print it.
+pub fn choose_new_targets_for_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.choose_new_targets(item.target(0), item.controller)
+}
+
 /// "Gain control of target spell. You may choose new targets for it." (CR 112.2, 115.7d): the spell in the first target slot changes
 /// controllers for as long as it is on the stack, so it resolves for its new controller, and a permanent spell's permanent enters
 /// under that player's control (CR 608.3a). Then they may choose new targets for it, "you" and "an opponent" in it being read of

@@ -246,6 +246,15 @@ pub fn next_this_turn(g: &mut dyn Game, item: &StackItem, ability: u8, source: O
     g.delayed_trigger(DelayedWhen::NextThisTurn, source, item.controller, AbilityRef::delayed(card, ability), Target::None);
 }
 
+/// `next_this_turn` for an ability about a number settled as the spell or ability that sets it up resolves (CR 603.7, 608.2h): the
+/// delayed ability carries `number` (`StackItem::chosen`). Sea Gate Stormcaller (once, or twice if kicked) and Storm King's Thunder (X)
+/// set one up for `copy::copy_the_cast_spell_times_carried`.
+pub fn watch_for_the_next_carrying(g: &mut dyn Game, item: &StackItem, ability: u8, number: u32) {
+    let card = ability_card(g, item);
+    let ability = AbilityRef::delayed(card, ability);
+    g.delayed_trigger_carrying(DelayedWhen::NextThisTurn, item.object, item.controller, ability, Target::None, ChosenValue::Number(number));
+}
+
 /// "Choose target creature. At this turn's next end of combat, ..." (CR 603.7, 608.2): the whole effect of a spell that sets up the
 /// card's delayed ability number 0 for this turn's next end of combat (`triggers::END_OF_COMBAT`, `DelayedWhen::NextThisTurn`), about
 /// its first target. Nothing if the target is no longer legal. Glyph of Doom and Venomous Breath print it.

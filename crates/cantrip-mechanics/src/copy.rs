@@ -630,6 +630,46 @@ pub fn may_copy_the_cast_spell(g: &mut dyn Game, item: &StackItem) -> Result<(),
     Ok(())
 }
 
+/// "You may pay {N}. If you do, copy that spell. You may choose new targets for the copy" (CR 707.10, 707.10c, 118.12): the ability's
+/// controller decides as it resolves whether to pay `payment` (CR 608.2d), and only a payment made copies the spell, with
+/// `copy_the_cast_spell`'s choice of new targets. Reflective Golem, Mirari, Cloven Casting, Riku of Two Reflections and Rowan,
+/// Scholar of Sparks's emblem print it.
+pub fn may_pay_then_copy_the_cast_spell(g: &mut dyn Game, item: &StackItem, payment: Cost) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, item.controller), item.object, payment, &PAY_TO_COPY_THAT_SPELL)? {
+        copy_the_cast_spell(g, item)?;
+    }
+    Ok(())
+}
+
+const PAY_TO_COPY_THAT_SPELL: Question =
+    Question::new("CopySpell", "pay {cost} to copy that spell?", "You may choose new targets for the copy", "Pay {cost}", "Don't pay");
+
+const COPY_THIS_SPELL: Question = Question::new("CopySpell", "copy this spell?", "You may choose a new target for the copy", "Copy it", "Don't copy").no_default();
+
+const PAY_FOR_THE_CHOICE_TO_COPY: Question =
+    Question::new("CopySpell", "pay {cost} to copy {subject}?", "Once you have paid, you choose whether to copy it", "Pay {cost}", "Don't copy");
+
+/// "[That player] may copy this spell and may choose a new target for that copy" (CR 707.10, 707.10c, 608.2d) as the spell resolves:
+/// `player` decides, and the copy is theirs, with their own choice of new target, so its own text offers the next copy to whoever it
+/// is about. The caller reads who that is before the spell can change it, and offers it only once what the text asks first was done.
+/// Chain of Acid, Chain of Plasma, Chain of Silence, Chain of Smog and Chain of Vapor print it.
+pub fn may_copy_this_spell(g: &mut dyn Game, item: &StackItem, player: PlayerId) -> Result<(), Suspend> {
+    if crate::effects::ask_may(g, player, item.object, Purpose::Ask(&COPY_THIS_SPELL))? {
+        g.copy_spell(item.object, player, true)?;
+    }
+    Ok(())
+}
+
+/// "[That player] may pay {cost}. If the player does, they may copy this spell and may choose a new target for that copy" (CR 118.12,
+/// 608.2d, 707.10c): paying and copying are two choices, so a player who has paid may still decline the copy (`may_copy_this_spell`).
+/// Chain Lightning, Chain Stasis and String of Disappearances print it.
+pub fn may_pay_then_may_copy_this_spell(g: &mut dyn Game, item: &StackItem, player: PlayerId, payment: Cost) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, player), item.object, payment, &PAY_FOR_THE_CHOICE_TO_COPY)? {
+        may_copy_this_spell(g, item, player)?;
+    }
+    Ok(())
+}
+
 /// `copy_the_cast_spell` made `times` times, "copy it twice" or "copy it for each [...]" (CR 707.10, 707.10c): every copy is its own
 /// copy of the spell, not cast, with its own choice of new targets, and none is made when `times` is zero. Summon: G.F. Cerberus's
 /// chapter III (twice) and Thousand-Year Storm (once for each other instant and sorcery cast before it) print it.
@@ -637,6 +677,14 @@ pub fn copy_the_cast_spell_times(g: &mut dyn Game, item: &StackItem, times: u32)
     let spell = item.subject.object().expect("the cast spell");
     g.copy_spell_times(spell, item.controller, true, times)?;
     Ok(())
+}
+
+/// `copy_the_cast_spell_times` with the number the delayed ability carries (`delayed::watch_for_the_next_carrying`, CR 603.7): how many
+/// copies was settled as the spell or ability that set it up resolved, so nothing that happens before the cast changes it. Sea Gate
+/// Stormcaller and Storm King's Thunder set one up.
+pub fn copy_the_cast_spell_times_carried(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(ChosenValue::Number(times)) = item.chosen else { unreachable!("the delayed ability carries how many copies it makes") };
+    copy_the_cast_spell_times(g, item, times)
 }
 
 /// "Copy target [activated or triggered] ability [...]. You may choose new targets for the copy." (CR 707.10, 707.10c) for a spell or

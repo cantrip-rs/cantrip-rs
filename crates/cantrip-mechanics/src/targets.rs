@@ -2834,6 +2834,13 @@ pub mod filters {
     pub fn another_nontoken_creature(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
         another_creature(q, asker, id) && !q.state().obj(id).token
     }
+    /// "A nontoken [color] creature" (CR 111.1, 105.2, 701.21a): a creature that is no token, of the color as the layers made it, the color
+    /// word read through the asking object's own text (CR 612.2). `COLOR` is `cost_reduction::color(Color::Red)` and so on. Flare of
+    /// Duplication (red), Flare of Fortitude (white) and Flare of Malice (black) sacrifice one.
+    pub fn nontoken_creature_of_color<const COLOR: u8>(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+        let chars = q.chars(id);
+        !q.obj(id).token && chars.is(CardType::Creature) && chars.colors.has(q.words(asker.source).color(Color::ALL[COLOR as usize]))
+    }
     /// An object of a land type (a permanent, or for craft a card in the graveyard too), `TYPE` being `lands::sub(Subtype::Mountain)` and so on. The type is a word of the asking
     /// object's rules text, read through its words (CR 612.2), and a permanent has it when the layers made it that type (CR 305.6).
     /// Fireblast, Mine Collapse and Lava Dart's flashback sacrifice Mountains; Daze, Gush and Waterlogged Hulk's craft return or
