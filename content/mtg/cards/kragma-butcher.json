@@ -1,0 +1,8 @@
+{
+  "name": "Kragma Butcher",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, it gets +2/+0 until end of turn."
+}
