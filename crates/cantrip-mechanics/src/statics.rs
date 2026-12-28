@@ -1203,7 +1203,7 @@ pub fn plus_one_plus_one_per_artifact_and_or_enchantment_you_control(view: &dyn 
 }
 
 /// "Gets +1/+1 for each land you control" (CR 613.4c, layer 7c): "you" is the controller of the source (CR 109.5), whoever controls
-/// the creature that gets it, and the lands are counted as the earlier layers made them. Blackblade Reforged and Branch of
+/// the creature that gets it, and the lands are counted as the earlier layers made them. Blackblade Reforged, Crystalline Armor and Branch of
 /// Boseiju print it.
 pub fn plus_one_plus_one_per_land_you_control(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
     let n = crate::lands::count_you_control(view, source, &|c| c.is(CardType::Land));
@@ -1239,6 +1239,13 @@ pub fn plus_one_plus_one_per_creature_you_control(view: &dyn LayerQuery, source:
     let n = crate::lands::count_you_control(view, source, &|c| c.is(CardType::Creature));
     chars.power = chars.power.map(|v| v + n);
     chars.toughness = chars.toughness.map(|v| v + n);
+}
+
+/// "... is a [color] ..." (CR 105.3, 613.1e, layer 5) as a static ability's `StaticDef::apply`, `COLOR` a `Color` as `u8`:
+/// that color and no other. The color is a word of the source's own rules text (CR 612.2), so a text-changing effect changes
+/// it. Frogify, Amphibian Downpour, Kenrith's Transformation and Life and Limb print it.
+pub fn color_alone<const COLOR: u8>(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    chars.colors = ColorSet::of(view.words(source).color(Color::ALL[COLOR as usize]));
 }
 
 /// "[This creature]'s power is equal to the number of creatures you control" (CR 604.3, layer 7a): a characteristic-defining
@@ -2047,6 +2054,22 @@ pub fn every_basic_land_type(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars)
     if chars.is(CardType::Land) {
         chars.subtypes = chars.subtypes.union(SubtypeSet::of(&[Subtype::Plains, Subtype::Island, Subtype::Swamp, Subtype::Mountain, Subtype::Forest]));
     }
+}
+
+/// "For each other creature on the battlefield that shares a creature type with it" (CR 205.3m, 613.4c): the other creatures,
+/// any player's, with a creature type in common with `creature`, as the type-changing layers left them (read through the view as
+/// the layer stands), each counted once however many types it shares; a changeling shares with every creature that has a
+/// creature type, and a creature with none shares with nothing. Coat of Arms and Alpha Status print it.
+pub fn other_creatures_sharing_a_creature_type(q: &dyn LayerQuery, creature: ObjectId) -> i32 {
+    let mine = q.chars(creature).subtypes;
+    q.state()
+        .battlefield()
+        .iter()
+        .filter(|&&id| {
+            let other = q.chars(id);
+            id != creature && other.is(CardType::Creature) && shares_creature_type(mine, other.subtypes)
+        })
+        .count() as i32
 }
 
 /// "Shares a creature type with" (CR 205.3m): whether the two sets of subtypes have a creature type in common. A changeling

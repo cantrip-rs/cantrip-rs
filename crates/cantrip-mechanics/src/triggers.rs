@@ -5803,6 +5803,22 @@ pub fn enchanted_creature_deals_damage(q: &dyn Query, asker: &Asker, event: &Eve
     None
 }
 pub const ENCHANTED_CREATURE_DEALS_DAMAGE: Trigger = when_asked(EventMask::DAMAGE, enchanted_creature_deals_damage);
+
+/// "Whenever enchanted creature deals combat damage to a player" (CR 510.2, 603.2c): more than 0 combat damage from the
+/// permanent the source is attached to, whoever controls either. The creature is the trigger's subject, "it" and "its
+/// controller", fixed as it triggers, so the source moving afterwards changes nothing. Breath of Fury and Celestial Mantle
+/// print it.
+pub fn enchanted_creature_deals_combat_damage_to_player(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Damage { source: dealer, target: Target::Player(_), amount, kind, .. }
+            if kind.is_combat() && *amount > 0 && q.attached_to(source) == Some(*dealer) =>
+        {
+            Fired::about(Target::Object(*dealer))
+        }
+        _ => None,
+    }
+}
+pub const ENCHANTED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger = when(EventMask::DAMAGE, enchanted_creature_deals_combat_damage_to_player);
 pub const THIS_LEAVES: Trigger = when(EventMask::ZONE_CHANGE, this_leaves);
 pub const YOU_LOSE_CONTROL_OF_THIS: Trigger =
     when_asked(EventMask(EventMask::CONTROL_CHANGED.0 | EventMask::ZONE_CHANGE.0), you_lose_control_of_this);

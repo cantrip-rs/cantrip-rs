@@ -8,16 +8,7 @@ use cantrip_oracle as oracle;
 /// layer stands). A creature counts once however many types it shares (the 2009-10-01 ruling); a changeling shares with
 /// every creature that has a creature type, and a creature with none shares with nothing.
 fn plus_one_per_other_creature_sharing_a_type(q: &dyn LayerQuery, _: ObjectId, creature: ObjectId, chars: &mut Chars) {
-    let mine = q.chars(creature).subtypes;
-    let state = q.state();
-    let n = state
-        .battlefield()
-        .iter()
-        .filter(|&&id| {
-            let other = q.chars(id);
-            id != creature && other.is(CardType::Creature) && statics::shares_creature_type(mine, other.subtypes)
-        })
-        .count() as i32;
+    let n = statics::other_creatures_sharing_a_creature_type(q, creature);
     chars.power = chars.power.map(|v| v + n);
     chars.toughness = chars.toughness.map(|v| v + n);
 }

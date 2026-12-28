@@ -483,6 +483,17 @@ pub const ENCHANTED_CANT_BE_TARGET_OF_SPELLS: TargetingRule = TargetingRule {
     kind: TargetingRuleKind::Forbid(targeting_spell), applies: attached_to_source,
 };
 
+fn controlled_by_an_opponent_of_the_source(view: &dyn LayerQuery, source: ObjectId, by: &Asker, _: &Chars) -> bool {
+    by.controller != view.controller(source)
+}
+
+/// "Enchanted creature can't be the target of spells or abilities your opponents control" (CR 601.2c, 602.2b): "your" is the
+/// Aura's controller, whoever controls the creature, so the creature's own controller may be shut out. It is no hexproof
+/// (CR 702.11): what ignores hexproof does not lift it. A rule of the Aura's, not an ability of the creature. Canopy Cover and
+/// Shielding Plax print it.
+pub const ENCHANTED_CANT_BE_TARGET_OF_YOUR_OPPONENTS: TargetingRule =
+    TargetingRule { kind: TargetingRuleKind::Forbid(controlled_by_an_opponent_of_the_source), applies: attached_to_source };
+
 /// "Enchanted [permanent] can't be enchanted by other Auras" (CR 303.4) as a `CardDef::targeting_rules` entry
 /// (`TargetingRuleKind::NoOtherAuras`): no "has", so a rule of the Aura's, not an ability the permanent gains (CR 113.1a) - a
 /// permanent that loses all its abilities is still under it (CR 613.1f), and it ends as the Aura leaves or moves. Consecrate

@@ -1,18 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, select, targets};
+use cantrip_mechanics::{choose, effects, select, targets, triggers};
 use cantrip_oracle as oracle;
-
-/// "When enchanted creature deals combat damage to a player" (CR 510.2, 603.2c): the creature is the subject, "it".
-fn enchanted_creature_deals_combat_damage_to_player(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Damage { source: dealer, target: Target::Player(_), amount, kind, .. }
-            if kind.is_combat() && *amount > 0 && q.attached_to(source) == Some(*dealer) =>
-        {
-            Fired::about(Target::Object(*dealer))
-        }
-        _ => None,
-    }
-}
 
 /// "Sacrifice it and attach this Aura to a creature you control. If you do, untap all creatures you control and after this phase,
 /// there is an additional combat phase." (CR 701.21a, 701.3a, 500.8). The creature is chosen, not targeted, once the other is
@@ -37,7 +25,7 @@ fn sacrifice_it_and_move_on(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
 pub static CARD: CardDef = CardDef {
     enchant: Some(targets::CREATURE_YOU_CONTROL),
     abilities: &[triggered(
-        when(EventMask::DAMAGE, enchanted_creature_deals_combat_damage_to_player),
+        triggers::ENCHANTED_CREATURE_DEALS_COMBAT_DAMAGE_TO_PLAYER,
         sacrifice_it_and_move_on,
         "When enchanted creature deals combat damage to a player, sacrifice it and attach this Aura to a creature you control. If you do, untap all creatures you control and after this phase, there is an additional combat phase.",
     )],

@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::statics::color_alone;
 use cantrip_oracle as oracle;
 
 /// "All Forests and all Saprolings are 1/1 green Saproling creatures and Forest lands in addition to their other types."
@@ -26,11 +27,6 @@ fn saproling_forest(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) 
     chars.subtypes = chars.subtypes.with(words.subtype(Subtype::Saproling)).with(words.subtype(Subtype::Forest));
 }
 
-/// "... green ..." (CR 105.3, 613.1e, layer 5): it is green and no other color.
-fn green(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    chars.colors = ColorSet::of(view.words(source).color(Color::Green));
-}
-
 /// "... 1/1 ..." (CR 613.4b, layer 7b).
 fn one_one(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.power = Some(1);
@@ -40,7 +36,7 @@ fn one_one(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
 pub static CARD: CardDef = CardDef {
     statics: &[
         static_ability(Layer::Type, forests_and_saprolings, saproling_forest, TEXT),
-        static_ability(Layer::Color, forests_and_saprolings, green, TEXT).continues(),
+        static_ability(Layer::Color, forests_and_saprolings, color_alone::<{ Color::Green as u8 }>, TEXT).continues(),
         static_ability(Layer::PtSet, forests_and_saprolings, one_one, TEXT).continues(),
     ],
     ..oracle::LIFE_AND_LIMB

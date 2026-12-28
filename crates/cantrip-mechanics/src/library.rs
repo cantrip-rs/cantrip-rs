@@ -572,8 +572,15 @@ const SEARCH_FOR_A_CREATURE_ONTO_THE_BATTLEFIELD: Question = Question::new(
 /// declining searches and shuffles nothing. The search may find nothing (CR 701.23b), and it still shuffles. The emblems of
 /// Garruk, Caller of Beasts and Garruk, Unleashed print it.
 pub fn may_search_for_a_creature_onto_the_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if ask_may_search(g, item.controller, item.object, &SEARCH_FOR_A_CREATURE_ONTO_THE_BATTLEFIELD)? {
-        find_to_battlefield(g, item.controller, item.object, crate::select::CREATURE_CARD, false)?;
+    player_may_search_for_a_creature_onto_the_battlefield(g, item.controller, item.object)
+}
+
+/// "[`player`] may search their library for a creature card, put that card onto the battlefield, then shuffle": the same, where the
+/// player who searches need not be the ability's controller - Pattern of Rebirth's "that creature's controller". The card enters
+/// under `player`'s control; `source` is what the search is asked for.
+pub fn player_may_search_for_a_creature_onto_the_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId) -> Result<(), Suspend> {
+    if ask_may_search(g, player, source, &SEARCH_FOR_A_CREATURE_ONTO_THE_BATTLEFIELD)? {
+        find_to_battlefield(g, player, source, crate::select::CREATURE_CARD, false)?;
     }
     Ok(())
 }
