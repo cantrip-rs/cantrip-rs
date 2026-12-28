@@ -1,0 +1,8 @@
+{
+  "name": "Young Pyromancer",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an instant or sorcery spell, create a 1/1 red Elemental creature token."
+}
