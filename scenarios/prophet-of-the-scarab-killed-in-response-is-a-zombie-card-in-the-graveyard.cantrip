@@ -1,0 +1,52 @@
+# Prophet of the Scarab counts as its trigger resolves (CR 608.2h): killed in response, it is itself one of the two Zombie cards
+# in the graveyard, where one Zombie was controlled and one card buried as it triggered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Careful Study
+Walking Corpse
+Prophet of the Scarab
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Walking Corpse; Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Prophet of the Scarab.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Prophet of the Scarab)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Prophet of the Scarab = (absent)

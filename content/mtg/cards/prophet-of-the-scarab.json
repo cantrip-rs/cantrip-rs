@@ -1,0 +1,11 @@
+{
+  "name": "Prophet of the Scarab",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Zombie Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance\nWhen this creature enters, draw cards equal to the number of Zombies you control or the number of Zombie cards in your graveyard, whichever is greater.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
