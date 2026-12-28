@@ -1,0 +1,31 @@
+# Play with Fire {R} deals 2 damage to Bot2, the player, so Bot2 goes from 20 to 18 life; because a player was dealt damage, Scry 1
+# (CR 701.22a) follows and Bot1 keeps Savannah Lions on top.
+
+[Bot1 Deck]
+Play with Fire
+Mox Ruby
+Mox Pearl
+Mountain x4
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Play with Fire.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions | )
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library.Top = Savannah Lions
+? Stack.Count = 0
