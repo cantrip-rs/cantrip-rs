@@ -1,0 +1,6 @@
+{
+  "name": "Tranquil Domain",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy all non-Aura enchantments."
+}
