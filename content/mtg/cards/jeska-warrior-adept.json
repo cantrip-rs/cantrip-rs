@@ -1,0 +1,12 @@
+{
+  "name": "Jeska, Warrior Adept",
+  "manaCost": "{2}{R}{R}",
+  "type": "Legendary Creature — Human Barbarian Warrior",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "First strike, haste\n{T}: Jeska deals 1 damage to any target.",
+  "keywords": [
+    "FirstStrike",
+    "Haste"
+  ]
+}
