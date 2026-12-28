@@ -1,0 +1,63 @@
+# Biomancer's Familiar targets Hydra Trainer; in response Bot2 returns it to its owner's hand with Unsummon: the target
+# is illegal and the ability does nothing (CR 608.2b). Cast again, Hydra Trainer is a new object (CR 400.7): it adapts 2
+# once, and a second adapt puts nothing on it.
+
+[Bot1 Deck]
+Biomancer's Familiar
+Hydra Trainer
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Biomancer's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hydra Trainer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Biomancer's Familiar.Activate(Bot1.Battlefield.Hydra Trainer)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Hydra Trainer)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hydra Trainer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2

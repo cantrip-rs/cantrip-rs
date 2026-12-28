@@ -1,0 +1,47 @@
+# Biomancer's Familiar beside Skyseer's Chariot naming Hydra Trainer: increases come before reductions (CR 601.2f), so
+# its adapt, {2}{G} and {2} more, costs {2}{G} again - three mana, not {G}. Two mana don't pay it; the third does.
+
+[Bot1 Deck]
+Biomancer's Familiar
+Hydra Trainer
+Skyseer's Chariot
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Biomancer's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hydra Trainer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skyseer's Chariot.Cast
+Bot1.Name(Hydra Trainer)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,66 @@
+# Two Biomancer's Familiars target Hydra Trainer while it has no counters: "the next time it adapts" is the same time
+# for both, so one adapt uses both up although it had no counters to ignore, and the next does nothing. On Bot2's turn
+# one Familiar's ability resolves and Hydra Trainer doesn't adapt; on turn 5 that effect has ended (CR 514.2) and an
+# adapt puts nothing on it. Two reductions leave the {G} of {2}{G}.
+
+[Bot1 Deck]
+Biomancer's Familiar
+Biomancer's Familiar
+Hydra Trainer
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Forest
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Biomancer's Familiar.Cast
+Bot1.Hand.Hydra Trainer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Biomancer's Familiar.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Biomancer's Familiar#1.Activate(Bot1.Battlefield.Hydra Trainer)
+Bot1.Battlefield.Biomancer's Familiar#2.Activate(Bot1.Battlefield.Hydra Trainer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Biomancer's Familiar#1.Activate(Bot1.Battlefield.Hydra Trainer)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Forest#1.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2

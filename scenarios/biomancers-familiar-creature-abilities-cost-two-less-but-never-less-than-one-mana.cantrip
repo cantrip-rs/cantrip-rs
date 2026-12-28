@@ -1,0 +1,73 @@
+# Biomancer's Familiar: "Activated abilities of creatures you control cost {2} less to activate. This effect can't
+# reduce the mana in that cost to less than one mana." Hydra Trainer's adapt ({2}{G}) costs {G}, and Benthic Biomancer's
+# ({1}{U}) {U}: its only generic mana. Pili-Pala's mana ability ({2}, {Q}) costs one mana, not none. Shoreline Ranger's
+# islandcycling in hand costs its whole {2} (the ruling: only creatures on the battlefield), Bot2's Benthic Biomancer
+# still needs two mana, and so does Expedition Map's {2}, no creature's.
+
+[Bot1 Deck]
+Biomancer's Familiar
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Pili-Pala
+Shoreline Ranger
+Forest
+Benthic Biomancer
+Hydra Trainer
+Expedition Map
+Island x10
+
+[Bot2 Deck]
+Island
+Benthic Biomancer
+Forest x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pili-Pala.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Biomancer's Familiar.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Benthic Biomancer.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Benthic Biomancer.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Benthic Biomancer.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Attack(Pili-Pala)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Pili-Pala.Tapped = true
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Pili-Pala.Activate(Color: Blue)
+? Bot1.Mana = {U}
+! Bot1.Hand.Shoreline Ranger.Activate(Mana: short)
+Bot1.Battlefield.Benthic Biomancer.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Benthic Biomancer.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+! Bot2.Battlefield.Benthic Biomancer.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Expedition Map.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Benthic Biomancer.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Expedition Map.Activate(Mana: short)
+
+[Expect]
+Bot2.Battlefield.Benthic Biomancer.Counters.PlusOnePlusOne = (absent)
