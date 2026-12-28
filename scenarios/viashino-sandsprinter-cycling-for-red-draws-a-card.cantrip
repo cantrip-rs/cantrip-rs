@@ -1,0 +1,30 @@
+# Viashino Sandsprinter, cycled for {R} on turn 1 with a Mountain: the card is discarded to the graveyard and Bot1 draws a card in its
+# place. Nothing enters the battlefield from the cycling, and Bot1 holds six cards (the seven opening cards, less the Mountain played
+# and the Sandsprinter discarded, plus the draw).
+
+[Bot1 Deck]
+Viashino Sandsprinter
+Mountain
+Plains
+Plains
+Plains
+Plains
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Viashino Sandsprinter.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Viashino Sandsprinter
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Mountain
