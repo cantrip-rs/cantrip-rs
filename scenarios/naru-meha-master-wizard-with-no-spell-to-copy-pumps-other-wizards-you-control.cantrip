@@ -1,0 +1,58 @@
+# Naru Meha, Master Wizard: "Other Wizards you control get +1/+1." (CR 613.4c, layer 7c) and an enters trigger with no legal target
+# (no instant or sorcery spell you control on the stack): the trigger is removed (CR 603.3d) and nothing is copied. Bot1 casts Naru
+# Meha on turn 1 with Island (U), Mox Sapphire (U), Mox Jet and Mox Pearl. On turn 3 it casts Snapcaster Mage ({1}{U}, a 2/1 Human
+# Wizard) with two Islands; Naru pumps the other Wizard to 3/2 and does not pump itself (it is not "other"), so Naru stays 3/3.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Naru Meha, Master Wizard
+Snapcaster Mage
+Island
+Island x12
+
+[Bot2 Deck]
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Naru Meha, Master Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Snapcaster Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Naru Meha, Master Wizard.Power = 3
+Bot1.Battlefield.Naru Meha, Master Wizard.Toughness = 3
+Bot1.Battlefield.Snapcaster Mage.Subtypes = Human; Wizard
+Bot1.Battlefield.Snapcaster Mage.Power = 3
+Bot1.Battlefield.Snapcaster Mage.Toughness = 2
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
