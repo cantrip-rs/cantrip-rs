@@ -1,0 +1,6 @@
+{
+  "name": "Dismiss",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nDraw a card."
+}
