@@ -1,0 +1,79 @@
+# Inscription of Abundance kicked chooses any number of modes (CR 702.33, 700.2), done in printed order (CR 608.2c): two +1/+1
+# counters on Grizzly Bears (4/4), then Bot1 gains 4 - its greatest power, the counters counted - then the Bears fights Hill
+# Giant and survives its 3 damage. No mode may be chosen twice (the
+# ruling). It costs {1}{G} and the {2}{G} kicker.
+
+[Bot1 Deck]
+Gleemox x5
+Grizzly Bears
+Inscription of Abundance
+Forest x20
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Inscription of Abundance.Cast(Kicked: 1)
+! Bot1.Modes(1; 1)
+Bot1.Modes(1; 2; 3)
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Bot1)
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Damage = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Inscription of Abundance",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Kicker {2}{G}\nChoose one. If this spell was kicked, choose any number instead.\n• Put two +1/+1 counters on target creature.\n• Target player gains X life, where X is the greatest power among creatures they control.\n• Target creature you control fights target creature you don't control."
+}
