@@ -1,0 +1,37 @@
+# Bot2 returns Soul Shred's only target to hand, so the spell does not resolve and Bot1 gains no life (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox x5
+Soul Shred
+Mountain x13
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Unsummon
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Soul Shred.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Soul Shred
+Bot2.Graveyard = Unsummon
