@@ -1,0 +1,6 @@
+{
+  "name": "Crush",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target noncreature artifact."
+}
