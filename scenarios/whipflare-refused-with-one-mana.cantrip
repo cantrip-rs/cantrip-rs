@@ -1,0 +1,30 @@
+# Whipflare ({1}{R}) with one Mountain is short a mana on turn 1, so the cast is refused. On turn 3 Island and Mountain pay it on an
+# empty board: the spell resolves and goes to the graveyard.
+
+[Bot1 Deck]
+Whipflare
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Whipflare.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Whipflare.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Whipflare

@@ -1,0 +1,6 @@
+{
+  "name": "Whipflare",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Whipflare deals 2 damage to each nonartifact creature."
+}
