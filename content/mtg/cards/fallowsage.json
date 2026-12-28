@@ -1,0 +1,8 @@
+{
+  "name": "Fallowsage",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature becomes tapped, you may draw a card."
+}

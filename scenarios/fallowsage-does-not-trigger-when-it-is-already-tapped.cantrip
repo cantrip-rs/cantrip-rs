@@ -1,0 +1,46 @@
+# Omniscience makes every spell free. The first Pressure Point taps Fallowsage: it becomes tapped, and Bot1 draws for the
+# trigger as well as for the spell. The second finds it tapped already, so it does not become tapped and nothing triggers. Three
+# cards in all.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Fallowsage
+Pressure Point
+Pressure Point
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Fallowsage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pressure Point.Cast(Bot1.Battlefield.Fallowsage; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack = Fallowsage
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Library.Count = 18
+Bot1.Hand.Pressure Point.Cast(Bot1.Battlefield.Fallowsage; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 17
