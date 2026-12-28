@@ -7,14 +7,8 @@ fn blue_creature(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
     q.chars(id).is(CardType::Creature) && q.chars(id).colors.has(q.words(asker.source).color(Color::Blue))
 }
 
-/// "Return target creature to its owner's hand. Draw a card." (CR 608.2).
-fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    effects::return_first_target_to_hand(g, item)?;
-    effects::draw(g, item, 1)
-}
-
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[targets::CREATURE], effect),
+    spell: spell(&[targets::CREATURE], effects::return_first_target_to_hand_then_draw_a_card),
     ways: &[freerunning::way_with_cost(Cost::return_to_hand(1, blue_creature), "Freerunning\u{2014}Return a blue creature you control to its owner's hand")],
     ..oracle::ESCAPE_DETECTION
 };

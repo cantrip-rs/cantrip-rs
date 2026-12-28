@@ -1930,6 +1930,14 @@ pub fn first_target_cant_block_this_turn(g: &mut dyn Game, item: &StackItem) -> 
     Ok(())
 }
 
+/// "Target creature can't block this turn. Draw a card." (CR 509.1b, 611.2a, 121.1) as a spell's whole effect; with its only target
+/// illegal the spell does not resolve at all (CR 608.2b), so nothing is drawn then. Stun and Renegade Tactics print it.
+pub fn first_target_cant_block_this_turn_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    first_target_cant_block_this_turn(g, item)?;
+    g.end_sentence();
+    draw(g, item, 1)
+}
+
 /// "[This] deals `N` damage to [target]. If it's a creature, it can't block this turn." (CR 120.3, 509.1b, 611.2a): the target is
 /// judged a creature as the damage is about to be dealt. The restriction is an effect on that creature, not an ability it gains; it
 /// does not depend on the damage, and one that dies is a new object it does not follow (CR 400.7). Nothing at a target no longer
@@ -2192,6 +2200,14 @@ pub fn draw_a_card_then_lose_life_equal_to_cards_in_hand(g: &mut dyn Game, item:
 pub fn draw_two_cards_and_lose_2_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.draw(item.controller, 2);
     g.lose_life(item.controller, 2);
+    Ok(())
+}
+
+/// "You draw three cards and [you] lose 3 life" (CR 121.1, 121.2, 119.3): the controller draws the cards one after another, then
+/// loses the life, which is lost even when the library held fewer than three (CR 121.4). Ambition's Cost and Ancient Craving print it.
+pub fn draw_three_cards_and_lose_3_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.draw(item.controller, 3);
+    g.lose_life(item.controller, 3);
     Ok(())
 }
 
@@ -3606,6 +3622,15 @@ pub fn return_first_target_to_hand_then_draw_if_kicked(g: &mut dyn Game, item: &
     Ok(())
 }
 
+/// "Return target [permanent] to its owner's hand. Draw a card." (CR 400.3, 121.1) as a spell's whole effect. The draw does not ask
+/// whether the permanent moved; with its only target illegal the spell does not resolve at all (CR 608.2b), so nothing is drawn
+/// then. Repulse, Drag Under, Crashing Tide, Escape Detection, Johann's Stopgap and Roadside Blowout print it.
+pub fn return_first_target_to_hand_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    return_first_target_to_hand(g, item)?;
+    g.end_sentence();
+    draw(g, item, 1)
+}
+
 /// "You win the game." (CR 104.2b) as an ability's whole effect. Hellkite Tyrant, Peace in Our Time, Simic Ascendancy, Zenos yae
 /// Galvus and Barren Glory print it, each with its own condition.
 pub fn you_win_the_game(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -4323,6 +4348,14 @@ pub fn target_player_discards<const N: u32>(g: &mut dyn Game, item: &StackItem) 
         crate::discard_chosen(g, player, item.object, N)?;
     }
     Ok(())
+}
+
+/// "Target player discards a card. Draw a card.": the first target's choice of a card (CR 701.9), then the controller's draw, which
+/// comes though that hand was empty (CR 608.2c). With no legal target the spell or ability doesn't resolve (CR 608.2b). Unhinge and
+/// Psychic Symbiont ("target opponent") print it.
+pub fn target_player_discards_a_card_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    target_player_discards::<1>(g, item)?;
+    draw(g, item, 1)
 }
 
 /// "That player mills that many cards" (CR 701.17a): the player the trigger is about mills the amount it carries, whoever controls
@@ -5299,6 +5332,15 @@ pub fn tap_targets(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let permanents = crate::targets::legal_objects(g, item);
     g.tap_together(&permanents);
     Ok(())
+}
+
+/// "Tap [up to N] target creature[s]. Draw a card." (CR 701.26a, 121.1): the targets still legal are tapped, then the controller draws,
+/// whether or not anything became tapped: with no target chosen ("up to") the spell still draws, but with every target it chose
+/// illegal it does not resolve at all (CR 608.2b). Pressure Point (one) and Repel the Darkness (up to two) print it.
+pub fn tap_targets_then_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    tap_targets(g, item)?;
+    g.end_sentence();
+    draw(g, item, 1)
 }
 
 /// "Untap [N] target [permanents]" (CR 701.26, 608.2b): each target that is still legal as the ability resolves. Argothian
@@ -7163,6 +7205,15 @@ pub fn first_target_gains_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Ga
     Ok(())
 }
 
+/// "Target creature gains [keywords] until end of turn. Draw a card." (CR 611.2a, 121.1) as a spell's whole effect, `KEYWORDS` as in
+/// `first_target_gains_until_end_of_turn`; with its only target illegal the spell does not resolve at all (CR 608.2b), so nothing is
+/// drawn then. Leap (flying), Expedite (haste) and Impolite Entrance (trample and haste) print it.
+pub fn first_target_gains_until_end_of_turn_then_draw_a_card<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    first_target_gains_until_end_of_turn::<KEYWORDS>(g, item)?;
+    g.end_sentence();
+    draw(g, item, 1)
+}
+
 /// "It gains [keywords] until end of turn" (CR 611.2a), "it" being the creature the trigger is about (`StackItem::subject`): one
 /// layer 6 change for the rest of the turn from the ability's source; an effect on a creature that is no longer the object it was
 /// does nothing (CR 400.7). `KEYWORDS` as for `first_target_gains_until_end_of_turn`. Seifer Almasy, Atarka, World Render and
@@ -8423,6 +8474,15 @@ pub fn draw_a_card_for_each_artifact_you_control(g: &mut dyn Game, item: &StackI
     let count = crate::artifacts_you_control(g, item.controller) as u32;
     g.draw(item.controller, count);
     Ok(())
+}
+
+/// "Draw a card for each [subtype] you control" (CR 121.2, 608.2h), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): the permanents with
+/// that subtype, creatures or not, the ability's controller controls as it resolves, its own source among them if it is one; the type
+/// is read through the words of the source's text (CR 612.2). Mass Appeal (Humans), Ribbons of the Reikai (Spirits), Flow of Ideas
+/// (Islands), Sea Gate Loremaster (Allies) and The Spirit Oasis (Shrines) print it.
+pub fn draw_a_card_for_each_of_subtype_you_control<const SUBTYPE: u16>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let count = crate::permanents_with_subtype_you_control(g, item.controller, crate::lands::word(g, item.object, SUBTYPE)) as u32;
+    draw(g, item, count)
 }
 
 /// "Draw a card for each green creature you control" (CR 121.1, 608.2h): counted as the ability resolves, its own source among
