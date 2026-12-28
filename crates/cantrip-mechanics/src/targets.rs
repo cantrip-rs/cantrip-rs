@@ -281,6 +281,15 @@ fn nonred_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// Strafe prints it.
 pub const NONRED_CREATURE: TargetSpec = target(nonred_creature_filter);
 
+fn nonwhite_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).colors.has(q.words(asker.source).color(Color::White)))
+}
+
+/// "Target nonwhite creature" (CR 115.1, 105.2): a creature on the battlefield that is not white as the layers give it now, a
+/// colorless one included; the color is a word of the asking object's text (CR 612.2). Checked again as the ability resolves (CR
+/// 608.2b). Sunlance prints it.
+pub const NONWHITE_CREATURE: TargetSpec = target(nonwhite_creature_filter);
+
 fn nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).colors.has(q.words(asker.source).color(Color::Black)))
 }
