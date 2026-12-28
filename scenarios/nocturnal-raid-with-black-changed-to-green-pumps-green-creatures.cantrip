@@ -1,0 +1,53 @@
+# Sleight of Mind changes "black" to "green" in Nocturnal Raid's text on the stack (CR 612.2): the green Llanowar Elves is 3/1 and the black Carrion
+# Feeder stays 1/1.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Nocturnal Raid
+Mox Sapphire
+Sleight of Mind
+Mox Emerald
+Llanowar Elves
+Mox Jet
+Carrion Feeder
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nocturnal Raid.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Nocturnal Raid)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Carrion Feeder.Power = 1
