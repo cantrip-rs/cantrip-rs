@@ -6,8 +6,7 @@ use cantrip_oracle as oracle;
 /// dealt combat damage to you is destroyed if it is still a permanent (CR 400.7), and the token is made either way.
 fn destroy_that_creature_and_create_a_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::destroy_subject(g, item)?;
-    tokens::create_by_rule(g, item.controller, &tokens::WHITE_BLACK_FLYING_SPIRIT, 1, false)?;
-    Ok(())
+    tokens::create_a_white_and_black_spirit(g, item)
 }
 
 pub static CARD: CardDef = CardDef {
@@ -19,3 +18,5 @@ pub static CARD: CardDef = CardDef {
     statics: &[protection::from_type::<{ CardType::Creature as u8 }>("Protection from creatures")],
     ..oracle::TEYSA_ENVOY_OF_GHOSTS
 };
+
+pub static EXTRA: &[&CardDef] = &[&tokens::WHITE_BLACK_FLYING_SPIRIT];

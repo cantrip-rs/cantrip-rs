@@ -1,0 +1,34 @@
+# "Green" is a word of Tervigon's text (CR 612.2): with Sleight of Mind making it blue, the Tyranid it creates is blue (CR 612.2a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Tervigon
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tervigon.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Tervigon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Tervigon > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Tyranid Token#2.Colors = Blue
