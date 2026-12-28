@@ -1,0 +1,8 @@
+{
+  "name": "Ranger of Eos",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier Ranger",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library for up to two creature cards with mana value 1 or less, reveal them, put them into your hand, then shuffle."
+}
