@@ -1,0 +1,83 @@
+# Twins of Discord attacks and Bot1 chooses even. Bot2's Memnite (0) and Grizzly Bears (2) can't block, and nor can the
+# Ashcoat Bear (2) flashed in after the choice (CR 611.2c); Raging Goblin (1) can. Then with Bot2 dealt damage, Bot1's
+# Memnite, a colorless creature, enters with two +1/+1 counters (CR 702.54a); Bot1's red Raging Goblin and Bot2's own
+# Ornithopter don't.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Twins of Discord
+Memnite
+Raging Goblin
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Raging Goblin
+Memnite
+Grizzly Bears
+Ashcoat Bear
+Forest
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Twins of Discord.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Attack(Twins of Discord > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Even)
+Bot1.Pass
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Ashcoat Bear.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Ashcoat Bear.Power = 2
+! Bot2.Block(Grizzly Bears > Twins of Discord)
+! Bot2.Block(Memnite > Twins of Discord)
+! Bot2.Block(Ashcoat Bear > Twins of Discord)
+[T5 Bot1.Main2]
+? Bot2.Life = 12
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Raging Goblin.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Twins of Discord.Counters.PlusOnePlusOne = (absent)

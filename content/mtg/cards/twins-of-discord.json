@@ -1,0 +1,8 @@
+{
+  "name": "Twins of Discord",
+  "manaCost": "{7}",
+  "type": "Creature — Eldrazi",
+  "power": 8,
+  "toughness": 6,
+  "oracleText": "Whenever you attack, choose odd or even. Creatures with mana value of that quality can't block this turn. (Zero is even.)\nEach other colorless creature you control has bloodthirst 2. (If an opponent was dealt damage this turn, that creature enters with two additional +1/+1 counters on it.)"
+}

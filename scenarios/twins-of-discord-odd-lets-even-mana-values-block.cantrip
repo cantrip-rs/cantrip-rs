@@ -1,0 +1,55 @@
+# Twins of Discord attacks and Bot1 chooses odd: Bot2's Raging Goblin (1) can't block, its Memnite (0) can. The rule
+# ends with the turn: on turn 5 Bot1 chooses even and the Goblin blocks.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Twins of Discord
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Raging Goblin
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Twins of Discord.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Twins of Discord > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Odd)
+! Bot2.Block(Raging Goblin > Twins of Discord)
+Bot2.Block(Memnite > Twins of Discord)
+[T3 Bot1.Main2]
+? Bot2.Battlefield = Raging Goblin
+[T5 Bot1.Main1]
+Bot1.Attack(Twins of Discord > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Even)
+Bot2.Block(Raging Goblin > Twins of Discord)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0
