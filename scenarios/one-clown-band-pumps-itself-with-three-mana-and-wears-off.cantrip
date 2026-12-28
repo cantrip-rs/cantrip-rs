@@ -1,0 +1,53 @@
+# One-Clown Band ({1}{R} Robot; {2}{R}: Target Robot gets +2/+0 until end of turn). It is cast on turn 1 with Black Lotus (red); on turn 5 three Mountains pay
+# {2}{R} and it targets itself, so it is 3/3 until the end of turn, then 1/3 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+One-Clown Band
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.One-Clown Band.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.One-Clown Band.Activate(Target: One-Clown Band)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.One-Clown Band.Power = 3
+? Bot1.Battlefield.One-Clown Band.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.One-Clown Band.Power = 1
+
+[Expect]
+Bot1.Battlefield.One-Clown Band.Power = 1
+Bot1.Battlefield.One-Clown Band.Toughness = 3
