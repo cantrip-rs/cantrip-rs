@@ -1,0 +1,44 @@
+# Cemetery Gatekeeper with a Forest exiled: a land Bot2 puts onto the battlefield with Rampant Growth is not played and deals no damage
+# (nor does the sorcery, which shares no type); the land Bot2 then plays costs it 2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Diamond
+Forest
+Cemetery Gatekeeper
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Rampant Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Diamond.Cast
+Bot1.Accept
+Bot1.Choose(Forest)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cemetery Gatekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+? Exile = Forest
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Search(Island)
+? Bot2.Life = 20
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Count = 2
