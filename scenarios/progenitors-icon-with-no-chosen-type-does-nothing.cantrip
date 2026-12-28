@@ -1,0 +1,52 @@
+# Mirage Mirror that became a copy of Progenitor's Icon has no chosen type, so the last ability does nothing (the
+# ruling): in Bot2's upkeep Llanowar Elves still can't be cast. The Icon it copied, choosing Elf, then lets it be cast.
+
+[Bot1 Deck]
+Progenitor's Icon
+Mirage Mirror
+Mox Emerald
+Mox Jet
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Progenitor's Icon.Cast
+Bot1.Modes(Elf)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mirage Mirror.Cast
+Bot1.Hand.Forest.Play
+[T6 Bot2.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Progenitor's Icon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Progenitor's Icon#2.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Progenitor's Icon#1.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+
+[Expect]
+Turn = 6

@@ -1,0 +1,50 @@
+# Two Progenitor's Icons, both choosing Elf, both activated in Bot2's upkeep: the next Elf spell is the same spell for
+# both, so Llanowar Elves uses both up and Elvish Mystic can't be cast.
+
+[Bot1 Deck]
+Progenitor's Icon
+Progenitor's Icon
+Mox Emerald
+Mox Jet
+Mox Ruby
+Black Lotus
+Llanowar Elves
+Elvish Mystic
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Progenitor's Icon.Cast
+Bot1.Modes(Elf)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Progenitor's Icon.Cast
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Upkeep]
+Bot1.Battlefield.Progenitor's Icon#1.Activate(Ability: flash)
+Bot1.Battlefield.Progenitor's Icon#2.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+! Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Elvish Mystic.Cast
+
+[Expect]
+Bot1.Hand = Elvish Mystic

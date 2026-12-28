@@ -1,0 +1,53 @@
+# Progenitor's Icon choosing Dryad is destroyed by Shatter in response to its ability: the type chosen is the one it
+# last had (CR 608.2h, 113.7a). Dryad Arbor is a Dryad, but a land is played, not cast (CR 305.1): Bot1 can't play it in
+# Bot2's turn. Loam Dryad is a spell and can be cast.
+
+[Bot1 Deck]
+Progenitor's Icon
+Mox Emerald
+Mox Jet
+Mox Ruby
+Dryad Arbor
+Loam Dryad
+Island x12
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Progenitor's Icon.Cast
+Bot1.Modes(Dryad)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Progenitor's Icon)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Progenitor's Icon
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Loam Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Loam Dryad; Mox Emerald; Mox Jet; Mox Ruby

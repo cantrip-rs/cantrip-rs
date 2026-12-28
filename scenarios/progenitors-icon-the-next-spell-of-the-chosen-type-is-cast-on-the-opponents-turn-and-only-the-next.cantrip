@@ -1,0 +1,49 @@
+# Progenitor's Icon choosing Elf: "{T}: The next spell of the chosen type you cast this turn can be cast as though it
+# had flash" (CR 601.3b, 702.8a). In Bot2's upkeep Llanowar Elves can't be cast, nor, once the ability has resolved, can
+# a Goblin; the Elf can, and has no flash itself. That was the next Elf spell: the second can't be cast. "{T}: Add one
+# mana of any color" pays for the Goblin on turn 5.
+
+[Bot1 Deck]
+Progenitor's Icon
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Elvish Mystic
+Skirk Prospector
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Progenitor's Icon.Cast
+Bot1.Modes(Elf)
+[T4 Bot2.Upkeep]
+! Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Skirk Prospector.Cast
+Bot1.Hand.Llanowar Elves.Cast
+! Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+? Bot1.Battlefield = Llanowar Elves; Mox Emerald; Mox Jet; Mox Ruby; Progenitor's Icon
+[T5 Bot1.Main1]
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: any color; Color: Red)
+Bot1.Hand.Skirk Prospector.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Llanowar Elves; Mox Emerald; Mox Jet; Mox Ruby; Progenitor's Icon; Skirk Prospector
