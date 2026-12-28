@@ -1,0 +1,46 @@
+# Final Judgment exiles both players' creatures, an indestructible Darksteel Myr among them, and leaves the Sol Ring (CR 406.2).
+# Final Judgment {4}{W}{W}: Sorcery - Exile all creatures.
+
+[Bot1 Deck]
+Final Judgment
+Black Lotus
+Mox Pearl
+Sol Ring
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Darksteel Myr
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Hand.Final Judgment.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Final Judgment.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Darksteel Myr; Ornithopter
+Bot1.Battlefield.Sol Ring.Tapped = true
+Bot2.Battlefield.Count = 0

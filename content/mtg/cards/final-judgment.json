@@ -1,0 +1,6 @@
+{
+  "name": "Final Judgment",
+  "manaCost": "{4}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile all creatures."
+}
