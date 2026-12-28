@@ -1,0 +1,36 @@
+# Servant of Tymaret attacks Bot2 on turn 4 of a three-player game and untaps on turn 7: Bot2 and Bot3 each lose 1 life, and Bot1 gains the 2
+# lost this way (CR 119.3).
+
+[Bot1 Deck]
+Gleemox x3
+Servant of Tymaret
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Servant of Tymaret.Cast
+[T4 Bot1.Main1]
+Bot1.Attack(Servant of Tymaret > Bot2)
+[T7 Bot1.Upkeep]
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 19
