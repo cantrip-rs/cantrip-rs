@@ -1,0 +1,92 @@
+# The Book of Exalted Deeds. Turn 1 ends without life gained: no Angel. On turn 3 Healing Salve gives Bot1 exactly 3 life, and the end step an
+# Angel. The Book's ability is refused while a spell is on the stack; on turn 5 it exiles the Book, and Vampire Hexmage takes the enlightened counter off the Angel, which keeps
+# the ability (the 2021-07-23 ruling). Bot2 Bolts Bot1 to 0 life on turn 6, and nobody loses (CR 104.3). On turn 8 Bot2 gains control of the
+# Angel: "you" is Bot2 now, and Bot1, at 0 life, loses.
+
+[Life]
+Bot1: 3
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+The Book of Exalted Deeds
+Healing Salve
+Vampire Hexmage
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Lightning Bolt
+Lightning Bolt
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.The Book of Exalted Deeds.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Angel Token = (absent)
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+[T5 Bot1.Main1]
+? Bot1.Life = 6
+? Bot1.Battlefield.Angel Token.Power = 3
+? Bot1.Battlefield.Angel Token.Toughness = 3
+? Bot1.Battlefield.Angel Token.Colors = White
+? Bot1.Battlefield.Angel Token.Keywords = Flying
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+! Bot1.Battlefield.The Book of Exalted Deeds.Activate(Bot1.Battlefield.Angel Token)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.The Book of Exalted Deeds.Activate(Bot1.Battlefield.Vampire Hexmage)
+Bot1.Battlefield.The Book of Exalted Deeds.Activate(Bot1.Battlefield.Angel Token)
+? Exile = The Book of Exalted Deeds
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel Token.Counters.Enlightened = 1
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Angel Token)
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Angel Token.Counters.Enlightened = (absent)
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T7 Bot1.Main1]
+? Bot1.Life = 0
+? Bot1.Status = (absent)
+? Result = InProgress
+[T8 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Angel Token)
+
+[Expect]
+Result = Bot2 won
+Bot1.LostTo = Life

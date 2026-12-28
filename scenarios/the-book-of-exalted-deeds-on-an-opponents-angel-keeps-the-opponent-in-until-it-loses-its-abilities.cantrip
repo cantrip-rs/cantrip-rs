@@ -1,0 +1,77 @@
+# The Book of Exalted Deeds on Bot2's Baneslayer Angel: Bot2 can't lose, and Bot1 can't win (CR 104.2b, 104.3e). Bot1's Thassa's Oracle with 2 cards
+# in the library wins nothing, and Lightning Bolt leaves Bot2 at 0 life. Turn to Frog takes all the Angel's abilities, the given one
+# too (CR 613.7), and Bot2 loses.
+
+[Life]
+Bot2: 3
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+The Book of Exalted Deeds
+Thassa's Oracle
+Lightning Bolt
+Turn to Frog
+Island
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Baneslayer Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.The Book of Exalted Deeds.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Battlefield.Gleemox#5.Activate(Color: White)
+Bot2.Hand.Baneslayer Angel.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.The Book of Exalted Deeds.Activate(Bot2.Battlefield.Baneslayer Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 2
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Hand.Thassa's Oracle.Cast
+[T5 Bot1.Main2]
+? Result = InProgress
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+[T7 Bot1.Main1]
+? Bot2.Life = 0
+? Result = InProgress
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Turn to Frog.Cast(Bot2.Battlefield.Baneslayer Angel)
+
+[Expect]
+Result = Bot1 won
+Bot2.LostTo = Life
