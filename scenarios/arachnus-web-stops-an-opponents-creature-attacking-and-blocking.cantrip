@@ -1,0 +1,57 @@
+# Arachnus Web {2}{G} is refused one mana short and refuses a land and a player as its target. On Bot2's Memnite, power 1, it stays through
+# every end step: Memnite can't block Phyrexian Walker on turn 3 and can't attack on turn 4.
+
+[Bot1 Deck]
+Black Lotus
+Arachnus Web
+Forest
+Mox Pearl
+Phyrexian Walker
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Arachnus Web.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Arachnus Web.Cast(Bot1.Battlefield.Forest)
+! Bot1.Hand.Arachnus Web.Cast(Bot2)
+Bot1.Hand.Arachnus Web.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Phyrexian Walker > Bot2)
+[T3 Bot1.DeclareBlockers]
+! Bot2.Block
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Arachnus Web.AttachedTo = Memnite

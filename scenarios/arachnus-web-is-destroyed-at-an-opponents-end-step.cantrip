@@ -1,0 +1,47 @@
+# Arachnus Web: "the end step" is every player's. Its Memnite has power 1 at Bot1's end step; on Bot2's turn Giant Growth makes it 4/4, and
+# the Web is destroyed at Bot2's end step.
+
+[Bot1 Deck]
+Black Lotus
+Arachnus Web
+Memnite
+Giant Growth
+Forest
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Arachnus Web.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Arachnus Web.AttachedTo = Memnite
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Arachnus Web = (absent)

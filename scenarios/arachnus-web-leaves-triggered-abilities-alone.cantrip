@@ -1,0 +1,49 @@
+# Arachnus Web on Bot2's Soul Warden: only activated abilities are stopped (CR 602.1, 603.1), so the Warden's trigger still gives Bot2 1
+# life when a Memnite enters.
+
+[Bot1 Deck]
+Black Lotus
+Arachnus Web
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Soul Warden
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Soul Warden.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Arachnus Web.Cast(Bot2.Battlefield.Soul Warden)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Life = 21
+Bot1.Battlefield.Arachnus Web.AttachedTo = Soul Warden

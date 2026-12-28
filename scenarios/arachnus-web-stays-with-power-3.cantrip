@@ -1,0 +1,48 @@
+# Arachnus Web on Bot1's Ornithopter, which Giant Growth makes 3/5: power 3 is below 4 as the end step begins, so the ability does not
+# trigger (CR 603.4) and the Web stays.
+
+[Bot1 Deck]
+Black Lotus
+Arachnus Web
+Ornithopter
+Giant Growth
+Forest
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Arachnus Web.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 3
+[T1 Bot1.End]
+? Bot1.Battlefield.Ornithopter.Power = 3
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Arachnus Web.AttachedTo = Ornithopter
