@@ -1,0 +1,37 @@
+# Maulfist Squad (4/2 with its counter) has menace: Memnite alone cannot block it, and Memnite with Ornithopter can.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Maulfist Squad
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Maulfist Squad.Cast
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Maulfist Squad > Bot2)
+! Bot2.Block(Memnite > Maulfist Squad)
+Bot2.Block(Memnite > Maulfist Squad; Ornithopter > Maulfist Squad)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot1.Battlefield.Maulfist Squad.Damage = 1
