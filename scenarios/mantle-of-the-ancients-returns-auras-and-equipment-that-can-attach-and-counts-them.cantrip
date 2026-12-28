@@ -1,0 +1,75 @@
+# Mantle of the Ancients: Bot1's two Faithless Lootings discard Holy Strength, Short Sword and Wild Growth (an Aura that can
+# enchant only a land). The enters trigger targets all three, not Bot2's Unholy Strength, nor a sorcery: Holy Strength and Short
+# Sword return attached to the Grizzly Bears, Wild Growth stays (the ruling of 2021-07-23). The Bears get +1/+1 for each of the
+# three Auras and Equipment attached, Mantle included: 2/2 + 1/2 + 1/1 + 3/3 = 7/8.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Faithless Looting
+Holy Strength
+Short Sword
+Grizzly Bears
+Wild Growth
+Faithless Looting
+Mantle of the Ancients
+Black Lotus
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Faithless Looting
+Unholy Strength
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Short Sword)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Unholy Strength; Forest)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wild Growth; Plains)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mantle of the Ancients.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Unholy Strength)
+! Bot1.Target(Faithless Looting)
+Bot1.Target(Holy Strength; Short Sword; Wild Growth)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 7
+Bot1.Battlefield.Grizzly Bears.Toughness = 8
+Bot1.Battlefield.Holy Strength.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Short Sword.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Wild Growth = (absent)

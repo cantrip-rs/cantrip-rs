@@ -1,0 +1,66 @@
+# Mantle of the Ancients destroyed by Disenchant with its enters trigger on the stack: "enchanted creature" is the one it was
+# last attached to (the ruling of 2021-07-23), so Holy Strength still returns attached to Nacatl Savage. The Savage has protection
+# from artifacts, so Short Sword can't equip it and enters unattached (CR 301.5e).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Faithless Looting
+Holy Strength
+Nacatl Savage
+Mantle of the Ancients
+Black Lotus
+Short Sword
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nacatl Savage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Short Sword)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mantle of the Ancients.Cast(Nacatl Savage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Holy Strength; Short Sword)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Mantle of the Ancients)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mantle of the Ancients = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Holy Strength.AttachedTo = Nacatl Savage
+Bot1.Battlefield.Nacatl Savage.Power = 3
+Bot1.Battlefield.Nacatl Savage.Toughness = 3
+Bot1.Battlefield.Short Sword.AttachedTo = (absent)
+Bot1.Battlefield.Short Sword.Types = Artifact

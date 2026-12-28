@@ -1861,7 +1861,7 @@ pub trait Game: Query {
     /// (CR 702.16c), not the Aura itself, and the Aura no creature (CR 303.4d); an Equipment a creature it could equip
     /// (CR 301.5e). Not targeting, so hexproof does not matter. Unlike `can_attach`, for an object not yet on the battlefield.
     /// An effect that has its player choose the Auras and their hosts offers only these (CR 303.4f; Storm Herald's ruling: an
-    /// Aura that can't legally enchant a creature you control can't be returned): Storm Herald, Mantle of the Ancients,
+    /// Aura that can't legally enchant a creature you control can't be returned): Storm Herald,
     /// Nomad Mythmaker, Bruna, Light of Alabaster, Evershrike, Liberated Livestock, Auratouched Mage and Sovereigns of Lost
     /// Alara's "an Aura card that could enchant it".
     fn could_enter_attached(&mut self, object: ObjectId, controller: PlayerId, host: ObjectId) -> bool;
