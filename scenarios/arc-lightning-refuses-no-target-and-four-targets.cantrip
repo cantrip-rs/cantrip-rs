@@ -1,0 +1,37 @@
+# Arc Lightning takes one, two or three targets: with no target chosen (Bot1.Divide()) and with four (both players, Bot2's Memnite and
+# Steel Wall) the target choice is refused, then 3 damage is divided as before: 1 to the Memnite (dies), 1 to the Steel Wall, 1 to Bot2 (20 -> 19).
+# Black Lotus (red) pays {2}{R} on turn 3.
+[Bot1 Deck]
+Black Lotus
+Arc Lightning
+Mountain x20
+[Bot2 Deck]
+Memnite
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Arc Lightning.Cast
+! Bot1.Divide()
+! Bot1.Divide(Bot1: 1; Bot2: 1; Bot2.Battlefield.Memnite: 1; Bot2.Battlefield.Steel Wall: 0)
+Bot1.Divide(Bot2.Battlefield.Memnite: 1; Bot2.Battlefield.Steel Wall: 1; Bot2: 1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
+Bot2.Battlefield.Steel Wall.Damage = 1

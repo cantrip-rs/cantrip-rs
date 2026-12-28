@@ -1,0 +1,6 @@
+{
+  "name": "Arc Lightning",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Arc Lightning deals 3 damage divided as you choose among one, two, or three targets."
+}
