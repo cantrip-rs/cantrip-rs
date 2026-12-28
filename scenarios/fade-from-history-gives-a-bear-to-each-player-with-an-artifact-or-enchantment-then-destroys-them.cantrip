@@ -1,0 +1,49 @@
+# Fade from History with three players: Bot1 (Mox Emerald) and Bot2 (Honor of the Pure, an enchantment) each get a Bear; Bot3,
+# who controls only a creature, gets none, though it is made before anything is destroyed. Then every artifact and enchantment
+# is destroyed, Bot1's and Bot2's alike, and the Bears and the creature stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Fade from History
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Honor of the Pure
+Island x20
+
+[Bot3 Deck]
+Forest
+Elvish Mystic
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Honor of the Pure.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Elvish Mystic.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fade from History.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Battlefield.Bear Token.Power = 2
+Bot1.Battlefield.Bear Token.Colors = Green
+Bot2.Battlefield.Bear Token.Toughness = 2
+Bot3.Battlefield.Bear Token = (absent)
+Bot3.Battlefield.Elvish Mystic.Power = 1
+Bot1.Battlefield.Mox Emerald = (absent)
+Bot2.Battlefield.Honor of the Pure = (absent)
