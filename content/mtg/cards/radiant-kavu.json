@@ -1,0 +1,8 @@
+{
+  "name": "Radiant Kavu",
+  "manaCost": "{R}{G}{W}",
+  "type": "Creature — Kavu",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{R}{G}{W}: Prevent all combat damage blue creatures and black creatures would deal this turn."
+}

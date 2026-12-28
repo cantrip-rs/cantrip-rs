@@ -1,0 +1,74 @@
+# Radiant Kavu stops combat damage "blue creatures and black creatures would deal", whoever controls them, and no other. On turn 4 Bot2's red Goblin
+# Piker, white Savannah Lions and colorless Memnite attack; Bot1's blue Merfolk of the Pearl Trident blocks the Piker. With the ability resolved the
+# Merfolk's damage is prevented (the 2/1 Piker lives, the Merfolk dies), and the Lions and the Memnite deal their 3 (20 -> 17).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Radiant Kavu
+Merfolk of the Pearl Trident
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Goblin Piker
+Savannah Lions
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Radiant Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker; Savannah Lions; Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Merfolk of the Pearl Trident > Goblin Piker)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Radiant Kavu.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Goblin Piker.Damage = 0
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Merfolk of the Pearl Trident
