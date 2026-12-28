@@ -1,0 +1,11 @@
+{
+  "name": "Chandra's Firemaw",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Hellion",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Haste\nWhen this creature enters, you may search your library and/or graveyard for a card named Chandra, Flame's Catalyst, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "keywords": [
+    "Haste"
+  ]
+}

@@ -1,0 +1,65 @@
+# Chandra's Firemaw, cast on turn 3, attacks the same turn because of haste (CR 702.10b), and Bot2 takes 4. Bot1 accepts the "may" and
+# searches both zones: an Island is refused, Chandra, Flame's Catalyst is taken from the library and revealed, and the library is shuffled
+# (CR 701.23, 701.24): Reverse turns it over, so the Forest at the bottom is on top.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Chandra's Firemaw
+Swamp
+Swamp
+Swamp
+Island
+Island
+Chandra, Flame's Catalyst
+Island
+Forest
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chandra's Firemaw.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Chandra, Flame's Catalyst)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Chandra's Firemaw > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Revealed = Chandra, Flame's Catalyst
+Bot1.Shuffles = 1
+Bot1.Library.Count = 3
+Bot1.Library.Top = Forest
