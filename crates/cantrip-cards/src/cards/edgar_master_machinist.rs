@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{cast_from_your_graveyard, history, next_creature_counter, pump, triggers::THIS_ATTACKS};
+use cantrip_mechanics::{cast_from_your_graveyard, effects, history, next_creature_counter, triggers::THIS_ATTACKS};
 use cantrip_oracle as oracle;
 
 /// "Once during each of your turns, you may cast an artifact spell from your graveyard" (CR 601.3, 604.1): on your turn only,
@@ -19,28 +19,12 @@ fn enters_tapped(_: &dyn Query, _: &Asker, _: ObjectId, proposal: &mut Proposal)
     }
 }
 
-/// The greatest mana value among artifacts you control (CR 202.3), 0 with none. Edgar is not an artifact itself.
-fn greatest_mana_value_among_artifacts_you_control(q: &dyn Query, player: PlayerId) -> i32 {
-    q.permanents_of(player)
-        .into_iter()
-        .filter(|&id| q.chars(id).is(CardType::Artifact))
-        .map(|id| q.mana_value(id) as i32)
-        .max()
-        .unwrap_or(0)
-}
-
 /// "Tools — Whenever Edgar attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control"
-/// (CR 608.2h): X is counted on resolution.
-fn grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = greatest_mana_value_among_artifacts_you_control(g, item.controller);
-    pump(g, item.object, item.object, x, 0);
-    Ok(())
-}
-
+/// (CR 608.2h): the shared greatest-artifact pump, which counts X on resolution.
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         THIS_ATTACKS,
-        grow,
+        effects::this_gets_plus_x_plus_0_for_greatest_artifact_mana_value,
         "Tools \u{2014} Whenever Edgar attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control.",
     )],
     granted_ways: &[GrantedWay {

@@ -482,6 +482,22 @@ pub fn this_gets_plus_x_plus_0_for_artifacts_you_control(g: &mut dyn Game, item:
     Ok(())
 }
 
+/// "This creature gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control" (CR 202.3, 608.2h,
+/// 611.2a): X is the greatest mana value of an artifact you control, 0 with none, counted once as the ability resolves. An artifact
+/// creature counts itself. It does nothing once the creature has left the battlefield (CR 400.7). Pyreswipe Hawk and Edgar, Master
+/// Machinist print it.
+pub fn this_gets_plus_x_plus_0_for_greatest_artifact_mana_value(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let x = g
+        .permanents_of(item.controller)
+        .into_iter()
+        .filter(|&id| g.chars(id).is(CardType::Artifact))
+        .map(|id| g.mana_value(id) as i32)
+        .max()
+        .unwrap_or(0);
+    crate::pump(g, item.object, item.object, x, 0);
+    Ok(())
+}
+
 /// "Target creature gets +X/+X until end of turn, where X is the number of creatures you control" (CR 608.2h, 611.2a): X is counted
 /// once, as the spell or ability resolves; with the target illegal nothing happens (CR 608.2b). Elder of Laurels, Frontline Rush
 /// and King Harald's Revenge print it.
