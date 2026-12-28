@@ -1,0 +1,6 @@
+{
+  "name": "Kiss of Death",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Kiss of Death deals 4 damage to target opponent or planeswalker. You gain 4 life."
+}
