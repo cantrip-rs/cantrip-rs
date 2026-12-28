@@ -1,0 +1,43 @@
+# Creeping Crystal Coating (CR 613.1f, 111.10b): the granted "Whenever this creature attacks, create a Food token" is the enchanted
+# creature's own ability, so its controller makes the Food and not the controller of the Aura. Bot2's Llanowar Elves is enchanted by
+# Bot1's Coating on turn 3 (Black Lotus pays for it). When Bot2 attacks with the Elves on turn 4, Bot2 gets the Food and Bot1
+# gets none.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Creeping Crystal Coating
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Creeping Crystal Coating.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Llanowar Elves.Toughness = 4
+? Bot2.Battlefield.Food Token.Types = Artifact
+? Bot1.Battlefield.Food Token = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Forest; Creeping Crystal Coating
+Bot2.Battlefield = Forest; Llanowar Elves; Food Token
