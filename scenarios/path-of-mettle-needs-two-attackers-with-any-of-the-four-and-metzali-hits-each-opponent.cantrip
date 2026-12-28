@@ -1,0 +1,64 @@
+# Raging Goblin attacking with Memnite is one creature with any of the four abilities: nothing. With Sun Sentinel it is two, and Path
+# of Mettle transforms. Metzali deals 2 damage to each opponent, and its first ability gives any color. On a turn with no attack its
+# last ability finds no creature to choose and destroys nothing.
+
+[Bot1 Deck]
+Mox Ruby
+Plains
+Path of Mettle
+Memnite
+Raging Goblin
+Sun Sentinel
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Path of Mettle.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Sun Sentinel.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Raging Goblin > Bot2; Memnite > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Path of Mettle.Types = Enchantment
+? Bot2.Life = 18
+[T10 Bot1.Main1]
+Bot1.Attack(Raging Goblin > Bot2; Sun Sentinel > Bot2)
+[T10 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Metzali, Tower of Triumph.Activate(Ability: deals 2 damage)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Metzali, Tower of Triumph.Activate(Ability: Choose a creature at random)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 0
+[T16 Bot1.Main1]
+Bot1.Battlefield.Metzali, Tower of Triumph.Activate(Ability: any color; Color: Blue)
+
+[Expect]
+Bot1.Mana = {U}
+Bot2.Life = 13
+Bot3.Life = 18
+Bot1.Life = 20

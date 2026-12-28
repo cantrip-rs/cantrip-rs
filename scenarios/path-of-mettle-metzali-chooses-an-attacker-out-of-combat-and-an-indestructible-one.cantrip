@@ -1,0 +1,83 @@
+# White Knight (first strike) and Fencing Ace (double strike) are two of the four abilities and transform Path of Mettle. Reconnaissance
+# removes the Knight from combat: it attacked this turn all the same, and the die makes it Metzali's choice of the two. Two turns after
+# Boros Charm makes the Ace indestructible: it is chosen and not destroyed (the rulings).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+White Knight
+Path of Mettle
+Black Lotus
+Reconnaissance
+Fencing Ace
+Plains
+Sol Ring
+Boros Charm
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Dice]
+1; 1
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Path of Mettle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Reconnaissance.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.White Knight.Damage = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fencing Ace.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(White Knight; Fencing Ace)
+[T5 Bot1.Blockers]
+Bot1.Battlefield.Reconnaissance.Activate(White Knight)
+[T5 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Metzali, Tower of Triumph.Activate(Ability: Choose a creature at random)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.White Knight = (absent)
+? Bot1.Battlefield.Fencing Ace.Tapped = true
+[T9 Bot1.Main1]
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Fencing Ace)
+[T9 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Boros Charm.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Metzali, Tower of Triumph.Activate(Ability: Choose a creature at random)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Fencing Ace.Tapped = true
+Bot1.Battlefield.Metzali, Tower of Triumph.Tapped = true

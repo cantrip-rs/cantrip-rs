@@ -1,0 +1,61 @@
+# Path of Mettle deals 1 damage to each creature with none of the four abilities: Memnite dies, Raging Goblin (haste) and Sun
+# Sentinel (vigilance) don't. The two attack with one each and transform it. Metzali then chooses at random between the two that
+# attacked: the die shows 2, Raging Goblin. Ornithopter, which didn't attack, is no candidate.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Plains
+Raging Goblin
+Sun Sentinel
+Sol Ring
+Path of Mettle
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sun Sentinel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Path of Mettle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Ornithopter
+? Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Attack(Raging Goblin; Sun Sentinel)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Metzali, Tower of Triumph.Types = Land
+? Bot2.Life = 17
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Metzali, Tower of Triumph.Activate(Ability: Choose a creature at random)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Metzali, Tower of Triumph; Mox Ruby; Plains; Plains; Sol Ring; Sun Sentinel
+Bot1.Graveyard = Raging Goblin; Black Lotus
+Bot2.Battlefield = Ornithopter
