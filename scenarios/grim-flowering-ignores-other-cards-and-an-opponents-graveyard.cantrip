@@ -1,0 +1,37 @@
+# Omniscience makes every spell free. Lightning Bolt puts Bot2's Memnite in Bot2's graveyard. Bot1's own graveyard holds an
+# artifact, a sorcery and an instant and no creature card, so Grim Flowering draws nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Grim Flowering
+Lightning Bolt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+Bot1.Hand.Grim Flowering.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 20

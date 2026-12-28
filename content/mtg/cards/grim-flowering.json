@@ -1,0 +1,6 @@
+{
+  "name": "Grim Flowering",
+  "manaCost": "{5}{G}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card for each creature card in your graveyard."
+}
