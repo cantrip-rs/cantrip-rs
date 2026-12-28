@@ -1,0 +1,45 @@
+# Reki, the History of Kamigawa: "Whenever you cast a legendary spell, draw a card." A Memnite and a Mox (not legendary) draw
+# nothing; a legendary artifact (Mox Opal) and a legendary creature (Isamaru, Hound of Konda) each draw one (the ruling:
+# spells of any type with the supertype). Reki is not on the battlefield as she is cast, so her own cast draws nothing. A
+# legendary land played is no spell.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Reki, the History of Kamigawa
+Memnite
+Mox Opal
+Isamaru, Hound of Konda
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Reki, the History of Kamigawa.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Opal.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+? Stack.Count = 2
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Count = 5
