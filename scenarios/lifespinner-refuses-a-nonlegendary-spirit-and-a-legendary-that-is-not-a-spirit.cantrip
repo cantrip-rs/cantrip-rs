@@ -1,0 +1,62 @@
+# Lifespinner searches for a legendary Spirit permanent card (CR 205.4a, 205.3m). Turn 3 it sacrifices itself and both Wandering Ones. The
+# library holds a Wandering Ones (a Spirit that is not legendary) and Aang, Swift Savior (legendary, but a Human Avatar Ally, not a Spirit).
+# Both are refused, so Bot1 chooses none and the library is shuffled with both still in it. Bot1 draws Island on turn 3, so Aang
+# is still in the library when the search happens.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Lifespinner
+Wandering Ones
+Wandering Ones
+Island
+Wandering Ones
+Aang, Swift Savior
+Forest x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lifespinner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lifespinner.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Wandering Ones)
+! Bot1.Search(Aang, Swift Savior)
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Sapphire
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 22
+Bot1.Shuffles = 1

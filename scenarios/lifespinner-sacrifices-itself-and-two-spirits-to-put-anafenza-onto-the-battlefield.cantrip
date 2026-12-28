@@ -1,0 +1,63 @@
+# Lifespinner: "{T}, Sacrifice three Spirits: Search your library for a legendary Spirit permanent card, put it onto the battlefield, then
+# shuffle." Turn 1 casts Lifespinner and two Wandering Ones (blue, one mana each) with Mox Emerald, Mox Sapphire, Black Lotus (Blue) and
+# Forest. Turn 3 it taps and sacrifices itself and both Wandering Ones, which are Spirits (CR 701.21a: "this one too"). Anafenza, Kin-Tree
+# Spirit is a legendary Spirit, so it comes onto the battlefield untapped; Bot1 draws Island on turn 3.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Lifespinner
+Wandering Ones
+Wandering Ones
+Island
+Anafenza, Kin-Tree Spirit
+Forest x20
+Anafenza, Kin-Tree Spirit
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wandering Ones.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lifespinner.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lifespinner.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Anafenza, Kin-Tree Spirit; Anafenza, Kin-Tree Spirit)
+Bot1.Search(Anafenza, Kin-Tree Spirit)
+
+[Expect]
+Bot1.Battlefield = Anafenza, Kin-Tree Spirit; Forest; Mox Emerald; Mox Sapphire
+Bot1.Battlefield.Anafenza, Kin-Tree Spirit.Tapped = false
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 21
+Bot2.Library.Count = 17
+Bot1.Shuffles = 1
