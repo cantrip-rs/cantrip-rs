@@ -1,0 +1,25 @@
+# Kitchen enters tapped, so it cannot tap for mana on the turn it is played. Once it has untapped it taps for {G}, and on a
+# later turn for {U}; a color it does not make (White) is refused.
+
+[Bot1 Deck]
+Kitchen
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Kitchen.Play
+? Bot1.Battlefield.Kitchen.Tapped = true
+! Bot1.Battlefield.Kitchen.Activate(Color: Green)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Kitchen.Tapped = false
+! Bot1.Battlefield.Kitchen.Activate(Color: White)
+Bot1.Battlefield.Kitchen.Activate(Color: Green)
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kitchen.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Kitchen.Tapped = true
