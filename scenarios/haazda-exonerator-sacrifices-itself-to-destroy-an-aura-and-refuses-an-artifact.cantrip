@@ -1,0 +1,64 @@
+# Haazda Exonerator ({W}) is cast by Bot1 on T1. Bot2's Pacifism (an Aura) is put on it on T4. On T5 Haazda taps and sacrifices itself to
+# destroy the Pacifism. The refused target is Bot2's Ornithopter, an artifact and not an Aura. Bot1's Aegis of Honor, an enchantment
+# that is not an Aura (cast on T3), is refused too.
+
+[Bot1 Deck]
+Plains
+Haazda Exonerator
+Plains
+Plains
+Aegis of Honor
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Plains
+Ornithopter
+Pacifism
+Plains
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate(Ability: {W})
+Bot1.Hand.Haazda Exonerator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate(Ability: {W})
+Bot1.Hand.Aegis of Honor.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate(Ability: {W})
+Bot2.Battlefield.Plains#2.Activate(Ability: {W})
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Haazda Exonerator)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Haazda Exonerator.Activate(Bot2.Battlefield.Ornithopter)
+! Bot1.Battlefield.Haazda Exonerator.Activate(Bot1.Battlefield.Aegis of Honor)
+Bot1.Battlefield.Haazda Exonerator.Activate(Bot2.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Aegis of Honor; Forest; Plains; Plains
+Bot1.Graveyard = Haazda Exonerator
+Bot2.Battlefield = Ornithopter; Plains; Plains
+Bot2.Graveyard = Pacifism

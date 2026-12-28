@@ -1,0 +1,46 @@
+# Haazda Exonerator's cost holds {T}: on T1, the turn it enters, the ability is refused with an Aura to target (CR 302.6). On T3
+# the same activation is legal and destroys Bot1's own Pacifism, on Bot1's Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Haazda Exonerator
+Pacifism
+Memnite
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Haazda Exonerator.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Haazda Exonerator.Activate(Bot1.Battlefield.Pacifism; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Haazda Exonerator.Activate(Bot1.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Pearl; Mox Pearl
+Bot1.Graveyard = Pacifism; Haazda Exonerator
