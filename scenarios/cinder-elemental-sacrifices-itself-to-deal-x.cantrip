@@ -1,0 +1,50 @@
+# Cinder Elemental's {T} can't be paid on the turn it is cast (CR 302.6). Five blue mana do not pay {X}{R}; one red and
+# three blue pay it for X = 3, Cinder Elemental is sacrificed, and Bot2's Shield Sphere is dealt 3.
+
+[Bot1 Deck]
+Gleemox x5
+Cinder Elemental
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Cinder Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Cinder Elemental.Activate(X: 0; Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Cinder Elemental.Activate(X: 3; Bot2.Battlefield.Shield Sphere; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Cinder Elemental.Activate(X: 3; Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Graveyard = Cinder Elemental
+
+[Expect]
+Bot2.Battlefield.Shield Sphere.Damage = 3
+Bot2.Life = 20
