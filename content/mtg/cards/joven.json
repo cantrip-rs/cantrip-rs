@@ -1,0 +1,8 @@
+{
+  "name": "Joven",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{R}{R}{R}, {T}: Destroy target noncreature artifact."
+}
