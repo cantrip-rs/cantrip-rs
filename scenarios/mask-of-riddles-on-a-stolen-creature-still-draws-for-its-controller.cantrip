@@ -1,0 +1,56 @@
+# Bot2 takes Bot1's Grizzly Bears, wearing Bot1's Mask of Riddles, with Act of Treason and attacks Bot1 with them: the Mask's
+# controller, Bot1, controls the trigger and may draw (the ruling of 2009-05-01).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Black Lotus
+Grizzly Bears
+Mask of Riddles
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mask of Riddles.Cast
+Bot1.Pass
+Bot1.Battlefield.Mask of Riddles.Activate(Grizzly Bears)
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T2 Bot2.CombatDamage]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 2

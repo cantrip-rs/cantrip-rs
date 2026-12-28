@@ -1,0 +1,6 @@
+{
+  "name": "Mask of Riddles",
+  "manaCost": "{U}{B}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature has fear. (It can't be blocked except by artifact creatures and/or black creatures.)\nWhenever equipped creature deals combat damage to a player, you may draw a card.\nEquip {2}"
+}
