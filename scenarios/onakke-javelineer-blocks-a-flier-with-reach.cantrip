@@ -1,0 +1,35 @@
+# Onakke Javelineer has reach and blocks Bot2's flying Ornithopter; Bot1's Shield Sphere, without it, can't.
+
+[Bot1 Deck]
+Gleemox x5
+Onakke Javelineer
+Shield Sphere
+Mountain x13
+
+[Bot2 Deck]
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Onakke Javelineer.Cast
+Bot1.Hand.Shield Sphere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+! Bot1.Block(Shield Sphere > Ornithopter)
+Bot1.Block(Onakke Javelineer > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Ornithopter
