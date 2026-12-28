@@ -1,0 +1,70 @@
+# Bot1's Wrath of God kills Shelob and Bot2's Memnite together, and Shelob still exiles the Memnite (the ruling). The cards a
+# Shelob exiled stay linked to that object (CR 607.2a, 400.7): Bot1 Reanimates her, and the new Shelob can neither put the
+# Memnite card into its owner's graveyard for a cost nor target it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Shelob, Dread Weaver
+Wrath of God
+Reanimate
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shelob, Dread Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard.Shelob, Dread Weaver.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Memnite.Power = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Shelob, Dread Weaver)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Shelob, Dread Weaver.Activate(Ability: Put a creature card; Cost: short)
+! Bot1.Battlefield.Shelob, Dread Weaver.Activate(Ability: mana value X)
+
+[Expect]
+Bot2.Exile.Memnite.Power = 1
+Bot1.Battlefield.Shelob, Dread Weaver.Power = 3
+Stack.Count = 0
