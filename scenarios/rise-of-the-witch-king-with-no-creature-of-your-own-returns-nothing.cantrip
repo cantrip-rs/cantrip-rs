@@ -1,0 +1,63 @@
+# Bot1 sacrificed nothing, so it returns nothing; Bot2 still sacrifices.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Entomb
+Rise of the Witch-king
+Grizzly Bears
+Swamp
+Howling Mine
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Gray Ogre
+Hill Giant
+Mox Ruby
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Howling Mine)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rise of the Witch-king.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Hill Giant)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet
+Bot2.Battlefield = Gray Ogre; Mox Ruby
+Bot1.Graveyard = Rise of the Witch-king; Black Lotus; Entomb; Howling Mine
