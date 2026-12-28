@@ -1,0 +1,55 @@
+# Fleet Swallower: "Whenever this creature attacks, target player mills half their library, rounded up." Cast on turn 1 with Black Lotus
+# (blue) and four Moxen, seven mana for {5}{U}{U}. Bot2 has eleven cards at turn 3, so half rounded up is six (not five and a half). It
+# then takes six unblocked damage.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Black Lotus
+Fleet Swallower
+Island
+Island x7
+
+[Bot2 Deck]
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fleet Swallower.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 6
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fleet Swallower > Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Library.Count = 5
+Bot2.Life = 14
+Bot1.Library.Count = 6
+Result = InProgress

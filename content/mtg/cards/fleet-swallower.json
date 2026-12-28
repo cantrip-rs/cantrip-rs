@@ -1,0 +1,8 @@
+{
+  "name": "Fleet Swallower",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Fish",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Whenever this creature attacks, target player mills half their library, rounded up."
+}
