@@ -1,0 +1,6 @@
+{
+  "name": "Bountiful Harvest",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "You gain 1 life for each land you control."
+}
