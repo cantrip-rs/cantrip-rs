@@ -1,0 +1,6 @@
+{
+  "name": "Perilous Voyage",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Return target nonland permanent you don't control to its owner's hand. If its mana value was 2 or less, scry 2."
+}
