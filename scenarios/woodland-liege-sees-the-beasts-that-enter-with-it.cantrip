@@ -1,0 +1,47 @@
+# Omniscience makes every spell free. Buried Alive puts Woodland Liege and two Kalonian Tuskers into the graveyard, and Living
+# Death returns all three together. The Liege sees each Beast that enters with it (CR 603.6a): two triggers, two cards (library
+# 23, less three found, less two).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Buried Alive
+Living Death
+Island
+Island
+Woodland Liege
+Kalonian Tusker
+Kalonian Tusker
+Island x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Buried Alive.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Woodland Liege; Kalonian Tusker; Kalonian Tusker)
+Bot1.Hand.Living Death.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Woodland Liege; Woodland Liege)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Kalonian Tusker; Kalonian Tusker; Omniscience; Woodland Liege
+Bot1.Library.Count = 18

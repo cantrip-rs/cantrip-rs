@@ -1,0 +1,39 @@
+# Omniscience makes every spell free. Kalonian Tusker is a Beast: its entering under Bot1's control triggers Woodland Liege, and
+# a card is drawn once, with no choice.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Woodland Liege
+Kalonian Tusker
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Woodland Liege.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kalonian Tusker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack = Woodland Liege
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 19

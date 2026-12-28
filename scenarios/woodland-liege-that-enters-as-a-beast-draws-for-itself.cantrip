@@ -1,0 +1,39 @@
+# Omniscience makes every spell free. Under Maskwood Nexus every creature Bot1 controls is every creature type. Woodland Liege
+# is a Beast as it enters, so its own ability triggers for it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Woodland Liege
+Maskwood Nexus
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Maskwood Nexus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Woodland Liege.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack = Woodland Liege
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 19
