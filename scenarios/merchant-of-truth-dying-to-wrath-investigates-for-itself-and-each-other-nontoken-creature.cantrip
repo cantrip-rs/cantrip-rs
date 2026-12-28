@@ -1,0 +1,96 @@
+# Merchant of Truth: "Whenever a nontoken creature you control dies, investigate." Turn 9 Wrath of God destroys Merchant of Truth,
+# Thraben Inspector, the 1/1 Servo token that Cogworker's Puzzleknot made, and Bot2's Grizzly Bears. Merchant triggers for itself and
+# for Thraben (2 triggers, 2 Clues): the Servo token does not count, and Bot2's Grizzly Bears does not count. Thraben's own
+# enter-the-battlefield investigate on turn 7 makes a third Clue. Puzzleknot is not a creature and stays. Bot2 discards an Island
+# to hand size on turn 8, which is why Bot2's graveyard holds Island as well as Grizzly Bears.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Black Lotus
+Merchant of Truth
+Thraben Inspector
+Cogworker's Puzzleknot
+Wrath of God
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Merchant of Truth.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Merchant of Truth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merchant of Truth.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Cogworker's Puzzleknot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Plains#4.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Merchant of Truth; Merchant of Truth)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield = Clue Token; Clue Token; Clue Token; Cogworker's Puzzleknot; Plains; Plains; Plains; Plains
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard = Grizzly Bears; Island

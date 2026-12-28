@@ -1,0 +1,11 @@
+{
+  "name": "Merchant of Truth",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Angel Detective",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever a nontoken creature you control dies, investigate.\nClues you control have exalted. (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn for each instance of exalted among permanents you control.)",
+  "keywords": [
+    "Flying"
+  ]
+}
