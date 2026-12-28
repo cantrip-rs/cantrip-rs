@@ -1,0 +1,6 @@
+{
+  "name": "Shielding Plax",
+  "manaCost": "{2}{G/U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "({G/U} can be paid with either {G} or {U}.)\nEnchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature can't be the target of spells or abilities your opponents control."
+}

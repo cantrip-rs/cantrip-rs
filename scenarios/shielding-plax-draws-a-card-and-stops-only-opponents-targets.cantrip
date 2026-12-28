@@ -1,0 +1,72 @@
+# Shielding Plax: "When this Aura enters, draw a card. Enchanted creature can't be the target of spells or abilities your
+# opponents control." With black, red and white mana alone its {2}{G/U} can't be paid; blue pays the hybrid symbol. Bot2's
+# Lightning Bolt can't target the Bears; Bot1's Giant Growth can. Bot2's Arcane Flight, attached before, stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Grizzly Bears
+Shielding Plax
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Giant Growth
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Arcane Flight
+Lightning Bolt
+Island x20
+
+[Actions]
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Arcane Flight.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Shielding Plax.Cast(Grizzly Bears; Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shielding Plax.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Giant Growth; Ornithopter
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shielding Plax.AttachedTo = Grizzly Bears
+Bot2.Battlefield.Arcane Flight.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Grizzly Bears.Power = 6
