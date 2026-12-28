@@ -1,15 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{encore, lands, targets, tokens, triggers};
+use cantrip_mechanics::{effects, encore, lands, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Exile up to one target non-Salamander creature. That creature's controller creates a 4/3 blue Salamander Warrior creature token"
 /// (CR 701.13, 111.1, 608.2h): the controller is the one the creature had as the ability resolves, before the exile (last known
 /// information). Nothing happens when no creature was chosen or the target is no longer legal.
 fn exile_and_give_its_controller_a_salamander(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let controller = g.controller(creature);
-    g.exile(creature);
-    tokens::create(g, controller, &tokens::SALAMANDER_WARRIOR, 1).map(drop)
+    effects::exile_and_its_controller_creates(g, item, &tokens::SALAMANDER_WARRIOR)
 }
 
 pub static CARD: CardDef = CardDef {

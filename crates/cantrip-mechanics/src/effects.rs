@@ -4614,6 +4614,18 @@ fn destroy_then_its_controller_creates(g: &mut dyn Game, item: &StackItem, token
     Ok(())
 }
 
+/// "Exile target [permanent]. Its controller creates a [token]" (CR 701.13a, 111.2, 608.2h): the ability's first target, its
+/// controller read before the exile, and the token created whatever then becomes of what was exiled (a token, a commander); an
+/// illegal target creates nothing (CR 608.2b). Resculpt, Ravenform, Crib Swap, Incongruity and Amphin Mutineer print it.
+pub fn exile_and_its_controller_creates(g: &mut dyn Game, item: &StackItem, token: &'static CardDef) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let controller = g.controller(target);
+    g.exile(target);
+    g.end_sentence();
+    crate::tokens::create(g, controller, token, 1)?;
+    Ok(())
+}
+
 /// "{N}, Sacrifice this creature: Destroy target artifact or enchantment" (CR 602.2, 701.8, 118.3): the sacrifice is a
 /// cost paid as the ability is activated and the destroy needs a target. Cathar Commando, Outland Liberator (and its back
 /// face) and Shattered Acolyte print it with {1}, Kirk, Commanding Officer with {2}.
