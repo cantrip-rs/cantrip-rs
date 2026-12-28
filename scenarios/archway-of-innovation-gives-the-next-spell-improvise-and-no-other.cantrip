@@ -1,0 +1,39 @@
+# Archway of Innovation (CR 702.126a, 611.2a): it enters tapped with no Island. On turn 3 Juggernaut can't be cast by tapping four
+# Ornithopters until "{U}, {T}" has resolved; then it is, whatever kind of spell it is. That used the effect up: Chromatic Star
+# can't be cast by tapping the untapped Juggernaut.
+
+[Bot1 Deck]
+Archway of Innovation
+Mox Sapphire
+Ornithopter x4
+Juggernaut
+Chromatic Star
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Archway of Innovation.Play
+? Bot1.Battlefield.Archway of Innovation.Tapped = true
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Juggernaut.Cast(Convoke: Ornithopter, Ornithopter, Ornithopter, Ornithopter; Mana: short)
+Bot1.Battlefield.Archway of Innovation.Activate(Ability: The next spell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Juggernaut.Cast(Convoke: Ornithopter, Ornithopter, Ornithopter, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Juggernaut.Tapped = false
+! Bot1.Hand.Chromatic Star.Cast(Convoke: Juggernaut; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#4.Tapped = true
+Bot1.Hand = Chromatic Star

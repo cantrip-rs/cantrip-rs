@@ -1,0 +1,50 @@
+# Archway of Innovation, two activations before one spell: each says "the next spell you cast this turn", so Juggernaut is the next spell
+# of both (CR 611.2a) and Chromatic Star has no improvise. The second Archway enters
+# untapped beside an Island and taps for {U}.
+
+[Bot1 Deck]
+Island
+Archway of Innovation
+Ornithopter x4
+Juggernaut
+Archway of Innovation
+Chromatic Star
+Mox Sapphire
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Archway of Innovation.Play
+? Bot1.Battlefield.Archway of Innovation.Tapped = false
+Bot1.Battlefield.Archway of Innovation.Activate(Ability: Add {U})
+? Bot1.Mana = {U}
+[T5 Bot1.Main1]
+Bot1.Hand.Archway of Innovation.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Archway of Innovation#1.Activate(Ability: The next spell)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Archway of Innovation#2.Activate(Ability: The next spell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Juggernaut.Cast(Convoke: Ornithopter, Ornithopter, Ornithopter, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Chromatic Star.Cast(Convoke: Juggernaut; Mana: short)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Juggernaut.Tapped = false

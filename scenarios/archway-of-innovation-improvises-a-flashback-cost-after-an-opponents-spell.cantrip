@@ -1,0 +1,53 @@
+# Archway of Innovation: "the next spell you cast" isn't Bot2's Shock, and improvise works with an alternative cost (its ruling, CR
+# 118.9d): Think Twice is cast for its flashback cost {2}{U}, two Ornithopters paying {2}.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Sapphire
+Think Twice
+Ornithopter
+Ornithopter
+Archway of Innovation
+Island x40
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x40
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Think Twice.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Archway of Innovation.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Archway of Innovation.Activate(Ability: The next spell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback; Convoke: Ornithopter, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+? Exile = Think Twice
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = true
+Bot1.Battlefield.Mox Sapphire#2.Tapped = false

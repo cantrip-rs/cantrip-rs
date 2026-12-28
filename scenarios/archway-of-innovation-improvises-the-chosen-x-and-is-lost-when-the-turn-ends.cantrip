@@ -1,0 +1,42 @@
+# Archway of Innovation: "this turn" (CR 514.2): the effect of turn 3 is unused and gone on turn 5, when Juggernaut can't be improvised.
+# Activated again, X is chosen first (its ruling, CR 601.2b, 601.2f): Fireball with X 3 costs {3}{R}, and three Ornithopters pay {3}.
+
+[Bot1 Deck]
+Archway of Innovation
+Mox Sapphire
+Mox Ruby
+Ornithopter x3
+Fireball
+Juggernaut
+Island x40
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Archway of Innovation.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Archway of Innovation.Activate(Ability: The next spell)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Juggernaut.Cast(Convoke: Ornithopter, Ornithopter, Ornithopter; Mana: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Archway of Innovation.Activate(Ability: The next spell)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fireball.Cast(X: 3; Convoke: Ornithopter, Ornithopter, Ornithopter)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#3.Tapped = true
