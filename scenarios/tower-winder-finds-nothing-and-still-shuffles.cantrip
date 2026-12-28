@@ -1,0 +1,46 @@
+# Tower Winder ({1}{G}, paid with Forest (G) and Mox Pearl (W)): no card named Command Tower is in the library or the graveyard, so nothing
+# is found. The mandatory search still happens and the library is shuffled, because Bot1 searched it (CR 701.23b, 701.24). Reverse puts
+# the last-listed card, the Mountain, on top.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Tower Winder
+Plains
+Mountain
+Swamp
+Plains
+Island x4
+Forest
+Plains
+Mountain
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tower Winder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Mountain; Plains; Plains; Swamp
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 7
+Bot1.Library.Top = Mountain
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1

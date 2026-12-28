@@ -1,0 +1,57 @@
+# Tower Winder ({1}{G}): Black Lotus (red) pays Wheel of Fortune, which makes Bot1 discard Command Tower into its graveyard and draw seven.
+# Forest and Mox Pearl (W) pay exactly {1}{G} for the cast. Tower Winder's enters trigger is mandatory: Bot1 answers
+# "Graveyard only", so the library is not searched and not shuffled (CR 701.23, 701.24). Command Tower is found in the graveyard and put
+# into the hand, and the library keeps its order: Island, Plains, Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Wheel of Fortune
+Command Tower
+Plains
+Mountain
+Plains
+Forest
+Tower Winder
+Island
+Swamp
+Mountain
+Plains
+Island
+Island
+Plains
+Mountain
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tower Winder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Choose(Command Tower)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Command Tower; Island; Island; Mountain; Plains; Swamp
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 5
+Bot1.Library = Island; Plains; Mountain
+Bot1.Revealed = Command Tower
+Bot1.Shuffles = 0
