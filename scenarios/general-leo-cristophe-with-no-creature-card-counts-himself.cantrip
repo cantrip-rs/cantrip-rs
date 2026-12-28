@@ -1,0 +1,31 @@
+# General Leo Cristophe with nothing to return (no creature card in Bot1's graveyard) still counts Bot1's creatures: himself
+# alone, one counter.
+
+[Bot1 Deck]
+General Leo Cristophe
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.General Leo Cristophe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.General Leo Cristophe.Subtypes = Human; Soldier
+Bot1.Battlefield.General Leo Cristophe.Supertypes = Legendary
+Bot1.Battlefield.General Leo Cristophe.Power = 3
+Bot1.Battlefield.General Leo Cristophe.Toughness = 3
+Bot1.Battlefield.General Leo Cristophe.Counters.PlusOnePlusOne = 1

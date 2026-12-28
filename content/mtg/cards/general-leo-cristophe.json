@@ -1,0 +1,8 @@
+{
+  "name": "General Leo Cristophe",
+  "manaCost": "{4}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When General Leo Cristophe enters, return up to one target creature card with mana value 3 or less from your graveyard to the battlefield. Then put a +1/+1 counter on General Leo Cristophe for each creature you control."
+}

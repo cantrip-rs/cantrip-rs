@@ -33,9 +33,13 @@ fn reads_order(sentence: &str) -> bool {
     if ["above it", "below it", "directly above", "directly below"].iter().any(|w| sentence.contains(w)) {
         return true;
     }
-    // Each "top" or "bottom": the zone it is of is the first graveyard or library named after it.
+    // Each "top" or "bottom", as a word of its own ("Cristophe" is none): the zone it is of is the first graveyard or
+    // library named after it.
     ["top", "bottom"].iter().any(|end| {
-        sentence.match_indices(end).any(|(at, _)| {
+        let whole = |at: usize| {
+            !sentence[..at].ends_with(char::is_alphabetic) && !sentence[at + end.len()..].starts_with(char::is_alphabetic)
+        };
+        sentence.match_indices(end).filter(|&(at, _)| whole(at)).any(|(at, _)| {
             let after = &sentence[at..];
             match (after.find("graveyard"), after.find("library")) {
                 (Some(g), Some(l)) => g < l,
@@ -87,6 +91,7 @@ fn each_sentence_is_read_for_a_graveyard_order() {
         ("When this creature dies, you may exile it. If you do, put another target card from your graveyard on top of your library.", false),
         ("Reveal the top five cards of your library. Put a land card from among them onto the battlefield and the rest into your graveyard.", false),
         ("Return target creature card from your graveyard to the battlefield.", false),
+        ("When General Leo Cristophe enters, return target creature card from your graveyard to the battlefield.", false),
     ] {
         assert_eq!(sentences(sentence).iter().any(|s| reads_order(s)), reads, "{sentence}");
     }

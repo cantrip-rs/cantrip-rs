@@ -1,0 +1,46 @@
+# General Leo Cristophe returns a creature card of mana value 3 or less (Gray Ogre, exactly 3; Hill Giant, 4, may not be
+# chosen) and then counts Bot1's creatures with it there: Leo, Memnite and the Ogre, three counters.
+
+[Bot1 Deck]
+General Leo Cristophe
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Memnite
+Buried Alive
+Gray Ogre
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre; Hill Giant)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.General Leo Cristophe.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Hill Giant)
+Bot1.Target(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.General Leo Cristophe.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Gray Ogre.Power = 2
+Bot1.Graveyard.Hill Giant.Colors = Red

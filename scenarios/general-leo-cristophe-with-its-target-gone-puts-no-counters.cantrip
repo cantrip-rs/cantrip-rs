@@ -1,0 +1,48 @@
+# General Leo Cristophe, ruling 2025-06-06: with its only target gone (Bot2's Tormod's Crypt exiles Bot1's graveyard in
+# response) the ability does nothing and no counters are put.
+
+[Bot1 Deck]
+General Leo Cristophe
+Black Lotus
+Black Lotus
+Memnite
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.General Leo Cristophe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.General Leo Cristophe.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.General Leo Cristophe.Power = 2
