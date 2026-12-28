@@ -1,0 +1,53 @@
+# Inspire Awe judges a creature just before its combat damage would be dealt (CR 615.1), not as the spell resolves: Savannah Lions is
+# enchanted with Holy Strength after Inspire Awe has resolved and deals its 3; the unenchanted Memnite's 1 is prevented. Bot2 goes from
+# 20 to 17.
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Black Lotus
+Savannah Lions
+Memnite
+Holy Strength
+Inspire Awe
+Plains
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Inspire Awe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp; Mountain | )
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Savannah Lions; Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Library.Top = Swamp
