@@ -1,0 +1,48 @@
+# Bot1 has Primal Vigor and Hardened Scales. Steelbane Hydra entering with X = 2 counters is replaced by both, in the order
+# Bot1 chooses (CR 616.1): Scales first makes 3, then Vigor doubles them to 6. The other order would make 5.
+
+[Bot1 Deck]
+Primal Vigor
+Hardened Scales
+Steelbane Hydra
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Primal Vigor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Steelbane Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Hardened Scales)
+
+[Expect]
+Bot1.Battlefield.Steelbane Hydra.Counters.PlusOnePlusOne = 6

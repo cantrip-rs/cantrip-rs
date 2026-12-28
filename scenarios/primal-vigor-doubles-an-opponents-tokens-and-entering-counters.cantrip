@@ -1,0 +1,62 @@
+# Primal Vigor doubles for everyone (ruling 2013-10-17): Bot2's Dragon Fodder makes four Goblins, and Bot2's Hungering Hydra,
+# cast with X = 2, enters with four +1/+1 counters (ruling: entering with counters too). Bot2's Explorer's Cache, an artifact
+# that is no creature, enters with its two.
+
+[Bot1 Deck]
+Primal Vigor
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Dragon Fodder
+Hungering Hydra
+Black Lotus
+Black Lotus
+Explorer's Cache
+Mox Emerald
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Primal Vigor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Count = 4
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Hungering Hydra.Cast(X: 2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Explorer's Cache.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Primal Vigor.Types = Enchantment
+Bot2.Battlefield.Hungering Hydra.Counters.PlusOnePlusOne = 4
+Bot2.Battlefield.Hungering Hydra.Power = 4
+Bot2.Battlefield.Explorer's Cache.Counters.PlusOnePlusOne = 2
