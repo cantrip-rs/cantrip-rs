@@ -1,0 +1,51 @@
+# Auratog: "Sacrifice an enchantment: This creature gets +2/+2 until end of turn." Black Lotus pays {1}{G} for Sustenance on turn 1; on turn 3 Auratog
+# ({1}{W}) is cast and sacrifices Sustenance, an enchantment it can sacrifice (CR 701.21a), so it is a 3/4 (CR 611.2a). It is 1/2 on turn 5.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Sustenance
+Auratog
+Plains
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sustenance.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Auratog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Auratog.Activate(Sacrifice: Sustenance)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Auratog.Power = 3
+? Bot1.Battlefield.Auratog.Toughness = 4
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Auratog.Power = 1
+
+[Expect]
+Bot1.Battlefield.Auratog.Power = 1
+Bot1.Battlefield.Auratog.Toughness = 2
+Bot1.Graveyard = Sustenance; Black Lotus
