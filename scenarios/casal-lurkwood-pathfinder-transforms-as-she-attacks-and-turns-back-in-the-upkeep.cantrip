@@ -1,0 +1,73 @@
+# Casal finds a Forest, tapped. Attacking, her controller pays {1}{G}: Casal, Pathbreaker Owlbear gives the other legendary creature
+# +2/+2 and trample, not Memnite and not herself. In the next upkeep she transforms back, and stays so when she attacks with one mana
+# to pay, and when the payment is declined.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Casal, Lurkwood Pathfinder
+Mox Pearl
+Isamaru, Hound of Konda
+Island
+Memnite
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Casal, Lurkwood Pathfinder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Casal, Lurkwood Pathfinder.Keywords = Vigilance
+Bot1.Attack(Casal, Lurkwood Pathfinder; Isamaru, Hound of Konda; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.PayCost
+[T3 Bot1.Blockers]
+? Bot1.Battlefield.Casal, Pathbreaker Owlbear.Power = 6
+? Bot1.Battlefield.Casal, Pathbreaker Owlbear.Toughness = 6
+? Bot1.Battlefield.Casal, Pathbreaker Owlbear.Keywords = Trample; Vigilance
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Trample
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 9
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Casal, Lurkwood Pathfinder.Power = 3
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Attack(Casal, Lurkwood Pathfinder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.PayCost
+Bot1.Decline
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Casal, Lurkwood Pathfinder.Power = 3
+Bot1.Attack(Casal, Lurkwood Pathfinder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Decline
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Casal, Lurkwood Pathfinder.Power = 3
+Bot2.Life = 3
