@@ -1,0 +1,53 @@
+# Sacred Excavation: "Return up to two target cards with cycling from your graveyard to your hand." Bot1 cycles three Street Wraiths on
+# turn 1 (20 to 14 life, each draws an Island). On turn 3 it draws the Excavation and casts it with four moxen; Sapphire pays {U}. Bot2 cycles
+# its own Street Wraith on turn 2, so that card sits in Bot2's graveyard. Three of Bot1's own Wraiths are refused (up to two), and Bot2's
+# Wraith is refused beside them. Two of Bot1's Wraiths return, leaving one in the graveyard beside the Excavation.
+
+[Bot1 Deck]
+Street Wraith
+Street Wraith
+Street Wraith
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Sacred Excavation
+Island x20
+
+[Bot2 Deck]
+Street Wraith
+Island x20
+
+[Actions]
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sacred Excavation.Cast
+! Bot1.Target(Bot1.Graveyard.Street Wraith#1; Bot1.Graveyard.Street Wraith#2; Bot1.Graveyard.Street Wraith#3)
+! Bot1.Target(Bot2.Graveyard.Street Wraith)
+Bot1.Target(Bot1.Graveyard.Street Wraith#1; Bot1.Graveyard.Street Wraith#2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 14
+Bot1.Graveyard = Sacred Excavation; Street Wraith
+Bot1.Hand.Count = 5
+Bot2.Graveyard = Island; Street Wraith
