@@ -1,0 +1,49 @@
+# It enters with a shield counter. With one creature entered this turn the ability is refused; after a second it moves the counter
+# onto the chosen creature (CR 122.5). On turn 3 a second Diamond City is refused: those creatures entered on an earlier turn. Once
+# two more have entered, the first City may be activated but has no shield counter left, so nothing is moved.
+
+[Bot1 Deck]
+Diamond City
+Memnite
+Ornithopter
+Diamond City
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Diamond City.Play
+? Bot1.Battlefield.Diamond City.Counters.Shield = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Diamond City.Activate(Ability: Move)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Diamond City.Activate(Ornithopter; Ability: Move)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Counters.Shield = 1
+? Bot1.Battlefield.Diamond City.Counters.Shield = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Diamond City.Play
+! Bot1.Battlefield.Diamond City#2.Activate(Ability: Move)
+Bot1.Battlefield.Diamond City#2.Activate(Ability: Add)
+? Bot1.Mana = {C}
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Diamond City#1.Activate(Memnite; Ability: Move)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Diamond City#2.Counters.Shield = 1
+Bot1.Battlefield.Memnite.Counters.Shield = (absent)
+Bot1.Battlefield.Diamond City#1.Types = Land

@@ -1,0 +1,5 @@
+{
+  "name": "Diamond City",
+  "type": "Land",
+  "oracleText": "This land enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\n{T}: Add {C}.\n{T}: Move a shield counter from this land onto target creature. Activate only if two or more creatures entered the battlefield under your control this turn."
+}
