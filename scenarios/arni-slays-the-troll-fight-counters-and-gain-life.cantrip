@@ -1,0 +1,94 @@
+# Arni Slays the Troll in a two-player game. Bot1 casts Grizzly Bears (2/2) on T3 and Arni on T5 with its Forest and Mountain. Chapter I (T5):
+# Bears is the only creature Bot1 controls and Bot2's Llanowar Elves (1/1) the only one Bot2 controls, so the
+# first target is chosen for Bot1, and Bot1 chooses the "up to one" Elves; Bears fights the Elves, which dies, and Bears survives. Chapter II (T7): {R} is added and Bears gets two +1/+1 counters (4/4).
+# Chapter III (T9): Bot1 gains 4 life (the greatest power among its creatures) and Arni is sacrificed.
+
+[Bot1 Deck]
+Forest
+Mountain
+Grizzly Bears
+Arni Slays the Troll
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Arni Slays the Troll.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves = (absent)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Arni Slays the Troll.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Arni Slays the Troll.Counters.Lore = 2
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot1.Battlefield.Arni Slays the Troll = (absent)
+? Bot1.Graveyard = Arni Slays the Troll
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Battlefield.Arni Slays the Troll = (absent)
+Bot1.Graveyard = Arni Slays the Troll
+Bot1.Life = 24
+Stack.Count = 0

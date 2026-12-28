@@ -1,0 +1,93 @@
+# Arni Slays the Troll with Grizzly Bears for Bot1 and no creature for Bot2, who holds Lightning Bolt. Chapter II (T7) targets Bears; in
+# response Bot2 Bolts Bears, so its chosen target is illegal when the chapter resolves. All its targets are illegal, so the chapter does
+# nothing: no {R} is added and the counters are not put on anything (CR 608.2b). Chapter III (T9) then gains 0 life with no creature.
+
+[Bot1 Deck]
+Forest
+Mountain
+Grizzly Bears
+Arni Slays the Troll
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Arni Slays the Troll.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Arni Slays the Troll.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arni Slays the Troll.Counters.Lore = 2
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Arni Slays the Troll = (absent)
+? Bot1.Graveyard = Arni Slays the Troll; Grizzly Bears
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Arni Slays the Troll; Grizzly Bears
+Bot2.Graveyard = Lightning Bolt
+Bot1.Life = 20
+Bot1.Battlefield.Arni Slays the Troll = (absent)
+Stack.Count = 0

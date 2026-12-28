@@ -1,0 +1,68 @@
+# Chapter I (T1) refuses Bot2's Hill Giant as the first target and Bot1's Elvish Mystic as the second.
+# Bot1 returns Hill Giant, the second target, to its owner's hand in response, so Grizzly Bears is dealt no
+# damage (CR 701.14b). Chapter II (T3) refuses Bot2's Memnite and puts two counters on the Bears. In response to chapter III (T5) Bot1 casts Giant Growth on it: its power 7 as
+# the chapter resolves is the greatest, more than the 1 of Elvish Mystic, and Bot1 gains 7 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Grizzly Bears
+Elvish Mystic
+Arni Slays the Troll
+Unsummon
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elvish Mystic.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Arni Slays the Troll.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot1.Battlefield.Elvish Mystic)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Damage = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 27
+? Bot1.Battlefield.Grizzly Bears.Power = 7

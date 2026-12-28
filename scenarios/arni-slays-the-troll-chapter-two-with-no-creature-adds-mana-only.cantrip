@@ -1,0 +1,78 @@
+# Arni Slays the Troll with no creature of its controller's. Chapter I has no legal required target (CR 603.3d), so Bot2's Llanowar Elves
+# (power 1) is not fought and stays a 1/1. Chapter II (T5) chooses no target for its "up to one", so it adds {R} and puts no counters. Chapter III (T7)
+# reads a greatest power of 0 among Bot1's creatures, so Bot1 gains no life, and Arni is sacrificed.
+
+[Bot1 Deck]
+Forest
+Mountain
+Arni Slays the Troll
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Arni Slays the Troll.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Arni Slays the Troll.Counters.Lore = 1
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arni Slays the Troll.Counters.Lore = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+? Bot1.Battlefield.Arni Slays the Troll = (absent)
+? Bot1.Graveyard = Arni Slays the Troll
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Llanowar Elves.Toughness = 1
+Bot1.Battlefield.Arni Slays the Troll = (absent)
+Bot1.Graveyard = Arni Slays the Troll
+Bot1.Life = 20
+Stack.Count = 0
