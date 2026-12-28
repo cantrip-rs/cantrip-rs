@@ -1,0 +1,11 @@
+{
+  "name": "Kess, Dissident Mage",
+  "manaCost": "{1}{U}{B}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying\nOnce during each of your turns, you may cast an instant or sorcery spell from your graveyard. If a spell cast this way would be put into your graveyard, exile it instead.",
+  "keywords": [
+    "Flying"
+  ]
+}

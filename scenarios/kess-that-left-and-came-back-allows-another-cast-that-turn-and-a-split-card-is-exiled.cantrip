@@ -1,0 +1,63 @@
+# Kess casts Consign from the graveyard (the split card is exiled, so its aftermath Oblivion can't follow). Cloudshift
+# makes Kess a new object, whose permission is its own: Shock is cast from the graveyard the same turn and exiled.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Kess, Dissident Mage
+One with Nothing
+Consign // Oblivion
+Shock
+Cloudshift
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kess, Dissident Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Consign // Oblivion.Cast(Bot2.Battlefield.Memnite; Ability: Consign)
+Bot1.Pass
+Bot2.Pass
+? Exile = Consign // Oblivion
+! Bot1.Graveyard.Shock.Cast(Ability: cast an instant or sorcery spell from your graveyard)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Kess, Dissident Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Shock.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Consign // Oblivion; Shock

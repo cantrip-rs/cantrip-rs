@@ -1,0 +1,88 @@
+# On its controller's turn Kess lets one instant or sorcery be cast from the graveyard: Shock, exiled instead of returning
+# there as it resolves. Opt can't be then that turn (its mana untapped) nor on Bot2's turn. A Shock cast from hand goes to
+# the graveyard as usual; cast from there on a later turn and countered by Counterspell, it is exiled too, though
+# Think Twice was cast by its flashback before it that turn: that is another permission (the ruling, 2019-06-14).
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Kess, Dissident Mage
+One with Nothing
+Shock
+Think Twice
+Opt
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kess, Dissident Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Shock.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+! Bot1.Graveyard.Opt.Cast(Ability: cast an instant or sorcery spell from your graveyard)
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Graveyard.Opt.Cast(Ability: cast an instant or sorcery spell from your graveyard)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Shock.Colors = Red
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+? Exile = Shock; Think Twice
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Graveyard.Shock.Cast(Bot2; Ability: cast an instant or sorcery spell from your graveyard)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Shock)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Exile = Shock; Shock; Think Twice
+Bot1.Battlefield.Kess, Dissident Mage.Keywords = Flying
