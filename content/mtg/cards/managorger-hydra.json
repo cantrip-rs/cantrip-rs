@@ -1,0 +1,11 @@
+{
+  "name": "Managorger Hydra",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Hydra",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Trample\nWhenever a player casts a spell, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

@@ -1,0 +1,48 @@
+# Managorger Hydra: "Whenever a player casts a spell, put a +1/+1 counter on this creature." Either player's spell counts, and the
+# counter is put on before the spell resolves (the ruling). Then, 3/3 with trample (CR 702.19), it is blocked by a Memnite: one
+# damage to the Memnite and two to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Managorger Hydra
+Mox Emerald
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Managorger Hydra.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Managorger Hydra.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Mox Emerald = (absent)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Managorger Hydra.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Managorger Hydra > Bot2)
+Bot2.Block(Memnite > Managorger Hydra)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Managorger Hydra.Toughness = 3
+Bot2.Graveyard = Memnite
