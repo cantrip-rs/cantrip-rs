@@ -1,0 +1,8 @@
+{
+  "name": "Saryth, the Viper's Fang",
+  "manaCost": "{2}{G}{G}",
+  "type": "Legendary Creature — Human Warlock",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Other tapped creatures you control have deathtouch.\nOther untapped creatures you control have hexproof.\n{1}, {T}: Untap another target creature or land you control."
+}
