@@ -1,0 +1,6 @@
+{
+  "name": "Midnight Clock",
+  "manaCost": "{2}{U}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U}.\n{2}{U}: Put an hour counter on this artifact.\nAt the beginning of each upkeep, put an hour counter on this artifact.\nWhen the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then draw seven cards. Exile this artifact."
+}

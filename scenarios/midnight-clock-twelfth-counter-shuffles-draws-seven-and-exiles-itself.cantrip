@@ -1,0 +1,72 @@
+# Midnight Clock: "{T}: Add {U}", "{2}{U}: Put an hour counter on this artifact", a counter at each upkeep, both players', and
+# "When the twelfth hour counter is put on this artifact, shuffle your hand and graveyard into your library, then draw seven
+# cards. Exile this artifact." After turn 5's upkeep there are four counters; one activation makes five; Doubling Season then
+# makes each later counter two, so the count goes 7, 9, 11, 13: it passes twelve at turn 9 and triggers once. The opponent's graveyard stays.
+[Bot1 Deck]
+Black Lotus
+Midnight Clock
+Island
+Island
+Black Lotus
+Doubling Season
+Mox Emerald
+Mox Ruby
+Island
+Island x30
+[Bot2 Deck]
+Forest x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Midnight Clock.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Midnight Clock.Counters.Hour = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Midnight Clock.Activate(Ability: Add)
+? Bot1.Mana = {U}
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Bot1.Battlefield.Midnight Clock.Counters.Hour = 4
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Midnight Clock.Activate(Ability: Put an hour)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Midnight Clock.Counters.Hour = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Upkeep]
+? Bot1.Battlefield.Midnight Clock.Counters.Hour = 11
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Midnight Clock.Counters.Hour = 13
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard.Count = 4
+Bot1.Hand.Count = 7
+Bot1.Graveyard =
+Exile = Midnight Clock
