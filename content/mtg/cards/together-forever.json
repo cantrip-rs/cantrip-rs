@@ -1,0 +1,6 @@
+{
+  "name": "Together Forever",
+  "manaCost": "{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, support 2. (Put a +1/+1 counter on each of up to two target creatures.)\n{1}: Choose target creature with a counter on it. When that creature dies this turn, return that card to its owner's hand."
+}
