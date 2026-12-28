@@ -1,0 +1,15 @@
+# Phyrexia's Core taps for {C} as its first ability.
+[Bot1 Deck]
+Phyrexia's Core
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexia's Core.Play
+Bot1.Battlefield.Phyrexia's Core.Activate(Ability: {T})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Phyrexia's Core
