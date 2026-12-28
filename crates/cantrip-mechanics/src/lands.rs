@@ -418,6 +418,20 @@ pub fn search_for_a_plains_tapped(g: &mut dyn Game, item: &StackItem) -> Result<
     Ok(())
 }
 
+/// "Search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle" (CR 701.23): one basic land card
+/// with the subtype Plains, or none. Aerial Surveyor, Loyal Warhound and Scouting Hawk print it.
+pub fn search_for_a_basic_plains_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    find_to_battlefield(g, item.controller, item.object, select::BASIC_PLAINS_CARD, true)?;
+    Ok(())
+}
+
+/// "Search your library for up to two Forest cards, put them onto the battlefield tapped, then shuffle" (CR 701.23): any cards with
+/// the land type Forest, basic or not; fewer may be found, or none (CR 701.23b). Everbark Shaman and Ranger's Path print it.
+pub fn search_for_up_to_two_forests_tapped(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    find_to_battlefield(g, item.controller, item.object, select::forest_cards(select::up_to(2)), true)?;
+    Ok(())
+}
+
 /// "Search your library for a basic land card, put it onto the battlefield [tapped], then shuffle" (CR 701.23): the search
 /// of a Ghost Quarter, a Prismatic Vista and a Lander token (Biotech Specialist), the player finding one or none.
 pub fn search_basic_land_to_battlefield(g: &mut dyn Game, player: PlayerId, source: ObjectId, tapped: bool) -> Result<(), Suspend> {
@@ -516,6 +530,14 @@ pub fn may_search_basic_land_to_hand(g: &mut dyn Game, player: PlayerId, source:
         return Ok(());
     }
     search_basic_land_to_hand(g, player, source)
+}
+
+/// "Search your library for up to `N` basic land cards, reveal them, put them into your hand, then shuffle" (CR 701.23): fewer may be
+/// found, or none (CR 701.23b), and the library is shuffled either way. Armillary Sphere, Wild-Field Scarecrow, You Happen On a
+/// Glade and Reclaim the Wastes kicked ("two", which may be left unfound as well) search for two, Seek the Horizon for three.
+pub fn search_up_to_basic_lands_to_hand<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    find_to_hand(g, item.controller, item.object, select::basic_land_cards(select::up_to(N)), true)?;
+    Ok(())
 }
 
 /// "You may search your library for up to [`count`] basic land cards, reveal them, put them into your hand, then shuffle" (CR 701.23):

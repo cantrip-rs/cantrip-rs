@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{crew::crew, lands_you_control, library, select};
+use cantrip_mechanics::{crew::crew, lands, lands_you_control};
 use cantrip_oracle as oracle;
 
 /// "If defending player controls more lands than you" (CR 603.4, 109.4).
@@ -25,8 +25,7 @@ fn search(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !controls_more_lands(g, defending, item.controller) {
         return Ok(());
     }
-    library::find_to_battlefield(g, item.controller, item.object, select::BASIC_PLAINS_CARD, true)?;
-    Ok(())
+    lands::search_for_a_basic_plains_tapped(g, item)
 }
 
 pub static CARD: CardDef = CardDef {
