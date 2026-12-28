@@ -1,0 +1,6 @@
+{
+  "name": "Thieves' Tools",
+  "manaCost": "{1}{B}",
+  "type": "Artifact — Equipment",
+  "oracleText": "When this Equipment enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nEquipped creature can't be blocked as long as its power is 3 or less.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)"
+}
