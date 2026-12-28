@@ -1,0 +1,41 @@
+# Arbiter of the Ideal: Bot1 declines to put the revealed Memnite onto the battlefield, so it stays on top of the library, hidden again (CR 701.20a),
+# and is the card drawn on turn 5.
+
+[Bot1 Deck]
+Gleemox x6
+Arbiter of the Ideal
+Forest
+Memnite
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arbiter of the Ideal.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Arbiter of the Ideal > Bot2)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+? Bot1.Battlefield.Memnite = (absent)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand = Forest; Memnite
