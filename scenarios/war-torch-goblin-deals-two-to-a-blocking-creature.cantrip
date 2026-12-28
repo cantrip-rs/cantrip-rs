@@ -1,0 +1,32 @@
+# War-Torch Goblin ({R}): "{R}, Sacrifice this creature: It deals 2 damage to target blocking creature." Bot1's Goblin attacks on
+# turn 3 and Bot2's Ornithopter (0/2) blocks it. The Goblin is sacrificed for the {R} from a Mountain; the Ornithopter dies.
+[Bot1 Deck]
+Mountain
+War-Torch Goblin
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.War-Torch Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(War-Torch Goblin > Bot2)
+Bot2.Block(Ornithopter > War-Torch Goblin)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.War-Torch Goblin.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = War-Torch Goblin
+Bot2.Life = 20
