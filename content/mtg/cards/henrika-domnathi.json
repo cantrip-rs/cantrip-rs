@@ -1,0 +1,26 @@
+{
+  "name": "Henrika Domnathi",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Vampire",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nAt the beginning of combat on your turn, choose one that hasn't been chosen —\n• Each player sacrifices a creature of their choice.\n• You draw a card and you lose 1 life.\n• Transform Henrika.",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Henrika, Infernal Seer",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Legendary Creature — Vampire",
+    "power": 3,
+    "toughness": 4,
+    "oracleText": "Flying, deathtouch, lifelink\n{1}{B}{B}: Each creature you control with flying, deathtouch, and/or lifelink gets +1/+0 until end of turn.",
+    "keywords": [
+      "Flying",
+      "Deathtouch",
+      "Lifelink"
+    ]
+  }
+}
