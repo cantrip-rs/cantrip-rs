@@ -1,0 +1,8 @@
+{
+  "name": "Deadeye Tormentor",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Raid — When this creature enters, if you attacked this turn, target opponent discards a card."
+}
