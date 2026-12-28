@@ -1,0 +1,65 @@
+# Sekki ({5}{G}{G}{G}) enters with eight +1/+1 counters. Shock's 2 turns into two Spirits. Blasphemous Act's 13 damage is prevented:
+# all six counters left go, and thirteen more 1/1 colorless Spirits come, "that many" being the damage. Sekki, 0/0, dies.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Sekki, Seasons' Guide
+Blasphemous Act
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Sekki, Seasons' Guide.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sekki, Seasons' Guide.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sekki, Seasons' Guide.Power = 8
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Sekki, Seasons' Guide)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sekki, Seasons' Guide.Counters.PlusOnePlusOne = 6
+? Bot1.Battlefield.Sekki, Seasons' Guide.Damage = 0
+? Bot1.Battlefield.Spirit Token#2.Power = 1
+? Bot1.Battlefield.Spirit Token#3 = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Blasphemous Act.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Sekki, Seasons' Guide; Blasphemous Act; Shock
+? Bot1.Battlefield.Spirit Token#13.Power = 1
+? Bot1.Battlefield.Spirit Token#14 = (absent)
+
+[Expect]
+Turn = 3
