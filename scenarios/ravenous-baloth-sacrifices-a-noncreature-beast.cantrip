@@ -1,0 +1,54 @@
+# "Sacrifice a Beast" takes any permanent with the type (CR 109.2). Firdoch Core is an artifact with changeling and no creature,
+# so it is a Beast (CR 702.73a): Bot1 sacrifices it, gains 4 life and keeps Ravenous Baloth.
+
+[Bot1 Deck]
+Black Lotus
+Ravenous Baloth
+Firdoch Core
+Sol Ring
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ravenous Baloth.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ravenous Baloth.Activate
+Bot1.Choose(Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Ravenous Baloth.Power = 4
+Bot1.Battlefield.Firdoch Core = (absent)

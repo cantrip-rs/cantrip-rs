@@ -1,0 +1,74 @@
+# Ravenous Baloth: "Sacrifice a Beast: You gain 4 life." Bot1 casts a Baloth on turn 7; Bot2 casts one on turn 8. On turn 9 Bot1 sacrifices
+# its own Baloth for 4 life (24). Bot2's Baloth is not a choice Bot1 can make and stays on the battlefield with its 4 power.
+
+[Bot1 Deck]
+Forest
+Forest
+Plains
+Plains
+Ravenous Baloth
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Plains
+Plains
+Ravenous Baloth
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ravenous Baloth.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ravenous Baloth.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Ravenous Baloth.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Ravenous Baloth = (absent)
+Bot2.Battlefield.Ravenous Baloth.Power = 4
+Stack.Count = 0
