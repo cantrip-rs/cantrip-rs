@@ -1,0 +1,45 @@
+# Chapter I deals 4 damage to each non-Giant creature and each planeswalker, whoever controls them: Bot2's Grizzly Bears dies, Bot1's own
+# Gideon Jura goes from 6 loyalty to 2, and Bot1's Hill Giant (3/3) is a Giant and is not dealt any. Show and Tell put Omniscience and
+# the Bears onto the battlefield; Omniscience casts the rest for nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Gideon Jura
+Battle of Frost and Fire
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gideon Jura.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon Jura.Counters.Loyalty = 6
+Bot1.Hand.Battle of Frost and Fire.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon Jura.Counters.Loyalty = 2
+? Bot2.Graveyard = Grizzly Bears
+? Bot1.Battlefield.Hill Giant.Toughness = 3
+? Bot1.Battlefield.Hill Giant.Damage = 0
+? Stack.Count = 0

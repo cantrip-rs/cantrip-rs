@@ -1,0 +1,120 @@
+# Same Battle of Frost and Fire line as the chapters scenario, but scry 3 (T9) puts Hill Giant on top. In the chapter III turn (T11) Bot1 casts
+# Hill Giant, mana value 4: the delayed trigger (mana value 5 or greater) does not fire, so the hand only drops by the Giant. On the next
+# Bot1 turn (T13) Mulldrifter (mana value 5) is cast after chapter III has ended: no trigger, only its own draw two.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Forest
+Grizzly Bears
+Mountain
+Mulldrifter
+Brambleback Brute
+Battle of Frost and Fire
+Island
+Forest
+Lightning Bolt
+Island
+Hill Giant
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Brambleback Brute.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Battle of Frost and Fire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Brambleback Brute.Toughness = 3
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Hill Giant; Lightning Bolt | Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Battle of Frost and Fire = (absent)
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Hill Giant.Power = 3
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Mulldrifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot1.Library.Count = 19
+? Bot1.Graveyard = Battle of Frost and Fire; Grizzly Bears
+
+[Expect]
+Bot1.Library.Count = 19
+Result = InProgress
