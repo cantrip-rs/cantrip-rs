@@ -1,0 +1,6 @@
+{
+  "name": "Damnable Pact",
+  "manaCost": "{X}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player draws X cards and loses X life."
+}

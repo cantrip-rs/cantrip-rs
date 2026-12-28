@@ -1,0 +1,38 @@
+# X = 2 on Bot2: it draws two and loses 2 life. X = 0 on Bot1: no card and no life (CR 107.3a).
+# Damnable Pact {X}{B}{B}: Sorcery - Target player draws X cards and loses X life.
+
+[Bot1 Deck]
+Damnable Pact
+Damnable Pact
+Black Lotus
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Damnable Pact.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 9
+? Bot2.Life = 18
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Damnable Pact.Cast(Bot1; X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 9
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Hand.Count = 2
