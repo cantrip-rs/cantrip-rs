@@ -1,0 +1,74 @@
+# Of Herbs and Stewed Rabbit: chapter I (T5) targets Bot2's Llanowar Elves, which gets the +1/+1 counter and is a 2/2; Bot1's own Llanowar
+# Elves gets nothing. That chapter and chapter II (T7, a draw and a Food) leave Bot1 two Foods, so chapter III (T9) makes two 1/1 white
+# Halflings, and the Saga is sacrificed after III. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Of Herbs and Stewed Rabbit
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Of Herbs and Stewed Rabbit.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Of Herbs and Stewed Rabbit.Counters.Lore = 2
+? Bot1.Battlefield.Count = 7
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Of Herbs and Stewed Rabbit = (absent)
+? Bot1.Battlefield.Count = 8
+? Bot1.Battlefield.Halfling Token#2.Power = 1
+? Bot1.Battlefield.Halfling Token#2.Toughness = 1
+? Bot2.Battlefield.Llanowar Elves.Power = 2
+
+[Expect]
+Bot1.Battlefield.Of Herbs and Stewed Rabbit = (absent)
+Bot1.Graveyard = Of Herbs and Stewed Rabbit
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
