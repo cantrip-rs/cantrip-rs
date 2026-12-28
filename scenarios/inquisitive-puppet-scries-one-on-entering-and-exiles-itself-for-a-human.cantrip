@@ -1,0 +1,32 @@
+# Inquisitive Puppet ({1}, 0/2): "When this creature enters, scry 1. Exile this creature: Create a 1/1 white Human creature token."
+# Bot1 plays a Swamp and taps it for the {1}; the Puppet enters and the scry sees the Island on top and keeps it there. Then the
+# Puppet is exiled (no tap, so it can be used the turn it entered) for a 1/1 white Human token.
+
+[Bot1 Deck]
+Inquisitive Puppet
+Swamp x6
+Island
+Mountain
+Swamp x7
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Inquisitive Puppet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island)
+Bot1.Battlefield.Inquisitive Puppet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Token.Power = 1
+Bot1.Battlefield.Human Token.Colors = White
+Bot1.Battlefield.Inquisitive Puppet = (absent)
+Bot1.Library.Top = Island
