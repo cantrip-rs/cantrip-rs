@@ -1,0 +1,6 @@
+{
+  "name": "Disorder in the Court",
+  "manaCost": "{X}{W}{U}",
+  "type": "Instant",
+  "oracleText": "Exile X target creatures, then investigate X times. Return the exiled cards to the battlefield tapped under their owners' control at the beginning of the next end step. (To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}
