@@ -1,0 +1,56 @@
+# The copy is cast with X = 0 (CR 107.3b): Walking Ballista's copy is a 0/0 token that dies, the card staying exiled. On
+# Bot1's next end step the copy of Grizzly Bears is declined and ceases to exist (CR 707.10a).
+
+[Bot1 Deck]
+Wondrous Crucible
+Mana Vault
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island
+Island
+Island
+Island
+Walking Ballista
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wondrous Crucible.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Exile.Count = 2
+Bot1.Battlefield.Count = 7

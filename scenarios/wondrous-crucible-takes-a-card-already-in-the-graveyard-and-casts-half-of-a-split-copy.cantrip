@@ -1,0 +1,49 @@
+# Wondrous Crucible: the card is any nonland card of the graveyard, not only one just milled (CR 608.2c): the first end step mills
+# two lands and exiles the Black Lotus that paid for it. The next exiles Fire // Ice, and Fire alone is cast of the copy (CR 709.3).
+
+[Bot1 Deck]
+Wondrous Crucible
+Mana Vault
+Black Lotus
+Mox Ruby
+Island x6
+Fire // Ice
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island#1.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wondrous Crucible.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+? Exile = Black Lotus
+? Bot1.Graveyard = Island; Island
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Fire)
+Bot1.Divide(Bot2: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Black Lotus; Fire // Ice

@@ -1,0 +1,89 @@
+# Wondrous Crucible (CR 702.21a, 701.9b, 707.12): Bot1's first end step mills two lands and exiles nothing. Bot2's Shatters at the
+# Crucible and at Mox Jet each meet ward {2}; Bot1's Shatter at Bot2's Mox Ruby meets none. At Bot1's next end step two cards are
+# milled and, the lands left out, the die picks Grizzly Bears over that Shatter: it is exiled and a copy of it cast free, which
+# becomes a token; the card stays exiled (the rulings).
+
+[Bot1 Deck]
+Wondrous Crucible
+Mana Vault
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island
+Island
+Island
+Shatter
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Shatter
+Shatter
+Mox Ruby
+Mox Jet
+Black Lotus
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wondrous Crucible.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Graveyard = Island; Island
+? Exile.Count = 0
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shatter#1.Cast(Bot1.Battlefield.Wondrous Crucible)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Jet)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Mox Ruby)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Wondrous Crucible.Tapped = false
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Exile = Grizzly Bears
+Bot2.Graveyard = Mox Ruby; Shatter; Black Lotus; Shatter
