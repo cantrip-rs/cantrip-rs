@@ -1,0 +1,6 @@
+{
+  "name": "Go for Blood",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Target creature you control fights target creature you don't control. (Each deals damage equal to its power to the other.)\nCycling {1} ({1}, Discard this card: Draw a card.)"
+}

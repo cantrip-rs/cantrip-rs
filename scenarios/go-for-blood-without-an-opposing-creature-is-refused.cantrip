@@ -1,0 +1,29 @@
+# Go for Blood needs a creature you don't control for its second target: with two Ornithopters of Bot1's own and none of Bot2's,
+# the cast is refused (Bot1 has two Mountains by turn 3, so the cost is payable and only the targets are missing).
+
+[Bot1 Deck]
+Ornithopter
+Ornithopter
+Go for Blood
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter#1.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Go for Blood.Cast
+
+[Expect]
+Bot1.Battlefield.Ornithopter#1.Power = 0
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot1.Graveyard.Count = 0
