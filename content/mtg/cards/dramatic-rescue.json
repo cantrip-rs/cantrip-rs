@@ -1,0 +1,6 @@
+{
+  "name": "Dramatic Rescue",
+  "manaCost": "{W}{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature to its owner's hand. You gain 2 life."
+}
