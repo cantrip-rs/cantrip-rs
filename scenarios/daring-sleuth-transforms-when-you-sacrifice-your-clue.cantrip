@@ -1,0 +1,60 @@
+# Daring Sleuth: "When you sacrifice a Clue, transform this creature." Bot1's Thraben Inspector makes a Clue on turn 3; Bot1
+# sacrifices its own Clue on turn 5 ({2}, CR 701.21a), and the trigger transforms the Sleuth (CR 701.27a) into Bearer of Overwhelming
+# Truths: 3/2 on the back face, where the front was 2/1.
+
+[Bot1 Deck]
+Island
+Plains
+Black Lotus
+Thraben Inspector
+Daring Sleuth
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Daring Sleuth.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Daring Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Daring Sleuth.Power = 2
+? Bot1.Battlefield.Daring Sleuth.Types = Creature
+? Bot1.Battlefield.Daring Sleuth.Subtypes = Human; Rogue
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bearer of Overwhelming Truths.Power = 3
+Bot1.Battlefield.Bearer of Overwhelming Truths.Toughness = 2
+Bot1.Battlefield.Bearer of Overwhelming Truths.Subtypes = Human; Wizard

@@ -1,0 +1,62 @@
+# Daring Sleuth: "When you sacrifice a Clue" counts only Clues you sacrifice. Bot2's Thraben Inspector makes a Clue on turn 4, and Bot2
+# sacrifices it on turn 6. Bot1's Sleuth stays on the front face: 2/1, no transform.
+
+[Bot1 Deck]
+Island
+Plains
+Daring Sleuth
+Island x20
+
+[Bot2 Deck]
+Plains
+Island
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Daring Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Daring Sleuth.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Clue Token.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Daring Sleuth.Power = 2
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Daring Sleuth.Power = 2
+Bot1.Battlefield.Daring Sleuth.Toughness = 1
+Bot2.Battlefield = Plains; Island; Thraben Inspector
