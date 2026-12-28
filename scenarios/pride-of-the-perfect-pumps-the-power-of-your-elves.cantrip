@@ -1,0 +1,53 @@
+# Pride of the Perfect: "Elves you control get +2/+0": Bot1's Cylian Elf is 4/2; Bot1's Grizzly Bears and Bot2's Cylian Elf
+# are unchanged. Cast for exactly {3}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Pride of the Perfect
+Cylian Elf
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Cylian Elf
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cylian Elf.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Pride of the Perfect.Cast
+? Bot1.Mana =
+[T8 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Cylian Elf.Cast
+
+[Expect]
+Bot1.Battlefield.Cylian Elf.Power = 4
+Bot1.Battlefield.Cylian Elf.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Cylian Elf.Power = 2
