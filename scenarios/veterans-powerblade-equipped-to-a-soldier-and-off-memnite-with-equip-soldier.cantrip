@@ -1,0 +1,69 @@
+# Veteran's Powerblade {3}, Equip Soldier {W}, Equip {2}: equipped creature gets +2/+0. Turn 1 Powerblade is cast; turn
+# 1 Memnite enters. Turn 3 Equip {2} puts it on Memnite (3/1). Equip Soldier {W} onto Memnite is refused: Memnite is not
+# a Soldier, with W available. Turn 5 Alaborn Trooper (a Human Soldier, drawn turn 3) is cast and Equip Soldier {W}
+# moves the Powerblade to it: 4/3, and Memnite is 1/1 again.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Plains
+Plains
+Veteran's Powerblade
+Memnite
+Plains
+Alaborn Trooper
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Veteran's Powerblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Veteran's Powerblade.AttachedTo = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Veteran's Powerblade.Activate(Ability: Equip {2}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Veteran's Powerblade.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 3
+! Bot1.Battlefield.Veteran's Powerblade.Activate(Ability: Equip Soldier {W}; Memnite)
+? Bot1.Battlefield.Veteran's Powerblade.AttachedTo = Memnite
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Alaborn Trooper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Veteran's Powerblade.Activate(Ability: Equip Soldier {W}; Alaborn Trooper)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Veteran's Powerblade.AttachedTo = Alaborn Trooper
+? Bot1.Battlefield.Alaborn Trooper.Power = 4
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.Veteran's Powerblade.AttachedTo = Alaborn Trooper
+Bot1.Battlefield.Alaborn Trooper.Power = 4
+Bot1.Battlefield.Memnite.Power = 1
