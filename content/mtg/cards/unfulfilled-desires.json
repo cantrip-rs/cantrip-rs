@@ -1,0 +1,6 @@
+{
+  "name": "Unfulfilled Desires",
+  "manaCost": "{1}{U}{B}",
+  "type": "Enchantment",
+  "oracleText": "{1}, Pay 1 life: Draw a card, then discard a card."
+}

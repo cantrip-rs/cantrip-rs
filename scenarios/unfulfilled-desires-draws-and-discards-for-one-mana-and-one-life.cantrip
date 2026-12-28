@@ -1,0 +1,47 @@
+# Unfulfilled Desires {1}, Pay 1 life: Draw a card, then discard a card. Cast T3 with Mox Sapphire, Mox Jet and Island; on T5 one Plains pays {1} and 1 life, one card is drawn, then a Plains is discarded.
+# Library 27 - 7 - 1 (T3) - 1 (T5) - 1 = 17. Life 20 - 1 = 19.
+
+[Bot1 Deck]
+Unfulfilled Desires
+Mox Sapphire
+Mox Jet
+Island
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unfulfilled Desires.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Unfulfilled Desires.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+
+[Expect]
+Bot1.Life = 19
+Bot1.Library.Count = 17
+Bot1.Graveyard = Plains
