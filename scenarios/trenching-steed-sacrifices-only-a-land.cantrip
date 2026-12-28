@@ -1,0 +1,32 @@
+# Trenching Steed sacrifices a land and nothing else (CR 701.21a): beside a tapped Plains, Bot1's Ornithopter is refused for the cost.
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Trenching Steed
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Trenching Steed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Trenching Steed.Activate
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Trenching Steed.Power = 2
+Bot1.Battlefield.Trenching Steed.Toughness = 6
+Bot1.Battlefield.Ornithopter.Toughness = 2
