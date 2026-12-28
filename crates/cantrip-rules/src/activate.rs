@@ -18,7 +18,7 @@ use crate::pay::mana::{activation_any_of, activation_payment, Helpers, Paying};
 use crate::pay::offer::{
     activating, imposed_takes, life_payable_fed, mana_feed, takes_a_permanent,
 };
-use crate::pay::offer::{granter_pays, measured_most, source_counter_x_cost};
+use crate::pay::offer::{SizedByX, granter_pays, sized_by_x};
 use crate::pay::bans::payable_life_for;
 use crate::pay::window::{mana_activation_window, ManaWindow};
 use crate::cast::ways::flash_for_some_target;
@@ -633,31 +633,14 @@ fn activate_worded(
     } else { None };
     // Whether mana abilities may be activated before the cost is paid (CR 601.2g): its total may include mana.
     let payment = !mana.is_zero() || mana.x > 0 || !cost_change_sources(cx).is_empty();
-    // A cost sized by X (a part whose X measures what it takes, `PayPart::measures_x`): the most X may be announced as, what
-    // could pay it by then, the least ("one or more", `PayRule::least`), and what X governs in the player's words. What the
-    // cost's {T} taps, the source, no part that taps chosen permanents takes (CR 118.3, `Payment::tapping`).
-    let tapping = if whole.taps() { vec![source] } else { Vec::new() };
-    // "Remove any number of [kind] counters from this" (CR 118.3): up to the counters there are, less those its removals of a
-    // fixed number take first, which leave none to pay where they take more than there are.
-    let counters_most = match source_counter_x_cost(cx, source, &whole) {
-        Some(None) => return Err(Stop::Cancel),
-        most => most.flatten(),
-    };
-    let sized = whole.parts.iter().filter(|part| part.measures_x()).fold(None, |sized, part| {
-        let asker = Asker::ability(source, player, instance, by);
-        let paying = cantrip_api::pay::Payment::of(asker, None, &part, &[]).given_by(granter).tapping(&tapping);
-        let most = match counters_most.filter(|_| part.x_counters().is_some()) {
-            Some(most) => most,
-            None => measured_most(cx, paid, &paying, &part, payment),
-        };
-        let least = part.rule.least;
-        Some(sized.map_or((part.rule.governs, most, least), |(governs, other, at_least): (&'static str, u32, u32)| (governs, other.min(most), at_least.max(least))))
-    });
+    // A cost sized by X (a part whose X measures what it takes, `PayPart::measures_x`): the most X may be announced as, the least
+    // ("one or more", `PayRule::least`), and what X governs in the player's words.
+    let sized = sized_by_x(cx, paid, Asker::ability(source, player, instance, by), granter, &whole, payment)?;
     // An X the text defines is not announced (CR 107.3c): it is determined with the total cost, below.
     if mana.x > 0 && def.x_defined.is_none() {
         // "X target lands" cannot be announced past the legal targets there are (CR 601.2c, 602.2b).
         let cap = x_target_cap(cx, &Asker::ability(source, player, instance, by), def);
-        let cap = sized.map_or(cap, |(_, most, _)| cap.min(most)).min(most_x(mana, u32::from(mana.x)));
+        let cap = sized.map_or(cap, |s| cap.min(s.most)).min(most_x(mana, u32::from(mana.x)));
         // "Pay X life" (CR 107.3a, 119.4, 118.3): X is announced up to the life there is to pay beside the cost's other life.
         let cap = if whole.pays_x_life() { cap.min((payable_life_for(cx, player, paid) - i32::try_from(whole.life()).unwrap_or(i32::MAX)).max(0) as u32) } else { cap };
         // "Spend only black mana on X" (CR 107.3, 601.2h by way of 602.2b): X's generic mana only that mana may pay.
@@ -670,7 +653,7 @@ fn activate_worded(
             targets_later: def.modal.is_some() || (!def.targets.is_empty() && (def.divide.is_some() || !targets_with_activation(def))),
             ..untargeted_x(mana, XCosted::Ability(instance, by))
         };
-        let n = announce(cx, player, source, &paid, sized.map_or(0, |(_, _, least)| least).max(least_x(def.x_cant_be_zero)), cap)?;
+        let n = announce(cx, player, source, &paid, sized.map_or(0, |s| s.least).max(least_x(def.x_cant_be_zero)), cap)?;
         mana = x_total(&paid, n);
         item.x = n;
     }
@@ -687,7 +670,7 @@ fn activate_worded(
     // announces X with the rest, once for every X of the ability (CR 107.3i: an {X} in its mana cost has announced it already),
     // up to what could pay it, and takes what measures it as the cost is paid (CR 601.2h), so the targets chosen next read the
     // X announced (CR 601.2c). The number is the ability's X, which its effect reads ("for each ... sacrificed this way").
-    if let Some((governs, most, least)) = sized {
+    if let Some(SizedByX { governs, most, least }) = sized {
         if mana.x == 0 {
             item.x = announce_x(cx, player, source, mana, None, None, least.max(least_x(def.x_cant_be_zero)), most, false, 0, governs)?;
         }

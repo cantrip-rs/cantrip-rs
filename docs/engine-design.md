@@ -5724,6 +5724,12 @@ independent (CR 107.3k, 602.2b, 605.3a). `Query::mana_ability_x` reads the
 activation's value after sacrifice or exile; a nested mana activation temporarily
 replaces it and restores the outer value on return or suspension.
 
+"Tap X untapped tokens you control" (Hazel of the Rootbloom, `chosen::TAP` measured by X) is sized the same way: `offer::sized_by_x`,
+which the offer and the activation both ask, says the most X may be - the untapped tokens it could tap, whose controller may tap one that came
+under their control this turn (only {T} asks, CR 302.6), never the source its own {T} taps - and the tokens are chosen once X is announced, 0
+included. The advice counts what such an ability adds as unknown rather than guess at X (`gang_shape`, `Available::unknown`). Activated while
+another cost is paid, its X, tokens and colors are followed as its own questions, so it can be undone as one tap (`undo::mana_question`).
+
 `x_is_mana_amount` declares that positive X only changes the amount or number of
 mana colors chosen. Production queries ignore cost payability (CR 106.7) and
 retain zero, one, and multiple-mana outcomes, including Damping Sphere's

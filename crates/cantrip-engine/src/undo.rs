@@ -88,7 +88,7 @@ impl<T> Undo<T> {
 
     /// Follows a mana activation across the questions it asks before it is over: its cost's, and those its effect asks as it
     /// resolves (CR 605.3a) - Reflecting Pool's and Jeweled Amulet's type, Relic of Sauron's colors, Mana Flare's type for the
-    /// land it was tapped with. Only public payment and mana questions are followed (`own_question`); any other question
+    /// land it was tapped with, the X a storage land's cost removes, the X tokens Hazel of the Rootbloom's taps. Only public payment and mana questions are followed (`own_question`); any other question
     /// conservatively ends the courtesy undo history. Once the activation is over it is judged as one asked nothing
     /// (`may_take_back`), from the answer that began it, and taking it back goes to before that answer: the tap, the mana
     /// and the answers all go, and tapping again asks again.
@@ -170,7 +170,7 @@ impl<T> Undo<T> {
 
 /// Whether the activation `start` noted is not over yet, the game asking something of it. One begun at priority has its
 /// own frame (`depth`), there until it is over. One begun while a payment asks has none: the payment's frame goes on after
-/// it, so it is under way while the question is one only an activating mana ability asks - which mana it adds - and over
+/// it, so it is under way while the question is one only an activating mana ability asks (`mana_question`) and over
 /// once the payment asks again.
 fn under_way(game: &Game, start: &Before, depth: Option<usize>) -> bool {
     match depth {
@@ -192,7 +192,8 @@ fn own_question(game: &Game, start: &Before, depth: Option<usize>) -> bool {
     })
 }
 
-/// Whether `kind` asks which mana a mana ability adds as it resolves (CR 605.3a, 106.1b): colors (Relic of Sauron's
+/// Whether `kind` is a question only an activating mana ability asks: the X of its own cost (CR 107.3a, 602.2b), which permanents
+/// that taps and the order it is paid in (Hazel of the Rootbloom's "Tap X untapped tokens"), or which mana it adds as it resolves (CR 605.3a, 106.1b): colors (Relic of Sauron's
 /// combination), a type among mana types (Reflecting Pool, Jeweled Amulet, Mana Flare, a replacement
 /// effect's "mana of any type"), or a choice the activated source's own ability offers (Adarkar Unicorn's bundles). Nothing
 /// hidden is in any of them; following one only waits for the activation to be over, and what it did is then judged as
@@ -201,6 +202,9 @@ fn own_question(game: &Game, start: &Before, depth: Option<usize>) -> bool {
 fn mana_question(kind: &RequestKind, start: &Before) -> bool {
     match kind {
         RequestKind::ChooseColors { .. } => true,
+        RequestKind::PayCosts { source, announcing: true, .. }
+        | RequestKind::ChooseCostPayment { source, .. }
+        | RequestKind::ChooseCards { source, purpose: Purpose::TapToPay, .. } => Some(*source) == start.source,
         RequestKind::ChooseModes { source, modes, .. } => Some(*source) == start.source || modes.iter().all(|m| matches!(m, Label::ManaType(_))),
         _ => false,
     }

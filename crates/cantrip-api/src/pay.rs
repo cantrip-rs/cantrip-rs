@@ -811,11 +811,11 @@ impl PayParts {
     }
 
     /// Whether every one of them that has X as its number measuring what it takes removes counters from the source
-    /// (`PayPart::x_counters`): the one measured part a mana ability has.
-    pub const fn measures_only_counters(&self) -> bool {
+    /// (`PayPart::x_counters`) or taps permanents (`chosen::TAP`): the measured parts a mana ability has.
+    pub const fn measures_only_counters_or_taps(&self) -> bool {
         let mut i = 0;
         while i < PayParts::MOST {
-            if let Some(part) = &self.parts[i] && part.measures_x() && part.x_counters().is_none() {
+            if let Some(part) = &self.parts[i] && part.measures_x() && part.x_counters().is_none() && !matches!(part.rule.does.act, Act::Tap) {
                 return false;
             }
             i += 1;

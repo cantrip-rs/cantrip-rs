@@ -34,7 +34,7 @@ use crate::pay::offer::{
     takes_a_permanent,
 };
 use crate::pay::bans::can_pay_life;
-use crate::pay::offer::{granter_pays, pays_permanents, permanent_parts, source_counter_x_cost};
+use crate::pay::offer::{SizedByX, granter_pays, pays_permanents, permanent_parts, sized_by_x};
 use crate::special::{granted_special_actions, mana_special_action, SPECIAL_ACTION_LIMIT, take_mana_special_action};
 
 /// CR 304.5, 602.5e, 605.3a: a mana ability may be used while paying unless it explicitly requires priority.
@@ -110,8 +110,9 @@ pub(crate) fn mana_ability_options_as(cx: &Cx, player: PlayerId, window: ManaWin
             option.granted_by = granted_by(cx, id, Some(&chars), index, ability, &givers);
             option.restriction = restriction_of_activation(cx, id, player, def).map(|r| restriction_from(cx, id, r, by));
             // The permanents a cost takes come with the activation, as its option's candidates - but tapped ones are chosen
-            // as the activation is made, once its mana is paid (`activate_mana`, CR 605.3a, 601.2g-h).
-            if let Some(p) = def.cost.parts.chosen_permanents().filter(|p| !p.rule.does.tapped) {
+            // as the activation is made, once its mana is paid (`activate_mana`, CR 605.3a, 601.2g-h), and X of them once X is
+            // announced ("Tap X untapped tokens you control").
+            if let Some(p) = def.cost.parts.chosen_permanents().filter(|p| !p.rule.does.tapped && !p.x) {
                 let asker = Asker::ability(id, player, AbilityInstance { ability, acquisition: instance_nth(cx, id, &chars, index) }, by);
                 option.target_candidates = cx
                     .permanents_of(player)
@@ -396,7 +397,7 @@ fn activate_mana_worded(
     if def.colors_from_sacrifice && (!dynamic || color_place.is_none()) {
         adds_nothing = sacrificed_names(cx, &chosen, color, colorless)?;
     }
-    // Mana and a variable counter cost refer to this activation's one X (CR 107.3k, 602.2b, 605.3a).
+    // Mana and a measured cost refer to this activation's one X (CR 107.3k, 602.2b, 605.3a).
     // Its source retains the independent X chosen when it was cast, even if the cost moves it.
     let mut mana = def.cost.mana;
     if let Some(part) = chosen_cost { mana = mana.plus(&part.mana); }
@@ -404,19 +405,19 @@ fn activate_mana_worded(
     // Nothing has been paid yet: the source is where it was as the activation began.
     let paying = ability_payment(cx, source, &chars, false, mana.x > 0);
     let types = crate::activate::permanent_types(cx, source, &chars);
-    // "Remove any number of storage counters" (`pay::source::REMOVE_X_COUNTERS`): X announced up to the counters there are, less
-    // those its removals of a fixed number take first, which leave none to pay where they take more than there are (CR 118.3), and no less than "one or more" (`PayRule::least`).
-    let removes = match source_counter_x_cost(cx, source, &def.cost) {
-        Some(Some(cap)) => {
-            let governs = pay::source::REMOVE_X_COUNTERS.governs;
-            Some(announce_x(cx, player, source, mana, None, None, least_x(def.x_cant_be_zero).max(def.cost.parts.least_x()), cap, false, 0, governs)?)
+    // "Remove any number of storage counters", "Tap X untapped tokens you control" (`PayPart::measures_x`): X announced with the
+    // activation, up to what could pay it once the mana abilities that pay its mana have had their chance (`sized_by_x`).
+    let payment = !mana.is_zero() || mana.x > 0 || !cost_change_sources(cx).is_empty();
+    let sized = sized_by_x(cx, Some(CostFor::ManaAbility), Asker::ability(source, player, instance, by), None, &def.cost, payment)?;
+    let measured = match sized {
+        Some(SizedByX { governs, most, least }) => {
+            Some(announce_x(cx, player, source, mana, None, None, least_x(def.x_cant_be_zero).max(least), most, false, 0, governs)?)
         }
-        Some(None) => return Err(Stop::Cancel),
         None => None,
     };
     let paid_x = untargeted_x(mana.with_x_mana(x_mana(def.x_mana, || Query::words(&*cx, source))), XCosted::Ability(instance, by));
-    let x = if removes.is_some() {
-        removes
+    let x = if measured.is_some() {
+        measured
     } else if mana.x > 0 {
         Some(announce(cx, player, source, &paid_x, least_x(def.x_cant_be_zero), u32::MAX)?)
     } else { None };

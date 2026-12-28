@@ -428,9 +428,9 @@ pub const fn ability(cost: Cost, effect: Effect, text: &'static str) -> AbilityD
 
 /// A mana ability (CR 605.1a): pay `cost`, and what `adds` says is added at once, never on the stack (CR 605.3).
 pub const fn mana_ability(cost: Cost, adds: Adds, text: &'static str) -> AbilityDef {
-    // "Remove any number of storage counters" is the one measured part a mana ability has (CR 605.3a: announced as it is
-    // activated).
-    assert!(cost.parts.measures_only_counters(), "a mana ability's measured cost other than counters removed is not supported yet");
+    // "Remove any number of storage counters" and "Tap X untapped tokens you control" are the measured parts a mana ability has
+    // (CR 605.3a: X announced as it is activated).
+    assert!(cost.parts.measures_only_counters_or_taps(), "a mana ability's measured cost other than counters removed or permanents tapped is not supported yet");
     if matches!(adds.capability, Some(ManaCapability::FiniteBundles(..))) {
         assert!(adds.effect.is_none() && adds.any == 0 && !adds.any_color, "bundle choices cannot combine with a separate mana effect or color choice");
     }

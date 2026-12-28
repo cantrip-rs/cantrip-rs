@@ -79,7 +79,7 @@ static SPELL: CardDef = CardDef {
 };
 
 fn game() -> Game {
-    let table = Box::leak(Box::new(CardTable::new([&FILLER, &STORE, &BATTERY, &REPEAT, &SACRIFICE, &EXILE, &FIXED, &ONE_OR_MORE, &SPHERE, &PAID, &MANA_X, &COLORS, &SPELL, &SPLIT_MANA, &SPLIT_ABILITY])));
+    let table = Box::leak(Box::new(CardTable::new([&FILLER, &STORE, &BATTERY, &REPEAT, &SACRIFICE, &EXILE, &FIXED, &ONE_OR_MORE, &SPHERE, &PAID, &MANA_X, &COLORS, &SPELL, &SPLIT_MANA, &SPLIT_ABILITY, &TAPPER, &TOKEN])));
     let deck = vec![table.id_of(&FILLER); 20];
     let mut game = Game::new(table, &Setup { decks: vec![deck.clone(), deck], ..Default::default() });
     game.verify = true;
@@ -342,5 +342,46 @@ fn fixed_components_beyond_the_counters_leave_no_x_to_announce() {
         assert_eq!(game.state.obj(source).counters(CounterKind::Charge), 5, "{}", def.name);
         assert_eq!(game.state.player(YOU).pool.total(), 0, "{}", def.name);
         assert!(game.state.stack.is_empty(), "{}", def.name);
+    }
+}
+
+fn token_you_control(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+    q.obj(id).token && q.controller(id) == asker.controller
+}
+static TAPPER: CardDef = CardDef {
+    name: "Mana tapper", abilities: &[mana_ability(TAP.and(tap_x_untapped(token_you_control)), add_by(add_x), "{T}, Tap X untapped tokens you control: Add X {G}.").x_is_mana_amount()],
+    ..BATTERY
+};
+static TOKEN: CardDef = CardDef { name: "Mana tapped token", abilities: &[], ..BATTERY };
+
+/// "Tap X untapped tokens" (CR 107.3a, 118.3): X is announced up to the untapped tokens there are, 0 among them, never the source, which
+/// {T} taps though it is a token itself; what may pay with it is not told short of what it could make.
+#[test]
+fn a_mana_ability_taps_as_many_permanents_as_its_x() {
+    for x in [0, 2] {
+        let mut game = game();
+        let mut enter = |def: &'static CardDef, tapped: bool| {
+            let id = put(&mut game, def, Zone::BATTLEFIELD);
+            game.state.update_obj(id, |o| (o.token, o.tapped) = (true, tapped));
+            id
+        };
+        let source = enter(&TAPPER, false);
+        let tokens = [enter(&TOKEN, false), enter(&TOKEN, false)];
+        enter(&TOKEN, true);
+        let theirs = put(&mut game, &TOKEN, Zone::BATTLEFIELD);
+        game.state.update_obj(theirs, |o| (o.token, o.controller) = (true, PlayerId(1)));
+        {
+            let cx = Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+            assert!(crate::mana::available::available(&cx, YOU).covers(&mana("{G}{G}")));
+        }
+        act(&mut game, source); announce(&mut game, x, 2);
+        if x > 0 {
+            assert!(matches!(game.pending().map(|r| &r.kind), Some(RequestKind::ChooseCards { purpose: Purpose::TapToPay, cards, .. }) if cards[..] == tokens), "{:?}", game.pending());
+            answer(&mut game, Answer::Cards(tokens.to_vec()));
+            finish_cost_order(&mut game);
+        }
+        assert_eq!(game.state.player(YOU).pool.get(Mana::G), x, "{:?}", game.pending());
+        assert!(game.state.obj(source).tapped && !game.state.obj(theirs).tapped);
+        assert!(tokens.iter().all(|&t| game.state.obj(t).tapped == (x == 2)));
     }
 }

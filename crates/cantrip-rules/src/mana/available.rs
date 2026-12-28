@@ -731,6 +731,7 @@ impl Gang {
 fn gang_shape(cost: &Cost) -> Option<(PayPart, bool)> {
     let p = only_chosen(cost)?;
     (p.rule.does.act == pay::Act::Tap
+        && !p.x
         && p.together.is_none()
         && (cost.taps() || p.n > 1)
         && cost.mana.x == 0

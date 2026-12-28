@@ -4,7 +4,7 @@
 use cantrip_api::*;
 use cantrip_api::pay::{Act, Payment, PayPart, PayParts, Take, What, Zones};
 
-use crate::{Cx, static_rules};
+use crate::{Cx, Stop, static_rules};
 use crate::mana::unsure;
 use crate::pay::bans;
 use crate::activate::activated;
@@ -1069,6 +1069,44 @@ pub(crate) fn measured_most(cx: &Cx, paid: Option<CostFor>, paying: &pay::Paymen
         return now + if feed.opaque { graveyard_reach(cx, player) } else { feed.graveyard };
     }
     now
+}
+
+/// A cost sized by X (`PayPart::measures_x`), as it is announced for `paying` (CR 107.3a, 601.2b by way of 602.2b).
+#[derive(Clone, Copy)]
+pub(crate) struct SizedByX {
+    /// What X governs, in the player's words (`PayRule::governs`): the first such part's.
+    pub(crate) governs: &'static str,
+    /// The most X could be paid as by then: the least of what each part could take.
+    pub(crate) most: u32,
+    /// The least X ("one or more", `PayRule::least`): the most any part asks.
+    pub(crate) least: u32,
+}
+
+/// What X may be announced as for the cost `whole` of an activated ability, where a part's X measures what it takes; `None` where none
+/// does. `payment`: whether mana abilities may be activated before it is paid (`measured_most`). What the cost's {T} taps, the source, no
+/// part that taps chosen permanents takes (CR 118.3, `Payment::tapping`). An error where no X could be paid: its removals of a fixed
+/// number of counters take more than there are.
+pub(crate) fn sized_by_x(cx: &Cx, paid: Option<CostFor>, asker: Asker, granter: Option<ObjectId>, whole: &Cost, payment: bool) -> Result<Option<SizedByX>, Stop> {
+    if !whole.parts.measures_x() {
+        return Ok(None);
+    }
+    let source = [asker.source];
+    let tapping: &[ObjectId] = if whole.taps() { &source } else { &[] };
+    // "Remove any number of [kind] counters from this" (CR 118.3): up to the counters there are, less those its removals of a
+    // fixed number take first, which leave none to pay where they take more than there are.
+    let counters_most = match source_counter_x_cost(cx, asker.source, whole) {
+        Some(None) => return Err(Stop::Cancel),
+        most => most.flatten(),
+    };
+    Ok(whole.parts.iter().filter(|part| part.measures_x()).fold(None, |sized: Option<SizedByX>, part| {
+        let paying = pay::Payment::of(asker, None, &part, &[]).given_by(granter).tapping(tapping);
+        let most = match counters_most.filter(|_| part.x_counters().is_some()) {
+            Some(most) => most,
+            None => measured_most(cx, paid, &paying, &part, payment),
+        };
+        let (governs, least) = (part.rule.governs, part.rule.least);
+        Some(sized.map_or(SizedByX { governs, most, least }, |s| SizedByX { governs: s.governs, most: s.most.min(most), least: s.least.max(least) }))
+    }))
 }
 
 /// The most X a spell may be announced with where parts of `cost`, its additional costs, have an X that measures what they take
