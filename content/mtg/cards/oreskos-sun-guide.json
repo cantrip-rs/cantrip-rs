@@ -1,0 +1,8 @@
+{
+  "name": "Oreskos Sun Guide",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Cat Monk",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, you gain 2 life."
+}
