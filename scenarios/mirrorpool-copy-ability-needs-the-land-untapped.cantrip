@@ -1,0 +1,45 @@
+# Mirrorpool's copy ability costs "{2}{C}, {T}, Sacrifice this land" (CR 602.2b, 118.3): once the land is tapped for its own {C}, the copy
+# ability is not offered, even with four other mana in the pool to pay {2}{C}. Bot1 casts Lightning Bolt at Bot2, pays it with Mox Ruby,
+# taps Mirrorpool for {C}, then has Sol Ring's {C}{C} and Mox Jet's {B} in the pool. The Bolt resolves (Bot2 takes 3) and Mirrorpool stays.
+
+[Bot1 Deck]
+Mirrorpool
+Mox Ruby
+Mox Jet
+Mox Pearl
+Sol Ring
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mirrorpool.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mirrorpool.Activate(Ability: {T}: Add {C})
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Mirrorpool.Activate(Ability: {2}{C}, {T}; Stack.Lightning Bolt; Cost: short)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mirrorpool.Tapped = true
+Bot1.Graveyard = Lightning Bolt

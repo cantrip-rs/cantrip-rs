@@ -1,0 +1,27 @@
+# Mirrorpool "This land enters tapped." (CR 614.1c) and "{T}: Add {C}." (CR 605.1a): played on turn 1 it is tapped, so its mana ability
+# is not offered that turn; on turn 3 it has untapped and taps for exactly {C}.
+
+[Bot1 Deck]
+Mirrorpool
+Island x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mirrorpool.Play
+! Bot1.Battlefield.Mirrorpool.Activate(Ability: {T}: Add {C})
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mirrorpool.Activate(Ability: {T}: Add {C})
+? Bot1.Mana = {C}
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mirrorpool.Tapped = true

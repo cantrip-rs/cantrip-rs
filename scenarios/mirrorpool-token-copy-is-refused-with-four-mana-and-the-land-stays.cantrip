@@ -1,0 +1,37 @@
+# Mirrorpool's "{4}{C}, {T}, Sacrifice this land" token ability (CR 602.2, 118.3) needs five mana. Bot1 has four (Sol Ring's {C}{C}, Mox
+# Jet, Mox Pearl), so the ability is refused and nothing is sacrificed: Mirrorpool stays on the battlefield untapped, and Bot1 has no token.
+
+[Bot1 Deck]
+Mirrorpool
+Ornithopter
+Mox Jet
+Mox Pearl
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mirrorpool.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Mirrorpool.Activate(Ability: {4}{C}, {T}; Bot1.Battlefield.Ornithopter; Mana: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mirrorpool.Tapped = false
+Bot1.Graveyard.Count = 0
