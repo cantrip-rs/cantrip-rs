@@ -1,0 +1,47 @@
+# Lord of the Void (ruling 2013-01-24). It hits Bot2 on turn 3 and exiles the top seven of Bot2's library: Grizzly Bears, Hill Giant
+# and five Islands. Bot1 chooses the Giant (not an Island), which enters under Bot1's control; the Bears stay exiled, and the eighth
+# card, a Memnite, stays on top.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Lord of the Void
+Plains x20
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Hill Giant
+Island x5
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lord of the Void.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Lord of the Void > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+! Bot1.Choose()
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Life = 13
+Exile = Grizzly Bears; Island; Island; Island; Island; Island
