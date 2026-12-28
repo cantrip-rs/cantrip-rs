@@ -1,0 +1,45 @@
+# Greater Tanuki's channel ability ({2}{G}, discard this card from hand): Bot1 pays with three Moxen (exactly {2}{G}), discards the Tanuki,
+# and searches for a basic land card, which enters tapped, then the library is shuffled. Tropical Island is not basic and is refused.
+
+[Bot1 Deck]
+Greater Tanuki
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island
+Plains
+Swamp
+Forest
+Mountain
+Mountain
+Mountain
+Island x20
+Tropical Island
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Greater Tanuki.Activate(Ability: Channel)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand = Island; Plains; Swamp
+Bot1.Graveyard = Greater Tanuki
+Bot1.Library.Count = 24
+Bot1.Shuffles = 1
+Stack.Count = 0

@@ -1,0 +1,37 @@
+# Greater Tanuki cast for {4}{G}{G} (Black Lotus and three Moxen) is a 6/5 with trample: blocked by Ornithopter (0/2), it deals
+# 2 to the blocker and 4 to Bot2 (CR 702.19b).
+
+[Bot1 Deck]
+Greater Tanuki
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island x15
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Greater Tanuki.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Greater Tanuki > Bot2)
+Bot2.Block(Ornithopter > Greater Tanuki)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Greater Tanuki.Power = 6
+Bot1.Battlefield.Greater Tanuki.Toughness = 5
