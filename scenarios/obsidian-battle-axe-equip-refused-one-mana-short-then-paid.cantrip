@@ -1,0 +1,60 @@
+# Obsidian Battle-Axe {3}, Equip {3} (CR 601.2f, 602.2b): on turn 3 the Axe is cast with three moxes, leaving two untapped Plains, so an equip onto
+# Memnite is one mana short and refused. Turn 5 all five sources are untapped and the equip is paid: Memnite is a 3/2 with haste.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Plains
+Plains
+Obsidian Battle-Axe
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Obsidian Battle-Axe.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Obsidian Battle-Axe.Activate(Ability: Equip {3}; Memnite; Mana: short)
+? Bot1.Battlefield.Obsidian Battle-Axe.AttachedTo = (absent)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Obsidian Battle-Axe.Activate(Ability: Equip {3}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obsidian Battle-Axe.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Memnite.Keywords = Haste
+
+[Expect]
+Bot1.Battlefield.Obsidian Battle-Axe.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Haste
