@@ -1,0 +1,33 @@
+# "If you don't, put it into its owner's graveyard": Bot1 plays Bot2's Lake of the Dead with Praetor's Grasp and has no Swamp to
+# sacrifice (Bot2 has one, which doesn't count), so it goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Praetor's Grasp
+Black Lotus
+Island x18
+
+[Bot2 Deck]
+Swamp
+Island x9
+Lake of the Dead
+Island x9
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Praetor's Grasp.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Lake of the Dead)
+Bot1.Exile.Lake of the Dead.Play
+
+[Expect]
+Bot2.Graveyard = Lake of the Dead
+Bot2.Battlefield = Swamp
+Bot1.Battlefield.Count = 0
+Exile.Count = 0

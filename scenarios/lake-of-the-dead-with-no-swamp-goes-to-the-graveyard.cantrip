@@ -1,0 +1,33 @@
+# "If this land would enter, sacrifice a Swamp instead. If you don't, put it into its owner's graveyard": Bot1 has only an
+# Island, and Bot2's Swamp is no help, so the Lake never enters: Steppe Lynx, "whenever a land you control enters", doesn't trigger.
+
+[Bot1 Deck]
+Island
+Lake of the Dead
+Mox Pearl
+Steppe Lynx
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steppe Lynx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Lake of the Dead.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Steppe Lynx.Power = 0
+
+[Expect]
+Bot1.Graveyard = Lake of the Dead
+Bot1.Battlefield = Island; Mox Pearl; Steppe Lynx
+Bot2.Battlefield = Swamp

@@ -1,0 +1,37 @@
+# The replacement applies however it is put onto the battlefield (the ruling of 2004-10-04). Splendid Reclamation returns two
+# Lakes at once and Bot1 has one Swamp: one enters (tapped), the other stays in the graveyard.
+
+[Bot1 Deck]
+Lake of the Dead
+Lake of the Dead
+Swamp
+Splendid Reclamation
+Black Lotus
+Mox Emerald
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lake of the Dead.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Lake of the Dead.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Splendid Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lake of the Dead.Tapped = true
+Bot1.Graveyard.Lake of the Dead.Colors.Count = 0
+Bot1.Battlefield.Swamp = (absent)
