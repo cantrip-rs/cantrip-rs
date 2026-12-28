@@ -1,0 +1,8 @@
+{
+  "name": "The Scorpion God",
+  "manaCost": "{3}{B}{R}",
+  "type": "Legendary Creature — God",
+  "power": 6,
+  "toughness": 5,
+  "oracleText": "Whenever a creature with a -1/-1 counter on it dies, draw a card.\n{1}{B}{R}: Put a -1/-1 counter on another target creature.\nWhen The Scorpion God dies, return it to its owner's hand at the beginning of the next end step."
+}
