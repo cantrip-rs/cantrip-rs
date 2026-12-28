@@ -1,0 +1,12 @@
+{
+  "name": "Karrthus, Tyrant of Jund",
+  "manaCost": "{4}{B}{R}{G}",
+  "type": "Legendary Creature — Dragon",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Flying, haste\nWhen Karrthus enters, gain control of all Dragons, then untap all Dragons.\nOther Dragon creatures you control have haste.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
