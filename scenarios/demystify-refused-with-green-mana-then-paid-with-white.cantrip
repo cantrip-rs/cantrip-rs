@@ -1,0 +1,50 @@
+# Demystify {W} (CR 118.3, 601.2f): cast with only a Forest to pay, the Forest's {G} cannot pay the white symbol, so the {W} stays owed
+# until a Plains pays it exactly and the pool is empty. Target: Bot2's Anthem of Champions ({G}{W}), destroyed.
+
+[Bot1 Deck]
+Forest
+Plains
+Demystify
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Anthem of Champions
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Anthem of Champions.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Demystify.Cast(Bot2.Battlefield.Anthem of Champions)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Anthem of Champions
+Bot2.Battlefield = Forest; Mox Pearl; Ornithopter
+Bot1.Graveyard = Demystify
+Bot1.Battlefield = Forest; Plains

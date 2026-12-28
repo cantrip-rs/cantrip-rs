@@ -1,0 +1,47 @@
+# Demystify {W}: "target enchantment" is any controller's. Bot1 casts its own Anthem of Champions ({G}{W}) on turn 3, then Demystify destroys it
+# with a Plains played that turn. Bot2's Fastbond ({G}, an enchantment) is a second legal target and survives, because it was not chosen.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Anthem of Champions
+Plains
+Demystify
+Island x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Fastbond.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Anthem of Champions.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Demystify.Cast(Bot1.Battlefield.Anthem of Champions)
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard = Demystify; Anthem of Champions
+Bot2.Battlefield = Forest; Fastbond
+Bot1.Battlefield = Forest; Plains; Mox Pearl
