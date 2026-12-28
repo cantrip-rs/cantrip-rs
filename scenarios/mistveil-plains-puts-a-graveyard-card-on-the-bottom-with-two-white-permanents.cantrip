@@ -1,0 +1,68 @@
+# It is a Plains that enters tapped and taps for {W}. {W}, {T} is allowed only with two white permanents (CR 602.5b): refused with
+# Savannah Lions alone, the Plains being colorless (the ruling of 2018-12-07). Losing the Lions in response changes nothing (the
+# same ruling): Lightning Bolt goes to the bottom of the library.
+
+[Bot1 Deck]
+Mistveil Plains
+Mox Pearl
+Savannah Lions
+Mox Ruby
+Lightning Bolt
+Isamaru, Hound of Konda
+Plains
+Swamp
+Swamp
+Mountain
+Forest
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mistveil Plains.Play
+? Bot1.Battlefield.Mistveil Plains.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Mistveil Plains.Activate(Ability: bottom)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mistveil Plains.Activate(Ability: {W}.)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mistveil Plains.Activate(Bot1.Graveyard.Lightning Bolt; Ability: bottom)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Savannah Lions; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Savannah Lions
+Bot1.Library = Mountain; Forest; Lightning Bolt
+Bot1.Battlefield.Mistveil Plains.Subtypes = Plains

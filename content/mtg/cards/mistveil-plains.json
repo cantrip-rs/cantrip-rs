@@ -1,0 +1,5 @@
+{
+  "name": "Mistveil Plains",
+  "type": "Land — Plains",
+  "oracleText": "({T}: Add {W}.)\nThis land enters tapped.\n{W}, {T}: Put target card from your graveyard on the bottom of your library. Activate only if you control two or more white permanents."
+}

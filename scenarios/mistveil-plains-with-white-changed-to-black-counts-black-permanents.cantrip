@@ -1,0 +1,67 @@
+# Sleight of Mind changes "white" to "black" in Mistveil Plains's text (CR 612.2): with two white creatures and one black one
+# the ability is refused, with two black creatures it puts Black Lotus on the bottom of the library.
+
+[Bot1 Deck]
+Mistveil Plains
+Mox Pearl
+Mox Jet
+Black Lotus
+Savannah Lions
+Isamaru, Hound of Konda
+Typhoid Rats
+Mox Sapphire
+Sleight of Mind
+Typhoid Rats
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mistveil Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Mistveil Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Black)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Mistveil Plains.Activate(Ability: bottom)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mistveil Plains.Activate(Bot1.Graveyard.Black Lotus; Ability: bottom)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Black Lotus = (absent)
