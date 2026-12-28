@@ -1,0 +1,54 @@
+# Pearl-Ear, Imperial Advisor (CR 702.41a, 601.2f, the rulings of 2024-06-07): "Enchantment spells you cast have affinity for
+# Auras." Bot2's Aura on its own creature counts for nothing: Bot1's first Pacifism ({1}{W}) takes both mana. It goes onto
+# Bot2's creature; still an Aura of Bot1's, it makes the second cost {W}, leaving {G} of two mana floating. A creature spell
+# (Grizzly Bears) isn't reduced.
+
+[Bot1 Deck]
+Pearl-Ear, Imperial Advisor
+Black Lotus
+Pacifism
+Pacifism
+Mox Pearl
+Grizzly Bears
+Mox Emerald
+Plains x10
+
+[Bot2 Deck]
+Mox Jet
+Memnite
+Unholy Strength
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pearl-Ear, Imperial Advisor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {G}

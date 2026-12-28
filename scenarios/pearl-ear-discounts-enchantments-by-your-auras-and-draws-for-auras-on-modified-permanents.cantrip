@@ -1,0 +1,78 @@
+# Pearl-Ear, Imperial Advisor (CR 700.9, 601.2c, 603.2): "Whenever you cast an Aura spell that targets a modified permanent you
+# control, draw a card." Bot2's Unholy Strength on Bot1's Grizzly Bears leaves them unmodified (the ruling), so Bot1's Rancor on
+# them draws nothing - the Aura spell itself isn't attached yet; with Rancor on them a Holy Strength draws. An Aura on Bot2's
+# Bears, modified by an Aura of Bot2's but not Bot1's, draws nothing.
+
+[Bot1 Deck]
+Pearl-Ear, Imperial Advisor
+Black Lotus
+Grizzly Bears
+Rancor
+Mox Emerald
+Mox Pearl
+Holy Strength
+Rancor
+Mox Emerald
+Plains x10
+
+[Bot2 Deck]
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Unholy Strength
+Forest
+Unholy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pearl-Ear, Imperial Advisor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Grizzly Bears)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Unholy Strength.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rancor.Cast(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Pearl-Ear, Imperial Advisor.Keywords = Lifelink
+Bot1.Battlefield.Grizzly Bears.Power = 7
+Bot2.Battlefield.Grizzly Bears.Power = 6

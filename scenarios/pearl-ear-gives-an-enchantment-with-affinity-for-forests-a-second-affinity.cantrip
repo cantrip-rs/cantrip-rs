@@ -1,0 +1,41 @@
+# Pearl-Ear, Imperial Advisor (CR 702.41b, the ruling of 2024-06-07): each instance of affinity applies. Sapling Nursery ({6}{G}{G})
+# has affinity for Forests, and Bot1 controls two Forests and an Aura: it costs {3}{G}{G}, paid with exactly five mana.
+
+[Bot1 Deck]
+Pearl-Ear, Imperial Advisor
+Black Lotus
+Mox Pearl
+Holy Strength
+Forest
+Black Lotus
+Sapling Nursery
+Forest
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pearl-Ear, Imperial Advisor.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Pearl-Ear, Imperial Advisor)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Sapling Nursery.Cast
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sapling Nursery.Types = Enchantment
+Bot1.Battlefield.Mox Pearl.Tapped = false
