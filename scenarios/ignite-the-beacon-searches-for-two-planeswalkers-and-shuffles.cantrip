@@ -1,0 +1,57 @@
+# Ignite the Beacon: "search your library for up to two planeswalker cards, reveal them, put them into your hand, then shuffle."
+# Bot1 casts it on turn 1 with five moxen for {4}{W}, and chooses both planeswalkers from its library of ten cards, which holds
+# two planeswalkers and eight Plains. The library is shuffled after the search, and the Plains stays in hand.
+
+[Bot1 Deck]
+Ignite the Beacon
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Plains
+Ajani, Caller of the Pride
+Plains
+Archangel Elspeth
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Ajani, Caller of the Pride
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ignite the Beacon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Ajani, Caller of the Pride; Archangel Elspeth; Ajani, Caller of the Pride)
+Bot1.Search(Ajani, Caller of the Pride; Archangel Elspeth)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Hand = Ajani, Caller of the Pride; Archangel Elspeth; Plains
+Bot1.Library.Count = 9
+Bot1.Revealed = Ajani, Caller of the Pride; Archangel Elspeth
+Bot1.Graveyard = Ignite the Beacon
+Bot1.Shuffles = 1
+Stack.Count = 0
