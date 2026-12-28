@@ -1,0 +1,80 @@
+# Decorated Griffin: "{1}{W}" needs white. Turn 3 (Bot1's turn): Mox Pearl and Plains (both white) are tapped and their mana is spent on nothing; Bot1
+# plays an Island instead of its second Plains. On turn 4 (Bot2's turn) Bot1 has four untapped mana, none of it white (Mox Jet,
+# Mox Sapphire, Mox Ruby, Island): the activation is refused. Grizzly Bears then deals its full 2: Bot1 goes 20 to 18.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Decorated Griffin
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Decorated Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+? Bot1.Battlefield.Mox Pearl.Tapped = true
+! Bot1.Battlefield.Decorated Griffin.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Decorated Griffin.Tapped = false
