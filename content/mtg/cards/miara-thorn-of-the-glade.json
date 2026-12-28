@@ -1,0 +1,8 @@
+{
+  "name": "Miara, Thorn of the Glade",
+  "manaCost": "{1}{B}",
+  "type": "Legendary Creature — Elf Scout",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever Miara or another Elf you control dies, you may pay {1} and 1 life. If you do, draw a card.\nPartner (You can have two commanders if both have partner.)"
+}
