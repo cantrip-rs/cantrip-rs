@@ -1,0 +1,34 @@
+# Sylvok Lifestaff's equip costs {1}. On turn 1 Bot1 has one Mox: it pays for the Lifestaff, leaving the pool empty and no other untapped
+# source, so the equip onto Memnite is refused and the Memnite stays a plain 1/1.
+
+[Bot1 Deck]
+Mox Pearl
+Sylvok Lifestaff
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sylvok Lifestaff.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sylvok Lifestaff.Activate(Bot1.Battlefield.Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Sylvok Lifestaff.Types = Artifact
+Bot1.Life = 20
