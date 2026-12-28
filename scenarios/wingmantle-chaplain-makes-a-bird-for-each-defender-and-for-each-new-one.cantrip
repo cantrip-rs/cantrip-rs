@@ -1,0 +1,60 @@
+# Wingmantle Chaplain (CR 603.6a, its rulings): entering with a Steel Wall there, it counts itself and the Wall (2 Birds), not the
+# opponent's wall; a Wall of Wood entering later makes one more, a Memnite and the opponent's wall none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Steel Wall
+Wingmantle Chaplain
+Wall of Wood
+Memnite
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Steel Wall
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wingmantle Chaplain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Bird Token; Bird Token; Mox Emerald; Mox Pearl; Steel Wall; Wingmantle Chaplain
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Bird Token; Bird Token; Bird Token; Memnite; Mox Emerald; Mox Pearl; Steel Wall; Wall of Wood; Wingmantle Chaplain
+Bot1.Battlefield.Bird Token#1.Keywords = Flying
+Bot1.Battlefield.Bird Token#1.Colors = White
+Bot1.Battlefield.Wingmantle Chaplain.Keywords = Defender

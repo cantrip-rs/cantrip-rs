@@ -1,0 +1,50 @@
+# Wingmantle Chaplain (its rulings): Tooth and Nail puts it and a Steel Wall onto the battlefield together, and both abilities
+# trigger. The Wall, turned to a Frog in response, has lost defender as the first one counts: the Chaplain alone makes one Bird, and
+# the Wall's entering one more.
+
+[Bot1 Deck]
+Black Lotus x3
+Tooth and Nail
+Wingmantle Chaplain
+Steel Wall
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire x2
+Turn to Frog
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tooth and Nail.Cast
+Bot1.Modes(Cast without)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Wingmantle Chaplain; Steel Wall)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Steel Wall)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bird Token; Bird Token; Steel Wall; Wingmantle Chaplain
