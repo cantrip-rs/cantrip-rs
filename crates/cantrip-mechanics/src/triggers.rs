@@ -6071,6 +6071,16 @@ pub fn you_cast_an_enchantment(q: &dyn Query, me: &Asker, event: &Event) -> Opti
 pub const ENCHANTMENT_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, you_cast_an_enchantment);
 
 pub const ARTIFACT_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, artifact_spell_you_cast);
+
+/// "Whenever you cast a planeswalker spell" (CR 603.2, 601.2i, 109.5): a spell its controller casts that is a planeswalker spell
+/// as it stands on the stack; a copy is not cast (CR 707.10). In a graveyard "you" is the card's owner (CR 113.8). Jaya's
+/// Phoenix and Interplanar Beacon print it.
+pub fn you_cast_a_planeswalker_spell(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && q.chars(*spell).is(CardType::Planeswalker) => Fired::PLAIN,
+        _ => None,
+    }
+}
 pub const SPIRIT_OR_ARCANE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, spirit_or_arcane_spell_you_cast);
 pub const LEGENDARY_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, legendary_spell_you_cast);
 pub const CREATURE_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, creature_spell_you_cast);

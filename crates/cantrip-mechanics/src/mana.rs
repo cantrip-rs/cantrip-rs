@@ -730,3 +730,22 @@ pub fn add_of_any_one_color<const N: u32>(g: &mut dyn Game, item: &StackItem) ->
     g.add_mana(item.controller, color.mana(), N);
     Ok(())
 }
+
+/// "Two mana of different colors" (CR 105.1, 106.1a): the ten pairs of two colors, for `add_one_bundle_of` with a card's `labels`
+/// being `TWO_DIFFERENT_COLORS_LABELS`. Component Pouch and Interplanar Beacon print it.
+pub const TWO_DIFFERENT_COLORS: &[ManaPool] = &[
+    ManaPool([1, 1, 0, 0, 0, 0]),
+    ManaPool([1, 0, 1, 0, 0, 0]),
+    ManaPool([1, 0, 0, 1, 0, 0]),
+    ManaPool([1, 0, 0, 0, 1, 0]),
+    ManaPool([0, 1, 1, 0, 0, 0]),
+    ManaPool([0, 1, 0, 1, 0, 0]),
+    ManaPool([0, 1, 0, 0, 1, 0]),
+    ManaPool([0, 0, 1, 1, 0, 0]),
+    ManaPool([0, 0, 1, 0, 1, 0]),
+    ManaPool([0, 0, 0, 1, 1, 0]),
+];
+
+/// What the pairs of `TWO_DIFFERENT_COLORS` are called, in its order.
+pub const TWO_DIFFERENT_COLORS_LABELS: &[&str] =
+    &["Add {W}{U}", "Add {W}{B}", "Add {W}{R}", "Add {W}{G}", "Add {U}{B}", "Add {U}{R}", "Add {U}{G}", "Add {B}{R}", "Add {B}{G}", "Add {R}{G}"];
