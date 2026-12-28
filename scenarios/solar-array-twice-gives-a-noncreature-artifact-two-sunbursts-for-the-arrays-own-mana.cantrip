@@ -1,0 +1,60 @@
+# Two Solar Arrays tapped to pay for Mind Stone itself: each "when you next cast an artifact spell" triggers on it, since it becomes
+# cast only once its costs are paid (CR 601.2i), and it has two instances of sunburst (its ruling). No creature, it enters with two
+# charge counters for each of white and blue. Alpha Myr, paid with Sol Ring's colorless, gains sunburst and gets no counter.
+
+[Bot1 Deck]
+Black Lotus
+Solar Array
+Black Lotus
+Solar Array
+Mind Stone
+Sol Ring
+Alpha Myr
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Solar Array.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Solar Array.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mind Stone.Cast
+Bot1.Battlefield.Solar Array#1.Activate(Color: White)
+Bot1.Battlefield.Solar Array#2.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mind Stone.Counters.Charge = 4
+Bot1.Battlefield.Mind Stone.Activate(Ability: Add)
+Bot1.Hand.Sol Ring.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Solar Array#1.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Alpha Myr.Cast(Spend: C, C)
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Alpha Myr.Power = 2
+Bot1.Battlefield.Alpha Myr.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mind Stone.Counters.Charge = 4
