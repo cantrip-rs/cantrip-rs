@@ -1,0 +1,102 @@
+# Piper Wright, Publick Reporter (1/2, {1}{U}). Turn 1: Mox Sapphire and an Island pay for Piper; Ornithopter ({0}) is the second creature,
+# so the counter's target is a real choice. Turn 3: Piper (1 power) hits Bot2 unblocked: one Clue (investigate that many times, 1). Its Clue is
+# sacrificed for {2}; Mox Sapphire is refused as the target (not a creature); Piper is chosen: 2/3. Turn 5: Piper (2 power) hits: two Clues, and
+# each is sacrificed for {2}, Piper chosen both times: 4/5, and Bot2 at 17 (20 - 1 - 2).
+[Bot1 Deck]
+Island
+Mox Sapphire
+Ornithopter
+Piper Wright, Publick Reporter
+Island
+Island
+Island
+Island x16
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Piper Wright, Publick Reporter.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Piper Wright, Publick Reporter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Piper Wright, Publick Reporter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token.Token = true
+? Bot1.Battlefield.Clue Token.Tapped = false
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Clue Token.Activate
+! Bot1.Target(Bot1.Battlefield.Mox Sapphire)
+Bot1.Target(Bot1.Battlefield.Piper Wright, Publick Reporter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Piper Wright, Publick Reporter.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Piper Wright, Publick Reporter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Clue Token#1.Activate
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Piper Wright, Publick Reporter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Target(Bot1.Battlefield.Piper Wright, Publick Reporter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Piper Wright, Publick Reporter.Power = 4
+Bot1.Battlefield.Piper Wright, Publick Reporter.Toughness = 5
+Bot1.Battlefield.Piper Wright, Publick Reporter.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Piper Wright, Publick Reporter.Types = Creature
+Bot1.Battlefield.Piper Wright, Publick Reporter.Subtypes = Detective; Human
+Bot1.Battlefield.Piper Wright, Publick Reporter.Supertypes = Legendary
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Clue Token = (absent)
+Bot2.Life = 17

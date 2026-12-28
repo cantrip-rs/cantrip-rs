@@ -1,0 +1,61 @@
+# Piper Wright's counter trigger is "you sacrifice a Clue": a Clue that Bot2 sacrifices is no Clue of Piper's controller. Turn 1 Piper is cast (Mox Sapphire
+# and an Island). Turn 2 Bot2 casts Thraben Inspector (Mox Pearl and a Plains), which investigates. Turn 4 Bot2 sacrifices its Clue for {2}:
+# Piper gets no counter and stays 1/2.
+[Bot1 Deck]
+Island
+Mox Sapphire
+Piper Wright, Publick Reporter
+Island
+Island
+Island
+Island x16
+[Bot2 Deck]
+Mox Pearl
+Plains
+Thraben Inspector
+Plains
+Plains
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Piper Wright, Publick Reporter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Clue Token.Token = true
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Clue Token.Activate
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Piper Wright, Publick Reporter.Power = 1
+Bot1.Battlefield.Piper Wright, Publick Reporter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Clue Token = (absent)
