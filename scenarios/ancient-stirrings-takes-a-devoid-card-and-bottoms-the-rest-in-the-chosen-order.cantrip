@@ -1,0 +1,64 @@
+# Ancient Stirrings (CR 105.2c, 401.4, 701.20e): Benthic Infiltrator costs {2}{U} but has devoid, so the first copy may take it;
+# Grizzly Bears may not be taken. The second takes a land, Island (the ruling), and not Hill Giant. The third sees Memnite and Mountain
+# and takes neither, so nothing of what it looked at is revealed. Each time the rest go to the bottom in the order Bot1 chooses.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Ancient Stirrings
+Ancient Stirrings
+Ancient Stirrings
+Forest
+Grizzly Bears
+Benthic Infiltrator
+Lightning Bolt
+Opt
+Cancel
+Island
+Ornithopter
+Divination
+Hill Giant
+Unsummon
+Memnite
+Mountain
+Shock
+Giant Growth
+Negate
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Ancient Stirrings.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Benthic Infiltrator)
+Bot1.Arrange(Cancel; Grizzly Bears; Opt; Lightning Bolt)
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Ancient Stirrings.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hill Giant)
+Bot1.Choose(Island)
+Bot1.Arrange(Unsummon; Hill Giant; Ornithopter; Divination)
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Ancient Stirrings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Arrange(Negate; Memnite; Shock; Mountain; Giant Growth)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Benthic Infiltrator; Forest; Island
+Bot1.Revealed = Benthic Infiltrator; Island
+Bot1.Library = Cancel; Grizzly Bears; Opt; Lightning Bolt; Unsummon; Hill Giant; Ornithopter; Divination; Negate; Memnite; Shock; Mountain; Giant Growth
+Bot1.Shuffles = 0
