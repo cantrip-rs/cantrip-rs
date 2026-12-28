@@ -1,0 +1,37 @@
+# Chain of Plasma deals 3 damage to Bot2 on turn 3. Bot2 may discard a card and chooses none, so there is no copy: the damage
+# is the whole of the spell, and Bot2 keeps every card in hand (CR 701.9). No question about a
+# copy follows, so there is nothing for Bot2 to accept.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Chain of Plasma
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Chain of Plasma.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose()
+! Bot2.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Graveyard = Chain of Plasma
+Bot2.Hand.Count = 7
