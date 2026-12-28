@@ -1,0 +1,6 @@
+{
+  "name": "Galvanic Iteration",
+  "manaCost": "{U}{R}",
+  "type": "Instant",
+  "oracleText": "When you next cast an instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy.\nFlashback {1}{U}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}
