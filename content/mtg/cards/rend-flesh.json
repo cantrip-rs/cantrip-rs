@@ -1,0 +1,6 @@
+{
+  "name": "Rend Flesh",
+  "manaCost": "{2}{B}",
+  "type": "Instant — Arcane",
+  "oracleText": "Destroy target non-Spirit creature."
+}
