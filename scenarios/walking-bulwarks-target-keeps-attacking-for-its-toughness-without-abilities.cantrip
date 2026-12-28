@@ -1,0 +1,51 @@
+# Walking Bulwark: "Until end of turn, target creature with defender gains haste, can attack as though it didn't have defender,
+# and assigns combat damage equal to its toughness rather than its power." Haste is an ability, which Dress Down takes away with
+# defender; how the creature assigns its damage is no ability (CR 510.1a, 113.1a), so the 0/3 Bulwark still deals 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Walking Bulwark
+Dress Down
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Bulwark.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Walking Bulwark.Activate(Bot1.Battlefield.Walking Bulwark)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Bulwark.Keywords = Defender; Haste
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Bulwark.Keywords = (absent)
+? Bot1.Battlefield.Walking Bulwark.Power = 0
+Bot1.Attack(Walking Bulwark > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

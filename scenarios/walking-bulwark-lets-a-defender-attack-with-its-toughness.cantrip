@@ -1,0 +1,70 @@
+# Walking Bulwark: "{2}: Until end of turn, target creature with defender gains haste, can attack as though it didn't have
+# defender, and assigns combat damage equal to its toughness rather than its power. Activate only as a sorcery." (CR 702.3b,
+# 510.1a). Memnite is no target; Bot2's Wall of Omens is one. Cast on turn 1 the Bulwark attacks at once and deals 3, its
+# toughness. Turn 3: not in the upkeep (sorcery), and without the ability it can't attack.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Walking Bulwark
+Memnite
+Island x2
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Plains
+Wall of Omens
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Bulwark.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Walking Bulwark.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Walking Bulwark.Activate(Bot1.Battlefield.Walking Bulwark)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Bulwark.Keywords = Defender; Haste
+Bot1.Attack(Walking Bulwark > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Walking Bulwark.Power = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Walking Bulwark.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Walking Bulwark.Activate(Bot2.Battlefield.Wall of Omens)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Wall of Omens.Keywords = Defender; Haste
+! Bot1.Attack(Walking Bulwark > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Walking Bulwark.Keywords = Defender
