@@ -1,0 +1,47 @@
+# Gempalm Incinerator, cycled by Bot1 on turn 5 with only Bot1's Battle-Scarred Goblin on the battlefield: one Goblin, so X is 1.
+# The 0/2 Ornithopter Bot2 controls takes 1 and survives. A count one too high (X = 2) would kill it.
+
+[Bot1 Deck]
+Mountain x2
+Battle-Scarred Goblin
+Gempalm Incinerator
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Battle-Scarred Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Gempalm Incinerator.Activate(Ability: Cycling)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Gempalm Incinerator
+Bot2.Battlefield = Mountain; Ornithopter
+Bot2.Life = 20

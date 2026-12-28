@@ -1,0 +1,49 @@
+# Gempalm Incinerator costs {1}{R}. On turn 1 Bot1 has one Island: one mana short, so cycling is refused. On turn 3 Bot1 has two
+# Islands, both tapped: two mana but no red, so cycling is refused. On turn 5
+# Bot1 plays a Mountain and pays with it and an Island. The Ornithopter is the only creature, so it is chosen automatically, and
+# Bot1 declines the "may": nothing is dealt, and the Ornithopter (0/2) and Bot2's life are unchanged.
+
+[Bot1 Deck]
+Mountain
+Island x2
+Gempalm Incinerator
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Gempalm Incinerator.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Gempalm Incinerator.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Gempalm Incinerator.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Gempalm Incinerator
+Bot2.Battlefield = Ornithopter
+Bot2.Life = 20
+Bot1.Life = 20

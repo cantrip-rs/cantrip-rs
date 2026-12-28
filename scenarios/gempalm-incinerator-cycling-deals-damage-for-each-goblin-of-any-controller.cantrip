@@ -1,0 +1,55 @@
+# Gempalm Incinerator, cycled by Bot1 on turn 5 while Bot1's Battle-Scarred Goblin and Bot2's Battle-Scarred Goblin are both on the
+# battlefield: two Goblins of any controller, so X is 2 and the 0/2 Ornithopter Bot1 targets dies. Bot2 is not a creature, so
+# "! Bot1.Target(Bot2)" is refused. Counting only Bot1's own Goblins would give 1, and the Ornithopter would survive.
+
+[Bot1 Deck]
+Mountain x2
+Battle-Scarred Goblin
+Gempalm Incinerator
+Island x20
+
+[Bot2 Deck]
+Mountain x2
+Battle-Scarred Goblin
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Battle-Scarred Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Hand.Battle-Scarred Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Gempalm Incinerator.Activate(Ability: Cycling)
+! Bot1.Target(Bot2)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Gempalm Incinerator
+Bot2.Graveyard = Ornithopter
+Bot1.Life = 20
+Bot2.Life = 20

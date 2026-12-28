@@ -1,0 +1,43 @@
+# X is counted as the trigger resolves (CR 608.2h): two Goblin tokens are there as Gempalm Incinerator is cycled, and Bot1
+# kills one with Shock in response. X is 1, so Bot2's Ornithopter (0/2) survives.
+
+[Bot1 Deck]
+Gleemox x4
+Dragon Fodder
+Gempalm Incinerator
+Shock
+Island x25
+
+[Bot2 Deck]
+Ornithopter
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Gempalm Incinerator.Activate(Ability: Cycling)
+Bot1.Target(Ornithopter)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Goblin Token#2 = (absent)
