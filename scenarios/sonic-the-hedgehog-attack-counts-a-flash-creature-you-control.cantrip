@@ -1,0 +1,47 @@
+# Sonic the Hedgehog: "each creature you control with flash or haste" includes a creature with flash (CR 702.8). Bot1 casts Brazen
+# Borrower (flash, 3/1 flying) on turn 1 with three Gleemox mana. On turn 3 Bot1 casts Sonic with five Gleemox mana and attacks with it:
+# the attack trigger puts a +1/+1 counter on Brazen Borrower (a creature with flash) and on Sonic (haste), so Brazen Borrower is 4/2.
+
+[Bot1 Deck]
+Gleemox x5
+Sonic the Hedgehog
+Brazen Borrower
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Brazen Borrower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sonic the Hedgehog.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sonic the Hedgehog > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Brazen Borrower.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Brazen Borrower.Power = 4
+Bot1.Battlefield.Sonic the Hedgehog.Counters.PlusOnePlusOne = 1

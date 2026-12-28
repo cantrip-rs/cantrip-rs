@@ -1,0 +1,59 @@
+# "Whenever a creature you control with flash or haste is dealt damage, create a tapped Treasure token." Pyroclasm damages Sonic
+# (haste), Goblin Tomb Raider (haste while Bot1 controls an artifact), Memnite (neither) and Bot2's hasty Raider: two triggers, two
+# tapped Treasures.
+
+[Bot1 Deck]
+Gleemox x4
+Sonic the Hedgehog
+Goblin Tomb Raider
+Pyroclasm
+Memnite
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Goblin Tomb Raider
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sonic the Hedgehog.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Goblin Tomb Raider.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goblin Tomb Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sonic the Hedgehog.Damage = 2
+? Bot2.Graveyard = Goblin Tomb Raider
+Bot1.Triggers(Sonic the Hedgehog; Sonic the Hedgehog)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sonic the Hedgehog.Damage = 2
+Bot1.Graveyard.Count = 3
+Bot2.Graveyard = Goblin Tomb Raider
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = true
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot2.Battlefield.Treasure Token = (absent)

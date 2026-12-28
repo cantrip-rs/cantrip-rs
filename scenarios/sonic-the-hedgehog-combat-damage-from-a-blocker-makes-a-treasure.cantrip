@@ -1,0 +1,37 @@
+# "Is dealt damage" is combat damage too: Memnite blocks Sonic and deals him 1, which makes one tapped Treasure. Attacking gave him a
+# counter: 3/5.
+
+[Bot1 Deck]
+Gleemox x4
+Sonic the Hedgehog
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Sonic the Hedgehog.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Sonic the Hedgehog > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Sonic the Hedgehog)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Sonic the Hedgehog.Power = 3
+Bot1.Battlefield.Sonic the Hedgehog.Damage = 1
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
