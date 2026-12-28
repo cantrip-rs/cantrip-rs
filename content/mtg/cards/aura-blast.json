@@ -1,0 +1,6 @@
+{
+  "name": "Aura Blast",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment.\nDraw a card."
+}
