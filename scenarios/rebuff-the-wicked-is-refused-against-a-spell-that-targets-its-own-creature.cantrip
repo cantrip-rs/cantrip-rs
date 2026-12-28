@@ -1,0 +1,56 @@
+# Rebuff the Wicked: Bot2's Lightning Bolt targets Bot2's own Ornithopter, so Rebuff the Wicked cannot target it.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Rebuff the Wicked
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Rebuff the Wicked.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 2
+Bot1.Hand.Count = 1
