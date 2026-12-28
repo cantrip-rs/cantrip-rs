@@ -1,0 +1,41 @@
+# Caregiver's {W} cost needs white mana: on turn 4 the Plains that paid for the Caregiver is still tapped and Bot1's untapped Mountain
+# gives only red, so the activation is refused, and Bot2's Lightning Bolt aimed at Bot1 deals its full 3: Bot1 goes 20 to 17.
+
+[Bot1 Deck]
+Plains
+Mountain
+Caregiver
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Caregiver.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Caregiver.Activate(Bot1; Mana: short)
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Caregiver.Tapped = false
+Bot2.Graveyard = Lightning Bolt

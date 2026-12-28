@@ -1,0 +1,57 @@
+# Caregiver's prevention lasts only this turn: on turn 4 Bot1 sacrifices Savannah Lions, and that Bolt deals 2 after the shield (20 to 18).
+# On turn 6 Bot2 casts a second Bolt at Bot1 with no shield left, so it deals the full 3: Bot1 goes 18 to 15.
+
+[Bot1 Deck]
+Plains
+Caregiver
+Plains
+Savannah Lions
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Caregiver.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Caregiver.Activate(Bot1)
+Bot1.Choose(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot1.Graveyard = Savannah Lions
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
