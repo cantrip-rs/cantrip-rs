@@ -1,0 +1,47 @@
+# Harvest Season with an untapped Llanowar Elves on the battlefield: X counts tapped creatures only, so X is 0. Nothing is found, and the library is
+# still shuffled (CR 701.23b). Paid with three Forests, the Elves never tapped.
+
+[Bot1 Deck]
+Forest x3
+Llanowar Elves
+Harvest Season
+Plains x3
+Island x3
+Mountain x25
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Harvest Season.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mountain)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Forest; Forest; Llanowar Elves
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Graveyard = Harvest Season
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

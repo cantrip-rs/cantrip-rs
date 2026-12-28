@@ -1,0 +1,57 @@
+# Harvest Season, {2}{G} sorcery: "Search your library for up to X basic land cards, where X is the number of tapped creatures you control, put those
+# cards onto the battlefield tapped, then shuffle." (CR 701.23, 701.24, 608.2h). Two Llanowar Elves are tapped for mana to pay for it, so X is 2 as it
+# resolves. Two Mountains are found and enter tapped; Tropical Island is nonbasic (CR 205.4a) and refused, and so are three Mountains. Bot1's library is shuffled once.
+
+[Bot1 Deck]
+Forest x3
+Llanowar Elves x2
+Harvest Season
+Plains x3
+Island x3
+Tropical Island
+Mountain x25
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Harvest Season.Cast
+Bot1.Battlefield.Llanowar Elves#1.Activate
+Bot1.Battlefield.Llanowar Elves#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Mountain; Mountain; Mountain)
+Bot1.Search(Mountain; Mountain)
+? Bot1.Battlefield.Mountain#1.Tapped = true
+? Bot1.Battlefield.Mountain#2.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Forest; Forest; Llanowar Elves; Llanowar Elves; Mountain; Mountain
+Bot1.Battlefield.Mountain#1.Tapped = true
+Bot1.Battlefield.Mountain#2.Tapped = true
+Bot1.Graveyard = Harvest Season
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot1.Revealed = (absent)
