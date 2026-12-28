@@ -1,0 +1,53 @@
+# Grafdigger's Cage keeps the creature card from entering: the ability resolves and Gray Ogre stays in the graveyard, with no
+# haste, exile or delayed trigger to follow it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Whip of Erebos
+Entomb
+Grafdigger's Cage
+Gray Ogre
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Gray Ogre)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whip of Erebos.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Whip of Erebos.Activate(Bot1.Graveyard.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+
+[Expect]
+Exile =
+Bot1.Battlefield.Gray Ogre = (absent)
+Bot1.Graveyard.Gray Ogre.Power = 2

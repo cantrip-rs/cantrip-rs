@@ -1,0 +1,63 @@
+# Cloudshift exiles the returned Gray Ogre and brings it back as a new object (CR 400.7, the ruling): it has no haste, the end step
+# exiles nothing, and on Bot2's turn Lightning Bolt puts it into the graveyard, not exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Ruby
+Whip of Erebos
+Entomb
+Lightning Bolt
+Mox Pearl
+Cloudshift
+Gray Ogre
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Gray Ogre)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whip of Erebos.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Whip of Erebos.Activate(Bot1.Graveyard.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gray Ogre.Keywords = Lifelink
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Gray Ogre.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot1.Graveyard.Gray Ogre.Power = 2

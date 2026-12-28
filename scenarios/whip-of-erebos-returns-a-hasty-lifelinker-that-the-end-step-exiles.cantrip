@@ -1,0 +1,71 @@
+# The Whip's ability is a sorcery-speed activation (refused in the upkeep with its mana untapped). Gray Ogre returns with haste,
+# attacks the same turn with the lifelink your creatures have (Bot2's Grizzly Bears has none), and the delayed trigger exiles it
+# at the next end step (CR 603.7).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Whip of Erebos
+Entomb
+Swamp
+Swamp
+Gray Ogre
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Gray Ogre)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Whip of Erebos.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Whip of Erebos.Activate
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Whip of Erebos.Activate(Bot1.Graveyard.Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gray Ogre.Keywords = Haste; Lifelink
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Attack(Gray Ogre > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Life = 22
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Life = 22
+Exile = Gray Ogre
+Bot1.Battlefield.Whip of Erebos.Tapped = true
