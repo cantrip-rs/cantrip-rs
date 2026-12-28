@@ -1,0 +1,12 @@
+{
+  "name": "Spellstutter Sprite",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, counter target spell with mana value X or less, where X is the number of Faeries you control.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

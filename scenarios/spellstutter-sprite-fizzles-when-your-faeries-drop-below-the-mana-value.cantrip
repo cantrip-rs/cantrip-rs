@@ -1,0 +1,48 @@
+# Spellstutter Sprite (its ruling, CR 608.2b): with a Zephyr Sprite X is 2 and the Bears are a legal target; the opponent Bolts
+# the Zephyr Sprite in response, X is 1 as the ability resolves, and the Bears resolve.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Zephyr Sprite
+Spellstutter Sprite
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zephyr Sprite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spellstutter Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Zephyr Sprite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Zephyr Sprite; Black Lotus
+Bot2.Battlefield.Grizzly Bears.Power = 2

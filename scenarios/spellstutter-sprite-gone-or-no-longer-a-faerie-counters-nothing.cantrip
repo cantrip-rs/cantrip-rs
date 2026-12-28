@@ -1,0 +1,72 @@
+# Spellstutter Sprite (its ruling, CR 608.2b): Bot1's only Faerie, it targets a Gingerbrute spell (mana value 1). Unsummoned in
+# response, it leaves X at 0 and the Gingerbrute resolves. Cast again over a second Gingerbrute, it is made an Elf in response:
+# the ability on the stack still says Faeries (CR 113.7a), Bot1 has none, and that one resolves too.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire x3
+Spellstutter Sprite
+Artificial Evolution
+Island x10
+
+[Bot2 Deck]
+Mox Jet x2
+Mox Sapphire
+Unsummon
+Gingerbrute x2
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Hand.Gingerbrute.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spellstutter Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Spellstutter Sprite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Gingerbrute; Mox Jet; Mox Jet; Mox Sapphire
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Hand.Gingerbrute.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spellstutter Sprite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Spellstutter Sprite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Faerie)
+Bot1.Modes(Elf)
+? Stack.Count = 2
+? Bot1.Battlefield.Spellstutter Sprite.Subtypes = Elf; Wizard
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Gingerbrute; Gingerbrute; Mox Jet; Mox Jet; Mox Sapphire
