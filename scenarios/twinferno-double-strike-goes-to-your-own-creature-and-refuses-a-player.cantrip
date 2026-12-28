@@ -1,0 +1,57 @@
+# Twinferno's second mode: "Target creature you control gains double strike until end of turn." (CR 702.4, 611.2a). Bot1 casts Grizzly Bears
+# on turn 1 and Twinferno on turn 3, choosing this mode. Bot2 is a player, not a creature, so it is refused as the target (CR 115.1). The
+# Bears then attack with double strike and no creature of Bot2 to block: 2 + 2 = 4 damage, so Bot2 goes to 16.
+
+[Bot1 Deck]
+Mox Ruby
+Forest
+Grizzly Bears
+Twinferno
+Mountain
+Island
+Island
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Twinferno.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot2)
+Bot1.Target(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Delayed.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 16
+Bot1.Graveyard = Twinferno
+Delayed.Count = 0
