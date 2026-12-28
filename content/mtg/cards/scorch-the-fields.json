@@ -1,0 +1,6 @@
+{
+  "name": "Scorch the Fields",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Scorch the Fields deals 1 damage to each Human creature."
+}

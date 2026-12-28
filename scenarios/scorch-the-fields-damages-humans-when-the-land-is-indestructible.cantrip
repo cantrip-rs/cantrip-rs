@@ -1,0 +1,56 @@
+# Scorch the Fields on Darksteel Citadel: the land is indestructible and stays (CR 702.12b), but it was a legal target, so the rest of the
+# spell still happens. Both players' Humans are dealt 1, Bot1's Elite Vanguard and Bot2's; Hill Giant is not a Human.
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x6
+Scorch the Fields
+Elite Vanguard
+Mountain x20
+[Bot2 Deck]
+Gleemox x5
+Hill Giant
+Elite Vanguard
+Darksteel Citadel
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Gleemox#5.Activate(Color: White)
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Scorch the Fields.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Darksteel Citadel.Types = Artifact; Land
+Bot1.Graveyard = Elite Vanguard; Scorch the Fields
+Bot2.Graveyard = Elite Vanguard
+Bot2.Battlefield.Hill Giant.Damage = 0
+Turn = 3
