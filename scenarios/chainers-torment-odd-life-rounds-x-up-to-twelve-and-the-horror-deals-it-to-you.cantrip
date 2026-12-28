@@ -1,0 +1,86 @@
+# Chainer's Torment in a two-player game. Bot2's Llanowar Elves hits Bot1 for 1 on T4, so Bot1 is at 19. Chapter I (T7, cast with four
+# Swamps) and chapter II (T9) each drain Bot2 for 2 and gain Bot1 2: Bot1 is at 23 when chapter III (T11) reads it. X is half of 23
+# rounded up, 12, so the Nightmare Horror is 12/12 and deals 12 to Bot1, which leaves Bot1 at 11 (rounding down would give 11 and 11).
+
+[Bot1 Deck]
+Swamp
+Swamp
+Chainer's Torment
+Swamp
+Swamp
+Forest
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Chainer's Torment.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Life = 21
+? Bot1.Battlefield.Chainer's Torment.Counters.Lore = 1
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Life = 23
+? Bot1.Battlefield.Chainer's Torment.Counters.Lore = 2
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nightmare Horror Token.Power = 12
+? Bot1.Battlefield.Nightmare Horror Token.Toughness = 12
+? Bot1.Life = 11
+
+[Expect]
+Bot1.Battlefield.Chainer's Torment = (absent)
+Bot1.Graveyard = Chainer's Torment
+Bot1.Battlefield.Nightmare Horror Token.Power = 12
+Bot1.Battlefield.Nightmare Horror Token.Toughness = 12
+Bot1.Battlefield.Nightmare Horror Token.Colors = Black
+Bot1.Life = 11
+Bot2.Life = 16
+Stack.Count = 0

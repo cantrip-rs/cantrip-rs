@@ -1,0 +1,61 @@
+# With Platinum Angel Bot1 stays in the game below 0 life. Bot1 is at 6 life as chapter III triggers (T5) and answers it with three Lightning
+# Bolts at itself: at -3, half its life total rounded up is -1. The Horror is put into the graveyard (CR 704.5f) and deals no damage (CR
+# 107.1b), so Bot1 stays at -3.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Platinum Angel
+Chainer's Torment
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Platinum Angel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chainer's Torment.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 6
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = -3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = -3
+? Bot1.Battlefield.Nightmare Horror Token = (absent)
+? Result = InProgress
