@@ -1,0 +1,21 @@
+# Homeward Path's first ability, "{T}: Add {C}.", on turn 3: the pool holds exactly {C} and the land is tapped (CR 605.1a).
+
+[Bot1 Deck]
+Homeward Path
+Mountain x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Homeward Path.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Homeward Path.Activate(Ability: {C})
+? Bot1.Mana = {C}
+? Bot1.Battlefield.Homeward Path.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Homeward Path.Tapped = true
