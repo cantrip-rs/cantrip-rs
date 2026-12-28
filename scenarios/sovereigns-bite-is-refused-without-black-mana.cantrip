@@ -1,0 +1,27 @@
+# Sovereign's Bite costs {1}{B}. Bot1 can make two mana, the right amount, but none of it is black, so the spell cannot be cast
+# (CR 601.2h) and nothing changes.
+
+[Bot1 Deck]
+Sovereign's Bite
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Sovereign's Bite.Cast(Bot2; Mana: short)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 0

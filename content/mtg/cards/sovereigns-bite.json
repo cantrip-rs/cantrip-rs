@@ -1,0 +1,6 @@
+{
+  "name": "Sovereign's Bite",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player loses 3 life and you gain 3 life."
+}
