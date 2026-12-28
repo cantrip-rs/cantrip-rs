@@ -1,0 +1,53 @@
+# Scurry of Squirrels (CR 702.116b): its two instances of myriad each trigger, so attacking Bot2 it makes two copies attacking Bot3.
+# The tokens have myriad but were not declared, so do not trigger it. Each creature that deals combat damage to a player puts a
+# +1/+1 counter on a creature of yours; the tokens are exiled at end of combat.
+
+[Bot1 Deck]
+Scurry of Squirrels
+Memnite
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Scurry of Squirrels.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Scurry of Squirrels > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Stack.Count = 0
+? Bot1.Battlefield.Scurry of Squirrels#2.Token = true
+? Bot1.Battlefield.Scurry of Squirrels#3.Token = true
+? Bot1.Battlefield.Scurry of Squirrels#4 = (absent)
+Bot1.Pass
+[T4 Bot1.CombatDamage]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Scurry of Squirrels#2 = (absent)
+Bot2.Life = 18
+Bot3.Life = 16
