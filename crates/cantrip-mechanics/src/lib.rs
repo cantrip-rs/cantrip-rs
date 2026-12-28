@@ -1845,27 +1845,77 @@ pub fn you_control_an_artifact_or_enchantment(q: &dyn Query, asker: &Asker) -> b
 ///
 /// The scry is then recorded (`Event::Scried`), for "whenever you scry": once the process is complete, even if some or
 /// all of it was impossible, an empty library included (CR 701.22d). Scry 0 is no scry: nothing is looked at and no
-/// event occurs (CR 701.22b). Every card that scries goes through here.
+/// event occurs (CR 701.22b). Every card that scries goes through here, or through `scry_at_once` for several players.
 pub fn scry(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize) -> Result<(), Suspend> {
     if count == 0 {
         return Ok(());
     }
     let looked = top_of_library(g, player, count);
-    if !looked.is_empty() {
-        let ask = RequestKind::DistributeCards {
-            source,
-            cards: looked.clone(),
-            destinations: vec![
-                Destination { kind: DestinationKind::LibraryTop, min: 0, max: u32::MAX, eligible: looked.clone() },
-                Destination { kind: DestinationKind::LibraryBottom, min: 0, max: u32::MAX, eligible: looked.clone() },
-            ],
-            may_shuffle: false,
-        };
-        if let Answer::Placements { placements, .. } = g.ask(player, ask)? {
-            g.arrange_library(player, &placements[0], &placements[1]);
+    let placements = scry_placements(g, player, source, &looked)?;
+    finish_scry(g, player, count, looked.len(), &placements);
+    Ok(())
+}
+
+/// Where a scrying `player` puts the cards they `looked` at: on top and on the bottom of their library, each in order. Nothing is asked
+/// where there are none.
+fn scry_placements(g: &mut dyn Game, player: PlayerId, source: ObjectId, looked: &[ObjectId]) -> Result<Vec<Vec<ObjectId>>, Suspend> {
+    if looked.is_empty() {
+        return Ok(Vec::new());
+    }
+    let end = |kind| Destination { kind, min: 0, max: u32::MAX, eligible: looked.to_vec() };
+    let ask = RequestKind::DistributeCards {
+        source,
+        cards: looked.to_vec(),
+        destinations: vec![end(DestinationKind::LibraryTop), end(DestinationKind::LibraryBottom)],
+        may_shuffle: false,
+    };
+    Ok(if let Answer::Placements { placements, .. } = g.ask(player, ask)? { placements } else { Vec::new() })
+}
+
+/// The cards a scry of `count` `looked` at go where `player` put them, and the scry is recorded.
+fn finish_scry(g: &mut dyn Game, player: PlayerId, count: usize, looked: usize, placements: &[Vec<ObjectId>]) {
+    if let [top, bottom] = placements {
+        g.arrange_library(player, top, bottom);
+    }
+    g.scried(player, count_u32(count), count_u32(looked));
+}
+
+/// Several `players`, in turn order from the active player, scry `count` at once (CR 701.22c): each looks at the top cards of their
+/// own library at the same time, they decide where to put them in that order, and then all the cards move at the same time. A player
+/// who leaves the game meanwhile scries nothing (CR 800.4a). `players::each_may_scry` ends in it.
+pub fn scry_at_once(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, count: usize) -> Result<(), Suspend> {
+    if let &[only] = players {
+        return scry(g, only, source, count);
+    }
+    if count == 0 {
+        return Ok(());
+    }
+    let mut scries: Vec<(PlayerId, Vec<ObjectId>, Vec<Vec<ObjectId>>)> = Vec::new();
+    for &player in players {
+        if players::reached(g, player) {
+            let looked = top_of_library(g, player, count);
+            g.look_at(player, &looked);
+            scries.push((player, looked, Vec::new()));
         }
     }
-    g.scried(player, count_u32(count), count_u32(looked.len()));
+    let scrying: Vec<PlayerId> = scries.iter().map(|s| s.0).collect();
+    players::each_in_turn(g, &scrying, |g, player| {
+        if let Some((_, looked, placements)) = scries.iter_mut().find(|s| s.0 == player) {
+            *placements = scry_placements(g, player, source, looked)?;
+        }
+        Ok(())
+    })?;
+    let mut still = Vec::new();
+    for scry in scries {
+        if players::reached(g, scry.0) {
+            still.push(scry);
+        }
+    }
+    instruction(g, |g| {
+        for (player, looked, placements) in &still {
+            finish_scry(g, *player, count, looked.len(), placements);
+        }
+    });
     Ok(())
 }
 

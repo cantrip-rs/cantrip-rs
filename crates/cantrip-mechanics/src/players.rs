@@ -42,23 +42,23 @@ pub fn opponents_with_three_or_more_poison_counters(q: &dyn Query, player: Playe
 
 const MAY_SCRY_ONE: Question = Question::new("Scry", "scry 1?", "", "Scry 1", "Don't scry");
 
-/// "Each [of `players`] may scry 1" (CR 101.4, 608.2d, 701.22c): each of them, in the order given (turn order from the active
-/// player) and told what those before chose (CR 101.4b), says whether to; then those who accepted scry their own libraries, in the
-/// same order. Eager Construct ("each player") and Myr Custodian ("each opponent") print it.
+/// "Each [of `players`] may scry 1" (`each_may_scry`). Eager Construct ("each player") and Myr Custodian ("each opponent") print it.
 pub fn each_may_scry_one(g: &mut dyn Game, item: &StackItem, players: &[PlayerId]) -> Result<(), Suspend> {
+    each_may_scry(g, item, players, 1, &MAY_SCRY_ONE)
+}
+
+/// "Each [of `players`] may scry `count`" (CR 101.4, 608.2d, 701.22c): each of them, in the order given (turn order from the active
+/// player) and told what those before chose (CR 101.4b), answers `question`; then those who accepted scry their own libraries at
+/// once (`scry_at_once`). `each_may_scry_one` is it for one card, and Model of Unity prints it for two.
+pub fn each_may_scry(g: &mut dyn Game, item: &StackItem, players: &[PlayerId], count: usize, question: &'static Question) -> Result<(), Suspend> {
     let mut accepted: Vec<PlayerId> = Vec::new();
     each_in_turn(g, players, |g, player| {
-        if crate::effects::ask_may(g, player, item.object, Purpose::Ask(&MAY_SCRY_ONE))? {
+        if crate::effects::ask_may(g, player, item.object, Purpose::Ask(question))? {
             accepted.push(player);
         }
         Ok(())
     })?;
-    for player in accepted {
-        if reached(g, player) {
-            crate::scry(g, player, item.object, 1)?;
-        }
-    }
-    Ok(())
+    crate::scry_at_once(g, &accepted, item.object, count)
 }
 
 /// A question asked inside `each_in_turn` that is not told to the other players: one whose meaning rests on a hidden card
