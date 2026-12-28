@@ -1,0 +1,74 @@
+# Princess Yue: "When Princess Yue dies, if she was a nonland creature, return this card to the battlefield tapped under your control.
+# She's a land named Moon. She gains '{T}: Add {C}.' (She's still legendary.)" Lightning Bolt kills her; she returns as Moon, a tapped
+# legendary land and no creature. On turn 3 the Moon still has "{T}: Scry 2"; on turn 5 it taps for {C}. A second Princess Yue cast on
+# turn 3 stays beside the Moon: the two legendary permanents have different names (CR 704.5j).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Princess Yue
+Princess Yue
+Mox Sapphire
+Mox Pearl
+Island
+Swamp
+Mountain
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Princess Yue.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Princess Yue.Types = Creature
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Princess Yue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Princess Yue; Lightning Bolt; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Lightning Bolt; Black Lotus
+? Bot1.Battlefield.Princess Yue = (absent)
+? Bot1.Battlefield.Moon.Tapped = true
+? Bot1.Battlefield.Moon.Types = Land
+? Bot1.Battlefield.Moon.Supertypes = Legendary
+[T3 Bot1.Main1]
+Bot1.Battlefield.Moon.Activate(Ability: Scry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Swamp)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Princess Yue.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Island; Moon; Mox Pearl; Mox Ruby; Mox Sapphire; Princess Yue
+[T5 Bot1.Main1]
+Bot1.Battlefield.Moon.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Island; Moon; Mox Pearl; Mox Ruby; Mox Sapphire; Princess Yue
+Bot1.Library.Top = Plains

@@ -1,0 +1,56 @@
+# Princess Yue is returned "under your control", the control of the ability's controller, who controlled her as she died (CR 603.3a),
+# not her owner's. Bot2 takes her with Act of Treason and kills her with Lightning Bolt: the Moon enters under Bot2's control, and on
+# turn 4 Bot2 taps it for {C}.
+
+[Bot1 Deck]
+Black Lotus
+Princess Yue
+Plains
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Princess Yue.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Princess Yue)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Princess Yue)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Moon.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Moon.Activate(Ability: Add)
+? Bot2.Mana = {C}
+
+[Expect]
+Turn = 4
+Bot2.Battlefield = Moon; Mox Ruby
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Black Lotus
