@@ -1,0 +1,45 @@
+# Storm of Steel ({3}{R}): 2 damage to each of one or two targets. Turn 2: Bot2 has a Monastery Swiftspear (1/2) and an Ornithopter (0/2).
+# Turn 3: four moxen pay for Storm of Steel; both creatures die and Bot2 stays at 20 (the same setup as Swelter).
+
+[Bot1 Deck]
+Storm of Steel
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Storm of Steel.Cast
+Bot1.Target(Bot2.Battlefield.Monastery Swiftspear; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Monastery Swiftspear; Ornithopter
+Bot2.Battlefield = Mountain
+Bot2.Life = 20
+Bot1.Graveyard = Storm of Steel
