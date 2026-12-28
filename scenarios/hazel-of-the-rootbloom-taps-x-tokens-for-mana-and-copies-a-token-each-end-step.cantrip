@@ -1,0 +1,98 @@
+# Hazel of the Rootbloom. Turn 3: Bot1's one token, a Squirrel made this turn, is tapped for X = 1 (CR 302.6 asks only of {T}; the 2024-07-26 ruling);
+# the end step makes two copies of the Squirrel. Turn 5: two Goblins and a Squirrel pay X = 3 while Anointed Procession
+# is being cast, never Hazel, Memnite nor Bot2's token; taken back once, and activated again for {W}{W}{U}. With Procession out, a copy of a Goblin is two.
+# Turn 7: with seven tokens X = 8 is refused; X = 0 costs 2 life, adds nothing and taps no token; the two copies of a Squirrel are four.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+Hazel of the Rootbloom
+Chatter of the Squirrel
+Dragon Fodder
+Anointed Procession
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Chatter of the Squirrel
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hazel of the Rootbloom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Chatter of the Squirrel.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Chatter of the Squirrel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hazel of the Rootbloom.Activate(X: 1; Colors: Black)
+Bot1.Pass
+? Bot1.Mana = {B}
+? Bot1.Life = 18
+? Bot1.Battlefield.Hazel of the Rootbloom.Tapped = true
+? Bot1.Battlefield.Squirrel Token.Tapped = true
+[T4 Bot2.Main1]
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite; Hazel of the Rootbloom; Squirrel Token; Squirrel Token; Squirrel Token
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Anointed Procession.Cast
+Bot1.Battlefield.Hazel of the Rootbloom.Activate(Colors: Red, Red, Red)
+Bot1.PayCost(X: 3)
+Bot1.Choose(Goblin Token; Squirrel Token; Squirrel Token)
+Bot1.Undo
+? Bot1.Life = 18
+? Bot1.Battlefield.Hazel of the Rootbloom.Tapped = false
+? Bot1.Battlefield.Goblin Token#1.Tapped = false
+Bot1.Battlefield.Hazel of the Rootbloom.Activate(Colors: White, White, Blue)
+Bot1.PayCost(X: 3)
+! Bot1.Choose(Hazel of the Rootbloom)
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Bot2.Battlefield.Squirrel Token)
+Bot1.Choose(Goblin Token; Goblin Token; Squirrel Token)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+? Bot1.Battlefield.Goblin Token#1.Tapped = true
+? Bot1.Battlefield.Goblin Token#2.Tapped = true
+? Bot1.Battlefield.Anointed Procession.Tapped = false
+[T5 Bot1.End]
+Bot1.Target(Goblin Token)
+[T7 Bot1.Main1]
+? Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite; Hazel of the Rootbloom; Anointed Procession; Squirrel Token; Squirrel Token; Squirrel Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token
+Bot1.Battlefield.Hazel of the Rootbloom.Activate(X: 0)
+! Bot1.Battlefield.Hazel of the Rootbloom.Activate(X: 8)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Bot1.Life = 14
+? Bot1.Battlefield.Hazel of the Rootbloom.Tapped = true
+? Bot1.Battlefield.Squirrel Token#1.Tapped = false
+[T7 Bot1.End]
+! Bot1.Target(Bot2.Battlefield.Squirrel Token)
+Bot1.Target(Squirrel Token)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Memnite; Hazel of the Rootbloom; Anointed Procession; Squirrel Token; Squirrel Token; Squirrel Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Squirrel Token; Squirrel Token; Squirrel Token; Squirrel Token

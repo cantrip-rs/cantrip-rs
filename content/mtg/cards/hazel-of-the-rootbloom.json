@@ -1,0 +1,8 @@
+{
+  "name": "Hazel of the Rootbloom",
+  "manaCost": "{2}{B}{G}",
+  "type": "Legendary Creature — Squirrel Druid",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "{T}, Pay 2 life, Tap X untapped tokens you control: Add X mana in any combination of colors.\nAt the beginning of your end step, create a token that's a copy of target token you control. If that token is a Squirrel, instead create two tokens that are copies of it."
+}
