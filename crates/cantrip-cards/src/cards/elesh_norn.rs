@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, exile_and_return, exile_and_return_transformed, targets, tokens};
+use cantrip_mechanics::{effects, exile_and_return_transformed, exile_and_return_under, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Whenever a source an opponent controls deals damage to you or a permanent you control": the damage is dealt by a source the
@@ -46,7 +46,8 @@ fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// III: "Destroy all other permanents except for artifacts, lands, and Phyrexians." The Saga itself is not destroyed (it is not
-/// "other"); then "Exile this Saga, then return it to the battlefield (front face up)" under its owner's control (CR 712.11).
+/// "other"); then "Exile this Saga, then return it to the battlefield (front face up)" (CR 712.11), under
+/// the control of whoever controls this ability, for it names nobody else (CR 110.2a).
 fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let phyrexian = g.words(item.object).subtype(Subtype::Phyrexian);
     let doomed: Vec<ObjectId> = g
@@ -58,7 +59,7 @@ fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         .collect();
     g.destroy_all(&doomed);
     g.end_sentence();
-    exile_and_return(g, &[item.object])
+    exile_and_return_under(g, item.object, item.controller)
 }
 
 pub static EXTRA: &[&CardDef] = &[&tokens::INCUBATOR, &tokens::PHYREXIAN];
