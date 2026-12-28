@@ -1,0 +1,55 @@
+# Destiny Spinner: "X is the number of enchantments you control", counted as the ability resolves. Bot2 destroys the Spinner in
+# response and holds an enchantment of its own: Bot1 controls none, so the Forest becomes a 0/0 creature and goes to its owner's
+# graveyard (the ruling, CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Forest
+Destiny Spinner
+Island x3
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Exploration
+Lightning Bolt
+Mox Emerald
+Mountain x10
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Destiny Spinner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Destiny Spinner.Activate(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Destiny Spinner)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Forest; Destiny Spinner; Black Lotus; Black Lotus

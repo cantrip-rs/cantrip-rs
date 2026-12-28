@@ -1,0 +1,8 @@
+{
+  "name": "Destiny Spinner",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment Creature — Human",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Creature and enchantment spells you control can't be countered.\n{3}{G}: Target land you control becomes an X/X Elemental creature with trample and haste until end of turn, where X is the number of enchantments you control. It's still a land."
+}
