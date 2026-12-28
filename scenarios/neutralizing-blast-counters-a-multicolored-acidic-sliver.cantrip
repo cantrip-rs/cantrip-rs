@@ -1,0 +1,61 @@
+# Neutralizing Blast ({1}{U} instant): "Counter target multicolored spell" (CR 115.1a, 105.2). Bot2 pays {B}{R} with Mox Jet and
+# Mox Ruby to cast Acidic Sliver, a black and red creature; Bot1 pays {1}{U} and counters it. Acidic Sliver goes to Bot2's graveyard.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Neutralizing Blast
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Acidic Sliver
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Acidic Sliver.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Neutralizing Blast.Cast(Acidic Sliver)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Acidic Sliver
+Bot1.Graveyard = Neutralizing Blast

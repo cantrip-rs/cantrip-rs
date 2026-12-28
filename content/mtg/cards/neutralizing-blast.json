@@ -1,0 +1,6 @@
+{
+  "name": "Neutralizing Blast",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target multicolored spell."
+}
