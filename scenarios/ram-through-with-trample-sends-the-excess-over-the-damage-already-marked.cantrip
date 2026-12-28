@@ -1,0 +1,76 @@
+# Ram Through with trample (CR 120.4a): Garruk's Companion (3/2, trample) hits Phyrexian Walker (0/3) that Shock has already dealt
+# 2: only 1 more is lethal, so 1 goes to the Walker and 2 to Bot2, at once. The Walker dies.
+# Indestructible changes nothing of what is lethal (the ruling): Darksteel Myr (0/1) is dealt 1 and Bot2 the other 2.
+
+[Bot1 Deck]
+Gleemox x3
+Garruk's Companion
+Shock
+Ram Through
+Ram Through
+Forest x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Black Lotus
+Darksteel Myr
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Garruk's Companion.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Ram Through.Cast
+Bot1.Target(Garruk's Companion)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Ram Through.Cast
+Bot1.Target(Garruk's Companion)
+Bot1.Target(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Darksteel Myr.Damage = 1
+Bot2.Graveyard = Black Lotus; Phyrexian Walker
+Bot1.Battlefield.Garruk's Companion.Damage = 0

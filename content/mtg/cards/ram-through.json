@@ -1,0 +1,6 @@
+{
+  "name": "Ram Through",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Target creature you control deals damage equal to its power to target creature you don't control. If the creature you control has trample, excess damage is dealt to that creature's controller instead."
+}
