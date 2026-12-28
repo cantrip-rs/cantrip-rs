@@ -1,0 +1,6 @@
+{
+  "name": "Specter's Wail",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards a card at random."
+}
