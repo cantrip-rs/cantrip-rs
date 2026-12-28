@@ -1,0 +1,68 @@
+# Hapatra, Vizier of Poisons: "you put one or more -1/-1 counters on a creature" (CR 122.6, 603.2c). Bot1's Encumbered Reejerey
+# enters with three: one Snake, not three. Bot2's own Reejerey enters with three put by Bot2: none. Turn 5: Bot1's Scuzzback
+# Scrapper deals its damage to Bot2's Phyrexian Walker as a counter, put by Bot1 (CR 120.3d): a second Snake.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Hapatra, Vizier of Poisons
+Encumbered Reejerey
+Scuzzback Scrapper
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Encumbered Reejerey
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hapatra, Vizier of Poisons.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Encumbered Reejerey.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Encumbered Reejerey.Counters.MinusOneMinusOne = 3
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield = Encumbered Reejerey; Hapatra, Vizier of Poisons; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Snake Token
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Encumbered Reejerey.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Encumbered Reejerey.Counters.MinusOneMinusOne = 3
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Scuzzback Scrapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Scuzzback Scrapper > Bot2)
+Bot2.Block(Phyrexian Walker > Scuzzback Scrapper)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 1
+Bot1.Battlefield = Encumbered Reejerey; Hapatra, Vizier of Poisons; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Scuzzback Scrapper; Snake Token; Snake Token

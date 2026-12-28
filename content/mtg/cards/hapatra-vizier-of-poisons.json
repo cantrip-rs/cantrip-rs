@@ -1,0 +1,8 @@
+{
+  "name": "Hapatra, Vizier of Poisons",
+  "manaCost": "{B}{G}",
+  "type": "Legendary Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever Hapatra deals combat damage to a player, you may put a -1/-1 counter on target creature.\nWhenever you put one or more -1/-1 counters on a creature, create a 1/1 green Snake creature token with deathtouch."
+}

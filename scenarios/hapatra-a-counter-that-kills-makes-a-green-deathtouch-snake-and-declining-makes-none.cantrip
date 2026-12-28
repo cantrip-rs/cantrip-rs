@@ -1,0 +1,58 @@
+# Hapatra, Vizier of Poisons. Turn 3: she hits Bot2 and her controller puts a -1/-1 counter on Bot2's Memnite, which dies, and the
+# Snake is still made (CR 603.10: the creature as it was just after). Turn 5: Bot1 targets Hapatra herself and declines, so no
+# counter and no second Snake.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Hapatra, Vizier of Poisons
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hapatra, Vizier of Poisons.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Hapatra, Vizier of Poisons > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Hapatra, Vizier of Poisons; Mox Emerald; Mox Jet; Snake Token
+[T5 Bot1.Main1]
+Bot1.Attack(Hapatra, Vizier of Poisons > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Target(Bot1.Battlefield.Hapatra, Vizier of Poisons)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Hapatra, Vizier of Poisons; Mox Emerald; Mox Jet; Snake Token
+Bot1.Battlefield.Snake Token.Colors = Green
+Bot1.Battlefield.Snake Token.Power = 1
+Bot1.Battlefield.Snake Token.Toughness = 1
+Bot1.Battlefield.Snake Token.Keywords = Deathtouch
+Bot1.Battlefield.Hapatra, Vizier of Poisons.Toughness = 2
+Bot2.Life = 16
