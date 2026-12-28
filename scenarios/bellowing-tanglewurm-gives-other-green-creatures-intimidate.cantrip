@@ -1,0 +1,52 @@
+# Bellowing Tanglewurm ({3}{G}{G} 4/4): Intimidate; other green creatures you control have intimidate.
+# Grizzly Bears (green) is cast on turn 3 with two Forests, after Black Lotus is cast and resolved. On turn 5 the Tanglewurm is cast with
+# Black Lotus (green) and two Forests. Grizzly Bears attacks: Bot2's white Savannah Lions is refused as a blocker, so Bot2 goes from 20 to 18.
+# The Tanglewurm and Grizzly Bears both show intimidate.
+
+[Bot1 Deck]
+Forest x2
+Black Lotus
+Grizzly Bears
+Bellowing Tanglewurm
+Island x2
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Bellowing Tanglewurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Savannah Lions > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Bellowing Tanglewurm.Keywords = Intimidate
+Bot1.Battlefield.Grizzly Bears.Keywords = Intimidate
