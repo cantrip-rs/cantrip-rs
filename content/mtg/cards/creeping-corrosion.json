@@ -1,0 +1,6 @@
+{
+  "name": "Creeping Corrosion",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all artifacts."
+}

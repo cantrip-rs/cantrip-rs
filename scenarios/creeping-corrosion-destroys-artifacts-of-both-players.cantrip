@@ -1,0 +1,68 @@
+# Creeping Corrosion destroys all artifacts (CR 701.8a): Bot1's Ornithopter and Bot2's Mox Sapphire go, whoever controls them.
+# Bot1's Grizzly Bears is not an artifact and survives. Corrosion ({2}{G}{G}) is paid with four Forests on T7.
+
+[Bot1 Deck]
+Forest
+Forest
+Ornithopter
+Grizzly Bears
+Creeping Corrosion
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Creeping Corrosion.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Grizzly Bears
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Forest; Forest
+Bot2.Graveyard = Mox Sapphire
