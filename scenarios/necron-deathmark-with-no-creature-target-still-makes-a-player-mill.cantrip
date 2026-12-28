@@ -1,0 +1,31 @@
+# "Up to one target creature": with no creature chosen the player still mills three (CR 608.2b); Deathmark itself is left.
+
+[Bot1 Deck]
+Necron Deathmark
+Black Lotus
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Necron Deathmark.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Target(Bot2)
+
+[Expect]
+Bot2.Graveyard.Count = 3
+Bot1.Battlefield.Necron Deathmark.Power = 5

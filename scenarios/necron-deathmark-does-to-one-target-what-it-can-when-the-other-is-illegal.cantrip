@@ -1,0 +1,81 @@
+# Necron Deathmark (CR 608.2b): with its creature target Shocked in response the player still mills three; with its player target
+# gone from the game the creature is still destroyed.
+
+[Bot1 Deck]
+Necron Deathmark
+Necron Deathmark
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Shock
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Memnite
+Memnite
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot3.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Necron Deathmark#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard = Memnite
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Graveyard.Count = 4
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Necron Deathmark.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot3)
+Bot3.Concede
+? Bot2.Battlefield = Memnite
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield.Necron Deathmark#2.Power = 5

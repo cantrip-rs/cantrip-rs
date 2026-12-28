@@ -1,0 +1,11 @@
+{
+  "name": "Necron Deathmark",
+  "manaCost": "{3}{B}{B}",
+  "type": "Artifact Creature — Necron",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "Flash\nSynaptic Disintegrator — When this creature enters, destroy up to one target creature and target player mills three cards.",
+  "keywords": [
+    "Flash"
+  ]
+}
