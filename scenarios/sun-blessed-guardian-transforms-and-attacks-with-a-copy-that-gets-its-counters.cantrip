@@ -1,0 +1,67 @@
+# Furnace-Blessed Conqueror attacks with a tapped and attacking copy of itself, sacrificed at the next end step. With a +1/+1 counter
+# from Ajani Goldmane the next copy gets one too (CR 707.2: counters aren't copied), but not the vigilance.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Sun-Blessed Guardian
+Sol Ring
+Mana Vault
+Plains
+Plains
+Ajani Goldmane
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sun-Blessed Guardian.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Battlefield.Sun-Blessed Guardian.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Attack(Furnace-Blessed Conqueror)
+[T3 Bot1.Blockers]
+? Bot1.Battlefield.Furnace-Blessed Conqueror#2.Token = true
+? Bot1.Battlefield.Furnace-Blessed Conqueror#2.Tapped = true
+? Combat.Attackers.Count = 2
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Furnace-Blessed Conqueror; Mana Vault; Mox Pearl; Plains; Plains; Sol Ring
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Hand.Ajani Goldmane.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ajani Goldmane.Activate(Ability: gain vigilance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Furnace-Blessed Conqueror)
+[T5 Bot1.Blockers]
+? Bot1.Battlefield.Furnace-Blessed Conqueror#2.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Furnace-Blessed Conqueror#2.Power = 4
+? Bot1.Battlefield.Furnace-Blessed Conqueror#2.Keywords = (absent)
+? Bot1.Battlefield.Furnace-Blessed Conqueror#2.Tapped = true
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 6
+Bot1.Battlefield.Furnace-Blessed Conqueror#1.Tapped = false

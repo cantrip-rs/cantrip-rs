@@ -1,0 +1,19 @@
+{
+  "name": "Sun-Blessed Guardian",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{5}{R/P}: Transform this creature. Activate only as a sorcery. ({R/P} can be paid with either {R} or 2 life.)",
+  "backFace": {
+    "name": "Furnace-Blessed Conqueror",
+    "colorIndicator": [
+      "Red",
+      "White"
+    ],
+    "type": "Creature — Phyrexian Cleric",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Whenever this creature attacks, create a tapped and attacking token that's a copy of it. Put a +1/+1 counter on that token for each +1/+1 counter on this creature. Sacrifice that token at the beginning of the next end step."
+  }
+}
