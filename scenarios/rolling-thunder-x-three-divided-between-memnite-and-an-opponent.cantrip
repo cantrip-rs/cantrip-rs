@@ -1,0 +1,38 @@
+# Rolling Thunder with X = 3 (five mana: Black Lotus red, Mox Ruby, Mox Jet): 1 damage to Bot2's Memnite (dies), 2 damage to Bot2 (20 -> 18).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Rolling Thunder
+Mountain x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rolling Thunder.Cast(X: 3)
+Bot1.Divide(Bot2.Battlefield.Memnite: 1; Bot2: 2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Graveyard = Memnite

@@ -1,0 +1,6 @@
+{
+  "name": "Rolling Thunder",
+  "manaCost": "{X}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Rolling Thunder deals X damage divided as you choose among any number of targets."
+}
