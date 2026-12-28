@@ -1,0 +1,8 @@
+{
+  "name": "Sevinne, the Chronoclasm",
+  "manaCost": "{2}{U}{R}{W}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Prevent all damage that would be dealt to Sevinne.\nWhenever you cast your first instant or sorcery spell from your graveyard each turn, copy that spell. You may choose new targets for the copy."
+}

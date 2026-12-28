@@ -1,0 +1,91 @@
+# Sevinne, the Chronoclasm: "your first instant or sorcery spell from your graveyard each turn". On turn 5 Faithless Looting (Mountain#1) puts Squee,
+# the Immortal and Lava Dart into the graveyard. Squee is cast from there first (Mountain#2, Mountain#3 and Mox Sapphire pay {1}{R}{R}): a creature
+# spell is no instant or sorcery, so nothing triggers and it doesn't use up the turn's first. Lava Dart, flashed back next (sacrificing a
+# Mountain), is that first spell, so it is copied, and the two Darts kill Squee, a 3/2. Cast from the graveyard once more (Black Lotus), Squee
+# isn't copied either.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Sevinne, the Chronoclasm
+Faithless Looting
+Squee, the Immortal
+Mountain
+Lava Dart
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Sevinne, the Chronoclasm.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Squee, the Immortal; Lava Dart)
+Bot1.Graveyard.Squee, the Immortal.Cast
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Graveyard.Lava Dart.Cast(Bot1.Battlefield.Squee, the Immortal; Ability: Flashback)
+Bot1.Choose(Mountain)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Squee, the Immortal)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Squee, the Immortal = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Squee, the Immortal.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Count = 7
