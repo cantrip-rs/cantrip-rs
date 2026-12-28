@@ -1,0 +1,49 @@
+# Mindwrack Harpy: Bot1 draws an Island on turn 3, which leaves Lightning Bolt on top of its library. The trigger mills the Bolt
+# first and then two Islands, so the Bolt lies under them in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mindwrack Harpy
+Island x3
+Lightning Bolt
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 7
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mindwrack Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 4
+Bot2.Library.Count = 9
+Bot1.Graveyard = Island; Island; Lightning Bolt
+Result = InProgress
