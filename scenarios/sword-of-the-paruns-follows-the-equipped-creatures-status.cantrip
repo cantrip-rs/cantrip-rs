@@ -1,0 +1,116 @@
+# Sword of the Paruns ({4}, equip {3}): with Grizzly Bears equipped and untapped, Bot1's untapped creatures get +0/+2 (the
+# Bears 2/4, the Memnite 1/3); Bot2's don't. On turn 5 a Shock leaves the Memnite alive at 3 toughness with 2 damage; then {3}
+# taps the Bears, the Memnite loses the bonus and dies (the ruling of 2024-01-12), and tapped creatures get +2/+0: the Bears
+# are 4/2, the untapped Ornithopter stays 0/2. "Do nothing" is chosen on turn 7. On turn 9 the Bears and the Ornithopter attack,
+# tapped, both with +2/+0; untapping the Bears takes it from the Ornithopter, and gives the Bears alone +0/+2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Grizzly Bears
+Memnite
+Sword of the Paruns
+Mox Pearl
+Ornithopter
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sword of the Paruns.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Sword of the Paruns.Activate(Grizzly Bears; Ability: Equip {3})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot2.Battlefield.Memnite.Toughness = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Damage = 2
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Turn = 5
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sword of the Paruns.Activate(Ability: tap or untap)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sword of the Paruns.Activate(Ability: tap or untap)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears; Ornithopter > Bot2)
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sword of the Paruns.Activate(Ability: tap or untap)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
