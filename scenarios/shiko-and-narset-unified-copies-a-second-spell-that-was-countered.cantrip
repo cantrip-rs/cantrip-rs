@@ -1,0 +1,76 @@
+# Shiko and Narset, Unified: the flurry ability resolves "even if the original spell is countered before the copy is created" (the ruling). On
+# turn 5 the second Lightning Bolt targets Bot2, who counters it with the trigger still waiting. The ability then reads the Bolt as it last
+# was on the stack (CR 608.2h): it targeted a player, so it is copied, and the copy takes Bot2 from 17 to 14. No card is drawn.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Shiko and Narset, Unified
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shiko and Narset, Unified.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt#1.Cast(Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain#2.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 14
+Bot1.Library.Count = 19
+Bot2.Graveyard = Counterspell

@@ -1,0 +1,68 @@
+# Shiko and Narset, Unified: an Aura spell requires a target, so as the second spell it is copied when that is a permanent, and the resolving
+# copy of a permanent spell becomes a token (CR 707.10f, the rulings). On turn 5 Holy Strength (+1/+2) follows a Lightning Bolt and goes on
+# Shiko and Narset (4/4), as does its copy, a token Aura: 6/8.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Shiko and Narset, Unified
+Lightning Bolt
+Holy Strength
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Shiko and Narset, Unified.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Holy Strength.Cast(Bot1.Battlefield.Shiko and Narset, Unified)
+Bot1.Battlefield.Mox Pearl.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Holy Strength.Token = true
+? Bot1.Battlefield.Shiko and Narset, Unified.Power = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Shiko and Narset, Unified.Power = 6
+Bot1.Battlefield.Shiko and Narset, Unified.Toughness = 8
+Bot1.Battlefield.Holy Strength#1.AttachedTo = Shiko and Narset, Unified
+Bot1.Battlefield.Holy Strength#2.AttachedTo = Shiko and Narset, Unified
