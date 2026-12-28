@@ -1,0 +1,12 @@
+{
+  "name": "Ojutai, Soul of Winter",
+  "manaCost": "{5}{W}{U}",
+  "type": "Legendary Creature — Dragon",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying, vigilance\nWhenever a Dragon you control attacks, tap target nonland permanent an opponent controls. That permanent doesn't untap during its controller's next untap step.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
