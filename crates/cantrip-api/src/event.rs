@@ -1344,7 +1344,7 @@ impl EventMask {
     /// A player clashed (CR 701.30).
     pub const CLASHED: EventMask = EventMask(1 << 85);
     /// A player finished voting (CR 701.38).
-    pub const VOTING_FINISHED: EventMask = EventMask(1 << 100);
+    pub const VOTING_FINISHED: EventMask = EventMask(1 << 102);
     /// A permanent became renowned (CR 702.112a).
     pub const RENOWNED: EventMask = EventMask(1 << 90);
     /// A meld card's counterpart melded with it (CR 701.42a): recorded only, sharing transforming's bit.
