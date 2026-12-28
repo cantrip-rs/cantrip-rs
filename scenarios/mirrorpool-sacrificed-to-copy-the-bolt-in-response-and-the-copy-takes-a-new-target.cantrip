@@ -1,0 +1,51 @@
+# Mirrorpool's "{2}{C}, {T}, Sacrifice this land: Copy target instant or sorcery spell you control. You may choose new targets for the copy."
+# (CR 707.10c, 602.2, 118.3): Bot1 casts Lightning Bolt at Bot2 and, in response, sacrifices Mirrorpool to copy it, the copy aimed at Bot1
+# itself. The copy resolves first (Bot1 takes 3), then the original (Bot2 takes 3). Both are at 17. Sol Ring's {C}{C} and Mox Jet's {B}
+# pay the {2}{C}; the Bolt's {R} is Mox Ruby.
+
+[Bot1 Deck]
+Mirrorpool
+Mox Ruby
+Mox Jet
+Sol Ring
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mirrorpool.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mirrorpool.Activate(Ability: {2}{C}, {T}; Stack.Lightning Bolt)
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
+# The Bolt is Bot1's card, so it goes to Bot1's graveyard as it resolves, above the sacrificed Mirrorpool; the copy is no card.
+Bot1.Graveyard = Lightning Bolt; Mirrorpool
+Bot2.Graveyard.Count = 0

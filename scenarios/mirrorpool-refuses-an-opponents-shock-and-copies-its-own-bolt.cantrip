@@ -1,0 +1,56 @@
+# Mirrorpool copies an instant or sorcery spell "you control" (CR 115.1, 601.2c). On turn 4 Bot2 casts Shock at Bot1, who has
+# Sol Ring and Mox Jet for the {2}{C}: the ability is refused for the Shock. Bot1 answers with Lightning Bolt, for which it is taken with the
+# same mana. The copy and Bot1's Bolt deal 6 to Bot2, and the Shock deals 2 to Bot1.
+
+[Bot1 Deck]
+Mirrorpool
+Mox Ruby
+Mox Jet
+Sol Ring
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mirrorpool.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Jet.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+! Bot1.Battlefield.Mirrorpool.Activate(Stack.Shock; Ability: {2}{C}, {T})
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mirrorpool.Activate(Stack.Lightning Bolt; Ability: {2}{C}, {T})
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 14
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 14
+Bot1.Graveyard = Lightning Bolt; Mirrorpool

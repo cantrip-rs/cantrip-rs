@@ -1,0 +1,53 @@
+# Mirrorpool's "{4}{C}, {T}, Sacrifice this land: Create a token that's a copy of target creature you control." (CR 707.2, 111.1, 602.2):
+# with exactly five mana from Sol Ring ({C}{C}) and three Moxen, Bot1 sacrifices Mirrorpool for a token copy of its Ornithopter. The
+# Ornithopter stays, and a second one (the token) is on the battlefield; Mirrorpool is in the graveyard. Mox Emerald is left untapped.
+# Bot2's Memnite is refused as the target: Bot1 does not control it.
+
+[Bot1 Deck]
+Mirrorpool
+Ornithopter
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mirrorpool.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Mirrorpool.Activate(Ability: {4}{C}, {T}; Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mirrorpool.Activate(Ability: {4}{C}, {T}; Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter#2.Toughness = 2
+
+[Expect]
+Bot1.Graveyard = Mirrorpool
+Bot1.Battlefield.Ornithopter#2.Toughness = 2
+Bot1.Battlefield.Ornithopter#2.Power = 0
+Bot1.Battlefield.Mox Emerald.Tapped = false
