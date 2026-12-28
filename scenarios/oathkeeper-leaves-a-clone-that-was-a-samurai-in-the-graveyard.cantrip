@@ -1,0 +1,56 @@
+# Clone enters as a copy of Devoted Retainer, a Samurai, and is Bolted wearing Oathkeeper, Takeno's Daisho: the card in the
+# graveyard is a Clone, no Samurai card, so it stays there (the ruling of 2004-12-01).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Devoted Retainer
+Clone
+Oathkeeper, Takeno's Daisho
+Mox Jet
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Retainer.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oathkeeper, Takeno's Daisho.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Oathkeeper, Takeno's Daisho.Activate(Devoted Retainer#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Devoted Retainer#2.Subtypes = Human; Samurai
+? Bot1.Battlefield.Devoted Retainer#2.Power = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Devoted Retainer#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Clone; Lightning Bolt; Black Lotus
+Bot1.Battlefield.Devoted Retainer.Power = 1
