@@ -1,0 +1,92 @@
+# The Thirteenth Doctor (CR 601.2a, 122.1, 701.26b): a commander cast from the command zone and a flashback cast each put a +1/+1
+# counter on target creature; a card cast from hand does not. At Bot1's end step each creature of Bot1's with a counter of any
+# kind untaps - the Doctor (who attacked) and the Thing in the Ice (ice counters, tapped by the Lawkeeper) - not the Lawkeeper
+# without one, nor Bot2's Grizzly Bears, which has a counter and attacked on Bot2's turn.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+The Thirteenth Doctor
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mountain
+Lava Dart
+Gideon's Lawkeeper
+Thing in the Ice
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.The Thirteenth Doctor.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gideon's Lawkeeper.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thing in the Ice.Cast
+? Stack.Count = 1
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Target(Bot1.Battlefield.The Thirteenth Doctor)
+Bot1.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Gideon's Lawkeeper.Activate(Bot1.Battlefield.Thing in the Ice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thing in the Ice.Tapped = true
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(The Thirteenth Doctor > Bot2)
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.The Thirteenth Doctor.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.The Thirteenth Doctor.Tapped = false
+Bot1.Battlefield.Thing in the Ice.Tapped = false
+Bot1.Battlefield.Gideon's Lawkeeper.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Tapped = true
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
