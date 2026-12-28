@@ -1,0 +1,47 @@
+# Clone has one face, so as a copy of Enduring Angel it can't transform (CR 701.27d): the damage that would take Bot2's last life makes
+# Bot2 lose the game, at 3 life.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Sol Ring
+Enduring Angel
+Plains x20
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Clone
+Forest x20
+
+[Life]
+Bot2: 1
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Enduring Angel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Enduring Angel.Power = 3
+Bot1.Attack(Enduring Angel)
+[T3 Bot1.Blockers]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Status = Lost
+Bot2.LostTo = Effect
+Bot2.Life = 3

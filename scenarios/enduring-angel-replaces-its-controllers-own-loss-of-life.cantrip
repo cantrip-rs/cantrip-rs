@@ -1,0 +1,40 @@
+# A loss of life from a spell is replaced as damage is: Sign in Blood would leave Bot1 at 0.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Sol Ring
+Enduring Angel
+Swamp
+Mox Jet
+Sign in Blood
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Life]
+Bot1: 2
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Enduring Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Sign in Blood.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 3
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Angelic Enforcer.Power = 3

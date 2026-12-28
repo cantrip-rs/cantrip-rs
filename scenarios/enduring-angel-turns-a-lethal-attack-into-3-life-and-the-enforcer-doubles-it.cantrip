@@ -1,0 +1,86 @@
+# Raging Goblin's first attack leaves Bot1 at 1 life. The second would reduce that to 0: Enduring Angel transforms and the life
+# total becomes 3 instead. Angelic Enforcer is a 3/3, doubles the life to 6 as it attacks and deals 6. Ajani's
+# Pridemate sees one gain of life as the total becomes 3. When Dress Down takes the Enforcer's abilities its stars are 0 (CR 208.2a).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Sol Ring
+Enduring Angel
+Ajani's Pridemate
+Plains
+Plains
+Plains
+Short Sword
+Mox Sapphire
+Dress Down
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Shock
+Mountain x20
+
+[Life]
+Bot1: 2
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Enduring Angel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+! Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Attack(Raging Goblin)
+[T2 Bot2.Main2]
+? Bot1.Life = 1
+? Bot1.Battlefield.Enduring Angel.Keywords = DoubleStrike; Flying
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Pridemate.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Raging Goblin)
+[T4 Bot2.Main2]
+? Bot1.Life = 3
+? Bot1.Battlefield.Ajani's Pridemate.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Angelic Enforcer.Power = 3
+? Bot1.Battlefield.Angelic Enforcer.Toughness = 3
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Shock.Cast(Bot1)
+[T5 Bot1.Main1]
+Bot1.Attack(Angelic Enforcer)
+[T5 Bot1.Main2]
+? Bot1.Life = 6
+? Bot2.Life = 14
+? Bot1.Battlefield.Angelic Enforcer.Power = 6
+? Bot1.Battlefield.Angelic Enforcer.Keywords = Flying
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Short Sword.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Short Sword.Activate(Angelic Enforcer)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dress Down.Cast
+
+[Expect]
+Bot1.Battlefield.Angelic Enforcer.Power = 1
+Bot1.Battlefield.Angelic Enforcer.Toughness = 1
+Bot1.Battlefield.Angelic Enforcer.Keywords = (absent)

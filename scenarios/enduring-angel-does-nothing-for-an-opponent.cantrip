@@ -1,0 +1,38 @@
+# "Your life total": Shock takes Bot2's last 2 life, and Bot2 loses. Enduring Angel stays as it is.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Sol Ring
+Enduring Angel
+Mountain
+Shock
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Life]
+Bot2: 2
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Enduring Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Status = Lost
+Bot1.Life = 20
+Bot1.Battlefield.Enduring Angel.Power = 3
