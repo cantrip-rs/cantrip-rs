@@ -1,0 +1,79 @@
+# Serene Sleuth: "When this creature enters, investigate." and "At the beginning of combat on your turn, investigate for each goaded creature you
+# control. Then each creature you control is no longer goaded." (CR 701.15a, 701.16a). Bot2 goads Serene Sleuth and Memnite twice each with two
+# Disrupt Decorums. At Bot1's combat on turn 3 the two goaded creatures, not the four goads, make two Clues; Ornithopter, cast after
+# that, was never goaded. No goad is left, so none of them has to attack (CR 701.15b), and turn 5's combat makes no Clue.
+
+[Bot1 Deck]
+Black Lotus
+Serene Sleuth
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain
+Disrupt Decorum
+Disrupt Decorum
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serene Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Serene Sleuth; Clue Token
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Disrupt Decorum.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Disrupt Decorum.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Serene Sleuth.GoadedBy != Nobody
+? Bot1.Battlefield.Memnite.GoadedBy != Nobody
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Serene Sleuth; Memnite; Ornithopter; Clue Token; Clue Token; Clue Token
+? Bot1.Battlefield.Serene Sleuth.GoadedBy = (absent)
+? Bot1.Battlefield.Memnite.GoadedBy = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack()
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Serene Sleuth; Memnite; Ornithopter; Clue Token; Clue Token; Clue Token
