@@ -1,0 +1,8 @@
+{
+  "name": "Rin and Seri, Inseparable",
+  "manaCost": "{1}{R}{G}{W}",
+  "type": "Legendary Creature — Dog Cat",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever you cast a Dog spell, create a 1/1 green Cat creature token.\nWhenever you cast a Cat spell, create a 1/1 white Dog creature token.\n{R}{G}{W}, {T}: Rin and Seri deals damage to any target equal to the number of Dogs you control. You gain life equal to the number of Cats you control."
+}

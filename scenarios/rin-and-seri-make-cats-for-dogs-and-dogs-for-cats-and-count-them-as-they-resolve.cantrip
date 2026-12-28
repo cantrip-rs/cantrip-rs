@@ -1,0 +1,85 @@
+# Rin and Seri, Inseparable: casting them triggers neither ability. Isamaru (a Dog) makes a 1/1 green Cat; Savannah Lions
+# (a Cat) a 1/1 white Dog; Universal Automaton, a changeling and so both, one of each. Bot1 bolts its own Lions, so the two
+# counts differ as the last ability resolves: Dogs are Rin and Seri, Isamaru, two Dog tokens and the Automaton (5 damage),
+# Cats are Rin and Seri, two Cat tokens and the Automaton (4 life).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Rin and Seri, Inseparable
+Isamaru, Hound of Konda
+Plains
+Savannah Lions
+Universal Automaton
+Mountain
+Plains
+Lightning Bolt
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Rin and Seri, Inseparable.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Triggers(Dog spell; Cat spell)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Rin and Seri, Inseparable.Activate(Bot2)
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 24
+Bot1.Battlefield.Rin and Seri, Inseparable.Tapped = true
+Bot1.Battlefield.Cat Token#1.Power = 1
+Bot1.Battlefield.Cat Token#1.Toughness = 1
+Bot1.Battlefield.Cat Token#1.Colors = Green
+Bot1.Battlefield.Dog Token#1.Power = 1
+Bot1.Battlefield.Dog Token#1.Toughness = 1
+Bot1.Battlefield.Dog Token#1.Colors = White
