@@ -1,21 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets};
+use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever a permanent you control leaves the battlefield, if it had counters on it" (CR 603.6c, 603.10a, 603.4): looked back
-/// on, so the permanent is judged as it last was on the battlefield - under the controller it last had, with counters of any
-/// kind, wherever it went. Each permanent is its own event, so permanents leaving together trigger once each, and this
-/// enchantment leaving with them still sees them. The trigger is about that permanent, whose counters are put on the target.
-fn permanent_with_counters_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, .. }
-            if from.is(ZoneKind::Battlefield) && q.obj(*old).controller == me.controller && q.obj(*old).has_counters() =>
-        {
-            Fired::about(Target::Object(*old))
-        }
-        _ => None,
-    }
-}
 
 /// "A second target permanent you control" (CR 115.1): a permanent you control that the first target did not choose - the two
 /// targets must be different permanents (Daghatar the Adamant's ruling for the same wording, 2014-11-24; CR 115.3 alone would
@@ -53,7 +38,7 @@ fn move_any_number_of_counters(g: &mut dyn Game, item: &StackItem) -> Result<(),
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::ZONE_CHANGE, permanent_with_counters_leaves),
+            when_asked(EventMask::ZONE_CHANGE, triggers::permanent_you_control_with_counters_leaves),
             // "Put those counters on target permanent you control" (CR 122.8): put on, not moved - as many of each kind as it
             // had as it last existed, together.
             effects::put_the_subjects_counters_on_target,

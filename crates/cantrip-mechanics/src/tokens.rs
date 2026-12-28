@@ -432,6 +432,14 @@ pub fn investigate_twice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     investigate(g, item.controller)
 }
 
+/// "Destroy target [permanent]. Investigate." (CR 701.8a, 701.16a): the first target is destroyed, then the spell's controller
+/// investigates, also when the permanent is indestructible. With its only target illegal the spell does not resolve and no Clue is
+/// made (CR 608.2b). Foul Play, Humble the Brute and Root Out print it.
+pub fn destroy_first_target_then_investigate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::effects::destroy_first_target(g, item)?;
+    investigate(g, item.controller)
+}
+
 fn put_plus_one_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(creature) = item.target(0) {
         g.add_counters(creature, CounterKind::PlusOne, 1);
