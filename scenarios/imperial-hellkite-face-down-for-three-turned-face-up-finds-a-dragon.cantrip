@@ -1,0 +1,78 @@
+# Imperial Hellkite, morph {6}{R}{R} (CR 702.37a, 702.37e): turn 1, four Moxen and Sol Ring pay the {3} to cast it face down, and Black Lotus is cast
+# and kept. Turn 3 (Bot1 draws an Island, the top of the library), the turn-up special action is paid by the untapped sources: Black Lotus (Red: RRR),
+# three Moxen and Sol Ring, which give exactly the 8 mana of {6}{R}{R}, none of it green. The turned-face-up trigger
+# goes on the stack: Bot1 is offered a choice of up to one Dragon, may not take two (a second Amethyst Dragon sits at the bottom of the library) or an Island,
+# accepts and finds Amethyst Dragon (CR 701.23, 701.20), then the library is shuffled once. Bot2's library is not touched.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Black Lotus
+Sol Ring
+Imperial Hellkite
+Island
+Amethyst Dragon
+Island x8
+Amethyst Dragon
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Imperial Hellkite.Cast(Ability: Morph)
+? Stack..FaceDown = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Amethyst Dragon; Amethyst Dragon)
+! Bot1.Search(Island)
+Bot1.Search(Amethyst Dragon)
+? Bot1.Battlefield.Imperial Hellkite.Power = 6
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Imperial Hellkite; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Sol Ring
+Bot1.Battlefield.Imperial Hellkite.Power = 6
+Bot1.Battlefield.Imperial Hellkite.Toughness = 6
+Bot1.Hand = Amethyst Dragon; Island
+Bot1.Library.Count = 9
+Bot1.Revealed = Amethyst Dragon
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

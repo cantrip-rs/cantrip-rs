@@ -1,0 +1,73 @@
+# Imperial Hellkite, morph {6}{R}{R} (CR 702.37a, 702.37e), same mana plan as the accept scenario: turn 1 face down for {3}; turn 3 turned face up for {6}{R}{R}.
+# On turn 3 (Bot1 draws an Island, the top of the library), the turn-up special action is paid by the untapped sources: Black Lotus (Red: RRR),
+# the four Moxen and Sol Ring, which together give exactly the 9 mana; the 8 of {6}{R}{R} are spent and one is left. The turned-face-up trigger
+# goes on the stack: the search is "you may", so Bot1 declines. Nothing is found, the hand keeps its Island, and the library is not shuffled.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Black Lotus
+Sol Ring
+Imperial Hellkite
+Island
+Amethyst Dragon
+Island x8
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Imperial Hellkite.Cast(Ability: Morph)
+? Stack..FaceDown = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Imperial Hellkite.Power = 6
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Imperial Hellkite; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Sol Ring
+Bot1.Battlefield.Imperial Hellkite.Power = 6
+Bot1.Battlefield.Imperial Hellkite.Toughness = 6
+Bot1.Hand = Island
+Bot1.Library.Count = 9
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
