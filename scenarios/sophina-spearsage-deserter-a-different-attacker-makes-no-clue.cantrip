@@ -1,0 +1,61 @@
+# Sophina, Spearsage Deserter's trigger is on Sophina, so it fires only when Sophina attacks (CR 603.2, 508.4). On turn 3 only Bot1's
+# Memnite attacks, Sophina stays home, and no Clue (CR 701.16a) is made. Bot2 takes 1 from the Memnite: 20 -> 19.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Black Lotus
+Sophina, Spearsage Deserter
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sophina, Spearsage Deserter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Sophina, Spearsage Deserter.Power = 4
+Bot2.Life = 19

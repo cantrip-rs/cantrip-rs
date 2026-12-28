@@ -1,0 +1,49 @@
+# Sophina, Spearsage Deserter costs {2}{R}{W} (CR 202.1, 601.2f): four mana, with one red and one white. On turn 5 Bot1 has exactly three
+# lands (Mountain, Plains, Island): one red, one white, one blue, three mana in all. The cast is refused for want of mana, so Sophina stays
+# in hand and makes no Clue.
+
+[Bot1 Deck]
+Mountain
+Plains
+Island
+Sophina, Spearsage Deserter
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Sophina, Spearsage Deserter.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sophina, Spearsage Deserter = (absent)
+Bot1.Battlefield.Clue Token = (absent)
+Bot2.Life = 20
