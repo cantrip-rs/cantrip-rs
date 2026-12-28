@@ -1,0 +1,11 @@
+{
+  "name": "Nylea, God of the Hunt",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Enchantment Creature — God",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Indestructible\nAs long as your devotion to green is less than five, Nylea isn't a creature. (Each {G} in the mana costs of permanents you control counts toward your devotion to green.)\nOther creatures you control have trample.\n{3}{G}: Target creature gets +2/+2 until end of turn.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
