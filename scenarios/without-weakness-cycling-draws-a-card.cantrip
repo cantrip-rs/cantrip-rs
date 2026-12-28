@@ -1,0 +1,31 @@
+# Without Weakness cycling {2}: on turn 3 Bot1 taps its two Swamps and cycles the card (CR 702.29a). It goes to the graveyard and a card is drawn; no life changes.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Without Weakness
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Without Weakness.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Without Weakness
+Bot1.Battlefield.Count = 2
+Bot1.Life = 20
