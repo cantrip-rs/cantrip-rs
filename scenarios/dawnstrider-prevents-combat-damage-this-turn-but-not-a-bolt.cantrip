@@ -1,0 +1,80 @@
+# Dawnstrider's ability costs {G}, {T} and a discarded card, and prevents all combat damage this turn (CR 615.1). Bot2's Llanowar
+# Elves attacks Bot1 on turn 6; Bot1 activates Dawnstrider with Forest and discards an Island, so the Elves' 1 combat damage is
+# prevented and Bot1 stays at 20. Bot2's Lightning Bolt after combat is not combat damage and is not prevented: Bot1 goes to 17.
+# Dawnstrider is tapped by its cost, so it cannot activate again the same turn.
+
+[Bot1 Deck]
+Forest
+Island
+Dawnstrider
+Forest
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mountain
+Lightning Bolt
+Forest
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dawnstrider.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot2.Pass
+Bot1.Battlefield.Dawnstrider.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Choose(Island)
+? Bot1.Mana =
+? Bot1.Life = 20
+? Bot1.Battlefield.Dawnstrider.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+! Bot1.Battlefield.Dawnstrider.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Island
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Dawnstrider.Tapped = true
