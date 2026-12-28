@@ -1,0 +1,50 @@
+# Omniscience makes every spell free. A creature on the battlefield is no card in a graveyard and is refused. Two Cremates name
+# the Memnite in Bot2's graveyard: the later one resolves first, exiles it and draws; the earlier one has lost its only target
+# and does nothing (CR 608.2b), so one card is drawn in all.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Lightning Bolt
+Cremate
+Cremate
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+! Bot1.Hand.Cremate.Cast(Bot1.Battlefield.Ornithopter; Ability: Without paying)
+Bot1.Hand.Cremate.Cast(Bot2.Graveyard.Memnite; Ability: Without paying)
+Bot1.Hand.Cremate.Cast(Bot2.Graveyard.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Library.Count = 19
+? Stack = Cremate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot2.Graveyard.Count = 0
+Bot1.Library.Count = 19
