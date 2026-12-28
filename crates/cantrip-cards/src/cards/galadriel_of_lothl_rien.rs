@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, the_ring, top_of_library, triggers};
+use cantrip_mechanics::{effects, library, the_ring, triggers};
 use cantrip_oracle as oracle;
 
 const REVEAL: Question = Question::new(
@@ -13,12 +13,9 @@ const REVEAL: Question = Question::new(
 /// "You may reveal the top card of your library. If a land card is revealed this way, put it onto the battlefield tapped." (CR 608.2d,
 /// 701.20a): a card that is no land stays where it is, and an empty library has nothing to reveal.
 fn may_reveal_the_top_card_and_put_a_land_onto_the_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let Some(&top) = top_of_library(g, you, 1).first() else { return Ok(()) };
-    if effects::ask_may(g, you, item.object, Purpose::Ask(&REVEAL))? {
-        g.reveal(you, &[top]);
+    if let Some(top) = library::may_reveal_top_card(g, item, &REVEAL)? {
         if g.chars(top).is(CardType::Land) {
-            g.put_onto_battlefield(top, you, true)?;
+            g.put_onto_battlefield(top, item.controller, true)?;
         }
     }
     Ok(())

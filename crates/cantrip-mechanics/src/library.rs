@@ -1454,6 +1454,20 @@ pub fn reveal_top_land_onto_battlefield_else_hand(g: &mut dyn Game, item: &Stack
     Ok(())
 }
 
+/// "You may reveal the top card of your library" (CR 608.2d, 701.20a): the ability's controller is asked `question` as it resolves,
+/// whatever the card is, and the card is revealed and returned if they say yes: "if a [quality] card is revealed this way" is then the
+/// ability's to judge. Revealing moves nothing, so the card stays on top. An empty library has nothing to reveal and asks nothing.
+/// Galadriel of Lothlórien, Isolated Watchtower, Elven Farsight, Urza Assembles the Titans and Vesuvan Drifter print it.
+pub fn may_reveal_top_card(g: &mut dyn Game, item: &StackItem, question: &'static Question) -> Result<Option<ObjectId>, Suspend> {
+    let you = item.controller;
+    let Some(&top) = top_of_library(g, you, 1).first() else { return Ok(None) };
+    if !crate::effects::ask_may(g, you, item.object, Purpose::Ask(question))? {
+        return Ok(None);
+    }
+    g.reveal(you, &[top]);
+    Ok(Some(top))
+}
+
 /// "Look at the top `count` cards of [`owner`'s] library, then put them back in any order." (CR 701.20e, 401.4): `looker` alone
 /// sees the cards and orders them. A smaller library shows what it has (CR 609.3), and fewer than two cards ask nothing.
 /// Gilt-Leaf Seer (two), Descendant of Soramaro (as many as the cards in your hand) and Elemental Augury (three, target player's)

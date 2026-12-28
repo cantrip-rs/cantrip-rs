@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, hand, select::{self, part}, top_of_library};
+use cantrip_mechanics::{effects, hand, library, select::{self, part}};
 use cantrip_oracle as oracle;
 
 /// I: "you may reveal the top card of your library" is the controller's choice (CR 608.2d); revealing it does not move it.
@@ -22,12 +22,7 @@ fn planeswalker_card_of_mana_value_6_or_less(q: &dyn Query, choice: &Choice, _: 
 fn scry_four_then_reveal(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::scry(g, item, 4)?;
     g.end_sentence();
-    let player = item.controller;
-    let Some(&top) = top_of_library(g, player, 1).first() else { return Ok(()) };
-    if !effects::ask_may(g, player, item.object, Purpose::Ask(&MAY_REVEAL))? {
-        return Ok(());
-    }
-    g.reveal(player, &[top]);
+    let Some(top) = library::may_reveal_top_card(g, item, &MAY_REVEAL)? else { return Ok(()) };
     if g.chars(top).is(CardType::Planeswalker) {
         g.return_to_hand_revealed(&[top]);
     }
