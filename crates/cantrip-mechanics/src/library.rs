@@ -880,9 +880,22 @@ pub fn search_two_one_onto_battlefield_tapped_other_into_hand(g: &mut dyn Game, 
 /// (CR 101.4, 608.2c). The library is shuffled whether or not anything was found, and even when the search could not be made (`search`).
 /// Fork in the Road (basic land cards) and Jarad's Orders (creature cards) print it.
 pub fn search_two_one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    one_into_hand_other_into_graveyard(g, item, rule, true)
+}
+
+/// "Search your library for two cards. Put one into your hand and the other into your graveyard. Then shuffle" (CR 701.23b,
+/// 701.23d, 701.24): `search_two_one_into_hand_other_into_graveyard` for cards of no stated quality, which are not revealed -
+/// the card in the hand stays hidden. Final Parting prints it.
+pub fn search_two_cards_one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    one_into_hand_other_into_graveyard(g, item, crate::select::cards(crate::select::as_many_as_can(2)), false)
+}
+
+fn one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &StackItem, rule: Selection, revealed: bool) -> Result<(), Suspend> {
     let you = item.controller;
     let found = search(g, you, you, item.object, SearchDestination::Found, rule)?;
-    g.reveal(you, &found);
+    if revealed {
+        g.reveal(you, &found);
+    }
     let to_hand = match found.len() {
         0 | 1 => found.clone(),
         _ => crate::choose::select(g, you, item.object, Purpose::PutIntoHand, found.clone(), crate::select::cards(crate::select::exactly(1)))?,
@@ -893,7 +906,11 @@ pub fn search_two_one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &St
         .map(|&c| (c, Zone::hand(you)))
         .chain(to_graveyard.iter().map(|&c| (c, Zone::graveyard(you))))
         .collect();
-    g.move_together_revealed(&moves, MoveReason::Search);
+    if revealed {
+        g.move_together_revealed(&moves, MoveReason::Search);
+    } else {
+        g.move_together(&moves, MoveReason::Search);
+    }
     g.shuffle(you);
     Ok(())
 }
