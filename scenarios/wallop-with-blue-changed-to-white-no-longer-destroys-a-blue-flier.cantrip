@@ -1,0 +1,56 @@
+# Wallop reads its colors from its text (CR 612.1). In response to it Sleight of Mind changes blue to white in the spell on
+# the stack, so its target, the blue Wind Drake, is illegal and lives (CR 608.2b).
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Wallop
+Sleight of Mind
+Forest x20
+
+[Bot2 Deck]
+Gleemox x6
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Wallop.Cast(Bot2.Battlefield.Wind Drake)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Stack.Wallop)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(White)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Wind Drake.Power = 2
+Bot1.Graveyard = Wallop; Sleight of Mind
