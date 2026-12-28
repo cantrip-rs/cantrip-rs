@@ -432,6 +432,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives cascade while four or more card types are among cards in its controller's graveyard, and the synthetic graveyards hold only creature cards; its scenarios show cascade with four types and none with three",
     ),
     (
+        "Meatsqueak, Hoard Lord",
+        "its effect counts every full seven Foods its controller controls, and the synthetic boards hold no Food; its scenarios show nothing for six Foods, +3/+3 for seven and +6/+6 for fourteen",
+    ),
+    (
         "Grand Nagus Zek",
         "its effect counts Treasures its controller controls, and the synthetic boards hold none; a scenario of the card shows the +1/+1 for each",
     ),
