@@ -1,0 +1,27 @@
+# Balloon Peddler: "{U}, {T}, Discard a card". On turn 3 the Peddler may tap and Bot1 has cards to discard, but its one
+# mana is black: the ability can't be paid.
+
+[Bot1 Deck]
+Balloon Peddler
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Balloon Peddler.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Balloon Peddler.Activate(Bot1.Battlefield.Balloon Peddler; Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Balloon Peddler.Tapped = false
+Bot1.Hand.Count = 5
