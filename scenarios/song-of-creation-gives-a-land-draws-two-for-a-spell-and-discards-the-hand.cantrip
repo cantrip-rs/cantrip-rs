@@ -1,0 +1,45 @@
+# Song of Creation: casting it draws nothing. It lets a second land be played the turn it resolves, and a third is refused.
+# Turn 1's end step discards the Mountain. On turn 3 Memnite draws two cards, and at Bot1's end step the whole hand is discarded.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Song of Creation
+Island
+Forest
+Mountain
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Song of Creation.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Mountain.Play
+[T2 Bot2.Upkeep]
+? Bot1.Graveyard = Mountain
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T4 Bot2.Upkeep]
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Count = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Song of Creation",
+  "manaCost": "{1}{G}{U}{R}",
+  "type": "Enchantment",
+  "oracleText": "You may play an additional land on each of your turns.\nWhenever you cast a spell, draw two cards.\nAt the beginning of your end step, discard your hand."
+}
