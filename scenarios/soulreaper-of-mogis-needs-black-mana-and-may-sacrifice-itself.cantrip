@@ -1,0 +1,55 @@
+# Omniscience makes every spell free. The ability costs {2}{B}. Three red mana is refused. With a black added it is paid; Bot2's
+# creature and Bot1's artifact are refused as the sacrifice, the Soulreaper itself is not. It is gone before the ability
+# resolves, and the card is drawn all the same.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Soulreaper of Mogis
+Gilded Lotus
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Soulreaper of Mogis.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gilded Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gilded Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Soulreaper of Mogis.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Soulreaper of Mogis.Activate
+! Bot1.Choose(Bot2.Battlefield.Ornithopter)
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Soulreaper of Mogis)
+? Bot1.Battlefield.Soulreaper of Mogis = (absent)
+? Bot1.Library.Count = 20
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Gilded Lotus; Memnite; Mox Jet; Omniscience
+Bot1.Library.Count = 19
