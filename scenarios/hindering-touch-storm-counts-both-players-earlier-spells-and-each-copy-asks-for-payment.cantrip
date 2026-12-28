@@ -1,0 +1,81 @@
+# Hindering Touch {3}{U}: counter target spell unless its controller pays {2} (CR 118.12a). On turn 3 Bot1 casts Lightning Bolt at Bot2
+# (an earlier spell this turn, Bot1's); Bot2 answers with its own Lightning Bolt at Bot1 (a second, Bot2's). Bot1 then casts Hindering
+# Touch on Bot2's Bolt: storm counts both earlier spells, so there are two copies, each asking Bot2 for {2}, and the original asks too.
+# Bot2 pays for both copies with four Moxen and declines the original, which has no mana left: its Bolt is countered and Bot1 takes
+# nothing. Bot1's Bolt resolves: Bot2 takes 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Hindering Touch
+Lightning Bolt
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mountain
+Lightning Bolt
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Hand.Hindering Touch.Cast(Bot2.Stack.Lightning Bolt)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.PayCost
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.PayCost
+Bot1.Pass
+Bot2.Decline
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Graveyard = Lightning Bolt
