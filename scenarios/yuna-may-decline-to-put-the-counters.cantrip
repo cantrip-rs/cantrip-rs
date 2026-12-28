@@ -1,0 +1,58 @@
+# Yuna, Grand Summoner: "you may put that number of +1/+1 counters on target creature". Everflowing Chalice with one charge
+# counter is destroyed; Memnite is the target, and declining puts none on it.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Yuna, Grand Summoner
+Memnite
+Everflowing Chalice
+Disenchant
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yuna, Grand Summoner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Everflowing Chalice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Power = 1
