@@ -1,0 +1,62 @@
+# Urgent Exorcism: "Destroy target Spirit or enchantment." A Spirit need not be a creature. Cloak and Dagger (Kindred
+# Artifact - Rogue Equipment) is refused while it is a Rogue; once Artificial Evolution has changed Rogue to Spirit in it (CR
+# 612.1), it is a legal target and is destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Urgent Exorcism
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Gleemox x6
+Cloak and Dagger
+Ageless Guardian
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Hand.Cloak and Dagger.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+! Bot1.Hand.Urgent Exorcism.Cast(Bot2.Battlefield.Cloak and Dagger)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot2.Battlefield.Cloak and Dagger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+Bot1.Modes(Spirit)
+Bot1.Hand.Urgent Exorcism.Cast(Bot2.Battlefield.Cloak and Dagger)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Cloak and Dagger
+Bot2.Battlefield.Ageless Guardian.Power = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Urgent Exorcism",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target Spirit or enchantment."
+}
