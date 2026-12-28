@@ -1,0 +1,75 @@
+# Muxus (CR 701.20a, 202.3): of the top six, Raging Goblin and Siege-Gang Commander (a Goblin creature of mana value 5) enter; a
+# second Muxus (6), Boggart Mischief (a Goblin, but no creature), Memnite (no Goblin) and an Island go to the bottom: Bot1's next draw
+# is the seventh card. Attacking, Muxus gets +1/+1 for each other Goblin as the ability resolves - the two and Siege-Gang's tokens, one
+# of three sacrificed in response - and another one sacrificed afterwards changes nothing (the card's ruling).
+
+[Bot1 Deck]
+Muxus, Goblin Grandee
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Raging Goblin
+Muxus, Goblin Grandee
+Boggart Mischief
+Memnite
+Siege-Gang Commander
+Island
+Mountain
+Island x9
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Muxus, Goblin Grandee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = 1
+? Bot1.Battlefield.Siege-Gang Commander.Power = 2
+? Bot1.Battlefield.Muxus, Goblin Grandee#2 = (absent)
+? Bot1.Battlefield.Boggart Mischief = (absent)
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Library.Count = 14
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand = Mountain; Mox Emerald
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Muxus, Goblin Grandee > Bot2)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Siege-Gang Commander.Activate(Bot2)
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Muxus, Goblin Grandee.Power = 8
+? Bot1.Battlefield.Muxus, Goblin Grandee.Toughness = 8
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Siege-Gang Commander.Activate(Bot2)
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot1.Battlefield.Goblin Token#2 = (absent)
+? Bot1.Battlefield.Muxus, Goblin Grandee.Power = 8
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8

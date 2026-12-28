@@ -1,0 +1,41 @@
+# Muxus with three cards left in the library reveals those three (CR 609.3): Raging Goblin and General Kreat enter, Memnite goes back
+# to the bottom. They enter together, so General Kreat sees Raging Goblin enter and deals 1 damage (CR 603.6a, Kreat's ruling).
+
+[Bot1 Deck]
+Muxus, Goblin Grandee
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Memnite
+Raging Goblin
+General Kreat, the Boltbringer
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Muxus, Goblin Grandee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.General Kreat, the Boltbringer.Power = 2
+Bot1.Library = Memnite
+Bot2.Life = 19
