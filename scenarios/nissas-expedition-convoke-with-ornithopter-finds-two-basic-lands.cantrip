@@ -1,0 +1,41 @@
+# Nissa's Expedition, {4}{G} with convoke (CR 702.51a): Bot1 taps Ornithopter (a colorless creature with cost {0}, cast this turn; convoke ignores
+# summoning sickness) for the {1}. The other four mana are Mox Emerald's {G} and Black Lotus's three green, so the pool is empty after the cast. The
+# two basic lands are found and enter tapped; the library is shuffled once. Ornithopter stays tapped on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Ornithopter
+Nissa's Expedition
+Plains x3
+Forest
+Island
+Plains x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nissa's Expedition.Cast(Convoke: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Island)
+? Bot1.Mana =
+? Bot1.Battlefield.Ornithopter.Tapped = true
+? Bot1.Battlefield.Forest.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Island; Mox Emerald; Ornithopter
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
+Bot1.Graveyard = Nissa's Expedition; Black Lotus
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
