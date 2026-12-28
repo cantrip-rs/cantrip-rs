@@ -1910,6 +1910,17 @@ pub fn destroy_all_of_type<const TYPE: u8>(g: &mut dyn Game, _: &StackItem) -> R
     Ok(())
 }
 
+/// "Destroy all [type]s and [type]s", `A` and `B` each a `CardType` as `u8`: every permanent that is one of them or both as the spell
+/// resolves, whoever controls it, destroyed at once (CR 701.8a, 608.2c). Purify, Cleansing Nova and Desist (artifacts and
+/// enchantments), Devastation (creatures and lands), Ultima (artifacts and creatures) and Fated Retribution (creatures and
+/// planeswalkers) print it.
+pub fn destroy_all_of_two_types<const A: u8, const B: u8>(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let either = (1 << A) | (1 << B);
+    let doomed: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).types.0 & either != 0).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
 /// "Destroy all artifacts, creatures, and enchantments" (CR 701.8a): every one of them on the battlefield, whoever controls it,
 /// destroyed at once, the source too if it is one. Magus of the Disk and Nevinyrral's Disk print it.
 pub fn destroy_all_artifacts_creatures_and_enchantments(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {

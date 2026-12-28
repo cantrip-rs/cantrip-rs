@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::targets;
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// Cease: "Exile up to two target cards from a single graveyard. Target player gains 2 life and draws a card." The cards
@@ -17,23 +17,6 @@ fn cease(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// Desist: "Destroy all artifacts and enchantments." Every one on the battlefield goes at once (CR 701.8a, 101.4); an
-/// artifact creature or enchantment creature too, and indestructible or regeneration is the verb's business.
-fn desist(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    let doomed: Vec<ObjectId> = g
-        .state()
-        .battlefield()
-        .iter()
-        .copied()
-        .filter(|&id| {
-            let c = g.chars(id);
-            c.is(CardType::Artifact) || c.is(CardType::Enchantment)
-        })
-        .collect();
-    g.destroy_all(&doomed);
-    Ok(())
-}
-
 pub static CEASE: CardDef = CardDef {
     spell: spell(
         &[
@@ -46,7 +29,10 @@ pub static CEASE: CardDef = CardDef {
     ..oracle::CEASE
 };
 
-pub static DESIST: CardDef = CardDef { spell: spell(&[], desist), ..oracle::DESIST };
+pub static DESIST: CardDef = CardDef {
+    spell: spell(&[], effects::destroy_all_of_two_types::<{ CardType::Artifact as u8 }, { CardType::Enchantment as u8 }>),
+    ..oracle::DESIST
+};
 
 pub static CARD: CardDef = CardDef { split: Some((&CEASE, &DESIST)), ..oracle::CEASE_DESIST };
 
