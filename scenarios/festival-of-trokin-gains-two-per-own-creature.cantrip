@@ -1,0 +1,36 @@
+# Festival of Trokin: "You gain 2 life for each creature you control." Bot1 has two Ornithopters and Bot2 has one; Bot1 gains 4
+# (20 -> 24), not counting the opponent's creature.
+
+[Bot1 Deck]
+Plains
+Ornithopter
+Ornithopter
+Festival of Trokin
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Festival of Trokin.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Graveyard = Festival of Trokin
