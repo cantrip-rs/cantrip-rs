@@ -1,0 +1,39 @@
+# Volcanic Geyser ({X}{R}{R}): X damage to any target. X = 1 costs three mana: Mountain, Mountain and Mox Ruby.
+# Turn 2: Bot2 casts Mogg Fanatic (1/1). Turn 3: Geyser targets Mogg Fanatic and kills it. A mutant that bars creatures refuses the cast.
+
+[Bot1 Deck]
+Volcanic Geyser
+Mox Ruby
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mogg Fanatic
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mogg Fanatic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Volcanic Geyser.Cast(Bot2.Battlefield.Mogg Fanatic; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mogg Fanatic
+Bot1.Graveyard = Volcanic Geyser
