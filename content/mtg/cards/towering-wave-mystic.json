@@ -1,0 +1,8 @@
+{
+  "name": "Towering-Wave Mystic",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever this creature deals damage, target player mills that many cards."
+}
