@@ -1,0 +1,8 @@
+{
+  "name": "Benalish Heralds",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "{3}{U}, {T}: Draw a card."
+}

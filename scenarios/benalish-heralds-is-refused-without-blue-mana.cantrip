@@ -1,0 +1,44 @@
+# Benalish Heralds {3}{U}, {T}: Draw a card. On T3 Mox Pearl, Mox Jet, Mox Emerald and Plains pay for the Heralds ({3}{W}). On T5 the same four are untapped but none makes blue, so the {3}{U} activation is refused and no card is drawn. Mox Sapphire and Island stay in hand.
+# Library 27 - 7 - 1 (T3) - 1 (T5) = 18.
+
+[Bot1 Deck]
+Benalish Heralds
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Plains
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Benalish Heralds.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Benalish Heralds.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 18
