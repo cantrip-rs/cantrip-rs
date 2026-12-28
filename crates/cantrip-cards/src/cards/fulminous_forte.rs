@@ -4,8 +4,7 @@ use cantrip_oracle as oracle;
 /// "Fulminous Forte deals 1 damage to each creature and planeswalker your opponents control": one simultaneous damage event to
 /// each (CR 120.3, 608.2c).
 fn sweep(g: &mut dyn Game, i: &StackItem) -> Result<(), Suspend> {
- let you = i.controller;
- effects::damage_each_creature_and_planeswalker_where(g, i, 1, |q, id| q.state().opponents(you).any(|o| o == q.controller(id)));
+ effects::damage_each_creature_and_planeswalker_your_opponents_control(g, i, 1);
  Ok(())
 }
 static MODAL: ModalDef = modes(&[

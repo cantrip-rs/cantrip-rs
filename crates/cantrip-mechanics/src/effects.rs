@@ -3073,6 +3073,16 @@ pub fn each_opponent_loses_life_lost_this_turn(g: &mut dyn Game, player: PlayerI
     g.lose_life_together(&losses)
 }
 
+/// "Each opponent loses 1 life for each creature card in their graveyard" (CR 119.3, 404.1, 101.4): each opponent's own creature
+/// cards are counted as the ability resolves, and the losses happen together. One Ring to Rule Them All and Origin of Black Widow
+/// print it.
+pub fn each_opponent_loses_life_for_each_creature_card_in_their_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    let losses: Vec<(PlayerId, i32)> = opponents.into_iter().map(|p| (p, crate::creature_cards_in_graveyard(g, p) as i32)).collect();
+    g.lose_life_together(&losses);
+    Ok(())
+}
+
 /// "Each opponent loses `N` life and you gain `N` life" (CR 119.3): every opponent still in the game loses it together, and the
 /// ability's controller gains `N`. Gollum, Riddle Master, Unholy Annex and Sneering Shadewriter print it of 2, and
 /// `each_opponent_loses_1_life_you_gain_1` is of 1.
@@ -5273,6 +5283,19 @@ pub fn you_may_untap_it_and_remove_it_from_combat(g: &mut dyn Game, item: &Stack
     Ok(())
 }
 
+/// "Sacrifice another creature. If you can't, this deals `N` damage to you" (CR 701.21a, 608.2c, 120.3): the sacrifice is no
+/// "may", so a player with another creature they can sacrifice chooses one, and only a player with none is dealt the damage, by
+/// the ability's source. Lord of the Pit (7) and the Demon token of Rite of Belzenlok (6) print it of their controller's upkeep.
+pub fn sacrifice_another_creature_or_be_dealt<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = crate::select::another_creature_permanents(crate::select::as_many_as_can(1));
+    let sacrificed = may_sacrifice(g, item.controller, item.object, rule)?;
+    g.end_sentence();
+    if sacrificed.is_empty() {
+        g.damage(item.object, Target::Player(item.controller), N);
+    }
+    Ok(())
+}
+
 /// "You may sacrifice a creature. When you do, ..." (CR 701.21a, 603.12): `may_sacrifice_when_you_do` with any creature, which
 /// may be the source itself. Grist, the Hunger Tide (-2) and Unscrupulous Contractor print it, as do Cabal Therapist, Fireblade
 /// Artist, Kardur's Vicious Return and Shrapnel Slinger.
@@ -6519,8 +6542,8 @@ pub fn damage_each_creature_and_planeswalker(g: &mut dyn Game, item: &StackItem,
 
 /// "[This] deals `n` damage to each creature and planeswalker [some players] control": `damage_each_creature_and_planeswalker`
 /// over the creatures and planeswalkers `counts` accepts as the effect is carried out (CR 608.2c), all dealt together (CR
-/// 120.3). Fulminous Forte ("each creature and planeswalker your opponents control") and Incinerator of the Guilty ("each
-/// creature and planeswalker that player controls") print it.
+/// 120.3). Incinerator of the Guilty ("each creature and planeswalker that player controls") prints it, and the cards of
+/// `damage_each_creature_and_planeswalker_your_opponents_control`.
 pub fn damage_each_creature_and_planeswalker_where(g: &mut dyn Game, item: &StackItem, n: u32, counts: impl Fn(&dyn Game, ObjectId) -> bool) {
     let hits: Vec<(ObjectId, Target, u32)> = g
         .state()
@@ -6534,6 +6557,14 @@ pub fn damage_each_creature_and_planeswalker_where(g: &mut dyn Game, item: &Stac
         .map(|id| (item.object, Target::Object(id), n))
         .collect();
     g.damage_together(&hits);
+}
+
+/// "[This] deals `n` damage to each creature and planeswalker your opponents control":
+/// `damage_each_creature_and_planeswalker_where` for the opponents of `item`'s controller. Fulminous Forte (1), Ral and the
+/// Implicit Maze's chapter I (2) and Volcanic Torrent (X) print it.
+pub fn damage_each_creature_and_planeswalker_your_opponents_control(g: &mut dyn Game, item: &StackItem, n: u32) {
+    let you = item.controller;
+    damage_each_creature_and_planeswalker_where(g, item, n, |g, id| g.state().opponents(you).any(|opponent| opponent == g.controller(id)));
 }
 
 /// "[This] deals `n` damage to each creature with flying and each player" (Hurricane's X, Ifh-Bíff Efreet's 1): one damage
@@ -7257,6 +7288,16 @@ pub fn exile_all_graveyards(g: &mut dyn Game) {
     g.exile_all(&cards);
 }
 
+/// "Destroy all nonartifact creatures." Every creature on the battlefield as the spell resolves that is not an artifact
+/// then - its types read through the layers, so a creature made an artifact by an effect is spared and one that lost the
+/// type is not (CR 608.2c, 613.1d) - whoever controls it, destroyed at once (CR 701.8a, 101.4); indestructible and
+/// regeneration are the verb's business. Organic Extinction and Phyrexian Scriptures' chapter II print it.
+pub fn destroy_all_nonartifact_creatures(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let doomed: Vec<ObjectId> = creatures_on_the_battlefield(g).into_iter().filter(|&id| !g.chars(id).is(CardType::Artifact)).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
 /// "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of turn." (CR 613.1b,
 /// 611.2a, 702.10): the resolving spell's first target, if it is still legal (CR 608.2b), which it returns. Act of Treason
 /// and Vengeful Possession print it (Threaten untaps first: `untap_gain_control_and_haste`); one the caster already controls is
@@ -7767,6 +7808,17 @@ pub fn plus_one_counter_on_target_then_double(g: &mut dyn Game, item: &StackItem
     Ok(())
 }
 
+/// "Put a +1/+1 counter on target creature. That creature becomes an artifact in addition to its other types" (CR 122.1a, 205.1b):
+/// nothing with no legal target (CR 608.2b). The second sentence states no duration, so the type stays for as long as the creature
+/// is that object (CR 611.2a), whatever becomes of the source. Ashnod's Transmogrant and Phyrexian Scriptures' chapter I print it.
+pub fn plus_one_counter_on_target_that_becomes_an_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.add_counters(creature, CounterKind::PlusOne, 1);
+    g.end_sentence();
+    g.add_effect(item.object, creature, EffectKind::AddTypes(TypeSet::of(&[CardType::Artifact])), Duration::Indefinite);
+    Ok(())
+}
+
 /// "Put [its / those] counters on [up to one] target [permanent]": as many of each kind as `from` had as it left, read from its
 /// last existence on the battlefield (CR 603.10a, 608.2h); the counters are put on, not moved (the rulings), every kind of
 /// them, -1/-1 counters too, together as one event (CR 122.6). Nothing if the target is no longer legal (CR 608.2b) or none was
@@ -8209,6 +8261,15 @@ pub fn draw_a_card_for_each_tapped_creature_your_opponents_control(g: &mut dyn G
         .filter(|&id| opponents.contains(&g.controller(id)) && g.obj(id).tapped && g.chars(id).is(CardType::Creature))
         .count() as u32;
     draw(g, item, tapped)
+}
+
+/// "Draw a card for each tapped creature target player controls" (CR 121.2): the tapped creatures the player in the first target
+/// slot controls as the ability resolves, as the layers make them (CR 608.2h, 613), drawn as one draw of that many. Tamiyo, the
+/// Moon Sage and Scroll of Isildur's chapter III (target opponent) print it.
+pub fn draw_a_card_for_each_tapped_creature_target_player_controls(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let tapped = g.permanents_of(player).into_iter().filter(|&id| g.obj(id).tapped && g.chars(id).is(CardType::Creature)).count();
+    draw(g, item, tapped as u32)
 }
 
 /// "Attacking creatures get +`power`/+`toughness` until end of turn" (CR 611.2c): the creatures attacking as `source`'s spell

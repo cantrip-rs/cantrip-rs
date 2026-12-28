@@ -2,13 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{delayed, effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "Draw a card for each tapped creature target player controls." (CR 121.2, 608.2h): counted as it resolves.
-fn draw_for_tapped_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    let tapped = g.permanents_of(player).into_iter().filter(|&id| g.obj(id).tapped && g.chars(id).is(CardType::Creature)).count();
-    effects::draw(g, item, tapped as u32)
-}
-
 fn emblem(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create_emblem(g, item.controller, &EMBLEM);
     Ok(())
@@ -48,7 +41,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(loyalty(1), effects::tap_and_keep_tapped, "+1: Tap target permanent. It doesn't untap during its controller's next untap step.")
             .targets(&[targets::PERMANENT]),
-        ability(loyalty(-2), draw_for_tapped_creatures, "\u{2212}2: Draw a card for each tapped creature target player controls.")
+        ability(loyalty(-2), effects::draw_a_card_for_each_tapped_creature_target_player_controls, "\u{2212}2: Draw a card for each tapped creature target player controls.")
             .targets(&[targets::PLAYER]),
         ability(
             loyalty(-8),
