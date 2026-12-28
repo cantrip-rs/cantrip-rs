@@ -1918,7 +1918,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 .collect(),
             onto: onto.map_or(ViewHandle::NONE, |o| handles.handle(o)),
         }),
-        RequestKind::ChooseDividedTargets { source, candidates, total, max_targets, optional, trigger } => {
+        RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional, trigger } => {
             let source_handle = source_handle(game, handles, *source);
             // What divides, in its own words, so the division reads as damage or as counters: the spell being cast or the
             // ability being activated, each on the stack as it is announced (CR 601.2a, 602.2a): the spell in the words its
@@ -1945,6 +1945,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 total: wire(*total),
                 max_targets: wire(*max_targets),
                 optional: *optional,
+                up_to: *up_to,
             })
         }
         RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay, can_pay_total } => {

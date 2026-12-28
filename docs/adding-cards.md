@@ -672,6 +672,9 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   603.3c; Shadrix Silverquill). "Each mode must target a different player" is `targets::PLAYER_OTHER_THAN_THOSE_CHOSEN` with
   `targets::two_players_can_be_targeted`. **Playing from the top of a library for life** is
   `PlayRule::LibraryTop` (Bolas's Citadel).
+- **A total divided among targets** is `.divide(Divide { total, reads })` on an ability (`CardDef.divide` for a spell), its first slot's
+  targets and their shares one question, and `counters_divided` or `damage_divided` as it resolves (CR 601.2d, 608.2b). A trigger's
+  "distribute up to that many" is `.divide_up_to(..)`: the shares may add up to less (Lathiel, the Bounteous Dawn).
 
 ## Rules bricks added with the second wave of cards
 

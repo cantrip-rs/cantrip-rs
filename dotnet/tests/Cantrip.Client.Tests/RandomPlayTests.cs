@@ -420,6 +420,31 @@ public sealed class RandomPlayTests
     }
 
     [Fact]
+    public void Divides_any_part_of_a_total_that_says_up_to()
+    {
+        var prompt = new ChooseDividedTargetsPromptMessage
+        {
+            Player = Me,
+            Candidates = [Target(1), Target(2)],
+            Total = 3,
+            Optional = true,
+            UpTo = true,
+        };
+
+        var bot = new RandomPlay(seed: 17);
+        var given = new HashSet<int>();
+
+        for (int i = 0; i < Draws; i++)
+        {
+            var divided = Assert.IsType<TargetsDividedAnswer>(bot.Decide(prompt));
+            Assert.All(divided.Shares, share => Assert.True(share.Amount >= 1));
+            given.Add(divided.Shares.Sum(share => share.Amount));
+        }
+
+        Assert.Equal([1, 2, 3], given.OrderBy(sum => sum));
+    }
+
+    [Fact]
     public void Chooses_as_many_cards_as_a_choice_asks_for_and_up_to_that_many_where_fewer_will_do()
     {
         var exact = new ChooseCardsPromptMessage { Player = Me, Cards = [Handle(1), Handle(2), Handle(3)],

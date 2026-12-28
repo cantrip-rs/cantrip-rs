@@ -1869,6 +1869,9 @@ pub struct ChooseDividedTargetsPrompt {
     pub total: i32,
     pub max_targets: i32,
     pub optional: bool,
+    /// "Distribute up to that many": the shares may add up to less than `total` (CR 601.2d).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub up_to: bool,
 }
 
 /// Remove `Total` counters, of any kinds, from among permanents (CR 122.1): as part of a cost (CR 118.3), "remove three

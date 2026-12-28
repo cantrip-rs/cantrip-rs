@@ -1924,6 +1924,13 @@ public sealed class ChooseDividedTargetsPromptMessage : PromptPayload
     [Key(7)]
     public bool Optional { get; set; }
 
+    /// <summary>
+    /// "Distribute up to that many" (CR 601.2d: Lathiel, the Bounteous Dawn): the shares, each still at least one, may add up
+    /// to less than <see cref="Total"/>.
+    /// </summary>
+    [Key(8)]
+    public bool UpTo { get; set; }
+
     /// <summary>The whole total on the first candidate, or nothing when there is no total to divide.</summary>
     public override AnswerPayload Default() => new TargetsDividedAnswer
     {

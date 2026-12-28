@@ -81,7 +81,7 @@ public sealed class ProtocolJsonTests
         """{"$type":"NameCardPromptMessage","Player":1,"Source":4,"Owner":2,"Hand":[6,7],"Names":["Island","Lightning Bolt"],"Suggestion":"Lightning Bolt","Kind":"a card name other than a basic land card name"}""",
         """{"$type":"ChoosePlayerPromptMessage","Player":1,"Source":4,"Candidates":[2,3],"Verb":"Draw","Amount":1,"Subject":0}""",
         """{"$type":"ChooseColorsPromptMessage","Player":1,"Source":4,"Choices":["White","Blue","Black","Red","Green"],"Count":1,"MayRepeat":false,"Verb":"AddMana"}""",
-        """{"$type":"ChooseDividedTargetsPromptMessage","Player":1,"Ability":4,"Source":4,"Text":"divided as you choose","Candidates":[{"Player":2,"Object":0},{"Player":0,"Object":5}],"Total":3,"MaxTargets":0,"Optional":false}""",
+        """{"$type":"ChooseDividedTargetsPromptMessage","Player":1,"Ability":4,"Source":4,"Text":"divided as you choose","Candidates":[{"Player":2,"Object":0},{"Player":0,"Object":5}],"Total":3,"MaxTargets":0,"Optional":false,"UpTo":true}""",
         """{"$type":"ChooseStartingPlayerPromptMessage","Player":2,"Candidates":[1,2]}""",
         """{"$type":"MulliganPromptMessage","Player":1,"Mulligans":1,"Keeps":6}""",
         """{"$type":"ChooseNumberPromptMessage","Player":2,"Source":4,"Least":0,"Most":4294967295,"Heading":"Put counters"}""",

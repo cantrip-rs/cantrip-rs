@@ -1922,6 +1922,7 @@ impl TriggeredDef {
         state: None,
         modal: None,
         divide: None,
+        divide_up_to: false,
         subject_chooses_targets: false,
         resolves_without_legal_targets: false,
         ward: false,
@@ -2166,6 +2167,9 @@ pub struct TriggeredDef {
     pub modal: Option<&'static ModalDef>,
     /// Its first target slot divides a total among its targets (CR 601.2d).
     pub divide: Option<Divide>,
+    /// "Distribute up to that many" (CR 601.2d, 603.3d): the shares `divide` gives add up to no more than its total, rather than to
+    /// all of it, each target still getting at least one (Lathiel, the Bounteous Dawn).
+    pub divide_up_to: bool,
     /// "That player chooses target ..." (CR 603.3d): the player the event was about, not the ability's controller, chooses its
     /// targets (Oath of Druids and Oath of Mages at each player's upkeep). Targeting is otherwise the controller's: legality, hexproof
     /// and the ability itself stay theirs.

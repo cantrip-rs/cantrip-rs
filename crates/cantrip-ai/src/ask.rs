@@ -774,6 +774,7 @@ pub(crate) fn ask_of(
             source: s,
             candidates,
             total,
+            up_to,
             max_targets,
             optional,
             ..
@@ -786,6 +787,7 @@ pub(crate) fn ask_of(
                 total: *total,
                 max_targets: *max_targets,
                 optional: *optional,
+                up_to: *up_to,
             }
         }
         RequestKind::DeclareAttackers {

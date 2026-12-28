@@ -1263,15 +1263,31 @@ public sealed class Decisions
             return prompt.Optional ? new TargetsDividedAnswer() : prompt.Default();
         }
 
-        List<int[]> splits = Splits(prompt.Total, chosen.Count);
+        int total = prompt.Total;
+        if (prompt.UpTo && chosen.Count < total)
+        {
+            // "Distribute up to that many" (CR 601.2d): how much of it is given out comes first, at least one to each.
+            _asked++;
+            uint given = _chooser.ChooseNumber(new NumberQuestion
+            {
+                Heading = $"{GameText.Named(client, prompt.Ability)} gives out up to {prompt.Total}: \"{prompt.Text}\". How many in all do you give to "
+                    + string.Join(", ", chosen.Select(target => GameText.Aimed(client, target))) + "?",
+                Least = (uint)chosen.Count,
+                Most = (uint)prompt.Total,
+            });
+            if (given < chosen.Count || given > prompt.Total) throw new NoChoiceException("The number was outside the offered range.");
+            total = (int)given;
+        }
+
+        List<int[]> splits = Splits(total, chosen.Count);
 
         int[] amounts = splits.Count switch
         {
-            0 => Even(prompt.Total, chosen.Count),
+            0 => Even(total, chosen.Count),
             1 => splits[0],
             _ => splits[One(new Question
             {
-                Heading = $"How do you divide the {prompt.Total} among "
+                Heading = $"How do you divide the {total} among "
                     + string.Join(", ", chosen.Select(target => GameText.Aimed(client, target))) + "?",
                 Choices = [.. splits.Select(split => string.Join(
                     ", ",

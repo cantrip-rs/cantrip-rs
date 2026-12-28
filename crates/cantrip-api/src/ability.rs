@@ -1277,6 +1277,11 @@ impl AbilityDef {
         }
     }
 
+    /// "Distribute up to [total] ... among ...": as `divide`, and less than the total may be given out (`TriggeredDef::divide_up_to`).
+    pub const fn divide_up_to(self, divide: Divide) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { divide: Some(divide), divide_up_to: true, ..triggered_def(self, "only a triggered ability divides up to a total") })
+    }
+
     /// "That player chooses target ..." (CR 603.3d).
     pub const fn subject_chooses_targets(self) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { subject_chooses_targets: true, ..triggered_def(self, "only a triggered ability's subject chooses") })

@@ -502,6 +502,34 @@ public sealed class DecisionTests
     }
 
     [Fact]
+    public void Gives_out_part_of_a_total_that_says_up_to()
+    {
+        AnswerPayload answer = new Decisions(new TwoOfThem()).Answer(
+            Seated(Creature(5, "Grizzly Bears", 2, 2)),
+            new ChooseDividedTargetsPromptMessage
+            {
+                Player = Me,
+                Ability = Handle(9),
+                Text = "distribute up to that many +1/+1 counters among any number of other target creatures",
+                Total = 5,
+                Optional = true,
+                UpTo = true,
+                Candidates = [new() { Object = Handle(5) }],
+            });
+
+        TargetShareMessage share = Assert.Single(Assert.IsType<TargetsDividedAnswer>(answer).Shares);
+        Assert.Equal((Handle(5), 2), (share.Target.Object, share.Amount));
+    }
+
+    /// <summary>Takes the first choice of everything, and the number two.</summary>
+    private sealed class TwoOfThem : IChooser
+    {
+        public IReadOnlyList<int> Choose(Question question) => [0];
+
+        public uint ChooseNumber(NumberQuestion question) => 2;
+    }
+
+    [Fact]
     public void Removes_counters_for_a_cost_one_question_per_counter_naming_kind_and_creature()
     {
         // The Ballista's one counter is taken first; then only the Caryatid's are left, which needs no question.

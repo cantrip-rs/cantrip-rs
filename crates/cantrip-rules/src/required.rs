@@ -274,16 +274,18 @@ fn each_answer(kind: &RequestKind, f: &mut dyn FnMut(Answer) -> bool) -> Option<
             }
             visit(pools, 0, u32::from(*total), *up_to, &mut Vec::new(), f)
         }
-        RequestKind::ChooseDividedTargets { candidates, total, max_targets, optional, .. } => {
-            // The targets (no more than there is to divide, each taking at least 1), then each way of dividing the total
-            // among them, every share at least 1 (CR 601.2d): nothing generated that the game would not accept.
+        RequestKind::ChooseDividedTargets { candidates, total, up_to, max_targets, optional, .. } => {
+            // The targets (no more than there is to divide, each taking at least 1), then each way of dividing the total, or
+            // as much of it as is given out (`up_to`), among them, every share at least 1 (CR 601.2d): nothing generated that
+            // the game would not accept.
             let most = if *max_targets == 0 { candidates.len() } else { (*max_targets as usize).min(candidates.len()) }.min(*total as usize);
             let least = if *optional || *total == 0 { 0 } else { 1 };
             each_choice(candidates.len(), least, most, false, &mut |at| {
                 if at.is_empty() {
                     return f(Answer::Divided(Vec::new()));
                 }
-                each_division(*total, at.len(), &mut |shares| f(Answer::Divided(at.iter().zip(shares).map(|(&i, &n)| (candidates[i], n)).collect())))
+                let fewest = if *up_to { at.len() as u32 } else { *total };
+                (fewest..=*total).any(|given| each_division(given, at.len(), &mut |shares| f(Answer::Divided(at.iter().zip(shares).map(|(&i, &n)| (candidates[i], n)).collect()))))
             })
         }
         _ => return None,

@@ -228,6 +228,7 @@ public static class PromptFixtures
         "divide-targets-players",
         "divide-targets-capped",
         "divide-targets-optional",
+        "divide-targets-up-to",
         "choose-not-targeted",
         "choose-any-number",
         "choose-any-number-one",
@@ -1339,6 +1340,27 @@ public static class PromptFixtures
                     Total = 2,
                     MaxTargets = 2,
                     Optional = true,
+                    Candidates =
+                    [
+                        new TargetMessage { Object = new ViewHandle(MyBrute) },
+                        new TargetMessage { Object = new ViewHandle(MyLurker) },
+                        new TargetMessage { Object = new ViewHandle(TheirRecruit) },
+                    ],
+                };
+
+            case "divide-targets-up-to":
+                // Lathiel's "distribute up to that many +1/+1 counters among any number of other target creatures" (CR 601.2d):
+                // less than the total may be given out, and none at all.
+                Trigger(view, "Lathiel, the Bounteous Dawn", "At the beginning of each end step, if you gained life this turn, distribute up to that many +1/+1 counters among any number of other target creatures.");
+                return new ChooseDividedTargetsPromptMessage
+                {
+                    Player = Viewer,
+                    Ability = new ViewHandle(OnStack),
+                    Source = ViewHandle.None,
+                    Text = "Distribute up to that many +1/+1 counters among any number of other target creatures.",
+                    Total = 4,
+                    Optional = true,
+                    UpTo = true,
                     Candidates =
                     [
                         new TargetMessage { Object = new ViewHandle(MyBrute) },

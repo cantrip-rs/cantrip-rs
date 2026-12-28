@@ -526,7 +526,7 @@ pub(crate) fn announce_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, 
     let ability = (!spell).then_some(AbilityInstance { ability: item.ability, acquisition: item.instance });
     let total = divide.total_for(&*cx, &Asker::asking(source, player, ability.map_or(Asking::Spell, Asking::Ability), by), item.x);
     let mut targets = Vec::new();
-    match ask_divided(cx, player, source, ability, &specs[0], total, x, true, by, None)? {
+    match ask_divided(cx, player, source, ability, &specs[0], total, false, x, true, by, None)? {
         Divided::Chosen(chosen, shares) => {
             targets = chosen;
             set_item_targets(cx, &targets, &[]);
@@ -569,11 +569,12 @@ pub(crate) fn divided_activation_possible(cx: &Cx, asker: &Asker, def: &Activate
 
 /// Asks for the targets of a slot that divides a total among them, and each target's share (CR 601.2d), in one
 /// question, as the C# engine does: a total of nothing is not asked, and is no legal announcement of a slot that requires
-/// a target, each of which must receive at least one; with no candidate an optional slot takes no target. `may_cancel` is
+/// a target, each of which must receive at least one; with no candidate an optional slot takes no target. With `up_to` the
+/// shares may add up to less than the total (`TriggeredDef::divide_up_to`). `may_cancel` is
 /// for a spell or ability still being announced; `x` is the X announced for it (`resolve::announced_x`); `ability` the
 /// ability it is, none for the spell `source` (`Asker::targeting`).
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn ask_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Option<AbilityInstance>, spec: &TargetSpec, total: u32, x: Option<u32>, may_cancel: bool, by: Option<Linked>, trigger: Option<(AbilityRef, Words)>) -> R<Divided> {
+pub(crate) fn ask_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, ability: Option<AbilityInstance>, spec: &TargetSpec, total: u32, up_to: bool, x: Option<u32>, may_cancel: bool, by: Option<Linked>, trigger: Option<(AbilityRef, Words)>) -> R<Divided> {
     if total == 0 {
         return Ok(if spec.required() { Divided::Impossible } else { Divided::Skipped });
     }
@@ -584,7 +585,7 @@ pub(crate) fn ask_divided(cx: &mut Cx, player: PlayerId, source: ObjectId, abili
     }
     // 0 is no limit but the candidates: a slot counted by X (the total divided is X too) or of any number of targets.
     let max_targets = if spec.max >= TargetSpec::ANY_NUMBER { 0 } else { spec.max };
-    let ask = RequestKind::ChooseDividedTargets { source, candidates, total, max_targets, optional: spec.min == 0, trigger };
+    let ask = RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional: spec.min == 0, trigger };
     match cx.ask_core(player, ask, may_cancel)? {
         Answer::Divided(shares) if shares.is_empty() => Ok(Divided::Skipped),
         Answer::Divided(shares) => Ok(Divided::Chosen(

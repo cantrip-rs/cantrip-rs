@@ -651,7 +651,9 @@ public sealed class RandomPlay : IAutoPlayer
                 new TargetShareMessage { Target = target, Amount = 1 }),
         ];
 
-        for (int left = prompt.Total - shares.Count; left > 0; left--)
+        // "Distribute up to that many": any number of it from one each to all of it.
+        int given = prompt.UpTo ? _random.Next(shares.Count, prompt.Total + 1) : prompt.Total;
+        for (int left = given - shares.Count; left > 0; left--)
         {
             shares[_random.Next(shares.Count)].Amount++;
         }

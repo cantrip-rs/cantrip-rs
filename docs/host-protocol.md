@@ -225,6 +225,10 @@ each recipient but the last: `Source` is then the permanent whose damage `Headin
 would deal a shielded recipient damage at once, how much of the chosen source's an effect takes is asked the same way, `Source`
 that source.
 
+**Dividing a total.** `ChooseDividedTargetsPromptMessage` (CR 601.2d) is answered by `TargetsDividedAnswer`: shares of at least 1
+adding up to `Total`, or no share at all where the slot is `Optional`. With `UpTo` ("distribute up to that many": Lathiel, the
+Bounteous Dawn) they may add up to less than `Total`. Version 277.
+
 **Checking a selection.** A choice of cards (`ChooseCardsPromptMessage`) and a library search (`SearchLibraryPromptMessage`)
 are judged by the question's selection rule (docs/engine-design.md, "Selection rules"), which the client cannot run: the
 prompt says how many it takes for its caption (`Count`, `CountKind`: `Exactly`, `UpTo`, `AnyNumber`, `AsManyAsCan`), its
