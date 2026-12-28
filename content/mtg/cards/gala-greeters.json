@@ -1,0 +1,8 @@
+{
+  "name": "Gala Greeters",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Alliance — Whenever another creature you control enters, choose one that hasn't been chosen this turn —\n• Put a +1/+1 counter on this creature.\n• Create a tapped Treasure token.\n• You gain 2 life."
+}
