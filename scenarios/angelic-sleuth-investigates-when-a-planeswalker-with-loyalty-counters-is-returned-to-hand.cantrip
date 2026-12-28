@@ -1,0 +1,41 @@
+# Angelic Sleuth: "another permanent you control leaves the battlefield, if it had counters on it" is any permanent, any
+# counters and any zone (CR 603.6c, 122.1, 306.5b). Bot2's Boomerang returns Bot1's Narset, Parter of Veils with its five
+# loyalty counters to Bot1's hand: one Clue.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Angelic Sleuth
+Narset, Parter of Veils
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Boomerang
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angelic Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narset, Parter of Veils.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Boomerang.Cast(Bot1.Battlefield.Narset, Parter of Veils)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Clue Token#2 = (absent)
+Bot1.Battlefield.Narset, Parter of Veils = (absent)

@@ -1,0 +1,56 @@
+# Angelic Sleuth: "if it had counters on it" (CR 603.6c, 122.1): Memnite leaves the battlefield with no counters on it, so the
+# trigger's condition is false and Bot1 gets no Clue. Turn 1: Angelic Sleuth on Moxen. Turn 3: Bot1 casts Memnite. Turn 4: Bot2's
+# Lightning Bolt kills Memnite.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Angelic Sleuth
+Memnite
+Island x25
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Angelic Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Angelic Sleuth.Power = 2
