@@ -1,0 +1,41 @@
+# Bot2's Notion Thief replaces each of Bot1's two draws, so Bot2 draws those two and its own two (CR 121.2, 614.6).
+
+[Bot1 Deck]
+Vision Skeins
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Notion Thief
+Black Lotus
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Notion Thief.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 5
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vision Skeins.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 9

@@ -1,0 +1,6 @@
+{
+  "name": "Vision Skeins",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Each player draws two cards."
+}
