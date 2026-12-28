@@ -831,7 +831,8 @@ searches only the values those players have. An activated ability's defined X is
   and '...'", Old-Growth Troll), carried on `Entering::becomes`. `as_it_would_exist` judges it with those effects, and
   `move_together` gives them to the new object as it arrives, before its arrival is announced, so nothing that watches
   creatures enter sees a creature: ordinary continuous effects of `Duration::Indefinite` (types in layer 4, then abilities
-  lost and gained in layer 6, at timestamps in that order). As an Aura it goes through `attach::choose_aura_hosts` as a
+  lost and gained in layer 6, at timestamps in that order; `colors` set ("it's a green
+  Mutant", The Master, Transcendent) or `adds_colors` in layer 5, `power_toughness` in layer 7b, over what defines them). As an Aura it goes through `attach::choose_aura_hosts` as a
   printed one does (303.4f-g); its enchant ability is `EffectKind::Enchant(card)`, the card's `becomes_aura_enchant` (Necromancy's too).
 - **Enchant abilities are abilities (702.5a)**: a printed one and a given one are each an `AbilityRef::enchant(card)` among
   the object's abilities (layer 6), so "loses all abilities" takes them (613.1f). `attach::host_allows`, `player_allows` and

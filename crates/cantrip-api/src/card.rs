@@ -375,6 +375,9 @@ pub struct EntersAs {
     /// "It's a [subtype] [types]": the subtypes it gains, after the ones it loses (`EffectKind::AddSubtype`). Not read with
     /// `aura`, whose one subtype is Aura.
     pub subtypes: &'static [Subtype],
+    /// "It's a [color] [subtype]", its other colors lost: exactly these colors (CR 105.3, 611.2e, `EffectKind::SetColors`), whatever its
+    /// mana cost, color indicator or color-defining ability gives it (CR 613.1e). The Master, Transcendent's green Mutant.
+    pub colors: Option<ColorSet>,
     /// "It's a [color] [subtype] in addition to its other colors and types": the colors it gains, keeping its own (CR 105.3,
     /// 611.2e, `EffectKind::AddColors`). Liliana, Death's Majesty's black Zombie.
     pub adds_colors: ColorSet,
@@ -401,6 +404,7 @@ impl EntersAs {
         adds_types: TypeSet::of(&[]),
         loses_subtypes_of: &[],
         subtypes: &[],
+        colors: None,
         adds_colors: ColorSet::NONE,
         aura: false,
         loses_other_abilities: false,

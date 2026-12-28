@@ -131,7 +131,7 @@ static WATCHER: CardDef = CardDef {
 };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &FOREST, &TROLL, &WATCHER, &SAGA_TROLL, &LESSON, &BEAR, &TWO_ENCHANTS, &CURSE, &EQUIPPED_BEAR])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &FOREST, &TROLL, &WATCHER, &SAGA_TROLL, &LESSON, &BEAR, &TWO_ENCHANTS, &CURSE, &EQUIPPED_BEAR, &SHIFTER, &GREEN_WATCHER])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -530,4 +530,66 @@ fn an_artifact_creature_it_becomes_keeps_its_other_card_types() {
     let chars = cx(&mut g).chars(entered);
     assert!(chars.is(CardType::Land) && chars.is(CardType::Artifact) && chars.is(CardType::Creature));
     assert!(chars.has_subtype(Subtype::Robot) && chars.has_subtype(Subtype::Forest));
+}
+
+/// A red and white artifact creature with changeling, whose power and toughness its text defines as 5 and 6.
+static SHIFTER: CardDef = CardDef {
+    name: "Enters As Shifter",
+    types: TypeSet::of(&[CardType::Artifact, CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Equipment, Subtype::Shapeshifter]),
+    colors: Some(ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::White).0)),
+    keywords: Keywords::of(&[Keyword::Changeling]),
+    power: Some(0),
+    toughness: Some(0),
+    statics: &[characteristic_defining(Layer::PtDefine, |_, _, c| (c.power, c.toughness) = (Some(5), Some(6)), "Its power is 5 and its toughness 6.")],
+    ..CardDef::BLANK
+};
+
+/// "Whenever a green creature that is neither red nor white enters."
+static GREEN_WATCHER: CardDef = CardDef {
+    name: "Enters As Green Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(
+        cantrip_api::when(EventMask::ZONE_CHANGE, |q, _, event| match event {
+            Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).colors == ColorSet::of(Color::Green) => Fired::PLAIN,
+            _ => None,
+        }),
+        nothing,
+        "Whenever a creature that is only green enters, nothing.",
+    )],
+    ..CardDef::BLANK
+};
+
+/// "It's a green Mutant with base power and toughness 3/3. (It loses its other colors and creature types.)" (CR 105.3, 205.1a, 613.4b): it
+/// is green alone as it enters, so what watches green creatures sees it, and keeps its card types and an artifact type;
+/// the creature types changeling gives it go, and the power and toughness its text defines are 3 and 3. A later effect that adds
+/// a color adds to green, and one gone from the battlefield is what it was.
+#[test]
+fn a_card_enters_with_its_colors_and_creature_types_set() {
+    static AS_MUTANT: EntersAs = EntersAs {
+        loses_subtypes_of: &[CardType::Creature],
+        subtypes: &[Subtype::Mutant],
+        colors: Some(ColorSet::of(Color::Green)),
+        power_toughness: Some((3, 3)),
+        ..EntersAs::NONE
+    };
+    let mut g = game();
+    put(&mut g, &GREEN_WATCHER, YOU, Zone::BATTLEFIELD);
+    let source = put(&mut g, &TWO_ENCHANTS, YOU, Zone::graveyard(YOU));
+    let card = put(&mut g, &SHIFTER, THEM, Zone::graveyard(THEM));
+    let ability = AbilityRef { card: g.cards.id_of(&TWO_ENCHANTS), index: 0 };
+    let item = crate::actions::stack_item(StackKind::Spell, source, ability, YOU, &[]);
+    let entered = cantrip_api::Game::put_onto_battlefield_as(&mut cx(&mut g), card, YOU, &item, &AS_MUTANT).expect("nothing to ask").expect("it enters");
+    assert_eq!(g.state.triggers.len(), 1, "it entered green");
+    let chars = cx(&mut g).chars(entered);
+    assert_eq!(chars.colors, ColorSet::of(Color::Green));
+    assert_eq!(chars.types, SHIFTER.types);
+    assert_eq!(chars.subtypes, SubtypeSet::of(&[Subtype::Equipment, Subtype::Mutant]));
+    assert_eq!((chars.power, chars.toughness), (Some(3), Some(3)));
+    cantrip_api::Game::add_effect(&mut cx(&mut g), source, entered, EffectKind::AddColors(ColorSet::of(Color::Blue)), Duration::EndOfTurn);
+    assert_eq!(cx(&mut g).chars(entered).colors, ColorSet::of(Color::Green).with(Color::Blue));
+    let gone = cantrip_api::Game::exile(&mut cx(&mut g), entered);
+    let chars = cx(&mut g).chars(gone);
+    assert_eq!((chars.colors, chars.power), (ColorSet(ColorSet::of(Color::Red).0 | ColorSet::of(Color::White).0), Some(5)));
+    assert!(chars.has_subtype(Subtype::Elk));
 }

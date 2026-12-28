@@ -3639,6 +3639,10 @@ fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
         kinds.extend(b.what.loses_subtypes_of.iter().map(|&t| EffectKind::LoseSubtypesOf(t)));
         kinds.extend(b.what.subtypes.iter().map(|&s| EffectKind::AddSubtype(b.words.subtype(s))));
     }
+    // "It's green. (It loses its other colors.)" (CR 105.3): these alone, then any it has besides them.
+    if let Some(colors) = b.what.colors {
+        kinds.push(EffectKind::SetColors(b.words.colors(colors)));
+    }
     if !b.what.adds_colors.is_empty() {
         kinds.push(EffectKind::AddColors(b.words.colors(b.what.adds_colors)));
     }
