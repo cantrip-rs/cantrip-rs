@@ -1,0 +1,43 @@
+# Meteor Blast ({X}{R}{R}{R}) with X = 1: four mana, three of it red (two Mountains and Mox Ruby) and Mox Jet for the generic.
+# It deals 4 damage to its one target, Bot2's Mogg Fanatic (a creature), which dies. A mutant that bars creatures refuses the cast.
+
+[Bot1 Deck]
+Meteor Blast
+Mountain
+Mox Ruby
+Mox Jet
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mogg Fanatic
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mogg Fanatic.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Meteor Blast.Cast(X: 1)
+Bot1.Target(Bot2.Battlefield.Mogg Fanatic)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Mogg Fanatic
+Bot1.Graveyard = Meteor Blast

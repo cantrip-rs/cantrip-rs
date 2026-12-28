@@ -1,0 +1,6 @@
+{
+  "name": "Meteor Blast",
+  "manaCost": "{X}{R}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Meteor Blast deals 4 damage to each of X targets."
+}
