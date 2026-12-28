@@ -1,0 +1,39 @@
+# "Target opponent or planeswalker": Ravager of the Fells may choose Jace Beleren, and then a creature Jace's controller controls
+# (CR 115.1, 120.3c). Bot2 itself loses no life.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Huntmaster of the Fells
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Huntmaster of the Fells.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2.Battlefield.Jace Beleren)
+! Bot1.Target(Bot1.Battlefield.Wolf Token)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Jace Beleren
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot2.Graveyard = Ornithopter; Black Lotus
+Bot2.Life = 20

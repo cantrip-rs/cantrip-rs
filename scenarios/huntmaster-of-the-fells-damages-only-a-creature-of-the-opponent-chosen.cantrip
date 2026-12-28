@@ -1,0 +1,40 @@
+# "Up to one target creature that player ... controls": with Bot2 chosen, Bot3's creature and Huntmaster's controller's own are not
+# legal targets (CR 115.1, 601.2c); Bot2's Memnite is.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Huntmaster of the Fells
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Huntmaster of the Fells.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.Upkeep]
+Bot1.Target(Bot2)
+! Bot1.Target(Bot3.Battlefield.Memnite)
+! Bot1.Target(Bot1.Battlefield.Wolf Token)
+Bot1.Target(Bot2.Battlefield.Memnite)
+[T5 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot3.Life = 20
+Bot2.Battlefield.Count = 0
+Bot3.Battlefield = Memnite
+Bot1.Battlefield.Ravager of the Fells.Transformed = true
