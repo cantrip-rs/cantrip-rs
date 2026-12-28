@@ -1,0 +1,38 @@
+# "This artifact enters tapped" (CR 614.1d) and "{T}: Add two mana of different colors.": Firemind Vessel is cast for {4} on
+# turn 1. On turn 3 it taps; blue and red are added, the pool holding exactly {U}{R}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Firemind Vessel
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firemind Vessel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Firemind Vessel.Activate
+Bot1.Modes(Add {U}{R})
+? Bot1.Mana = {U}{R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Firemind Vessel.Tapped = true

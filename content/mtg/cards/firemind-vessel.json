@@ -1,0 +1,6 @@
+{
+  "name": "Firemind Vessel",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters tapped.\n{T}: Add two mana of different colors."
+}
