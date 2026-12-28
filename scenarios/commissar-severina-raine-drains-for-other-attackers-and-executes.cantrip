@@ -1,0 +1,51 @@
+# Commissar Severina Raine (CR 608.2h): attacking with two others, each opponent loses 2. Summary Execution sacrifices another
+# creature - never herself - for 2 life and a card.
+
+[Bot1 Deck]
+Commissar Severina Raine
+Black Lotus
+Mox Pearl
+Mox Jet
+Memnite
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Commissar Severina Raine.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Commissar Severina Raine > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+[T4 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Commissar Severina Raine.Activate
+! Bot1.Choose(Commissar Severina Raine)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot3.Life = 18
+Bot1.Graveyard = Ornithopter; Black Lotus
+Bot1.Battlefield.Memnite.Power = 1
