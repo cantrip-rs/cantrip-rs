@@ -1,0 +1,11 @@
+{
+  "name": "Vega, the Watcher",
+  "manaCost": "{1}{W}{U}",
+  "type": "Legendary Creature — Bird Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever you cast a spell from anywhere other than your hand, draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
