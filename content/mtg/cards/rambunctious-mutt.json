@@ -1,0 +1,8 @@
+{
+  "name": "Rambunctious Mutt",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Dog",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, destroy target artifact or enchantment an opponent controls."
+}
