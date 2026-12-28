@@ -1,0 +1,70 @@
+# Reshape can't be cast with no artifact to sacrifice. With X = 1 it sacrifices Ornithopter as a cost and may find the Sol
+# Ring (mana value 1) but not Howling Mine (2) or the Island; with X = 0 it finds Walking Ballista, whose {X} is 0 in the
+# library (the card's ruling), which enters with no counters and dies. A third finds nothing and
+# the library is shuffled all the same (CR 202.3e, 701.23b, 704.5f).
+# Reshape {X}{U}{U}: Sorcery - As an additional cost to cast this spell, sacrifice an artifact. Search your library for an
+# artifact card with mana value X or less, put it onto the battlefield, then shuffle.
+
+[Bot1 Deck]
+Reshape
+Reshape
+Black Lotus
+Mox Sapphire
+Ornithopter
+Reshape
+Island
+Howling Mine
+Sol Ring
+Walking Ballista
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+? Bot1.Battlefield.Count = 0
+! Bot1.Hand.Reshape.Cast(X: 0; Cost: short)
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Reshape.Cast(X: 1)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Howling Mine)
+! Bot1.Search(Island)
+Bot1.Search(Sol Ring)
+? Bot1.Battlefield.Sol Ring.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reshape.Cast(X: 0)
+Bot1.Choose(Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Ballista)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reshape.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Sol Ring = (absent)
+Bot1.Graveyard = Reshape; Mox Sapphire; Walking Ballista; Reshape; Sol Ring; Reshape; Ornithopter; Black Lotus
+Bot1.Searches = 3
+Bot1.Shuffles = 3
+Bot2.Shuffles = 0

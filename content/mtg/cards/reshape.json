@@ -1,0 +1,6 @@
+{
+  "name": "Reshape",
+  "manaCost": "{X}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "As an additional cost to cast this spell, sacrifice an artifact.\nSearch your library for an artifact card with mana value X or less, put it onto the battlefield, then shuffle."
+}
