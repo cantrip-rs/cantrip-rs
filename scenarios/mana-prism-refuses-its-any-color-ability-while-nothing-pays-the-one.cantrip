@@ -1,0 +1,39 @@
+# Mana Prism's second ability is "{1}, {T}: Add one mana of any color." (Oracle). On turn 1 the three Moxen pay the Prism's {3} and are all
+# tapped, so the pool is empty and nothing can pay the {1}: that ability is refused and the Prism stays untapped. Its {T} ability still works.
+
+[Bot1 Deck]
+Mana Prism
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Prism.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Mana Prism.Activate(Ability: {1}; Cost: short)
+? Bot1.Mana =
+Bot1.Battlefield.Mana Prism.Activate(Ability: {T})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mana Prism.Tapped = true
