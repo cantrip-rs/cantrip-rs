@@ -1,0 +1,11 @@
+{
+  "name": "Lathiel, the Bounteous Dawn",
+  "manaCost": "{2}{G}{W}",
+  "type": "Legendary Creature — Unicorn",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Lifelink\nAt the beginning of each end step, if you gained life this turn, distribute up to that many +1/+1 counters among any number of other target creatures.",
+  "keywords": [
+    "Lifelink"
+  ]
+}

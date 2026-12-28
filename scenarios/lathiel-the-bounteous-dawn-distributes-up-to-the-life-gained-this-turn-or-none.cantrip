@@ -1,0 +1,85 @@
+# Lathiel, the Bounteous Dawn: "At the beginning of each end step, if you gained life this turn, distribute up to that many +1/+1 counters
+# among any number of other target creatures" (CR 601.2d, 603.3d, 603.4). Turns 1 and 2, no life gained: no trigger. Turn 3, 3 life gained:
+# 4 counters, a target given none, and Lathiel itself are refused; one on Bot1's Memnite and one on Bot2's, 2 of the 3, is accepted.
+# Turn 5, 2 life gained by lifelink: both for Bot1's Memnite, and the 3 life gained in response change nothing (the ruling). Turn 7, 2 life
+# gained: Bot1 chooses no target at all, and the ability is on the stack all the same and does nothing.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Lathiel, the Bounteous Dawn
+Memnite
+Healing Salve
+Healing Salve
+Island x12
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Lathiel, the Bounteous Dawn.Cast
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+! Bot1.Divide(Bot1.Battlefield.Memnite: 4)
+! Bot1.Divide(Bot1.Battlefield.Memnite: 3; Bot2.Battlefield.Memnite: 0)
+! Bot1.Divide(Bot1.Battlefield.Lathiel, the Bounteous Dawn: 1)
+Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot2.Battlefield.Memnite: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Lathiel, the Bounteous Dawn)
+Bot2.Block()
+Bot1.Divide(Bot1.Battlefield.Memnite: 2)
+? Bot1.Life = 25
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 28
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+[T7 Bot1.Main1]
+Bot1.Attack(Lathiel, the Bounteous Dawn)
+Bot2.Block()
+Bot1.Divide()
+? Bot1.Life = 30
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Power = 4
+Bot2.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Lathiel, the Bounteous Dawn.Power = 2
+Bot1.Battlefield.Lathiel, the Bounteous Dawn.Toughness = 2
