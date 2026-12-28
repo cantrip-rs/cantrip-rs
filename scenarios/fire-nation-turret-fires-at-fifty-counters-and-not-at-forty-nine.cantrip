@@ -1,0 +1,143 @@
+# Fire Nation Turret: one charge counter before Doubling Season, then 24 activations under it make 49, where the fifty-counter
+# ability is refused; one more makes 51, and fifty are removed for 50 damage to Bot2 (CR 118.3, 122.6).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Fire Nation Turret
+Mountain
+Black Lotus
+Mox Emerald
+Doubling Season
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fire Nation Turret.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fire Nation Turret.Counters.Charge = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fire Nation Turret.Counters.Charge = 7
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fire Nation Turret.Counters.Charge = 49
+! Bot1.Battlefield.Fire Nation Turret.Activate(Ability: fifty charge; Cost: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: charge counter on)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fire Nation Turret.Counters.Charge = 51
+Bot1.Battlefield.Fire Nation Turret.Activate(Ability: fifty charge; Bot2)
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Fire Nation Turret.Counters.Charge = 1
+Bot2.Life = -30

@@ -1,0 +1,62 @@
+# At the beginning of its controller's combat, the Turret's target gets +2/+0 and firebending 2: it attacks for 4 and adds
+# {R}{R}. Bot2's Bears, a legal target too, gets nothing, the bonus is gone on Bot2's turn, and "up to one" may choose none
+# (CR 702.189a, 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Fire Nation Turret
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fire Nation Turret.Cast
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 2
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R} lasting {R}{R}
+[T5 Bot1.BeginCombat]
+Bot1.Target()
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Grizzly Bears.Power = 2
