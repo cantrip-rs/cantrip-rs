@@ -1,0 +1,11 @@
+{
+  "name": "Drownyard Lurker",
+  "manaCost": "{7}",
+  "type": "Creature — Eldrazi Trilobite",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Vigilance\nWhen you cast or cycle Drownyard Lurker, create a 0/1 colorless Eldrazi Spawn creature token with \"Sacrifice this token: Add {C}.\"\nCycling {2}{U} ({2}{U}, Discard this card: Draw a card.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}
