@@ -1,0 +1,6 @@
+{
+  "name": "Merciless Eviction",
+  "manaCost": "{4}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Exile all artifacts.\n• Exile all creatures.\n• Exile all enchantments.\n• Exile all planeswalkers."
+}
