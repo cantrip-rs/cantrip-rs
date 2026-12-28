@@ -1,0 +1,8 @@
+{
+  "name": "Wellwisher",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Elf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: You gain 1 life for each Elf on the battlefield."
+}
