@@ -1,0 +1,6 @@
+{
+  "name": "Renewing Dawn",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 2 life for each Mountain target opponent controls."
+}
