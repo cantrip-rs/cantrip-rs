@@ -1,0 +1,33 @@
+# Mischievous Chimera's trigger on the first spell cast during Bot2's turn deals 1 to Bot2 and scries 1 (the Island on top goes to the bottom); Shock then deals 2 more.
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mountain
+Mischievous Chimera
+Shock
+Plains
+Plains
+Island
+Forest
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mischievous Chimera.Cast
+[T2 Bot2.Main1]
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 17
+Bot1.Library.Top = Forest
+Bot1.Battlefield.Mischievous Chimera.Keywords = Flying
