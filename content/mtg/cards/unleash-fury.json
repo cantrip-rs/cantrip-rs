@@ -1,0 +1,6 @@
+{
+  "name": "Unleash Fury",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Double the power of target creature until end of turn."
+}
