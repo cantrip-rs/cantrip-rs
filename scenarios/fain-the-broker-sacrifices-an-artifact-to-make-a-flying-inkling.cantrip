@@ -1,0 +1,36 @@
+# Fain, the Broker: "{T}, Sacrifice an artifact: Create a 2/1 white and black Inkling creature token with flying" (CR 602.2b, 111.4,
+# 701.21a). Bot1 casts Fain on turn 1 with three Gleemox mana (Gleemox is an artifact). On turn 3 Fain's ability sacrifices one
+# Gleemox and makes a 2/1 flying Inkling token; the Gleemox is in the graveyard.
+
+[Bot1 Deck]
+Gleemox x3
+Fain, the Broker
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Fain, the Broker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fain, the Broker.Activate(Ability: Sacrifice an artifact; Sacrifice: Gleemox#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Inkling Token.Power = 2
+Bot1.Battlefield.Inkling Token.Toughness = 1
+Bot1.Battlefield.Inkling Token.Keywords = Flying
+Bot1.Battlefield.Inkling Token.Colors = Black; White
+Bot1.Battlefield.Inkling Token.Token = true
+Bot1.Battlefield.Fain, the Broker.Tapped = true
+Bot1.Graveyard = Gleemox
