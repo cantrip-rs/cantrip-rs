@@ -1,0 +1,74 @@
+# Sludge Monster entering puts a slime counter on Bot2's Serra Angel: it loses flying and vigilance and is a 2/2. Attacking,
+# it slimes Bot2's Nether Horror, which as a Horror stays a 4/2. Then Artificial Evolution changes "Horror" to "Angel" on
+# the Monster (CR 612.2): the Angel gets its abilities and size back (the 2021-09-24 ruling) and the Horror becomes a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sludge Monster
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Serra Angel
+Nether Horror
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Nether Horror.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sludge Monster.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Sludge Monster)
+Bot1.Target(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Power = 2
+? Bot2.Battlefield.Serra Angel.Toughness = 2
+? Bot2.Battlefield.Serra Angel.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Sludge Monster > Bot2)
+Bot1.Target(Nether Horror)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Nether Horror.Power = 4
+? Bot2.Battlefield.Nether Horror.Counters.Slime = 1
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sludge Monster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Horror)
+Bot1.Modes(Angel)
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Power = 4
+Bot2.Battlefield.Serra Angel.Keywords = Flying; Vigilance
+Bot2.Battlefield.Nether Horror.Power = 2
+Bot2.Battlefield.Nether Horror.Toughness = 2

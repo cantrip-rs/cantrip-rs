@@ -1,0 +1,98 @@
+# Sludge Monster slimes Bot2's Serra Angel, and Fate Transfer moves the counter to Bot2's Air Elemental: any non-Horror
+# creature with a slime counter is a 2/2 with no abilities, however the counter got there (the 2021-09-24 ruling), and the
+# Angel is itself again. A Jump after the Monster's rule gives the Elemental flying it keeps (CR 613.7). On turn 5 the attack
+# trigger is put on the stack with no target. Bot2 exiles the Monster: the Elemental, its counter still on it, is a 4/4
+# flier again.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sludge Monster
+Fate Transfer
+Jump
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Serra Angel
+Air Elemental
+Swords to Plowshares
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sludge Monster.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Air Elemental.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Sludge Monster > Bot2)
+Bot1.Target(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Power = 2
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fate Transfer.Cast
+Bot1.Target(Bot2.Battlefield.Serra Angel)
+Bot1.Target(Bot2.Battlefield.Air Elemental)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Power = 4
+? Bot2.Battlefield.Serra Angel.Keywords = Flying; Vigilance
+? Bot2.Battlefield.Air Elemental.Power = 2
+? Bot2.Battlefield.Air Elemental.Toughness = 2
+? Bot2.Battlefield.Air Elemental.Keywords = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jump.Cast(Bot2.Battlefield.Air Elemental)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Air Elemental.Keywords = Flying
+? Bot2.Battlefield.Air Elemental.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+? Bot2.Battlefield.Air Elemental.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Sludge Monster > Bot2)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Counters.Slime = (absent)
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Sludge Monster)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Air Elemental.Counters.Slime = 1
+Bot2.Battlefield.Air Elemental.Power = 4
+Bot2.Battlefield.Air Elemental.Toughness = 4
+Bot2.Battlefield.Air Elemental.Keywords = Flying
