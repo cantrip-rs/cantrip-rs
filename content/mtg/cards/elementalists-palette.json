@@ -1,0 +1,6 @@
+{
+  "name": "Elementalist's Palette",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast a spell with {X} in its mana cost, put two charge counters on this artifact.\n{T}: Add one mana of any color.\n{T}: Add {C} for each charge counter on this artifact. Spend this mana only on costs that contain {X}."
+}

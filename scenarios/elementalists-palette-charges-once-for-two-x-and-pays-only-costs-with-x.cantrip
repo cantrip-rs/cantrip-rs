@@ -1,0 +1,53 @@
+# Elementalist's Palette: a spell with {X}{X} in its cost triggers it once (its ruling); its second mana ability adds {C}
+# for each charge counter - none before, two after - that pays only costs containing {X}, on any part of them (CR 106.6).
+
+[Bot1 Deck]
+Black Lotus
+Elementalist's Palette
+Black Lotus
+Walking Ballista
+Mox Ruby
+Fireball
+Mind Stone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Elementalist's Palette.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Elementalist's Palette.Activate(Ability: for each)
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elementalist's Palette.Counters.Charge = 2
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Elementalist's Palette.Activate(Ability: for each)
+? Bot1.Mana = {C}{C} (XCosts)
+! Bot1.Hand.Mind Stone.Cast(Mana: short)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireball.Cast(X: 2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Elementalist's Palette.Activate(Ability: color; Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Elementalist's Palette.Counters.Charge = 4
