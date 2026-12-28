@@ -1,0 +1,73 @@
+# The ability targets an Elemental card only (Grizzly Bears is refused) and may cast it without paying its mana cost: no other
+# alternative cost, so no evoke (CR 601.2b, the ruling). Mulldrifter stays and draws two.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Horde of Notions
+Entomb
+Entomb
+Mulldrifter
+Swamp x4
+Grizzly Bears
+Swamp x25
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Mulldrifter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Horde of Notions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Horde of Notions.Keywords = Haste; Trample; Vigilance
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Grizzly Bears)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Horde of Notions.Activate(Bot1.Graveyard.Grizzly Bears)
+Bot1.Battlefield.Horde of Notions.Activate(Bot1.Graveyard.Mulldrifter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mulldrifter.Power = 2
+Bot1.Hand.Count = 4

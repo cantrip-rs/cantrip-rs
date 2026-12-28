@@ -1,0 +1,13 @@
+{
+  "name": "Horde of Notions",
+  "manaCost": "{W}{U}{B}{R}{G}",
+  "type": "Legendary Creature — Elemental",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Vigilance, trample, haste\n{W}{U}{B}{R}{G}: You may play target Elemental card from your graveyard without paying its mana cost.",
+  "keywords": [
+    "Vigilance",
+    "Trample",
+    "Haste"
+  ]
+}
