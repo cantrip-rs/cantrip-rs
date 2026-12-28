@@ -1,0 +1,8 @@
+{
+  "name": "Tolarian Serpent",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Serpent",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "At the beginning of your upkeep, mill seven cards."
+}
