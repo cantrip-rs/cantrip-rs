@@ -1,0 +1,65 @@
+# Storm of Memories after Mox Pearl (CR 702.40a): one copy. The copy exiles one of the two instant cards at random, here
+# Shock, and the spell cast with it resolves before the original Storm of Memories does (the ruling), which then
+# takes the card that is left. Shock deals 2 (15 to 13), then Lightning Bolt 3 (13 to 10). The random choice is a die of
+# two sides (CR 701.9c), and [Dice] sets it.
+
+[Dice]
+1; 1
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Lightning Bolt
+Shock
+Storm of Memories
+Mountain
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Storm of Memories.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Accept
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack = Storm of Memories
+? Bot2.Life = 13
+? Exile = Shock
+Bot1.Accept
+Bot1.Target(Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 10
+Exile = Lightning Bolt; Shock
+Bot1.Graveyard = Storm of Memories
