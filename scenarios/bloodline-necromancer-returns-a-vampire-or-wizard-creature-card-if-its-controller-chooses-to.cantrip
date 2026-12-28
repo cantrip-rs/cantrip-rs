@@ -1,0 +1,79 @@
+# Bloodline Necromancer's enters ability may return a Vampire or Wizard creature card: Grizzly Bears is no target, nor
+# is Firdoch Core, a noncreature card of every creature type; Barony Vampire returns. A second Necromancer targets Fugitive Wizard and its controller declines, so the Wizard stays (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Buried Alive
+Bloodline Necromancer
+Entomb
+Bloodline Necromancer
+Barony Vampire
+Fugitive Wizard
+Grizzly Bears
+Firdoch Core
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Barony Vampire; Fugitive Wizard; Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Firdoch Core)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bloodline Necromancer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot1.Graveyard.Firdoch Core)
+Bot1.Target(Bot1.Graveyard.Barony Vampire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bloodline Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Barony Vampire.Tapped = false
+Bot1.Graveyard.Count = 7
+Bot1.Battlefield.Fugitive Wizard = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)
