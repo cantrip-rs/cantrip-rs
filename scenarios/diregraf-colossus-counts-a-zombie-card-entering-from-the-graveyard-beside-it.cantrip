@@ -1,0 +1,40 @@
+# Diregraf Colossus (the ruling): entering from the graveyard at the same time as another Zombie card, it counts itself and that
+# card. Agadeem's Awakening with X = 3 returns Walking Corpse and the Colossus together: two counters. The card in Bot1's
+# graveyard beside them is no Zombie.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Black Lotus
+Glimpse the Unthinkable
+Agadeem's Awakening
+Swamp
+Mox Ruby
+Walking Corpse
+Diregraf Colossus
+Grizzly Bears x8
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp#1.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Agadeem's Awakening.Cast(X: 3)
+Bot1.Target(Walking Corpse; Diregraf Colossus)
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Power = 2
+Bot1.Battlefield.Diregraf Colossus.Counters.PlusOnePlusOne = 2

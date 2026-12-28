@@ -1,0 +1,67 @@
+# Diregraf Colossus: Glimpse the Unthinkable puts three Walking Corpses and another Colossus in Bot1's graveyard (with six
+# other cards), and Bot2 discards a Walking Corpse of its own, which is not counted. The Colossus cast from hand enters with
+# four counters. The one reanimated counts itself in that graveyard: three Corpses and itself (the ruling). Then a Walking
+# Corpse cast makes a tapped 2/2 black Zombie for each of the two Colossi; Memnite makes none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Black Lotus
+Glimpse the Unthinkable
+Diregraf Colossus
+Reanimate
+Swamp
+Walking Corpse
+Walking Corpse
+Walking Corpse
+Diregraf Colossus
+Grizzly Bears x6
+Walking Corpse
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Island x7
+Walking Corpse
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Diregraf Colossus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Diregraf Colossus.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Diregraf Colossus)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Diregraf Colossus#2.Counters.PlusOnePlusOne = 4
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token#1.Tapped = true
+? Bot1.Battlefield.Zombie Token#2.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Zombie Token#1.Toughness = 2
+Bot1.Battlefield.Zombie Token#1.Colors = Black
+Bot1.Battlefield.Diregraf Colossus#1.Power = 6
+Bot2.Graveyard = Island; Walking Corpse
