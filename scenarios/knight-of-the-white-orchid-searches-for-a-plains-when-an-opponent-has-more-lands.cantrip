@@ -1,0 +1,51 @@
+# Knight of the White Orchid: an opponent controls more lands (2 to 1) when the Knight enters, so the "may" is asked. Bot1 says
+# yes. "A Plains card" is one card with the subtype Plains, basic or not (CR 205.3i): a Forest and two Plains cards are
+# refused, and Savannah enters untapped; the library is shuffled. Bot1 keeps one land on purpose; Bot2 has two Islands.
+
+[Bot1 Deck]
+Knight of the White Orchid
+Plains
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Plains
+Forest
+Forest
+Savannah
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of the White Orchid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Forest)
+! Bot1.Search(Plains; Savannah)
+Bot1.Search(Savannah)
+
+[Expect]
+Bot1.Battlefield = Knight of the White Orchid; Mox Pearl; Plains; Savannah
+Bot1.Battlefield.Savannah.Tapped = false
+Bot1.Battlefield.Knight of the White Orchid.Keywords = FirstStrike
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)

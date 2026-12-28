@@ -1,0 +1,34 @@
+# Knight of the White Orchid with three players: "an opponent" is any one of them (CR 102.3). Bot2 controls no land, as Bot1;
+# Bot3 controls one, so the ability triggers and Bot1 finds a Plains.
+
+[Bot1 Deck]
+Knight of the White Orchid
+Mox Pearl
+Mox Pearl
+Swamp x6
+Plains x3
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Knight of the White Orchid.Cast
+Bot1.Accept
+Bot1.Search(Plains)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Knight of the White Orchid; Plains
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Library.Count = 2
+Bot1.Shuffles = 1
