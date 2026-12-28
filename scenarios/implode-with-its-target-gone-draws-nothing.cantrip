@@ -1,0 +1,48 @@
+# Implode ({4}{R}, "Destroy target land. Draw a card."): Bot2 sacrifices the targeted Forest to Zuran Orb in response. The only target
+# is illegal, so the spell does not resolve and Bot1 draws nothing (CR 608.2b): two Islands in hand on turn 3, before and after.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Implode
+Island x20
+
+[Bot2 Deck]
+Forest
+Zuran Orb
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Zuran Orb.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Implode.Cast(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Zuran Orb.Activate
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Implode
+Bot2.Graveyard = Forest
+Bot2.Life = 22
