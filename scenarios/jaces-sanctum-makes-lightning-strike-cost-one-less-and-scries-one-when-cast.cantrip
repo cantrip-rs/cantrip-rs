@@ -1,0 +1,57 @@
+# Jace's Sanctum ({3}{U}): "Instant and sorcery spells you cast cost {1} less to cast. Whenever you cast an instant or sorcery
+# spell, scry 1." Bot1 casts the five Moxen on turn 1, then on turn 3 pays {3}{U} for the Sanctum with four of them. Lightning Strike
+# ({1}{R}) then costs {R} alone, so Mox Ruby pays it; casting it scries one (the trigger resolves first, so the Swamp is arranged
+# before the Strike does its three damage to Bot2).
+
+[Bot1 Deck]
+Jace's Sanctum
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Lightning Strike
+Swamp x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Jace's Sanctum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Strike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Library.Count = 8
+Bot1.Library.Top = Swamp

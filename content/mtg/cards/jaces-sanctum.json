@@ -1,0 +1,6 @@
+{
+  "name": "Jace's Sanctum",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "Instant and sorcery spells you cast cost {1} less to cast.\nWhenever you cast an instant or sorcery spell, scry 1."
+}
