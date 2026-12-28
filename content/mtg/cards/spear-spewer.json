@@ -1,0 +1,11 @@
+{
+  "name": "Spear Spewer",
+  "manaCost": "{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Defender\n{T}: This creature deals 1 damage to each player.",
+  "keywords": [
+    "Defender"
+  ]
+}

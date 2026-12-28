@@ -1,0 +1,32 @@
+# Spear Spewer ({R}, 0/2 Defender): {T}: 1 damage to each player. Turn 1: Mountain pays for the Spewer.
+# Turn 3: the Spewer's ability taps it (it is not sacrificed), and both players lose 1. A mutant that sacrifices instead leaves no Spewer.
+
+[Bot1 Deck]
+Spear Spewer
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Spear Spewer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Spear Spewer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spear Spewer.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Battlefield = Spear Spewer; Mountain

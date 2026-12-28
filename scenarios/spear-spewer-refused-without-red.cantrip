@@ -1,0 +1,19 @@
+# Spear Spewer ({R}) is refused with only an Island (blue) played on turn 1. Both players stay at 20.
+
+[Bot1 Deck]
+Spear Spewer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Spear Spewer.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
