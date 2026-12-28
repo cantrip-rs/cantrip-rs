@@ -1,0 +1,62 @@
+# "Sacrifice five Treasures: Gain control of target creature for as long as you control Kellogg. Activate only as a sorcery." Two
+# Stimulus Packages and one attack (haste) make five. During combat the ability is refused. After combat Bot1 takes Memnite; when
+# Unsummon returns Kellogg to hand, Memnite goes back to Bot2.
+
+[Bot1 Deck]
+Gleemox x4
+Stimulus Package x2
+Kellogg, Dangerous Mind
+Island x2
+Unsummon
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Stimulus Package.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Stimulus Package.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Kellogg, Dangerous Mind.Cast
+[T5 Bot1.Attackers]
+Bot1.Attack(Kellogg, Dangerous Mind > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token#5.Token = true
+! Bot1.Battlefield.Kellogg, Dangerous Mind.Activate(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Kellogg, Dangerous Mind.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token = (absent)
+? Bot1.Battlefield.Memnite.Power = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Kellogg, Dangerous Mind)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite = (absent)
