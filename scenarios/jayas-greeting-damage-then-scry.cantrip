@@ -1,0 +1,43 @@
+# Jaya's Greeting {1}{R} deals 3 damage to Bot2's Agate-Blade Assassin (a 1/3), which dies (CR 704.5g), then Scry 1 (CR 701.22a):
+# the top card of Bot1's library is Savannah Lions, and Bot1 puts it on the bottom, so Island is on top afterwards.
+# The damage comes first (CR 608.2c): it is the damage that kills, not the scry.
+
+[Bot1 Deck]
+Jaya's Greeting
+Mox Ruby
+Mox Pearl
+Mountain x4
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Agate-Blade Assassin
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Agate-Blade Assassin.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jaya's Greeting.Cast(Bot2.Battlefield.Agate-Blade Assassin)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Savannah Lions)
+
+[Expect]
+Bot2.Graveyard = Agate-Blade Assassin
+Bot1.Library.Top = Island
+? Stack.Count = 0

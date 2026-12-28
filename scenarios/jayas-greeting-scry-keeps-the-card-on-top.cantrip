@@ -1,0 +1,41 @@
+# Same board as the damage-then-scry scenario, but Bot1 keeps Savannah Lions on top after the Scry 1 (CR 701.22a): the scry is
+# Bot1's choice, and keeping the card leaves it as the library's top card while the Agate-Blade Assassin still dies to the 3 damage.
+
+[Bot1 Deck]
+Jaya's Greeting
+Mox Ruby
+Mox Pearl
+Mountain x4
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Agate-Blade Assassin
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Agate-Blade Assassin.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jaya's Greeting.Cast(Bot2.Battlefield.Agate-Blade Assassin)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions | )
+
+[Expect]
+Bot2.Graveyard = Agate-Blade Assassin
+Bot1.Library.Top = Savannah Lions
