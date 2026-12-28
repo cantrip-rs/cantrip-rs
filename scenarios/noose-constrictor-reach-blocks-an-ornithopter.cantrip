@@ -1,0 +1,38 @@
+# Noose Constrictor: printed Reach (CR 702.17b) lets it block a creature with flying. On turn 4 Bot2's 0/2 flying Ornithopter attacks Bot1 and Bot1's 2/2
+# Constrictor blocks it. The block is legal only because of reach; no damage is dealt to Bot1, and the Constrictor stays a 2/2.
+
+[Bot1 Deck]
+Noose Constrictor
+Mox Emerald
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Noose Constrictor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Noose Constrictor > Ornithopter)
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot1.Battlefield.Noose Constrictor.Power = 2
+? Bot1.Battlefield.Noose Constrictor.Toughness = 2

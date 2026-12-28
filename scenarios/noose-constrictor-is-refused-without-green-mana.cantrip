@@ -1,0 +1,24 @@
+# Noose Constrictor costs {1}{G}. Mox Ruby and Mox Jet make two mana, enough in number, but none is green: the cast can't
+# be paid.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Noose Constrictor
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Noose Constrictor.Cast(Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
+Bot1.Graveyard.Count = 0
