@@ -1,0 +1,35 @@
+# It enters tapped; {3}{W}, {T}, sacrifice it: two 1/1 white Soldier tokens.
+
+[Bot1 Deck]
+Memorial to Glory
+Black Lotus
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memorial to Glory.Play
+? Bot1.Battlefield.Memorial to Glory.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Memorial to Glory.Activate(Ability: {T}: Add {W}.)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Memorial to Glory.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soldier Token#1.Colors = White
+Bot1.Battlefield.Soldier Token#2.Power = 1
+Bot1.Battlefield.Memorial to Glory = (absent)
+Bot1.Graveyard.Memorial to Glory.Colors.Count = 0

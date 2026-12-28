@@ -1,0 +1,5 @@
+{
+  "name": "Memorial to Glory",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {W}.\n{3}{W}, {T}, Sacrifice this land: Create two 1/1 white Soldier creature tokens."
+}
