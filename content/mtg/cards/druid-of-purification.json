@@ -1,0 +1,8 @@
+{
+  "name": "Druid of Purification",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Druid",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When this creature enters, starting with you, each player may choose an artifact or enchantment you don't control. Destroy each permanent chosen this way."
+}
