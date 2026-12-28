@@ -1,0 +1,32 @@
+# Leap: "Target creature gains flying until end of turn. Draw a card." Bot1 gives Bot2's Memnite flying on turn 3; Bot1 has drawn the spell's card (library 18); on turn 4 the flying is gone.
+
+[Bot1 Deck]
+Leap
+Island x6
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Leap.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Leap
+Bot1.Library.Count = 18
