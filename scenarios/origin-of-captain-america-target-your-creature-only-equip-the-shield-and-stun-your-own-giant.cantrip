@@ -1,0 +1,65 @@
+# Chapter I (T1): Bot2's Hill Giant is refused, and the counter goes on Elvish Mystic, not on Bot1's Hill Giant. First strike and vigilance
+# are gone on T3. The Sturdy Shield of chapter II (T3) is colorless, equips for {2} and gives +1/+2. Chapter III (T5) may
+# target a creature of Bot1 itself: its Hill Giant is tapped and has a stun counter, and Bot2's is not tapped.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elvish Mystic
+Hill Giant
+Origin of Captain America
+Island
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Elvish Mystic.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Hand.Origin of Captain America.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Keywords = FirstStrike; Vigilance
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Keywords = (absent)
+? Bot1.Battlefield.Sturdy Shield.Colors = (absent)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sturdy Shield.Activate(Bot1.Battlefield.Hill Giant)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 4
+? Bot1.Battlefield.Hill Giant.Toughness = 5
+[T5 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Tapped = false
+? Bot1.Battlefield.Hill Giant.Tapped = true
+? Bot1.Battlefield.Hill Giant.Counters.Stun = 1
+? Bot1.Battlefield.Elvish Mystic.Tapped = false
+? Bot1.Battlefield.Origin of Captain America = (absent)

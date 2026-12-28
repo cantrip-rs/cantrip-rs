@@ -1,0 +1,95 @@
+# Origin of Captain America with creatures on the battlefield when chapter III resolves. Same board as the stun scenario (Bot1's
+# Elves 2/2 after chapter I, Bot2's Elves from T2), but on T9 Bot1 chooses no target for "up to one target creature": chapter III
+# does nothing, so Bot2's Elves stays untapped with no stun counter, and the Saga is still sacrificed after III.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Origin of Captain America
+Plains
+Plains
+Forest
+Forest
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Origin of Captain America.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Captain America.Counters.Lore = 1
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = FirstStrike; Vigilance
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Captain America.Counters.Lore = 2
+? Bot1.Battlefield.Sturdy Shield.Subtypes = Equipment
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 2
+[T9 Bot1.Main1]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Tapped = false
+? Bot2.Battlefield.Llanowar Elves.Counters.Stun = (absent)
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Origin of Captain America = (absent)
+
+[Expect]
+Bot1.Battlefield.Origin of Captain America = (absent)
+Bot1.Graveyard = Origin of Captain America
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Sturdy Shield.Subtypes = Equipment
+Bot1.Battlefield.Count = 5
+Stack.Count = 0
