@@ -1,0 +1,11 @@
+{
+  "name": "Ashiok's Forerunner",
+  "manaCost": "{3}{U}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nWhen this creature enters, you may search your library and/or graveyard for a card named Ashiok, Sculptor of Fears, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "keywords": [
+    "Flash"
+  ]
+}
