@@ -1,0 +1,37 @@
+# Magma Jet {1}{R} deals 2 damage to Bot2's Ornithopter (a 0/2), which dies (CR 704.5g), then Scry 2 (CR 701.22a): the top two
+# cards of Bot1's library are Savannah Lions and Island; Bot1 keeps Savannah Lions on top and puts Island on the bottom.
+# The damage kills a 2-toughness creature, so a spell that dealt only 1 would leave it alive.
+
+[Bot1 Deck]
+Magma Jet
+Mox Ruby
+Mox Pearl
+Mountain x4
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Magma Jet.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions | Island)
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Library.Top = Savannah Lions
+? Stack.Count = 0
