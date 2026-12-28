@@ -1,0 +1,6 @@
+{
+  "name": "Purify",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all artifacts and enchantments."
+}
