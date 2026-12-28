@@ -1,0 +1,6 @@
+{
+  "name": "Mass Calcify",
+  "manaCost": "{5}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all nonwhite creatures."
+}
