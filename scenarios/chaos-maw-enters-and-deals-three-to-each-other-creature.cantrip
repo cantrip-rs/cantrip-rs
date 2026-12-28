@@ -1,0 +1,37 @@
+# Chaos Maw enters and deals 3 to each other creature, Bot1's and Bot2's Shield Sphere alike, and none to itself or to a
+# player.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Shield Sphere
+Chaos Maw
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Shield Sphere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Chaos Maw.Cast
+
+[Expect]
+Bot1.Battlefield.Shield Sphere.Damage = 3
+Bot2.Battlefield.Shield Sphere.Damage = 3
+Bot1.Battlefield.Chaos Maw.Damage = 0
+Bot1.Life = 20
+Bot2.Life = 20
