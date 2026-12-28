@@ -1,0 +1,56 @@
+# Goblin Lookout after Artificial Evolution, Goblin to Bear (CR 612.2), its own type line included: it may pay with itself (CR
+# 701.21a), a Bear now, and not with a Goblin Piker; Grizzly Bears gets the +2/+0 and the Piker does not.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Goblin Lookout
+Artificial Evolution
+Goblin Piker
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Goblin Lookout)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Piker.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Lookout.Activate
+! Bot1.Choose(Goblin Piker)
+Bot1.Choose(Goblin Lookout)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Goblin Lookout; Artificial Evolution
+Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Goblin Piker.Power = 2

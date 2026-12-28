@@ -1,0 +1,62 @@
+# Goblin Lookout: "{T}, Sacrifice a Goblin: Goblin creatures get +2/+0 until end of turn" (CR 611.2c). The sacrificed Goblin
+# Piker pays; the Lookout and the opponent's Raging Goblin get it, the Grizzly Bears does not, a Goblin cast later that
+# turn does not, and it ends with the turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mountain
+Mox Emerald
+Goblin Lookout
+Goblin Piker
+Raging Goblin
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Grizzly Bears
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Lookout.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goblin Lookout.Activate(Sacrifice: Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Goblin Lookout.Power = 3
+? Bot1.Battlefield.Goblin Lookout.Toughness = 2
+? Bot2.Battlefield.Raging Goblin.Power = 3
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Raging Goblin.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Goblin Piker
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Goblin Lookout.Power = 1
