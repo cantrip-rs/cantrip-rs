@@ -1,0 +1,35 @@
+# Jeska, Warrior Adept has haste (CR 702.10c): she pays {T} on the turn she is cast and deals 1 to Bot2. Tapped, she can't
+# pay it again that turn; on Bot1's next turn she deals 1 to a creature.
+
+[Bot1 Deck]
+Gleemox x4
+Jeska, Warrior Adept
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jeska, Warrior Adept.Cast
+Bot1.Battlefield.Jeska, Warrior Adept.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+! Bot1.Battlefield.Jeska, Warrior Adept.Activate(Bot2; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jeska, Warrior Adept.Activate(Bot2.Battlefield.Shield Sphere)
+
+[Expect]
+Bot2.Battlefield.Shield Sphere.Damage = 1
+Bot2.Life = 19
