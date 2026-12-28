@@ -1,0 +1,41 @@
+# "{1}{B}{G}: Target creature gets +1/+1 and gains intimidate until end of turn": Korozda targets itself (2/2 becomes 3/3 with
+# intimidate) for the rest of the turn; the three mana are a Swamp, a Forest and the second Swamp (CR 611.2a).
+
+[Bot1 Deck]
+Swamp
+Forest
+Swamp
+Forest
+Korozda Guildmage
+Plains x12
+
+[Bot2 Deck]
+Plains x15
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Korozda Guildmage.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Korozda Guildmage.Activate(Ability: Target creature gets; Bot1.Battlefield.Korozda Guildmage)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Korozda Guildmage.Power = 3
+? Bot1.Battlefield.Korozda Guildmage.Toughness = 3
+? Bot1.Battlefield.Korozda Guildmage.Keywords = Intimidate
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Korozda Guildmage.Power = 3
+Bot1.Battlefield.Korozda Guildmage.Toughness = 3
+Bot1.Battlefield.Korozda Guildmage.Keywords = Intimidate
