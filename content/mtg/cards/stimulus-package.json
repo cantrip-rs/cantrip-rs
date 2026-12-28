@@ -1,0 +1,6 @@
+{
+  "name": "Stimulus Package",
+  "manaCost": "{2}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")\nSacrifice a Treasure: Create a 1/1 green and white Citizen creature token."
+}
