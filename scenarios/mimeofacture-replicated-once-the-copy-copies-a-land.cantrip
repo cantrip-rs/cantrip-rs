@@ -1,0 +1,58 @@
+# Mimeofacture replicated once (CR 702.56a) for eight mana, two of it blue. The copy resolves first with its new target,
+# Bot2's Mountain: any permanent an opponent controls will do, and Bot1 gets a Mountain from Bot2's library. The
+# original then gets a Memnite. Bot2's library is searched and shuffled twice.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mimeofacture
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Island x10
+Memnite
+Mountain
+Island x6
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mimeofacture.Cast(Bot2.Battlefield.Memnite; Kicked: 1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Target(Bot2.Battlefield.Mountain)
+? Bot1.Mana =
+Bot1.Search(Mountain)
+Bot1.Search(Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Island; Island; Island; Mox Sapphire; Mox Jet; Mox Ruby; Mox Pearl; Mox Emerald; Mountain; Memnite
+Bot2.Battlefield = Mountain; Memnite
+Bot2.Shuffles = 2
+Bot1.Searches = 2
+Bot1.Graveyard = Mimeofacture

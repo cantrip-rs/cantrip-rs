@@ -1,0 +1,62 @@
+# Mimeofacture {3}{U} on Bot2's Memnite: Bot1 searches Bot2's library (CR 701.23a) for a card with that name (CR
+# 201.2a), here not an Island, and puts one of the two Memnites there onto the battlefield under Bot1's control; Bot2 shuffles.
+# Bot1's own Mox is refused as a target. With eight mana but one {U} source, Mox Sapphire, the replicate {3}{U} can't be
+# paid (CR 702.56a).
+
+[Bot1 Deck]
+Swamp
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mimeofacture
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x11
+Memnite
+Memnite
+Island x6
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Mimeofacture.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mimeofacture.Cast(Bot2.Battlefield.Memnite; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mimeofacture.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Search(Island)
+! Bot1.Search(Memnite; Memnite)
+Bot1.Search(Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Swamp; Swamp; Swamp; Mox Sapphire; Mox Jet; Mox Ruby; Mox Pearl; Mox Emerald; Memnite
+Bot2.Battlefield = Memnite
+Bot2.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Searches = 1
+Bot2.Searches = 0
+Bot1.Graveyard = Mimeofacture
