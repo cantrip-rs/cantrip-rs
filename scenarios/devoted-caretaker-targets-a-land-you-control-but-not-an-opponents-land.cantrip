@@ -1,0 +1,51 @@
+# Devoted Caretaker's ability targets any permanent you control, not just creatures: on turn 5 Bot1 gives its own Island protection from
+# instant and sorcery spells, and Bot1 cannot target Bot2's Mountain with it. Bot1 stays at 20 life and Caretaker is tapped.
+
+[Bot1 Deck]
+Plains
+Devoted Caretaker
+Island
+Plains
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Devoted Caretaker.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Devoted Caretaker.Activate(Mountain)
+Bot1.Battlefield.Devoted Caretaker.Activate(Island)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Devoted Caretaker.Tapped = true

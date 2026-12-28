@@ -1,0 +1,57 @@
+# Devoted Caretaker's protection from instant spells on Savannah Lions is granted on turn 5 and ends at the end of that turn: on turn 6
+# Bot2's Lightning Bolt is legal and kills Lions. Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Plains
+Devoted Caretaker
+Savannah Lions
+Plains
+Plains
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Devoted Caretaker.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Devoted Caretaker.Activate(Savannah Lions)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Savannah Lions
+Bot2.Graveyard = Lightning Bolt
