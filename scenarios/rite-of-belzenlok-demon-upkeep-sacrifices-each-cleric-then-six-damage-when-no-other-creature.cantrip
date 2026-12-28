@@ -1,0 +1,157 @@
+# Two players. The same start as the chapters scenario: Rite of Belzenlok is cast on T7 and its chapters make four 0/1 Cleric tokens
+# (T7, T9) and a 6/6 flying, trampling Demon (T11). Bot1's upkeep trigger on the Demon (CR 603.1) makes it sacrifice another creature
+# each turn: a Cleric on T13, T15, T17 and T19. On T21 Bot1 has no other creature, so the Demon deals 6 damage to Bot1 (20 to 14).
+# Bot1 plays one land every turn, so its hand never exceeds seven. Bot2 plays a Forest every turn.
+# Bot1 opening hand: Swamp, Swamp, Rite of Belzenlok, Forest, Plains, Island, Forest.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Rite of Belzenlok
+Forest
+Plains
+Island
+Forest
+Forest
+Swamp
+Swamp
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Rite of Belzenlok.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rite of Belzenlok.Counters.Lore = 1
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rite of Belzenlok.Counters.Lore = 2
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Rite of Belzenlok = (absent)
+? Bot1.Battlefield.Demon Token.Power = 6
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Choose(Cleric Token)
+[T13 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Battlefield.Demon Token.Power = 6
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Choose(Cleric Token)
+[T15 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Battlefield.Demon Token.Power = 6
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T16 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T17 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Choose(Cleric Token)
+[T17 Bot1.Main1]
+? Bot1.Life = 20
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T18 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T19 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Choose(Cleric Token)
+[T19 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Battlefield.Cleric Token = (absent)
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T20 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T21 Bot1.Upkeep]
+Bot1.Pass
+[T21 Bot1.Main1]
+? Bot1.Life = 14
+? Bot1.Battlefield.Demon Token.Power = 6
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
