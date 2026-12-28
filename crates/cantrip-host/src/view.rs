@@ -3007,6 +3007,34 @@ mod tests {
         }
     }
 
+    /// A printed prevention ability lost alone (`EffectKind::LosePrevention`, CR 613.1f) is named lost, and nothing else of the
+    /// permanent's: Glittering Lion once its ability has resolved. With all its abilities lost too it is still named once.
+    #[test]
+    fn a_lost_printed_prevention_ability_is_named_lost() {
+        let cards = cantrip_engine::cards();
+        let owner = PlayerId(0);
+        let names = vec!["A".to_string(), "B".to_string()];
+        let faces = HashSet::new();
+        let line = "Prevent all damage that would be dealt to this creature.";
+        let mut game = Game::new(cards, &Setup { decks: vec![vec![], vec![]], ..Default::default() });
+        let card = cards.find("Glittering Lion").unwrap();
+        let id = game.state.push_obj(Obj::new(card, owner, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, id);
+        let lost = |game: &Game| {
+            let projector = Projector { game, viewer: owner, names: &names, conceded: &[false, false], faces: &faces };
+            let mut handles = HandleSpace::new();
+            let handle = handles.handle(id);
+            projector.describe(id, handle, None, &mut handles).lost_abilities
+        };
+        assert!(lost(&game).is_empty());
+        for kind in [EffectKind::LosePrevention { card, index: 0 }, EffectKind::LoseAllAbilities] {
+            let timestamp = game.state.timestamp();
+            game.state.effect_push(ContinuousEffect { source: id, controller: owner, timestamp, affected: id, kind, duration: Duration::EndOfTurn, words: Words::NONE });
+            assert_eq!(lost(&game).iter().filter(|l| *l == line).count(), 1, "{kind:?}");
+            assert_eq!(lost(&game).len(), if kind == EffectKind::LoseAllAbilities { 2 } else { 1 }, "{kind:?}");
+        }
+    }
+
     /// A bestowed permanent that becomes a copy of something without bestow still has "enchant creature" (CR 702.103b), which the
     /// copied card's text doesn't say: it is named granted. On its own text, or a copied card's with bestow, nothing is.
     #[test]
