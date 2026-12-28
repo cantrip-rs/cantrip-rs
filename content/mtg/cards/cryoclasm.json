@@ -1,0 +1,6 @@
+{
+  "name": "Cryoclasm",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target Plains or Island. Cryoclasm deals 3 damage to that land's controller."
+}
