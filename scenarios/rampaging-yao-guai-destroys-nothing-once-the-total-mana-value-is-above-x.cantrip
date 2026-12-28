@@ -1,0 +1,66 @@
+# Rampaging Yao Guai with X = 4 targets Mirage Mirror (3) and Sol Ring (1). In response the Mirror becomes a copy of Lockjaw
+# Snapper (4): the total is 5, so both targets are illegal and nothing is destroyed (CR 608.2b; the 2020-04-17 ruling of
+# Nethroi, Apex of Death: "the entire selection of targets is illegal").
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lockjaw Snapper
+Black Lotus
+Black Lotus
+Mox Emerald
+Rampaging Yao Guai
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mirage Mirror
+Sol Ring
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Lockjaw Snapper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mirage Mirror.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampaging Yao Guai.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mirage Mirror; Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Lockjaw Snapper)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Lockjaw Snapper.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Mox Ruby; Mirage Mirror; Sol Ring
+Bot2.Graveyard = Black Lotus

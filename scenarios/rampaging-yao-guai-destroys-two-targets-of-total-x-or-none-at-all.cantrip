@@ -1,0 +1,61 @@
+# Rampaging Yao Guai with X = 3: Mind Stone (2), Hardened Scales (1) and Sol Ring (1) are refused as 4, the first two are
+# exactly 3 and are both destroyed. A second one with X = 0 takes no target ("any number") though Bot2's Moxes could be chosen.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rampaging Yao Guai
+Rampaging Yao Guai
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Sol Ring
+Mind Stone
+Hardened Scales
+Forest x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hardened Scales.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rampaging Yao Guai.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Mind Stone; Bot2.Battlefield.Hardened Scales; Bot2.Battlefield.Sol Ring)
+Bot1.Target(Bot2.Battlefield.Mind Stone; Bot2.Battlefield.Hardened Scales)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Hardened Scales; Mind Stone
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rampaging Yao Guai.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield = Mox Emerald; Mox Ruby; Sol Ring
+Bot1.Battlefield = Rampaging Yao Guai; Rampaging Yao Guai
