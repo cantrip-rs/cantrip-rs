@@ -1,0 +1,56 @@
+# "Dragon" is a creature type word of Dragonstorm, so Artificial Evolution may change it (CR 612.2): with Goblin in its
+# place, the search finds Raging Goblin, and Thundermane Dragon is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Sol Ring
+Black Lotus
+Dragonstorm
+Mountain
+Artificial Evolution
+Mountain
+Thundermane Dragon
+Raging Goblin
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Dragonstorm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Hand.Artificial Evolution.Cast(Stack.Dragonstorm)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Thundermane Dragon)
+Bot1.Search(Raging Goblin)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Mox Sapphire; Mox Ruby; Mox Pearl; Mox Emerald; Sol Ring; Mountain; Raging Goblin
+Bot1.Shuffles = 1

@@ -1,0 +1,77 @@
+# Dragonstorm with storm (CR 702.40a): on turn 3 Bot1 casts Black Lotus first, then Dragonstorm. One spell was cast before it this turn,
+# so storm makes one copy. The copy and the original each search their library for a Dragon, so a Thundermane Dragon and a Balefire
+# Dragon reach the battlefield. The library goes from 23 cards to 20 (one draw, two searches).
+
+[Bot1 Deck]
+Dragonstorm
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Mountain
+Thundermane Dragon
+Balefire Dragon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Dragonstorm.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Thundermane Dragon; Balefire Dragon)
+Bot1.Search(Thundermane Dragon)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Balefire Dragon)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Shuffles = 2
+Stack.Count = 0
+Bot1.Battlefield.Count = 8
+Bot1.Library.Count = 20
+Bot1.Battlefield.Thundermane Dragon.Tapped = false
+Bot1.Battlefield.Balefire Dragon.Tapped = false
