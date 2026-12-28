@@ -1,0 +1,8 @@
+{
+  "name": "Ethereal Champion",
+  "manaCost": "{2}{W}{W}{W}",
+  "type": "Creature — Avatar",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Pay 1 life: Prevent the next 1 damage that would be dealt to this creature this turn."
+}
