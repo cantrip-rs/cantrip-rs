@@ -1,0 +1,48 @@
+# Bringer of the Red Dawn's upkeep trigger targets a creature: Bot2's Island is refused (CR 115.1). Hill Giant attacked on turn
+# 4 and is still tapped; on turn 5 Bot1 accepts, and it is untapped, Bot1's and has haste. On turn 6 it is Bot2's again without
+# haste (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Bringer of the Red Dawn
+Island x23
+
+[Bot2 Deck]
+Omniscience
+Hill Giant
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Bringer of the Red Dawn.Cast(Ability: Without paying)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T5 Bot1.Upkeep]
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+? Bot2.Battlefield.Hill Giant.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Hill Giant.Tapped = false
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Omniscience; Bringer of the Red Dawn
