@@ -1,0 +1,17 @@
+{
+  "name": "Akoum Warrior",
+  "manaCost": "{5}{R}",
+  "type": "Creature — Minotaur Warrior",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Trample",
+  "keywords": [
+    "Trample"
+  ],
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Akoum Teeth",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {R}."
+  }
+}

@@ -1,0 +1,23 @@
+# Akoum Warrior played as its back face, the land Akoum Teeth (CR 712.9), enters tapped, so its {T} ability is refused on turn
+# 1; on turn 3 it has untapped and adds {R}. It is a land and no creature there: only the face that was played counts (CR
+# 712.9).
+
+[Bot1 Deck]
+Akoum Warrior
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Akoum Warrior.Play(Ability: back face)
+? Bot1.Battlefield.Akoum Teeth.Tapped = true
+! Bot1.Battlefield.Akoum Teeth.Activate(Ability: {T})
+[T3 Bot1.Main1]
+Bot1.Battlefield.Akoum Teeth.Activate(Ability: {T})
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Akoum Teeth
+Bot1.Battlefield.Akoum Teeth.Types = Land
