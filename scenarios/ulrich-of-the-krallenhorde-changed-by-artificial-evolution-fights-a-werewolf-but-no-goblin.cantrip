@@ -1,0 +1,64 @@
+# "Non-Werewolf" is a word of Ulrich's text on both faces of the card, and Artificial Evolution changes it to Goblin (CR 612.2): the
+# Goblin may not be chosen any more and the Werewolf may.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Ulrich of the Krallenhorde
+Artificial Evolution
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Raging Goblin
+Kessig Forgemaster
+Memnite
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ulrich of the Krallenhorde.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Ulrich of the Krallenhorde)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Werewolf)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Kessig Forgemaster.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Upkeep]
+! Bot1.Target(Bot2.Battlefield.Raging Goblin)
+Bot1.Target(Bot2.Battlefield.Kessig Forgemaster)
+Bot1.Accept
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Ulrich, Uncontested Alpha.Subtypes = Goblin
+
+[Expect]
+Bot1.Battlefield.Ulrich, Uncontested Alpha.Damage = 2
+Bot2.Graveyard = Kessig Forgemaster
