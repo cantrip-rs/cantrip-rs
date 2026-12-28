@@ -1,0 +1,30 @@
+# Shredded Sails cycling {2}: on turn 3 Bot1 taps its two Mountains and cycles the card. Cycling is the only ability, so the card
+# goes to the graveyard and the two Mountains stay in play.
+
+[Bot1 Deck]
+Mountain x2
+Shredded Sails
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Shredded Sails.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Shredded Sails
+Bot1.Battlefield.Count = 2
