@@ -1,0 +1,127 @@
+# Toxrill, the Corrosive: at each end step a slime counter goes on each creature its controller doesn't control, and they get
+# -1/-1 for each. A Llanowar Elves dies of it and a Slug is made; a Bolt on a slimed Ghoul makes another (any death). The
+# controller's own Memnite gets none. {U}{B} and a Slug draw a card. A stolen creature stops shrinking, keeping its counter,
+# and dying under Toxrill's controller makes no Slug.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Toxrill, the Corrosive
+Memnite
+Lightning Bolt
+Act of Treason
+Fatal Push
+Island x12
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Llanowar Elves
+Diregraf Ghoul
+Mox Jet
+Aegis Turtle
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Toxrill, the Corrosive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Llanowar Elves = (absent)
+? Bot2.Battlefield.Diregraf Ghoul.Power = 1
+? Bot2.Battlefield.Diregraf Ghoul.Counters.Slime = 1
+? Bot1.Battlefield.Slug Token.Power = 1
+? Bot1.Battlefield.Slug Token.Colors = Black
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Slug Token; Slug Token; Toxrill, the Corrosive
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Toxrill, the Corrosive.Activate
+Bot1.Choose(Slug Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Slug Token; Toxrill, the Corrosive
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Aegis Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Aegis Turtle.Toughness = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aegis Turtle.Toughness = 5
+? Bot1.Battlefield.Aegis Turtle.Counters.Slime = 1
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fatal Push.Cast(Bot1.Battlefield.Aegis Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Aegis Turtle; Diregraf Ghoul; Llanowar Elves
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire; Slug Token; Toxrill, the Corrosive
