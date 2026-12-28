@@ -1,0 +1,45 @@
+# Earthbending Student: "When this creature enters, earthbend 2" (CR 701.66) and "Land creatures you control have vigilance":
+# the earthbent Forest has it, the Student (no land) has none. Bot2's Lightning Bolt kills the Forest, which returns tapped, a
+# land only, without vigilance.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Earthbending Student
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Forest x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Earthbending Student.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 2
+? Bot1.Battlefield.Forest.Keywords = Haste; Vigilance
+? Bot1.Battlefield.Earthbending Student.Keywords = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Forest; Earthbending Student
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Forest.Keywords = (absent)
+Bot1.Battlefield.Earthbending Student.Toughness = 3

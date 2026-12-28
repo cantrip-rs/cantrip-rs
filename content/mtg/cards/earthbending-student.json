@@ -1,0 +1,8 @@
+{
+  "name": "Earthbending Student",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Warrior Ally",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)\nLand creatures you control have vigilance. (Attacking doesn't cause them to tap.)"
+}
