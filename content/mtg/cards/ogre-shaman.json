@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Shaman",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Ogre Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}, Discard a card at random: This creature deals 2 damage to any target."
+}
