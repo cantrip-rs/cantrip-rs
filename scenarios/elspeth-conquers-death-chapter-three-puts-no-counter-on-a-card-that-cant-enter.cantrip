@@ -1,0 +1,43 @@
+# Bot2 controls Grafdigger's Cage, so Grizzly Bears, discarded to Faithless Looting on T1, can't enter the battlefield from the graveyard.
+# Chapter III (T7) targets the card all the same, it stays in the graveyard, and no counter is chosen.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Faithless Looting
+Grizzly Bears
+Elspeth Conquers Death
+Island
+Island x20
+
+[Bot2 Deck]
+Grafdigger's Cage
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grafdigger's Cage)
+Bot1.Hand.Faithless Looting.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Elspeth Conquers Death.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Grafdigger's Cage
+[T7 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Omniscience
+? Bot1.Graveyard = Elspeth Conquers Death; Faithless Looting; Island; Grizzly Bears; Show and Tell; Black Lotus

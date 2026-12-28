@@ -1,0 +1,133 @@
+# Three players. Bot1 casts Elspeth Conquers Death on T4 for five mana (Plains, Mox Pearl, Mox Jet, Mox Sapphire, Island). No opponent
+# permanent has mana value 3 or greater yet, so chapter I (T4) has no target and does nothing. Chapter II (T7) taxes the noncreature
+# spells of EACH opponent by {2} until Bot1's next turn (T10). On T8 Bot2 casts Lightning Bolt for three and is refused with no mana
+# left. On T9 Bot3 is refused a Lightning Bolt with two Mountains, plays a third, and casts it for three.
+# Bot1 opening hand: Plains, Mox Pearl, Mox Jet, Mox Sapphire, Island, Forest, Elspeth Conquers Death.
+# Bot2 opening hand: Mountain, Mountain, Mountain, Lightning Bolt x3, Mountain.
+# Bot3 opening hand: Mountain, Mountain, Mountain, Lightning Bolt, Lightning Bolt, Mountain, Mountain.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island
+Forest
+Elspeth Conquers Death
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Bot3 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Mountain x20
+
+[Auto Mana]
+Bot2: off
+Bot3: off
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Elspeth Conquers Death.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Elspeth Conquers Death.Counters.Lore = 1
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Elspeth Conquers Death.Counters.Lore = 2
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Life = 17
+! Bot2.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T9 Bot3.Main1]
+! Bot3.Hand.Lightning Bolt.Cast(Bot1; Mana: short)
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Battlefield.Mountain.Activate
+Bot3.Battlefield.Mountain.Activate
+Bot3.Battlefield.Mountain.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+
+[Expect]
+Bot1.Life = 14
+Bot1.Battlefield.Elspeth Conquers Death.Counters.Lore = 2
