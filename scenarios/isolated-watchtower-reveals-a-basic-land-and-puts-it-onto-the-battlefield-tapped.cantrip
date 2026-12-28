@@ -1,0 +1,58 @@
+# Isolated Watchtower: "{2}, {T}: Scry 1, then you may reveal the top card of your library. If a basic land card is revealed this way,
+# put it onto the battlefield tapped. Activate only if an opponent controls at least two more lands than you." On turn 5 Bot2 has two
+# lands to Bot1's one, only one more, so the ability is refused with its {2} in the pool. On turn 7 Bot2 has three. The scry puts
+# Lightning Bolt on the bottom; Forest is then the top card, is revealed and enters tapped.
+
+[Bot1 Deck]
+Isolated Watchtower
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Lightning Bolt
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Isolated Watchtower.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Isolated Watchtower.Activate(Ability: Scry)
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isolated Watchtower.Activate(Ability: Scry)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Lightning Bolt)
+Bot1.Accept
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Isolated Watchtower.Tapped = true
+Bot1.Library.Top = Mountain

@@ -1,0 +1,53 @@
+# Isolated Watchtower's reveal is a "may": Bot1 keeps Forest on top with the scry and does not reveal it, so it stays there.
+
+[Bot1 Deck]
+Isolated Watchtower
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Isolated Watchtower.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Isolated Watchtower.Activate(Ability: Scry)
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isolated Watchtower.Activate(Ability: Scry)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest | )
+Bot1.Decline
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Revealed = (absent)
+Bot1.Battlefield.Forest = (absent)
+Bot1.Library.Top = Forest
