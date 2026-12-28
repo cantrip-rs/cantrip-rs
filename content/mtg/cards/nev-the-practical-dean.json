@@ -1,0 +1,8 @@
+{
+  "name": "Nev, the Practical Dean",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Creatures you control with counters on them have trample.\nWhenever you cast your first spell with {X} in its mana cost each turn, put X +1/+1 counters on Nev."
+}

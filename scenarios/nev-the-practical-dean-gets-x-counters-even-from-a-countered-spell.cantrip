@@ -1,0 +1,112 @@
+# Nev, the Practical Dean 2/2: "Creatures you control with counters on them have trample. Whenever you cast your first
+# spell with {X} in its mana cost each turn, put X +1/+1 counters on Nev." Sawblade Scamp gets trample from an oil counter
+# (any kind), Bot2's Scamp with one does not. Turn 3: Nyxborn Hydra with X = 2 is countered by Bot2's Counterspell with the
+# trigger on the stack; X is read as the spell last was (CR 608.2h). The Fireball after it is not the first. Turn 5: a
+# Fireball with X = 0 puts nothing on Nev.
+
+[Bot1 Deck]
+Nev, the Practical Dean
+Black Lotus
+Black Lotus
+Sawblade Scamp
+Mox Ruby
+Nyxborn Hydra
+Mox Pearl
+Fireball
+Fireball
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Sawblade Scamp
+Mox Ruby
+Mox Pearl
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Nev, the Practical Dean.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sawblade Scamp.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sawblade Scamp.Keywords = Haste
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sawblade Scamp.Keywords = Haste; Trample
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sawblade Scamp.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Sawblade Scamp.Counters.Oil = 1
+? Bot2.Battlefield.Sawblade Scamp.Keywords = Haste
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nyxborn Hydra.Cast(X: 2)
+Bot1.Choose(Confirm X)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Nyxborn Hydra)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nyxborn Hydra = (absent)
+? Bot1.Battlefield.Nev, the Practical Dean.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+? Stack = Sawblade Scamp; Fireball
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireball.Cast(X: 0)
+Bot1.Target(Bot2)
+Bot1.Pass
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nev, the Practical Dean.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Nev, the Practical Dean.Power = 4
+Bot1.Battlefield.Nev, the Practical Dean.Keywords = Trample
+Bot1.Battlefield.Nev, the Practical Dean.Subtypes = Merfolk; Wizard
+Bot2.Life = 19
