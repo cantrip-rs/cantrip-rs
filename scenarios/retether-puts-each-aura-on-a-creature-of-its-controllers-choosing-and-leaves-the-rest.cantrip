@@ -1,0 +1,65 @@
+# Retether returns the Aura cards of its caster's graveyard at once, each on a creature the caster picks, an opponent's too
+# (Holy Strength on Bot2's Memnite, Pacifism on the caster's own Ornithopter). Wild Growth (enchant land) can be put
+# only on Dryad Arbor, a land that is a creature, not on Island (the ruling, 2007-02-01). Curse of Opulence (enchant player) can't
+# enchant a creature and stays in the graveyard (CR 303.4g), as does Glorious Anthem, no Aura.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+One with Nothing
+Holy Strength
+Pacifism
+Wild Growth
+Island
+Dryad Arbor
+Ornithopter
+Curse of Opulence
+Glorious Anthem
+Retether
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Dryad Arbor.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Retether.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+Bot1.Battlefield.Pacifism.AttachedTo = Ornithopter
+Bot1.Battlefield.Wild Growth.AttachedTo = Dryad Arbor
+Bot1.Battlefield.Curse of Opulence = (absent)
+Bot1.Battlefield.Glorious Anthem = (absent)

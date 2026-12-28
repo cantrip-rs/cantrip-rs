@@ -1,0 +1,42 @@
+# White Ward gives the enchanted creature protection from white. Retether checks both Auras before either is returned, so White Ward
+# and Holy Strength both become attached to the only creature, Memnite, and Holy Strength is put into the graveyard as state-based
+# actions are checked (CR 704.5m; the ruling, 2007-02-01).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+One with Nothing
+White Ward
+Holy Strength
+Memnite
+Retether
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Retether.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Attached.Count = 2
+Bot1.Battlefield.White Ward.AttachedTo = Memnite
+Bot1.Battlefield.Holy Strength = (absent)
+Bot1.Battlefield.Memnite.Power = 1
