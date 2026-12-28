@@ -1,0 +1,25 @@
+# Frostling ({R}) is refused with only two blue and black sources (no red); the Island played on turn 1 is blue. Bot1 keeps two moxen and an Island.
+
+[Bot1 Deck]
+Frostling
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Hand.Frostling.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 3
+Bot2.Life = 20
