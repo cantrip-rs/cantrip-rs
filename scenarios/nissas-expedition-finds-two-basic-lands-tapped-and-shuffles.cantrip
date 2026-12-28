@@ -1,0 +1,47 @@
+# Nissa's Expedition, {4}{G} sorcery with convoke: "Search your library for up to two basic land cards, put them onto the battlefield
+# tapped, then shuffle." (CR 701.23, 701.24). Paid with exactly five mana: Black Lotus (three green), Mox Emerald's {G} and Mox Ruby's {R}, so the
+# pool is empty after the cast. Azorius Guildgate and Tropical Island are nonbasic (CR 205.4a) and refused. Three basic lands are refused too. Forest and Island are found, enter tapped,
+# and Bot1's library is shuffled once after the search. Bot2's library is not touched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Nissa's Expedition
+Plains x3
+Forest
+Tropical Island
+Azorius Guildgate
+Island
+Plains x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nissa's Expedition.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tropical Island)
+! Bot1.Search(Azorius Guildgate)
+! Bot1.Search(Forest; Island; Plains)
+Bot1.Search(Forest; Island)
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Island.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Island; Mox Emerald; Mox Ruby
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Graveyard = Nissa's Expedition; Black Lotus
+Bot1.Library.Count = 12
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
