@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, copy, targets};
+use cantrip_mechanics::{copy, targets};
 use cantrip_oracle as oracle;
 
 /// "Exile target instant or sorcery card from a graveyard. Roll a d20. 1—9 | Copy that card. You may cast the copy. 10—19 | Copy that
@@ -17,10 +17,7 @@ fn exile_roll_and_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
         (10..=19, Some(card)) => {
             copy::may_cast_a_copy_for(g, you, card, mana("{1}"))?;
         }
-        (20, _) => {
-            let copies: Vec<ObjectId> = g.exiled_with(g.linked(item)).into_iter().filter_map(|card| g.create_copy_in_exile(card, you)).collect();
-            choose::cast_any_number_free(g, you, item.object, &copies)?;
-        }
+        (20, _) => copy::cast_copies_of_the_cards_exiled_with(g, item)?,
         _ => {}
     }
     Ok(())

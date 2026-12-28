@@ -376,6 +376,16 @@ pub fn exile_first_target_and_may_cast_a_copy_without_paying(g: &mut dyn Game, i
     may_cast_a_copy_without_paying(g, item.controller, exiled)
 }
 
+/// "Copy each card exiled with this [permanent]. You may cast any number of the copies without paying their mana costs"
+/// (CR 607.2a, 707.12, 608.2g): the cards are those this object's linked ability has exiled, so a permanent that left and came
+/// back has none of the old one's (CR 400.7). Each is copied in exile and the copies are cast one at a time, in any order, as the
+/// ability resolves; one not cast ceases to exist (CR 704.5e). Arcane Bombardment and Wizard's Spellbook print it.
+pub fn cast_copies_of_the_cards_exiled_with(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let copies: Vec<ObjectId> = g.exiled_with(g.linked(item)).into_iter().filter_map(|card| g.create_copy_in_exile(card, you)).collect();
+    crate::choose::cast_any_number_free(g, you, item.object, &copies)
+}
+
 /// "Copy it. You may cast the copy" (CR 707.12, 608.2g): `may_cast_a_copy_without_paying` with every cost paid (CR 601.2f-h), its mana
 /// cost or an alternative cost it has, and an {X} chosen as it is cast. It is cast as the effect resolves or not at all; a copy not
 /// cast ceases to exist in exile (CR 707.10a, 704.5e). Whether the copy was cast comes back, for an "if you do" (CR 608.2c): false
