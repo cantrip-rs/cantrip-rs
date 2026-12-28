@@ -1,0 +1,62 @@
+# Both channel abilities, each discarding the Skyturtle as part of its cost (CR 602.1, the ruling). {2}{G} returns a card
+# from Bot1's graveyard (Shock, not Bot2's Lightning Bolt in the other one); {1}{U} returns Bot2's Memnite to its hand.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Shock
+One with Nothing
+Mox Jet
+Colossal Skyturtle
+Colossal Skyturtle
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Jet
+Lightning Bolt
+One with Nothing
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+! Bot1.Hand.Colossal Skyturtle.Activate(Bot2.Graveyard.Lightning Bolt; Ability: {2}{G})
+Bot1.Hand.Colossal Skyturtle.Activate(Bot1.Graveyard.Shock; Ability: {2}{G})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Shock.Colors = Red
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Colossal Skyturtle.Activate(Bot2.Battlefield.Memnite; Ability: {1}{U})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Memnite.Colors =
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Graveyard.Count = 5
+Bot1.Hand.Shock.Colors = Red
