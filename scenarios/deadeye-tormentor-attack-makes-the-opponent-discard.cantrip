@@ -1,0 +1,52 @@
+# Deadeye Tormentor ({2}{B}, 2/2): "Raid — When this creature enters, if you attacked this turn, target opponent discards a card."
+# Fanatical Firebrand attacks on turn 3, then Deadeye Tormentor enters in the postcombat main phase. Bot2 chooses an Island to discard,
+# so its graveyard is one Island. Bot2 takes 1 from Firebrand (20 -> 19).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Fanatical Firebrand
+Deadeye Tormentor
+Swamp
+Mountain
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Fanatical Firebrand > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Deadeye Tormentor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Island; Island
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Deadeye Tormentor.Power = 2
