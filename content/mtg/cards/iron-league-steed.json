@@ -1,0 +1,11 @@
+{
+  "name": "Iron League Steed",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Haste\nFabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)",
+  "keywords": [
+    "Haste"
+  ]
+}
