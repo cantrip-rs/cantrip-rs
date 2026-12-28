@@ -1,0 +1,39 @@
+# Reaping the Graves (CR 118.3): with a creature card in Bot1's graveyard, the spell costs {2}{B}. On turn 5 Bot1 has only a Forest and a
+# Mountain untapped (two mana), so the cast is refused and the Elves stay in the graveyard.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mountain
+Scattershot
+Swamp
+Reaping the Graves
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Scattershot.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Reaping the Graves.Cast(Bot1.Graveyard.Llanowar Elves; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Count = 2
