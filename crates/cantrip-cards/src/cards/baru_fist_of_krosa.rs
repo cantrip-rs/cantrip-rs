@@ -1,19 +1,8 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, pump, tokens, trample_until_end_of_turn};
+use cantrip_mechanics::{lands, library, pump, tokens, trample_until_end_of_turn, triggers};
 use cantrip_oracle as oracle;
 
 const NAME: &str = "Baru, Fist of Krosa";
-
-/// "Whenever a Forest enters" (CR 603.6a, 305.6): a permanent with the Forest land type entering the battlefield under any player's
-/// control. The type is read through Baru's own words (CR 612.2).
-fn a_forest_enters(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).has_subtype(q.words(source).subtype(Subtype::Forest)) => {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
-}
 
 /// "Green creatures you control get +1/+1 and gain trample until end of turn" (CR 611.2c): the green creatures its controller controls
 /// as this resolves, "green" read through Baru's own words (CR 612.2).
@@ -58,7 +47,7 @@ pub static EXTRA: &[&CardDef] = &[&GREEN_WURM];
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when(EventMask::ZONE_CHANGE, a_forest_enters),
+            when_asked(EventMask::ZONE_CHANGE, triggers::of_subtype_enters::<{ lands::sub(Subtype::Forest) }>),
             green_creatures_you_control_get_bigger_and_trample,
             "Whenever a Forest enters, green creatures you control get +1/+1 and gain trample until end of turn.",
         ),
