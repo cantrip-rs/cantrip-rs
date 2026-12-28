@@ -1,0 +1,27 @@
+# Bot2 controls no creature: it sacrifices nothing and loses 3 life all the same (CR 608.2c, 609.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Will of the Abzan
+Swamp x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will of the Abzan.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17

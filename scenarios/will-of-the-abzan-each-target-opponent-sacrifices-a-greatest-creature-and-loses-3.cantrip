@@ -1,0 +1,83 @@
+# With no commander only one mode may be chosen. Both opponents are targeted: Bot2 sacrifices Hill Giant, its greatest; Bot3
+# chooses between Grizzly Bears and Gray Ogre, tied at 2 power (Ornithopter is not among them). All sacrificed together
+# (CR 101.4), then each loses 3 life; Bot1 keeps its Grizzly Bears and its life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Grizzly Bears
+Will of the Abzan
+Swamp x25
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Hill Giant
+Gray Ogre
+Mountain x25
+
+[Bot3 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Grizzly Bears
+Gray Ogre
+Forest x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot3.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot3.Hand.Grizzly Bears.Cast
+Bot3.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Gray Ogre.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Will of the Abzan.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Target(Bot2; Bot3)
+Bot1.Pass
+! Bot3.Choose(Ornithopter)
+Bot3.Choose(Gray Ogre)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot1.Battlefield = Grizzly Bears; Mox Jet
+Bot2.Graveyard = Hill Giant; Black Lotus; Black Lotus
+Bot3.Battlefield = Grizzly Bears; Ornithopter
