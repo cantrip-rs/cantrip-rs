@@ -1,0 +1,102 @@
+# The trigger may return a Dragon permanent card only: Grizzly Bears is no Dragon, and Nameless Inversion, a Dragon by its
+# changeling, is an instant (CR 110.4a). {B}{R} gives every Dragon +1/+1 until end of turn - Bladewing, the returned Shivan
+# Dragon and Bot2's - and not Bot1's Grizzly Bears.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Buried Alive
+Bladewing the Risen
+Grizzly Bears
+Entomb
+Black Lotus
+Shivan Dragon
+Shivan Dragon
+Grizzly Bears
+Nameless Inversion
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Shivan Dragon
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+? Bot1.Hand.Bladewing the Risen.Subtypes = Dragon; Zombie
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Shivan Dragon; Shivan Dragon; Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Nameless Inversion)
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bladewing the Risen.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Grizzly Bears)
+! Bot1.Target(Nameless Inversion)
+Bot1.Target(Shivan Dragon#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bladewing the Risen.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bladewing the Risen.Power = 5
+? Bot1.Battlefield.Bladewing the Risen.Toughness = 5
+? Bot1.Battlefield.Shivan Dragon.Power = 6
+? Bot2.Battlefield.Shivan Dragon.Power = 6
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Bladewing the Risen.Power = 4
+Bot1.Battlefield.Bladewing the Risen.Toughness = 4
+Bot1.Battlefield.Bladewing the Risen.Keywords = Flying
+Bot1.Battlefield.Shivan Dragon.Power = 5
+Bot2.Battlefield.Shivan Dragon.Power = 5
