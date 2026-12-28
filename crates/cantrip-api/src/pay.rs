@@ -405,7 +405,8 @@ pub struct PayRule {
     /// could ("a card with mana value X" with no card). X is announced with the rest of an activation (CR 107.3a, 601.2b by way
     /// of 602.2b), up to that (the core adds what the mana abilities could bring by the time it is paid), and an X that what
     /// is there as it is paid can't pay is taken back (CR 734.1). `None` for a rule whose X is no measure of what it takes:
-    /// blight X puts as many counters as X is on the one creature it takes, X life is life.
+    /// blight X puts as many counters as X is on the one creature it takes, X life is life. X energy, which takes no object, has one:
+    /// the energy there is.
     pub most: Option<fn(&dyn Query, &Payment, &[ObjectId]) -> Option<u32>>,
     /// Where X measures what it takes (`most`), the least X may be announced as: "Sacrifice one or more artifacts" (Radiant
     /// Lotus), "Remove one or more dream counters" (Rasputin, the Oneiromancer), whose number the activation announces as its X, takes 1

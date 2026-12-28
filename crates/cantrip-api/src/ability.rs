@@ -408,6 +408,12 @@ pub const fn energy(n: u32) -> Cost {
     Cost::pay_energy(n)
 }
 
+/// "Pay X {E}" (CR 107.14, 107.3a) in the cost of an activated ability: X announced as it is activated, up to the energy there is,
+/// its energy `pay::drawn::ENERGY` (Chthonian Nightmare; HELIOS One and Sphinx of the Revelation print it too).
+pub const fn pay_x_energy() -> Cost {
+    Cost { parts: crate::pay::PayParts::one_x(&crate::pay::drawn::ENERGY), ..Cost::NONE }
+}
+
 /// A cost of this mana alone, worked out as the effect runs: Override's {1} per artifact, Flash's creature's mana cost
 /// less {2} (`Game::may_pay`).
 pub const fn of_mana(mana: ManaCost) -> Cost {

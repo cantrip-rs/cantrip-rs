@@ -19,7 +19,8 @@ pub static LIFE: PayRule = PayRule {
     ..PayRule::NOTHING
 };
 
-/// "Pay {E}{E}" (CR 107.14): energy counters the payer has, removed (CR 122.1).
+/// "Pay {E}{E}" (CR 107.14), and "Pay X {E}" with the X announced as its number, up to the energy the payer has (CR 107.3a,
+/// 118.3): `energy`, `pay_x_energy`. The energy counters are removed (CR 122.1).
 pub static ENERGY: PayRule = PayRule {
     does: Does::drawing(Draws::Energy),
     pay: |g, p, chosen| {
@@ -27,6 +28,8 @@ pub static ENERGY: PayRule = PayRule {
         Ok(Some(chosen.to_vec()))
     },
     words: |_, p| format!("Pay {} energy", p.n),
+    governs: "the energy you pay",
+    most: Some(|q, p, _| Some(q.state().player(p.payer()).energy())),
     told: Some((crate::CostPaymentKind::Energy, crate::Purpose::Choose)),
     ..PayRule::NOTHING
 };
