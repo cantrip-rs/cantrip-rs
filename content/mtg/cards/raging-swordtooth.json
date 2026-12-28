@@ -1,0 +1,11 @@
+{
+  "name": "Raging Swordtooth",
+  "manaCost": "{3}{R}{G}",
+  "type": "Creature — Dinosaur",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Trample\nWhen this creature enters, it deals 1 damage to each other creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
