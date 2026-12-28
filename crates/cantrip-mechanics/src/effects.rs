@@ -4316,6 +4316,19 @@ pub fn counter_first_target_unless_pays<const N: u8>(g: &mut dyn Game, item: &St
     Ok(())
 }
 
+/// "Counter target spell. Its controller loses N life." (CR 701.6, 119.3, 608.2h): the spell in the first target slot is countered,
+/// and the player who controlled it on the stack loses N life, read before it is countered, so a stolen spell's controller loses
+/// life and not its owner. A spell that can't be countered is still a legal target and its controller still loses life; a target
+/// that is no longer legal does nothing at all (CR 608.2b). Undermine, Countersquall and Psychic Barrier print it.
+pub fn counter_first_target_then_its_controller_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let its_controller = g.controller(spell);
+    g.counter(spell);
+    g.end_sentence();
+    g.lose_life(its_controller, N);
+    Ok(())
+}
+
 /// "Counter target spell unless its controller pays {X}" (CR 107.3, 118.12a, 701.6): X as it was announced for this spell or ability, asked
 /// even when it is 0 (`counter_unless_pays_x`). Logic Knot, Spectral Denial and Martyr of Frost print it.
 pub fn counter_first_target_unless_pays_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
