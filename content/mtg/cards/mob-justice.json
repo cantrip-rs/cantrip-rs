@@ -1,0 +1,6 @@
+{
+  "name": "Mob Justice",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Mob Justice deals damage to target player or planeswalker equal to the number of creatures you control."
+}
