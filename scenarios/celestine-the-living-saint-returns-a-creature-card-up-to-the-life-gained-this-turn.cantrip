@@ -1,0 +1,66 @@
+# Bot1 loses 1 life to City of Brass and gains 3, so at its end step X is 3, the life gained and not the net (the ruling): Hill
+# Giant (mana value 4) is refused and Gray Ogre (3) returns. On a turn with no life gained X is 0, so nothing is a target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Buried Alive
+Celestine, the Living Saint
+Healing Salve
+Plains
+City of Brass
+Gray Ogre
+Grizzly Bears
+Hill Giant
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+? Bot1.Hand.Celestine, the Living Saint.Subtypes = Human; Warrior
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre; Grizzly Bears; Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Celestine, the Living Saint.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.City of Brass.Play
+Bot1.Battlefield.City of Brass.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+! Bot1.Target(Hill Giant)
+Bot1.Target(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gray Ogre.Power = 2
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Celestine, the Living Saint.Power = 3
+Bot1.Battlefield.Celestine, the Living Saint.Toughness = 4
+Bot1.Battlefield.Celestine, the Living Saint.Keywords = Flying; Lifelink
+Bot1.Graveyard = Healing Salve; Black Lotus; Buried Alive; Hill Giant; Grizzly Bears; Black Lotus

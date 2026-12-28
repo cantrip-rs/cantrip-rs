@@ -1,0 +1,12 @@
+{
+  "name": "Celestine, the Living Saint",
+  "manaCost": "{4}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Flying, lifelink\nHealing Tears — At the beginning of your end step, return target creature card with mana value X or less from your graveyard to the battlefield, where X is the amount of life you gained this turn.",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}
