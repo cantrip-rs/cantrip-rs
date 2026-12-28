@@ -1,0 +1,48 @@
+# Gleaming Overseer: "Zombie tokens you control have hexproof and menace". Bot1's Goblin tokens (Dragon Fodder) are no Zombies: nothing.
+# Artificial Evolution then makes the Overseer's text say Goblin (CR 612.2): the Goblin tokens have both, the Zombie Army neither.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Gleaming Overseer
+Dragon Fodder
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gleaming Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Token#1.Keywords = (absent)
+? Bot1.Battlefield.Zombie Army Token.Keywords = Hexproof; Menace
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Gleaming Overseer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Keywords = Hexproof; Menace
+Bot1.Battlefield.Goblin Token#2.Keywords = Hexproof; Menace
+Bot1.Battlefield.Zombie Army Token.Keywords = (absent)

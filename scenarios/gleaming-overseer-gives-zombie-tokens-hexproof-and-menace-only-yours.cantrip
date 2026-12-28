@@ -1,0 +1,58 @@
+# Gleaming Overseer: "When this creature enters, amass Zombies 1" and "Zombie tokens you control have hexproof and menace".
+# Your Zombie Army token has both; the Overseer (a Zombie, not a token) has neither, and Bot2's Zombie token (from Lazotep Reaver)
+# has neither. Bot2's Lightning Bolt can't target your token (hexproof) but can target the Overseer.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Gleaming Overseer
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Lazotep Reaver
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gleaming Overseer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Lazotep Reaver.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Zombie Army Token)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gleaming Overseer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Zombie Army Token.Keywords = Hexproof; Menace
+Bot1.Battlefield.Zombie Army Token.Power = 1
+Bot1.Battlefield.Gleaming Overseer.Keywords = (absent)
+Bot2.Battlefield.Zombie Army Token.Keywords = (absent)
+Bot2.Graveyard = Lightning Bolt
