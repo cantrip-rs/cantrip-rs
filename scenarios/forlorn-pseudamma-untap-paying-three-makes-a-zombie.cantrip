@@ -1,0 +1,52 @@
+# Forlorn Pseudamma {3}{B} (four Moxen, turn 1): "Inspired — Whenever this creature becomes untapped, you may pay {2}{B}. If you do,
+# create a 2/2 black Zombie enchantment creature token" (CR 603.2, 118.12, 111.4). It attacks Bot2 on turn 3 and untaps in Bot1's untap
+# step of turn 5: the trigger waits for the upkeep (Stack.Count 1). Bot1 pays {2}{B} with Mox Jet, Mox Pearl and Mox Ruby.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Forlorn Pseudamma
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Forlorn Pseudamma.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Forlorn Pseudamma > Bot2)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+? Bot1.Mana =
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Zombie Token.Token = true
+Bot1.Battlefield.Zombie Token.Types = Enchantment; Creature
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield.Forlorn Pseudamma.Keywords = Intimidate
