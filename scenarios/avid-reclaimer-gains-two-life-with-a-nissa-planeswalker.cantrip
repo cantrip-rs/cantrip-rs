@@ -1,0 +1,44 @@
+# "If you control a Nissa planeswalker, you gain 2 life" (CR 119.1): Nissa, Voice of Zendikar, a planeswalker with the Nissa subtype, is cast
+# on turn 3, before Avid Reclaimer taps for {G}, so Bot1 goes from 20 to 22 life. The life comes though the {G} is not
+# spent: the whole is one mana ability (the 2020 ruling). Reclaimer was cast on turn 1 for {2}{G}.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Avid Reclaimer
+Nissa, Voice of Zendikar
+Forest
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Avid Reclaimer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nissa, Voice of Zendikar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Avid Reclaimer.Activate(Ability: {T}; Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
