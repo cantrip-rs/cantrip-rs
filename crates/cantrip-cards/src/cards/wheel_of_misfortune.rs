@@ -4,7 +4,7 @@ use cantrip_oracle as oracle;
 
 /// The most a player may choose. The card names no limit (CR 107.1); this one is past any life total play reaches, and small enough
 /// that the damage, doubled four times over, is counted exactly (KI-197, beyond practical scale).
-const MOST: u32 = 100_000_000;
+const MOST: u32 = 10_000_000;
 
 /// "Each player secretly chooses a number 0 or greater, then all players reveal those numbers simultaneously and determine the
 /// highest and lowest numbers revealed this way." (CR 101.4): chosen in turn order, nobody told a number, or anything of one, until
