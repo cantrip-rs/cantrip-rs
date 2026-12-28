@@ -1,0 +1,6 @@
+{
+  "name": "Defeat",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature with power 2 or less."
+}
