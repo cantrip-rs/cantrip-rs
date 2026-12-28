@@ -1,0 +1,41 @@
+# Channeler Initiate: "When this creature enters, put three -1/-1 counters on target creature you control." and "{T}, Remove
+# a -1/-1 counter from this creature: Add one mana of any color." Put on Kraken Hatchling (never the opponent's creature),
+# the Initiate has no counter to remove, so it can't be tapped for mana: on turn 3 the ability is not offered.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kraken Hatchling
+Channeler Initiate
+Forest x20
+[Bot2 Deck]
+Memnite
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Kraken Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Channeler Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Channeler Initiate.Activate
+[Expect]
+Bot1.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 3
+Bot1.Battlefield.Kraken Hatchling.Toughness = 1
+Bot1.Battlefield.Channeler Initiate.Power = 3
+Bot1.Battlefield.Channeler Initiate.Toughness = 4

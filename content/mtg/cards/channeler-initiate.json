@@ -1,0 +1,8 @@
+{
+  "name": "Channeler Initiate",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When this creature enters, put three -1/-1 counters on target creature you control.\n{T}, Remove a -1/-1 counter from this creature: Add one mana of any color."
+}
