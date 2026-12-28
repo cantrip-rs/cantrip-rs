@@ -1,0 +1,62 @@
+# Goblin Piledriver (protection from blue) attacks on turn 3 with Mons's Goblin Raiders, a Goblin Piker and a Memnite.
+# Bot1 bolts the Raiders with the trigger waiting: the Goblins are counted as it resolves (the 2004-10-04 ruling), so only
+# the Piker counts - not the dead Raiders, the Memnite or the Piledriver itself - and it gets +2/+0: a 3/2. Bot2's blue
+# Merfolk can't block it (CR 702.16f) but blocks the Memnite. The bonus ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Goblin Piledriver
+Mons's Goblin Raiders
+Goblin Piker
+Memnite
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Merfolk of the Pearl Trident
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piledriver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Goblin Piledriver > Bot2; Mons's Goblin Raiders > Bot2; Goblin Piker > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Piledriver.Power = 3
+? Bot1.Battlefield.Goblin Piledriver.Toughness = 2
+! Bot2.Block(Merfolk of the Pearl Trident > Goblin Piledriver)
+Bot2.Block(Merfolk of the Pearl Trident > Memnite)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Goblin Piledriver.Power = 1

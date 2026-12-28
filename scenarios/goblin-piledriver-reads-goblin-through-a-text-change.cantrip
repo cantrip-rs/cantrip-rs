@@ -1,0 +1,47 @@
+# Artificial Evolution changes "Goblin" to "Construct" on the Goblin Piledriver spell, where its protection from blue
+# does not yet apply (CR 612.2, 400.7a): as its attack trigger resolves it counts the two attacking Memnites, Constructs, and
+# not the one attacking Goblin Piker: +4/+0, a 5/2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Goblin Piledriver
+Goblin Piker
+Memnite
+Mox Sapphire
+Artificial Evolution
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piledriver.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Goblin Piledriver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Goblin Piledriver > Bot2; Goblin Piker > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Piledriver.Power = 5
