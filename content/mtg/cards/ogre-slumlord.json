@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Slumlord",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Ogre Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever another nontoken creature dies, you may create a 1/1 black Rat creature token.\nRats you control have deathtouch."
+}
