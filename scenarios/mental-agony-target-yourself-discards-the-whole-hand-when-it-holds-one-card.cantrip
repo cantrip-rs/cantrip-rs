@@ -1,0 +1,35 @@
+# "Target player discards two cards and loses 2 life" aimed at its caster: Bot1 holds one card (Island) after playing its Swamp, so it discards
+# that card whole with no choice (CR 701.9a), then loses 2 life from 20 to 18.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mental Agony
+Swamp
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mental Agony.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Life = 18
+Bot1.Graveyard = Mental Agony; Island
+Bot2.Hand.Count = 7
