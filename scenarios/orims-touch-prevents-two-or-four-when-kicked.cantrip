@@ -1,0 +1,57 @@
+# Orim's Touch ({W}) on Bot1: 2 of Lightning Bolt's 3 is prevented. Kicked for {1} on Memnite, a permanent, it is one shield of 4
+# and not 2 more: Lightning Bolt's 3 and 1 of Shock's 2 are prevented, and Memnite dies of the other.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Orim's Touch x2
+Memnite
+Lightning Bolt x2
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Orim's Touch.Cast(Bot1; Kicked: 0; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Orim's Touch.Cast(Bot1; Kicked: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U}
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Orim's Touch.Cast(Memnite; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Damage = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Memnite; Shock; Lightning Bolt; Orim's Touch; Lightning Bolt; Orim's Touch
+Prevented = 2 Lightning Bolt > Bot1 by Orim's Touch; 3 Lightning Bolt > Memnite by Orim's Touch; 1 Shock > Memnite by Orim's Touch
