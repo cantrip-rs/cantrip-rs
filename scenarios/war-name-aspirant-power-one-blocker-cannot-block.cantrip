@@ -1,0 +1,49 @@
+# Spectral Sailor (power 1) cannot block War-Name Aspirant, so Bot2 cannot block it and takes 2 damage.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+War-Name Aspirant
+Mountain
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Spectral Sailor
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.War-Name Aspirant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(War-Name Aspirant > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Spectral Sailor > War-Name Aspirant)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield.Spectral Sailor.Power = 1
+Bot1.Battlefield.War-Name Aspirant.Power = 2
