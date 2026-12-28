@@ -1,0 +1,54 @@
+# Aura Graft moves Benevolent Blessing, white chosen, from Memnite to Ornithopter, which wears Holy Strength: that was already attached as
+# the Blessing became attached there, so it stays (CR 702.16p). Memnite has no protection now, and a second Holy Strength may be cast on it,
+# but not on the Ornithopter.
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Plains
+Holy Strength
+Benevolent Blessing
+Black Lotus
+Holy Strength
+Mox Sapphire
+Aura Graft
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benevolent Blessing.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Hand.Holy Strength.Cast(Ornithopter)
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Aura Graft.Cast(Benevolent Blessing)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+? Bot1.Battlefield.Benevolent Blessing.AttachedTo = Ornithopter
+? Bot1.Battlefield.Holy Strength.AttachedTo = Ornithopter
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Holy Strength.Cast(Ornithopter)
+Bot1.Hand.Holy Strength.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Memnite.Power = 2

@@ -1,0 +1,54 @@
+# Memnite wears Bot1's Holy Strength and Bot2's. Bot1 casts Benevolent Blessing with flash on Bot2's turn and chooses white: the Blessing
+# itself and Bot1's Holy Strength, already attached, stay; Bot2's is put into its owner's graveyard (CR 702.16p, 704.5m). Another Holy
+# Strength of Bot1's can't target the Memnite any more (CR 702.16b).
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Holy Strength
+Plains
+Plains
+Benevolent Blessing
+Holy Strength
+Island x15
+
+[Bot2 Deck]
+Mox Pearl
+Holy Strength
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Holy Strength.Cast(Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Benevolent Blessing.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+? Bot2.Graveyard = Holy Strength
+? Bot1.Battlefield.Memnite.Power = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Holy Strength.Cast(Memnite)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Benevolent Blessing; Holy Strength; Memnite; Mox Pearl; Plains; Plains
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+Bot1.Battlefield.Benevolent Blessing.AttachedTo = Memnite

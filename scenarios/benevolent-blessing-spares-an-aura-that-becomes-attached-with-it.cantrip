@@ -1,0 +1,52 @@
+# Inventory Management moves Benevolent Blessing, white chosen, and Holy Strength onto the Ornithopter at once: the Blessing's
+# protection doesn't keep the Holy Strength off, and it was attached no later than the Blessing, so both stay (CR 701.3a, 702.16p).
+
+[Bot1 Deck]
+Memnite
+Ornithopter
+Mox Pearl
+Plains
+Holy Strength
+Benevolent Blessing
+Black Lotus
+Holy Strength
+Mox Ruby
+Inventory Management
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Benevolent Blessing.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inventory Management.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Ornithopter)
+Bot1.Accept
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Holy Strength.AttachedTo = Ornithopter
+Bot1.Battlefield.Benevolent Blessing.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 1
