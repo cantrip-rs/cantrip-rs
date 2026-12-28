@@ -1,0 +1,64 @@
+# Ardbert, Warrior of Darkness (CR 105.2b, 122.1, 611.2c): a white and black spell (Nip Gwyllion, {W/B}) triggers both of his
+# abilities, each putting a +1/+1 counter on each legendary creature Bot1 controls (not the Savannah Lions, nor Bot2's Isamaru),
+# which gain vigilance and menace until end of turn. Hope of Ghirapur, a legendary creature that arrives after they resolved, gets
+# no counter and neither keyword.
+
+[Bot1 Deck]
+Ardbert, Warrior of Darkness
+Black Lotus
+Black Lotus
+Isamaru, Hound of Konda
+Savannah Lions
+Nip Gwyllion
+Black Lotus
+Hope of Ghirapur
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ardbert, Warrior of Darkness.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nip Gwyllion.Cast
+Bot1.Pass
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Menace; Vigilance
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hope of Ghirapur.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot1.Battlefield.Ardbert, Warrior of Darkness.Keywords = Menace; Vigilance
+? Bot1.Battlefield.Hope of Ghirapur.Keywords = Flying
+? Bot1.Battlefield.Hope of Ghirapur.Power = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ardbert, Warrior of Darkness.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Ardbert, Warrior of Darkness.Keywords = (absent)
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2

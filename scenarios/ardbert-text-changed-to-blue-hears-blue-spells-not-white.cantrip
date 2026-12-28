@@ -1,0 +1,48 @@
+# Ardbert, Warrior of Darkness (CR 612.2): the colors are words of his text. Sleight of Mind turns white into blue on him: a
+# Savannah Lions then triggers nothing and a blue Sleight of Mind does, giving vigilance (the black ability alone gives menace).
+
+[Bot1 Deck]
+Ardbert, Warrior of Darkness
+Black Lotus
+Mox Pearl
+Sleight of Mind
+Savannah Lions
+Sleight of Mind
+Mox Sapphire
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ardbert, Warrior of Darkness.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Ardbert, Warrior of Darkness)
+Bot1.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Ardbert, Warrior of Darkness)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Ardbert, Warrior of Darkness.Keywords = Vigilance
+Bot1.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+
+[Expect]
+Bot1.Battlefield.Ardbert, Warrior of Darkness.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Savannah Lions.Power = 2
