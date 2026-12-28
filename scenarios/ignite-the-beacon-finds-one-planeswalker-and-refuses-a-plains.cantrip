@@ -1,0 +1,49 @@
+# Ignite the Beacon: "up to two" means the search may find one. The library holds one planeswalker and three Plains, and Plains is
+# not a planeswalker card, so Bot1 is refused a Plains and takes Ajani, Caller of the Pride alone. The Plains stays in the library.
+
+[Bot1 Deck]
+Ignite the Beacon
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Plains
+Ajani, Caller of the Pride
+Plains
+Plains
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ignite the Beacon.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+Bot1.Search(Ajani, Caller of the Pride)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Hand = Ajani, Caller of the Pride; Plains
+Bot1.Library.Count = 3
+Bot1.Graveyard = Ignite the Beacon
+Bot1.Shuffles = 1
+Stack.Count = 0
+Bot1.Revealed = Ajani, Caller of the Pride
