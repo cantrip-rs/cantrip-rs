@@ -1,0 +1,8 @@
+{
+  "name": "Field Surgeon",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Tap an untapped creature you control: Prevent the next 1 damage that would be dealt to target creature this turn."
+}

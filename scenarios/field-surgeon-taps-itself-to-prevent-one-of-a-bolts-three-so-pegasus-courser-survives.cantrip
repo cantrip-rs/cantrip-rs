@@ -1,0 +1,64 @@
+# Bot2's Lightning Bolt (3 damage) is cast at Pegasus Courser (1/3) on turn 6; Bot1 responds by tapping Field Surgeon as the cost of
+# its ability to prevent the next 1 damage to Pegasus. Pegasus takes 2 and survives, and Field Surgeon is tapped.
+
+[Bot1 Deck]
+Plains
+Field Surgeon
+Plains
+Pegasus Courser
+Plains
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp
+Disfigure
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Field Surgeon.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Pegasus Courser.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pegasus Courser)
+Bot1.Battlefield.Field Surgeon.Activate(Tap: Field Surgeon; Bot1.Battlefield.Pegasus Courser)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pegasus Courser.Power = 1
+Bot1.Battlefield.Pegasus Courser.Damage = 2
+Bot1.Battlefield.Field Surgeon.Tapped = true
+Bot2.Graveyard = Lightning Bolt

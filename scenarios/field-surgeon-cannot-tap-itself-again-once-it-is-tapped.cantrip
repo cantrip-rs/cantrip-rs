@@ -1,0 +1,45 @@
+# Field Surgeon's cost taps an untapped creature you control, and Field Surgeon is Bot1's only creature on turn 3. It taps itself to
+# prevent 1 damage to itself; once it is tapped, a second activation has no untapped creature to pay with and is refused.
+
+[Bot1 Deck]
+Plains
+Field Surgeon
+Plains
+Pegasus Courser
+Plains
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Swamp
+Disfigure
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Field Surgeon.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Field Surgeon.Activate(Bot1.Battlefield.Plains#1)
+Bot1.Battlefield.Field Surgeon.Activate(Tap: Field Surgeon; Bot1.Battlefield.Field Surgeon)
+! Bot1.Battlefield.Field Surgeon.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Field Surgeon.Tapped = true
+Bot1.Battlefield.Field Surgeon.Power = 1
