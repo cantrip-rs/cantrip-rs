@@ -1,0 +1,84 @@
+# Ferrafor, Young Yew {6}{G}, "create a number of 1/1 green Saproling creature tokens equal to the number of counters among
+# creatures target player controls." Counted as the ability resolves (the ruling): Bot2's Walking Ballista has two +1/+1 counters
+# and the shield counter Boon of Safety gives it in response, its Servant of the Scale one +1/+1 counter, so Bot1 gets four
+# Saprolings (not two, the creatures with counters). The mining counters on Bot2's Gemstone Mine, no creature, and Bot1's own
+# Servant count nothing. Later "{T}: Double the number of each kind of counter on target creature." makes the Ballista's four and two.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Servant of the Scale
+Mox Emerald
+Ferrafor, Young Yew
+Boon of Safety
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Walking Ballista
+Servant of the Scale
+Mox Emerald
+Gemstone Mine
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gemstone Mine.Play
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Servant of the Scale.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Ferrafor, Young Yew.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boon of Safety.Cast(Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Forest |)
+? Stack.Count = 1
+? Bot2.Battlefield.Walking Ballista.Counters.Shield = 1
+? Bot2.Battlefield.Gemstone Mine.Counters.Mining = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Saproling Token#4.Power = 1
+? Bot1.Battlefield.Count = 8
+[T7 Bot1.Main1]
+Bot1.Battlefield.Ferrafor, Young Yew.Activate(Bot2.Battlefield.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 4
+Bot2.Battlefield.Walking Ballista.Counters.Shield = 2
+Bot2.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 1
