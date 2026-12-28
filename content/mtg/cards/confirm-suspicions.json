@@ -1,0 +1,6 @@
+{
+  "name": "Confirm Suspicions",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nInvestigate three times. (To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}

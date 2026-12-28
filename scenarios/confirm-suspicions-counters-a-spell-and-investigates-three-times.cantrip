@@ -1,0 +1,38 @@
+# Confirm Suspicions (CR 701.6, 701.16a): "Counter target spell. Investigate three times." Bot1 holds {3}{U}{U} open on Bot2's turn with Black Lotus
+# (blue), Mox Sapphire and Mox Jet. It counters Bot2's Ornithopter spell and makes three Clues.
+
+[Bot1 Deck]
+Confirm Suspicions
+Black Lotus
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Confirm Suspicions.Cast(Stack.Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Clue Token#1.Token = true
+Bot1.Battlefield.Clue Token#2.Token = true
+Bot1.Battlefield.Clue Token#3.Token = true
+Bot1.Battlefield.Count = 5
+Bot2.Graveyard.Count = 2
+Bot2.Battlefield.Ornithopter = (absent)
