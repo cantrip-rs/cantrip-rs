@@ -1,0 +1,76 @@
+# Lux Artillery under Doubling Season: Workhorse cast with all five colors gets sunburst (5) besides its own four counters,
+# 18 in all: no damage at that end step. Suntouched Myr paid with three colors has two sunbursts (its own and the one
+# given, CR 702.44d): six, doubled to twelve. Thirty counters as the end step begins: 10 damage to Bot2. Doubling Season,
+# cast before them, is no artifact creature spell.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Lux Artillery
+Doubling Season
+Workhorse
+Island
+Suntouched Myr
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lux Artillery.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Doubling Season.Cast
+? Stack.Count = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Workhorse.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield.Workhorse.Counters.PlusOnePlusOne = 18
+[T5 Bot1.End]
+? Stack.Count = 0
+[T7 Bot1.Main1]
+? Bot2.Life = 20
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Suntouched Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(1)
+? Bot1.Battlefield.Suntouched Myr.Counters.PlusOnePlusOne = 12
+[T7 Bot1.End]
+? Stack.Count = 1
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 20
