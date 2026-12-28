@@ -1,0 +1,29 @@
+# Reclaim the Wastes, kicked, looks for two basic land cards. In a hidden zone Bot1 may find fewer than the text asks for (CR
+# 701.23b): it finds one Plains. Tropical Island is not basic and is refused.
+
+[Bot1 Deck]
+Reclaim the Wastes
+Black Lotus
+Mox Emerald
+Island x4
+Plains
+Tropical Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Reclaim the Wastes.Cast(Kicked: 1)
+! Bot1.Search(Tropical Island)
+Bot1.Search(Plains)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Plains
+Bot1.Library.Count = 11
+Bot1.Revealed = Plains
+Bot1.Shuffles = 1
