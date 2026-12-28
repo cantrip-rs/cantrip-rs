@@ -1,0 +1,8 @@
+{
+  "name": "Murmuring Mystic",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 5,
+  "oracleText": "Whenever you cast an instant or sorcery spell, create a 1/1 blue Bird Illusion creature token with flying."
+}
