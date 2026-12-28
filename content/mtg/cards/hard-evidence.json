@@ -1,0 +1,6 @@
+{
+  "name": "Hard Evidence",
+  "manaCost": "{U}",
+  "type": "Sorcery",
+  "oracleText": "Create a 0/3 blue Crab creature token.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}
