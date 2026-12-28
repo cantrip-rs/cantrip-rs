@@ -1,0 +1,46 @@
+# Arachnus Web on Bot1's Memnite, which Giant Growth makes 4/4: power 4 is "4 or greater" as the end step begins, so the Web is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Arachnus Web
+Memnite
+Giant Growth
+Forest
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Arachnus Web.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Arachnus Web.AttachedTo = Memnite
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Arachnus Web = (absent)
+Bot1.Graveyard = Arachnus Web; Giant Growth; Black Lotus
