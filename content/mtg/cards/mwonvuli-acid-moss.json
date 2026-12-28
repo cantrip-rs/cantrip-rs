@@ -1,0 +1,6 @@
+{
+  "name": "Mwonvuli Acid-Moss",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Search your library for a Forest card, put that card onto the battlefield tapped, then shuffle."
+}

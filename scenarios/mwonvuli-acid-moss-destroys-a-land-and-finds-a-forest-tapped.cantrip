@@ -1,0 +1,54 @@
+# Mwonvuli Acid-Moss ({2}{G}{G}): destroys the opponent's Island, then Bot1 searches for a Forest card that enters tapped, then
+# shuffles. "A Forest card" is one card with the subtype Forest, basic or not (CR 205.3i): an Island and two Forest cards are
+# refused, and Breeding Pool is found.
+
+[Bot1 Deck]
+Mwonvuli Acid-Moss
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Forest
+Plains
+Swamp
+Mountain
+Forest
+Island x20
+Breeding Pool
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mwonvuli Acid-Moss.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Forest; Breeding Pool)
+Bot1.Search(Breeding Pool)
+
+[Expect]
+Bot1.Battlefield = Breeding Pool; Forest; Mox Emerald; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Breeding Pool.Tapped = true
+Bot1.Hand = Mountain; Plains; Swamp
+Bot1.Graveyard = Mwonvuli Acid-Moss
+Bot2.Graveyard = Island
+Bot1.Library.Count = 21
+Bot1.Shuffles = 1
+Stack.Count = 0

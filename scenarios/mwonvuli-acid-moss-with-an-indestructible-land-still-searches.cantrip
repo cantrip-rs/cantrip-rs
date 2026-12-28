@@ -1,0 +1,31 @@
+# Mwonvuli Acid-Moss at Bot2's Darksteel Citadel, an indestructible land: the Citadel is not destroyed (CR 702.12b), and the
+# search is made all the same, since it does not depend on the land being destroyed.
+
+[Bot1 Deck]
+Mwonvuli Acid-Moss
+Mox Emerald
+Black Lotus
+Swamp x5
+Forest
+Swamp x5
+
+[Bot2 Deck]
+Darksteel Citadel
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mwonvuli Acid-Moss.Cast(Bot2.Battlefield.Darksteel Citadel)
+Bot1.Search(Forest)
+
+[Expect]
+Bot2.Battlefield = Darksteel Citadel
+Bot1.Battlefield = Forest; Mox Emerald
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Shuffles = 1
