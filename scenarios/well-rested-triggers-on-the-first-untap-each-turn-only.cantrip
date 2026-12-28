@@ -1,0 +1,77 @@
+# Well Rested: "Enchanted creature has 'Whenever this creature becomes untapped, put two +1/+1 counters on it, then you gain
+# 2 life and draw a card. This ability triggers only once each turn.'" On turn 9 Twiddles tap and untap Bot1's Llanowar
+# Elves twice: the ability triggers for the first untap only, and Bot1's library of 20 is 19 with the card drawn. Elves tapped for mana on turn 10 untap in Bot1's turn 11 untap
+# step, and it triggers again, going on the stack at upkeep (the 2024-03-08 ruling).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Llanowar Elves
+Well Rested
+Mox Sapphire
+Black Lotus
+Twiddle
+Twiddle
+Twiddle
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Well Rested.Cast(Llanowar Elves)
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Hand.Twiddle.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 2
+? Bot1.Library.Count = 19
+Bot1.Hand.Twiddle.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot1.Hand.Twiddle.Cast(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Stack.Count = 0
+? Bot1.Life = 22
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+[T11 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Llanowar Elves.Power = 5
+Bot1.Library.Count = 17
