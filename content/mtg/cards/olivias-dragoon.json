@@ -1,0 +1,8 @@
+{
+  "name": "Olivia's Dragoon",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Vampire Berserker",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Discard a card: This creature gains flying until end of turn."
+}

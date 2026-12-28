@@ -1,0 +1,30 @@
+# Olivia's Dragoon: "Discard a card" is the whole cost. Bot1 has no card left in hand, so the ability is refused (CR
+# 118.3).
+[Bot1 Deck]
+Olivia's Dragoon
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Olivia's Dragoon.Cast
+Bot1.Pass
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 0
+! Bot1.Battlefield.Olivia's Dragoon.Activate(Cost: short)
+[Expect]
+Turn = 1
+Bot1.Battlefield.Olivia's Dragoon.Tapped = false
+Bot1.Hand.Count = 0
