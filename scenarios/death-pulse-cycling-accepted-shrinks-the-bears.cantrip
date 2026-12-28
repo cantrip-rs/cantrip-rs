@@ -1,0 +1,49 @@
+# Death Pulse cycling {1}{B}{B}: on turn 3 Bot1 taps Black Lotus (BBB) and cycles it. Its trigger asks whether target
+# creature gets -1/-1; Bot1 accepts, so Bot2's Grizzly Bears (2/2) becomes 1/1 until end of turn.
+# On turn 4 the Bears is 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Swamp
+Death Pulse
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Death Pulse.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Life = 20
+Bot2.Life = 20

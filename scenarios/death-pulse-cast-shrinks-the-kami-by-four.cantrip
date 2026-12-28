@@ -1,0 +1,48 @@
+# Death Pulse's spell gives target creature -4/-4. Bot2's Kami of Old Stone (1/7) becomes -3/3 (a -3/-4 mutant makes it -2/3).
+# On turn 2 Bot2 casts Kami as in the Slice and Dice scenario; on turn 3 Bot1 taps Black Lotus (BBB) and a Swamp for four mana
+# ({2}{B}{B}) and casts Death Pulse at it.
+# On turn 4 the Kami is 1/7 again.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Swamp
+Death Pulse
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Kami of Old Stone
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Kami of Old Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Death Pulse.Cast(Bot2.Battlefield.Kami of Old Stone)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Kami of Old Stone.Power = -3
+? Bot2.Battlefield.Kami of Old Stone.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Kami of Old Stone.Power = 1
+Bot2.Battlefield.Kami of Old Stone.Toughness = 7
+Bot1.Graveyard.Count = 2
