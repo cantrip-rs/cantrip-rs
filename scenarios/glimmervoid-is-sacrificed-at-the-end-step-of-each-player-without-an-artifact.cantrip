@@ -1,0 +1,38 @@
+# "At the beginning of the end step, if you control no artifacts, sacrifice this land": with a Mox it doesn't trigger on Bot1's
+# turn; Bot2 shatters the Mox on its own turn, and at Bot2's end step ("the", every one) Glimmervoid goes.
+
+[Bot1 Deck]
+Glimmervoid
+Mox Ruby
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Shatter
+Island x20
+
+[Actions]
+Bot1.Hand.Glimmervoid.Play
+Bot1.Battlefield.Glimmervoid.Activate(Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Ruby)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Bot1.Graveyard = Glimmervoid; Mox Ruby

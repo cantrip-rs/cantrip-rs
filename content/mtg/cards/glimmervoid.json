@@ -1,0 +1,5 @@
+{
+  "name": "Glimmervoid",
+  "type": "Land",
+  "oracleText": "At the beginning of the end step, if you control no artifacts, sacrifice this land.\n{T}: Add one mana of any color."
+}
