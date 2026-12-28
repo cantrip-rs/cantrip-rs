@@ -1,0 +1,73 @@
+# Gideon's Resolve enters and triggers. With the enters trigger on the stack Bot1 activates Lion's Eye Diamond, which discards the hand,
+# Gideon, Martial Paragon with it. Bot1 accepts the "may" and searches only the graveyard: an Island there is refused, Gideon, Martial
+# Paragon is found and revealed, and the library is neither searched nor shuffled (CR 701.23, 701.24), so it keeps its order.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Gideon's Resolve
+Memnite
+Lion's Eye Diamond
+Gideon, Martial Paragon
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gideon's Resolve.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Gideon, Martial Paragon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand = Gideon, Martial Paragon
+Bot1.Revealed = Gideon, Martial Paragon
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest

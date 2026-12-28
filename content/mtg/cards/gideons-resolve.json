@@ -1,0 +1,6 @@
+{
+  "name": "Gideon's Resolve",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, you may search your library and/or graveyard for a card named Gideon, Martial Paragon, reveal it, and put it into your hand. If you search your library this way, shuffle.\nCreatures you control get +1/+1."
+}
