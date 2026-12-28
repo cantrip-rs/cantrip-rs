@@ -819,6 +819,14 @@ pub fn itself_while_you_control_an_artifact(view: &dyn LayerQuery, source: Objec
     affected == source && artifacts_you_control(view, source) > 0
 }
 
+/// "As long as you control a token, this creature gets ..." (CR 604.1, 111.1, 613.1f) as `StaticDef::affects`: only the source itself,
+/// and only while its controller (as the control-changing effects of layer 2 leave it) controls a token, whatever the token is.
+/// Druid of the Spade and Briarbridge Tracker print it.
+pub fn itself_while_you_control_a_token(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    let you = q.controller(source);
+    source == affected && q.state().battlefield().iter().any(|&id| q.state().obj(id).token && q.controller(id) == you)
+}
+
 /// Metalcraft (CR 207.2c) on a static ability, "as long as you control three or more artifacts, this creature gets ...": the
 /// source itself, while its controller controls three or more artifacts as the earlier layers left them (CR 613.1f, 604.1).
 /// Ardent Recruit, Carapace Forger, Chrome Steed, Ghalma's Warden and Razorfield Rhino print it with a +P/+T effect (`plus_pt`).

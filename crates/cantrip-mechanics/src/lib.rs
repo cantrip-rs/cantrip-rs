@@ -356,7 +356,8 @@ pub fn your_turn(q: &dyn Query, asker: &Asker) -> bool {
 
 /// "If it's not your turn" (CR 118.9 for an alternative cost, CR 603.4 for an intervening "if"): the ability's or spell's
 /// controller is not the active player. Force of Negation, Force of Vigor and Force of Virtue print it on an alternative cost;
-/// Lighthouse Chronologist prints it as an intervening "if" on each end step.
+/// Lighthouse Chronologist prints it as an intervening "if" on each end step. "Activate only during an opponent's turn" (CR 602.5b),
+/// which Lavinia, Foil to Conspiracy prints, is the same question: the active player is you or an opponent.
 pub fn not_your_turn(q: &dyn Query, asker: &Asker) -> bool {
     !your_turn(q, asker)
 }

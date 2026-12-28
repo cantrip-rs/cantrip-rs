@@ -2901,6 +2901,11 @@ pub mod filters {
     pub fn food(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
         q.chars(id).has_subtype(Subtype::Food)
     }
+    /// A Clue (CR 111.10f, 205.3g): any artifact with the subtype, a token or not. Alquist Proft, Master Sleuth sacrifices one and
+    /// Tamiyo's Journal three.
+    pub fn clue(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+        q.chars(id).has_subtype(Subtype::Clue)
+    }
     /// "A [subtype] attached to this permanent" (CR 701.21a, 301.5c, 303.4): a permanent of the subtype, in the word the source's text has
     /// now (CR 612), attached to the source of the cost. Ronin, Shadow Stalker sacrifices an Equipment and Faunsbane Troll an Aura.
     pub fn subtype_attached_to_this<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {

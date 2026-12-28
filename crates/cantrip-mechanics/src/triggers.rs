@@ -4661,6 +4661,27 @@ pub fn another_creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Ev
     }
 }
 
+/// "Whenever a permanent you control leaves the battlefield, if it had counters on it" (CR 603.6c, 603.10a, 603.4): looked back
+/// on, so the permanent is judged as it last was on the battlefield - under the controller it last had, with counters of any
+/// kind, wherever it went. Each permanent is its own event, so permanents leaving together trigger once each, and the source
+/// leaving with them still sees them. The trigger is about that permanent. Resourceful Defense prints it.
+pub fn permanent_you_control_with_counters_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, .. }
+            if from.is(ZoneKind::Battlefield) && q.obj(*old).controller == me.controller && q.obj(*old).has_counters() =>
+        {
+            Fired::about(Target::Object(*old))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever another permanent you control leaves the battlefield, if it had counters on it" (CR 603.6c, 603.10a, 603.4):
+/// `permanent_you_control_with_counters_leaves` of a permanent other than the source. Angelic Sleuth prints it.
+pub fn another_permanent_you_control_with_counters_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    permanent_you_control_with_counters_leaves(q, me, event).filter(|fired| fired.subject != Target::Object(me.source))
+}
+
 /// "Whenever one or more other creatures you control leave the battlefield without dying" (CR 603.6c, 603.10a): the creatures
 /// other than the source; add `.once_per_batch()` for "one or more". Dour Port Mage prints it.
 pub fn another_creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
