@@ -1,0 +1,40 @@
+# Unfulfilled Desires' {1} cost cannot be paid right after casting it on T3: Mox Sapphire, Mox Jet and Island were all tapped for the cast, so the activation is refused; no life is paid and no card drawn.
+# Library 27 - 7 - 1 (T3) = 19.
+
+[Bot1 Deck]
+Unfulfilled Desires
+Mox Sapphire
+Mox Jet
+Island
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Unfulfilled Desires.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Unfulfilled Desires.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Library.Count = 19
+Bot1.Graveyard.Count = 0
