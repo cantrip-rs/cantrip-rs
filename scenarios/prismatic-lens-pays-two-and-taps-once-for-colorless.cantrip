@@ -1,0 +1,34 @@
+# Prismatic Lens costs {2}: Mox Emerald and Mox Sapphire pay it on turn 3. With both Moxen tapped and the pool empty, "{1}, {T}:
+# Add one mana of any color." is refused, for nothing pays its {1} (CR 118.3). The Lens, an artifact and so not summoning sick
+# (CR 302.6), then taps for exactly {C}, and a second {T} is refused.
+
+[Bot1 Deck]
+Prismatic Lens
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prismatic Lens.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+! Bot1.Battlefield.Prismatic Lens.Activate(Ability: {1}; Color: Blue; Cost: short)
+Bot1.Battlefield.Prismatic Lens.Activate(Ability: {T})
+? Bot1.Mana = {C}
+! Bot1.Battlefield.Prismatic Lens.Activate(Ability: {T})
+
+[Expect]
+Bot1.Battlefield.Prismatic Lens.Tapped = true
