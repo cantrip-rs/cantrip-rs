@@ -1,0 +1,6 @@
+{
+  "name": "Vorpal Sword",
+  "manaCost": "{B}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +2/+0 and has deathtouch.\n{5}{B}{B}{B}: Until end of turn, this Equipment gains \"Whenever equipped creature deals combat damage to a player, that player loses the game.\"\nEquip {B}{B}"
+}
