@@ -1,0 +1,68 @@
+# Team Pennant (+1/+1, vigilance and trample; equip creature token {1}; equip {3}). Turn 1: Lingering Souls makes Spirit Token#1 and Spirit Token#2 (1/1 flying).
+# Turn 3 the Pennant is cast with Mox Pearl; Mox Jet pays "Equip creature token" onto Spirit Token#1 (2/2, flying, vigilance, trample). The token
+# equip onto non-token Memnite is refused, and so is the {3} equip with only Mox Ruby untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Lingering Souls
+Team Pennant
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Team Pennant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Team Pennant.Activate(Bot1.Battlefield.Spirit Token#1; Ability: Equip creature token)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Team Pennant.Activate(Bot1.Battlefield.Memnite; Ability: Equip creature token)
+! Bot1.Battlefield.Team Pennant.Activate(Bot1.Battlefield.Memnite; Ability: Equip {3}; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Team Pennant.AttachedTo = Spirit Token
+Bot1.Battlefield.Spirit Token#1.Power = 2
+Bot1.Battlefield.Spirit Token#1.Toughness = 2
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying; Trample; Vigilance
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#2.Toughness = 1
+Bot1.Battlefield.Spirit Token#2.Keywords = Flying
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Life = 20
