@@ -111,6 +111,7 @@ with a break that makes that line fail - a line, not a scenario of its own. Skip
 - "As it last existed" is shown only if the object had really left before the ability resolved: check where it is first.
 - An ability a permanent gives (`AbilityRef::delayed(card, n)`) is found on the card the running ability belongs to, `item.ability.card`,
   never `g.obj(item.object).card`: a Clone of it has its own printed card there. It owes a Clone when the card's own code gives one.
+- A die's results table is written with its printed ranges and an empty `_` arm: a modified result outside them (0, 21) does nothing (CR 706.3a).
 - CR 603.10a (a trigger that looks back) is for zone changes and the few events it lists. "Triggers though it died in the same
   combat damage" is CR 603.10 with 704.3: it was still there right after the damage.
 - Each coloured symbol of a cost is broken to generic ({2}{U}{B} as {3}{B}), not only to another colour.
