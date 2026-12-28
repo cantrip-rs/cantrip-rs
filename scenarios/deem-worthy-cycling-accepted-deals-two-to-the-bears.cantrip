@@ -1,0 +1,44 @@
+# Deem Worthy cycling {3}{R}: on turn 3 Bot1 taps Black Lotus (RRR) and one Mountain and cycles it. The trigger
+# lets it deal 2 damage to target creature; Bot1 accepts and targets Bot2's Grizzly Bears (2/2), which dies.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Deem Worthy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Deem Worthy.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2

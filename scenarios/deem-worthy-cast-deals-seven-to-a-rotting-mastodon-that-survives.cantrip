@@ -1,0 +1,50 @@
+# Deem Worthy's spell deals 7 damage to target creature. Bot2's Rotting Mastodon is 2/8, so 7 damage leaves it alive with Damage = 7;
+# an 8-damage mutant kills it. On turn 2 Bot2 plays a Swamp and casts Black Lotus. On turn 4 Bot2 taps Black Lotus (BBB) and two Swamps
+# for Rotting Mastodon ({4}{B}). On turn 5 Bot1 taps Black Lotus (RRR) and its two Mountains for five mana ({4}{R}) and casts Deem Worthy at it.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Deem Worthy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Rotting Mastodon
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Battlefield.Swamp#2.Activate
+Bot2.Hand.Rotting Mastodon.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Deem Worthy.Cast(Bot2.Battlefield.Rotting Mastodon)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Rotting Mastodon.Damage = 7
+Bot1.Graveyard.Count = 2

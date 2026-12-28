@@ -1,0 +1,45 @@
+# Deem Worthy's spell deals 7 damage to target creature. Bot2's Kami of Old Stone is 1/7, so 7 damage kills it (a 6-damage mutant
+# would leave it alive). On turn 2 Bot2 taps Black Lotus (GGG) and Plains for Kami; on turn 3 Bot1 taps Black Lotus (RRR) and
+# its two Mountains for five mana ({4}{R}) and casts Deem Worthy at the Kami.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Mountain
+Deem Worthy
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Kami of Old Stone
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Kami of Old Stone.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Deem Worthy.Cast(Bot2.Battlefield.Kami of Old Stone)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Kami of Old Stone = (absent)
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2

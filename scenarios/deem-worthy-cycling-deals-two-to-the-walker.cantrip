@@ -1,0 +1,37 @@
+# Deem Worthy's cycle trigger deals 2 damage to target creature. Bot2's Phyrexian Walker is 0/3, so it survives 2 damage with Damage = 2
+# (a 3-damage mutant kills it). Bot2 casts the Walker for {0} on turn 2. On turn 3 Bot1 taps Black Lotus (RRR) and one Mountain
+# (four mana for the {3}{R} cycling cost), cycles Deem Worthy, and accepts the trigger, which targets the only creature.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Deem Worthy
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Deem Worthy.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 2
+Bot1.Graveyard.Count = 2
