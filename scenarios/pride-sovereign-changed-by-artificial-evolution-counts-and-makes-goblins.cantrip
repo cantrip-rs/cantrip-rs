@@ -1,0 +1,49 @@
+# Pride Sovereign after Artificial Evolution, Cat to Goblin (CR 612.2): its ability makes two Goblin tokens with lifelink (CR
+# 612.2a), and it gets +1/+1 for each of them and not for Savannah Lions, a Cat.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Pride Sovereign
+Artificial Evolution
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pride Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Pride Sovereign)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cat)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pride Sovereign.Power = 2
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Pride Sovereign.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Token#2.Keywords = Lifelink
+Bot1.Battlefield.Pride Sovereign.Power = 4
+Bot1.Battlefield.Pride Sovereign.Toughness = 4

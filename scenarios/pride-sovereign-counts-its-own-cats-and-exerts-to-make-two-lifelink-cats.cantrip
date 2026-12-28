@@ -1,0 +1,53 @@
+# Pride Sovereign: "+1/+1 for each other Cat you control" counts neither itself nor the opponent's Savannah Lions; "{W}, {T},
+# Exert this creature" makes two 1/1 white Cat tokens with lifelink (CR 701.43a), and it stays tapped through its
+# controller's next untap step but not the one after.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Pride Sovereign
+Plains x3
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Forest x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pride Sovereign.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pride Sovereign.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Pride Sovereign.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Pride Sovereign.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pride Sovereign.Power = 4
+? Bot1.Battlefield.Pride Sovereign.Toughness = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Pride Sovereign.Tapped = true
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Pride Sovereign.Tapped = false
+Bot1.Battlefield.Cat Token#1.Keywords = Lifelink
+Bot1.Battlefield.Cat Token#2.Colors = White
+Bot1.Battlefield.Cat Token#2.Power = 1
