@@ -1,0 +1,49 @@
+# Goldmane Griffin: Bot1's search covers only Bot1's own library and graveyard. Bot2's library holds Ajani, Inspiring Leader on top which
+# Bot1 does not search, so it finds nothing and shuffles its own library, because it was searched (CR 701.23, 701.24). Bot2's library is
+# untouched.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Goldmane Griffin
+Island
+Island
+Island
+Island x10
+Forest
+
+[Bot2 Deck]
+Island x7
+Ajani, Inspiring Leader
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goldmane Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 11
+Bot1.Library.Top = Forest
+Bot2.Library.Top = Ajani, Inspiring Leader
+Bot2.Library.Count = 13
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
