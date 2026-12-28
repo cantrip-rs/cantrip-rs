@@ -1,0 +1,45 @@
+# Oath of Teferi (its ruling, CR 303.4f): the Pacifism it exiled from the Memnite returns at the next end step, and its owner chooses
+# what it enchants then: the Ornithopter.
+
+[Bot1 Deck]
+Black Lotus x3
+Memnite
+Ornithopter
+Pacifism
+Oath of Teferi
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pacifism.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Oath of Teferi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+? Exile = Pacifism
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+
+[Expect]
+Exile =
+Bot1.Battlefield.Pacifism.AttachedTo = Ornithopter

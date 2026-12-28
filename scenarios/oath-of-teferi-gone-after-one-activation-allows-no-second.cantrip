@@ -1,0 +1,55 @@
+# Oath of Teferi (CR 606.3, 611.3a): its permission holds only while it is there. Jace has been activated once this turn when Bot1
+# Boomerangs the Oath, and may not be activated again.
+
+[Bot1 Deck]
+Black Lotus x3
+Jace Beleren
+Oath of Teferi
+Memnite
+Boomerang
+Mox Sapphire x2
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Oath of Teferi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Oath of Teferi)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Jace Beleren; Memnite; Mox Sapphire; Mox Sapphire
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 5

@@ -1,0 +1,73 @@
+# Oath of Teferi (CR 606.3, 603.7): Jace used once before the Oath arrives may be used once more that turn and no more, twice
+# again next turn; the other permanent exiled (not the Oath itself) returns at the next end step. The opponent's Jace gets no
+# second activation.
+
+[Bot1 Deck]
+Black Lotus x2
+Jace Beleren
+Memnite
+Mox Sapphire
+Mox Pearl
+Oath of Teferi
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Oath of Teferi.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Oath of Teferi)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 7
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Jace Beleren.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 11
