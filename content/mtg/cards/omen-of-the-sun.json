@@ -1,0 +1,9 @@
+{
+  "name": "Omen of the Sun",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment",
+  "oracleText": "Flash\nWhen this enchantment enters, create two 1/1 white Human Soldier creature tokens and you gain 2 life.\n{2}{W}, Sacrifice this enchantment: Scry 2.",
+  "keywords": [
+    "Flash"
+  ]
+}

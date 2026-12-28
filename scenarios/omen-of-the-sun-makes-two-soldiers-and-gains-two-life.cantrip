@@ -1,0 +1,27 @@
+# Omen of the Sun's enters trigger creates two 1/1 white Human Soldier tokens and gains 2 life; the Moxen pay {2}{W}.
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Omen of the Sun
+Plains x3
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Omen of the Sun.Cast
+[Expect]
+Bot1.Life = 22
+Bot1.Battlefield.Human Soldier Token#1.Colors = White
+Bot1.Battlefield.Human Soldier Token#2.Toughness = 1
+Bot1.Battlefield.Human Soldier Token#3 = (absent)
+Bot1.Battlefield.Omen of the Sun.Keywords = Flash
