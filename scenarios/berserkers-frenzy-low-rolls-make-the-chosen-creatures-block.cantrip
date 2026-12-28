@@ -1,0 +1,55 @@
+# Berserker's Frenzy rolls 3 and 14 and keeps the 14 (CR 706.6), the top of the first row: Bot1 chooses Bot2's Grizzly Bears, which
+# must block the attacking Leatherback Baloth; Bot2 can't declare no blockers. Cast before combat. A second copy can't be cast
+# once combat is over (CR 506.8d).
+
+[Dice]
+3; 14
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Leatherback Baloth
+Berserker's Frenzy
+Berserker's Frenzy
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Elvish Mystic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Leatherback Baloth.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Berserker's Frenzy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Attack(Leatherback Baloth > Bot2)
+! Bot2.Block(Count: 0)
+! Bot2.Block(Elvish Mystic > Leatherback Baloth)
+Bot2.Block(Grizzly Bears > Leatherback Baloth)
+[T3 Bot1.Main2]
+! Bot1.Hand.Berserker's Frenzy.Cast
+
+[Expect]
+Bot1.DiceRolled = d20: 14
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Elvish Mystic.Damage = 0
+Bot2.Life = 20

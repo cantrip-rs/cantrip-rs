@@ -1,0 +1,6 @@
+{
+  "name": "Berserker's Frenzy",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Cast this spell only before combat or during combat before blockers are declared.\nRoll two d20 and ignore the lower roll.\n1—14 | Choose any number of creatures. They block this turn if able.\n15—20 | You choose which creatures block this turn and how those creatures block."
+}
