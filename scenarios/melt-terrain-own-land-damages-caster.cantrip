@@ -1,0 +1,22 @@
+# Melt Terrain destroys the caster's own Mountain, and the 2 damage goes to Bot1, the land's last controller (CR 608.2h).
+[Bot1 Deck]
+Melt Terrain
+Black Lotus
+Mountain
+Mountain x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Melt Terrain.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20

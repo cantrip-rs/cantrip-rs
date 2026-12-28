@@ -1,0 +1,46 @@
+# Melt Terrain: "that land's controller" is the player who controlled it as it was destroyed (CR 608.2h). Bot2 took Bot1's Swamp with
+# Annex; Bot1 destroys it. Bot2 is dealt 2 and Bot1, whose graveyard it goes to, nothing.
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x6
+Swamp
+Melt Terrain
+Swamp x20
+[Bot2 Deck]
+Gleemox x4
+Annex
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot2.Hand.Annex.Cast(Bot1.Battlefield.Swamp)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Melt Terrain.Cast(Bot2.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Graveyard = Melt Terrain; Swamp
+Bot2.Graveyard = Annex
+Turn = 3

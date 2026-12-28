@@ -1,0 +1,6 @@
+{
+  "name": "Melt Terrain",
+  "manaCost": "{2}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Melt Terrain deals 2 damage to that land's controller."
+}
