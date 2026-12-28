@@ -1,0 +1,57 @@
+# Legion's Landing // Adanto, the First Fort: a Vampire with lifelink as it enters. Attacking with two creatures does nothing;
+# attacking with three, the Landing none of them, transforms it (CR 701.27a). The Fort adds {W} and for {2}{W} makes another.
+
+[Bot1 Deck]
+Mox Pearl
+Legion's Landing
+Memnite
+Ornithopter
+Mox Ruby
+Mox Sapphire
+Plains
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Legion's Landing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Token.Keywords = Lifelink
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Vampire Token > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Vampire Token > Bot2; Memnite > Bot2; Ornithopter > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Adanto, the First Fort.Types = Land
+[T7 Bot1.Main1]
+Bot1.Battlefield.Adanto, the First Fort.Activate(Ability: Add)
+? Bot1.Mana = {W}
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Adanto, the First Fort.Activate(Ability: Vampire)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Battlefield.Vampire Token#2.Power = 1
+Bot1.Battlefield.Legion's Landing = (absent)
