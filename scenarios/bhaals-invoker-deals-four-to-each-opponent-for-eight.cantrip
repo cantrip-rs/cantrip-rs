@@ -1,0 +1,34 @@
+# Seven mana does not pay {8}. With the eighth, both of Bot1's opponents are dealt 4 and Bot1 nothing.
+
+[Bot1 Deck]
+Black Lotus x3
+Gleemox x2
+Bhaal's Invoker
+Mountain x13
+
+[Bot2 Deck]
+Island x15
+
+[Bot3 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bhaal's Invoker.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+! Bot1.Battlefield.Bhaal's Invoker.Activate(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Bhaal's Invoker.Activate
+? Bot1.Mana =
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 16
+Bot3.Life = 16
