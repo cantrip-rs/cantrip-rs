@@ -4163,11 +4163,12 @@ pub fn artifact_put_into_a_graveyard_from_the_battlefield(q: &dyn Query, _source
 }
 
 /// "Whenever a creature enters" (CR 603.6a): a creature under any player's control, a token as much as a card, this permanent
-/// itself included if it enters as one. Beck (of Beck // Call), Blasting Station and Intruder Alarm print it.
+/// itself included if it enters as one. The entering creature is the trigger's subject. Aether Flash, Beck (of Beck // Call),
+/// Blasting Station and Intruder Alarm print it.
 pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) => {
-            Fired::PLAIN
+            Fired::about(Target::Object(*new))
         }
         _ => None,
     }
