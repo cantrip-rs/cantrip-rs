@@ -1,0 +1,6 @@
+{
+  "name": "Fodder Tosser",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}, Discard a card: This artifact deals 2 damage to target player or planeswalker."
+}

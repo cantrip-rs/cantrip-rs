@@ -1,0 +1,29 @@
+# Fodder Tosser ({3}): "{T}, Discard a card: This artifact deals 2 damage to target player or planeswalker." Black Lotus (red) pays
+# the cast on turn 1. On turn 3 Bot1 discards an Island as the cost, and Bot2 goes from 20 to 18.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Fodder Tosser
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fodder Tosser.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fodder Tosser.Activate(Bot2)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Fodder Tosser.Tapped = true
+Bot2.Life = 18
+Bot1.Graveyard = Island; Black Lotus
