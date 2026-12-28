@@ -1,0 +1,43 @@
+# Assassin's Strike targets a creature: with the mana in the pool Mox Pearl is refused, and Bot1's own Ornithopter may be
+# the target. It is destroyed and Bot1, its controller, discards the Island it chooses.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Assassin's Strike
+Island
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Assassin's Strike.Cast(Mox Pearl)
+Bot1.Hand.Assassin's Strike.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Turn = 3
+Bot1.Hand = Swamp
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Graveyard.Count = 4
+Bot2.Hand.Count = 7
