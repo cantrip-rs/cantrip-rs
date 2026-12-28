@@ -1,0 +1,55 @@
+# Arms Dealer's ability can't be paid with four blue mana. With {R} and one more, Bot1 may not sacrifice Shield Sphere,
+# sacrifices Raging Goblin, and Bot2's Shield Sphere is dealt 4. The Dealer, a Goblin itself, is then sacrificed for 4 to
+# Bot1's own Shield Sphere. A player is refused.
+
+[Bot1 Deck]
+Gleemox x4
+Arms Dealer
+Raging Goblin
+Shield Sphere
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Arms Dealer.Cast
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Hand.Shield Sphere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Arms Dealer.Activate(Bot2.Battlefield.Shield Sphere; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Battlefield.Arms Dealer.Activate(Bot2)
+Bot1.Battlefield.Arms Dealer.Activate(Bot2.Battlefield.Shield Sphere)
+! Bot1.Choose(Shield Sphere)
+Bot1.Choose(Raging Goblin)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Shield Sphere.Damage = 4
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arms Dealer.Activate(Bot1.Battlefield.Shield Sphere)
+Bot1.Choose(Arms Dealer)
+
+[Expect]
+Bot2.Battlefield.Shield Sphere.Damage = 4
+Bot1.Battlefield.Shield Sphere.Damage = 4
+Bot1.Graveyard = Arms Dealer; Raging Goblin
