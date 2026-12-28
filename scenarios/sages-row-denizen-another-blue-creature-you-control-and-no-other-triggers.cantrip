@@ -1,0 +1,44 @@
+# Sage's Row Denizen: "Whenever another blue creature you control enters, target player mills two cards." Its own arrival on
+# turn 1 doesn't trigger it, and neither does Bot2's blue Spectral Sailor on turn 2. Bot1's own Sailor on turn 3 triggers it
+# once. Bot1 targets itself and mills the Swamp and the Plains.
+
+[Bot1 Deck]
+Black Lotus
+Sage's Row Denizen
+Mox Sapphire
+Spectral Sailor
+Island x4
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Spectral Sailor
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sage's Row Denizen.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Target(Bot1)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Graveyard = Plains; Swamp; Black Lotus
+Bot1.Library.Count = 10
+Bot2.Library.Count = 12
