@@ -1,0 +1,43 @@
+# In Search of Greatness: Brainstorm (instant) and Ponder (sorcery) both have mana value 1, which is 1 plus the greatest mana value
+# among the other permanents (two Forests, so 0). Neither is a permanent spell, so the upkeep trigger offers nothing (CR 608.2g,
+# 601.3e, 709.3b). The trigger is therefore not a choice: it just scries 1. The Plains on top goes to the bottom (the Island
+# was drawn on turn 3), so the next Plains is the one drawn in the draw step.
+
+[Bot1 Deck]
+Forest
+Forest
+In Search of Greatness
+Brainstorm
+Ponder
+Forest
+Mountain
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.In Search of Greatness.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 5
+? Stack.Count = 1
+Bot1.Arrange( | Plains)
+? Bot1.Library.Top = Plains
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Library.Top = Plains
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Count = 3
