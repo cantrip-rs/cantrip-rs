@@ -1,0 +1,42 @@
+# Dead Man's Chest: "exile cards equal to its power". Dead Weight makes Bot2's Ornithopter a -2/0, which dies with power -2: the
+# ability triggers and exiles no card (CR 107.1b).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Black Lotus
+Dead Man's Chest
+Dead Weight
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dead Man's Chest.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Dead Weight.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile =
+Bot1.Battlefield.Dead Man's Chest = (absent)

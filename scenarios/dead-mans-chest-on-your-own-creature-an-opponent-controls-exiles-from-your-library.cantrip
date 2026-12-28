@@ -1,0 +1,53 @@
+# Dead Man's Chest: "the top of its owner's library". Bot2's Control Magic takes Bot1's Memnite, so Bot1 may enchant it, and it
+# dies to Bot1's Lightning Bolt: its owner is Bot1, whose library loses its top card, Ornithopter (the 2018-01-19 ruling), and
+# Bot1 casts it.
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Mox Ruby
+Mox Pearl
+Dead Man's Chest
+Lightning Bolt
+Island
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dead Man's Chest.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot1.Battlefield.Ornithopter.Power = 0
