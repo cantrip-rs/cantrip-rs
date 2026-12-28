@@ -3614,14 +3614,15 @@ fn meld_as_one_event(cx: &mut Cx, first: ObjectId, second: ObjectId, controller:
     Ok(entered.first().copied().filter(|&id| cx.s().obj(id).zone.is(ZoneKind::Battlefield) && cx.s().merge_of(id).is_some()))
 }
 
-/// The continuous effects an effect putting `id` onto the battlefield gives it as it enters (`EntersAs`, CR 614.12, 613.1d,
-/// 613.1f): its types (layer 4) and colors (layer 5), then the abilities it loses and gains (layer 6), for as long as it is this object (CR
+/// The continuous effects an effect putting `id` onto the battlefield gives it as it enters (`EntersAs`, CR 614.12, 613.1c-d,
+/// 613.1f): its name (layer 3), its types (layer 4) and colors (layer 5), then the abilities it loses and gains (layer 6), for as long as it is this object (CR
 /// 611.2a, 400.7). They are the parts of one effect, at one timestamp (CR 613.7b), applied together in each layer
 /// (`layers::apply_parts`): an effect that depends on its being an Aura or a creature waits for all of it (CR 613.8b). Its source is
 /// the permanent itself, under its controller: none of these reads either.
 fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
     let controller = cx.s().obj(id).controller;
     let mut kinds = Vec::new();
+    kinds.extend(b.what.name.map(EffectKind::SetName));
     // "It's an Aura enchantment": an enchantment alone, whose enchantment type is Aura alone (CR 205.1a).
     if b.what.aura {
         kinds.push(EffectKind::SetTypes(TypeSet::of(&[CardType::Enchantment])));
@@ -3693,7 +3694,7 @@ fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
 /// Puts one object onto the battlefield as an effect says it is (`Game::put_onto_battlefield_as`, CR 614.12): the batch of
 /// one. The permanent, or None if it did not enter.
 pub fn put_onto_battlefield_becoming(cx: &mut Cx, id: ObjectId, controller: PlayerId, becomes: Becomes) -> R<Option<ObjectId>> {
-    Ok(put_onto_battlefield_becoming_all(cx, &[(id, controller, false)], &[], becomes)?.first().copied())
+    Ok(put_onto_battlefield_becoming_all(cx, &[(id, controller, becomes.what.tapped)], &[], becomes)?.first().copied())
 }
 
 /// Puts objects onto the battlefield together as an effect says they are (`Game::put_all_onto_battlefield_becoming`, CR 110.2a,
