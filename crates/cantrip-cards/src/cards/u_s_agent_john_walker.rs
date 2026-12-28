@@ -1,7 +1,7 @@
 use cantrip_api::*;
-use cantrip_mechanics::attach::{attached_object, equip};
+use cantrip_mechanics::attach::{attached_object, create_equipment_attached_to_this, equip};
 use cantrip_mechanics::statics::plus_pt;
-use cantrip_mechanics::{tokens, triggers};
+use cantrip_mechanics::triggers;
 use cantrip_oracle as oracle;
 
 /// The colorless Equipment artifact token named Sturdy Shield, "Equipped creature gets +1/+2" and equip {2}: the token's
@@ -17,15 +17,9 @@ pub static STURDY_SHIELD: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
-/// "Create a ... Sturdy Shield ... Attach it to U.S.Agent": one resolution, so the token is attached (CR 701.3b) to him if
-/// both are still on the battlefield.
+/// "Create a ... Sturdy Shield ... Attach it to U.S.Agent."
 fn create_and_attach_shield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let made = tokens::create(g, item.controller, &STURDY_SHIELD, 1)?;
-    let Some(&shield) = made.first() else { return Ok(()) };
-    if g.is_on_battlefield(item.object) {
-        g.attach(shield, item.object);
-    }
-    Ok(())
+    create_equipment_attached_to_this(g, item, &STURDY_SHIELD)
 }
 
 pub static CARD: CardDef = CardDef {

@@ -1,0 +1,53 @@
+# With Parallel Lives and Chatterfang, Squirrel General, U.S.Agent, John Walker's enters ability makes two Sturdy Shield
+# tokens and Squirrels. "Attach it to U.S.Agent, John Walker" is said of every token the effect makes (Parallel Lives' 2023-09-01 and Chatterfang's
+# 2021-06-18 rulings): both Equipment are attached, and a Squirrel, which is no Equipment, stays where it is (CR 701.3b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Parallel Lives
+Chatterfang, Squirrel General
+Mox Jet
+U.S.Agent, John Walker
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.U.S.Agent, John Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sturdy Shield#1.AttachedTo = U.S.Agent, John Walker
+Bot1.Battlefield.Sturdy Shield#2.AttachedTo = U.S.Agent, John Walker
+Bot1.Battlefield.U.S.Agent, John Walker.Power = 5
+Bot1.Battlefield.U.S.Agent, John Walker.Toughness = 6
+Bot1.Battlefield.Squirrel Token#1.AttachedTo = (absent)

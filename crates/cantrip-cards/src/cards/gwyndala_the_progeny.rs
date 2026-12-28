@@ -1,16 +1,10 @@
 use cantrip_api::*;
-use cantrip_mechanics::{attach, statics, targets, tokens, triggers};
+use cantrip_mechanics::{attach, statics, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "When Gwyndala enters, create a colorless Equipment artifact token named Neuroflux Heirloom with \"Equipped creature
-/// gets +1/+1\" and equip {2}. Attach it to Gwyndala." The created token is attached if Gwyndala is still a creature
-/// when this resolves (CR 301.5e, 701.3b).
+/// "Create a ... Neuroflux Heirloom ... Attach it to Gwyndala."
 fn create_heirloom_and_attach(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let made = tokens::create(g, item.controller, &NEUROFLUX_HEIRLOOM, 1)?;
-    if let Some(&heirloom) = made.first() {
-        g.attach(heirloom, item.object);
-    }
-    Ok(())
+    attach::create_equipment_attached_to_this(g, item, &NEUROFLUX_HEIRLOOM)
 }
 
 /// "Each Equipment token you control becomes a copy of target Equipment you control until end of turn." The target's

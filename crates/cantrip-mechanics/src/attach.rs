@@ -236,6 +236,22 @@ pub fn attach_together(g: &mut dyn Game, attachments: &[ObjectId], host: ObjectI
     Ok(attached)
 }
 
+/// "Create [an Equipment token]. Attach it to [this creature]" (CR 111.1, 701.3a), its name in the text being this creature: what the
+/// effect says of the token is true of each one it makes, should a replacement make more (Parallel Lives' 2023-09-01 and
+/// Chatterfang's 2021-06-18 rulings), so every Equipment made is attached, together (`attach_together`). A token of another kind made
+/// beside it is no Equipment and stays where it is, and none is attached once this creature has left (CR 701.3b, 400.7).
+/// U.S.Agent, John Walker and Gwyndala, the Progeny print it.
+pub fn create_equipment_attached_to_this(g: &mut dyn Game, item: &StackItem, equipment: &'static CardDef) -> Result<(), Suspend> {
+    let made = crate::tokens::create(g, item.controller, equipment, 1)?;
+    g.end_sentence();
+    if !targets::permanent(g, item.object) {
+        return Ok(());
+    }
+    let equipment: Vec<ObjectId> = made.into_iter().filter(|&token| targets::permanent(g, token) && g.chars(token).has_subtype(Subtype::Equipment)).collect();
+    attach_together(g, &equipment, item.object)?;
+    Ok(())
+}
+
 /// "The Curses attached to [a player]" (CR 303.4, 205.3h), whoever controls them, as the game is now. Curse of Thirst and Curse of
 /// Surveillance count them, and Curse of Misfortunes finds one with another name.
 pub fn curses_attached_to(q: &dyn Query, player: PlayerId) -> Vec<ObjectId> {
