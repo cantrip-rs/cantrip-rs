@@ -1,0 +1,45 @@
+# Kitsune Bonesetter's shield lasts this turn only (CR 615.7, 514.2): activated on turn 7 with no Bolt, it is tapped, so a second
+# activation that turn is refused (CR 602.2b / 602.5). On turn 8 Bot2's Lightning Bolt deals its 3 unprevented, and Bonesetter (0/1) dies.
+
+[Bot1 Deck]
+Black Lotus
+Kitsune Bonesetter
+Plains x5
+Plains x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kitsune Bonesetter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Kitsune Bonesetter.Activate(Bot1.Battlefield.Kitsune Bonesetter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kitsune Bonesetter.Activate(Bot1.Battlefield.Kitsune Bonesetter; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Kitsune Bonesetter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Kitsune Bonesetter; Plains; Black Lotus
