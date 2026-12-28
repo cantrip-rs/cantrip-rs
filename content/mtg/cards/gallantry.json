@@ -1,0 +1,6 @@
+{
+  "name": "Gallantry",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Target blocking creature gets +4/+4 until end of turn.\nDraw a card."
+}
