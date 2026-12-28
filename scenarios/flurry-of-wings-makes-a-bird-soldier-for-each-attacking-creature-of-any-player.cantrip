@@ -1,0 +1,54 @@
+# Flurry of Wings counts the attacking creatures, whoever controls them: cast in Bot1's main phase it makes nothing (the
+# 2009-05-01 ruling), and cast while Bot2's two Memnites attack, two 1/1 white Bird Soldiers with flying for Bot1. Bot1's own
+# untapped Memnite is no attacker.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Flurry of Wings
+Flurry of Wings
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flurry of Wings.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flurry of Wings.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bird Soldier Token#1.Power = 1
+Bot1.Battlefield.Bird Soldier Token#2.Toughness = 1
+Bot1.Battlefield.Bird Soldier Token#1.Colors = White
+Bot1.Battlefield.Bird Soldier Token#2.Keywords = Flying
+Bot1.Battlefield.Bird Soldier Token#3 = (absent)
+Bot1.Battlefield.Count = 5
