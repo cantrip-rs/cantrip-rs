@@ -1923,7 +1923,7 @@ pub fn first_target_cant_block_this_turn(g: &mut dyn Game, item: &StackItem) -> 
 /// "[This] deals `N` damage to [target]. If it's a creature, it can't block this turn." (CR 120.3, 509.1b, 611.2a): the target is
 /// judged a creature as the damage is about to be dealt. The restriction is an effect on that creature, not an ability it gains; it
 /// does not depend on the damage, and one that dies is a new object it does not follow (CR 400.7). Nothing at a target no longer
-/// legal (CR 608.2b). Duel Tactics (whose target is always a creature) and Searing Barb print it.
+/// legal (CR 608.2b). Duel Tactics and Mugging (whose target is always a creature) and Searing Barb print it.
 pub fn damage_first_target_and_a_creature_cant_block_this_turn<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let creature = crate::targets::object(g, item, 0).filter(|&id| g.chars(id).is(CardType::Creature));
     crate::damage_target(g, item, 0, N);
