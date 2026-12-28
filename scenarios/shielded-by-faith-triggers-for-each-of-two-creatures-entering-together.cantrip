@@ -1,0 +1,56 @@
+# Shielded by Faith triggers once for each creature that enters: Dragon Fodder's two Goblins make two triggers, and Bot1 takes the
+# Aura from Grizzly Bears to one Goblin and then on to the other.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Grizzly Bears
+Shielded by Faith
+Plains
+Dragon Fodder
+Plains x20
+
+[Bot2 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shielded by Faith.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Shielded by Faith; Shielded by Faith)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+? Bot1.Battlefield.Shielded by Faith.AttachedTo = Goblin Token
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Goblin Token#2.Keywords = Indestructible
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Goblin Token#1.Keywords = Indestructible
+Bot1.Battlefield.Goblin Token#2.Keywords = (absent)
