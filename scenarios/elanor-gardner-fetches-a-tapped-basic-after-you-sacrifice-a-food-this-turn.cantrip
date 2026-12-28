@@ -1,0 +1,45 @@
+# Elanor Gardner (CR 603.4, 701.23): her Food eaten, the end step's "may search" puts a basic land onto the battlefield tapped, not a
+# Tundra. On her next turn nothing has been sacrificed, so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Emerald
+Elanor Gardner
+Island x5
+Forest
+Tundra
+Island x5
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elanor Gardner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Black Lotus; Elanor Gardner; Food Token; Mox Emerald
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Tundra)
+Bot1.Search(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
