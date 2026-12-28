@@ -1,0 +1,74 @@
+# Poppet Factory (CR 613.1f, 613.4b, 702.147a): two Zombies and a Treasure are not three creature tokens, so on turn 5 nothing
+# triggers. On turn 7, as Poppet Factory: Karn's Construct, which would get +1/+1 for each artifact, is 3/3; the Treasure, no
+# creature, keeps its mana ability, which pays for a Rancor; the Zombie that gets the Rancor has trample, granted later, and is
+# 5/3; and two other Zombies attack and aren't sacrificed.
+
+[Bot1 Deck]
+Poppet Stitcher
+Black Lotus
+Mox Ruby
+Mountain
+Strike It Rich
+Lava Dart
+Karn, Scion of Urza
+Rancor
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Poppet Stitcher.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Zombie Token#2.Power = 2
+? Bot1.Battlefield.Treasure Token.Token = true
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Karn, Scion of Urza.Cast
+Bot1.Pass
+Bot1.Battlefield.Karn, Scion of Urza.Activate(Ability: Create a 0/0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Construct Token.Power = 3
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Construct Token.Power = 3
+? Bot1.Battlefield.Construct Token.Toughness = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Treasure Token.Activate(Color: Green)
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Zombie Token#3)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Zombie Token#1 > Bot2; Zombie Token#2 > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Poppet Factory.Types = Artifact
+Bot1.Battlefield.Zombie Token#1.Tapped = true
+Bot1.Battlefield.Zombie Token#2.Tapped = true
+Bot1.Battlefield.Zombie Token#3.Power = 5
+Bot1.Battlefield.Zombie Token#3.Toughness = 3
+Bot1.Battlefield.Zombie Token#3.Keywords = Trample
+Bot2.Life = 12

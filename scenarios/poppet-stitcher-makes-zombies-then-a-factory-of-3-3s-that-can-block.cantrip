@@ -1,0 +1,82 @@
+# Poppet Stitcher // Poppet Factory (CR 603.4, 702.147a, 613.1f, 613.4b, 701.27g): an instant or sorcery makes a 2/2 black Zombie
+# with decayed. At Bot1's upkeep with two tokens nothing triggers; with three it may transform - declined once, then taken. As
+# Poppet Factory, Bot1's creature tokens lose decayed and are 3/3, so one can block Bot2's Memnite; Grizzly Bears, no token, stays
+# 2/2. Transformed back, the tokens have decayed again.
+
+[Bot1 Deck]
+Poppet Stitcher
+Black Lotus
+Mox Ruby
+Mountain
+Lava Dart
+Shock
+Grizzly Bears
+Mox Emerald
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Poppet Stitcher.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot1.Pass
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token#2.Power = 2
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Zombie Token#3.Power = 2
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Zombie Token#3.Keywords = (absent)
+? Bot1.Battlefield.Zombie Token#3.Power = 3
+? Bot1.Battlefield.Zombie Token#3.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Zombie Token#1 > Memnite)
+[T11 Bot1.Upkeep]
+? Bot2.Battlefield.Memnite = (absent)
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Zombie Token#1.Power = 3
+[T13 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Poppet Stitcher.Power = 2
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Zombie Token#1.Keywords = Decayed
