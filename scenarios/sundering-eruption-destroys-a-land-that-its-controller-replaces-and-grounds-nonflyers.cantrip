@@ -1,0 +1,64 @@
+# Sundering Eruption: Bot2's Island is destroyed and Bot2 fetches a basic land tapped; creatures without flying can't
+# block this turn, one that arrives after it resolved included (CR 611.2c, its ruling), and the flyer can block.
+
+[Bot1 Deck]
+Black Lotus
+Sundering Eruption
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Grizzly Bears
+Ornithopter
+Black Lotus
+Ambush Viper
+Island x3
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sundering Eruption.Cast(Island)
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+Bot2.Search(Mountain)
+? Bot2.Battlefield.Mountain.Tapped = True
+? Bot2.Graveyard = Island; Black Lotus
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot2.Block(Ambush Viper > Memnite)
+! Bot2.Block(Grizzly Bears > Memnite)
+Bot2.Block(Ornithopter > Memnite)
+
+[Expect]
+Bot2.Life = 20
+Bot2.Searches = 1

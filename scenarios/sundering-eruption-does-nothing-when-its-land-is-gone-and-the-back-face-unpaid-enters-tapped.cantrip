@@ -1,0 +1,46 @@
+# Sundering Eruption at Bot2's Crystal Vein, sacrificed for mana in response: its only target is illegal, so nothing happens (CR
+# 608.2b, its ruling) - Bot2 is asked for no search and its Grizzly Bears may block. Then Volcanic Fissure with the 3 life
+# declined enters tapped.
+
+[Bot1 Deck]
+Black Lotus
+Sundering Eruption
+Sundering Eruption
+Memnite
+Island x20
+
+[Bot2 Deck]
+Crystal Vein
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Crystal Vein.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sundering Eruption.Cast(Crystal Vein)
+Bot1.Pass
+Bot2.Battlefield.Crystal Vein.Activate(Ability: Sacrifice)
+Bot2.Pass
+! Bot2.Accept
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Grizzly Bears > Memnite)
+[T3 Bot1.Main2]
+Bot1.Hand.Sundering Eruption.Play
+Bot1.Decline
+? Bot1.Battlefield.Volcanic Fissure.Tapped = True
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Searches = 0
+Bot1.Graveyard = Memnite; Sundering Eruption; Black Lotus

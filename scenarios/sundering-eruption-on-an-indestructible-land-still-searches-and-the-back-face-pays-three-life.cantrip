@@ -1,0 +1,33 @@
+# Sundering Eruption on Bot2's indestructible Darksteel Citadel: it survives, and its controller still searches (its
+# ruling), here declining. Then Volcanic Fissure, its back face, is played with 3 life paid and taps for {R} untapped.
+
+[Bot1 Deck]
+Black Lotus
+Sundering Eruption
+Sundering Eruption
+Island x20
+
+[Bot2 Deck]
+Darksteel Citadel
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sundering Eruption.Cast(Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+Bot1.Hand.Sundering Eruption.Play
+Bot1.PayCost
+Bot1.Battlefield.Volcanic Fissure.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield = Darksteel Citadel
+Bot2.Searches = 0
+Bot1.Battlefield.Volcanic Fissure.Tapped = True

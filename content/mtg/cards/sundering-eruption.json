@@ -1,0 +1,12 @@
+{
+  "name": "Sundering Eruption",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle. Creatures without flying can't block this turn.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Volcanic Fissure",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {R}."
+  }
+}
