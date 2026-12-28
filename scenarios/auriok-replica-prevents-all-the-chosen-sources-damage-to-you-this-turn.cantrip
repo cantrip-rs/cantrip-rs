@@ -1,0 +1,86 @@
+# Auriok Replica ({3}, 2/2; "{W}, Sacrifice this creature: Prevent all damage a source of your choice would deal to you this turn."):
+# on turn 4 Bot2's Grizzly Bears attack Bot1; Bot1 pays {W} with Mox Pearl and sacrifices the Replica, choosing the Bears as the source.
+# All 2 of their combat damage to Bot1 is prevented: Bot1 stays at 20 and the Replica is in the graveyard. The prevention is for this turn
+# only: on turn 6 the same Bears attack and deal 2 (18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains
+Auriok Replica
+Plains
+Island x20
+[Bot2 Deck]
+Mountain
+Black Lotus
+Grizzly Bears
+Lightning Bolt
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Auriok Replica.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Auriok Replica.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Prevented = 2 Grizzly Bears > Bot1 by Auriok Replica
+? Bot1.Life = 20
+? Bot1.Graveyard = Auriok Replica
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Auriok Replica
