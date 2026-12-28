@@ -1,0 +1,42 @@
+# Gerrard's Command's target is any creature, an opponent's too (CR 115.1). Bot2's Raging Goblin attacks on turn 2 and is tapped; a green and a white mana pay
+# for the Command and the Goblin is untapped and 4/4. It deals 4, and Bot1's Ornithopter is not changed. On turn 3 the Goblin is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Gerrard's Command
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin)
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gerrard's Command.Cast(Target: Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Raging Goblin.Tapped = false
+? Bot2.Battlefield.Raging Goblin.Power = 4
+? Bot2.Battlefield.Raging Goblin.Toughness = 4
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Raging Goblin.Toughness = 1
