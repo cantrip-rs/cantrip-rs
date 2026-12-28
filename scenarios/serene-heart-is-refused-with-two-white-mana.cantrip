@@ -1,0 +1,30 @@
+# Serene Heart costs {1}{G}: Bot1 has two Plains and nothing else, so the cast is refused with two white mana in the pool
+# (the wrong colour), and the Heart stays in hand. The two Plains are still tapped and the pool still holds {W}{W}.
+
+[Bot1 Deck]
+Plains
+Plains
+Serene Heart
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Hand.Serene Heart.Cast(Mana: short)
+? Bot1.Mana = {W}{W}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Plains; Plains
+Bot1.Graveyard =
+Stack.Count = 0
