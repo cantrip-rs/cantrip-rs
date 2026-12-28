@@ -1,0 +1,42 @@
+# Thijarian Witness: "whenever ANOTHER creature dies" (CR 603.10a). The Witness attacks alone and Bot2's Dismember (-5/-5) kills it: no Clue, and
+# it stays in the graveyard.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Thijarian Witness
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dismember
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thijarian Witness.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Thijarian Witness > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dismember.Cast(Bot1.Battlefield.Thijarian Witness)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Thijarian Witness
+Bot1.Battlefield = Mox Emerald; Mox Jet

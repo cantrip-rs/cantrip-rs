@@ -1,0 +1,57 @@
+# Thijarian Witness: "exile it" finds the card in the graveyard it went to (CR 400.7e). Bot1's Young Wolf attacks alone and is shocked; its undying
+# resolves first and returns it with a +1/+1 counter. It is then a new object the Witness can't exile, but Bot1 still investigates.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Emerald
+Thijarian Witness
+Young Wolf
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thijarian Witness.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Young Wolf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Young Wolf > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Young Wolf)
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Thijarian Witness; Young Wolf)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Young Wolf.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Emerald; Mox Jet; Thijarian Witness; Young Wolf; Clue Token

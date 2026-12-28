@@ -1,0 +1,46 @@
+# Thijarian Witness: "Whenever another creature dies, if it was attacking or blocking alone, exile it and investigate." (CR 506.5, 603.10a).
+# Bot1 casts it with flash on Bot2's turn 2. On turn 3 Bot1's Memnite attacks alone and Bot2's Memnite blocks alone: both die at once,
+# each was alone, so both are exiled and Bot1 makes two Clues.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Thijarian Witness
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thijarian Witness.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Jet; Memnite; Thijarian Witness
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
+Exile = Memnite; Memnite
+Bot1.Battlefield = Mox Emerald; Mox Jet; Thijarian Witness; Clue Token; Clue Token
