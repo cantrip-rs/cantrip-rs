@@ -1,0 +1,6 @@
+{
+  "name": "Utter End",
+  "manaCost": "{2}{W}{B}",
+  "type": "Instant",
+  "oracleText": "Exile target nonland permanent."
+}

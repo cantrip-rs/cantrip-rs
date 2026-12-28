@@ -1,0 +1,38 @@
+# Utter End can't target a land; it exiles Bot2's Jace Beleren (CR 701.13a, 115.1).
+# Utter End {2}{W}{B}: Instant - Exile target nonland permanent.
+
+[Bot1 Deck]
+Utter End
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Jace Beleren
+Black Lotus
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Utter End.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Utter End.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Jace Beleren
+Bot2.Battlefield.Island.Tapped = false
