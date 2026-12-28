@@ -1,0 +1,64 @@
+# Graf Harvest: Zombies you control have menace. {3}{B}, exile a creature card from your graveyard: a 2/2 Zombie. With only
+# a noncreature card there the ability can't be activated; Bot1's bolted Grizzly Bears pays it. Bot2 can't block the token
+# with one creature, and Bot2's Gutter Skulk has no menace.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Graf Harvest
+Grizzly Bears
+Lightning Bolt
+Mox Jet
+Black Lotus
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Graf Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Graf Harvest.Activate(Cost: short)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Graf Harvest.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Keywords = Menace
+? Bot2.Battlefield.Gutter Skulk.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Attack(Zombie Token > Bot2)
+! Bot2.Block(Gutter Skulk > Zombie Token)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Exile = Grizzly Bears
