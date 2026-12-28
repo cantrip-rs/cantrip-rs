@@ -1,0 +1,69 @@
+# Nezumi Shadow-Watcher ({B}, a Rat Warrior) is cast by Bot1 on T1. Bot2's Biting-Palm Ninja (a Ninja) is cast on T6. On T7 Nezumi
+# sacrifices itself to destroy the Ninja. The refused target is Bot2's Ornithopter, an artifact creature that is not a Ninja.
+
+[Bot1 Deck]
+Swamp
+Nezumi Shadow-Watcher
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Ornithopter
+Biting-Palm Ninja
+Swamp
+Swamp
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate(Ability: {B})
+Bot1.Hand.Nezumi Shadow-Watcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot2.Battlefield.Swamp#2.Activate(Ability: {B})
+Bot2.Battlefield.Swamp#3.Activate(Ability: {B})
+Bot2.Hand.Biting-Palm Ninja.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Battlefield.Nezumi Shadow-Watcher.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Nezumi Shadow-Watcher.Activate(Bot2.Battlefield.Biting-Palm Ninja)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Forest; Forest; Swamp; Swamp
+Bot1.Graveyard = Nezumi Shadow-Watcher
+Bot2.Battlefield = Ornithopter; Swamp; Swamp; Swamp
+Bot2.Graveyard = Biting-Palm Ninja
