@@ -1,0 +1,6 @@
+{
+  "name": "Whirlwind",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures with flying."
+}
