@@ -1,0 +1,55 @@
+# Deadbridge Chant (CR 701.9b, 609.3): Rest in Peace exiles the ten cards it mills, so the upkeep trigger finds an empty graveyard
+# and puts nothing onto the battlefield or into the hand (Bot2's discards are in exile too).
+
+[Bot1 Deck]
+Deadbridge Chant
+Rest in Peace
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Emerald
+Plains
+Grizzly Bears x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Deadbridge Chant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 12
+[T5 Bot1.Upkeep]
+? Exile.Count = 13
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile.Count = 13
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Count = 6

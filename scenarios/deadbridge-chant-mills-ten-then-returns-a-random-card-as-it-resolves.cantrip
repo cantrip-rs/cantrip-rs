@@ -1,0 +1,51 @@
+# Deadbridge Chant (CR 701.9b, 608.2d): it mills ten as it enters. In Bot1's next upkeep the trigger is answered by a
+# Lightning Bolt, which is in the graveyard by the time the card is chosen at random (the rulings): the die picks it and it
+# goes to hand.
+
+[Bot1 Deck]
+Deadbridge Chant
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+Lightning Bolt
+Island
+Island x8
+Grizzly Bears x2
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deadbridge Chant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Lightning Bolt.Colors = Red
+Bot2.Life = 17
