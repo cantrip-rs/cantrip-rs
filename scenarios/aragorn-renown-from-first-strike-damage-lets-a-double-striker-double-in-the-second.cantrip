@@ -1,0 +1,50 @@
+# A double striker under Aragorn: its first-strike damage renowns it (one counter), and in the regular damage step it is renowned,
+# so the counter is doubled (CR 510.4). Akroan Sergeant's printed renown and Aragorn's trigger separately: only one counter.
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Akroan Sergeant
+Aragorn, Hornburg Hero
+Blade-Blizzard Kitsune
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aragorn, Hornburg Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Akroan Sergeant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Blade-Blizzard Kitsune.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Akroan Sergeant > Bot2; Blade-Blizzard Kitsune > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Akroan Sergeant.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Blade-Blizzard Kitsune.Counters.PlusOnePlusOne = 2
