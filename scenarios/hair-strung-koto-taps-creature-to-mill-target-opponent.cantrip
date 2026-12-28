@@ -1,0 +1,57 @@
+# Hair-Strung Koto: "Tap an untapped creature you control: Target player mills a card." Shriekgeist is cast on turn 1. On turn 3 Black
+# Lotus and four Moxen pay the six for the Koto; the Koto's cost taps the Shriekgeist, and Bot2 mills one of its twelve cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Shriekgeist
+Hair-Strung Koto
+Black Lotus
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shriekgeist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 7
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hair-Strung Koto.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Hair-Strung Koto.Activate(Bot2)
+Bot1.Choose(Shriekgeist)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 11
+Bot1.Library.Count = 7
+Bot1.Graveyard.Count = 1
+Result = InProgress
