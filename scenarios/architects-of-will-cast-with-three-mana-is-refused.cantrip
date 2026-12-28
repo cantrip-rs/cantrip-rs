@@ -1,0 +1,45 @@
+# Architects of Will costs four mana, {2}{U}{B} (CR 202.1). Bot1 casts and taps only Sapphire, Jet and Pearl first: three mana is one too
+# few, and the cast is refused. Mox Ruby is cast only after that refusal, then its mana makes the cost exact, and Architects of Will enters
+# as a 3/3 (CR 601.2h). Its enters trigger targets Bot2, and Bot1 puts the three cards it looks at back in their original order.
+
+[Bot1 Deck]
+Architects of Will
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Giant Growth
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Architects of Will.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Architects of Will.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt; Giant Growth; Dark Ritual)
+
+[Expect]
+Bot1.Battlefield.Architects of Will.Power = 3
+Bot1.Battlefield.Architects of Will.Toughness = 3
+Stack.Count = 0

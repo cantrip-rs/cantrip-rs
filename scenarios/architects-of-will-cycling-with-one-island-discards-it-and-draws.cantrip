@@ -1,0 +1,23 @@
+# Cycling costs {U/B} (CR 107.4e, 702.29a): one Island pays the hybrid symbol, and with no mana the cycling is refused. Cycled, Architects of Will
+# is discarded to the graveyard and not put onto the battlefield, so its enters trigger never happens; Bot1 draws one card in its place.
+
+[Bot1 Deck]
+Architects of Will
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+! Bot1.Hand.Architects of Will.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Architects of Will.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Architects of Will
+Bot1.Battlefield.Architects of Will = (absent)
+Bot1.Hand.Count = 6
