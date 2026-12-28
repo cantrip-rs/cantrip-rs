@@ -1,0 +1,30 @@
+# Ratcatcher's search is "you may": Bot1 declines in its upkeep, so nothing is revealed or shuffled, and Bot1 draws Typhoid
+# Rats, which was on top all along.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ratcatcher
+Island x3
+Typhoid Rats
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Ratcatcher.Cast(Ability: Without paying)
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Typhoid Rats
+Bot1.Library.Count = 8
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0

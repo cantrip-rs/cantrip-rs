@@ -1,0 +1,11 @@
+{
+  "name": "Ratcatcher",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Ogre Rogue",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nAt the beginning of your upkeep, you may search your library for a Rat card, reveal it, put it into your hand, then shuffle.",
+  "keywords": [
+    "Fear"
+  ]
+}

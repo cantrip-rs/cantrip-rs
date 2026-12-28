@@ -1,0 +1,34 @@
+# Ratcatcher reads "Rat" from its text (CR 612.2): after Artificial Evolution changes Rat to Elf on the permanent, the upkeep
+# search refuses Typhoid Rats and finds Llanowar Elves.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ratcatcher
+Artificial Evolution
+Island x3
+Typhoid Rats
+Llanowar Elves
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Ratcatcher.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ratcatcher; Ability: Without paying)
+Bot1.Modes(Rat)
+Bot1.Modes(Elf)
+[T3 Bot1.Upkeep]
+Bot1.Accept
+! Bot1.Search(Typhoid Rats)
+Bot1.Search(Llanowar Elves)
+
+[Expect]
+Bot1.Revealed = Llanowar Elves
+Bot1.Shuffles = 1

@@ -1,0 +1,46 @@
+# Ratcatcher: "At the beginning of your upkeep, you may search your library for a Rat card, reveal it, put it into your hand,
+# then shuffle." Nothing triggers in Bot2's upkeep on turn 2. In Bot1's on turn 3 it accepts: Grizzly Bears and two Rat cards
+# are refused, and Nameless Inversion (every creature type, so a Rat card, though an instant) is found. Bot2's library, with a
+# Rat, is not searched.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ratcatcher
+Island x5
+Nameless Inversion
+Typhoid Rats
+Grizzly Bears
+Island x5
+
+[Bot2 Deck]
+Island x7
+Typhoid Rats
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Ratcatcher.Cast(Ability: Without paying)
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+? Bot1.Shuffles = 0
+[T3 Bot1.Upkeep]
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Nameless Inversion; Typhoid Rats)
+Bot1.Search(Nameless Inversion)
+? Bot1.Hand = Island; Island; Island; Nameless Inversion
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Omniscience; Ratcatcher
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 8
+Bot1.Revealed = Nameless Inversion
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

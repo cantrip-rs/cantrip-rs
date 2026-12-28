@@ -1,0 +1,44 @@
+# Ratcatcher is a 4/4 with fear (CR 702.36b): Grizzly Bears, green and no artifact, may not block it; Ornithopter (an artifact
+# creature) and Vampire Neonate (black) may, and both do, so Bot2 loses no life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ratcatcher
+Island x5
+Island x8
+
+[Bot2 Deck]
+Swamp
+Vampire Neonate
+Ornithopter
+Grizzly Bears
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot2.Choose(Grizzly Bears)
+Bot1.Hand.Ratcatcher.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Vampire Neonate.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Decline
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ratcatcher > Bot2)
+! Bot2.Block(Grizzly Bears > Ratcatcher)
+Bot2.Block(Ornithopter > Ratcatcher; Vampire Neonate > Ratcatcher)
+Bot1.AssignDamage(Ratcatcher > Ornithopter: 4)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Ratcatcher.Power = 4
+Bot1.Battlefield.Ratcatcher.Toughness = 4
