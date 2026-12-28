@@ -1,0 +1,6 @@
+{
+  "name": "Leaf Arrow",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Leaf Arrow deals 3 damage to target creature with flying."
+}
