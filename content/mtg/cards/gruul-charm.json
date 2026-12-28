@@ -1,0 +1,6 @@
+{
+  "name": "Gruul Charm",
+  "manaCost": "{R}{G}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Creatures without flying can't block this turn.\n• Gain control of all permanents you own.\n• Gruul Charm deals 3 damage to each creature with flying."
+}

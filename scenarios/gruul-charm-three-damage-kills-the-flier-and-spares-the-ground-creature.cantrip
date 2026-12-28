@@ -1,0 +1,33 @@
+# Gruul Charm's third mode: 3 damage to each creature with flying. Bot2's Ornithopter (0/2 flying) dies; its Memnite, which has
+# no flying, is left alone. Mountain (R) and Mox Emerald (G) pay {R}{G}, on Bot1's third turn.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Gruul Charm
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gruul Charm.Cast
+Bot1.Modes(Gruul Charm deals 3 damage to each creature with flying.)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Mountain; Mox Emerald
