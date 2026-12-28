@@ -1,0 +1,35 @@
+# Ravenous Bloodseeker: "Discard a card: This creature gets +2/-2 until end of turn" (CR 613.4c). The 1/3 is 3/1 for the
+# rest of turn 1 and 1/3 again on turn 2.
+
+[Bot1 Deck]
+Ravenous Bloodseeker
+Mox Ruby
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ravenous Bloodseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ravenous Bloodseeker.Activate
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ravenous Bloodseeker.Power = 3
+? Bot1.Battlefield.Ravenous Bloodseeker.Toughness = 1
+? Turn = 1
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Ravenous Bloodseeker.Power = 1
+Bot1.Battlefield.Ravenous Bloodseeker.Toughness = 3
+Bot1.Graveyard = Plains
