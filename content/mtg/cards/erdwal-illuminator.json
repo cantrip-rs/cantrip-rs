@@ -1,0 +1,11 @@
+{
+  "name": "Erdwal Illuminator",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever you investigate for the first time each turn, investigate an additional time.",
+  "keywords": [
+    "Flying"
+  ]
+}
