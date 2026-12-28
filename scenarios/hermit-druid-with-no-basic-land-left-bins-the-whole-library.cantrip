@@ -1,0 +1,31 @@
+# Hermit Druid with no basic land card left reveals the whole library, which all goes to the graveyard (the ruling).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Hermit Druid
+Forest x4
+Ornithopter
+Grizzly Bears
+Taiga
+Memnite
+
+[Bot2 Deck]
+Forest x7
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hermit Druid.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hermit Druid.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 0
+Bot1.Graveyard.Count = 3
