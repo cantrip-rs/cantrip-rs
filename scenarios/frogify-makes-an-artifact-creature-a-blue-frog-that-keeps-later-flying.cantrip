@@ -1,0 +1,51 @@
+# Frogify: "Enchanted creature loses all abilities and is a blue Frog creature with base power and toughness 1/1. (It loses
+# all other card types and creature types.)" Bot1's Ornithopter, a colorless 0/2 artifact Thopter with flying, is a blue 1/1
+# Frog creature with no abilities and no artifact type. Arcane Flight, attached afterwards, gives it flying and +1/+1 (the
+# ruling: abilities gained later stay). Sleight of Mind on Frogify turns "blue" to "green".
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Ornithopter
+Frogify
+Black Lotus
+Arcane Flight
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Frogify.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Types = Creature
+? Bot1.Battlefield.Ornithopter.Subtypes = Frog
+? Bot1.Battlefield.Ornithopter.Colors = Blue
+? Bot1.Battlefield.Ornithopter.Keywords = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Arcane Flight.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Frogify)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Green)
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Ornithopter.Colors = Green
