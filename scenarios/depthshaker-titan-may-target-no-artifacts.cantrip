@@ -1,0 +1,30 @@
+# Depthshaker Titan's "any number of target noncreature artifacts" can be none (CR 115.6): Mox Ruby stays no creature and is not
+# sacrificed at the end step.
+
+[Bot1 Deck]
+Black Lotus x2
+Depthshaker Titan
+Mox Ruby
+Island x25
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Depthshaker Titan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Mox Ruby.Types = Artifact
+Bot1.Battlefield.Depthshaker Titan.Keywords = Haste; Trample
