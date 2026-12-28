@@ -94,22 +94,14 @@ fn permanent_costs_payable(cx: &Cx, asker: &Asker, costs: &[&Cost], judged: Judg
         }
     }
     if parts.is_empty() { return true; }
-    parts.sort_by_key(|(_, candidates)| candidates.len());
-    fn assign(parts: &[(bool, Vec<ObjectId>)], n: usize, tapped: &mut Vec<ObjectId>, gone: &mut Vec<ObjectId>) -> bool {
-        if n == parts.len() { return true; }
-        for &id in &parts[n].1 {
-            let used = if parts[n].0 { &mut *tapped } else { &mut *gone };
-            if used.contains(&id) { continue; }
-            used.push(id);
-            if assign(parts, n + 1, tapped, gone) { return true; }
-            if parts[n].0 { tapped.pop(); } else { gone.pop(); }
-        }
-        false
+    // What is tapped and what leaves (or untaps) are matched apart: one permanent may be tapped for one part and leave for another.
+    let giver = granter_taken.then(|| giver_of(asker)).flatten();
+    let spent = |id: &ObjectId| source_moved && *id == source || Some(*id) == giver;
+    for (taps, candidates) in &mut parts {
+        if !*taps { candidates.retain(|id| !spent(id)); }
     }
-    let mut gone = Vec::new();
-    if source_moved { gone.push(source); }
-    if granter_taken && let Some(g) = giver_of(asker) { gone.push(g); }
-    assign(&parts, 0, &mut Vec::new(), &mut gone)
+    let filled = |taps: bool| slots_filled(&parts.iter().filter(|(t, _)| *t == taps).map(|(_, c)| c.as_slice()).collect::<Vec<_>>());
+    filled(true) && filled(false)
 }
 
 /// `can_pay_other_as`, counting what the mana abilities could feed the cost only where `feeds`: not for a cost judged once

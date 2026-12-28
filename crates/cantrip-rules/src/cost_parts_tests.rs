@@ -94,6 +94,21 @@ static CHOSEN_DIFFERENT_COSTS: CardDef = CardDef {
         .pay_one_of(&[ExtraCost { text: "Return a Dork", cost: Cost::return_to_hand(1, is_dork) }])],
     ..CardDef::BLANK
 };
+/// "Sacrifice fifteen creatures: You gain 3 life."
+static FIFTEEN: CardDef = CardDef {
+    name: "Cost Test Fifteen", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(Cost::sacrifice(15, is_creature), gain_three, "Sacrifice fifteen creatures: You gain 3 life.")],
+    ..CardDef::BLANK
+};
+/// "{2}, {T}, Untap fifteen tapped creatures you control: You gain 3 life." and "{2}, Tap fifteen untapped creatures you control: ...".
+static FIFTEEN_WITH_MANA: CardDef = CardDef {
+    name: "Cost Test Fifteen With Mana", types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[
+        ability(cost("{2}").and(TAP).and(untap_tapped(15, is_creature)), gain_three, "{2}, {T}, Untap fifteen tapped creatures you control: You gain 3 life."),
+        ability(cost("{2}").and(tap_untapped(15, is_creature)), gain_three, "{2}, Tap fifteen untapped creatures you control: You gain 3 life."),
+    ],
+    ..CardDef::BLANK
+};
 static TWO_DISTINCT_COSTS: CardDef = CardDef {
     name: "Cost Test Two Distinct Costs", types: TypeSet::of(&[CardType::Artifact]),
     abilities: &[ability(Cost::sacrifice(1, is_bear).and(Cost::sacrifice(1, is_dork)), gain_three, "Sacrifice a Bear and a Dork: You gain 3 life.")],
@@ -1110,7 +1125,7 @@ static EXILING_MANA: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &DISCARD_CHOOSE_AND_BEHOLD_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_FOUR_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_REMOVING_COUNTERS_AMONG, &ABILITY_REMOVING_COUNTERS_WITH_MANA, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &SPELL_WITH_OVERFULL_OPTIONAL, &SPELL_WITH_OVERFULL_COST, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &CRAFT_WATCHING_ARTIFACTS, &EXILING_MANA, &ABILITY_EXILING_X_WITH_MANA, &ABILITY_EXILING_X_PAYING_X, &CREATURE_SACRIFICED_FOR_MANA, &EXILE_X_MANA_TAX, &MANA_WITH_TWO_CHOSEN_PARTS, &ABILITY_SACRIFICING_AND_DISCARDING, &ABILITY_TAPPING_AN_ARTIFACT_AND_SACRIFICING, &TRINKET, &STEEL_BEAR, &ABILITY_SACRIFICING_X_MEASURED, &ABILITY_SACRIFICING_X_MEASURED_WITH_MANA, &CREATURE_COPIED_FOR_MANA, &BANS_MANA_VALUE_3_SACRIFICES])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FIFTEEN, &FIFTEEN_WITH_MANA, &CHOOSE_ONLY_SPELL, &LIFE_THEN_CHOOSE_SPELL, &DISCARD_CHOOSE_AND_BEHOLD_SPELL, &GRANTED_CONTEXT_CHOOSE, &ARCANE_CHOOSE_PAIR, &FILLER, &BEAR, &DORK, &SEER, &GAZER, &RETURNER, &OFFER, &RECALL, &TITHE, &VOW, &RECOILER, &LIBRARIAN, &RITE, &GRAFT, &STOWER, &TOLL, &HOARD, &HIGH_LIFE, &IMPOSSIBLE_LIFE, &MASS_OFFER, &WITHERER, &RESOLUTION_LIFE_AND_SACRIFICE, &RESOLUTION_ONE_PAYMENT_ABILITY, &RESOLUTION_ONE_PAYMENT, &RESOLUTION_TWO_PAYMENTS, &TWO_DISTINCT_COSTS, &CHOSEN_DIFFERENT_COSTS, &MULTIKICK_DIFFERENT_COSTS, &MANA_FROM_PAID, &MANA_WITH_LIFE_AND_SACRIFICE, &MANA_WITH_LIFE_AND_DYNAMIC_SACRIFICE, &DYNAMIC_COLOR_STAR, &MANA_WITH_DYNAMIC_COLOR, &MANA_WITH_NESTED_DYNAMIC_SACRIFICE, &MANA_WITH_TAXED_DYNAMIC_SACRIFICE, &GRANTED_COLOR_MANA, &SELF_COLOR_MANA, &RED_DORK, &TWO_SACRIFICE_COLOR_MANA, &RETURN_THEN_COLOR_MANA, &OVERLAPPING_COSTS, &MANA_AFTER_OTHER_SACRIFICE, &MANA_WITH_TWO_COSTS, &TAP_AND_SACRIFICE_COSTS, &SPELL_WITH_TWO_COSTS, &SPELL_WITH_TWO_ACTIONS, &OUTER_MANA_COST, &INNER_MANA_COST, &EXILE_SACRIFICES, &SPELL_WITH_OVERLAPPING_COSTS, &SPELL_WITH_TAP_AND_SACRIFICE, &PREVENT_SACRIFICES, &COLOR_MANA, &STATE_WATCHER, &PAYMENT_BOUNDARY, &LIFE_STAR, &SPELL_WITH_LIFE_AND_SACRIFICE, &REVERSE_LIFE_STAR, &SPELL_WITH_LIFE_AND_POWER_COST, &SPELL_WITH_MANA_AND_LIFE, &SPELL_WITH_TWO_MANA_AND_MIDPAYMENT_SACRIFICE, &SPELL_WITH_SNOW_MANA_AND_LIFE, &SPELL_WITH_MANA_RECEIPT_SACRIFICE, &SPELL_WITH_CONVOKE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_DELVE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_IMPROVISE_MIDPAYMENT_SACRIFICE, &SPELL_WITH_WATERBEND_MIDPAYMENT_SACRIFICE, &TAP_BATCH_WATCHER, &SPELL_WITH_HARMONIZE, &SPELL_WITH_LIFE_AND_OPTIONAL_POWER, &LIFE_MANA_SOURCE, &LIFE_FOR_MANA_ACTION, &SPELL_WITH_MANA_AND_OPTIONAL_POWER, &SPELL_WITH_MANA_AND_POWER_CHOICE, &SPELL_WITH_MANA_AND_DYNAMIC_BEHOLD, &SPELL_WITH_POWER_AND_OPTIONAL_LIFE, &ENERGY_STAR, &SPELL_WITH_ENERGY_AND_POWER_COST, &SPELL_WITH_COUNTER_AND_POWER_COST, &SPELL_WITH_BLIGHT_AND_POWER_COST, &SPELL_WITH_MANA_AND_GRAVEYARD_EXILE, &SPELL_WITH_MANA_AND_HAND_EXILE, &SPELL_WITH_MANA_AND_EVIDENCE, &SPELL_WITH_DISCARD_AND_GRAVEYARD_EXILE, &SPELL_WITH_DISCARD_AND_TARGET_EXILE, &SPELL_WITH_TARGET_EXILE_ONLY, &SPELL_WITH_DISCARD_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_EXILE_CHOICE, &SPELL_WITH_LIFE_AND_VARIABLE_SACRIFICE, &SPELL_WITH_BEHOLD_AND_DISCARD, &SPELL_WITH_FOUR_DISCARDS, &SPELL_WITH_TEAMWORK_AND_SACRIFICE, &SPELL_WITH_CONVOKE_AND_SACRIFICE, &ABILITY_WITH_LIFE_AND_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_SACRIFICE, &ABILITY_WITH_TAP_AND_SELF_RETURN, &ABILITY_WITH_COUNTER_AND_SELF_SACRIFICE, &ABILITY_WITH_VARIABLE_COUNTER_AND_SELF_SACRIFICE, &ABILITY_SACRIFICING_ONE_OR_MORE, &ABILITY_REMOVING_COUNTERS_AMONG, &ABILITY_REMOVING_COUNTERS_WITH_MANA, &ABILITY_SACRIFICING_X, &MEASURE_0, &MEASURE_1, &MEASURE_2, &MEASURE_3, &ABILITY_EXILING_X_FROM_GRAVEYARD, &ABILITY_SACRIFICING_MANA_VALUE_X, &ABILITY_EXILING_TOTAL_X, &ABILITY_DISCARDING_MANA_VALUE_X, &MEASURE_X_2, &ABILITY_PAYING_X_LIFE, &ABILITY_PAYING_ONE_AND_X_LIFE, &ABILITY_LIFE_TAX, &ABILITY_DISCARDING_AND_EXILING_X, &ABILITY_EXILING_FROM_HAND_AND_GRAVEYARD_X, &ABILITY_EXILING_FROM_HAND_AND_TOTAL_X, &ABILITY_WITH_LOYALTY_AND_SELF_SACRIFICE, &ABILITY_WITH_EXERT_AND_SELF_SACRIFICE, &ABILITY_WITH_UNATTACH_AND_TAP, &ABILITY_WITH_CRAFT_AND_LIFE, &ABILITY_WITH_LIFE_AND_LIBRARY_TOP, &ABILITY_WITH_LIFE_AND_RANDOM_LIBRARY, &ABILITY_WITH_RANDOM_AND_DYNAMIC_SACRIFICE, &EVIDENCE_CARD, &SPELL_WITH_TWO_GRAVEYARD_EXILES, &FORAGE_WAY_ABILITY, &SPELL_WITH_OPTIONAL_FORAGE, &SPELL_WITH_OVERFULL_OPTIONAL, &SPELL_WITH_OVERFULL_COST, &ACTIVATION_WATCHER, &CRAFT_FOR_MANA, &CRAFT_WATCHING_ARTIFACTS, &EXILING_MANA, &ABILITY_EXILING_X_WITH_MANA, &ABILITY_EXILING_X_PAYING_X, &CREATURE_SACRIFICED_FOR_MANA, &EXILE_X_MANA_TAX, &MANA_WITH_TWO_CHOSEN_PARTS, &ABILITY_SACRIFICING_AND_DISCARDING, &ABILITY_TAPPING_AN_ARTIFACT_AND_SACRIFICING, &TRINKET, &STEEL_BEAR, &ABILITY_SACRIFICING_X_MEASURED, &ABILITY_SACRIFICING_X_MEASURED_WITH_MANA, &CREATURE_COPIED_FOR_MANA, &BANS_MANA_VALUE_3_SACRIFICES])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -4272,4 +4287,80 @@ fn a_tapped_permanent_a_tap_part_cannot_take_never_makes_the_order_of_the_parts_
     assert!(g.state.obj(trinket).tapped);
     assert!(g.state.obj(steel).became.is_some(), "the tapped artifact creature was sacrificed");
     assert!(g.state.obj(bear).became.is_none());
+}
+
+/// A cost of many permanents is judged at once where there are too few of them, not by trying every order they could be paid in.
+#[test]
+fn a_cost_of_fifteen_permanents_is_judged_at_once_with_fourteen() {
+    let mut g = game();
+    let source = put(&mut g, &FIFTEEN, Zone::BATTLEFIELD);
+    for _ in 0..14 {
+        put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    }
+    let payable = |g: &mut Game| payable_options(&mut cx(g), YOU).iter().any(|o| o.source == Some(source));
+    assert!(!payable(&mut g), "fourteen creatures can't pay for fifteen");
+    put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    assert!(payable(&mut g), "fifteen can");
+}
+
+/// The same of fifteen untapped or tapped beside a mana cost, with up to forty creatures to choose from, some of them the mana's
+/// own sources: looked at, begun and paid with no search over orders.
+#[test]
+fn fifteen_creatures_untapped_or_tapped_beside_mana_are_judged_and_paid_at_once() {
+    // Of `ability` (0 untaps, 1 taps): `fit` Bears it may take, `unfit` in the other state, and two Dorks to pay the mana.
+    let setup = |ability: u16, fit: usize, unfit: usize| {
+        let mut g = game();
+        let source = put(&mut g, &FIFTEEN_WITH_MANA, Zone::BATTLEFIELD);
+        let bears: Vec<ObjectId> = (0..fit + unfit).map(|_| put(&mut g, &BEAR, Zone::BATTLEFIELD)).collect();
+        for (i, &bear) in bears.iter().enumerate() {
+            g.state.update_obj(bear, |o| o.tapped = (i < fit) == (ability == 0));
+        }
+        for _ in 0..2 {
+            put(&mut g, &DORK, Zone::BATTLEFIELD);
+        }
+        g.state.see_statics();
+        (g, source, bears)
+    };
+    let lit = |g: &mut Game, source: ObjectId, ability: u16| payable_options(&mut cx(g), YOU).iter().any(|o| o.source == Some(source) && u16::from(o.index) == ability);
+    for ability in [0, 1] {
+        // The Dorks tapped for the mana are two more tapped creatures for the untapping, and none for the tapping.
+        let (enough, short) = if ability == 0 { (13, 12) } else { (15, 14) };
+        for unfit in [0, 24] {
+            let (mut g, source, _) = setup(ability, short, unfit);
+            assert!(!lit(&mut g, source, ability), "ability {ability} with {short} and {unfit} of the other kind");
+        }
+        for (fit, unfit) in [(enough, 0), (enough, 24), (38, 0)] {
+            let (mut g, source, bears) = setup(ability, fit, unfit);
+            let before = bears.iter().filter(|&&b| g.state.obj(b).tapped).count();
+            assert!(lit(&mut g, source, ability), "ability {ability} with {fit} and {unfit} of the other kind");
+            let r = next(&mut g);
+            let RequestKind::Priority { options } = &r.kind else { panic!("priority") };
+            let option = options.iter().find(|o| o.source == Some(source) && u16::from(o.index) == ability).cloned().expect("offered");
+            answer(&mut g, &r, Answer::Act(Action::of(&option)));
+            loop {
+                let r = next(&mut g);
+                match &r.kind {
+                    RequestKind::PayCosts { options, .. } => {
+                        let act = options.iter().find(|o| o.kind == ActionKind::ActivateAbility).or_else(|| options.iter().find(|o| o.kind == ActionKind::ConfirmCasting));
+                        let act = Action::of(act.expect("mana to make, or enough of it"));
+                        answer(&mut g, &r, Answer::Act(act));
+                    }
+                    RequestKind::ChooseCostPayment { choices, .. } => {
+                        let mana = choices.iter().position(|c| c.kind == CostPaymentKind::Mana).unwrap_or(0);
+                        answer(&mut g, &r, Answer::CostPayment(mana));
+                    }
+                    RequestKind::ChooseCards { .. } => {
+                        let mut chosen = crate::first_choices(&g, &r);
+                        assert!(chosen.len() >= 15, "fifteen may be chosen");
+                        chosen.truncate(15);
+                        answer(&mut g, &r, Answer::Cards(chosen));
+                    }
+                    _ => break,
+                }
+            }
+            assert_eq!(g.state.stack.len(), 1, "ability {ability} was activated with {fit} and {unfit}");
+            let after = bears.iter().filter(|&&b| g.state.obj(b).tapped).count();
+            assert!(if ability == 0 { after + 15 >= before && after < before } else { after == before + 15 });
+        }
+    }
 }
