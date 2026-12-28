@@ -1,0 +1,34 @@
+# Windstorm ({X}{G}): X damage to each creature with flying. Turn 2: Bot2 has an Ornithopter (0/2 flying).
+# Turn 3: X = 1, paid by Mox Emerald (G) and an Island. The Ornithopter takes 1 and survives. A one-more-damage Windstorm would kill it.
+
+[Bot1 Deck]
+Windstorm
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Windstorm.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Damage = 1
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Windstorm
