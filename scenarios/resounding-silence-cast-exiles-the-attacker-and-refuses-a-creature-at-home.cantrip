@@ -1,0 +1,60 @@
+# Resounding Silence, cast: "Exile target attacking creature." (CR 506.4, 701.13a) for {3}{W}. Bot2 has two Ornithopters and on turn 4 attacks
+# Bot1 with one. Bot1 taps Plains and three moxen for four mana and casts the Silence. Its target question refuses Bot2's Ornithopter
+# that stayed home, and the attacker is exiled (not put in the graveyard). The one at home is untouched; Bot1 takes no damage.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Resounding Silence
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter#1 > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Resounding Silence.Cast(Bot2.Battlefield.Ornithopter#2)
+Bot1.Hand.Resounding Silence.Cast(Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Resounding Silence
+Bot1.Life = 20
+Exile = Ornithopter
+Bot2.Battlefield = Ornithopter

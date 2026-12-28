@@ -1,0 +1,6 @@
+{
+  "name": "Resounding Silence",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target attacking creature.\nCycling {5}{G}{W}{U} ({5}{G}{W}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, exile up to two target attacking creatures."
+}

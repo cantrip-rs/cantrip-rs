@@ -1,0 +1,91 @@
+# Resounding Silence, cycled: "When you cycle this card, exile up to two target attacking creatures." Bot1 has four moxen and four lands
+# (eight mana) by turn 8. Bot2 has three Ornithopters, all attacking Bot1 on turn 8. Bot1 taps all eight sources; its target question
+# refuses three targets (up to two), then takes two of them. Those two are exiled together, and the third attacker is spared. Bot1
+# draws a card for the cycling and takes no damage (the Ornithopters have no power).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Resounding Silence
+Savannah Lions
+Forest
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Attack(Ornithopter#1 > Bot1; Ornithopter#2 > Bot1; Ornithopter#3 > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Resounding Silence.Activate(Ability: Cycling)
+! Bot1.Target(Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2; Bot2.Battlefield.Ornithopter#3)
+Bot1.Target(Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Resounding Silence
+Bot1.Life = 20
+Bot1.Hand.Count = 2
+Exile = Ornithopter; Ornithopter
+Bot2.Battlefield = Ornithopter; Plains; Plains; Plains
