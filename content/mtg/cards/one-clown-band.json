@@ -1,0 +1,8 @@
+{
+  "name": "One-Clown Band",
+  "manaCost": "{1}{R}",
+  "type": "Artifact Creature — Clown Robot Bard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{2}{R}: Target Robot gets +2/+0 until end of turn."
+}
