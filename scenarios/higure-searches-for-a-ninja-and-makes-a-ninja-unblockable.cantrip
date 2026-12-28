@@ -1,0 +1,75 @@
+# Higure, the Still Wind. Turn 3: Higure hits Bot2 and Bot1 searches: only a Ninja card may be found (not the Plains); the card is
+# revealed, put into hand and the library shuffled. Its {2} ability refuses Memnite (no Ninja) and makes the found Ninja unblockable
+# on turn 5. Turn 7: declining the search looks at nothing and shuffles nothing.
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Memnite
+Higure, the Still Wind
+Plains x3
+Inkrise Infiltrator
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Higure, the Still Wind.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Higure, the Still Wind > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Plains)
+Bot1.Search(Inkrise Infiltrator)
+? Bot1.Revealed = Inkrise Infiltrator
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Inkrise Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Higure, the Still Wind.Activate(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Higure, the Still Wind.Activate(Bot1.Battlefield.Inkrise Infiltrator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Inkrise Infiltrator > Bot2)
+! Bot2.Block(Memnite > Inkrise Infiltrator)
+[T7 Bot1.Main1]
+Bot1.Attack(Higure, the Still Wind > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Shuffles = 1
+
+[Expect]
+Bot2.Life = 13
