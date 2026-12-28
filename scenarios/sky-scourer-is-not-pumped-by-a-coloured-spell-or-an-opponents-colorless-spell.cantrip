@@ -1,0 +1,50 @@
+# Sky Scourer's trigger needs a colorless spell cast by its controller (CR 603.2, 105.2c). Bot2 casts colorless Memnite on turn 2: Bot1's Sky Scourer
+# is not pumped. On turn 3 Bot1 casts red Crimson Kobolds ({0}, red by its color indicator): a colored spell, so no pump either. Scourer stays 1/2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Sky Scourer
+Crimson Kobolds
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sky Scourer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sky Scourer.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sky Scourer.Power = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sky Scourer.Power = 1
+Bot1.Battlefield.Sky Scourer.Toughness = 2
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield.Memnite.Power = 1
