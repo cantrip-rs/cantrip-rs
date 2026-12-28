@@ -1,0 +1,44 @@
+# "During your next turn, you may play that card": the Lightning Bolt Galvanic Relay exiles on turn 3 can't be cast
+# later that turn, nor on Bot2's turn 4, though it is an instant. On turn 5 Bot1 casts it from exile for its cost (20 to
+# 17).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Galvanic Relay
+Island x4
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Galvanic Relay.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T4 Bot2.End]
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main1]
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Exile.Count = 0
+Bot1.Graveyard = Lightning Bolt; Galvanic Relay
