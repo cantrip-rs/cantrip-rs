@@ -1,0 +1,48 @@
+# Pheres-Band Raiders: "you may pay {2}{G}" (CR 118.12, 608.2d). Cast on turn 1 with Black Lotus and four Moxen, it attacks Bot2 on turn 3 and
+# Bot1 declines the upkeep trigger of turn 5 (Stack.Count 1 to 0): no Centaur token, and the Moxen stay untapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Black Lotus
+Pheres-Band Raiders
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pheres-Band Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Pheres-Band Raiders > Bot2)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Pheres-Band Raiders.Power = 5
+Bot1.Battlefield.Count = 5
