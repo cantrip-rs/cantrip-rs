@@ -1,0 +1,48 @@
+# Bot2 answers Springsage Ritual by sacrificing the targeted Black Lotus for mana. The only target is gone as the spell would
+# resolve, so Bot1 gains no life (CR 608.2b).
+
+[Bot1 Deck]
+Springsage Ritual
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Wastes x20
+
+[Bot2 Deck]
+Black Lotus
+Wastes x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Springsage Ritual.Cast(Bot2.Battlefield.Black Lotus)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Black Lotus
+Bot1.Graveyard = Springsage Ritual
