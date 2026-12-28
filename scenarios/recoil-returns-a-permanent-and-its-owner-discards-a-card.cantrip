@@ -1,0 +1,33 @@
+# "Return target permanent to its owner's hand. Then that player discards a card" (CR 701.9a, 608.2c): Recoil ({1}{U}{B}) returns Bot1's own
+# Mox Pearl, which goes to Bot1's hand. Bot1 then chooses one of its four cards, Forest, to discard. Mox Sapphire gives the blue, Mox Jet the black.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Recoil
+Island
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Recoil.Cast(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Hand = Island; Swamp; Mox Pearl
+Bot1.Graveyard = Recoil; Forest
+Bot2.Hand.Count = 7
