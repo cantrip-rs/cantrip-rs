@@ -1,0 +1,62 @@
+# Seshiro the Anointed: other Snake creatures you control get +2/+2; each Snake you control that deals combat damage to a
+# player triggers "you may draw" by itself. Seshiro and Ankle Biter (3/3) connect: two triggers, one taken and one declined.
+# Bot2's Ankle Biter is not pumped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Seshiro the Anointed
+Ankle Biter
+Grizzly Bears
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Ankle Biter
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Seshiro the Anointed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ankle Biter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ankle Biter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ankle Biter.Power = 3
+? Bot2.Battlefield.Ankle Biter.Power = 1
+[T3 Bot1.Main1]
+Bot1.Attack(Seshiro the Anointed > Bot2; Ankle Biter > Bot2; Grizzly Bears > Bot2)
+Bot1.Triggers(Seshiro the Anointed; Seshiro the Anointed)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 12
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Seshiro the Anointed.Power = 3
+Bot1.Battlefield.Ankle Biter.Toughness = 3
+Bot1.Battlefield.Grizzly Bears.Power = 2

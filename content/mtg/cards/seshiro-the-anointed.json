@@ -1,0 +1,8 @@
+{
+  "name": "Seshiro the Anointed",
+  "manaCost": "{4}{G}{G}",
+  "type": "Legendary Creature — Snake Monk",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Other Snake creatures you control get +2/+2.\nWhenever a Snake you control deals combat damage to a player, you may draw a card."
+}
