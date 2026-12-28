@@ -1,0 +1,36 @@
+# Leaf Arrow ({G}, instant): 3 damage to target creature with flying. Bot2's Ornithopter (0/2 flying) dies; Monastery Swiftspear
+# (no flying) is untouched. Bot1 taps Forest for G.
+
+[Bot1 Deck]
+Leaf Arrow
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Leaf Arrow.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mountain; Monastery Swiftspear
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Leaf Arrow
