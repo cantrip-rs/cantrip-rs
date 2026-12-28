@@ -576,6 +576,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect counts the Auras attached to it, whoever controls them, and the synthetic boards hold no attachments; its scenarios show +1/+1 for each Aura attached to it and the loss of one when an Aura is sacrificed",
     ),
     (
+        "Kor Spiritdancer",
+        "its effect counts the Auras attached to it, and the synthetic boards hold no attachments; its scenario shows +2/+2 for the one Aura attached to it and nothing for an Aura on another creature",
+    ),
+    (
         "Knowledge Is Power",
         "its effect counts the cards its controller has drawn this turn, and the synthetic histories hold no draw; its scenarios show +X/+X for its controller's draws, none of the opponent's, and nothing again on the next turn",
     ),

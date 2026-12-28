@@ -1,0 +1,8 @@
+{
+  "name": "Kor Spiritdancer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Wizard",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "This creature gets +2/+2 for each Aura attached to it.\nWhenever you cast an Aura spell, you may draw a card."
+}
