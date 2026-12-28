@@ -1,0 +1,42 @@
+# In response to its upkeep trigger Wolfbitten Captive gets +2/+2. Transformed, Krallenhorde Killer has an ability of its own that wasn't
+# activated this turn: +4/+4 as well (the ruling).
+
+[Bot1 Deck]
+Mox Emerald
+Wolfbitten Captive
+Forest
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wolfbitten Captive.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Wolfbitten Captive.Activate
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Krallenhorde Killer.Power = 4
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Krallenhorde Killer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Krallenhorde Killer.Power = 8
+Bot1.Battlefield.Krallenhorde Killer.Toughness = 8
