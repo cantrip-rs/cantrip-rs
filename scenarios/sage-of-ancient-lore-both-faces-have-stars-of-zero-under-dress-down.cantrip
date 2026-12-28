@@ -1,0 +1,56 @@
+# When Dress Down takes the abilities of either face, its stars are 0 (CR 208.2a): a Giant Growth keeps the 0/0 body alive as a 3/3,
+# whatever the hands hold. Bot2's Memnite keeps the Sage from transforming again on turn 5.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Sage of Ancient Lore
+Mox Sapphire
+Giant Growth
+Dress Down
+Giant Growth
+Dress Down
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of Ancient Lore.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Werewolf of Ancient Hunger.Power = 12
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Werewolf of Ancient Hunger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Werewolf of Ancient Hunger.Power = 3
+? Bot1.Battlefield.Werewolf of Ancient Hunger.Toughness = 3
+? Bot1.Battlefield.Werewolf of Ancient Hunger.Keywords = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Sage of Ancient Lore)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dress Down.Cast
+
+[Expect]
+Bot1.Battlefield.Sage of Ancient Lore.Power = 3
+Bot1.Battlefield.Sage of Ancient Lore.Toughness = 3

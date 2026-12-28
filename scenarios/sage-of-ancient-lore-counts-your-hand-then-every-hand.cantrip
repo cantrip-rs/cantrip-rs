@@ -1,0 +1,44 @@
+# Sage of Ancient Lore is as large as its controller's hand; Werewolf of Ancient Hunger counts every player's hand (CR 604.3). The
+# number follows the hands: casting two spells takes 2 from the werewolf, and turns it back on turn 4 (CR 701.27a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Sage of Ancient Lore
+Ornithopter
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of Ancient Lore.Cast
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Sage of Ancient Lore.Power = 4
+? Bot1.Battlefield.Sage of Ancient Lore.Toughness = 4
+? Bot2.Hand.Count = 8
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+? Bot2.Hand.Count = 7
+? Bot1.Battlefield.Werewolf of Ancient Hunger.Power = 12
+? Bot1.Battlefield.Werewolf of Ancient Hunger.Toughness = 12
+? Bot1.Battlefield.Werewolf of Ancient Hunger.Keywords = Trample; Vigilance
+? Bot1.Battlefield.Werewolf of Ancient Hunger.ManaValue = 5
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Werewolf of Ancient Hunger.Power = 10
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Sage of Ancient Lore.Power = 3
+Bot1.Battlefield.Sage of Ancient Lore.Toughness = 3
