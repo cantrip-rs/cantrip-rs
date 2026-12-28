@@ -1,0 +1,6 @@
+{
+  "name": "Vex",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. That spell's controller may draw a card."
+}
