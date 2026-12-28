@@ -1,0 +1,50 @@
+# Pierce the Sky ({1}{G}): 7 damage to target creature with flying. Turn 2: Bot2 casts Djinn of Infinite Deceits ({4}{U}{U}, 2/7 flying, no
+# enters trigger), paid by six sources (Island and five moxen). Turn 3: Mox Emerald and an Island pay {1}{G}; the Djinn, 7 toughness, dies.
+# A 6-damage Pierce the Sky would leave it alive. (Stingerback Terror is no fixed 7 toughness: it gets -1/-1 per card in its controller's hand.)
+
+[Bot1 Deck]
+Pierce the Sky
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Djinn of Infinite Deceits
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Djinn of Infinite Deceits.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pierce the Sky.Cast(Bot2.Battlefield.Djinn of Infinite Deceits)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Djinn of Infinite Deceits
+Bot1.Graveyard = Pierce the Sky
