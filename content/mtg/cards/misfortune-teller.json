@@ -1,0 +1,11 @@
+{
+  "name": "Misfortune Teller",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Deathtouch\nWhenever this creature enters or deals combat damage to a player, exile target card from a graveyard. If it was a creature card, create a 2/2 black Rogue creature token. If it was a land card, create a Treasure token. Otherwise, you gain 3 life.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

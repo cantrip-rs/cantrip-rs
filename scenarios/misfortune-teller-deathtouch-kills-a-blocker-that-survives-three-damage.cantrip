@@ -1,0 +1,55 @@
+# Misfortune Teller has deathtouch: on turn 5 it attacks and Bot2's Wall of Omens (0/4) blocks. Three damage would not kill the
+# wall (toughness 4), so the wall dies only to deathtouch and the Teller (taking no damage, the wall has no power) survives.
+# Bot1 casts the Teller on turn 3 with Black Lotus and a Swamp, its enters trigger exiling the Lotus (life 20 to 23). On turn 4
+# Bot2 casts its own Black Lotus and pays for Wall of Omens ({1}{W}) with the Lotus's three white mana.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Misfortune Teller
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Wall of Omens
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Misfortune Teller.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Wall of Omens.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.Attackers]
+Bot1.Attack(Misfortune Teller > Bot2)
+Bot2.Block(Wall of Omens > Misfortune Teller)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Wall of Omens = (absent)
+Bot1.Battlefield.Misfortune Teller.Power = 3
+Bot1.Life = 23

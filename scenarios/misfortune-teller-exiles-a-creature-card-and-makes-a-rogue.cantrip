@@ -1,0 +1,60 @@
+# Misfortune Teller: "Whenever this creature enters ... exile target card from a graveyard. If it was a creature card, create a 2/2
+# black Rogue creature token." Bot2's Memnite blocks Grizzly Bears on turn 5 and dies (a creature card in Bot2's graveyard). On
+# turn 7 Bot1 casts Misfortune Teller with four lands; its enters trigger exiles Memnite and Bot1 gets a Rogue token, no life.
+
+[Bot1 Deck]
+Swamp
+Forest
+Grizzly Bears
+Misfortune Teller
+Forest
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Attackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Memnite > Grizzly Bears)
+[T5 Bot1.Main2]
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Misfortune Teller.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Rogue Token.Token = true
+Bot1.Life = 20
+Bot2.Battlefield.Memnite = (absent)
