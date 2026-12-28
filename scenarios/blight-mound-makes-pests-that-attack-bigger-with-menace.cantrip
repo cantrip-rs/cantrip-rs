@@ -1,0 +1,73 @@
+# Blight Mound: a nontoken creature of yours dying makes a Pest; attacking Pests get +1/+0 and menace; the Pest gives 1 life
+# when it dies and, being a token, makes no new Pest. Bot2's creature dying makes none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Blight Mound
+Grizzly Bears
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blight Mound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt#1.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pest Token.Power = 1
+? Bot1.Battlefield.Pest Token.Keywords = (absent)
+? Bot1.Battlefield.Pest Token.Colors = Black; Green
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Pest Token > Bot2)
+? Bot1.Battlefield.Pest Token.Power = 2
+? Bot1.Battlefield.Pest Token.Toughness = 1
+? Bot1.Battlefield.Pest Token.Keywords = Menace
+! Bot2.Block(Grizzly Bears > Pest Token)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Pest Token.Power = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt#1.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Pest Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 21
+Bot1.Battlefield.Count = 2
