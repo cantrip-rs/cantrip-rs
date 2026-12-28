@@ -1,0 +1,51 @@
+# {1}, {T}: two mana of different colors, only for planeswalker spells (CR 106.6): Fugitive Wizard can't have the blue.
+# Casting Ashiok gains 1 life, before Ashiok resolves (the ruling); casting the Wizard doesn't.
+
+[Bot1 Deck]
+Interplanar Beacon
+Mox Pearl
+Mox Jet
+Ashiok, Dream Render
+Fugitive Wizard
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Interplanar Beacon.Play
+Bot1.Battlefield.Interplanar Beacon.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Interplanar Beacon.Activate(Ability: different colors)
+Bot1.Modes(Add {U}{B})
+? Bot1.Mana = {U} (PlaneswalkerSpells) {B} (PlaneswalkerSpells)
+! Bot1.Hand.Fugitive Wizard.Cast(Mana: short)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashiok, Dream Render.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+? Bot1.Life = 21
+? Stack = Ashiok, Dream Render
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fugitive Wizard.Power = 1
+Bot1.Life = 21
