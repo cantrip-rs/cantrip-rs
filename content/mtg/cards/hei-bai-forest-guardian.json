@@ -1,0 +1,8 @@
+{
+  "name": "Hei Bai, Forest Guardian",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Bear Spirit",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Hei Bai enters, reveal cards from the top of your library until you reveal a Shrine card. You may put that card onto the battlefield. Then shuffle.\n{W}{U}{B}{R}{G}, {T}: For each legendary enchantment you control, create a 1/1 colorless Spirit creature token with \"This token can't block or be blocked by non-Spirit creatures.\""
+}
