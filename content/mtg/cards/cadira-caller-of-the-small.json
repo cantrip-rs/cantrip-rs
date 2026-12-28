@@ -1,0 +1,11 @@
+{
+  "name": "Cadira, Caller of the Small",
+  "manaCost": "{1}{G}{W}",
+  "type": "Legendary Creature — Orc Ranger",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nWhenever Cadira deals combat damage to a player, for each token you control, create a 1/1 white Rabbit creature token.",
+  "keywords": [
+    "Trample"
+  ]
+}

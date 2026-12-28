@@ -1,0 +1,59 @@
+# Cadira, Caller of the Small. Bot1 makes two Goblin tokens with Dragon Fodder, Bot2 two of its own. Turn 3: Cadira's damage
+# makes two Rabbits (Bot2's tokens don't count). Turn 5: Bot1 controls four tokens, so four more Rabbits.
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Cadira, Caller of the Small
+Dragon Fodder
+Mox Ruby
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cadira, Caller of the Small.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Cadira, Caller of the Small > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Cadira, Caller of the Small; Goblin Token; Goblin Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Ruby; Rabbit Token; Rabbit Token
+[T5 Bot1.Main1]
+Bot1.Attack(Cadira, Caller of the Small > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Cadira, Caller of the Small; Goblin Token; Goblin Token; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Ruby; Rabbit Token; Rabbit Token; Rabbit Token; Rabbit Token; Rabbit Token; Rabbit Token
+Bot1.Battlefield.Rabbit Token#1.Colors = White
+Bot2.Life = 14
