@@ -1,0 +1,46 @@
+# Devout Witness targets an artifact or enchantment. On turn 3, with {1}{W} in the pool, Bot1 may not target the Witness
+# itself, a creature that is neither, and destroys Bot2's Glorious Anthem.
+
+[Bot1 Deck]
+Devout Witness
+Black Lotus
+Mox Pearl
+Mox Jet
+Plains
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Devout Witness.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Devout Witness.Activate(Bot1.Battlefield.Devout Witness)
+Bot1.Battlefield.Devout Witness.Activate(Bot2.Battlefield.Glorious Anthem)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Glorious Anthem = (absent)
+Bot2.Graveyard = Glorious Anthem; Black Lotus
+Bot1.Graveyard = Plains; Black Lotus

@@ -1,0 +1,39 @@
+# Devout Witness: "{1}{W}, {T}, Discard a card: Destroy target artifact or enchantment" (CR 701.8a). On turn 3 Bot1
+# destroys the Mox Ruby Bot2 cast on turn 2.
+[Bot1 Deck]
+Devout Witness
+Mox Pearl
+Mox Emerald
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Island x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Devout Witness.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Devout Witness.Activate(Bot2.Battlefield.Mox Ruby)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 3
+Bot2.Battlefield.Mox Ruby = (absent)
+Bot2.Graveyard = Mox Ruby
+Bot1.Battlefield.Devout Witness.Tapped = true
+Bot1.Graveyard = Island
