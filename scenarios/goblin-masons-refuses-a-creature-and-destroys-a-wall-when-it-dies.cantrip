@@ -1,0 +1,61 @@
+# Goblin Masons: "When this creature dies, destroy target Wall." Giant Cindermaw is refused as the trigger's target; Bot2's Wall of Wood is destroyed on turn 4, after Goblin Masons blocks and dies. Bot1's own Wall of Wood keeps the target question open.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Wall of Wood
+Goblin Masons
+Mox Sapphire
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Emerald
+Giant Cindermaw
+Wall of Wood
+Swamp
+Swamp x16
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goblin Masons.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Wood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Cindermaw.Cast
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Giant Cindermaw > Bot1)
+Bot1.Block(Goblin Masons > Giant Cindermaw)
+[T4 Bot2.CombatDamage]
+! Bot1.Target(Bot2.Battlefield.Giant Cindermaw)
+Bot1.Target(Bot2.Battlefield.Wall of Wood)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Wall of Wood
+Bot1.Graveyard = Goblin Masons
