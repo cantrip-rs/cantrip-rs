@@ -1,0 +1,63 @@
+# Three players. Purge the Profane cannot target its own caster; Bot1 targets Bot3, who discards two cards (7 to 5), while Bot2
+# keeps its hand. Bot1 gains 2 life.
+
+[Bot1 Deck]
+Purge the Profane
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island
+Island
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island
+Island
+Island
+Island
+Island
+Wastes x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Purge the Profane.Cast(Bot1)
+Bot1.Hand.Purge the Profane.Cast(Bot3)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Memnite; Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot3.Life = 20
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 5
+Bot3.Graveyard.Count = 2
