@@ -1,0 +1,6 @@
+{
+  "name": "Precognitive Perception",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Draw three cards.\nAddendum — If you cast this spell during your main phase, instead scry 3, then draw three cards."
+}

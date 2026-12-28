@@ -1,0 +1,41 @@
+# Precognitive Perception cast in Bot2's turn: the addendum does not hold (CR 601.2i, the cast is not in Bot1's main phase), so
+# it only draws three and the library is not scried. Two Black Lotuses cast on turn 1 pay {3}{U}{U} on turn 2 in Bot2's main
+# phase. Forest, Island and Mountain, the top three of the library, are drawn as they are.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Precognitive Perception
+Plains
+Plains
+Plains
+Plains
+Forest
+Island
+Mountain
+Swamp
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Hand.Precognitive Perception.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Graveyard = Precognitive Perception; Black Lotus; Black Lotus
+Bot1.Hand = Plains; Plains; Plains; Plains; Forest; Island; Mountain
+Bot1.Library.Count = 16
