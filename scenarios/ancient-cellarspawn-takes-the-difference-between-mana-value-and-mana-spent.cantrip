@@ -1,0 +1,68 @@
+# Ancient Cellarspawn: Nether Horror ({3}{B}) costs {2}{B}, so 3 was spent on mana value 4: Bot2 loses 1, though Bot2's
+# Force of Will counters the Horror first (its mana value as last on the stack, the ruling). Gray Ogre pays full price and
+# takes nothing. Doom Whisperer, a Nightmare and a Demon, costs one less once: {2}{B}{B}, refused with three mana. Bot1's own
+# Force of Will (cast for no mana, mana value 5) takes 5 (and costs Bot1 1 life).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Ancient Cellarspawn
+Nether Horror
+Gray Ogre
+Force of Will
+Swamp
+Ancestral Recall
+Swamp
+Doom Whisperer
+Swamp x12
+
+[Bot2 Deck]
+Force of Will
+Ancestral Recall
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ancient Cellarspawn.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nether Horror.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Force of Will.Cast(Stack.Nether Horror; Ability: exile a blue card)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gray Ogre.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Hand.Doom Whisperer.Cast(Mana: short)
+Bot1.Hand.Swamp#1.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doom Whisperer.Cast
+? Bot1.Mana =
+Bot1.Hand.Force of Will.Cast(Stack.Doom Whisperer; Ability: exile a blue card)
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 19

@@ -1,0 +1,8 @@
+{
+  "name": "Ancient Cellarspawn",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment Creature — Horror",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Each spell you cast that's a Demon, Horror, or Nightmare costs {1} less to cast.\nWhenever you cast a spell, if the amount of mana spent to cast it was less than its mana value, target opponent loses life equal to the difference."
+}
