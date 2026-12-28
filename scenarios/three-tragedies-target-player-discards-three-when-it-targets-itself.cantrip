@@ -1,0 +1,41 @@
+# "Target player discards three cards" (CR 115.1): the target may be the spell's own caster. On turn 7 Bot1 has four other
+# cards in hand, and chooses three of them.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Three Tragedies
+Swamp
+Forest
+Mountain
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Three Tragedies.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest; Mountain; Plains)
+
+[Expect]
+Turn = 7
+Bot1.Hand = Island
+Bot1.Graveyard.Count = 4
+Bot2.Hand.Count = 7

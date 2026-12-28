@@ -1,0 +1,6 @@
+{
+  "name": "Three Tragedies",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Target player discards three cards."
+}
