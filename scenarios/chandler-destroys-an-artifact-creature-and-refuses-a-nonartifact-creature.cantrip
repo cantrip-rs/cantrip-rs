@@ -1,0 +1,68 @@
+# Chandler: "{R}{R}{R}, {T}: Destroy target artifact creature." Llanowar Elves (not an artifact) and Mox Jet (not a creature) are refused; Demon Wall (artifact creature) is destroyed on turn 5, once Chandler is not summoning sick.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Emerald
+Chandler
+Mountain x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Emerald
+Llanowar Elves
+Demon Wall
+Swamp
+Swamp x16
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Demon Wall.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Chandler.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+! Bot1.Battlefield.Chandler.Activate(Bot2.Battlefield.Mox Jet)
+! Bot1.Battlefield.Chandler.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Chandler.Activate(Bot2.Battlefield.Demon Wall)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Demon Wall
+Bot1.Battlefield.Chandler.Tapped = true
