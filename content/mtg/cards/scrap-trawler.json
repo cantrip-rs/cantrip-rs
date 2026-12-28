@@ -1,0 +1,8 @@
+{
+  "name": "Scrap Trawler",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature dies or another artifact you control is put into a graveyard from the battlefield, return to your hand target artifact card in your graveyard with lesser mana value."
+}

@@ -1,0 +1,81 @@
+# Scrap Trawler: Mind Stone (mana value 2) sacrificed to draw lets it return an artifact card with mana value less than 2 - Black
+# Lotus, not the Mind Stone card itself (equal). Then Akroma's Vengeance takes the Trawler (3) and a second Mind Stone together:
+# one trigger each, the Trawler's returning a mana value 2 card and the Stone's a mana value 0 one (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Scrap Trawler
+Mind Stone
+Mox Pearl
+Plains
+Black Lotus
+Mind Stone
+Akroma's Vengeance
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scrap Trawler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Stack.Count = 0
+Bot1.Battlefield.Mind Stone.Activate(Ability: Draw)
+! Bot1.Target(Bot1.Graveyard.Mind Stone)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Black Lotus.Colors =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akroma's Vengeance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Mind Stone)
+Bot1.Target(Bot1.Graveyard.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Black Lotus; Island; Mind Stone; Mox Jet
