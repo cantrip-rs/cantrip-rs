@@ -1,0 +1,55 @@
+# Aurochs Herd attacks with one other attacking Aurochs (a card cast on turn 1): on resolution it counts that one, not itself, and gets
+# +1/+0 until end of turn, so it is 5 power while attacking and 4 after the turn ends (CR 608.2h, 611.2c).
+
+[Bot1 Deck]
+Aurochs Herd
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Aurochs
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aurochs.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aurochs Herd.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Aurochs Herd > Bot2; Aurochs > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aurochs Herd.Power = 5
+[T5 Bot1.Main2]
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Aurochs Herd.Power = 4
+Bot1.Battlefield.Aurochs Herd.Toughness = 4
+Bot1.Battlefield.Aurochs Herd.Keywords = Trample
