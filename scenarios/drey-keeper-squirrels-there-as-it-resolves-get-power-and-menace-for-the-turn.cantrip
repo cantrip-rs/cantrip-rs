@@ -1,0 +1,74 @@
+# Drey Keeper: two 1/1 green Squirrels enter with it. {3}{B}: the Squirrels Bot1 controls then - Firdoch Core, no creature,
+# among them - get +1/+0 and menace (CR 611.2c): a Squirrelanoids cast after gets nothing, Drey Keeper (an Elf Druid) and
+# Bot2's Squirrelanoids neither; all of it ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Drey Keeper
+Firdoch Core
+Black Lotus
+Mox Jet
+Squirrelanoids
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Squirrelanoids
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drey Keeper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Squirrelanoids.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Drey Keeper.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Squirrelanoids.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Squirrel Token#1.Power = 2
+? Bot1.Battlefield.Squirrel Token#1.Toughness = 1
+? Bot1.Battlefield.Squirrel Token#2.Keywords = Menace
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling; Menace
+? Bot1.Battlefield.Squirrelanoids.Keywords = Deathtouch
+? Bot1.Battlefield.Squirrelanoids.Power = 1
+? Bot1.Battlefield.Drey Keeper.Power = 2
+? Bot1.Battlefield.Drey Keeper.Keywords = (absent)
+? Bot2.Battlefield.Squirrelanoids.Power = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Squirrel Token#1.Power = 1
+Bot1.Battlefield.Squirrel Token#1.Keywords = (absent)
+Bot1.Battlefield.Squirrel Token#1.Colors = Green
+Bot1.Battlefield.Firdoch Core.Keywords = Changeling
