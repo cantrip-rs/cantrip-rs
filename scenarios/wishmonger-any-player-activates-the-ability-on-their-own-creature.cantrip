@@ -1,0 +1,43 @@
+# "Any player may activate this ability": Bot2, who does not control Wishmonger, activates it on its own Memnite and pays {2}
+# with Mox Ruby and Island. Bot2 controls the target, so Bot2 chooses the colour (CR 608.2d): blue.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Plains
+Mox Pearl
+Mox Sapphire
+Wishmonger
+Island x14
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Wishmonger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Battlefield.Wishmonger.Activate(Memnite; Mana: short)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Wishmonger.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Blue)
+? Bot2.Battlefield.Memnite.ProtectionFrom = Blue
+? Bot1.Battlefield.Wishmonger.Tapped = false
+
+[Expect]
+Bot2.Life = 20
