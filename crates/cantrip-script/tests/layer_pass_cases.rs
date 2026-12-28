@@ -619,6 +619,10 @@ const INERT: &[(&str, &str)] = &[
         "Vishgraz, the Doomhive",
         "its effect adds the poison counters its controller's opponents have, and no synthetic player has any; its scenarios show +1/+1 for each counter of two opponents together and none for its controller's own",
     ),
+    (
+        "Rampant Frogantua",
+        "its effect counts the players who have lost the game, and the synthetic boards hold none; its scenario shows 13/13 once one of three players has conceded",
+    ),
 ];
 
 /// The contract of every static ability's effect (`StaticApply`), across the whole card table: applied to synthetic objects

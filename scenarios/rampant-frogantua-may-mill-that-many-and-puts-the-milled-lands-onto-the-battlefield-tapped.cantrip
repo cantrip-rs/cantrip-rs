@@ -1,0 +1,60 @@
+# Rampant Frogantua (CR 510.2, 701.17c): its 3 combat damage lets Bot1 mill three; the two milled lands enter tapped (Rest in
+# Peace sends the cards to exile, where they are found all the same) and the Bears stays where it went. On turn 5 Bot1 declines and
+# mills nothing (the fifth card in exile is Bot2's discard).
+
+[Bot1 Deck]
+Rampant Frogantua
+Rest in Peace
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island x2
+Forest
+Grizzly Bears
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rampant Frogantua.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Rampant Frogantua > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Forest; Mountain)
+? Bot2.Life = 17
+? Bot1.Battlefield.Forest.Tapped = true
+? Bot1.Battlefield.Mountain.Tapped = true
+? Exile.Count = 4
+? Bot1.Library.Count = 20
+[T5 Bot1.Main1]
+Bot1.Attack(Rampant Frogantua > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Life = 14
+Exile.Count = 5
+Bot1.Library.Count = 19

@@ -1,0 +1,40 @@
+# Rampant Frogantua (CR 104.3a): Bot3 concedes before it is cast, and it is 13/13 all the same (the rulings). Its trample damage of 13 is more than Bot1's library of 12,
+# so it can't choose to mill (the ruling, CR 701.17b): no question is asked.
+
+[Bot1 Deck]
+Rampant Frogantua
+Mox Emerald
+Black Lotus
+Island x4
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot3.Concede
+Bot1.Hand.Rampant Frogantua.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rampant Frogantua.Power = 13
+[T3 Bot1.Main1]
+Bot1.Attack(Rampant Frogantua > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot2.Life = 7
+Bot1.Battlefield.Rampant Frogantua.Toughness = 13
