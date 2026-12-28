@@ -1,0 +1,71 @@
+# Kethis's ability exiles two legendary cards (both Isamarus). Urborg, left in the graveyard, is played from it as the
+# turn's land and Thalia, Guardian of Thraben ({1}{W}) is cast from there for {W} alone; Entomb, not
+# legendary, costs the {1} more Thalia asks. Isamaru put there afterwards by
+# Entomb lacks the permission, and so does Entomb, not legendary. One legendary card can't pay the ability again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Black Lotus
+Kethis, the Hidden Hand
+One with Nothing
+Isamaru, Hound of Konda
+Urborg, Tomb of Yawgmoth
+Thalia, Guardian of Thraben
+Isamaru, Hound of Konda
+Entomb
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kethis, the Hidden Hand.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Kethis, the Hidden Hand.Activate
+Bot1.Choose(Isamaru, Hound of Konda; Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Urborg, Tomb of Yawgmoth.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Graveyard.Thalia, Guardian of Thraben.Cast
+? Bot1.Mana = {W}{W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Urborg, Tomb of Yawgmoth.Activate
+Bot1.Hand.Entomb.Cast
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Isamaru, Hound of Konda)
+! Bot1.Graveyard.Isamaru, Hound of Konda.Cast
+! Bot1.Graveyard.Entomb.Cast
+! Bot1.Battlefield.Kethis, the Hidden Hand.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Thalia, Guardian of Thraben.Keywords = FirstStrike
+Bot1.Battlefield.Urborg, Tomb of Yawgmoth.Tapped = true
+Bot1.Graveyard.Isamaru, Hound of Konda.Power = 2

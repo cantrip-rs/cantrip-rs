@@ -1,0 +1,77 @@
+# Kethis's ability gives a legendary card in the graveyard an ability ("gains 'You may play this card from your graveyard'"), so
+# Yixlid Jailer, newer, takes it away (CR 613.7): Isamaru can't be cast from there. Once Lightning Bolt has killed the Jailer,
+# Isamaru has it again until end of turn.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Black Lotus
+Black Lotus
+Kethis, the Hidden Hand
+Buried Alive
+Yixlid Jailer
+Lightning Bolt
+Mox Pearl
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kethis, the Hidden Hand.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Isamaru, Hound of Konda; Isamaru, Hound of Konda; Isamaru, Hound of Konda)
+Bot1.Battlefield.Kethis, the Hidden Hand.Activate
+Bot1.Choose(Isamaru, Hound of Konda#1; Isamaru, Hound of Konda#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Isamaru, Hound of Konda.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Yixlid Jailer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2

@@ -1,0 +1,49 @@
+# With the turn's land drop used, Urborg can't be played from the graveyard though Kethis's ability names it; on the next
+# turn, with a land drop again, it can't either: the permission ended with the turn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Kethis, the Hidden Hand
+One with Nothing
+Isamaru, Hound of Konda
+Urborg, Tomb of Yawgmoth
+Isamaru, Hound of Konda
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kethis, the Hidden Hand.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Kethis, the Hidden Hand.Activate
+Bot1.Choose(Isamaru, Hound of Konda; Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Urborg, Tomb of Yawgmoth.Play
+[T7 Bot1.Main1]
+! Bot1.Graveyard.Urborg, Tomb of Yawgmoth.Play
+
+[Expect]
+Exile.Count = 2
+Bot1.Battlefield.Urborg, Tomb of Yawgmoth = (absent)
