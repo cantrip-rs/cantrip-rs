@@ -1,0 +1,57 @@
+# Mwonvuli Beast Tracker: the searched card must be a creature card with deathtouch, hexproof, reach, or trample. Bothersome Quasit
+# is a creature with menace only, so the search refuses it, and it stays in the library. The search finds nothing and the library
+# is still shuffled.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mwonvuli Beast Tracker
+Island
+Island
+Island
+Island
+Bothersome Quasit
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Mwonvuli Beast Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bothersome Quasit)
+Bot1.Search()
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Mwonvuli Beast Tracker
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 6
+Bot1.Shuffles = 1
+Bot1.Graveyard.Count = 0
+Stack.Count = 0

@@ -1,0 +1,43 @@
+# Mwonvuli Beast Tracker cast four times through Omniscience. Each search finds one creature card and puts it on top: Slippery
+# Bogle (hexproof), Knight of Malice ("hexproof from white", which is a hexproof ability, CR 702.11e), Giant Spider (reach) and
+# Colossal Dreadmaw (trample). Ornithopter (flying only) and Fleetwheel Cruiser (trample, but not a creature card) are refused.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mwonvuli Beast Tracker x4
+Island x5
+Slippery Bogle
+Knight of Malice
+Giant Spider
+Colossal Dreadmaw
+Ornithopter
+Fleetwheel Cruiser
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Mwonvuli Beast Tracker.Cast(Ability: Without paying)
+! Bot1.Search(Ornithopter)
+! Bot1.Search(Fleetwheel Cruiser)
+Bot1.Search(Slippery Bogle)
+? Bot1.Library.Top = Slippery Bogle
+Bot1.Hand.Mwonvuli Beast Tracker.Cast(Ability: Without paying)
+Bot1.Search(Knight of Malice)
+? Bot1.Library.Top = Knight of Malice
+Bot1.Hand.Mwonvuli Beast Tracker.Cast(Ability: Without paying)
+Bot1.Search(Giant Spider)
+? Bot1.Library.Top = Giant Spider
+Bot1.Hand.Mwonvuli Beast Tracker.Cast(Ability: Without paying)
+Bot1.Search(Colossal Dreadmaw)
+
+[Expect]
+Bot1.Library.Top = Colossal Dreadmaw
+Bot1.Library.Count = 11
+Bot1.Shuffles = 4
