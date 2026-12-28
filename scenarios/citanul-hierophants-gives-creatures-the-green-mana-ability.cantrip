@@ -1,0 +1,44 @@
+# Citanul Hierophants gives each creature its controller controls "{T}: Add {G}." (CR 613.1f, layer 6, 113.7): the Hierophants itself
+# and Ornithopter each add one green on turn 3, so the pool holds {G}{G}. Its cost {3}{G} is paid with three Moxen and a Forest on turn 1.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Forest
+Citanul Hierophants
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Citanul Hierophants.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Citanul Hierophants.Activate
+Bot1.Battlefield.Ornithopter.Activate
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Citanul Hierophants.Power = 3
+Bot1.Battlefield.Citanul Hierophants.Toughness = 2
+Bot1.Battlefield.Citanul Hierophants.Tapped = true
+Bot1.Battlefield.Ornithopter.Tapped = true
