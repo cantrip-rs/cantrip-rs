@@ -1,0 +1,39 @@
+# Morgue Thrull: "Sacrifice this creature: Mill three cards." Bot1's library holds two cards after the opening hand, so the
+# mill takes both and Bot1 does not lose (milling from fewer cards than asked mills what is there). The Thrull is the first card
+# in the graveyard, because it is sacrificed as the cost, so the two milled cards lie on top of it.
+
+[Bot1 Deck]
+Mox Jet
+Morgue Thrull
+Mox Sapphire
+Mox Ruby
+Island
+Island
+Island
+Forest
+Plains
+
+[Bot2 Deck]
+Island x7
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Morgue Thrull.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Morgue Thrull.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Plains; Forest; Morgue Thrull
+Bot1.Library.Count = 0
+Result = InProgress
