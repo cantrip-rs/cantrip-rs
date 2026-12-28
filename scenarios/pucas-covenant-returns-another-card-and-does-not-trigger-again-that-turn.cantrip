@@ -1,0 +1,73 @@
+# Puca's Covenant: the card the dead Servant of the Scale became (mana value 1, one counter) can't be the target ("another"); the
+# Black Lotus is chosen over a Strip Mine and returns. A second Servant dying later that turn doesn't trigger it (do this only once each turn, CR 603.2h).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Puca's Covenant
+Servant of the Scale
+Servant of the Scale
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Strip Mine
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Puca's Covenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Servant of the Scale#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Puca's Covenant; Servant of the Scale)
+! Bot1.Target(Bot1.Graveyard.Servant of the Scale)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Servant of the Scale.Power = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Puca's Covenant
+Bot1.Graveyard = Servant of the Scale; Lightning Bolt; Black Lotus; Servant of the Scale; Lightning Bolt; Strip Mine

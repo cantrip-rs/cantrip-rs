@@ -1,0 +1,86 @@
+# Puca's Covenant: three Servants of the Scale with a +1/+1 counter each die at once to Pyroclasm, with a Memnite that has none (no trigger for it). A Mind Stone card (mana value 2)
+# is beyond one counter. Declining the first trigger spends nothing, returning with the second does; the third asks nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Puca's Covenant
+Servant of the Scale
+Servant of the Scale
+Black Lotus
+Mind Stone
+Mox Ruby
+Memnite
+Servant of the Scale
+Pyroclasm
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Puca's Covenant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mind Stone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mind Stone.Activate(Ability: Draw)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Mind Stone)
+! Bot1.Target(Bot1.Graveyard.Pyroclasm)
+Bot1.Target(Bot1.Graveyard.Black Lotus#1)
+Bot1.Target(Bot1.Graveyard.Black Lotus#2)
+Bot1.Target(Bot1.Graveyard.Black Lotus#2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Black Lotus
+Bot1.Graveyard = Servant of the Scale; Memnite; Servant of the Scale; Servant of the Scale; Pyroclasm; Mind Stone; Black Lotus
