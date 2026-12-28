@@ -572,7 +572,8 @@ searches only the values those players have. An activated ability's defined X is
   `Label::WordedCard` or `WordedOption`; their printed card and option index stay fixed. `choose::one_of` captures the
   source text read by the resolving instruction. An entry choice instead reads `Query::words_as_enters`: prospective
   `Entering::copy.words`, followed only by applicable permanent-spell text changes (400.7a, 614.12, 707.5), independently
-  of the resolving effect's words. The native prospective-entry projection shares the same carry rule. Host rows,
+  of the resolving effect's words. The entering text's own replacements (`CardDef::enters_as_copy`, `enters`) are
+  run in those words too (`ops::in_entry_text`), so what they write into the copiable values is in them. The native prospective-entry projection shares the same carry rule. Host rows,
   choice headings and scenario mode matching all use engine `label_text_in` and its shared rules-text renderer,
   preserving card names and reminder text. Static captions borrow their strings; changed captions are owned, never
   interned or leaked. `ChosenOption` keeps its printed identity; ordinary labels, names and modal choices retain their

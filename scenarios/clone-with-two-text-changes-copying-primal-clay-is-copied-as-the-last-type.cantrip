@@ -1,0 +1,72 @@
+# Bot2's Clone has "Elf" changed to "Goblin" and then "Wall" to "Elf" while it is a spell (CR 612.1, 400.7a). It enters as a copy of Primal
+# Clay and reads Clay's text, where the first change waits for the second (CR 613.8, 614.12): it becomes a 1/6 Goblin, which is part of
+# its copiable values (CR 707.2). A second Clone copies it and becomes the 3/3, so the only creature type it can have besides
+# Shapeshifter is the copied one: Goblin, not Elf.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Primal Clay
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Clone
+Mox Sapphire
+Island
+Artificial Evolution
+Artificial Evolution
+Black Lotus
+Island
+Clone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Primal Clay.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(3/3 artifact creature)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Artificial Evolution.Cast(Stack.Clone)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Elf)
+Bot2.Modes(Goblin)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Artificial Evolution.Cast(Stack.Clone)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Wall)
+Bot2.Modes(Elf)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Modes(1/6 Goblin artifact creature with defender)
+? Bot2.Battlefield.Primal Clay.Subtypes = Goblin; Shapeshifter
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot2.Battlefield.Primal Clay)
+Bot2.Modes(3/3 artifact creature)
+
+[Expect]
+Bot2.Battlefield.Primal Clay#2.Power = 3
+Bot2.Battlefield.Primal Clay#2.Subtypes = Goblin; Shapeshifter

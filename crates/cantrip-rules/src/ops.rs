@@ -2226,6 +2226,19 @@ fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<O
     Ok(chosen.or(offered.first().copied()))
 }
 
+/// Applies `replacement`, one of the text `entering` would have now, read in the words it would have there (CR 612.1, 614.12,
+/// `words_for_entry`): those of what it already enters as a copy of, and the text changes it carries as a permanent spell alone (CR
+/// 400.7a), in the order they apply to that text. A Clone with "Elf -> Goblin" and then "Wall -> Elf" that enters as a copy of Primal
+/// Clay becomes a 1/6 Goblin, though on the Clone's own text neither change waits for the other (CR 613.8). Nothing until a text
+/// has been changed.
+fn in_entry_text(cx: &mut Cx, entering: &mut Entering, replacement: Enters) -> R<()> {
+    if !cx.s().text_changed {
+        return Ok(replacement(cx, entering)?);
+    }
+    let words = cantrip_api::words_for_entry(cx.cards(), cx.s(), entering);
+    Ok(cx.as_ability(entering.object, words, |cx| replacement(cx, entering))?)
+}
+
 /// Applies a copy replacement to the entry (CR 616.1c, `CardDef::enters_as_copy`), noting the counters it gives it
 /// (`Entering::copy_counters`), and says whether it was a copy effect that made it a copy (`Entering::enter_as_copy_of`). One that
 /// was takes the place of what an earlier one does besides giving copiable values (CR 707.9e, 707.9g); one that was not -
@@ -2234,7 +2247,7 @@ fn apply_entering_as_copy(cx: &mut Cx, entering: &mut Entering, enters_as_copy: 
     let text = entering_card(cx, entering);
     let counters = entering.counters;
     let earlier = entering.copied.take();
-    enters_as_copy(cx, entering)?;
+    in_entry_text(cx, entering, enters_as_copy)?;
     for ((copys, now), before) in entering.copy_counters.iter_mut().zip(entering.counters).zip(counters) {
         *copys += now - before;
     }
@@ -2495,7 +2508,7 @@ pub(crate) fn apply_own_entering(cx: &mut Cx, entering: &mut Entering, controlle
         let Some(enters) = cx.cards().get(text).enters else { continue };
         entering.own = Some(text);
         let before = *entering;
-        let _ = cx.own_text(false, |cx| enters(cx, entering));
+        let _ = cx.own_text(false, |cx| in_entry_text(cx, entering, enters));
         if layers::verifying()
             && let Some(fault) = enters_tier_fault(&before, entering)
         {
