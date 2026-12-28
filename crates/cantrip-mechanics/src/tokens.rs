@@ -1260,6 +1260,13 @@ pub fn you_and_each_create(g: &mut dyn Game, def: &'static CardDef, you: PlayerI
     g.create_tokens_together(&tokens)
 }
 
+/// "Each player creates a Food token" (CR 111.10b, 111.1): one Food for each player, all made together. Elephant-Mandrill and
+/// Party Dude print it on their enters trigger.
+pub fn each_player_creates_a_food(g: &mut dyn Game, _item: &StackItem) -> Result<(), Suspend> {
+    each_player_creates(g, &FOOD, 1)?;
+    Ok(())
+}
+
 /// "Create `count` 2/1 red Klingon Warrior creature tokens with haste" (CR 111.1): the KLINGON token, made together as one
 /// event (CR 101.4). Boarding Action, Cha'DIch Investigator, The Duras Sisters and Sins of the Father make it.
 pub fn create_klingons(g: &mut dyn Game, controller: PlayerId, count: u32) -> Result<(), Suspend> {

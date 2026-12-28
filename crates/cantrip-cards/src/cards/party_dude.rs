@@ -3,12 +3,6 @@ use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::{class, effects, targets, tokens, cards_in_hand};
 use cantrip_oracle as oracle;
 
-/// Level 1: "each player creates a Food token" (CR 111.10b), together (CR 101.4).
-fn each_player_creates_food(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    tokens::each_player_creates(g, &tokens::FOOD, 1)?;
-    Ok(())
-}
-
 /// Level 2: "Whenever an artifact an opponent controls is put into a graveyard from the battlefield" (CR 603.10a), looked back
 /// on: the artifact as it last was there, under the controller it last had. Only once the Class has reached level 2.
 fn opponents_artifact_goes_to_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -54,7 +48,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         class::level_two("{1}{G}", "{1}{G}: Level 2"),
         class::level_three("{4}{G}", "{4}{G}: Level 3"),
-        triggered(THIS_ENTERS, each_player_creates_food, "When this Class enters, each player creates a Food token."),
+        triggered(THIS_ENTERS, tokens::each_player_creates_a_food, "When this Class enters, each player creates a Food token."),
         triggered(
             when_asked(EventMask::ZONE_CHANGE, opponents_artifact_goes_to_graveyard),
             |g, item| effects::draw(g, item, 1),
