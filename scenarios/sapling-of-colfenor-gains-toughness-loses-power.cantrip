@@ -1,0 +1,37 @@
+# Sapling of Colfenor (2/5 indestructible): "Whenever Sapling of Colfenor attacks, reveal the top card of your library. If it's a
+# creature card, you gain life equal to that card's toughness, lose life equal to its power, then put it into your hand." The
+# attack on turn 3 reveals Giant Spider (2/4): gain 4, lose 2, the Spider to the hand. The attack on turn 5 reveals an Island,
+# which stays on top.
+
+[Bot1 Deck]
+Black Lotus x2
+Sapling of Colfenor
+Island x4
+Island
+Giant Spider
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Sapling of Colfenor.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sapling of Colfenor > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+? Bot1.Hand.Giant Spider.Power = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sapling of Colfenor > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 22
+Bot1.Library.Count = 19
+Bot1.Battlefield.Sapling of Colfenor.Keywords = Indestructible

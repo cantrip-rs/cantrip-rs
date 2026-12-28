@@ -1,0 +1,11 @@
+{
+  "name": "Sapling of Colfenor",
+  "manaCost": "{3}{B/G}{B/G}",
+  "type": "Legendary Creature — Treefolk Shaman",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Indestructible\nWhenever Sapling of Colfenor attacks, reveal the top card of your library. If it's a creature card, you gain life equal to that card's toughness, lose life equal to its power, then put it into your hand.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
