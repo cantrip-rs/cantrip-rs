@@ -1,0 +1,63 @@
+# Stonewise Fortifier's {4}{W} targets Savannah Lions, which Bot1 blocks with the Fortifier on turn 4: the Lions' damage is prevented, but
+# damage from another source is not (CR 615.1). After the ability resolves, Bot2 casts Lightning Bolt at the Fortifier: its 3 damage is
+# not prevented, so the Fortifier (toughness 2) dies before combat damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Stonewise Fortifier
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Stonewise Fortifier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+! Bot1.Battlefield.Stonewise Fortifier.Activate(Bot2)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Stonewise Fortifier > Savannah Lions)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Stonewise Fortifier.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Stonewise Fortifier)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Stonewise Fortifier
+
+[Expect]
+Bot1.Graveyard = Stonewise Fortifier
+Bot1.Life = 20
+Bot2.Battlefield.Savannah Lions.Power = 2

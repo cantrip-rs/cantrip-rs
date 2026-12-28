@@ -1,0 +1,58 @@
+# Stonewise Fortifier ({1}{W}, 2/2; {4}{W}: "Prevent all damage that would be dealt to this creature by target creature this turn." CR 615.1).
+# On turn 4 Savannah Lions attacks, Bot1 blocks it with the Fortifier and then pays {4}{W} targeting the Lions: the Lions' 2 damage to the
+# Fortifier is prevented, so the Fortifier (toughness 2) survives, while its own 2 damage kills the Lions.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Stonewise Fortifier
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Stonewise Fortifier.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Stonewise Fortifier > Savannah Lions)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Stonewise Fortifier.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.EndCombat]
+? Bot1.Battlefield.Stonewise Fortifier.Damage = 0
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Stonewise Fortifier.Power = 2
+? Bot2.Graveyard = Savannah Lions
+
+[Expect]
+Bot1.Battlefield.Stonewise Fortifier.Power = 2
+Bot1.Life = 20
+Bot2.Graveyard = Savannah Lions
