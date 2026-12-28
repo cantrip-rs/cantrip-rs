@@ -1,0 +1,53 @@
+# Fain, the Broker: "{T}, Remove a counter from a creature you control: Create a Treasure token" (CR 118.3, 122.1, 602.2b), and "{3}{B}:
+# Untap Fain" (CR 701.26b) so Fain can be tapped twice in one turn. On turn 3 Fain's first ability puts two +1/+1 counters on Phyrexian
+# Walker (sacrificing Memnite); Bot1 pays {3}{B} with Gleemox mana to untap Fain; then Fain removes one counter from Walker, which
+# makes a Treasure and leaves Walker with one counter.
+
+[Bot1 Deck]
+Gleemox x3
+Fain, the Broker
+Memnite
+Phyrexian Walker
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Fain, the Broker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fain, the Broker.Activate(Ability: Put two; Target: Bot1.Battlefield.Phyrexian Walker; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Fain, the Broker.Activate(Ability: Untap Fain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Fain, the Broker.Activate(Ability: Remove a counter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Fain, the Broker.Tapped = true
+Bot1.Graveyard = Memnite

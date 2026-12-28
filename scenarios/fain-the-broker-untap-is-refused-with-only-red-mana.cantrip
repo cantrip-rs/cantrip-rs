@@ -1,0 +1,44 @@
+# Fain, the Broker: "{3}{B}: Untap Fain" (CR 602.2b, 605.3b, 701.26b). After Fain taps on turn 3, four red mana cannot pay
+# {3}{B} (the cost needs black), so Fain stays tapped and the untap is refused.
+
+[Bot1 Deck]
+Gleemox x3
+Fain, the Broker
+Memnite
+Phyrexian Walker
+Gleemox x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Fain, the Broker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Fain, the Broker.Activate(Ability: Put two; Target: Bot1.Battlefield.Phyrexian Walker; Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Fain, the Broker.Activate(Ability: Untap Fain; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Fain, the Broker.Tapped = true
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 2

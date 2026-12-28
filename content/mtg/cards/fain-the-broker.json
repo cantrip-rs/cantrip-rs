@@ -1,0 +1,8 @@
+{
+  "name": "Fain, the Broker",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Human Warlock",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice a creature: Put two +1/+1 counters on target creature.\n{T}, Remove a counter from a creature you control: Create a Treasure token.\n{T}, Sacrifice an artifact: Create a 2/1 white and black Inkling creature token with flying.\n{3}{B}: Untap Fain."
+}
