@@ -1,0 +1,77 @@
+# Lonis, Cryptozoologist: "{T}, Sacrifice X Clues: Target opponent reveals the top X cards of their library. You may put a nonland permanent card with
+# mana value X or less from among them onto the battlefield under your control. That player puts the rest on the bottom of their library in a random
+# order." (CR 107.3a, 701.20a). X is 4: Bot2 reveals Juggernaut (4), Serra Angel (5), Lightning Bolt and Mountain. The Angel costs too much, the Bolt is no
+# permanent card and Mountain is a land; Bot1 takes Juggernaut. The other three go to the bottom, so Bot2's next card is the Black Lotus under them.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Lonis, Cryptozoologist
+Memnite
+Ornithopter
+Shield Sphere
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x8
+Juggernaut
+Serra Angel
+Lightning Bolt
+Mountain
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lonis, Cryptozoologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lonis, Cryptozoologist.Activate(Bot2; X: 4)
+Bot1.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Sapphire; Lonis, Cryptozoologist; Memnite; Memnite; Ornithopter; Shield Sphere
+? Bot1.Battlefield.Lonis, Cryptozoologist.Tapped = true
+Bot2.Pass
+! Bot1.Choose(Serra Angel)
+! Bot1.Choose(Lightning Bolt)
+! Bot1.Choose(Mountain)
+Bot1.Choose(Juggernaut)
+? Bot1.Battlefield.Juggernaut.Tapped = false
+? Bot2.Revealed = Juggernaut; Lightning Bolt; Mountain; Serra Angel
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Hand = Island; Island; Island; Island; Island; Island; Island; Black Lotus
+Bot2.Library.Count = 23
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Lonis, Cryptozoologist; Memnite; Memnite; Ornithopter; Shield Sphere; Juggernaut; Clue Token
