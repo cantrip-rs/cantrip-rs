@@ -1,0 +1,11 @@
+{
+  "name": "Peema Outrider",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Elf Artificer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nFabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)",
+  "keywords": [
+    "Trample"
+  ]
+}
