@@ -1,0 +1,68 @@
+# Ethereal Elk: Wheel of Fortune ({2}{R}, paid with Mox Jet, Mox Sapphire and Mox Ruby) makes Bot1 discard Vivien, Nature's Avenger into its graveyard and
+# draw seven. Bot1 plays a Forest and casts Ethereal Elk ({3}{G}{G}) from Black Lotus (green), Mox Pearl and the Forest, and answers "Graveyard only", so the
+# library is not searched and not shuffled (CR 701.23, 701.24): Vivien is found in the graveyard and put into the hand, and the library keeps its order.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Wheel of Fortune
+Vivien, Nature's Avenger
+Ethereal Elk
+Forest
+Island
+Mountain
+Swamp
+Island
+Plains
+Island
+Island
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ethereal Elk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Choose(Vivien, Nature's Avenger)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Mountain; Plains; Swamp; Vivien, Nature's Avenger
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Black Lotus; Wheel of Fortune
+Bot1.Library = Island; Island
+Bot1.Revealed = Vivien, Nature's Avenger
+Bot1.Shuffles = 0
