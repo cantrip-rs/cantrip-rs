@@ -1,0 +1,51 @@
+# Swelter: 2 damage to each of its two targets, Bot1's own Mogg Fanatic (1/1) and Bot2's Dragon Turtle (3/5). With the spell on the stack
+# Bot1 sacrifices the Fanatic (1 damage to Bot2). One target is now illegal; the Turtle is still dealt exactly 2 (CR 608.2b).
+
+[Bot1 Deck]
+Swelter
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mogg Fanatic
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Dragon Turtle
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mogg Fanatic.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Turtle.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swelter.Cast
+Bot1.Target(Bot1.Battlefield.Mogg Fanatic; Bot2.Battlefield.Dragon Turtle)
+Bot1.Battlefield.Mogg Fanatic.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Dragon Turtle.Damage = 2
+Bot2.Life = 19
+Bot1.Graveyard = Swelter; Mogg Fanatic
