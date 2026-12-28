@@ -1,0 +1,52 @@
+# Aegis Angel gives another permanent indestructible for as long as you control the Angel, never the Angel itself. Act of
+# Treason takes the Angel: the indestructibility ends and does not return with the Angel (CR 611.2b, ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ornithopter
+Aegis Angel
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aegis Angel.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Aegis Angel)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Indestructible
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Aegis Angel)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Aegis Angel.Keywords = Flying
+Bot1.Battlefield.Ornithopter.Keywords = Flying

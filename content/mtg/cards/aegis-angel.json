@@ -1,0 +1,11 @@
+{
+  "name": "Aegis Angel",
+  "manaCost": "{4}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, another target permanent gains indestructible for as long as you control this creature. (Effects that say \"destroy\" don't destroy it. A creature with indestructible can't be destroyed by damage.)",
+  "keywords": [
+    "Flying"
+  ]
+}
