@@ -1,5 +1,5 @@
 # Smite the Monstrous ({3}{W} instant): "Destroy target creature with power 4 or greater." Bot2's Spiritcall Enthusiast is a 3/3, so it
-# is no legal target and the cast is refused (CR 115.4, 701.8a). Bot1 pays {3}{W} with four Mox Pearls on turn 3; the refused cast
+# is no legal target and the cast is refused (CR 601.2c, 701.8a). Bot1 pays {3}{W} with four Mox Pearls on turn 3; the refused cast
 # leaves Smite in hand and the Enthusiast alive. Bot2 pays {2}{W} with three Mox Pearls on turn 2.
 
 [Bot1 Deck]
