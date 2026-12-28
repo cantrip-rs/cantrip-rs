@@ -3955,6 +3955,18 @@ pub fn each_opponent_discards_cards<const N: u32>(g: &mut dyn Game, item: &Stack
     Ok(())
 }
 
+/// "Destroy target [permanent]. Its controller discards a card" (CR 701.8a, 701.9a, 608.2c): the permanent's controller as the spell
+/// resolves, read before it is destroyed, chooses and discards a card, whether or not it was destroyed (an indestructible one
+/// stays, and its controller discards all the same). Nothing happens if the target is no longer a legal one (CR 608.2b).
+/// Assassin's Strike (a creature) and Desecrated Earth (a land) print it.
+pub fn destroy_first_target_then_its_controller_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let its_controller = g.controller(permanent);
+    crate::destroy_target(g, item, 0);
+    crate::discard_chosen(g, its_controller, item.object, 1)?;
+    Ok(())
+}
+
 /// "Each player discards a card" (CR 701.9, 101.4): every player still in the game chooses in turn order from the active player
 /// and the cards are discarded together; one with no card in hand does not discard. Rotting Rats, Liliana of the Veil and
 /// Geier Reach Sanitarium print it.
@@ -6236,6 +6248,17 @@ pub fn return_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result
     if let Some(permanent) = crate::targets::object(g, item, 0) {
         g.return_to_hand(&[permanent]);
     }
+    Ok(())
+}
+
+/// "Return target permanent to its owner's hand. Then that player discards a card" (CR 701.9a, 608.2c): the owner of the permanent, as
+/// it was when the spell resolved, chooses and discards a card once the permanent is in their hand. Nothing happens if the target is
+/// no longer a legal one (CR 608.2b). Recoil and Dinrova Horror print it.
+pub fn return_first_target_to_hand_then_its_owner_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let owner = g.obj(permanent).owner;
+    g.return_to_hand(&[permanent]);
+    crate::discard_chosen(g, owner, item.object, 1)?;
     Ok(())
 }
 
