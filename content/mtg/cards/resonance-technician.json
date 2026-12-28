@@ -1,0 +1,11 @@
+{
+  "name": "Resonance Technician",
+  "manaCost": "{3}{U/R}{U/R}",
+  "type": "Creature — Weird Detective",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you may discard a card. If you do, investigate twice.\n{T}, Tap X untapped artifacts you control: Copy target instant or sorcery spell you control with mana value X. You may choose new targets for the copy.",
+  "keywords": [
+    "Flying"
+  ]
+}
