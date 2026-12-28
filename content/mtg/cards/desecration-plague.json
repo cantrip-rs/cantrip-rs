@@ -1,0 +1,6 @@
+{
+  "name": "Desecration Plague",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target enchantment or land."
+}
