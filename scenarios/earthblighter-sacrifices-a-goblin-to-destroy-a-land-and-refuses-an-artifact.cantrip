@@ -1,0 +1,71 @@
+# Earthblighter ({1}{B}, a Human Cleric, not a Goblin) is cast by Bot1 on T3. On T7 it taps and pays {2}{B} and sacrifices Goblin Bushwhacker,
+# the only Goblin, to destroy Bot2's Plains. The refused target is Bot2's Ornithopter, which is an artifact and not a land.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Earthblighter
+Goblin Bushwhacker
+Swamp
+Mountain
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Plains
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate(Ability: {B})
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Hand.Earthblighter.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Hand.Goblin Bushwhacker.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Mountain#2.Activate(Ability: {R})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+! Bot1.Battlefield.Earthblighter.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Earthblighter.Activate(Bot2.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Earthblighter; Mountain; Mountain; Swamp; Swamp
+Bot1.Graveyard = Goblin Bushwhacker
+Bot2.Battlefield = Forest; Forest; Ornithopter
+Bot2.Graveyard = Plains

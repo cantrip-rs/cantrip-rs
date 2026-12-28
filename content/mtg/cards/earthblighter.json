@@ -1,0 +1,8 @@
+{
+  "name": "Earthblighter",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{B}, {T}, Sacrifice a Goblin: Destroy target land."
+}

@@ -1,0 +1,77 @@
+# Earthblighter's cost is {2}{B}, {T} and a Goblin its controller sacrifices. In T3's first main phase Bot1 has {B}{R}{R} and
+# controls a Memnite but no Goblin, while Bot2 controls a Goblin Piker: the cost can't be paid. Bot1 casts Goblin Bushwhacker.
+# In the second main phase {R}{R}{R} is refused for want of black; with the {B} of a second Mox Jet the cost is paid, one {R}
+# stays, and Bot2's Mountain is destroyed.
+
+[Variant]
+Bot1: hand 11; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Jet
+Memnite
+Earthblighter
+Goblin Bushwhacker
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Earthblighter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Battlefield.Earthblighter.Activate(Bot2.Battlefield.Mountain; Cost: short)
+Bot1.Hand.Goblin Bushwhacker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Mox Ruby#5.Activate
+! Bot1.Battlefield.Earthblighter.Activate(Bot2.Battlefield.Mountain; Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Earthblighter.Activate(Bot2.Battlefield.Mountain)
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Earthblighter; Memnite; Mox Jet; Mox Jet; Mox Ruby; Mox Ruby; Mox Ruby; Mox Ruby; Mox Ruby
+Bot1.Battlefield.Earthblighter.Tapped = true
+Bot1.Graveyard = Goblin Bushwhacker; Black Lotus
+Bot2.Battlefield = Goblin Piker; Mox Ruby
+Bot2.Graveyard = Mountain
