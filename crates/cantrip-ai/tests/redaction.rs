@@ -1690,7 +1690,7 @@ Turn = 1
         determinize(&mut world, &Knowledge::of(game, seat), seat, InfoMode::Decklist, prior(), &mut Rng::new(seed));
         world
     };
-    let (small, great) = (asked("3"), asked("100000000"));
+    let (small, great) = (asked("3"), asked("10000000"));
     let mut dealt = BTreeSet::new();
     for seed in 0..32 {
         let (mut a, mut b) = (world(&small, PlayerId(1), seed), world(&great, PlayerId(1), seed));
@@ -1698,7 +1698,7 @@ Turn = 1
         let n = chosen(&mut a);
         assert_eq!(n, chosen(&mut b), "seed {seed}: the number chosen tells on the world");
         dealt.insert(n);
-        assert_eq!((chosen(&mut world(&small, PlayerId(0), seed)), chosen(&mut world(&great, PlayerId(0), seed))), (3, 100_000_000));
+        assert_eq!((chosen(&mut world(&small, PlayerId(0), seed)), chosen(&mut world(&great, PlayerId(0), seed))), (3, 10_000_000));
     }
     assert!(dealt.len() > 5 && dealt.iter().all(|n| (0..=20).contains(n)), "{dealt:?}");
 }
