@@ -1,0 +1,40 @@
+# Bloody Betrayal, {2}{R}: "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of
+# turn. Create a Blood token." Bot2's Memnite is stolen on turn 5: it has haste, so it attacks Bot2 for 1, and Bot1 gets a Blood
+# token (CR 111.10). On turn 6 the Memnite is Bot2's again, without haste, and the Blood token stays Bot1's.
+
+[Bot1 Deck]
+Mountain x3
+Bloody Betrayal
+Mountain x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bloody Betrayal.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Blood Token.Subtypes = Blood
+Bot1.Attack(Memnite > Bot2)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Memnite = (absent)
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Mountain; Mountain; Mountain; Blood Token
+Bot1.Graveyard = Bloody Betrayal
