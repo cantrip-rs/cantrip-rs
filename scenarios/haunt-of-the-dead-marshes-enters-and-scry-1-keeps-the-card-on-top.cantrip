@@ -1,0 +1,31 @@
+# Haunt of the Dead Marshes {B} 1/1: "When this creature enters, scry 1." Mox Jet pays {B}; the pool is empty after the Cast.
+# Savannah Lions is the eighth card, so the scry looks at it and Bot1 keeps it on top (Arrange(Savannah Lions | )).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Haunt of the Dead Marshes
+Island
+Swamp
+Swamp
+Island
+Savannah Lions
+Island
+Swamp x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Haunt of the Dead Marshes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions | )
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Haunt of the Dead Marshes
+Bot1.Library.Top = Savannah Lions

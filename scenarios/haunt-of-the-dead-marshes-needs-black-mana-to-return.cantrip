@@ -1,0 +1,67 @@
+# Haunt of the Dead Marshes: "{2}{B}: Return this card from your graveyard to the battlefield tapped." Bot1 controls the legendary
+# Caelorna, Coral Tyrant, and its black sources are spent in the first main phase of turn 5. In the second it has {U}{U}{U} from Black
+# Lotus: the right amount with no black, so the return is refused. On turn 7 with Swamp, Mox Jet and Island it is not.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Haunt of the Dead Marshes
+Caelorna, Coral Tyrant
+Island
+Swamp
+Black Lotus
+Savannah Lions
+Island
+Swamp x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Haunt of the Dead Marshes.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions | )
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Haunt of the Dead Marshes)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Caelorna, Coral Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+[T5 Bot1.Main2]
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.Haunt of the Dead Marshes.Activate(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Haunt of the Dead Marshes.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | )
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Caelorna, Coral Tyrant; Haunt of the Dead Marshes; Island; Mox Jet; Swamp
+Bot1.Battlefield.Haunt of the Dead Marshes.Tapped = True
