@@ -1,0 +1,53 @@
+# Littjara Kinseekers: Bot1 controls two Ornithopters (Thopters) on turn 1 and casts the changeling on turn 3. The changeling has every
+# creature type (CR 702.73a), so it is a third creature sharing Thopter: the trigger resolves, it enters as a 3/5 and scries 1 (the Forest
+# goes to the bottom, leaving the Plains on top). Without the changeling counting, only two creatures share a type and nothing happens.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Ornithopter
+Ornithopter
+Littjara Kinseekers
+Island
+Island
+Mountain
+Forest
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Littjara Kinseekers.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Arrange( | Forest)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Littjara Kinseekers.Power = 3
+? Bot1.Library.Top = Plains
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Littjara Kinseekers.Power = 3
+Bot1.Library.Top = Plains

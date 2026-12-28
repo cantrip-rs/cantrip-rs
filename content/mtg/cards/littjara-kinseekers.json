@@ -1,0 +1,11 @@
+{
+  "name": "Littjara Kinseekers",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Changeling (This card is every creature type.)\nWhen this creature enters, if you control three or more creatures that share a creature type, put a +1/+1 counter on this creature, then scry 1.",
+  "keywords": [
+    "Changeling"
+  ]
+}

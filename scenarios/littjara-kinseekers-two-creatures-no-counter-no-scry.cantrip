@@ -1,0 +1,48 @@
+# Littjara Kinseekers: Bot1 controls one Ornithopter (a Thopter) and then casts the changeling on turn 3. The changeling and the Ornithopter
+# are two creatures, so no three share a type: the trigger does not go on the stack, no counter goes on the Kinseekers (it stays 2/4),
+# and no scry question is asked (the Arrange line is a refusal).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Ornithopter
+Littjara Kinseekers
+Island
+Island
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Littjara Kinseekers.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+? Stack.Count = 0
+? Bot1.Battlefield.Littjara Kinseekers.Power = 2
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Littjara Kinseekers.Power = 2
