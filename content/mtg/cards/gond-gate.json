@@ -1,0 +1,5 @@
+{
+  "name": "Gond Gate",
+  "type": "Land — Gate",
+  "oracleText": "Gates you control enter untapped.\n{T}: Add {C}.\n{T}: Add one mana of any color that a Gate you control could produce."
+}

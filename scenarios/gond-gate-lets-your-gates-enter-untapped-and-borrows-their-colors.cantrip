@@ -1,0 +1,34 @@
+# "Gates you control enter untapped": Manor Gate's own "enters tapped" also applies and its controller takes that one first
+# (CR 616.1); Bot2's Manor Gate still enters tapped. Gond Gate then adds any color a Gate of Bot1's could produce (CR 106.7):
+# green or red, not blue.
+
+[Bot1 Deck]
+Gond Gate
+Manor Gate
+Island x20
+
+[Bot2 Deck]
+Manor Gate
+Island x20
+
+[Actions]
+Bot1.Hand.Gond Gate.Play
+! Bot1.Battlefield.Gond Gate.Activate(Ability: any color; Color: Green)
+Bot1.Battlefield.Gond Gate.Activate(Ability: {C}.)
+? Bot1.Mana = {C}
+[T2 Bot2.Main1]
+Bot2.Hand.Manor Gate.Play
+Bot2.Colors(Blue)
+? Bot2.Battlefield.Manor Gate.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Hand.Manor Gate.Play
+Bot1.Replace(enters tapped)
+Bot1.Colors(Red)
+? Bot1.Battlefield.Manor Gate.Tapped = false
+! Bot1.Battlefield.Gond Gate.Activate(Ability: any color; Color: Blue)
+Bot1.Battlefield.Gond Gate.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot2.Battlefield.Manor Gate.Tapped = true
+Bot1.Battlefield.Manor Gate.Tapped = false

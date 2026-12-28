@@ -1,0 +1,56 @@
+# "Gates you control enter untapped" works once Gond Gate is on the battlefield (CR 614.12): Splendid Reclamation returns it and
+# Manor Gate together, both tapped. Then a Vesuva entering "tapped as a copy" of Gond Gate is a Gate as it would exist there, so it
+# enters untapped.
+
+[Life]
+Bot1: 2
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Space-Time Anomaly
+Vesuva
+Gond Gate
+Manor Gate
+Splendid Reclamation
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Space-Time Anomaly.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Splendid Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+? Bot1.Battlefield.Gond Gate.Tapped = true
+? Bot1.Battlefield.Manor Gate.Tapped = true
+Bot1.Hand.Vesuva.Play
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Gond Gate)
+
+[Expect]
+Bot1.Battlefield.Gond Gate#1.Tapped = true
+Bot1.Battlefield.Gond Gate#2.Tapped = false

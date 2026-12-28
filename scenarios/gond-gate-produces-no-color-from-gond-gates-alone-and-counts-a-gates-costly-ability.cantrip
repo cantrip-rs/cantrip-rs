@@ -1,0 +1,25 @@
+# Two Gond Gates and no other Gate could produce no color (CR 106.7, 106.5). Heap Gate's "{1}, {T}: any color" counts though
+# its cost can't be paid: costs are ignored (CR 106.7).
+
+[Bot1 Deck]
+Gond Gate
+Gond Gate
+Heap Gate
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gond Gate.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Gond Gate.Play
+! Bot1.Battlefield.Gond Gate#1.Activate(Ability: any color; Color: Blue)
+! Bot1.Battlefield.Gond Gate#2.Activate(Ability: any color; Color: Blue)
+[T5 Bot1.Main1]
+Bot1.Hand.Heap Gate.Play
+Bot1.Battlefield.Gond Gate#1.Activate(Ability: any color; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Gond Gate#1.Tapped = true
