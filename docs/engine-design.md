@@ -5575,7 +5575,7 @@ base-setting and switching, graveyard cards, numerical boundaries, annihilation,
 ### Keyword counters
 
 A keyword counter gives its permanent the keyword it is named for (CR 122.1b): flying, first strike, double strike,
-deathtouch, decayed, haste, hexproof, indestructible, lifelink, menace, reach, shadow, trample and vigilance
+deathtouch, decayed, exalted, haste, hexproof, indestructible, lifelink, menace, reach, shadow, trample and vigilance
 (`CounterKind::KEYWORDS`). The ability is a layer-6 effect (CR 613.1f) with the timestamp of its counters: each counter
 gets one as it is put on, and every counter of its kind already there gets the same (CR 613.7c). `counters::put_together`
 stamps the kind (`GameState::counter_stamps`, written only when a keyword counter is put on a permanent, and empty in
@@ -5589,8 +5589,9 @@ the layers give an object that has decayed once layer 6 is done the rules' trigg
 the keyword is printed, granted or a counter's. Suspend (CR 702.62a) is a core keyword the same way: printed (a card's
 `CardDef::suspend`, which holds its number and cost) or gained (Delay, Epochrasite), the layers give an object that has it
 suspend's upkeep and last-counter abilities (`intrinsic::SUSPEND_UPKEEP`, `SUSPEND_CAST`), which function in exile with
-their intervening "if"s as conditions (CR 603.4), so "suspended" (CR 702.62b) is the object's, not its card's. Not built, because no card in content needs them: exalted counters
-(exalted is a triggered ability each card prints, `triggers::EXALTED`), counters of a keyword's variants ("hexproof from
+their intervening "if"s as conditions (CR 603.4), so "suspended" (CR 702.62b) is the object's, not its card's. An
+exalted counter gives a triggered ability rather than a core keyword (CR 702.83a, `intrinsic::EXALTED`), so each such counter
+gives one instance and each triggers. Not built, because no card in content needs them: counters of a keyword's variants ("hexproof from
 white", CR 122.1b), and keyword counters on a card in a zone other than the battlefield.
 
 ### Merged permanents and mutate

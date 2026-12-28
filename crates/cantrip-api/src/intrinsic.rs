@@ -69,6 +69,8 @@ pub const RADIATION: u8 = 19;
 /// Foretell (CR 702.143a, 116.2h) as a rule gives it to a card in its owner's hand (`PlayRule::HandForetell`), for the card's
 /// mana cost reduced by {2}.
 pub const FORETELL_FROM_HAND: u8 = 20;
+/// Exalted (CR 702.83a), which the layers give a permanent in layer 6 once for each exalted counter on it (CR 122.1b).
+pub const EXALTED: u8 = 21;
 /// The highest speed, max speed (CR 702.179e): "once your speed reaches 4 ... [you] can't increase it any higher" (the
 /// Aetherdrift release notes).
 pub const MAX_SPEED: u8 = 4;
@@ -92,6 +94,38 @@ fn this_attacks(_: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired>
         _ => None,
     }
 }
+
+/// "Whenever a creature you control attacks alone" (CR 506.5, 508.1m): the only creature declared as an attacker, controlled
+/// by this ability's controller. The ability is about that attacker. Exalted, Agent 13, Sharon Carter and Agents of
+/// S.H.I.E.L.D. print it.
+pub fn creature_you_control_attacks_alone(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::Attacks { attacker, .. } if q.state().attackers.len() == 1 && q.controller(*attacker) == me.controller => {
+            Fired::about(Target::Object(*attacker))
+        }
+        _ => None,
+    }
+}
+
+/// "That creature gets +1/+1 until end of turn" (CR 702.83a, 611.2a): the creature that attacked alone, if it is still that
+/// permanent (CR 400.7).
+fn exalt(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Target::Object(creature) = item.subject
+        && g.is_on_battlefield(creature)
+        && g.obj(creature).became.is_none()
+    {
+        g.add_effect(item.object, creature, EffectKind::Pump(1, 1), Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
+/// Exalted (CR 702.83a): the ability a card prints (`cantrip_mechanics::triggers::EXALTED`) and the one an exalted counter
+/// gives (`EXALTED`).
+pub const EXALTED_ABILITY: AbilityDef = triggered(
+    when_asked(EventMask::ATTACKS, creature_you_control_attacks_alone),
+    exalt,
+    "Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.",
+);
 
 /// "When this creature attacks, sacrifice it at end of combat" (CR 702.147a): "at end of combat" is at the beginning of the
 /// end of combat step (CR 511.2), the next one, which is this combat's.
@@ -361,6 +395,7 @@ pub static INTRINSIC: CardDef = CardDef {
         .timing(Timing::OwnTurn)
         .from(ZoneKind::Hand)
         .foretell(),
+        EXALTED_ABILITY,
     ],
     lasting: &[Lasting { text: "you control {source}", holds: caster_controls }],
     labels: &["+1/+1 counter", "Haste"],

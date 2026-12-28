@@ -2050,17 +2050,7 @@ fn attacks_alone(q: &dyn Query) -> bool {
     q.state().attackers.len() == 1
 }
 
-/// "Whenever a creature you control attacks alone" (CR 506.5, 508.1m): the only creature declared as an attacker, controlled
-/// by this ability's controller. The ability is about that attacker. Exalted, Agent 13, Sharon Carter and Agents of
-/// S.H.I.E.L.D. print it.
-pub fn creature_you_control_attacks_alone(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::Attacks { attacker, .. } if attacks_alone(q) && q.controller(*attacker) == me.controller => {
-            Fired::about(Target::Object(*attacker))
-        }
-        _ => None,
-    }
-}
+pub use cantrip_api::intrinsic::creature_you_control_attacks_alone;
 
 /// "Whenever a Samurai or Warrior you control attacks alone" (CR 506.5, 508.1m): `creature_you_control_attacks_alone`, the
 /// attacker having one of those two creature types as they are read through the words of the source's text (CR 612.2), a
@@ -2150,7 +2140,7 @@ pub fn permanent_spell_cast_with_this_permanents_mana(q: &dyn Query, me: &Asker,
 
 /// Exalted (CR 702.83a): "Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn."
 /// Ignoble Hierarch and Noble Hierarch print it word for word.
-pub const EXALTED: AbilityDef = triggered(CREATURE_YOU_CONTROL_ATTACKS_ALONE, subject_gets_plus_one, "Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.");
+pub const EXALTED: AbilityDef = cantrip_api::intrinsic::EXALTED_ABILITY;
 
 /// "When this creature enters, if its squad cost was paid": an unpaid cast, or a token copy, does not trigger at all.
 fn entered_squadded(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {

@@ -1620,12 +1620,18 @@ fn own_statics(cx: &Ctx, o: &ObjCtx, layer: Layer, chars: &mut Chars) {
 
 
 /// Each kind of keyword counter on the object (CR 122.1b) as the layer-6 effect it is, "gains [keyword]", at the timestamp
-/// of its counters (CR 613.7c), put among the effects in timestamp order.
-fn keyword_counters(state: &GameState, id: ObjectId, obj: &Obj, fx: &mut Vec<ContinuousEffect>) {
+/// of its counters (CR 613.7c), put among the effects in timestamp order. Exalted is a triggered ability (CR 702.83a), which each
+/// exalted counter gives: a permanent with two of them has two, and each triggers (CR 113.2c).
+fn keyword_counters(cards: &CardTable, state: &GameState, id: ObjectId, obj: &Obj, fx: &mut Vec<ContinuousEffect>) {
     for kind in CounterKind::KEYWORDS {
-        if obj.counters(kind) > 0
-            && let Some(k) = kind.keyword()
-        {
+        let (times, given) = match kind.keyword() {
+            Some(k) => (obj.counters(kind).min(1), EffectKind::AddKeywords(Keywords::of(&[k]))),
+            None => {
+                let exalted = AbilityRef { card: cards.intrinsic, index: cantrip_api::intrinsic::EXALTED };
+                (obj.counters(kind).min(cantrip_state::MAX_ABILITIES as i32), EffectKind::AddAbility(exalted))
+            }
+        };
+        for _ in 0..times {
             let timestamp = state.counter_stamp(id, kind);
             let at = fx.partition_point(|e| e.timestamp <= timestamp);
             fx.insert(
@@ -1635,7 +1641,7 @@ fn keyword_counters(state: &GameState, id: ObjectId, obj: &Obj, fx: &mut Vec<Con
                     controller: obj.controller,
                     timestamp,
                     affected: id,
-                    kind: EffectKind::AddKeywords(Keywords::of(&[k])),
+                    kind: given,
                     duration: Duration::Indefinite,
                     words: Words::NONE,
                 },
@@ -2632,7 +2638,7 @@ fn collect_entries(cx: &Ctx, li: usize) -> Vec<GEntry> {
                 let obj = state.obj(id);
                 if obj.became.is_none() && obj.has_counters() {
                     let mut fx = Vec::new();
-                    keyword_counters(state, id, obj, &mut fx);
+                    keyword_counters(cards, state, id, obj, &mut fx);
                     for e in fx {
                         entries.push(GEntry { kind: GKind::Effect(e, Parts::ONE), timestamp: e.timestamp, seq: 2 });
                     }
