@@ -1,0 +1,32 @@
+# Stir the Sands cycling {3}{B}: Bot1 plays a Swamp and taps Black Lotus (BBB) and the Swamp for four mana, then cycles it.
+# The cycling trigger creates a 2/2 black Zombie; the card is discarded and a card is drawn.
+# Graveyards: Bot1 has Black Lotus (sacrificed for mana) and Stir the Sands.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Stir the Sands
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stir the Sands.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Count = 2
+Bot1.Life = 20
