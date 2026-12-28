@@ -1,0 +1,8 @@
+{
+  "name": "Thallid Soothsayer",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Fungus",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{2}, Sacrifice a creature: Draw a card."
+}
