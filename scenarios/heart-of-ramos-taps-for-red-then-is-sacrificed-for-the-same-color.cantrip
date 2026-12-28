@@ -1,0 +1,42 @@
+# Heart of Ramos ({3}, artifact): "{T}: Add {R}." and "Sacrifice this artifact: Add {R}." (CR 605.1a). Three Moxen pay its {3} on turn 1,
+# and it is an artifact, so it is not summoning sick: its {T} ability adds exactly {R} and taps it, and a second {T} activation is refused.
+# Its sacrifice ability is a separate cost, so it still adds {R} while tapped; the Heart then goes to the graveyard (CR 701.21).
+
+[Bot1 Deck]
+Heart of Ramos
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heart of Ramos.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Heart of Ramos.Activate(Ability: {T})
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Heart of Ramos.Tapped = true
+! Bot1.Battlefield.Heart of Ramos.Activate(Ability: {T})
+Bot1.Battlefield.Heart of Ramos.Activate(Ability: Sacrifice)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Heart of Ramos

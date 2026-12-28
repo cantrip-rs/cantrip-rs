@@ -1,0 +1,36 @@
+# Heart of Ramos costs {3} (Oracle): with only Mox Emerald and Mox Sapphire in play, two mana is short of the three the cost needs, so the
+# cast is refused and the Heart stays in hand. With Mox Pearl added and all three tapped, the same cast succeeds and the pool is spent.
+
+[Bot1 Deck]
+Heart of Ramos
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Heart of Ramos.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heart of Ramos.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Heart of Ramos.Types = Artifact
