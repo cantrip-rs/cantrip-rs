@@ -3157,6 +3157,10 @@ pub enum Expiry {
     EndOfTurn,
     /// "Until the end of your next turn": the cleanup step of the permitted player's next turn.
     EndOfYourNextTurn,
+    /// "Until end of combat on your next turn" (CR 500.5a, 611.2a): it ends as the first combat phase of the permitted player's next
+    /// turn ends, not as its end of combat step begins, and with that turn if the turn has no combat phase. A combat phase of the
+    /// turn it was granted on, or of another player's turn, does not end it. Brazen Cannonade prints it.
+    EndOfCombatOnYourNextTurn,
     /// "Until your next end step" (CR 500.4): ends as the holder's next end step begins, before its triggers.
     UntilYourNextEndStep,
     /// Until the holder's next step of this kind begins (CR 500.4): Elkin Bottle's next upkeep. Skipped steps don't expire it.
@@ -3448,7 +3452,7 @@ pub struct PlayPermission {
     /// The spell or ability whose effect gave it (CR 601.3): what a cast or land play by it is recorded as made by, and
     /// how an action names it among several permissions for the same card.
     pub by: Grant,
-    /// The turn it was granted on, for `Expiry::EndOfYourNextTurn`.
+    /// The turn it was granted on, for `Expiry::EndOfYourNextTurn` and `Expiry::EndOfCombatOnYourNextTurn`.
     pub turn: u32,
     /// The timestamp of the effect that gave the card an ability by it (`PlayGrant::is_an_ability`, CR 613.7b), which a newer "loses all
     /// abilities" takes away. 0 for a permission that is no ability of the card.

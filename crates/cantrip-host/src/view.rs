@@ -1701,6 +1701,7 @@ impl<'a> Projector<'a> {
             Expiry::Never => "while it stays here".to_string(),
             Expiry::EndOfTurn => "this turn".to_string(),
             Expiry::EndOfYourNextTurn => format!("until {whose} next turn ends"),
+            Expiry::EndOfCombatOnYourNextTurn => format!("until end of combat on {whose} next turn"),
             Expiry::UntilYourNextEndStep => format!("until {whose} next end step"),
             Expiry::UntilYourNextStep(step) => format!("until {whose} next {} begins", step.name()),
             Expiry::UntilNextTurnOf(player) => format!("until {} next turn", if player == self.viewer { "your".to_string() } else { format!("{}'s", self.names.get(player.index()).cloned().unwrap_or_default()) }),
