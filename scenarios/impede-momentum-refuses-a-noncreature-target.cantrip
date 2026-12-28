@@ -1,0 +1,49 @@
+# Impede Momentum: "target creature". Turn 2: Bot2 casts Ornithopter and Mox Jet (a noncreature artifact). Turn 3: Bot1 cannot target
+# Mox Jet with Impede Momentum (refused, the spell stays in hand), then casts it on Ornithopter, which is tapped with three stun counters.
+
+[Bot1 Deck]
+Impede Momentum
+Island
+Plains
+Mountain
+Swamp
+Mountain
+Plains
+Plains
+Island
+Swamp
+Plains
+Island
+
+[Bot2 Deck]
+Ornithopter
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Impede Momentum.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Impede Momentum.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = True
+Bot2.Battlefield.Ornithopter.Counters.Stun = 3
+Bot2.Battlefield.Mox Jet.Tapped = False
+Bot2.Battlefield.Mox Jet.Counters.Stun = (absent)

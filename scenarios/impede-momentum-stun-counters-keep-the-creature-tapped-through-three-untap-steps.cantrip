@@ -1,0 +1,54 @@
+# Impede Momentum on Bot2's Ornithopter (set up as in the scry scenario): three stun counters. Each of Bot2's untap steps (turns 4, 6, 8)
+# removes one counter instead of untapping it, so it is still tapped after the third; on turn 10 it finally untaps with none left.
+
+[Bot1 Deck]
+Impede Momentum
+Island
+Plains
+Mountain
+Swamp
+Mountain
+Plains
+Plains
+Island
+Swamp
+Plains
+Island
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Impede Momentum.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = True
+? Bot2.Battlefield.Ornithopter.Counters.Stun = 2
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = True
+? Bot2.Battlefield.Ornithopter.Counters.Stun = 1
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = True
+? Bot2.Battlefield.Ornithopter.Counters.Stun = (absent)
+[T10 Bot2.Main1]
+? Bot2.Battlefield.Ornithopter.Tapped = False
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = False
+Bot2.Battlefield.Ornithopter.Counters.Stun = (absent)
