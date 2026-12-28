@@ -28,9 +28,7 @@ fn create_a_hasty_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     let chosen = choose::select(g, item.controller, item.object, Purpose::Choose, among, select::cards(select::exactly(1)))?;
     let Some(&card) = chosen.first() else { return Ok(()) };
     let values = g.copiable_values(card);
-    let tokens = copy::create_token_copy_with_haste(g, item, values, Duration::Indefinite)?;
-    delayed::at_next_end_step_about(g, item, 0, &tokens);
-    Ok(())
+    copy::create_token_copy_with_haste_exiled_at_end_step(g, item, values, 0)
 }
 
 pub static CARD: CardDef = CardDef {

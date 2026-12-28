@@ -2,11 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{combat, effects, targets};
 use cantrip_oracle as oracle;
 
-/// Cast only during the declare blockers step (CR 601.3).
-fn during_blockers(q: &dyn Query, _: &Asker) -> bool {
-    q.state().turn.step() == Step::DeclareBlockers
-}
-
 /// Remove the creature, unblock creatures blocked only by it, then optionally have it block (CR 509.1h).
 fn false_orders(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(blocker) = targets::object(g, item, 0) else { return Ok(()) };
@@ -22,6 +17,6 @@ fn false_orders(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 pub static CARD: CardDef = CardDef {
     spell: spell(&[target(targets::spell_creature_defending_player_controls)], false_orders),
-    cast_only_if: Some(during_blockers),
+    cast_only_if: Some(combat::cast_only_during_declare_blockers),
     ..oracle::FALSE_ORDERS
 };

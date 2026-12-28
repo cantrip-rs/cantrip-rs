@@ -256,6 +256,13 @@ pub fn other_enchantments_you_control(q: &dyn LayerQuery, source: ObjectId, affe
     so_far.is(CardType::Enchantment) && other_permanents_you_control(q, source, affected, so_far)
 }
 
+/// "Other enchantment creatures you control" (CR 613.1f, 613.4c, types as made by CR 613.1d): a creature under the source's
+/// controller's control that is also an enchantment as the earlier layers made it (an animated enchantment counts), other than the
+/// source itself. Weaver of Harmony and Anikthea, Hand of Erebos print it, as `StaticDef::affects`.
+pub fn other_enchantment_creatures_you_control(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
+    so_far.is(CardType::Creature) && other_enchantments_you_control(q, source, affected, so_far)
+}
+
 /// "Planeswalkers you control" (CR 613.1f, layer 6): every planeswalker under the source's controller's control, judged on what
 /// the earlier layers made it, and by control, not ownership. Avatar of Burgeoning Echoes and Way of the Pyromancer use it as
 /// `StaticDef::affects`.
@@ -350,6 +357,15 @@ pub fn minus_x_x_where_x_is_your_life_total(q: &dyn LayerQuery, source: ObjectId
     let x = state.player(state.obj(source).controller).life.max(0);
     chars.power = chars.power.map(|v| v - x);
     chars.toughness = chars.toughness.map(|v| v - x);
+}
+
+/// "As long as your life total is less than or equal to half your starting life total, [this creature] has ..." (CR 604.2,
+/// 613.1f) as `StaticDef::affects`: only the source itself, while its controller's life total is at most half the one they started
+/// with (CR 103.4). Asked again whenever characteristics are computed, so it turns on and off with the life total. Bhaal, Lord of
+/// Murder and Myrkul, Lord of Bones print it.
+pub fn itself_at_most_half_starting_life(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, _: &Chars) -> bool {
+    let player = q.state().player(q.controller(source));
+    source == affected && player.life as i64 * 2 <= player.starting_life as i64
 }
 
 /// How far a source's controller's life total is above the life total they started the game with (CR 103.4); negative below

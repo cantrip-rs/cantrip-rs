@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::combat::choose_attack_target;
+use cantrip_mechanics::combat::create_copies_tapped_and_attacking;
 use cantrip_mechanics::modified::is_modified;
 use cantrip_mechanics::{backup, delayed, triggers};
 use cantrip_oracle as oracle;
@@ -18,17 +18,8 @@ fn copy_the_modified_attackers(g: &mut dyn Game, item: &StackItem) -> Result<(),
     let you = item.controller;
     let modified: Vec<ObjectId> =
         g.permanents_of(you).into_iter().filter(|&c| g.chars(c).is(CardType::Creature) && g.is_attacking(c) && is_modified(g, c)).collect();
-    let others = g.enter_attacking_targets(you);
-    let mut copies: Vec<(Copiable, EntersAttacking)> = Vec::new();
-    for creature in modified {
-        if let Some(defender) = choose_attack_target(g, you, item.object)? {
-            copies.push((g.copiable_values(creature), EntersAttacking { defender, others: others.clone() }));
-        }
-    }
-    if copies.is_empty() {
-        return Ok(());
-    }
-    let tokens = g.create_token_copies_attacking_each(&copies, you, true)?;
+    let copied: Vec<Copiable> = modified.into_iter().map(|creature| g.copiable_values(creature)).collect();
+    let tokens = create_copies_tapped_and_attacking(g, item, &copied)?;
     delayed::at_end_of_combat_about(g, item, 1, &tokens);
     Ok(())
 }

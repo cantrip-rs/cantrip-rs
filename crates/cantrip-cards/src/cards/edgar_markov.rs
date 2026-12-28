@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, lands, tokens, triggers};
+use cantrip_mechanics::{commander, effects, lands, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// A 1/1 black Vampire creature token (CR 111.1, 111.4). Only Edgar Markov prints exactly this one (Sorin's has lifelink).
@@ -10,12 +10,6 @@ static VAMPIRE: CardDef = CardDef {
     toughness: Some(1),
     ..token!(Vampire)
 };
-
-/// "If Edgar is in the command zone or on the battlefield" (CR 603.4): an intervening "if", checked as the ability triggers and
-/// as it resolves. A new object (CR 400.7) after leaving either zone is not Edgar, so the ability does nothing then.
-fn edgar_in_command_zone_or_on_battlefield(q: &dyn Query, asker: &Asker) -> bool {
-    is_live(q, asker.source) && (q.obj(asker.source).zone.is(ZoneKind::Command) || q.obj(asker.source).zone.is(ZoneKind::Battlefield))
-}
 
 /// "Create a 1/1 black Vampire creature token." (CR 111.1). Under the control of the ability's controller, who is Edgar's
 /// owner when it triggered from the command zone (CR 113.6b).
@@ -32,7 +26,7 @@ pub static CARD: CardDef = CardDef {
             create_a_vampire,
             "Eminence — Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.",
         )
-        .condition(edgar_in_command_zone_or_on_battlefield),
+        .condition(commander::in_the_command_zone_or_on_the_battlefield),
         triggered(
             triggers::THIS_ATTACKS,
             effects::plus_one_counter_on_each_of_subtype_you_control::<{ lands::sub(Subtype::Vampire) }>,
