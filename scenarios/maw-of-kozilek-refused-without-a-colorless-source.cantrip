@@ -1,0 +1,36 @@
+# Maw of Kozilek's {C} cost (devoid, CR 702.114a) cannot be paid with colored mana (CR 107.4): Bot1 has no colorless source in the deck. On turn
+# 1 Bot1 casts Maw with four Moxen. On turn 3 the four Moxen are untapped again and could pay any colored cost, yet the ability is refused and
+# the Maw stays a 2/5.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Maw of Kozilek
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Maw of Kozilek.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Maw of Kozilek.Activate(Mana: short)
+? Bot1.Battlefield.Maw of Kozilek.Power = 2
+
+[Expect]
+Bot1.Battlefield.Maw of Kozilek.Power = 2
+Bot1.Battlefield.Maw of Kozilek.Toughness = 5
+Bot1.Battlefield.Maw of Kozilek.Colors = (absent)
+Bot2.Life = 20
