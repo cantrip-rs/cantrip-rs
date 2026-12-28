@@ -1,0 +1,83 @@
+# Legolas Greenleaf: "Reach. Legolas can't be blocked by creatures with power 2 or less. Whenever another legendary creature you
+# control enters, put a +1/+1 counter on Legolas. Whenever Legolas deals combat damage to a player, draw a card." (CR 603.6a,
+# 509.1b). Isamaru is legendary and Bot1's: one counter. Grizzly Bears (not legendary) and Bot2's Isamaru give none, and neither
+# does Legolas's own entry. Bot2's Grizzly Bears, power 2, may not block; Hill Giant, power 3, may, and then nothing is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Legolas Greenleaf
+Isamaru, Hound of Konda
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Jet
+Isamaru, Hound of Konda
+Grizzly Bears
+Hill Giant
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Legolas Greenleaf.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Legolas Greenleaf.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Legolas Greenleaf > Bot2)
+! Bot2.Block(Grizzly Bears > Legolas Greenleaf)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Hand.Count = 2
+? Bot1.Battlefield.Legolas Greenleaf.Power = 3
+? Bot1.Battlefield.Legolas Greenleaf.Toughness = 3
+? Bot1.Battlefield.Legolas Greenleaf.Keywords = CantBeBlockedByPowerTwoOrLess; Reach
+[T5 Bot1.Main1]
+Bot1.Attack(Legolas Greenleaf > Bot2)
+Bot2.Block(Hill Giant > Legolas Greenleaf)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Legolas Greenleaf; Black Lotus
+Bot2.Graveyard = Hill Giant; Black Lotus
