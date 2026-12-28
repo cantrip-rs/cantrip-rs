@@ -1,0 +1,61 @@
+# Bereavement triggers once for each green creature that dies. Pyroclasm kills Bot1's Grizzly Bears and Bot2's at the same
+# time: both abilities go on the stack (CR 603.3b), Bot1 discards its one card and Bot2 the Swamp it chooses.
+
+[Bot1 Deck]
+Black Lotus
+Bereavement
+Mox Emerald
+Forest
+Grizzly Bears
+Pyroclasm
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Bereavement.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Bereavement; Bereavement)
+? Stack.Count = 2
+Bot2.Choose(Swamp)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot2.Hand.Count = 4
+Bot2.Graveyard = Swamp; Grizzly Bears
+Bot1.Battlefield.Grizzly Bears = (absent)

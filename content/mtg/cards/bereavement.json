@@ -1,0 +1,6 @@
+{
+  "name": "Bereavement",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a green creature dies, its controller discards a card."
+}

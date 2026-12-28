@@ -1,0 +1,58 @@
+# Bereavement's "its controller" is the player who controlled the creature as it died (CR 603.10a), not its owner. Bot1
+# takes Bot2's green Grizzly Bears with Act of Treason and kills it with Shock: Bot1 discards its Mountain, and Bot2
+# discards nothing.
+
+[Bot1 Deck]
+Bereavement
+Mox Jet
+Mox Ruby
+Black Lotus
+Act of Treason
+Shock
+Swamp
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bereavement.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Mountain; Shock; Act of Treason; Black Lotus
+Bot2.Graveyard = Grizzly Bears
+Bot2.Hand.Count = 5
