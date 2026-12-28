@@ -1,0 +1,48 @@
+# Djeru, With Eyes Open (CR 615.1, "you control"): Bot1 has Djeru. Bot2's Teyo, the Shieldmage (loyalty 5) is not Bot1's, so Bot1's Lightning Bolt at it
+# on turn 3 is not prevented: 3 loyalty comes off and Teyo is left with 2 (with Djeru preventing it would be 3). Bot2's Black Lotus was sacrificed for its white.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Djeru, With Eyes Open
+Plains
+Mountain
+Lightning Bolt
+Mountain x10
+
+[Bot2 Deck]
+Black Lotus
+Teyo, the Shieldmage
+Plains
+Island x17
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Djeru, With Eyes Open.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Teyo, the Shieldmage.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Teyo, the Shieldmage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Teyo, the Shieldmage.Counters.Loyalty = 2
+Bot2.Graveyard = Black Lotus
+Stack.Count = 0

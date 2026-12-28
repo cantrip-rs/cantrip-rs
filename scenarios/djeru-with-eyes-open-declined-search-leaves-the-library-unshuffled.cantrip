@@ -1,0 +1,38 @@
+# Djeru, With Eyes Open, same turn as the accept scenario, but Bot1 declines the "you may" search (CR 701.23): nothing is found, the hand keeps
+# its three Mountains, and the library of ten cards, Teyo among them, is not shuffled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Djeru, With Eyes Open
+Mountain
+Mountain
+Mountain
+Teyo, the Shieldmage
+Mountain x9
+
+[Bot2 Deck]
+Island x7
+Jace Beleren
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Djeru, With Eyes Open.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Djeru, With Eyes Open; Mox Pearl; Plains
+Bot1.Hand = Mountain; Mountain; Mountain
+Bot1.Library.Count = 10
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
+Bot2.Library.Count = 14
