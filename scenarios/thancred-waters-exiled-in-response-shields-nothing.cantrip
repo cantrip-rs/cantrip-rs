@@ -1,0 +1,46 @@
+# Thancred Waters (the ruling of 2025-06-06, CR 611.2b): exiled by Swords to Plowshares with his enters trigger on the stack, he
+# gives the Jitte nothing.
+
+[Bot1 Deck]
+Umezawa's Jitte
+Isamaru, Hound of Konda
+Black Lotus
+Black Lotus
+Black Lotus
+Thancred Waters
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Hand.Umezawa's Jitte.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Thancred Waters.Cast
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Umezawa's Jitte)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Thancred Waters)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Umezawa's Jitte.Keywords = (absent)
+Exile = Thancred Waters

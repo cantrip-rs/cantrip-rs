@@ -1,0 +1,11 @@
+{
+  "name": "Thancred Waters",
+  "manaCost": "{4}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flash\nRoyal Guard — When Thancred Waters enters, another target legendary permanent you control gains indestructible for as long as you control Thancred Waters.\nWhenever you cast a noncreature spell, Thancred Waters gains indestructible until end of turn.",
+  "keywords": [
+    "Flash"
+  ]
+}

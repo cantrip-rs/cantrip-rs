@@ -1,0 +1,75 @@
+# Thancred Waters (CR 611.2b, 702.12b): "When Thancred Waters enters, another target legendary permanent you control gains
+# indestructible for as long as you control Thancred Waters." Targets: Umezawa's Jitte (legendary, not a creature) or Bot1's
+# Isamaru, not Bot2's Isamaru, Grizzly Bears or Thancred himself. A Mox then triggers "whenever you cast a noncreature spell",
+# giving Thancred indestructible until end of turn, which is gone by Bot2's turn, while the Jitte keeps it until a Swords to
+# Plowshares exiles Thancred.
+
+[Bot1 Deck]
+Umezawa's Jitte
+Isamaru, Hound of Konda
+Grizzly Bears
+Black Lotus
+Black Lotus
+Black Lotus
+Thancred Waters
+Plains
+Mox Ruby
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Isamaru, Hound of Konda
+Mox Pearl
+Swords to Plowshares
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Hand.Umezawa's Jitte.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thancred Waters.Cast
+Bot1.Pass
+! Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Isamaru, Hound of Konda)
+! Bot1.Target(Bot1.Battlefield.Thancred Waters)
+Bot1.Target(Bot1.Battlefield.Umezawa's Jitte)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Umezawa's Jitte.Keywords = Indestructible
+? Bot1.Battlefield.Thancred Waters.Keywords = Flash
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thancred Waters.Keywords = Flash; Indestructible
+[T8 Bot2.Main1]
+? Bot1.Battlefield.Thancred Waters.Keywords = Flash
+? Bot1.Battlefield.Umezawa's Jitte.Keywords = Indestructible
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Thancred Waters)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Umezawa's Jitte.Keywords = (absent)
+Exile = Thancred Waters
