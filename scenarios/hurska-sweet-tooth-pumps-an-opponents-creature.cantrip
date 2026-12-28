@@ -1,0 +1,52 @@
+# Hurska Sweet-Tooth: "When you do, target creature gets +X/+X" may target any creature (CR 115.1). Healing Salve gains Bot1 3 life,
+# Bot1 pays {G/W}, and Bot2's Memnite (1/1) gets +3/+3 until end of turn. Hurska stays a 3/3.
+
+[Bot1 Deck]
+Gleemox x5
+Hurska Sweet-Tooth
+Healing Salve
+Forest x15
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Hurska Sweet-Tooth.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+? Bot2.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Hurska Sweet-Tooth.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1

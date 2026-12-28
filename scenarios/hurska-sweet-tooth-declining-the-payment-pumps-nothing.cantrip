@@ -1,0 +1,59 @@
+# Hurska Sweet-Tooth attacks on turn 3 and makes a Food; Bot1 eats it, gaining 3 life, and Hurska's trigger asks whether to pay {G/W}.
+# Bot1 declines ("may"), so the reflexive trigger never goes on the stack: Hurska stays a 3/3 and the 3 life gained is the only change.
+# Hurska's 3 combat damage then takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Hurska Sweet-Tooth
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hurska Sweet-Tooth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hurska Sweet-Tooth > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Food Token.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hurska Sweet-Tooth.Power = 3
+? Bot1.Battlefield.Hurska Sweet-Tooth.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 23
+Bot1.Battlefield.Food Token = (absent)
+Bot1.Battlefield.Hurska Sweet-Tooth.Power = 3
