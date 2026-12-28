@@ -71,6 +71,9 @@ pub struct Chars {
     pub spell: bool,
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn.
     pub protection_colored_spells: bool,
+    /// Protection from spells of these card types (CR 702.16a, 112.1): "protection from instant spells and from sorcery spells". An
+    /// ability of such a card, which is no spell, is not covered.
+    pub protection_spell_types: TypeSet,
     /// Protection from multicolored (CR 702.16a): from objects that are two or more colors (CR 105.2b), which `has_protection`
     /// and `protected_from` read like the others.
     pub protection_multicolored: bool,
@@ -416,6 +419,7 @@ impl Chars {
         protection_mana_values: ManaValueSet::NONE,
         spell: false,
         protection_colored_spells: false,
+        protection_spell_types: TypeSet::NONE,
         protection_multicolored: false,
         protection_snow: false,
         corrupted: false,
@@ -480,6 +484,7 @@ impl Chars {
         self.protection_mana_values = last.protection_mana_values;
         self.spell = last.spell;
         self.protection_colored_spells = last.protection_colored_spells;
+        self.protection_spell_types = last.protection_spell_types;
         self.protection_multicolored = last.protection_multicolored;
         self.protection_snow = last.protection_snow;
         self.corrupted = last.corrupted;
@@ -539,6 +544,7 @@ impl Chars {
             || !self.protection_creatures_without.is_empty()
             || !self.protection_mana_values.is_empty()
             || self.protection_colored_spells
+            || self.protection_spell_types != TypeSet::NONE
             || self.protection_multicolored
             || self.protection_snow
             || self.protection_corrupted
@@ -569,6 +575,7 @@ impl Chars {
             || (source.is(CardType::Creature) && !self.protection_creatures_without.minus(source.subtypes).is_empty())
             || (!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value()))
             || (self.protection_colored_spells && source.spell && !source.colors.is_empty())
+            || (source.spell && source.types.0 & self.protection_spell_types.0 != 0)
             || (self.protection_multicolored && source.colors.iter().count() >= 2)
             || (self.protection_snow && source.supertypes.snow)
             || (self.protection_corrupted && source.corrupted)
@@ -670,6 +677,7 @@ impl Chars {
         self.protection_creatures_without = SubtypeSet::NONE;
         self.protection_mana_values = ManaValueSet::NONE;
         self.protection_colored_spells = false;
+        self.protection_spell_types = TypeSet::NONE;
         self.protection_multicolored = false;
         self.protection_snow = false;
         self.protection_corrupted = false;

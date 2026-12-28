@@ -554,6 +554,7 @@ searches only the values those players have. An activated ability's defined X is
   (`protection_mana_values`, a `ManaValueSet`: Mistmeadow Skulk's 3 or greater), players, colored spells and everything; `Chars::protected_from_by` judges a
   source against them for targeting, damage, blocking and attaching, reading the source's mana value (a closure, worked out only
   when the protection reads it) at each of those sites. Protection from snow (`protection_snow`: Ronom Hulk) reads its supertypes.
+  Protection from spells of a card type (`protection_spell_types`: Devoted Caretaker) is asked of a source that is a spell only.
   Protection from permanents with corruption counters on them (`protection_corrupted`: Geyadrone Dihada) reads `Chars::corrupted`,
   a fact of the object that the layers fill in from its counters, so that it is kept as last known information too; protection from
   Ring-bearers (`protection_ring_bearers`: Lord of the Nazgûl) reads `Chars::ring_bearer`, filled in from the designation the same way.
@@ -1960,7 +1961,9 @@ left it (CR 616.1f). There are three kinds besides protection's (CR 702.16e, `re
   Mindskinner's mill); such an effect still applies to damage that can't be prevented, preventing none, for that (CR 615.12).
   A permanent can also be given one as an ability (`AbilityDef::Prevention`, `given_prevention`: Caduceus, Staff of Hermes'
   "and has ... 'Prevent all damage that would be dealt to this creature'"), found, named and asked as a given replacement
-  effect is (`replace::given_preventions`), each instance an effect of its own;
+  effect is (`replace::given_preventions`), each instance an effect of its own. One lost by itself (`EffectKind::LosePrevention`,
+  CR 113.10b: Glittering Lion) is known by its `hint`: the printed one is asked of the effects (`CardTable::lost_prevention`), and
+  those given earlier go in layer 6, by timestamp;
 - one a resolving spell or ability made (CR 615.3, 611.2), `EffectKind::Prevention { card, index, to, shield }`: of damage to an
   object (which it ends with, CR 400.7), to a player, or to anyone (`Target::None`), and of the damage the making card's
   `granted_preventions[index]` describes (any damage, combat damage: `cantrip_mechanics::prevention::ANY_DAMAGE`,

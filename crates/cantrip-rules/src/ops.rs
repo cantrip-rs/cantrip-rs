@@ -4406,6 +4406,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         protection_name: c.protection_name,
         spell: c.spell,
         protection_colored_spells: c.protection_colored_spells,
+        protection_spell_types: c.protection_spell_types,
         protection_multicolored: c.protection_multicolored,
         protection_snow: c.protection_snow,
         corrupted: c.corrupted,

@@ -1115,6 +1115,10 @@ impl StateDump {
                     if c.protection_colored_spells {
                         d.set(format!("{key}.ProtectionFromColoredSpells"), true);
                     }
+                    // Its protection from spells of card types (CR 702.16a), as the types' words: `Instant; Sorcery`.
+                    if c.protection_spell_types != TypeSet::NONE {
+                        d.list(&format!("{key}.ProtectionFromSpellTypes"), c.protection_spell_types.iter().map(|t| t.name().to_string()).collect(), true);
+                    }
                     // Its protection from multicolored (CR 702.16a), printed or granted.
                     if c.protection_multicolored {
                         d.set(format!("{key}.ProtectionFromMulticolored"), true);
@@ -1351,6 +1355,7 @@ const PERMANENT_KEYS: &[&str] = &[
     "ProtectionFromSnow",
     "ProtectionFromCorrupted",
     "ProtectionFromRingBearers",
+    "ProtectionFromSpellTypes",
     "ChosenModes", "ChosenName", "ClassLevel", "Types", "Supertypes", "Subtypes", "Colors", "Keywords", "HexproofFrom",
     "ProtectionFrom", "ProtectionFromSubtypes", "ProtectionFromCreaturesWithout", "ProtectionFromManaValue", "ProtectionFromColoredSpells", "Power", "Toughness", "Damage", "SummoningSick", "ChosenColor", "ChosenSubtype", "FirstChosenSubtype", "SecondChosenSubtype", "SecretSubtype", "SecretSubtypeChooser", "SecretPlayer", "SecretPlayerChooser",
 ];

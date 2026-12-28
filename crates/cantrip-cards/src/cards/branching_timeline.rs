@@ -109,6 +109,7 @@ mod tests {
                 protection_name: None,
                 spell: false,
                 protection_colored_spells: false,
+                protection_spell_types: TypeSet::NONE,
                 protection_multicolored: false,
                 protection_snow: false,
                 corrupted: false,

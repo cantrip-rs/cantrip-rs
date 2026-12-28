@@ -360,3 +360,33 @@ fn protection_from_ring_bearers_follows_the_designation_and_what_they_last_were(
     g.exile(sources[1]);
     assert_eq!(judged(&cx, warded), [false, true, false], "the first is none any more; CR 608.2h: the second is as it last was");
 }
+
+/// "Protection from instant spells" (Devoted Caretaker) covers an instant on the stack, and neither that card anywhere else, whose
+/// abilities are no spells (CR 112.1), nor a spell of another type.
+#[test]
+fn protection_from_spells_of_a_card_type_covers_no_ability_of_such_a_card() {
+    let mut game = game();
+    let bear = put(&mut game, &PLAIN_CREATURE, 0);
+    let lost = put(&mut game, &PLAIN_CREATURE, 0);
+    let mut in_zone = |def: &'static CardDef, zone: Zone| {
+        let mut obj = Obj::new(game.cards.id_of(def), PlayerId(1), zone);
+        obj.timestamp = game.state.timestamp();
+        let id = game.state.push_obj(obj);
+        game.state.zone_push(zone, id);
+        id
+    };
+    let spell = in_zone(&RED_INSTANT, Zone::STACK);
+    let card = in_zone(&RED_INSTANT, Zone::graveyard(PlayerId(1)));
+    let creature_spell = in_zone(&PLAIN_CREATURE, Zone::STACK);
+    for id in [bear, lost] {
+        grant(&mut game, id, EffectKind::ProtectionFromSpellTypes(TypeSet::of(&[CardType::Instant, CardType::Sorcery])));
+    }
+    grant(&mut game, lost, EffectKind::LoseAllAbilities);
+    let cx = crate::Cx { g: &mut game, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
+    let q: &dyn Query = &cx;
+    let judged = |source: ObjectId| q.chars(bear).protected_from_by(&q.chars(source), || q.mana_value(source), PlayerId(1));
+    assert!(judged(spell), "an instant spell");
+    assert!(!judged(card), "an instant card, as the source of its cycling ability");
+    assert!(!judged(creature_spell), "a creature spell");
+    assert!(q.chars(bear).has_protection() && !q.chars(lost).has_protection(), "CR 613.1f: it goes with every ability");
+}

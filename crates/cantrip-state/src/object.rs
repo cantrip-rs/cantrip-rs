@@ -2251,6 +2251,9 @@ pub enum EffectKind {
     ProtectionFromManaValues(ManaValueSet),
     /// Protection from spells that are one or more colors (CR 702.16a): Emrakul, the Aeons Torn's quality, layer 6.
     ProtectionFromColoredSpells,
+    /// Protection from spells of these card types (CR 702.16a, 112.1), layer 6 (`Chars::protection_spell_types`): "protection from
+    /// instant spells and from sorcery spells". Not from an ability of such a card, as `ProtectionFromTypes` is.
+    ProtectionFromSpellTypes(TypeSet),
     /// Protection from objects that are two or more colors (CR 702.16a, 105.2b): "protection from multicolored", layer 6.
     ProtectionFromMulticolored,
     /// Protection from snow (CR 702.16a), in layer 6 (`Chars::protection_snow`): what Concerted Effort gives where a creature has it.
@@ -3883,6 +3886,7 @@ pub struct LastKnown {
     pub protection_name: Option<&'static str>,
     pub spell: bool,
     pub protection_colored_spells: bool,
+    pub protection_spell_types: TypeSet,
     /// Its protection from multicolored as it last had it (`Chars::protection_multicolored`).
     pub protection_multicolored: bool,
     /// Its protection from snow as it last had it (`Chars::protection_snow`).
