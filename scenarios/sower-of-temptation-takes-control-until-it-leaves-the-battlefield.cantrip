@@ -1,0 +1,59 @@
+# Sower of Temptation takes control of the targeted creature for as long as it stays on the battlefield (CR 611.2b): Bolt
+# destroys the Sower and the Bears go back.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sower of Temptation
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sower of Temptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Sower of Temptation.Keywords = Flying
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Sower of Temptation)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Sower of Temptation; Black Lotus

@@ -1,0 +1,11 @@
+{
+  "name": "Sower of Temptation",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nWhen this creature enters, gain control of target creature for as long as this creature remains on the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}

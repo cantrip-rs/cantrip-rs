@@ -1,0 +1,72 @@
+# Sower of Temptation's control lasts while the Sower remains on the battlefield, whoever controls it (ruling): with Act of
+# Treason on the Sower, Bot1 keeps the Bears. Phased out, the Sower is no longer seen, so the control ends (CR 702.26f), and it
+# doesn't come back when the Sower phases in.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sower of Temptation
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Act of Treason
+Reality Ripple
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sower of Temptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Sower of Temptation)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Sower of Temptation.Keywords = Flying; Haste
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Sower of Temptation.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Reality Ripple.Cast(Sower of Temptation)
+Bot2.Pass
+Bot1.Pass
+? Bot1.PhasedOut = Sower of Temptation
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Sower of Temptation.Power = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
