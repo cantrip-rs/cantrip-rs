@@ -1,0 +1,36 @@
+# Shelinda is exiled in response to Ornithopter entering: her power as she last was (2) is greater than 0, so the counter goes
+# on Ornithopter (CR 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Shelinda, Yevon Acolyte
+Ornithopter
+Swords to Plowshares
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shelinda, Yevon Acolyte.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Swords to Plowshares.Cast(Shelinda, Yevon Acolyte)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Exile = Shelinda, Yevon Acolyte
