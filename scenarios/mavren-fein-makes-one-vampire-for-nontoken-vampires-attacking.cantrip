@@ -1,0 +1,42 @@
+# Mavren Fein (CR 508.1m, 603.2c): Mavren and another nontoken Vampire attacking together make one 1/1 white Vampire with
+# lifelink, not attacking. The Vampire token attacking alone, and Memnite attacking alone, make nothing.
+
+[Bot1 Deck]
+Mavren Fein, Dusk Apostle
+Vampire of the Dire Moon
+Memnite
+Black Lotus
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mavren Fein, Dusk Apostle.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire of the Dire Moon.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Mavren Fein, Dusk Apostle; Vampire of the Dire Moon > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Token.Tapped = false
+? Bot1.Battlefield.Vampire Token.Keywords = Lifelink
+? Bot1.Battlefield.Vampire Token.Power = 1
+? Bot1.Battlefield.Vampire Token#2 = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire Token > Bot2)
+? Stack.Count = 0
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Vampire Token.Colors = White
+Bot1.Battlefield.Vampire Token#2 = (absent)
