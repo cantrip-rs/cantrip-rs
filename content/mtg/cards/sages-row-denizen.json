@@ -1,0 +1,8 @@
+{
+  "name": "Sage's Row Denizen",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever another blue creature you control enters, target player mills two cards."
+}
