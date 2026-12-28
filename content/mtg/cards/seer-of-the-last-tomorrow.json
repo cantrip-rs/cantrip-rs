@@ -1,0 +1,8 @@
+{
+  "name": "Seer of the Last Tomorrow",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Snake Cleric",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{U}, {T}, Discard a card: Target player mills three cards."
+}
