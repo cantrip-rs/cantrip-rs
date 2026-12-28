@@ -1,0 +1,50 @@
+# No Escape counters a planeswalker spell too: Narset, Parter of Veils is exiled, not put into Bot2's graveyard, and Bot1 scries 1.
+
+[Bot1 Deck]
+No Escape
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Plains
+Plains
+Plains
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Narset, Parter of Veils
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.No Escape.Cast(Stack.Narset, Parter of Veils)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | )
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile = Narset, Parter of Veils
+Bot2.Graveyard = Black Lotus
+Bot1.Library.Top = Swamp

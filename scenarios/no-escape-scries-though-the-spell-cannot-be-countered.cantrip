@@ -1,0 +1,54 @@
+# No Escape: Frenzied Baloth can't be countered, so it is neither countered nor exiled ("if that spell is countered this way") and
+# resolves. Scry 1 is its own instruction and still happens.
+
+[Bot1 Deck]
+No Escape
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Plains
+Plains
+Plains
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Frenzied Baloth
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Frenzied Baloth.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.No Escape.Cast(Stack.Frenzied Baloth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Swamp)
+? Stack = Frenzied Baloth
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield = Frenzied Baloth
+Exile.Count = 0
+Bot1.Library.Top = Mountain
