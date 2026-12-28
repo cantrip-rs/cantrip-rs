@@ -1,0 +1,23 @@
+{
+  "name": "Jerren, Corrupted Bishop",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Human Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever Jerren enters or another nontoken Human you control dies, you lose 1 life and create a 1/1 white Human creature token.\n{2}: Target Human you control gains lifelink until end of turn.\nAt the beginning of your end step, if you have exactly 13 life, you may pay {4}{B}{B}. If you do, transform Jerren.",
+  "backFace": {
+    "name": "Ormendahl, the Corrupter",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Legendary Creature — Demon",
+    "power": 6,
+    "toughness": 6,
+    "oracleText": "Flying, trample, lifelink\nSacrifice another creature: Draw a card.",
+    "keywords": [
+      "Flying",
+      "Trample",
+      "Lifelink"
+    ]
+  }
+}

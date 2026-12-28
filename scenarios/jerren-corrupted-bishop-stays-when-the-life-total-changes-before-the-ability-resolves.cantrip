@@ -1,0 +1,59 @@
+# At 13 life Jerren's last ability goes on the stack; Healing Salve in response makes it 16, and the {4}{B}{B} can't be paid (the
+# ruling). Bot2's Elite Vanguard dying, a Human Bot1 doesn't control, made no Human and cost no life.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Mox Ruby
+Shock
+Jerren, Corrupted Bishop
+Healing Salve
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Elite Vanguard
+Forest x20
+
+[Life]
+Bot1: 14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Jerren, Corrupted Bishop.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Elite Vanguard
+? Bot1.Life = 13
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield = Human Token; Jerren, Corrupted Bishop; Mox Jet; Mox Pearl; Mox Ruby

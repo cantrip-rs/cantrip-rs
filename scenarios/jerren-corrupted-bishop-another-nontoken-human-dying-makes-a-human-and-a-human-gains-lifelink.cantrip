@@ -1,0 +1,54 @@
+# Only another nontoken Human dying costs 1 life and makes a Human: neither Memnite nor the Human token does. {2} gives a Human
+# lifelink. With 18 life nothing is asked at the end step.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Sol Ring
+Jerren, Corrupted Bishop
+Elite Vanguard
+Ashnod's Altar
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Jerren, Corrupted Bishop.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Battlefield.Jerren, Corrupted Bishop.Activate(Bot1.Battlefield.Jerren, Corrupted Bishop)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jerren, Corrupted Bishop.Keywords = Lifelink
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Human Token)
+? Stack.Count = 0
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Elite Vanguard)
+[T3 Bot1.Main2]
+? Bot1.Life = 18
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Ashnod's Altar; Human Token; Jerren, Corrupted Bishop; Mox Jet; Mox Pearl; Sol Ring
+Bot1.Battlefield.Jerren, Corrupted Bishop.Keywords = (absent)
