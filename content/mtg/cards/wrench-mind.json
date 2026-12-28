@@ -1,0 +1,6 @@
+{
+  "name": "Wrench Mind",
+  "manaCost": "{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards two cards unless they discard an artifact card."
+}
