@@ -1,0 +1,8 @@
+{
+  "name": "Sally Sparrow",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Human Detective",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "You may cast creature spells as though they had flash.\nWhenever one or more other creatures you control leave the battlefield, investigate. This ability triggers only once each turn. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}
