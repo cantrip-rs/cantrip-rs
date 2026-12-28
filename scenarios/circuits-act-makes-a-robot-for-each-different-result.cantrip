@@ -1,0 +1,33 @@
+# The ruling's 1, 4 and 4 make two Clown Robots. On turn 3, three 5s make one.
+
+[Bot1 Deck]
+Black Lotus x2
+Circuits Act x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+4; 1; 4; 5; 5; 5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Circuits Act.Cast
+? Bot1.Mana =
+[Bot1.Main2]
+? Bot1.DiceRolled = d6: 4; d6: 1; d6: 4
+? Bot1.Battlefield = Black Lotus; Clown Robot Token; Clown Robot Token
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Circuits Act.Cast
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Clown Robot Token; Clown Robot Token; Clown Robot Token
+Bot1.Battlefield.Clown Robot Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Clown Robot Token#1.Colors = White
+Bot1.Battlefield.Clown Robot Token#1.Power = 1
+Bot1.Battlefield.Clown Robot Token#1.Toughness = 1

@@ -1,0 +1,32 @@
+# Three natural 1s, one of which Night Shift of the Living Dead makes 0: the results 0 and 1 are different, so two Clown Robots (CR 706.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Swamp
+Night Shift of the Living Dead
+Circuits Act
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 1; 1
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Circuits Act.Cast
+Bot1.Modes(to make it 0)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d6: 0 (natural 1); d6: 1; d6: 1
+Bot1.Battlefield = Swamp; Night Shift of the Living Dead; Clown Robot Token; Clown Robot Token

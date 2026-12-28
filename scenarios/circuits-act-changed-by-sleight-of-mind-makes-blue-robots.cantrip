@@ -1,0 +1,32 @@
+# "White" is a word of Circuits Act's text (CR 612.2): with Sleight of Mind making it blue, its Clown Robots are blue (CR 612.2a).
+
+[Bot1 Deck]
+Black Lotus
+Circuits Act
+Island
+Sleight of Mind
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 2; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Circuits Act.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Circuits Act)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Clown Robot Token#3.Colors = Blue
