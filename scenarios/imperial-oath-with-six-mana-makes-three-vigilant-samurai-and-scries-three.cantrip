@@ -1,0 +1,70 @@
+# Imperial Oath: "Create three 2/2 white Samurai creature tokens with vigilance. Scry 3." Bot1 has six mana by turn 3 from five Moxen
+# (cast for 0 on turn 1, each resolved before the next is cast) and a Plains, paying {5}{W} with Mox Pearl's white. The three Samurai
+# (named Samurai Token#1, #2 and #3 while there are several) are 2/2 white with vigilance; the scry 3 looks at Island, Mountain and
+# Plains, and Arrange must place all three (so a scry of two would be refused). Island goes on top.
+
+[Bot1 Deck]
+Imperial Oath
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Plains
+Swamp
+Island
+Mountain
+Plains
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Imperial Oath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | Mountain; Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Library.Top = Island
+? Bot1.Library.Count = 4
+? Bot1.Battlefield.Count = 9
+? Bot1.Battlefield.Samurai Token#4 = (absent)
+
+[Expect]
+Bot1.Battlefield.Samurai Token#1.Power = 2
+Bot1.Battlefield.Samurai Token#1.Toughness = 2
+Bot1.Battlefield.Samurai Token#1.Colors = White
+Bot1.Battlefield.Samurai Token#1.Keywords = Vigilance
+Bot1.Battlefield.Samurai Token#2.Power = 2
+Bot1.Battlefield.Samurai Token#2.Colors = White
+Bot1.Battlefield.Samurai Token#2.Keywords = Vigilance
+Bot1.Battlefield.Samurai Token#3.Power = 2
+Bot1.Battlefield.Samurai Token#3.Colors = White
+Bot1.Battlefield.Samurai Token#3.Keywords = Vigilance
+Bot1.Library.Top = Island

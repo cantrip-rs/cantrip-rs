@@ -1,0 +1,6 @@
+{
+  "name": "Imperial Oath",
+  "manaCost": "{5}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create three 2/2 white Samurai creature tokens with vigilance. Scry 3."
+}
