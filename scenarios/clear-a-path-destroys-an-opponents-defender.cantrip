@@ -1,0 +1,37 @@
+# Clear a Path ({R}, "Destroy target creature with defender.") destroys an opponent's Blight Pile, a 3/3 with defender, paid with a Mountain.
+# Refused: Bot2's Ornithopter, which has no defender.
+
+[Bot1 Deck]
+Mountain
+Clear a Path
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Blight Pile
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Blight Pile.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Clear a Path.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Clear a Path.Cast(Bot2.Battlefield.Blight Pile)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Blight Pile
+Bot2.Battlefield = Mox Jet; Mox Pearl; Ornithopter
+Bot1.Graveyard = Clear a Path

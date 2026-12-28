@@ -1,0 +1,6 @@
+{
+  "name": "Clear a Path",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature with defender."
+}
