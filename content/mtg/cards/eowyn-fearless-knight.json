@@ -1,0 +1,11 @@
+{
+  "name": "Éowyn, Fearless Knight",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Haste\nWhen Éowyn enters, exile target creature an opponent controls with greater power. Legendary creatures you control gain protection from each of that creature's colors until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}

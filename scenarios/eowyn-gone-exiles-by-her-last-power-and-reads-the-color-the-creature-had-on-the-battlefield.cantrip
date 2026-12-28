@@ -1,0 +1,72 @@
+# Éowyn, Fearless Knight exiled in response: her last known power, 3, is still less than Woolly Thoctar's 5, so it is exiled (CR
+# 608.2h). Thoughtlace had made it blue, and that is the color Isamaru gains protection from, not the card's three (ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Isamaru, Hound of Konda
+Éowyn, Fearless Knight
+Thoughtlace
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Woolly Thoctar
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Woolly Thoctar.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Éowyn, Fearless Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thoughtlace.Cast(Woolly Thoctar)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Swords to Plowshares.Cast(Éowyn, Fearless Knight)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Woolly Thoctar.Colors = Blue
+? Bot1.Battlefield.Éowyn, Fearless Knight = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Woolly Thoctar = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda.ProtectionFrom = Blue

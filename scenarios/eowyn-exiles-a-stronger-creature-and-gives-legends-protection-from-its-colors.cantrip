@@ -1,0 +1,107 @@
+# Éowyn exiles an opponent's creature with greater power (Hill Giant's 3 equals hers and is refused, and
+# so is your own Juggernaut), and the legendary
+# creatures you control, Isamaru and herself, gain protection from each of its colors until end of turn; Memnite, not
+# legendary, gains none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Memnite
+Isamaru, Hound of Konda
+Éowyn, Fearless Knight
+Black Lotus
+Juggernaut
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Woolly Thoctar
+Hill Giant
+Black Lotus
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Woolly Thoctar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Éowyn, Fearless Knight.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Hill Giant)
+! Bot1.Target(Juggernaut)
+Bot1.Target(Woolly Thoctar)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Éowyn, Fearless Knight.ProtectionFrom = Green; Red; White
+? Bot1.Battlefield.Isamaru, Hound of Konda.ProtectionFrom = Green; Red; White
+? Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+? Bot2.Battlefield.Woolly Thoctar = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Éowyn, Fearless Knight.ProtectionFrom = (absent)
+Bot1.Battlefield.Éowyn, Fearless Knight.Keywords = Haste
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Serra Angel.Power = 4
