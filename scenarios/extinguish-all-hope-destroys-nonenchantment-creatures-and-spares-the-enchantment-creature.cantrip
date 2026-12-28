@@ -1,0 +1,93 @@
+# Extinguish All Hope (a sorcery, {4}{B}{B}) destroys all nonenchantment creatures (CR 701.8a): Bot1's Memnite and Bot2's Ornithopter die.
+# Bot1's Dryad of the Ilysian Grove, an enchantment creature, stays, and so does Bot1's Ashes of the Abhorrent, a noncreature enchantment.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Memnite
+Plains
+Ashes of the Abhorrent
+Extinguish All Hope
+Forest
+Dryad of the Ilysian Grove
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate(Ability: {B})
+Bot1.Hand.Ashes of the Abhorrent.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Plains#1.Activate(Ability: {W})
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Hand.Dryad of the Ilysian Grove.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+Bot1.Battlefield.Plains#1.Activate(Ability: {W})
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+Bot1.Hand.Extinguish All Hope.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 11
+Bot1.Battlefield = Ashes of the Abhorrent; Dryad of the Ilysian Grove; Forest; Forest; Forest; Plains; Swamp; Swamp
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Forest; Forest; Forest; Forest; Forest
+Bot2.Graveyard = Ornithopter
