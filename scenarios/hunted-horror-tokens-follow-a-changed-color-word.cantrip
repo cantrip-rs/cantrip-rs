@@ -1,0 +1,34 @@
+# Sleight of Mind changes Hunted Horror's "black" to "white" on the spell (CR 612.1, 400.7a): the Centaurs its trigger creates
+# have protection from white.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Hunted Horror
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hunted Horror.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Hunted Horror)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Centaur Token#1.ProtectionFrom = White
+Bot2.Battlefield.Centaur Token#2.ProtectionFrom = White

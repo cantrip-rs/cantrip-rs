@@ -1,0 +1,11 @@
+{
+  "name": "Hunted Horror",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Horror",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Trample\nWhen this creature enters, target opponent creates two 3/3 green Centaur creature tokens with protection from black.",
+  "keywords": [
+    "Trample"
+  ]
+}
