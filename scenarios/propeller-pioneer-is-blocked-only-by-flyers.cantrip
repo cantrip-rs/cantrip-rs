@@ -1,0 +1,34 @@
+# Propeller Pioneer (3/2 with its counter) has flying: Memnite cannot block it, so 3 damage goes to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Propeller Pioneer
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Propeller Pioneer.Cast
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Propeller Pioneer > Bot2)
+! Bot2.Block(Memnite > Propeller Pioneer)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot1.Battlefield.Propeller Pioneer.Toughness = 2
