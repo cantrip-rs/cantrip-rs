@@ -1942,6 +1942,15 @@ pub fn destroy_all_creatures_not_of_type<const TYPE: u8>(g: &mut dyn Game, _: &S
     Ok(())
 }
 
+/// "Destroy all [color] creatures", `COLOR` a `Color` as `u8`: every creature of that color as the spell resolves, one of several
+/// colors included, whoever controls it, destroyed at once (CR 701.8a, 608.2c, 105.2), the color read through the words of the
+/// spell's text (CR 612.2). Cleanse (black), Nature's Ruin (green) and Virtue's Ruin (white) print it.
+pub fn destroy_all_creatures_of_color<const COLOR: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let doomed = creatures_on_the_battlefield_of_color(g, item.object, Color::ALL[COLOR as usize]);
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
 /// "Destroy all artifacts, creatures, and enchantments" (CR 701.8a): every one of them on the battlefield, whoever controls it,
 /// destroyed at once, the source too if it is one. Magus of the Disk and Nevinyrral's Disk print it.
 pub fn destroy_all_artifacts_creatures_and_enchantments(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
