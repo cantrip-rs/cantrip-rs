@@ -1,0 +1,44 @@
+# "It's still a land" and a 3/1 creature (CR 205.1b): Siege of Towers sets no creature type, so it takes none away. Koth
+# of the Hammer has made the Mountain a 4/4 red Elemental until end of turn; the later Siege makes it 3/1 (CR 613.7), and it is
+# still a red Elemental this turn. On turn 2 Koth's effect is over: a colorless 3/1 land creature with no creature type.
+
+[Bot1 Deck]
+Mountain
+Black Lotus x2
+Koth of the Hammer
+Siege of Towers
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Koth of the Hammer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Koth of the Hammer.Activate(Bot1.Battlefield.Mountain; Ability: Untap target)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Power = 4
+? Bot1.Battlefield.Mountain.Subtypes = Elemental; Mountain
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Siege of Towers.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Power = 3
+? Bot1.Battlefield.Mountain.Toughness = 1
+? Bot1.Battlefield.Mountain.Subtypes = Elemental; Mountain
+? Bot1.Battlefield.Mountain.Colors = Red
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Mountain.Types = Land; Creature
+Bot1.Battlefield.Mountain.Subtypes = Mountain
+Bot1.Battlefield.Mountain.Colors = (absent)
+Bot1.Battlefield.Mountain.Power = 3

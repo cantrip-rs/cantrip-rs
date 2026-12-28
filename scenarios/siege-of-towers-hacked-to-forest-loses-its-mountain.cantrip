@@ -1,0 +1,38 @@
+# "Mountain" is a basic land type word of Siege of Towers, so Magical Hack may change it (CR 612.2). With the spell on
+# the stack saying "Target Forest", its Mountain is no legal target as it resolves (CR 608.2b): the Mountain stays a
+# plain land.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Siege of Towers
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Siege of Towers.Cast(Bot1.Battlefield.Mountain)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Hand.Magical Hack.Cast(Stack.Siege of Towers)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Forest)
+? Stack.Count = 1
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Mountain.Types = Land
+Bot1.Graveyard = Siege of Towers; Magical Hack

@@ -1,0 +1,40 @@
+# Siege of Towers with four mana but one red source, the Mountain: {1}{R} and the replicate {1}{R} need two {R}, so the
+# replicated cast can't be paid and is cancelled (CR 702.56a). Bot2's Forest is no Mountain and can't be targeted. Cast
+# without replicate on the Mountain, it resolves and makes no copy.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Siege of Towers
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+! Bot1.Hand.Siege of Towers.Cast(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Siege of Towers.Cast(Bot1.Battlefield.Mountain; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Siege of Towers.Cast(Bot1.Battlefield.Mountain)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Mountain.Types = Land; Creature
+Bot2.Battlefield.Forest.Types = Land
+Bot1.Graveyard = Siege of Towers

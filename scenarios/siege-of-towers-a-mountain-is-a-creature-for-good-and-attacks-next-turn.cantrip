@@ -1,0 +1,45 @@
+# Siege of Towers {1}{R} on Bot1's own Mountain (CR 205.1b): it is a 3/1 land creature with no creature type and no
+# color, and still a Mountain. It came under Bot1's control this turn, so its {T} ability can't be activated yet (CR
+# 302.6). It stays a creature after the turn ends (CR 611.2a): on turn 3 it attacks for 3 (20 to 17). A Mox is no legal
+# target.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Siege of Towers
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+! Bot1.Hand.Siege of Towers.Cast(Bot1.Battlefield.Mox Ruby)
+Bot1.Hand.Siege of Towers.Cast(Bot1.Battlefield.Mountain)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mountain.Types = Land; Creature
+? Bot1.Battlefield.Mountain.Power = 3
+? Bot1.Battlefield.Mountain.Toughness = 1
+? Bot1.Battlefield.Mountain.Subtypes = Mountain
+? Bot1.Battlefield.Mountain.Colors = (absent)
+! Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana = {R}
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Mountain > Bot2)
+[T5 Bot1.Main2]
+? Turn = 5
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
+Bot1.Battlefield.Mountain.Types = Land; Creature
+Bot1.Graveyard = Siege of Towers
