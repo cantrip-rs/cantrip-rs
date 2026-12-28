@@ -1,0 +1,38 @@
+# Harald looks at the top five and may reveal an Elf, Warrior, or Tyvar card: Goblin Assailant (a Warrior) is taken, Grizzly
+# Bears is not eligible, and the rest go to the bottom.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Black Lotus
+Harald, King of Skemfar
+Island x3
+Grizzly Bears
+Goblin Assailant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harald, King of Skemfar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Grizzly Bears | Goblin Assailant; Island; Island; Island)
+Bot1.Arrange(Goblin Assailant | Grizzly Bears; Island; Island; Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Goblin Assailant; Island; Island; Island
+Bot1.Revealed = Goblin Assailant
+Bot1.Battlefield.Harald, King of Skemfar.Keywords = Menace

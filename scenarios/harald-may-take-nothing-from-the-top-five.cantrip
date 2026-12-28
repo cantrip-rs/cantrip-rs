@@ -1,0 +1,41 @@
+# Harald's "you may": with an Elf among the top five, Bot1 takes nothing and all five go to the bottom, in a random
+# order and not the one they were laid down in; nothing is revealed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Black Lotus
+Harald, King of Skemfar
+Island x3
+Llanowar Elves
+Grizzly Bears
+Memnite
+Mountain
+Ornithopter
+Island x2
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harald, King of Skemfar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Llanowar Elves; Grizzly Bears; Memnite; Mountain; Ornithopter)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island
+Bot1.Revealed = (absent)
+Bot1.Library.Count = 7
+Bot1.Library != Island; Island; Llanowar Elves; Grizzly Bears; Memnite; Mountain; Ornithopter

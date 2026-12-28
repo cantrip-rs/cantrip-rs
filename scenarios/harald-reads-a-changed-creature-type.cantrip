@@ -1,0 +1,44 @@
+# Artificial Evolution makes Harald's "Elf" read "Bear" (CR 612.2): Llanowar Elves is no longer eligible and Grizzly Bears is.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Black Lotus
+Harald, King of Skemfar
+Mox Sapphire
+Artificial Evolution
+Island
+Llanowar Elves
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harald, King of Skemfar.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Harald, King of Skemfar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Llanowar Elves | Grizzly Bears; Island; Island; Island)
+Bot1.Arrange(Grizzly Bears | Llanowar Elves; Island; Island; Island)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Revealed = Grizzly Bears
