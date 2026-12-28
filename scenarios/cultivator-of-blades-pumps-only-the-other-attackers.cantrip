@@ -1,0 +1,37 @@
+# Cultivator of Blades (1/1, fabricate declined) attacks with one of its two Servos. X is its power, 1: the attacking Servo is 2/2, and
+# the Cultivator itself and the Servo that stayed home are not changed. Bot2 takes 1 and 2, 20 to 17. The bonus ends with the turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cultivator of Blades
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cultivator of Blades.Cast
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Attack(Cultivator of Blades > Bot2; Servo Token#1 > Bot2)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Servo Token#1.Power = 2
+? Bot1.Battlefield.Servo Token#1.Toughness = 2
+? Bot1.Battlefield.Servo Token#2.Power = 1
+? Bot1.Battlefield.Cultivator of Blades.Power = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Servo Token#1.Power = 1
+Bot1.Battlefield.Servo Token#1.Toughness = 1

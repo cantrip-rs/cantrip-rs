@@ -1,0 +1,8 @@
+{
+  "name": "Cultivator of Blades",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elf Artificer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)\nWhenever this creature attacks, you may have other attacking creatures get +X/+X until end of turn, where X is this creature's power."
+}
