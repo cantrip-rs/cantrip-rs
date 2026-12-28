@@ -1,0 +1,47 @@
+# Rammas Echor (CR 702.83a, 611.2c): at the beginning of combat on your turn each creature with defender gains exalted until end
+# of turn, so Memnite attacking alone gets +2/+2 for two Walls of Omens. A creature with no defender (Ornithopter) gains nothing.
+
+[Bot1 Deck]
+Rammas Echor, Ancient Shield
+Wall of Omens
+Memnite
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Wall of Omens
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Rammas Echor, Ancient Shield.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wall of Omens.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
