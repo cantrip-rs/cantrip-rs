@@ -1,0 +1,6 @@
+{
+  "name": "Ertai's Trickery",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell if it was kicked."
+}
