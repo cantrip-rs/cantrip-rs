@@ -1,0 +1,6 @@
+{
+  "name": "Summer Bloom",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "You may play up to three additional lands this turn."
+}

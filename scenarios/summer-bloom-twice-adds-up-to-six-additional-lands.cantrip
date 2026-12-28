@@ -1,0 +1,42 @@
+# One Summer Bloom lets Bot1 play four lands this turn and no fifth; a second one lets it play the fifth, which the lands
+# already played count against (CR 305.2, 305.2a).
+# Summer Bloom {1}{G}: Sorcery - You may play up to three additional lands this turn.
+
+[Bot1 Deck]
+Summer Bloom
+Summer Bloom
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Summer Bloom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Summer Bloom.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Hand.Count = 0
