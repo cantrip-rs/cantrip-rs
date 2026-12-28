@@ -1,0 +1,30 @@
+# Oboro's "{1}: Return Oboro to its owner's hand." has no {T} in its cost. In the upkeep of turn 3 Oboro taps for {U}, which is
+# lost with the step (CR 500.5), so in the main phase nothing pays the {1} and the return is refused (CR 118.3). On turn 5 its
+# own {U} pays, and it returns though tapped.
+
+[Bot1 Deck]
+Oboro, Palace in the Clouds
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Oboro, Palace in the Clouds.Play
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Oboro, Palace in the Clouds.Activate(Ability: {T})
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Oboro, Palace in the Clouds.Activate(Ability: Return Oboro to its owner's hand.; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Oboro, Palace in the Clouds.Activate(Ability: {T})
+? Bot1.Battlefield.Oboro, Palace in the Clouds.Tapped = true
+Bot1.Battlefield.Oboro, Palace in the Clouds.Activate(Ability: Return Oboro to its owner's hand.)
+? Bot1.Mana =
+? Bot1.Battlefield.Oboro, Palace in the Clouds.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield =
+Bot1.Hand.Oboro, Palace in the Clouds.Colors =
