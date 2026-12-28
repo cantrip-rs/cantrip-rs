@@ -1,0 +1,8 @@
+{
+  "name": "Foxfire Oak",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Treefolk Shaman",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "{R/G}{R/G}{R/G}: This creature gets +3/+0 until end of turn."
+}

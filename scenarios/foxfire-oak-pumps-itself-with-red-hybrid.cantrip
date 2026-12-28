@@ -1,0 +1,30 @@
+# Foxfire Oak's {R/G}{R/G}{R/G} may be paid with red mana alone (CR 107.4e): Black Lotus gives three red and the Oak is 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Foxfire Oak
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Foxfire Oak.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Foxfire Oak.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Foxfire Oak.Power = 6
+Bot1.Battlefield.Foxfire Oak.Toughness = 6
