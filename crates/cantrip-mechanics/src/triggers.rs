@@ -5060,11 +5060,11 @@ pub fn a_player_wins_a_flip(_: &dyn Query, _me: &Asker, event: &Event) -> Option
 pub const A_PLAYER_WINS_A_FLIP: Trigger = when_asked(EventMask::COIN_FLIPPED, a_player_wins_a_flip);
 
 /// "Whenever you roll a die, ... the result" (CR 706.2, 603.2): `you_roll_a_die` with the die's result, after every modifier, as
-/// the trigger's `data`, 0 for a result below 0 (CR 107.1b). A die ignored never was rolled (CR 706.6). Priority Boarding prints
-/// it, and Vexing Puzzlebox as "one or more dice".
+/// the trigger's `data`, the bits of an `i32`: it may be below 0, and only what is made of it is 0 instead (CR 107.1b). A die
+/// ignored never was rolled (CR 706.6). Priority Boarding prints it, and Vexing Puzzlebox as "one or more dice".
 pub fn you_roll_a_die_with_its_result(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::DieRolled { player, result, .. } if *player == me.controller => Some(Fired { subject: Target::None, data: [(*result).max(0) as u32, 0] }),
+        Event::DieRolled { player, result, .. } if *player == me.controller => Some(Fired { subject: Target::None, data: [*result as u32, 0] }),
         _ => None,
     }
 }

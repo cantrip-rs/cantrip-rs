@@ -2591,7 +2591,8 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
                 let previous = existing.0.event_amount.unwrap_or(0);
                 existing.0.event_amount = Some(previous + amount);
             } else {
-                existing.0.data[0] += trigger.data[0];
+                // An amount may be a signed one, a die's result below 0 (CR 107.1b): its bits add up as it does.
+                existing.0.data[0] = existing.0.data[0].wrapping_add(trigger.data[0]);
             }
             add_again(&mut existing.3, again);
             continue;

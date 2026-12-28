@@ -3,10 +3,11 @@ use cantrip_mechanics::{library, triggers};
 use cantrip_oracle as oracle;
 
 /// "Put a number of charge counters on this artifact equal to the result." (CR 706.2, 122.1): of dice rolled together, every die
-/// not ignored, the result being "only what wasn't ignored" (the ruling of 2022-06-10), added up (`sums_per_subject`).
+/// not ignored, the result being "only what wasn't ignored" (the ruling of 2022-06-10), added up (`sums_per_subject`),
+/// one below 0 as it is and only the total no lower than 0 (CR 107.1b).
 fn charge_with_the_result(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.is_on_battlefield(item.object) {
-        g.add_counters(item.object, CounterKind::Charge, item.data[0] as i32);
+        g.add_counters(item.object, CounterKind::Charge, (item.data[0] as i32).max(0));
     }
     Ok(())
 }

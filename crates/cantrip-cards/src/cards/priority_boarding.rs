@@ -22,7 +22,7 @@ fn may_reveal(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     }
     g.note_done(item);
     g.reveal(you, &[top]);
-    if g.mana_value(top) < item.data[0] {
+    if i64::from(g.mana_value(top)) < i64::from(item.data[0] as i32) {
         let this = g.card_id(&CARD);
         g.reflexive_trigger_about(item.object, you, AbilityRef::delayed(this, 0), &[top]);
     }

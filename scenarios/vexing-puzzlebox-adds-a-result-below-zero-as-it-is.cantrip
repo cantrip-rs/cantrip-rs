@@ -1,0 +1,41 @@
+# Two Night Shifts of the Living Dead make the first of Clown Car's two dice, a 1, into -1; the other is a 5. The result is 4 (CR
+# 107.1b: only a total below 0 is 0), so four charge counters.
+
+[Bot1 Deck]
+Black Lotus x4
+Night Shift of the Living Dead x2
+Vexing Puzzlebox
+Black Lotus
+Clown Car
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 5
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Hand.Vexing Puzzlebox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Clown Car.Cast(X: 2)
+Bot1.Modes(to make it 0)
+Bot1.Modes(to make it -1)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d6: -1 (natural 1); d6: 5
+Bot1.Battlefield.Vexing Puzzlebox.Counters.Charge = 4
