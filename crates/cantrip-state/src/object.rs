@@ -2834,6 +2834,11 @@ pub enum EffectKind {
     /// reads it. It is the spell's alone: an ability that functions as the card is cast is none the permanent keeps (CR 400.7b),
     /// so no layer's, which the permanent would be carried (CR 400.7a); and a copy of the spell doesn't copy it (CR 707.2).
     GivenWay(AbilityRef),
+    /// It loses the static ability that is the `index`th of `card`'s `CardDef::preventions` (CR 113.10, 613.1f), layer 6: every
+    /// instance of it (CR 113.10b), whether its own card's or a copy effect's, and no other ability. Glittering Lion's and
+    /// Glittering Lynx's "this creature loses 'Prevent all damage that would be dealt to this creature.'" Asked where a
+    /// prevention would apply to damage (`CardTable::lost_prevention`).
+    LosePrevention { card: CardId, index: u8 },
 }
 
 impl EffectKind {

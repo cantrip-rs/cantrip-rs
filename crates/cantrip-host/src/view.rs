@@ -1653,6 +1653,14 @@ impl<'a> Projector<'a> {
         {
             view.lost_abilities.push(line.to_string());
         }
+        // A prevention ability lost alone (`EffectKind::LosePrevention`, CR 613.1f: Glittering Lion), one of the lines of its text
+        // that begin "Prevent", in the order of its `preventions`.
+        if !lost_all {
+            let lines = view.oracle_text.split('\n').filter(|line| line.starts_with("Prevent "));
+            for (_, line) in def.preventions.iter().zip(lines).filter(|(p, _)| cards.lost_prevention(&self.game.state.effects, id, p)) {
+                view.lost_abilities.push(line.to_string());
+            }
+        }
         // Lost all its abilities (CR 613.1f): its static abilities, cost changes, replacement effects and other rules lines
         // are gone too, which no keyword or ability above names. A line of keywords alone, or one of the abilities above, is
         // judged above, so a keyword or ability had again after the loss is not called lost.

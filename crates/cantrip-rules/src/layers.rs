@@ -2300,6 +2300,7 @@ fn part_rank(kind: &EffectKind) -> u8 {
         | EffectKind::LoseBandsWithOthers
         | EffectKind::LoseFlanking
         | EffectKind::LoseEnchant(_)
+        | EffectKind::LosePrevention { .. }
         | EffectKind::SetColors(_) => 1,
         EffectKind::AddTypes(_) | EffectKind::AddSupertypes(_) => 2,
         EffectKind::SetCreatureType(_) | EffectKind::SetLandType(_) => 3,
@@ -4238,6 +4239,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::AddAbility(_)
         | EffectKind::Enchant(_)
         | EffectKind::LoseEnchant(_)
+        | EffectKind::LosePrevention { .. }
         | EffectKind::MustAttack
         | EffectKind::Toxic(_) => Layer::Ability,
         EffectKind::SetPt(..) | EffectKind::SetPower(_) | EffectKind::SetToughness(_) => Layer::PtSet,
@@ -4426,6 +4428,9 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
                 }
                 chars.abilities = kept;
             }
+            // A prevention ability lost is no field of `Chars`: it is asked of the effects where damage would be prevented
+            // (`CardTable::lost_prevention`).
+            (Layer::Ability, EffectKind::LosePrevention { .. }) => {}
             // A gained "this creature attacks each combat if able" (Carnage, Crimson Chaos). Goad and "attacks that player this
             // combat if able" are effects, not abilities: they are read from the effects as attackers are declared.
             (Layer::Ability, EffectKind::MustAttack) => chars.must_attack += 1,

@@ -7792,6 +7792,17 @@ impl CardTable {
         }
     }
 
+    /// Whether `id` has lost the prevention ability `def` (CR 113.10, 613.1f) to one of `effects` (`EffectKind::LosePrevention`).
+    /// Every instance goes (CR 113.10b), so the ability is known by what it does, its `hint`, and not by the card that prints
+    /// it: a Glittering Lion that becomes a copy of Glittering Lynx has lost the Lynx's too.
+    pub fn lost_prevention(&self, effects: &[ContinuousEffect], id: ObjectId, def: &PreventionDef) -> bool {
+        effects.iter().any(|e| {
+            e.affected == id
+                && matches!(e.kind, EffectKind::LosePrevention { card, index }
+                    if self.get(card).preventions.get(usize::from(index)).is_some_and(|lost| lost.hint == def.hint))
+        })
+    }
+
     /// The definition an object currently has: a face-down permanent's face-down values, a copy's, else the face showing
     /// (CR 707.2, 708.2a, 712.6d), and of that the half that is up where it is a flip card's (CR 710.1b-c, `half_up`). The printed
     /// card of a transformed permanent is its front. What effects make of it is the layers' to say, the Aura enchantment

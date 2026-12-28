@@ -1062,7 +1062,8 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
                 if prevention_meets(id, def)
                     && !applied.contains(&(id, index, Origin::Prevention))
                     && let Some(Proposal::Damage(selected)) = select((id, index, Origin::Prevention))
-                    && (def.applies)(cx, &printed.asker(cx, id, controller, RuleList::Preventions), &selected) {
+                    && (def.applies)(cx, &printed.asker(cx, id, controller, RuleList::Preventions), &selected)
+                    && !cards.lost_prevention(&cx.s().effects, id, def) {
                     found.push(Candidate { source: id, index, origin: Origin::Prevention });
                 }
             }
