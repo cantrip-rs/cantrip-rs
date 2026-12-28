@@ -1,0 +1,38 @@
+# "Activate an ability of an Elemental" is a permanent's (CR 109.2, the 2008-04-01 ruling): Primal Beyond's colored mana
+# cannot help pay Hellspark Elemental's unearth from the graveyard, though a Mox and it make exactly {1}{R}.
+
+[Bot1 Deck]
+Primal Beyond
+Hellspark Elemental
+Mox Ruby
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Primal Beyond.Play
+Bot1.Decline
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Hellspark Elemental.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby#2.Activate
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Hellspark Elemental
+Bot1.Battlefield.Primal Beyond.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+! Bot1.Graveyard.Hellspark Elemental.Activate(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Graveyard.Hellspark Elemental.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hellspark Elemental.Power = 3

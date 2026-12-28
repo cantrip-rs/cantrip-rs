@@ -1,0 +1,49 @@
+# Its colored mana casts an Elemental spell (a creature, or the Kindred changeling Firdoch Core) and activates an Elemental
+# permanent's ability, but casts no other spell (CR 106.6).
+
+[Bot1 Deck]
+Primal Beyond
+Flamekin Brawler
+Raging Goblin
+Firdoch Core
+Mox Ruby
+Mox Ruby
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Primal Beyond.Play
+Bot1.Accept
+Bot1.Choose(Flamekin Brawler)
+? Bot1.Battlefield.Primal Beyond.Tapped = false
+! Bot1.Hand.Raging Goblin.Cast(Mana: short)
+Bot1.Battlefield.Primal Beyond.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R} (ElementalSpellsOrAbilitiesOfPermanents)
+! Bot1.Hand.Raging Goblin.Cast(Mana: short)
+Bot1.Hand.Flamekin Brawler.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Primal Beyond.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Flamekin Brawler.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flamekin Brawler.Power = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Primal Beyond.Activate(Ability: any color; Color: Green)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Firdoch Core.Tapped = false
+Bot1.Battlefield.Raging Goblin = (absent)
