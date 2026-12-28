@@ -1,0 +1,49 @@
+# Mordor on the March with only an instant and a land card in Bot1's graveyard: neither is a creature card, so nothing
+# is exiled and no token is created. It has no target, so it can still be cast and resolves (CR 608.2d).
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mordor on the March
+Swamp x5
+Island
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Search(Island)
+[T3 Bot1.Main1]
+Bot1.Hand.Mordor on the March.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile.Count = 0
+Bot1.Battlefield = Swamp; Mox Jet; Mox Ruby; Mox Sapphire; Mox Pearl
+Bot1.Graveyard = Mordor on the March; Entomb; Island

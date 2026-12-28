@@ -1,0 +1,63 @@
+# Mordor on the March {3}{B}{R}: the creature card is exiled from Bot1's graveyard and a token copy of it is created (CR
+# 707.2). Elvish Visionary's enters ability triggers for the token, which draws a card, and with haste it attacks at
+# once (20 to 19). At the beginning of the next end step the token is exiled (CR 603.7c) and ceases to exist; the card
+# stays in exile.
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mordor on the March
+Swamp
+Island
+Swamp x5
+Elvish Visionary
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Search(Elvish Visionary)
+[T3 Bot1.Main1]
+? Bot1.Hand = Mordor on the March; Swamp
+Bot1.Hand.Mordor on the March.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+[T3 Bot1.BeginCombat]
+? Bot1.Battlefield.Elvish Visionary.Token = true
+? Bot1.Battlefield.Elvish Visionary.Keywords = Haste
+? Exile = Elvish Visionary
+? Bot1.Hand = Swamp; Island
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Elvish Visionary > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Elvish Visionary.Token = true
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Swamp; Mox Jet; Mox Ruby; Mox Sapphire; Mox Pearl
+Exile = Elvish Visionary
+Bot1.Graveyard = Mordor on the March; Entomb
