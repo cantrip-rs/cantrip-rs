@@ -194,7 +194,7 @@ fn a_later_exception_replaces_or_gives_again_a_subtype_one_face_alone_has() {
     let lady = Copiable::of(table.id_of(&LADY)).from_faces(Some(table.id_of(&LADY)), false);
     let first = token(cx, zombie(lady));
     let values = cx.copiable_values(first);
-    assert_eq!((values.extra_subtypes, values.one_face_subtypes.set()), (SubtypeSet::NONE, SubtypeSet::of(&[Subtype::Zombie])));
+    assert_eq!((values.extra_subtypes, values.one_face_subtypes()), (SubtypeSet::NONE, SubtypeSet::of(&[Subtype::Zombie])));
     let creature = TypeSet::of(&[CardType::Creature]);
     let rogue = SubtypeSet::of(&[Subtype::Rogue]);
     for (made, front, back) in [

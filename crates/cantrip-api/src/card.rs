@@ -7756,7 +7756,12 @@ impl CardTable {
         let base = copy.map_or(Words::NONE, |c| c.words);
         let doors = self.unlocked_door_ids(obj, card);
         let rules = Self::texts_with_exclusions(s, card, doors, copy)
-            .fold(WordSet::NONE, |set, (text, component, _)| set.union(self.rules_words(self.component_text(obj, text, component))));
+            .fold(WordSet::NONE, |set, (text, component, _)| {
+                let words = self.rules_words(self.component_text(obj, text, component));
+                // An exception's text says what the text that quoted it made of it (CR 612.1).
+                let given = copy.filter(|_| text != card).map_or(Words::NONE, |c| crate::chars::words_given_in(s, c, |t| t == text));
+                set.union(if given.is_printed() { words } else { words.read(&given) })
+            });
         WordSet { subtypes: crate::copiable_subtypes(self.get(card), copy), ..WordSet::NONE }.union(rules.read(&base))
     }
 

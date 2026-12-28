@@ -1,7 +1,7 @@
 //! Computed characteristics (CR 613): what an object is once every continuous effect has been applied.
 
 use cantrip_state::*;
-use crate::{CardDef, CardTable};
+use crate::{CardDef, CardTable, LayerQuery};
 
 
 /// One object's characteristics as the layer system computed them.
@@ -114,6 +114,26 @@ pub fn words(cards: &CardTable, state: &GameState, id: ObjectId) -> Words {
     current_words(cards, state, id)
 }
 
+/// The words an exception's text that `is` picks was given in, on an object with the copiable values `copy` or on a component of the
+/// merged permanent they are of (`Copiable::with_text_in`): printed, for nearly every one.
+pub(crate) fn words_given_in(state: &GameState, copy: &Copiable, is: impl Fn(CardId) -> bool) -> Words {
+    std::iter::once(copy).chain(state.merged_sources(copy)).find_map(|v| v.worded_texts().find(|&(text, _)| is(text))).map_or(Words::NONE, |(_, words)| words)
+}
+
+/// The words of the text `text` a copy effect's exception gave `id` (CR 612.1, 707.9a), for the ability of that text to read: those of
+/// the text that quoted it as it gave it (`Copiable::with_text_in`), then those of the object, as `Query::words` gives them. A
+/// Dollhouse of Horrors whose "Construct" was changed to "Bear" makes a token that counts Bears, and so does a copy of the token.
+/// An object has one such text of a card at most: the one card that gives one in its own words, Dollhouse, copies cards alone.
+pub fn exception_words(q: &dyn LayerQuery, id: ObjectId, text: &'static CardDef) -> Words {
+    exception_words_after(q.cards(), q.state(), id, text, q.words(id))
+}
+
+/// `exception_words` for a reader that has the object's own words (`words`) from somewhere else than a `LayerQuery`.
+pub fn exception_words_after(cards: &CardTable, state: &GameState, id: ObjectId, text: &'static CardDef, words: Words) -> Words {
+    let given = state.obj(id).copy.as_ref().map_or(Words::NONE, |copy| words_given_in(state, copy, |card| std::ptr::eq(cards.get(card), text)));
+    after(given, words)
+}
+
 /// Current words for projected characteristics, separate from a phased-out source's expected-zone information.
 pub fn current_words(cards: &CardTable, state: &GameState, id: ObjectId) -> Words {
     let obj = state.obj(id);
@@ -220,7 +240,8 @@ pub fn copiable_subtypes(def: &CardDef, copy: Option<&Copiable>) -> SubtypeSet {
     };
     let all = corresponding(c.extra_subtypes, copiable_types(def, copy)).union(kept);
     // Those only one of its faces gained are that face's by its own card types (`Copiable::one_face_subtypes`).
-    if c.one_face_subtypes.is_empty() { all } else { corresponding(c.one_face_subtypes.set(), kept_types(def, c)).union(all) }
+    let one_face = c.one_face_subtypes();
+    if one_face.is_empty() { all } else { corresponding(one_face, kept_types(def, c)).union(all) }
 }
 
 /// The subtypes of `set` that correspond to one of `types` (CR 205.3d).
@@ -241,20 +262,21 @@ fn corresponding(set: SubtypeSet, types: TypeSet) -> SubtypeSet {
 /// (`Query::copiable_values`), where the exceptions that made them are all in and the next one's none, so the order one
 /// exception names its types in never decides it.
 pub fn settled_subtypes(values: Copiable, faces: &[&CardDef]) -> Copiable {
-    if values.extra_subtypes.is_empty() && values.one_face_subtypes.is_empty() {
+    let one_face = values.one_face_subtypes();
+    if values.extra_subtypes.is_empty() && one_face.is_empty() {
         return values;
     }
-    let named = values.extra_subtypes.union(values.one_face_subtypes.set());
+    let named = values.extra_subtypes.union(one_face);
     // What each face has of them: those it gained, as it reads them.
     let gained = faces.iter().map(|def| {
-        corresponding(values.extra_subtypes, copiable_types(def, Some(&values))).union(corresponding(values.one_face_subtypes.set(), kept_types(def, &values)))
+        corresponding(values.extra_subtypes, copiable_types(def, Some(&values))).union(corresponding(one_face, kept_types(def, &values)))
     });
     let (mut every, mut any) = (named, SubtypeSet::NONE);
     for face in gained {
         every = every.minus(named.minus(face));
         any = any.union(face);
     }
-    Copiable { extra_subtypes: every, one_face_subtypes: SubtypesKey::of(any.minus(every)), ..values }
+    Copiable { extra_subtypes: every, ..values }.with_one_face_subtypes(any.minus(every))
 }
 
 /// Whether `id`, about to enter the battlefield, is a permanent spell becoming the permanent it becomes as it resolves

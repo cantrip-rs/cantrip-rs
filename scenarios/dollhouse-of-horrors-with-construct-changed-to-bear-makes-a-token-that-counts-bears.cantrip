@@ -1,0 +1,73 @@
+# Artificial Evolution changes every "Construct" in Dollhouse of Horrors' text to "Bear", the ability it quotes included (CR 612.1), and
+# that text says what the token's is (CR 612.4): "This token gets +1/+1 for each Bear you control." Beside two Memnites, both
+# Constructs, Hill Giant's token is a 1/1. Clone copies the token with the same ability (CR 707.9a): two Bears, each a 2/2.
+
+[Variant]
+Bot1: hand 13; maximum 20
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Sapphire
+Dollhouse of Horrors
+Buried Alive
+Memnite x2
+Artificial Evolution
+Mox Jet
+Sol Ring
+Clone
+Island
+Hill Giant
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Hill Giant; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Dollhouse of Horrors.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Dollhouse of Horrors)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Construct)
+Bot1.Modes(Bear)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Dollhouse of Horrors.Activate
+Bot1.Choose(Hill Giant)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Hill Giant.Subtypes = Bear; Giant
+? Bot1.Battlefield.Hill Giant.Power = 1
+? Bot1.Battlefield.Hill Giant.Toughness = 1
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Clone.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Hill Giant#1.Power = 2
+Bot1.Battlefield.Hill Giant#2.Power = 2
+Bot1.Battlefield.Hill Giant#2.Subtypes = Bear; Giant

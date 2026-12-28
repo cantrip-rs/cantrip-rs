@@ -2021,7 +2021,8 @@ impl<'a> Projector<'a> {
         // Warrior's token's "This Equipment's equip abilities cost {2} less to activate."
         if let Some(copy) = obj.copiable() {
             for card in copy.extra_texts() {
-                let text = crate::text::changed_text(self.game.cards.get(card).text, def, game.cards, Query::words(game, id));
+                let given = self.game.cards.get(card);
+                let text = crate::text::changed_text(given.text, def, game.cards, exception_words_after(game.cards, game.state(), id, given, Query::words(game, id)));
                 view.oracle_text = if view.oracle_text.is_empty() { text } else { format!("{}\n{text}", view.oracle_text) };
             }
         }

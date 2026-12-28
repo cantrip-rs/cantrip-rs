@@ -3810,7 +3810,11 @@ A subtype an exception names that corresponds to no card type the copy has is no
 next copy (`settled_subtypes`), so no card type a later exception adds brings it back (Applied Geometry on a Glasspool Mimic that
 copied a Vehicle). It is done there and not in the builders, as only there is one exception known to be whole: `with_subtype`
 before `with_type` is one exception's wording. Each face of a double-faced object is judged by itself (CR 707.8a); a subtype one
-face alone gained is kept for that face (`Copiable::one_face_subtypes`, an interned set).
+face alone gained is kept for that face (`Copiable::one_face_subtypes`, one of the interned `Copiable::rare`).
+
+A text an exception quotes says what the text that quoted it says after a text change (CR 612.1): one that names a word a
+change could change is added with `Copiable::with_text_in` and the words of the ability that makes the copy, kept in `rare` as
+copiable values, and its abilities read their words through `exception_words` (Dollhouse of Horrors).
 
 Which face of a double-faced object is up is no copiable value: it is `Obj::transformed`, on the stack as on the battlefield
 (CR 712.6b-e), so a spell cast as its back face has it set (`ops::put_as_face`) and enters as it is (CR 712.10). `Obj::copy` on a

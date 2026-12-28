@@ -1288,6 +1288,79 @@ impl ExtraAbility {
     }
 }
 
+/// The exceptions almost no copy's values have, which every object would pay for in full (`Copiable::rare`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+struct RareExceptions {
+    /// Subtypes exceptions added that only one of a double-faced object's faces gained (`Copiable::one_face_subtypes`).
+    one_face_subtypes: SubtypeSet,
+    /// The words the text of each slot of `Copiable::extra_abilities` was given in (`Copiable::with_text_in`).
+    text_words: [Words; Copiable::EXTRA_ABILITIES],
+}
+
+impl RareExceptions {
+    const NONE: RareExceptions = RareExceptions { one_face_subtypes: SubtypeSet::NONE, text_words: [Words::NONE; Copiable::EXTRA_ABILITIES] };
+}
+
+/// The `RareExceptions` that `RareKey` names (entry `n - 1` for key `n`), each once. Entries are only ever added, so a key stays
+/// good for the life of the process, through every undo and copy of a game, as a `Words`'s interned changes do.
+fn rare_exceptions() -> &'static std::sync::RwLock<Vec<RareExceptions>> {
+    static TABLE: std::sync::OnceLock<std::sync::RwLock<Vec<RareExceptions>>> = std::sync::OnceLock::new();
+    TABLE.get_or_init(Default::default)
+}
+
+/// A `RareExceptions` in four bytes: 0 for none of them, which never touches the shared table, else its entry there. Equal ones
+/// always have one key, so `==` is their equality; `Hash` hashes the exceptions themselves, never the entry's place, so a hash is
+/// the same in every process. An entry is a distinct set of the subtypes cards' copy exceptions name, of which there are a few
+/// dozen, or the words of a changed text that quotes an exception's.
+#[derive(Clone, Copy, PartialEq, Eq, Default)]
+pub struct RareKey(u32);
+
+impl RareKey {
+    const NONE: RareKey = RareKey(0);
+
+    fn of(rare: RareExceptions) -> RareKey {
+        if rare == RareExceptions::NONE {
+            return RareKey::NONE;
+        }
+        let place = |all: &[RareExceptions]| all.iter().position(|r| *r == rare).map(|at| RareKey(at as u32 + 1));
+        if let Some(key) = place(&rare_exceptions().read().unwrap_or_else(|e| e.into_inner())) {
+            return key;
+        }
+        let mut all = rare_exceptions().write().unwrap_or_else(|e| e.into_inner());
+        place(&all).unwrap_or_else(|| {
+            all.push(rare);
+            RareKey(all.len() as u32)
+        })
+    }
+
+    #[inline]
+    fn is_none(self) -> bool {
+        self == RareKey::NONE
+    }
+
+    fn get(self) -> RareExceptions {
+        if self.is_none() {
+            return RareExceptions::NONE;
+        }
+        rare_exceptions().read().unwrap_or_else(|e| e.into_inner())[self.0 as usize - 1]
+    }
+}
+
+impl std::hash::Hash for RareKey {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        if self.is_none() {
+            return state.write_u8(0);
+        }
+        self.get().hash(state);
+    }
+}
+
+impl std::fmt::Debug for RareKey {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        self.get().fmt(f)
+    }
+}
+
 /// Copiable values (CR 707.2): a card's printed values, and the exceptions copy effects have added to them
 /// (CR 707.9b-d). A copy of a copy copies these, exceptions included.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -1342,11 +1415,9 @@ pub struct Copiable {
     /// Set by the characteristic-replacing builders, only for texts already present. A later `with_text` starts with none.
     #[doc(hidden)]
     pub cda_exclusions: [u8; 3],
-    /// Subtypes exceptions added that only one of a double-faced object's faces gained (CR 707.8a, 205.3d): The Scarab God's
-    /// token of Edgar, Charmed Groom is a Zombie as Edgar, a creature, and not as the Coffin, an artifact. A face has
-    /// them by its own card types alone, never by one a later exception adds: that Coffin copied by Applied Geometry is a
-    /// Fractal creature and still no Zombie. Set only as the values are taken (`cantrip_api::settled_subtypes`).
-    pub one_face_subtypes: SubtypesKey,
+    /// The exceptions almost no values have, in four bytes: `one_face_subtypes`, and the words of an exception's text that are not
+    /// those it is printed with (`with_text_in`).
+    pub rare: RareKey,
 }
 
 impl Copiable {
@@ -1367,7 +1438,7 @@ impl Copiable {
             front: CardId(0),
             merged: 0,
             cda_exclusions: [0; 3],
-            one_face_subtypes: SubtypesKey::NONE,
+            rare: RareKey::NONE,
         }
     }
 
@@ -1585,7 +1656,7 @@ impl Copiable {
     pub fn has_exceptions(&self) -> bool {
         self.extra_types.0 != 0
             || !self.extra_subtypes.is_empty()
-            || !self.one_face_subtypes.is_empty()
+            || !self.rare.is_none()
             || self.stated & !Copiable::STATED_FACES != 0
             || self.extra_abilities[0].instances > 0
             || self.extra_keywords.0 != 0
@@ -1623,9 +1694,8 @@ impl Copiable {
     pub fn typed(mut self, types: TypeSet, subtypes: SubtypeSet) -> Copiable {
         self.extra_types = types;
         self.extra_subtypes = subtypes;
-        self.one_face_subtypes = SubtypesKey::NONE;
         self.stated |= Copiable::STATED_TYPES;
-        self.exclude_cdas(CdaExclusions::TYPES)
+        self.with_one_face_subtypes(SubtypeSet::NONE).exclude_cdas(CdaExclusions::TYPES)
     }
 
     /// "Except it's a [creature types]", with no card type named and no "in addition to its other types" ("a 4/4 black
@@ -1640,16 +1710,30 @@ impl Copiable {
     /// (CR 702.128a, 702.129a) make a Zombie in addition to its other types, and use `with_subtype`.
     pub fn creature_typed(mut self, creature_types: SubtypeSet) -> Copiable {
         self.extra_subtypes = self.extra_subtypes.minus(SubtypeSet::CREATURE_TYPES).union(creature_types);
-        if !self.one_face_subtypes.is_empty() {
-            self.one_face_subtypes = SubtypesKey::of(self.one_face_subtypes.set().minus(SubtypeSet::CREATURE_TYPES));
-        }
         self.stated |= Copiable::STATED_CREATURE_TYPES;
-        self.exclude_cdas(CdaExclusions::TYPES)
+        self.with_one_face_subtypes(self.one_face_subtypes().minus(SubtypeSet::CREATURE_TYPES)).exclude_cdas(CdaExclusions::TYPES)
     }
 
     /// "Except it's a [subtype] in addition to its other types."
     pub fn with_subtype(mut self, s: Subtype) -> Copiable {
         self.extra_subtypes = self.extra_subtypes.with(s);
+        self
+    }
+
+    /// Subtypes exceptions added that only one of a double-faced object's faces gained (CR 707.8a, 205.3d): The Scarab God's
+    /// token of Edgar, Charmed Groom is a Zombie as Edgar, a creature, and not as the Coffin, an artifact. A face has
+    /// them by its own card types alone, never by one a later exception adds: that Coffin copied by Applied Geometry is a
+    /// Fractal creature and still no Zombie. Set only as the values are taken (`cantrip_api::settled_subtypes`).
+    #[inline]
+    pub fn one_face_subtypes(&self) -> SubtypeSet {
+        if self.rare.is_none() { SubtypeSet::NONE } else { self.rare.get().one_face_subtypes }
+    }
+
+    /// These values with `subtypes` for `one_face_subtypes`.
+    pub fn with_one_face_subtypes(mut self, subtypes: SubtypeSet) -> Copiable {
+        if !self.rare.is_none() || !subtypes.is_empty() {
+            self.rare = RareKey::of(RareExceptions { one_face_subtypes: subtypes, ..self.rare.get() });
+        }
         self
     }
 
@@ -1661,17 +1745,32 @@ impl Copiable {
     /// "Except it has [this ability]." Another instance of an ability the exceptions already add is counted in its slot
     /// (CR 113.2c). The count is 32-bit: repeated self-copying by Thespian's Stage can pass 255 in a timed game.
     /// A new one with every slot taken (`EXTRA_ABILITIES`) is not added: the values are left as they were.
-    pub fn with_ability(mut self, ability: AbilityRef) -> Copiable {
+    pub fn with_ability(self, ability: AbilityRef) -> Copiable {
+        self.with_ability_in(ability, Words::NONE)
+    }
+
+    /// `with_ability`, a text (`with_text_in`) in the words `words`: the same text in other words is another ability.
+    fn with_ability_in(mut self, ability: AbilityRef, words: Words) -> Copiable {
         let slot = self
             .extra_abilities
             .iter()
             .enumerate()
-            .position(|(i, e)| e.instances > 0 && e.ability() == ability && (!e.is_text() || self.cda_bits() >> Self::extra_cda_shift(i) & 7 == 0))
+            .position(|(i, e)| e.instances > 0 && e.ability() == ability && (!e.is_text() || self.cda_bits() >> Self::extra_cda_shift(i) & 7 == 0 && self.slot_words(i) == words))
             .or_else(|| self.extra_abilities.iter().position(|e| e.instances == 0));
         let Some(slot) = slot else { return self };
         let e = &mut self.extra_abilities[slot];
         *e = ExtraAbility { card: ability.card, index: ability.index, instances: e.instances + 1 };
+        if self.slot_words(slot) != words {
+            let mut rare = self.rare.get();
+            rare.text_words[slot] = words;
+            self.rare = RareKey::of(rare);
+        }
         self
+    }
+
+    /// The words the text in the slot `slot` of `extra_abilities` was given in.
+    fn slot_words(&self, slot: usize) -> Words {
+        if self.rare.is_none() { Words::NONE } else { self.rare.get().text_words[slot] }
     }
 
     /// "Except it has \"[a static ability]\"" (CR 707.9b), for an ability that is no activated or triggered ability but a
@@ -1682,6 +1781,21 @@ impl Copiable {
     /// applies as the copy enters (CR 707.5): Flesh Duplicate's vanishing 3.
     pub fn with_text(self, card: CardId) -> Copiable {
         self.with_ability(AbilityRef { card, index: ExtraAbility::TEXT })
+    }
+
+    /// `with_text` for a text that names a color, a subtype or another word a text change can change (CR 612.2): `words` are those of
+    /// the ability whose text quotes it, for a change of that text changes the quoted words too (CR 612.1), and a copy of the copy
+    /// has the text in the same words (CR 707.9a). The copied card's own words (`words`) are none of the quoted text's. What the
+    /// exception's ability reads its words by is `cantrip_api::exception_words`.
+    pub fn with_text_in(self, card: CardId, words: Words) -> Copiable {
+        self.with_ability_in(AbilityRef { card, index: ExtraAbility::TEXT }, words)
+    }
+
+    /// The texts the exceptions add in words that are not the printed ones (`with_text_in`), with those words: none, for nearly
+    /// every values.
+    pub fn worded_texts(&self) -> impl Iterator<Item = (CardId, Words)> + '_ {
+        let words = if self.rare.is_none() { [Words::NONE; Copiable::EXTRA_ABILITIES] } else { self.rare.get().text_words };
+        self.extra_abilities.iter().zip(words).filter(|(e, words)| e.instances > 0 && e.is_text() && !words.is_printed()).map(|(e, words)| (e.card, words))
     }
 
     /// Every instance of the abilities the exceptions add, in order (CR 707.9b, 113.2c); not the texts (`extra_texts`).
@@ -6177,7 +6291,7 @@ mod copiable_tests {
     /// On x86-64 the published i32-stat layout is 176 bytes; the additional keyword bits require a u128 set, whose 16-byte
     /// alignment makes the combined `Option<Copiable>` 192 bytes. A merged permanent's run of other components (`merged`,
     /// CR 702.140e) took the last word. Per-text CDA exclusions use three more bytes (24 bits); 32-bit instance counts cost
-    /// four bytes per slot. The subtypes one face alone has (`one_face_subtypes`) are a four-byte key.
+    /// four bytes per slot. The rarest exceptions (`rare`) are a four-byte key.
     #[test]
     fn copy_exceptions_stay_compact_and_read_back() {
         assert!(std::mem::size_of::<Option<Copiable>>() <= 224, "Option<Copiable> is {} bytes", std::mem::size_of::<Option<Copiable>>());
@@ -6224,18 +6338,34 @@ mod copiable_tests {
     #[test]
     fn the_subtypes_one_face_alone_has_read_back_and_a_later_exception_replaces_them() {
         use std::hash::BuildHasher;
-        let set = |subtypes: &[Subtype]| SubtypesKey::of(SubtypeSet::of(subtypes));
-        let with = |subtypes: &[Subtype]| Copiable { one_face_subtypes: set(subtypes), ..Copiable::of(CardId(1)) };
+        let with = |subtypes: &[Subtype]| Copiable::of(CardId(1)).with_one_face_subtypes(SubtypeSet::of(subtypes));
         let both = with(&[Subtype::Zombie, Subtype::Equipment]);
         assert!(both.has_exceptions() && !with(&[]).has_exceptions());
-        assert_eq!(set(&[]), SubtypesKey::NONE);
-        assert_eq!(both.one_face_subtypes.set(), SubtypeSet::of(&[Subtype::Zombie, Subtype::Equipment]));
+        assert_eq!(with(&[]).rare, RareKey::NONE);
+        assert_eq!(both.one_face_subtypes(), SubtypeSet::of(&[Subtype::Zombie, Subtype::Equipment]));
         assert_eq!(both, with(&[Subtype::Equipment, Subtype::Zombie]));
         assert_ne!(both, with(&[Subtype::Zombie]));
         let hasher = std::hash::BuildHasherDefault::<std::collections::hash_map::DefaultHasher>::default();
-        assert_eq!(hasher.hash_one(both.one_face_subtypes), hasher.hash_one(SubtypeSet::of(&[Subtype::Zombie, Subtype::Equipment])));
-        assert_eq!(both.creature_typed(SubtypeSet::of(&[Subtype::Frog])).one_face_subtypes, set(&[Subtype::Equipment]));
-        assert_eq!(both.typed(TypeSet::of(&[CardType::Creature]), SubtypeSet::NONE).one_face_subtypes, SubtypesKey::NONE);
+        assert_eq!(hasher.hash_one(both.rare), hasher.hash_one(both.rare.get()));
+        assert_eq!(both.creature_typed(SubtypeSet::of(&[Subtype::Frog])).one_face_subtypes(), SubtypeSet::of(&[Subtype::Equipment]));
+        assert_eq!(both.typed(TypeSet::of(&[CardType::Creature]), SubtypeSet::NONE).rare, RareKey::NONE);
+    }
+
+    /// The words of the text an exception was given in are that text's alone (CR 612.1, 707.9a): the same text in other words is
+    /// another ability, in its own slot, one in the same words another instance (CR 113.2c), and what a later exception says of the
+    /// types leaves them.
+    #[test]
+    fn an_exception_text_keeps_the_words_it_was_given_in() {
+        let text = CardId(9);
+        let bears = Words::NONE.changed(Word::Subtype(Subtype::Construct), Word::Subtype(Subtype::Bear));
+        let values = Copiable::of(CardId(1)).with_text(text).with_text_in(text, bears).with_text_in(text, bears);
+        assert_eq!(values.worded_texts().collect::<Vec<_>>(), [(text, bears)]);
+        assert_eq!((values.extra_texts().count(), values.words), (3, Words::NONE));
+        assert_eq!((values.extra_abilities[0].instances, values.extra_abilities[1].instances), (1, 2));
+        let later = values.with_one_face_subtypes(SubtypeSet::of(&[Subtype::Zombie])).typed(TypeSet::of(&[CardType::Creature]), SubtypeSet::NONE);
+        assert_eq!(later.worded_texts().collect::<Vec<_>>(), [(text, bears)]);
+        assert_eq!(Copiable::of(CardId(1)).with_text_in(text, Words::NONE), Copiable::of(CardId(1)).with_text(text));
+        assert_eq!(Copiable::of(CardId(1)).with_text(text).rare, RareKey::NONE);
     }
 
     /// A seventh distinct ability added by exceptions to a copy that holds six: not taken, the six and their counts left as

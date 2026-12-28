@@ -4,9 +4,10 @@ use cantrip_mechanics::{copy, lands, statics};
 use cantrip_oracle as oracle;
 
 /// "This token gets +1/+1 for each Construct you control" (CR 613.4c): the token itself among them while it is one, the type read
-/// through its own words (CR 612.2).
+/// through the words of the text that gave the token this ability, then the token's own (CR 612.1-2, `exception_words`): from a Dollhouse
+/// whose "Construct" was changed to "Bear" the token counts Bears.
 fn plus_one_for_each_construct_you_control(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
-    let construct = q.words(source).subtype(Subtype::Construct);
+    let construct = exception_words(q, source, &EXCEPTION).subtype(Subtype::Construct);
     let constructs = lands::count_you_control(q, source, &|c| c.has_subtype(construct));
     chars.power = chars.power.map(|v| v + constructs);
     chars.toughness = chars.toughness.map(|v| v + constructs);
@@ -30,9 +31,10 @@ pub static EXCEPTION: CardDef = CardDef {
 /// exception's ability]. It gains haste until end of turn." (CR 707.9a-b, 611.2a): the haste is no part of the copiable values.
 fn build_a_doll(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = g.history().ability_cost_objects(item.serial, CostPart(1)).next() else { return Ok(()) };
-    let construct = g.words(item.object).subtype(Subtype::Construct);
+    let words = g.words(item.object);
+    let construct = words.subtype(Subtype::Construct);
     let values =
-        g.copiable_values(card).sized(0, 0).with_subtype(construct).with_type(CardType::Artifact).with_text(g.card_id(&EXCEPTION));
+        g.copiable_values(card).sized(0, 0).with_subtype(construct).with_type(CardType::Artifact).with_text_in(g.card_id(&EXCEPTION), words);
     copy::create_token_copy_with_haste(g, item, values, Duration::EndOfTurn)?;
     Ok(())
 }
