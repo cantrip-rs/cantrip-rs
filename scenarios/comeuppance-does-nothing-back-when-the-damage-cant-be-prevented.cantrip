@@ -1,0 +1,49 @@
+# With Flaring Pain the Memnite's damage can't be prevented: Bot1 loses 1 and, no damage having been prevented this way, Memnite is
+# dealt none (CR 615.12).
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Comeuppance
+Flaring Pain
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Comeuppance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Flaring Pain.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Prevented = (absent)
+Bot2.Battlefield.Memnite.Tapped = true
