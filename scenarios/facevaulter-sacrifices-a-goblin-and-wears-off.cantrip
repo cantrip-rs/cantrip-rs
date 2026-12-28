@@ -1,0 +1,52 @@
+# Facevaulter: "{B}, Sacrifice a Goblin: This creature gets +2/+2 until end of turn." Turn 1: Mountain pays for Goblin Sledder and Black Lotus (black)
+# pays for the Facevaulter. On turn 3 a Swamp pays the {B} and the Sledder is sacrificed, so the Facevaulter is 3/3 (CR 118.3, 701.21a, 611.2a).
+# On turn 5 it is a 1/1.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Goblin Sledder
+Facevaulter
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Sledder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Facevaulter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Facevaulter.Activate(Sacrifice: Goblin Sledder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Facevaulter.Power = 3
+? Bot1.Battlefield.Facevaulter.Toughness = 3
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Facevaulter.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Facevaulter.Power = 1
+Bot1.Battlefield.Facevaulter.Toughness = 1
+Bot1.Graveyard = Goblin Sledder; Black Lotus
