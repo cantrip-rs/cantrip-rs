@@ -1,0 +1,5 @@
+{
+  "name": "Tyrite Sanctum",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: Target legendary creature becomes a God in addition to its other types. Put a +1/+1 counter on it.\n{4}, {T}, Sacrifice this land: Put an indestructible counter on target God."
+}

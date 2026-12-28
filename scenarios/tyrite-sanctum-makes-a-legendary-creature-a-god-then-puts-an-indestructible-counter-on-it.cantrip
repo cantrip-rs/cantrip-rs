@@ -1,0 +1,60 @@
+# With no God the sacrifice ability has no target. {2}, {T} makes Isamaru a God besides a Dog, for good, with a +1/+1 counter;
+# as a God already, it is targeted again and gets another (the 2021-02-05 rulings). {4}, {T}, sacrifice puts an indestructible counter
+# on it, which makes it indestructible.
+
+[Bot1 Deck]
+Tyrite Sanctum
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tyrite Sanctum.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Tyrite Sanctum.Activate(Ability: indestructible)
+Bot1.Battlefield.Tyrite Sanctum.Activate(Isamaru, Hound of Konda; Ability: God in)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog; God
+? Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog; God
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tyrite Sanctum.Activate(Isamaru, Hound of Konda; Ability: God in)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog; God
+Bot1.Battlefield.Tyrite Sanctum.Activate(Isamaru, Hound of Konda; Ability: indestructible)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.Indestructible = 1
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
+Bot1.Graveyard = Tyrite Sanctum
