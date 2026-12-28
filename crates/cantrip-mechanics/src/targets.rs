@@ -1,5 +1,6 @@
 //! Target slots many cards print (CR 115).
 
+use crate::attach;
 use cantrip_api::*;
 
 pub(crate) fn on_battlefield(q: &dyn Query, id: ObjectId) -> bool {
@@ -1116,9 +1117,16 @@ pub fn permanent(q: &dyn Query, id: ObjectId) -> bool {
 }
 
 /// "Enchanted" (CR 303.4b, 303.4e): an Aura is attached to the object, whoever controls the Aura.
-/// Ramses Overdark's "target enchanted creature" reads it.
+/// Ramses Overdark's "target enchanted creature" reads it. Asked of a permanent by a look-back ability (CR 603.10a), `q` is the
+/// game as it was just before the event, so an Aura that left together with it counts (`attach::attachments_of`). A card in a
+/// graveyard can be enchanted too (Animate Dead's, CR 303.4b), by the Auras on the battlefield now.
 pub fn is_enchanted(q: &dyn Query, id: ObjectId) -> bool {
-    q.state().battlefield().iter().any(|&a| q.state().obj(a).attached_to == Some(id) && q.chars(a).has_subtype(Subtype::Aura))
+    let aura = |a: ObjectId| q.chars(a).has_subtype(Subtype::Aura);
+    if q.is_on_battlefield(id) {
+        attach::attachments_of(q, id).any(aura)
+    } else {
+        q.state().battlefield().iter().any(|&a| q.state().obj(a).attached_to == Some(id) && aura(a))
+    }
 }
 
 /// "That player" of an ability linked to another one of the same object that targets a player ("when this creature enters, target

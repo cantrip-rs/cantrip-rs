@@ -4400,6 +4400,43 @@ pub fn creature_you_control_with_a_plus_one_counter_dies(q: &dyn Query, me: &Ask
     creature_you_control_with_counter_dies::<{ CounterKind::PlusOne as usize }>(q, me, event)
 }
 
+/// "Whenever a creature with a [kind] counter on it dies" (CR 700.4, 603.10a, 122.1), `KIND` a `CounterKind` as `usize`: any
+/// creature, whoever controlled it, that had a counter of the kind on it as it last was on the battlefield, this permanent
+/// among them. Each is its own event, so creatures dying together trigger once each. The Scorpion God and Dread Tiller print it
+/// with -1/-1 counters.
+pub fn creature_with_counter_dies<const KIND: usize>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, .. } if q.obj(*old).counters(CounterKind::ALL[KIND]) > 0 => creature_dies(q, me.source, event).and(Fired::PLAIN),
+        _ => None,
+    }
+}
+
+/// "Whenever a creature an opponent controls with a [kind] counter on it dies" ("a creature you don't control with ...", CR
+/// 700.4, 603.10a, 122.1), `KIND` a `CounterKind` as `usize`: a creature an opponent controlled as it died, with a counter of the
+/// kind as it last was on the battlefield. The ability is about that creature, from which "that card" finds what it became
+/// (CR 400.7e). Necroskitter and The Reaper, King No More (-1/-1) and Toxrill, the Corrosive (slime) print it.
+pub fn creature_an_opponent_controls_with_counter_dies<const KIND: usize>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, .. } if q.obj(*old).counters(CounterKind::ALL[KIND]) > 0 => {
+            creature_an_opponent_controls_dies(q, me, event)?;
+            Fired::about(Target::Object(*old))
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever this creature or another nontoken [subtype] you control dies" (CR 700.4, 603.10a, 700.7, 111.7), `SUBTYPE` a
+/// `Subtype` as `u16` (`lands::sub`), read through the words of the source's text (CR 612): "nontoken" and the subtype qualify
+/// only "another ...", so this permanent triggers it whatever it is, a token copy included; another permanent of the subtype
+/// only if it was not a token, under the controller it last had. Polukranos, Engine of Ruin (Hydras) and Headless Rider
+/// (Zombies) print it.
+pub fn this_or_another_nontoken_of_subtype_you_control_dies<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = dying(q, me.source, Which::ThisOrAnother, event, |q, old| {
+        !q.obj(old).token && q.chars(old).has_subtype(crate::lands::word(q, me.source, SUBTYPE))
+    })?;
+    if q.controller(old) == me.controller { Fired::PLAIN } else { None }
+}
+
 /// "Whenever a [subtype] you control dies" (CR 700.4, 603.10a), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`), looked back on: a
 /// permanent that had that subtype as it last was on the battlefield (a creature or not, CR 109.2, 205.3), under the controller it
 /// last had, the type read through the words of the source's text (CR 612). This permanent too, if it is one. Bishop of Wings

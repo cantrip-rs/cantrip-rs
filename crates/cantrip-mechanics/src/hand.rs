@@ -355,11 +355,31 @@ pub fn may_put_from_hand_or_graveyard_onto_battlefield(
     source: ObjectId,
     selection: crate::select::Selection,
 ) -> Result<Option<ObjectId>, Suspend> {
+    put_from_hand_or_graveyard(g, player, source, false, selection)
+}
+
+/// `may_put_from_hand_or_graveyard_onto_battlefield` for "... onto the battlefield tapped" (CR 614.1c). Dread Tiller prints it.
+pub fn may_put_from_hand_or_graveyard_onto_battlefield_tapped(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    selection: crate::select::Selection,
+) -> Result<Option<ObjectId>, Suspend> {
+    put_from_hand_or_graveyard(g, player, source, true, selection)
+}
+
+fn put_from_hand_or_graveyard(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    tapped: bool,
+    selection: crate::select::Selection,
+) -> Result<Option<ObjectId>, Suspend> {
     let mut shown = g.state().zone(Zone::hand(player)).to_vec();
     shown.extend(g.state().graveyard_cards(player));
     let chosen = choose::select(g, player, source, Purpose::PutOntoBattlefield, shown, selection)?;
     match chosen.first() {
-        Some(&card) => Ok(Some(g.put_onto_battlefield(card, player, false)?)),
+        Some(&card) => Ok(Some(g.put_onto_battlefield(card, player, tapped)?)),
         None => Ok(None),
     }
 }

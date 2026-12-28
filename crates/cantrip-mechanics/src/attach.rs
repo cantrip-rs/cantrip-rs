@@ -282,12 +282,16 @@ pub fn destroy_all_auras_attached_to(g: &mut dyn Game, item: &StackItem, hosts: 
 /// a look-back ability (CR 603.10a), `q` is the game as it was just before the event, so what left together with the permanent
 /// counts and what had left it earlier does not. Koll, the Forgemaster and Reyav, Master Smith print it.
 pub fn is_enchanted_or_equipped(q: &dyn Query, permanent: ObjectId) -> bool {
-    q.state().seats().flat_map(|p| q.permanents_of(p)).any(|id| {
-        q.attached_to(id) == Some(permanent) && {
-            let chars = q.chars(id);
-            chars.has_subtype(Subtype::Aura) || chars.has_subtype(Subtype::Equipment)
-        }
+    attachments_of(q, permanent).any(|id| {
+        let chars = q.chars(id);
+        chars.has_subtype(Subtype::Aura) || chars.has_subtype(Subtype::Equipment)
     })
+}
+
+/// The permanents attached to `permanent`, whoever controls them, of the battlefield as `q` has it: a look-back ability's `q`
+/// (CR 603.10a) has those just before the event, which `GameState::battlefield` does not.
+pub(crate) fn attachments_of<'a>(q: &'a dyn Query, permanent: ObjectId) -> impl Iterator<Item = ObjectId> + 'a {
+    q.state().seats().flat_map(move |p| q.permanents_of(p)).filter(move |&id| q.attached_to(id) == Some(permanent))
 }
 
 /// "All Auras attached to [it]" (CR 303.4, 205.3h), through the layers, whoever controls them: those permanents on the battlefield
@@ -296,7 +300,7 @@ pub fn is_enchanted_or_equipped(q: &dyn Query, permanent: ObjectId) -> bool {
 /// creature, Gauntlets of Chaos destroys them.
 pub fn auras_attached_to(q: &dyn Query, source: ObjectId, permanent: ObjectId) -> Vec<ObjectId> {
     let aura = q.words(source).subtype(Subtype::Aura);
-    q.state().battlefield().iter().copied().filter(|&id| q.attached_to(id) == Some(permanent) && q.chars(id).has_subtype(aura)).collect()
+    attachments_of(q, permanent).filter(|&id| q.chars(id).has_subtype(aura)).collect()
 }
 
 /// The Equipment attached to `permanent` as an ability about it asks when it resolves (CR 608.2h, 113.7a): those attached now
