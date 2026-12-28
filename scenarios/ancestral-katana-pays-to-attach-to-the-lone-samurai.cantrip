@@ -1,0 +1,42 @@
+# Ancestral Katana ({1}{W}, equip {3}): Devoted Retainer attacks alone, Bot1 pays {1}, and the reflexive trigger attaches the
+# Katana: +2/+1. Its bushido 1 and the Katana leave the unblocked Retainer 3/2, dealing 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Devoted Retainer
+Ancestral Katana
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Retainer.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ancestral Katana.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Devoted Retainer > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Ancestral Katana.AttachedTo = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ancestral Katana.AttachedTo = Devoted Retainer
+? Bot1.Battlefield.Devoted Retainer.Power = 3
+? Bot1.Battlefield.Devoted Retainer.Toughness = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
