@@ -281,6 +281,15 @@ fn nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// 608.2b). Dark Banishing, Dark Withering and Snuff Out print it.
 pub const NONBLACK_CREATURE: TargetSpec = target(nonblack_creature_filter);
 
+fn land_or_nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    land_filter(q, asker, t) || nonblack_creature_filter(q, asker, t)
+}
+
+/// "Target land or nonblack creature" (CR 115.1, 105.2): a permanent that is a land, a black one included, or a creature that is not
+/// black, the color a word of the asking object's text (CR 612.2). Checked again as the spell resolves (CR 608.2b). Befoul and
+/// Stream of Acid print it.
+pub const LAND_OR_NONBLACK_CREATURE: TargetSpec = target(land_or_nonblack_creature_filter);
+
 fn nonartifact_nonblack_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     nonblack_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).is(CardType::Artifact))
 }
@@ -1049,8 +1058,8 @@ fn creature_with_mana_value_x_filter(q: &dyn Query, asker: &Asker, t: Target) ->
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if mana_value_is_x(q, id))
 }
 
-/// "Target creature with mana value X" (CR 115.1, 107.3a, 202.3), chosen after X is announced (`late_targets`). Entrancing Melody and
-/// Lullmage's Domination print it.
+/// "Target creature with mana value X" (CR 115.1, 107.3a, 202.3), chosen after X is announced (`late_targets`). Disembowel, Entrancing
+/// Melody, Linessa, Zephyr Mage, Lullmage's Domination and Stolen by the Fae print it.
 pub const CREATURE_WITH_MANA_VALUE_X: TargetSpec = target(creature_with_mana_value_x_filter);
 
 fn creature_with_mana_value_x_or_less_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
@@ -1094,7 +1103,8 @@ fn creature_with_power_x_or_less_filter(q: &dyn Query, asker: &Asker, t: Target)
 
 /// "Target creature with power X or less" (CR 107.3a, 115.1): judged against the X announced as `mana_value_is_x` tells, so the slot
 /// is chosen after X (`late_targets`, `targets_after_x`), and again as it resolves (CR 608.2b), when a creature whose power has
-/// grown past X is an illegal target. Entrancing Lyre, Gang Up and Minamo Sightbender print it.
+/// grown past X is an illegal target. Entrancing Lyre, Gang Up, Killing Glare and Minamo Sightbender
+/// print it.
 pub const CREATURE_WITH_POWER_X_OR_LESS: TargetSpec = target(creature_with_power_x_or_less_filter);
 
 /// The stack item of a spell an ability asks about: on the stack, or as it last was there once it has left it (CR 608.2h).
@@ -1587,8 +1597,8 @@ fn artifact_or_land_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id) && (q.chars(id).is(CardType::Artifact) || q.chars(id).is(CardType::Land)))
 }
 
-/// "Target artifact, enchantment, or land" (CR 115.1): a permanent that is any of the three. World Breaker and Dire-Strain Rampage
-/// print it.
+/// "Target artifact, enchantment, or land" (CR 115.1): a permanent that is any of the three. World Breaker, Dire-Strain Rampage,
+/// Creeping Mold and Reclaiming Vines print it.
 pub const ARTIFACT_ENCHANTMENT_OR_LAND: TargetSpec = target(artifact_enchantment_or_land_filter);
 fn artifact_enchantment_or_land_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     artifact_or_land_filter(q, asker, t) || artifact_or_enchantment_filter(q, asker, t)

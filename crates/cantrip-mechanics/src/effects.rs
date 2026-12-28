@@ -4594,6 +4594,28 @@ pub fn destroy_first_target_and_gain_life<const N: i32>(g: &mut dyn Game, item: 
     gain_life(g, item, N)
 }
 
+/// "Destroy target [thing]. Its controller loses N life." (CR 701.8, 119.3, 608.2b, 608.2h): the controller is the one it had as the
+/// spell or ability resolved, read before it is destroyed, and loses the life whether or not it was destroyed (indestructible); with its only
+/// target illegal nothing happens. Despoil and Spreading Rot print it, and a loyalty ability of Liliana, Death Mage.
+pub fn destroy_first_target_and_its_controller_loses<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(controller) = crate::targets::object(g, item, 0).map(|id| g.controller(id)) else { return Ok(()) };
+    destroy_first_target(g, item)?;
+    g.end_sentence();
+    g.lose_life(controller, N);
+    Ok(())
+}
+
+/// "Destroy target creature. Its owner gains N life." (CR 701.8, 108.3, 119.3, 608.2b): the owner, who may not be its controller, gains
+/// the life whether or not the creature was destroyed (indestructible, regenerated); with its only target illegal the spell does
+/// nothing. Path of Peace and Misfortune's Gain print it.
+pub fn destroy_first_target_and_its_owner_gains<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(owner) = crate::targets::object(g, item, 0).map(|id| g.obj(id).owner) else { return Ok(()) };
+    destroy_first_target(g, item)?;
+    g.end_sentence();
+    g.gain_life(owner, N);
+    Ok(())
+}
+
 /// "Destroy target [thing]. Create a Treasure token." (CR 701.8, 111.10a): the Treasure is made whether or not the target was
 /// destroyed (indestructible, regenerated); with its only target illegal the spell does neither (CR 608.2b). Crack Open, Deadly Derision
 /// and Grim Bounty print it.
