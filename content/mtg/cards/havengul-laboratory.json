@@ -1,0 +1,10 @@
+{
+  "name": "Havengul Laboratory",
+  "type": "Legendary Land",
+  "oracleText": "{T}: Add {C}.\n{4}, {T}: Investigate. (Create a colorless Clue artifact token with \"{2}, Sacrifice this artifact: Draw a card.\")\nAt the beginning of your end step, if you sacrificed three or more Clues this turn, transform Havengul Laboratory.",
+  "backFace": {
+    "name": "Havengul Mystery",
+    "type": "Legendary Land",
+    "oracleText": "When this land transforms into Havengul Mystery, return target creature card from your graveyard to the battlefield.\nWhen the creature put onto the battlefield with Havengul Mystery leaves the battlefield, transform Havengul Mystery.\n{T}, Pay 1 life: Add {B}."
+  }
+}

@@ -1,0 +1,59 @@
+# Havengul Laboratory: "if you sacrificed THREE or more Clues THIS TURN" (CR 603.4). On turn 3 Bot1 sacrifices two Clues to Lonis: the end step has
+# no trigger. On turn 5 it sacrifices the third: one Clue this turn, so again none, and the Laboratory stays as it is.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Havengul Laboratory
+Lonis, Cryptozoologist
+Memnite
+Ornithopter
+Shield Sphere
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Havengul Laboratory.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lonis, Cryptozoologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lonis, Cryptozoologist.Activate(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lonis, Cryptozoologist.Activate(Bot2; X: 1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Havengul Laboratory; Lonis, Cryptozoologist; Memnite; Ornithopter; Shield Sphere
