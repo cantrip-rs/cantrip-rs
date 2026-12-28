@@ -1,0 +1,5 @@
+{
+  "name": "Drownyard Temple",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{3}: Return this card from your graveyard to the battlefield tapped."
+}

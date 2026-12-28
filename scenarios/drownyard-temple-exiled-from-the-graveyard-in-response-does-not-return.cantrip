@@ -1,0 +1,34 @@
+# Bot2's Tormod's Crypt exiles the Temple with its ability on the stack: the card in exile is a new object (CR 400.7) and stays.
+
+[Bot1 Deck]
+Drownyard Temple
+Zuran Orb
+Black Lotus
+Mountain x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Drownyard Temple.Play
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Zuran Orb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Graveyard.Drownyard Temple.Activate
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Target: Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Drownyard Temple = (absent)
+Exile = Black Lotus; Drownyard Temple

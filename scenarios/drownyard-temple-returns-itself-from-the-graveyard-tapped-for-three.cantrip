@@ -1,0 +1,37 @@
+# {3} returns it from the graveyard to the battlefield tapped, and only from there. Zuran Orb sacrifices it.
+
+[Bot1 Deck]
+Drownyard Temple
+Zuran Orb
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Drownyard Temple.Play
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+! Bot1.Battlefield.Drownyard Temple.Activate(Ability: Return)
+Bot1.Battlefield.Zuran Orb.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Drownyard Temple
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Graveyard.Drownyard Temple.Activate(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Graveyard.Drownyard Temple.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Drownyard Temple.Tapped = true
