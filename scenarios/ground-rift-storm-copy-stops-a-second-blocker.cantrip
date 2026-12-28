@@ -1,0 +1,60 @@
+# Ground Rift storm (CR 702.40a): on turn 5 Bot1 casts Mox Ruby first, so Ground Rift has one copy. The original targets Bot2's
+# Memnite#1; the copy's new target is Bot2's Memnite#2. Neither can block, so Bot1's Memnite is unblocked (20 -> 19). Without the
+# copy, Memnite#2 would block and no damage would reach Bot2.
+
+[Bot1 Deck]
+Memnite
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Ground Rift
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mountain
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ground Rift.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite#2)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite#2 > Memnite)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Battlefield.Count = 5

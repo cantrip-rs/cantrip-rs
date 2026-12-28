@@ -1,0 +1,40 @@
+# Ground Rift {R} can't target Ornithopter, a creature with flying. Bot2's Memnite can't block on turn 3 (20 to 19), but
+# on turn 5 it blocks Bot1's Memnite again, and both die.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Ground Rift
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Ground Rift.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Ground Rift.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Memnite > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite = (absent)

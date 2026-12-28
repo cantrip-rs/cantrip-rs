@@ -1,0 +1,53 @@
+# Ground Rift (CR 509.1a): on turn 5 Bot1 casts it for {R} on Bot2's Memnite, which has no flying. Bot2's Memnite cannot block,
+# so Bot1's Memnite is unblocked and deals 1 damage (20 -> 19). No spell was cast earlier this turn, so storm makes no copy.
+
+[Bot1 Deck]
+Memnite
+Mountain
+Mountain
+Mountain
+Ground Rift
+Mountain
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Mountain
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ground Rift.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Battlefield.Count = 4
