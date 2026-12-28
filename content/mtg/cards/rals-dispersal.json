@@ -1,0 +1,6 @@
+{
+  "name": "Ral's Dispersal",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature to its owner's hand. You may search your library and/or graveyard for a card named Ral, Caller of Storms, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
