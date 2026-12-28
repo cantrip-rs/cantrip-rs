@@ -1,0 +1,45 @@
+# Dust Bowl's "{3}, {T}, Sacrifice a land: Destroy target nonbasic land." is refused with {2} in reach (CR 118.3), and refused
+# with a Mox or an opponent's land as the sacrifice (CR 701.21a). It may sacrifice itself, being a land its controller controls:
+# the ability is on the stack without its source (CR 113.7a) and still destroys Bot2's Deserted Temple.
+
+[Bot1 Deck]
+Dust Bowl
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest x15
+
+[Bot2 Deck]
+Deserted Temple
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Deserted Temple.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dust Bowl.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Dust Bowl.Activate(Ability: Destroy target nonbasic land.; Bot2.Battlefield.Deserted Temple; Cost: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Dust Bowl.Activate(Ability: Destroy target nonbasic land.; Bot2.Battlefield.Deserted Temple)
+! Bot1.Choose(Mox Pearl)
+! Bot1.Choose(Bot2.Battlefield.Deserted Temple)
+Bot1.Choose(Dust Bowl)
+? Bot1.Graveyard = Dust Bowl
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Deserted Temple
+Bot1.Graveyard = Dust Bowl
+Bot1.Battlefield = Forest; Mox Pearl; Mox Sapphire
