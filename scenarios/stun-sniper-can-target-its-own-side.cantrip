@@ -1,0 +1,36 @@
+# Stun Sniper: "target creature" is any creature, so Bot1 may shoot its own Hill Giant, which is dealt 1 and tapped.
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x7
+Stun Sniper
+Hill Giant
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Stun Sniper.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Stun Sniper.Activate(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Hill Giant.Damage = 1
+Bot1.Battlefield.Hill Giant.Tapped = true
+Turn = 3
