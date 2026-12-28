@@ -1,0 +1,51 @@
+# Thorin, Company's Leader is a Dwarf. Bot1 casts it on turn 3 with three Moxes, Plains and the Mountain drawn that turn
+# (five mana, {4}{R}). On turn 5 Thorin attacks Bot2 and deals combat damage to a player, so two untapped Treasures appear (CR 603.2c).
+# Bot2 takes 4 (16).
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Thorin, Company's Leader
+Memnite
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thorin, Company's Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Thorin, Company's Leader > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Treasure Token#1.Token = true
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Token = true
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)

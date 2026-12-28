@@ -1,0 +1,35 @@
+# "Whenever a Dwarf you control deals combat damage to a player or battle" is a trigger for each Dwarf: Thorin and Dwarven
+# Trader hit Bot2 together, so it triggers twice and makes four Treasures.
+
+[Bot1 Deck]
+Gleemox x5
+Thorin, Company's Leader
+Dwarven Trader
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Thorin, Company's Leader.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dwarven Trader.Cast
+[T5 Bot1.Attackers]
+Bot1.Attack(Thorin, Company's Leader > Bot2; Dwarven Trader > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Treasure Token#4.Token = true
+Bot1.Battlefield.Treasure Token#5 = (absent)

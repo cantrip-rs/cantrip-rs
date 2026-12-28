@@ -1,0 +1,46 @@
+# "Whenever a Dwarf you control deals combat damage to a player or battle": on turn 3 Thorin is blocked and damages a creature only. On
+# turn 4 Bot2's Dwarven Trader hits Bot1. No Treasure for either player.
+
+[Bot1 Deck]
+Gleemox x5
+Thorin, Company's Leader
+Island x25
+
+[Bot2 Deck]
+Gleemox x2
+Dwarven Trader x2
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Thorin, Company's Leader.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Dwarven Trader.Cast
+Bot2.Hand.Dwarven Trader.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Thorin, Company's Leader > Bot2)
+Bot2.Block(Dwarven Trader#1 > Thorin, Company's Leader)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Dwarven Trader
+[T4 Bot2.Attackers]
+Bot2.Attack(Dwarven Trader > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 20
+Bot1.Battlefield.Treasure Token = (absent)
+Bot2.Battlefield.Treasure Token = (absent)

@@ -1,0 +1,46 @@
+# A Dwarf that deals 0 combat damage deals no damage at all, so Thorin's ability does not trigger (CR 120.8, 510.2).
+# Dwarven Armorer is a 0/2 Dwarf cast on turn 1 with Mox Ruby ({R}). Thorin is cast on turn 3 with five mana ({4}{R}), then the
+# Armorer attacks alone and deals 0 combat damage to Bot2: no Treasure appears and Bot2 stays at 20.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Thorin, Company's Leader
+Dwarven Armorer
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dwarven Armorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thorin, Company's Leader.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Dwarven Armorer > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Treasure Token = (absent)

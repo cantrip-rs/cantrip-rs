@@ -1,0 +1,47 @@
+# Thorin is on the battlefield with Memnite, an artifact Construct and not a Dwarf. Memnite is cast on turn 1 for no mana and attacks
+# alone on turn 5; Thorin stays home. Bot2 takes 1 (19) and no Treasure appears, because no Dwarf dealt combat damage.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Thorin, Company's Leader
+Memnite
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thorin, Company's Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Treasure Token = (absent)
