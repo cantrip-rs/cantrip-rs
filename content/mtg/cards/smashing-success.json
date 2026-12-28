@@ -1,0 +1,6 @@
+{
+  "name": "Smashing Success",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or land. If an artifact is destroyed this way, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

@@ -1,0 +1,34 @@
+# "If an artifact is destroyed this way, create a Treasure token": Bot2's Island is a land, not an artifact, so it is destroyed and
+# Bot1 gets no Treasure. Turn 1 Black Lotus; turn 3 the Lotus and one Mountain pay {3}{R} aimed at Bot2's Island.
+
+[Bot1 Deck]
+Black Lotus
+Smashing Success
+Mountain x5
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smashing Success.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Island
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Graveyard = Smashing Success; Black Lotus
