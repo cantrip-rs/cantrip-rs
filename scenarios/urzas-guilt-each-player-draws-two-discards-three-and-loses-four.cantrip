@@ -1,0 +1,50 @@
+# "Each player draws two cards, then discards three cards, then loses 4 life" (CR 121.2c, 101.4, 119.3): both draw, then Bot1 (the active player)
+# chooses Swamp, Forest and Plains from its four cards and keeps Island; Bot2 chooses Forest, Mountain and Mountain from its nine and keeps six.
+# Each loses 4 life, from 20 to 16. Urza's Guilt ({2}{U}{B}) is paid by four Moxen, Mox Sapphire giving the blue and Mox Jet the black.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Urza's Guilt
+Island
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island
+Island
+Mountain
+Mountain
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Urza's Guilt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Swamp; Forest; Plains)
+Bot2.Choose(Forest; Mountain; Mountain)
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Life = 16
+Bot2.Hand = Island; Plains; Swamp; Island; Island; Mountain
+Bot2.Life = 16
+Bot2.Graveyard.Count = 3
