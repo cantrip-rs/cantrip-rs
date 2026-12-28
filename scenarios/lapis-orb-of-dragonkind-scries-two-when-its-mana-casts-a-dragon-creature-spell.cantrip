@@ -1,0 +1,47 @@
+# Lapis Orb of Dragonkind: "{T}: Add {U}. When you spend this mana to cast a Dragon creature spell, scry 2." The Orb's {U} and Mox
+# Ruby's {R} cast Dragon Hatchling ({1}{R}): the trigger goes on the stack above the spell and resolves first. Bot1 keeps Mountain and
+# puts Swamp on the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lapis Orb of Dragonkind
+Dragon Hatchling
+Plains
+Plains
+Plains
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lapis Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lapis Orb of Dragonkind.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Swamp)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Dragon Hatchling.Power = 0
+Bot1.Library.Top = Mountain

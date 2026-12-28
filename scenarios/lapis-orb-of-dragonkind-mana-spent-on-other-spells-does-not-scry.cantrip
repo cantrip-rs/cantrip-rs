@@ -1,0 +1,59 @@
+# Lapis Orb of Dragonkind's mana can be spent on anything, but only a Dragon creature spell scries. Crib Swap is a kindred instant with
+# changeling, a Dragon spell that is no creature spell (CR 702.73a); Merfolk Looter is a creature spell that is no Dragon. Neither
+# triggers: the spell is alone on the stack each time and Bot1 is not asked to arrange anything.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Lapis Orb of Dragonkind
+Memnite
+Crib Swap
+Merfolk Looter
+Swamp
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lapis Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lapis Orb of Dragonkind.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Crib Swap.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lapis Orb of Dragonkind.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Merfolk Looter.Cast
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Exile = Memnite
+Bot1.Battlefield.Merfolk Looter.Power = 1
+Bot1.Library.Top = Mountain

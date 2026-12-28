@@ -1,0 +1,64 @@
+# Lapis Orb of Dragonkind's "Dragon" is a word of its text (CR 612.2). Artificial Evolution replaces it with Goblin: the Orb's {U} then
+# scries 2 when it helps cast Goblin Brigand, a Goblin creature spell, and on turn 3 it helps cast Dragon Hatchling, a Dragon, with no
+# trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Lapis Orb of Dragonkind
+Artificial Evolution
+Goblin Brigand
+Dragon Hatchling
+Swamp
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Lapis Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Lapis Orb of Dragonkind)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Lapis Orb of Dragonkind.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Brigand.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain; Swamp | )
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Swamp
+Bot1.Battlefield.Lapis Orb of Dragonkind.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Goblin Brigand.Power = 2
+Bot1.Battlefield.Dragon Hatchling.Power = 0
+Bot1.Library.Top = Swamp
