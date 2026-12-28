@@ -1,0 +1,33 @@
+# Mardu Outrider's additional cost is a discard, and the Outrider itself is on the stack as it is paid (CR 601.2a). Bot1
+# has {1}{B}{B} in its pool and no other card in hand: the cast is refused.
+
+[Bot1 Deck]
+Mardu Outrider
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Hand = Mardu Outrider
+! Bot1.Hand.Mardu Outrider.Cast(Cost: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Mardu Outrider
+Bot1.Graveyard.Count = 0
