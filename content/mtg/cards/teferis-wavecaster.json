@@ -1,0 +1,11 @@
+{
+  "name": "Teferi's Wavecaster",
+  "manaCost": "{3}{U}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flash\nWhen this creature enters, you may search your library and/or graveyard for a card named Teferi, Timeless Voyager, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "keywords": [
+    "Flash"
+  ]
+}

@@ -1,0 +1,49 @@
+# Teferi's Wavecaster: it is cast and enters, and Bot1 declines the "may" when the enters trigger resolves. Nothing is searched, so the
+# library is not shuffled (CR 701.23, 701.24): Teferi, Timeless Voyager stays on top and Bot1 takes no card into its hand.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Teferi's Wavecaster
+Island
+Plains
+Forest
+Swamp
+Teferi, Timeless Voyager
+Island x3
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Teferi's Wavecaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Plains; Swamp
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 7
+Bot1.Library.Top = Teferi, Timeless Voyager
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
