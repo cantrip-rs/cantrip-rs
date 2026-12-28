@@ -1,0 +1,64 @@
+# Trail of Crumbs triggers once for each Food: Savvy Hunter sacrifices two at once. The first look takes nothing and puts both
+# cards on the bottom in the order Bot1 chooses, Lightning Bolt above Memnite; the second takes Ornithopter and puts the Bolt
+# under Memnite, which the Hunter's ability then draws.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Trail of Crumbs
+Savvy Hunter
+Island
+Island
+Island
+Memnite
+Lightning Bolt
+Ornithopter
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trail of Crumbs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Savvy Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savvy Hunter > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Savvy Hunter.Activate
+Bot1.Choose(Food Token#1; Food Token#2)
+Bot1.Triggers(Trail of Crumbs; Trail of Crumbs)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.PayCost
+Bot1.Arrange( | Lightning Bolt; Memnite)
+? Bot1.Library = Ornithopter; Lightning Bolt; Memnite
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.PayCost
+Bot1.Arrange(Ornithopter | Lightning Bolt)
+? Bot1.Library = Memnite; Lightning Bolt
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library = Lightning Bolt
+Bot1.Hand = Island; Island; Island; Memnite; Ornithopter
