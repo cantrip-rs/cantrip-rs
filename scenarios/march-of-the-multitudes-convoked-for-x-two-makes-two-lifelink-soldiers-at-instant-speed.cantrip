@@ -1,0 +1,45 @@
+# March of the Multitudes (CR 702.51, 107.3a): an instant cast on Bot2's turn for X = 2 ({2}{G}{W}{W}). Willow Elf pays the {G},
+# Memnite and Ornithopter the {2}, two Mox Pearls the {W}{W}, so the pool is empty. The two Soldiers are white 1/1s with lifelink.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Pearl
+Willow Elf
+Memnite
+Ornithopter
+March of the Multitudes
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Willow Elf.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.March of the Multitudes.Cast(X: 2; Convoke: Willow Elf, Memnite, Ornithopter)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Soldier Token#1.Power = 1
+Bot1.Battlefield.Soldier Token#1.Toughness = 1
+Bot1.Battlefield.Soldier Token#2.Keywords = Lifelink
+Bot1.Battlefield.Soldier Token#1.Colors = White
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Pearl; Mox Pearl; Ornithopter; Soldier Token; Soldier Token; Willow Elf
