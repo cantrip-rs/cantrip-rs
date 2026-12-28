@@ -1,0 +1,42 @@
+# Three players. Tapping the Orchard for mana puts its trigger on the stack - it has a target, so it is no mana ability (CR
+# 605.1b) - and the chosen opponent, Bot3, gets a 1/1 colorless Spirit. Tapping a Mox for mana triggers nothing.
+
+[Bot1 Deck]
+Forbidden Orchard
+Isamaru, Hound of Konda
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forbidden Orchard.Play
+Bot1.Battlefield.Forbidden Orchard.Activate(Color: White)
+? Bot1.Mana = {W}
+Bot1.Target(Bot3)
+? Stack.Count = 1
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+? Stack.Count = 0
+
+[Expect]
+Bot3.Battlefield.Spirit Token.Power = 1
+Bot3.Battlefield.Spirit Token.Toughness = 1
+Bot3.Battlefield.Spirit Token.Keywords = (absent)
+Bot3.Battlefield.Spirit Token.Colors = (absent)
+Bot2.Battlefield =
+Bot1.Battlefield.Forbidden Orchard.Types = Land
