@@ -1,0 +1,51 @@
+# Scars of the Veteran ({4}{W}) cast by exiling a white card, Eager Cadet; blue Fugitive Wizard and Scars itself are refused. Of the
+# next 7 damage to Hill Giant Lightning Bolt uses 3: at the next end step the Giant gets three +0/+1 counters.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Scars of the Veteran
+Eager Cadet
+Fugitive Wizard
+Hill Giant
+Lightning Bolt
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Scars of the Veteran.Cast(Hill Giant; Ability: Exile)
+! Bot1.Choose(Fugitive Wizard)
+Bot1.Choose(Eager Cadet)
+Bot1.Pass
+Bot2.Pass
+? Exile = Eager Cadet
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Damage = 0
+? Bot1.Battlefield.Hill Giant.Counters.Plus0Plus1 = (absent)
+[T2 Bot2.Main1]
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Hill Giant.Counters.Plus0Plus1 = 3
+Bot1.Battlefield.Hill Giant.Toughness = 6
+Bot1.Battlefield.Hill Giant.Power = 3
