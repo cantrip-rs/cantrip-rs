@@ -1,0 +1,63 @@
+# Human Frailty {B}: destroy target Human creature. Refused: Ornithopter (not Human) and Bot2's Firdoch Core, a
+# kindred artifact with changeling, so a Human but no creature. Destroyed: Acolyte of Xathrid (Human Cleric).
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Acolyte of Xathrid
+Ornithopter
+Human Frailty
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Acolyte of Xathrid
+Ornithopter
+Black Lotus
+Firdoch Core
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Acolyte of Xathrid.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Firdoch Core.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Human Frailty.Cast(Bot1.Battlefield.Ornithopter)
+! Bot1.Hand.Human Frailty.Cast(Bot2.Battlefield.Firdoch Core)
+Bot1.Hand.Human Frailty.Cast(Bot1.Battlefield.Acolyte of Xathrid)
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Mox Jet; Acolyte of Xathrid; Ornithopter; Firdoch Core
+Bot1.Graveyard = Human Frailty; Acolyte of Xathrid
+Bot1.Battlefield = Mox Jet; Mox Emerald; Mox Pearl; Mox Sapphire; Ornithopter

@@ -1,0 +1,41 @@
+# The type word of "Human creature" can be changed (CR 612.1, 612.2): Bot1 casts Human Frailty ({B}) at Bot2's Acolyte of Xathrid, a Human,
+# and Bot2's Artificial Evolution changes "Human" to "Elf" in response. The target is no longer legal, so nothing is destroyed (CR 608.2b).
+
+[Bot1 Deck]
+Mox Jet
+Human Frailty
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Artificial Evolution
+Mox Jet
+Acolyte of Xathrid
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Acolyte of Xathrid.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Human Frailty.Cast(Bot2.Battlefield.Acolyte of Xathrid)
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Artificial Evolution.Cast(Stack.Human Frailty)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Human)
+Bot2.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Turn = 3
+
+[Expect]
+Bot2.Battlefield = Mox Sapphire; Mox Jet; Acolyte of Xathrid
+Bot1.Graveyard = Human Frailty
