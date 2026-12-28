@@ -1,0 +1,46 @@
+# Worry Beads: "At the beginning of each player's upkeep, that player mills a card." Cast on turn 1 for three mana. Bot2's turn-2 upkeep mills
+# one (library 11 after its draw); Bot1's turn-3 upkeep mills one before its draw (library 6). One milled card each for Bot1; Bot2 also discards one at its turn-2 cleanup (eight cards in hand), so its graveyard is two.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Worry Beads
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Worry Beads.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 6
+
+[Expect]
+Bot1.Library.Count = 6
+Bot1.Graveyard.Count = 1
+Bot2.Library.Count = 11
+Bot2.Graveyard.Count = 2
+Result = InProgress

@@ -1,0 +1,6 @@
+{
+  "name": "Worry Beads",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of each player's upkeep, that player mills a card."
+}
