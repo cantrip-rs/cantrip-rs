@@ -1,0 +1,6 @@
+{
+  "name": "Ceremonious Rejection",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target colorless spell."
+}
