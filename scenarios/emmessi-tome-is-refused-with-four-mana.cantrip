@@ -1,0 +1,54 @@
+# Omniscience makes every spell free. The ability costs {5}: four mana is refused, a fifth pays for it. Bot1 draws two cards and
+# then discards one it chooses; tapped, the Tome can't be used again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Emmessi Tome
+Thran Dynamo
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Emmessi Tome.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Thran Dynamo.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Thran Dynamo.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Emmessi Tome.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Emmessi Tome.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Emmessi Tome.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Hand = Island
+Bot1.Graveyard = Island; Show and Tell; Black Lotus
+Bot1.Library.Count = 18
