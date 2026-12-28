@@ -1,0 +1,79 @@
+# Oversold Cemetery doesn't trigger with three creature cards in the graveyard. With four, at its controller's next upkeep (not at Bot2's) it returns a
+# target creature card (Serra Angel) to hand; a later upkeep with four again, its controller declines.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Buried Alive
+Oversold Cemetery
+Entomb
+Entomb
+Island
+Grizzly Bears
+Serra Angel
+Memnite
+Walking Corpse
+Scathe Zombies
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Serra Angel; Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Oversold Cemetery.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse)
+[T4 Bot2.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot1.Graveyard.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Scathe Zombies)
+[T7 Bot1.Upkeep]
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Hand.Serra Angel.Power = 4
+Bot1.Graveyard.Grizzly Bears.Power = 2
