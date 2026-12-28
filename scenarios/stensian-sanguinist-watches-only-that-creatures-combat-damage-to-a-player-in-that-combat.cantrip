@@ -1,0 +1,86 @@
+# "Whenever that creature deals combat damage to a player this combat" (CR 603.7b, 510.2). In turn 3's first combat the trigger targets
+# the Sanguinist, which stays home; the attacking Memnite hits Bot2 and nothing is prepared. Relentless Assault adds a second combat:
+# the Sanguinist now hits Bot2, but the first combat is over, and the Memnite targeted this time is blocked and deals its damage to a
+# creature. On turn 5 the target is Prodigal Sorcerer, whose 1 damage to Bot2 during combat is no combat damage. Nothing prepares it.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Stensian Sanguinist
+Memnite
+Black Lotus
+Prodigal Sorcerer
+Relentless Assault
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stensian Sanguinist.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Target(Stensian Sanguinist)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Stensian Sanguinist.Keywords = Deathtouch
+? Delayed.Count = 1
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Delayed.Count = 0
+? Bot1.Battlefield.Stensian Sanguinist.Prepared = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Relentless Assault.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Stensian Sanguinist > Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Stensian Sanguinist.Prepared = (absent)
+[T5 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Stensian Sanguinist.Keywords = (absent)
+Bot1.Attack(Stensian Sanguinist > Bot2)
+Bot1.Target(Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+? Delayed.Count = 1
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Stensian Sanguinist.Prepared = (absent)
