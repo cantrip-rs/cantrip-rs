@@ -1,0 +1,56 @@
+# You Happen On a Glade, Journey On: "Search your library for up to two basic land cards, reveal them, put them into your hand, then
+# shuffle." Bot1 casts Mox Emerald on T1, then on T3 plays a second Forest, taps Mox Emerald and both Forests for {2}{G} and casts
+# the Glade choosing mode one. The search takes the Plains and the Swamp from the library;
+# three lands are refused, and so is the nonbasic Tropical Island.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+You Happen On a Glade
+Island
+Island
+Island
+Island
+Plains
+Swamp
+Island
+Island
+Island
+Island
+Tropical Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.You Happen On a Glade.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains; Swamp; Island)
+! Bot1.Search(Tropical Island)
+Bot1.Search(Plains; Swamp)
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand = Island; Island; Island; Island; Plains; Swamp
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Forest; Forest; Mox Emerald
+Bot1.Graveyard = You Happen On a Glade
+Bot1.Library.Count = 5
+Bot1.Revealed = Plains; Swamp
+Bot1.Shuffles = 1
