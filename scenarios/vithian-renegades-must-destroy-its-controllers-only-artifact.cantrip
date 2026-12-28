@@ -1,0 +1,29 @@
+# Vithian Renegades's enters ability is mandatory (the ruling of 2009-05-01): Bot1's Mox Emerald is the only artifact on the
+# battlefield, so it is the target, and it is destroyed with nothing to decline.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Vithian Renegades
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vithian Renegades.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Vithian Renegades
+Bot1.Graveyard = Mox Emerald; Black Lotus
