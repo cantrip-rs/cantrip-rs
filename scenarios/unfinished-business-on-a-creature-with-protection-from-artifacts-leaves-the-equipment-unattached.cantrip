@@ -1,0 +1,67 @@
+# Tel-Jilad Chosen has protection from artifacts, so Bonesplitter can't be attached to it and enters unattached (CR 301.5e, the
+# ruling); Rancor, an Aura that can enchant it, comes back attached (2/1 -> 4/1).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Entomb
+Entomb
+Entomb
+Unfinished Business
+Mox Ruby
+Swamp x6
+Tel-Jilad Chosen
+Bonesplitter
+Rancor
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Tel-Jilad Chosen)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Rancor)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Unfinished Business.Cast
+Bot1.Target(Tel-Jilad Chosen)
+Bot1.Target(Bonesplitter; Rancor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bonesplitter.Types = Artifact
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot1.Battlefield.Rancor.AttachedTo = Tel-Jilad Chosen
+Bot1.Battlefield.Tel-Jilad Chosen.Power = 4

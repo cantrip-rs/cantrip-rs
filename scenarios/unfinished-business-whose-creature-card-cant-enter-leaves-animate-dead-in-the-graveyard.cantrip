@@ -1,0 +1,70 @@
+# Grafdigger's Cage keeps Gray Ogre in the graveyard, so there is no "that creature": Bonesplitter enters unattached (CR 301.5e)
+# and Animate Dead stays where it is (CR 303.4i), though it could enchant a creature card in a graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Entomb
+Entomb
+Entomb
+Unfinished Business
+Mox Ruby
+Grafdigger's Cage
+Swamp x5
+Gray Ogre
+Bonesplitter
+Animate Dead
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Animate Dead)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grafdigger's Cage.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Unfinished Business.Cast
+Bot1.Target(Gray Ogre)
+Bot1.Target(Bonesplitter; Animate Dead)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bonesplitter; Grafdigger's Cage; Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot1.Graveyard = Unfinished Business; Black Lotus; Entomb; Animate Dead; Entomb; Entomb; Gray Ogre

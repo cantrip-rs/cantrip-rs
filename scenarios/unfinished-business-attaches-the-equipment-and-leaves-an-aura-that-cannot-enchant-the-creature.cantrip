@@ -1,0 +1,71 @@
+# A sorcery: refused in the upkeep with its mana there (CR 307.1). Gray Ogre returns, then Bonesplitter comes back attached to it
+# (2/2 -> 4/2). Wild Growth enchants lands, so it cannot enter attached to the Ogre and stays in the graveyard (CR 303.4i).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Entomb
+Entomb
+Entomb
+Unfinished Business
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Gray Ogre
+Bonesplitter
+Wild Growth
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Wild Growth)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T7 Bot1.Upkeep]
+! Bot1.Hand.Unfinished Business.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Unfinished Business.Cast
+Bot1.Target(Gray Ogre)
+Bot1.Target(Bonesplitter; Wild Growth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gray Ogre.Power = 4
+Bot1.Battlefield.Bonesplitter.AttachedTo = Gray Ogre
+Bot1.Battlefield.Wild Growth = (absent)
+Bot1.Graveyard.Count = 6

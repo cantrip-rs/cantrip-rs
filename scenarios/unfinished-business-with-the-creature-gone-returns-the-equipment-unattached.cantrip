@@ -1,0 +1,78 @@
+# Bot2 exiles Gray Ogre in response. The other targets are still legal, so the spell resolves (CR 608.2b): Bonesplitter cannot
+# be attached to the creature and enters unattached (CR 301.5e), while Rancor, an Aura, stays in the graveyard (CR 303.4i).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Pearl
+Entomb
+Entomb
+Entomb
+Unfinished Business
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Gray Ogre
+Bonesplitter
+Rancor
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Coffin Purge
+Island x30
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Rancor)
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Unfinished Business.Cast
+Bot1.Target(Gray Ogre)
+Bot1.Target(Bonesplitter; Rancor)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Coffin Purge.Cast(Bot1.Graveyard.Gray Ogre)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Gray Ogre
+Bot1.Battlefield.Bonesplitter.Types = Artifact
+Bot1.Battlefield.Bonesplitter.AttachedTo = (absent)
+Bot1.Battlefield.Rancor = (absent)
+Bot1.Graveyard.Count = 6
