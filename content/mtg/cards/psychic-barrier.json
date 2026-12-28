@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Barrier",
+  "manaCost": "{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell. Its controller loses 1 life."
+}
