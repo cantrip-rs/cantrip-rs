@@ -1,0 +1,99 @@
+# Three players. Bot1 casts Birth of the Imperium on T4 for five mana (Plains, Mox Pearl, Mox Jet, Mox Sapphire, Island).
+# Chapter I (T4) makes one 2/2 Astartes Warrior for each of the two opponents. Bot2 casts an Ornithopter on T2 and another on T5;
+# Bot3 never has a creature. Chapter II (T7): Bot2 sacrifices one Ornithopter and keeps the other. Chapter III (T10): Bot1 has two
+# creatures; Bot2 (one) and Bot3 (none) each control fewer, so four cards are drawn, and the Saga is sacrificed after III.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island
+Swamp
+Birth of the Imperium
+Forest x21
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot3 Deck]
+Island x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Birth of the Imperium.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Astartes Warrior Token#2.Power = 2
+? Bot1.Battlefield.Astartes Warrior Token#2.Toughness = 2
+? Bot1.Hand.Count = 3
+[T5 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T6 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Ornithopter)
+? Bot2.Battlefield.Ornithopter#2 = (absent)
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 9
+? Bot1.Library.Count = 13
+? Bot1.Battlefield.Astartes Warrior Token#2.Colors = White
+? Bot1.Graveyard = Birth of the Imperium
+? Bot2.Battlefield = Ornithopter
+? Bot1.Battlefield = Plains; Mox Pearl; Mox Jet; Mox Sapphire; Island; Astartes Warrior Token; Astartes Warrior Token
+
+[Expect]
+Bot1.Battlefield = Plains; Mox Pearl; Mox Jet; Mox Sapphire; Island; Astartes Warrior Token; Astartes Warrior Token
+Bot1.Graveyard = Birth of the Imperium
+Bot1.Hand.Count = 9
+Bot1.Library.Count = 13
+Bot2.Battlefield = Ornithopter
