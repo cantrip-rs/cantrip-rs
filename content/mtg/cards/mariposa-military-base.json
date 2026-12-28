@@ -1,0 +1,5 @@
+{
+  "name": "Mariposa Military Base",
+  "type": "Land",
+  "oracleText": "You may have this land enter tapped. If you do, you get two rad counters.\n{T}: Add {C}.\n{5}, {T}: Draw a card. This ability costs {1} less to activate for each rad counter you have."
+}

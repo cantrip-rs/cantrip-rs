@@ -1,0 +1,33 @@
+# Declining, it enters untapped, you get no rad counters, and the draw costs {5}: refused with four.
+
+[Bot1 Deck]
+Mariposa Military Base
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mariposa Military Base.Play
+Bot1.Decline
+? Bot1.Battlefield.Mariposa Military Base.Tapped = false
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Mariposa Military Base.Activate(Ability: Draw; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mariposa Military Base.Activate(Ability: Draw)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Rad = (absent)
+Bot1.Hand.Count = 4

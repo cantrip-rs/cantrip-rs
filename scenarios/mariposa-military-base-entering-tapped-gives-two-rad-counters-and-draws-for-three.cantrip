@@ -1,0 +1,35 @@
+# Choosing to have it enter tapped gives two rad counters, so the draw costs {3}: refused with two Moxen, paid with three.
+# The library tops are lands, so the rad trigger mills two and removes none.
+
+[Bot1 Deck]
+Mariposa Military Base
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mariposa Military Base.Play
+Bot1.Accept
+? Bot1.Battlefield.Mariposa Military Base.Tapped = true
+? Bot1.Rad = 2
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Battlefield.Mariposa Military Base.Activate(Ability: Draw; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mariposa Military Base.Activate(Ability: Draw)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Rad = 2
+Bot1.Hand.Count = 5

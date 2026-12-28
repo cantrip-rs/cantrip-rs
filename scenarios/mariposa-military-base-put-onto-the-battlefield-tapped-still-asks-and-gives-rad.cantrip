@@ -1,0 +1,34 @@
+# Splendid Reclamation returns it tapped. It still asks its own choice (CR 614.12a), and accepting gives two rad counters.
+
+[Bot1 Deck]
+Mariposa Military Base
+Zuran Orb
+Black Lotus
+Mox Emerald
+Splendid Reclamation
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mariposa Military Base.Play
+Bot1.Decline
+? Bot1.Rad = (absent)
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Zuran Orb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Splendid Reclamation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Rad = 2
+Bot1.Battlefield.Mariposa Military Base.Tapped = true
