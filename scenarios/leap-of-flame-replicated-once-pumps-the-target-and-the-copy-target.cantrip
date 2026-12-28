@@ -1,0 +1,68 @@
+# Leap of Flame replicated once (CR 702.56a, 707.10c): on turn 7 Bot1 pays {U}{R} plus the replicate {U}{R} with two Islands and two
+# Mountains. The original pumps Memnite#1; the copy, given a new target, pumps Memnite#2. Both attack as 2/1 flyers that Bot2's
+# Memnite cannot block: 4 damage (20 -> 16).
+
+[Bot1 Deck]
+Memnite
+Memnite
+Island
+Mountain
+Island
+Mountain
+Leap of Flame
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Leap of Flame.Cast(Bot1.Battlefield.Memnite#1; Kicked: 1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+? Bot1.Mana =
+Bot1.Target(Bot1.Battlefield.Memnite#2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+! Bot2.Block(Memnite > Memnite#1)
+! Bot2.Block(Memnite > Memnite#2)
+[T7 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Battlefield.Count = 6
+Bot1.Graveyard = Leap of Flame
