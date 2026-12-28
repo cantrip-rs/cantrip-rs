@@ -1,0 +1,11 @@
+{
+  "name": "River Hoopoe",
+  "manaCost": "{G}{U}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\n{3}{G}{U}: You gain 2 life and draw a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
