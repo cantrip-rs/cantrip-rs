@@ -1,0 +1,25 @@
+# "Whenever you sacrifice Kingpin or another creature, create two Treasure tokens." Kingpin is not on the battlefield here: Blood Pet is
+# cast with Mox Jet and sacrificed on turn 1, and no Treasure appears, with no Kingpin trigger to make one.
+
+[Bot1 Deck]
+Mox Jet
+Blood Pet
+Island x20
+Kingpin, Wilson Fisk
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Blood Pet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Graveyard = Blood Pet
