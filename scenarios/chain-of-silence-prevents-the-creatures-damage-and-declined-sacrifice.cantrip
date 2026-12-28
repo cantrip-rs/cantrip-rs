@@ -1,0 +1,47 @@
+# Chain of Silence ({1}{W}, instant): "Prevent all damage target creature would deal this turn. That creature's controller may
+# sacrifice a land of their choice. If the player does, they may copy this spell..." Bot2's Grizzly Bears (cast on turn 2 with Black
+# Lotus's green) attacks Bot1 on turn 4. Bot1 pays {1}{W} with two Plains and the spell prevents the Bears' damage; Bot2 declines the
+# sacrifice, so no copy is made (the stack is empty once the spell has resolved), and Bot1 stays at 20.
+
+[Bot1 Deck]
+Plains
+Plains
+Chain of Silence
+Island x20
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Chain of Silence.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose()
+# the declined sacrifice offers no copy: nothing is left on the stack
+? Stack.Count = 0
+[T4 Bot2.Main2]
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Chain of Silence
