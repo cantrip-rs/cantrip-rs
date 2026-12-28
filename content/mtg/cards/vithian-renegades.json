@@ -1,0 +1,8 @@
+{
+  "name": "Vithian Renegades",
+  "manaCost": "{1}{R}{G}",
+  "type": "Creature — Human Shaman",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "When this creature enters, destroy target artifact."
+}
