@@ -1,0 +1,12 @@
+{
+  "name": "Lobelia Sackville-Baggins",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Halfling Citizen",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flash\nMenace\nWhen Lobelia enters, exile target creature card from an opponent's graveyard that was put there from the battlefield this turn, then create X Treasure tokens, where X is the exiled card's power.",
+  "keywords": [
+    "Flash",
+    "Menace"
+  ]
+}

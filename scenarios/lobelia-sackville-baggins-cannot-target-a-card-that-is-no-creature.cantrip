@@ -1,0 +1,39 @@
+# "Target creature card": Bot2's Mox Jet was put into the graveyard from the battlefield this turn by Shatter, but it is no
+# creature card, so Lobelia's trigger has no target.
+
+[Bot1 Deck]
+Gleemox x5
+Lobelia Sackville-Baggins
+Shatter
+Island x25
+
+[Bot2 Deck]
+Mox Jet
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shatter.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Lobelia Sackville-Baggins.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Lobelia Sackville-Baggins.Power = 2
+Bot2.Graveyard = Mox Jet
+Bot1.Battlefield.Treasure Token = (absent)

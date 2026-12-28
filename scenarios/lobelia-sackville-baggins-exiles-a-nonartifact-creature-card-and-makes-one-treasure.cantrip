@@ -1,0 +1,49 @@
+# Lobelia Sackville-Baggins (CR 115.1, 701.13a): "exile target creature card from an opponent's graveyard that was put there from
+# the battlefield this turn". Llanowar Elves is a creature that is not an artifact (Memnite and Phyrexian Walker are artifact creatures),
+# so it shows the creature-type check on its own. Bot2's Llanowar Elves dies to Bot1's Lightning Bolt on turn 3, Bot1 flashes Lobelia in,
+# Llanowar Elves is exiled, and Bot1 gets one Treasure for its power of 1.
+
+[Bot1 Deck]
+Gleemox x4
+Lightning Bolt
+Lobelia Sackville-Baggins
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Target: Llanowar Elves)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lobelia Sackville-Baggins.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Llanowar Elves
+Bot1.Battlefield.Lobelia Sackville-Baggins.Power = 2
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
