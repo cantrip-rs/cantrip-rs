@@ -1,0 +1,6 @@
+{
+  "name": "Swarm Intelligence",
+  "manaCost": "{6}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast an instant or sorcery spell, you may copy that spell. You may choose new targets for the copy."
+}
