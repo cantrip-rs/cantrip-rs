@@ -1,0 +1,6 @@
+{
+  "name": "Seek the Horizon",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for up to three basic land cards, reveal them, put them into your hand, then shuffle."
+}
