@@ -1,0 +1,84 @@
+# Elspeth's Nightmare in a two-player game. Bot2's only creature is Trained Armodon (power 3), so chapter I (T7, cast with three
+# Swamps) has no legal target and Armodon survives. Bot2 holds no noncreature, nonland card at chapter II (T9): its second Armodon is
+# a creature and its other cards are Islands, so nothing is discarded. Bot2 plays a land on T2, T4, T6 and T8 so that no hand-size
+# discard happens; it casts its first Armodon on T6 with Forest, Forest and Island.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Elspeth's Nightmare
+Swamp
+Swamp
+Forest
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Forest
+Trained Armodon
+Trained Armodon
+Island
+Island
+Island
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Trained Armodon#1.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Elspeth's Nightmare.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Trained Armodon.Power = 3
+? Bot1.Battlefield.Elspeth's Nightmare.Counters.Lore = 1
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+? Bot1.Battlefield.Elspeth's Nightmare.Counters.Lore = 2
+
+[Expect]
+Bot2.Battlefield.Trained Armodon.Power = 3
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 6
+Bot1.Battlefield.Elspeth's Nightmare.Counters.Lore = 2
+Stack.Count = 0

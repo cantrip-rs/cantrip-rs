@@ -1,0 +1,68 @@
+# Elspeth's Nightmare in a two-player game. Bot2's only creature is Grizzly Bears (power 2), cast on T4 with two Forests. Chapter I
+# (T5, cast with three Swamps) destroys it: power 2 is within "power 2 or less", and its target is chosen automatically.
+# Bot2 plays a land on T2, T4 and T6 so that no hand-size discard happens.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Elspeth's Nightmare
+Swamp
+Swamp
+Forest
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Elspeth's Nightmare.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot2.Graveyard.Count = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Elspeth's Nightmare.Counters.Lore = 1
+Stack.Count = 0
