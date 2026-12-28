@@ -1,0 +1,27 @@
+# Parapet Watchers' {W/U} may be paid with white mana (CR 107.4e): Mox Pearl pays and the Watchers is 2/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Parapet Watchers
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Parapet Watchers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Parapet Watchers.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Parapet Watchers.Power = 2
+Bot1.Battlefield.Parapet Watchers.Toughness = 3
