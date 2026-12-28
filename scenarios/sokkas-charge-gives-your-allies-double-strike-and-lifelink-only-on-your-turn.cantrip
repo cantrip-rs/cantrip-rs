@@ -1,0 +1,60 @@
+# Sokka's Charge: during your turn, Allies you control - Firdoch Core, which is no creature, among them - have double
+# strike and lifelink; on Bot2's turn they don't. Expedition Envoy (2/1) attacks on Bot1's turn: two hits of 2 and 4 life
+# gained (CR 702.4, 702.15). Bot1's Memnite and Bot2's Expedition Envoy get nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Sokka's Charge
+Expedition Envoy
+Firdoch Core
+Forest
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Expedition Envoy
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sokka's Charge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Expedition Envoy.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Expedition Envoy.Keywords = (absent)
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling
+? Bot2.Battlefield.Expedition Envoy.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Expedition Envoy.Keywords = DoubleStrike; Lifelink
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling; DoubleStrike; Lifelink
+? Bot2.Battlefield.Expedition Envoy.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Expedition Envoy > Bot2)
+
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 16
