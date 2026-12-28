@@ -1,0 +1,51 @@
+# "Would deal combat damage to one or more players": the targeted Memnite is blocked by a Phyrexian Walker (0/3), so its 2 damage
+# goes to that creature, is not prevented and makes nothing. The effect ends with this combat: Bot2's combat on turn 4 has no
+# trigger ("on your turn").
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Ria Ivor, Bane of Bladehold
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ria Ivor, Bane of Bladehold.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ria Ivor, Bane of Bladehold > Bot2)
+Bot2.Block(Phyrexian Walker > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Phyrexian Walker.Damage = 2
+? Bot2.Life = 17
+[T4 Bot2.BeginCombat]
+? Stack.Count = 0
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Prevented = (absent)
+Bot1.Battlefield.Count = 6
