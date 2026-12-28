@@ -1,0 +1,63 @@
+# Brilliant Restoration returns the artifact and enchantment cards of its caster's graveyard together: Memnite (an artifact
+# creature), Darksteel Citadel (an artifact land) and Glorious Anthem. Grizzly Bears, neither, stays, and so does Bot2's
+# Memnite, in the other graveyard. Cast with the {W}{W}{W}{W} it asks and {3} more.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+One with Nothing
+Memnite
+Darksteel Citadel
+Glorious Anthem
+Grizzly Bears
+Brilliant Restoration
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Memnite
+One with Nothing
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brilliant Restoration.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Darksteel Citadel.Tapped = false
+Bot1.Battlefield.Glorious Anthem.Tapped = false
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Memnite = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Brilliant Restoration",
+  "manaCost": "{3}{W}{W}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Return all artifact and enchantment cards from your graveyard to the battlefield."
+}
