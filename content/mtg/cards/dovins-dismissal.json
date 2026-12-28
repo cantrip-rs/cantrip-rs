@@ -1,0 +1,6 @@
+{
+  "name": "Dovin's Dismissal",
+  "manaCost": "{2}{W}{U}",
+  "type": "Instant",
+  "oracleText": "Put up to one target tapped creature on top of its owner's library. You may search your library and/or graveyard for a card named Dovin, Architect of Law, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
