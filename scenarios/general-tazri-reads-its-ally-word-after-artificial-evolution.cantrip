@@ -1,0 +1,48 @@
+# General Tazri reads "Ally" from its text (CR 612.2). After Artificial Evolution changes Ally to Elf on the permanent, Tazri
+# itself is a Human Elf, and its last ability counts and pumps Elves: Tazri (white) and two Llanowar Elves (green) are three
+# creatures of two colors, so X is 2 and each gets +2/+2. Coralhelm Guide, an Ally, is neither counted nor pumped.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+General Tazri
+Artificial Evolution
+Llanowar Elves
+Coralhelm Guide
+Llanowar Elves
+Chromatic Orrery
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.General Tazri.Cast(Ability: Without paying)
+Bot1.Decline
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.General Tazri; Ability: Without paying)
+Bot1.Modes(Ally)
+Bot1.Modes(Elf)
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Hand.Coralhelm Guide.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+[T5 Bot1.Main1]
+Bot1.Hand.Chromatic Orrery.Cast(Ability: Without paying)
+Bot1.Battlefield.Chromatic Orrery.Activate
+Bot1.Battlefield.General Tazri.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.General Tazri.Power = 5
+Bot1.Battlefield.General Tazri.Toughness = 6
+Bot1.Battlefield.Llanowar Elves#1.Power = 3
+Bot1.Battlefield.Llanowar Elves#1.Toughness = 3
+Bot1.Battlefield.Llanowar Elves#2.Power = 3
+Bot1.Battlefield.Coralhelm Guide.Power = 2
+Bot1.Battlefield.Coralhelm Guide.Toughness = 1
