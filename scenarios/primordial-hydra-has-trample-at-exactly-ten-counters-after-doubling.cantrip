@@ -1,0 +1,28 @@
+# Primordial Hydra: cast with X = 5 it has no trample; Bot1's upkeep doubles to exactly ten, and it does (CR 604.1).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Primordial Hydra
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Primordial Hydra.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Primordial Hydra.Keywords = (absent)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Primordial Hydra.Counters.PlusOnePlusOne = 10
+Bot1.Battlefield.Primordial Hydra.Keywords = Trample

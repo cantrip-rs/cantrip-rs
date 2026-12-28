@@ -1,0 +1,31 @@
+# Primordial Hydra under Hardened Scales: X = 4 enters with 5; the upkeep "double" puts 5 more, plus one (CR 701.10e): 11.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Hardened Scales
+Primordial Hydra
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primordial Hydra.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Primordial Hydra.Counters.PlusOnePlusOne = 5
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Primordial Hydra.Counters.PlusOnePlusOne = 11
