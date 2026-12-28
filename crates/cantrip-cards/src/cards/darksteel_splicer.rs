@@ -4,12 +4,7 @@ use cantrip_oracle as oracle;
 
 /// "Whenever this creature or another nontoken Phyrexian you control enters, create X 3/3 colorless Phyrexian Golem artifact
 /// creature tokens, where X is the number of opponents you have." (CR 603.6a, 111.1). The count is read as the ability resolves.
-fn make_a_golem_per_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let count = g.state().opponents(item.controller).count() as u32;
-    tokens::create(g, item.controller, &tokens::PHYREXIAN_GOLEM, count)?;
-    Ok(())
-}
-
+///
 /// "Golems you control have indestructible." (CR 613.1f, layer 6).
 pub static CARD: CardDef = CardDef {
     abilities: &[
@@ -18,7 +13,7 @@ pub static CARD: CardDef = CardDef {
                 EventMask::ZONE_CHANGE,
                 triggers::this_or_another_nontoken_of_subtype_you_control_enters::<{ lands::sub(Subtype::Phyrexian) }>,
             ),
-            make_a_golem_per_opponent,
+            |g, item| tokens::create_one_for_each_opponent(g, item, &tokens::PHYREXIAN_GOLEM),
             "Whenever this creature or another nontoken Phyrexian you control enters, create X 3/3 colorless Phyrexian Golem artifact creature tokens, where X is the number of opponents you have.",
         ),
     ],

@@ -4,12 +4,6 @@ use cantrip_oracle as oracle;
 
 /// "Whenever this creature attacks, create a number of 2/2 white Knight creature tokens with vigilance equal to the number of
 /// opponents you have" (CR 603.2, 111.1): one for each opponent, counted as the ability resolves (CR 608.2h).
-fn create_a_knight_for_each_opponent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let opponents = g.state().opponents(item.controller).count() as u32;
-    tokens::create(g, item.controller, &tokens::KNIGHT, opponents)?;
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     statics: &[characteristic_defining(
         Layer::PtDefine,
@@ -19,7 +13,7 @@ pub static CARD: CardDef = CardDef {
     .lost_pt(0, 0)],
     abilities: &[triggered(
         triggers::THIS_ATTACKS,
-        create_a_knight_for_each_opponent,
+        |g, item| tokens::create_one_for_each_opponent(g, item, &tokens::KNIGHT),
         "Whenever this creature attacks, create a number of 2/2 white Knight creature tokens with vigilance equal to the number of opponents you have.",
     )],
     ..oracle::SILVERWING_SQUADRON

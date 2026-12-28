@@ -809,6 +809,13 @@ pub fn damage_you_deal_to_an_opponent_or_their_permanent(q: &dyn Query, asker: &
         }
 }
 
+/// "If a source you control would deal damage to an opponent" (CR 120.3, 614.1a): the damage of
+/// `damage_you_deal_to_an_opponent_or_their_permanent` that is dealt to the opponent, not to a permanent. The Mindskinner, Hostility
+/// (of a spell) and Goblin Goliath (this turn) print it.
+pub fn damage_you_deal_to_an_opponent(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if matches!(d.target, Target::Player(_))) && damage_you_deal_to_an_opponent_or_their_permanent(q, asker, proposal)
+}
+
 /// "... it deals that much damage plus `N` instead" (CR 614.1): the damage about to be dealt is `N` greater.
 pub fn plus<const N: u32>(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::Damage(d) = proposal {

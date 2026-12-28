@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// combat or not, of an amount above zero (damage already prevented to nothing is no damage to prevent, so a second one of this
 /// card has none, the ruling), dealt to an opponent of the controller - not to a permanent an opponent controls.
 fn damage_you_deal_to_an_opponent(q: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
-    matches!(d.target, Target::Player(_)) && replacements::damage_you_deal_to_an_opponent_or_their_permanent(q, asker, &Proposal::Damage(*d))
+    replacements::damage_you_deal_to_an_opponent(q, asker, &Proposal::Damage(*d))
 }
 
 /// "... prevent that damage and each opponent mills that many cards" (CR 615.5, 701.17a, 101.4): every opponent of the

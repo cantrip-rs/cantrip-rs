@@ -25,11 +25,7 @@ fn shield_from_chosen_source(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 /// Damage the chosen source would deal to the Trap's controller or to a permanent that player controls as it would be dealt.
 fn to_you_or_your_permanents(q: &dyn Query, asker: &Asker, chosen: ObjectId, d: &DamageEvent) -> bool {
     prevention::by_chosen_source(q, chosen, d)
-        && match d.target {
-            Target::Player(player) => player == asker.controller,
-            Target::Object(id) => q.controller(id) == asker.controller,
-            Target::None | Target::Ability(_) => false,
-        }
+        && prevention::damage_to_you_or_your_permanents(q, asker, d)
 }
 
 /// "If damage is prevented this way, Refraction Trap deals that much damage to any target" (CR 615.5): to the target the spell had

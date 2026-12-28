@@ -16,14 +16,6 @@ fn damage_to_it_while_it_has_a_counter(q: &dyn Query, asker: &Asker, d: &DamageE
     matches!(d.target, Target::Object(id) if id == asker.source) && d.amount > 0 && q.obj(asker.source).counters(CounterKind::PlusOne) > 0
 }
 
-/// "... prevent that damage and remove that many +1/+1 counters from it" (CR 615.5): as many counters as the damage was, all of
-/// the damage dealt at one time together (CR 615.13), or as many as it has if fewer (CR 122.1). Damage that can't be prevented
-/// is still dealt, and the counters are still removed (CR 615.12).
-fn remove_that_many_counters_from_it(_g: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
-    let count = prevention::that_much(damage);
-    vec![Together::RemoveCounters { from: asker.source, kind: CounterKind::PlusOne, count }]
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(cost("{1}{B}{G}"), fight::this_fights_first_target, "{1}{B}{G}: Polukranos fights another target creature.")
         .targets(&[targets::OTHER_CREATURE])],
@@ -31,7 +23,7 @@ pub static CARD: CardDef = CardDef {
         hint: "prevents the damage, and removes that many +1/+1 counters",
         applies: damage_to_it_while_it_has_a_counter,
         amount: PreventionAmount::All,
-        then: Some(remove_that_many_counters_from_it),
+        then: Some(prevention::remove_that_many_plus_one_counters_from_this),
     }],
     ways: &[escape::way(mana("{4}{B}{G}"), 6, "Escape—{4}{B}{G}, Exile six other cards from your graveyard")],
     enters: Some(six_counters_or_twelve_if_escaped),

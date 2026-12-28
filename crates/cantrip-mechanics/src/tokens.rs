@@ -1518,6 +1518,15 @@ pub fn create_x_where_x_is_the_number_you_control(g: &mut dyn Game, item: &Stack
     Ok(())
 }
 
+/// "Create a number of [tokens] equal to the number of opponents you have" (CR 111.1, 608.2c) as a whole effect: one token of `def` for
+/// each other player still in the game as it resolves, together, the card file listing `def` in its `EXTRA`. Glory to the Empire!,
+/// Goblin Goliath and Silverwing Squadron print it, and Darksteel Splicer "X [tokens], where X is the number of opponents you have".
+pub fn create_one_for_each_opponent(g: &mut dyn Game, item: &StackItem, def: &'static CardDef) -> Result<(), Suspend> {
+    let opponents = g.state().opponents(item.controller).count() as u32;
+    create(g, item.controller, def, opponents)?;
+    Ok(())
+}
+
 /// The 1/1 red Goblin creature token. Frontline Rush and Den of the Bugbear make it.
 pub static GOBLIN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),

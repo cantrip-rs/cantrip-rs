@@ -4159,7 +4159,7 @@ pub fn damage_first_target_that_much(g: &mut dyn Game, item: &StackItem) -> Resu
 /// "[Source] deals X damage to [target]" (CR 107.3a, 120.3), of a spell or of a "when you do" ability (CR 603.12): the X of the
 /// resolving item, what was announced or paid for it, dealt to its first target by the source, as it last existed if it has left
 /// (CR 113.7a, 608.2h). Electro, Assaulting Battery (target player), Leyline Tyrant ("that much damage to any target"), Yotia
-/// Declares War ("that much damage to target creature or planeswalker"), Fanning the Flames, Lava Burst and Devil's Play (any target) print it.
+/// Declares War ("that much damage to target creature or planeswalker"), Magma Pummeler ("that much damage to any target"), Fanning the Flames, Lava Burst and Devil's Play (any target) print it.
 pub fn damage_first_target_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::damage_target(g, item, 0, u32::from(item.x));
     Ok(())
