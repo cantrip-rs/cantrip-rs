@@ -1,0 +1,43 @@
+# In response to chapter I (T3) its only target, Bot2, gains hexproof with Blossoming Calm. The target is illegal as the chapter resolves, so
+# nothing happens (CR 608.2b), and Bot1 doesn't draw either: Bot1's hand stays at 4 cards.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Fall of the First Civilization
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Blossoming Calm
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Fall of the First Civilization.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Hand.Blossoming Calm.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 5
+? Stack.Count = 0
