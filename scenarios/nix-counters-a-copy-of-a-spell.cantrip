@@ -1,0 +1,40 @@
+# Nix counters a copy of a spell, for which no mana was spent (the ruling), and not the spell copied: Bot2 copies its Lightning Bolt with
+# Fork, Bot1 counters the copy, and only the Bolt itself deals 3 to Bot1.
+
+[Bot1 Deck]
+Island
+Nix
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Fork
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Nix.Cast(Stack.Lightning Bolt#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Lightning Bolt; Fork; Black Lotus
+Bot1.Life = 17
+Bot1.Graveyard = Nix
