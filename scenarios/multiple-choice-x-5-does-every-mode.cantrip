@@ -1,0 +1,48 @@
+# Multiple Choice: "If X is 4 or more, do all of the above." X is 5 here, cast for {5}{U} with two Islands, Mox Sapphire and Black
+# Lotus: Bot1 scries the Mountain to the bottom and draws a Plains, returns its own Ornithopter to hand, and gets the Elemental.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Black Lotus
+Ornithopter
+Multiple Choice
+Swamp
+Plains
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Multiple Choice.Cast(X: 5)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+Bot1.ChoosePlayer(Bot1)
+Bot1.Choose(Bot1.Battlefield.Ornithopter)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand = Ornithopter; Plains; Plains; Swamp
+Bot1.Library.Top = Plains
+Bot1.Battlefield = Elemental Token; Island; Island; Mox Sapphire

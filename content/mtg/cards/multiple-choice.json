@@ -1,0 +1,6 @@
+{
+  "name": "Multiple Choice",
+  "manaCost": "{X}{U}",
+  "type": "Sorcery",
+  "oracleText": "If X is 1, scry 1, then draw a card.\nIf X is 2, you may choose a player. They return a creature they control to its owner's hand.\nIf X is 3, create a 4/4 blue and red Elemental creature token.\nIf X is 4 or more, do all of the above."
+}

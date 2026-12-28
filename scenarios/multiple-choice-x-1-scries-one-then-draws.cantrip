@@ -1,0 +1,38 @@
+# Multiple Choice with X = 1 (cost {1}{U}): scry 1, then draw a card, and nothing else. The Mountain on top is scried to the bottom,
+# so the draw takes the Plains under it, and no creature or token is made. Deck order (no shuffle): the opening hand is four Islands,
+# Multiple Choice, and two Plains; turn 3 draws a Plains; the Mountain is the card scried.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Multiple Choice
+Plains
+Plains
+Plains
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Multiple Choice.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+? Bot1.Library.Top = Plains
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Library.Top = Plains
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Count = 2
