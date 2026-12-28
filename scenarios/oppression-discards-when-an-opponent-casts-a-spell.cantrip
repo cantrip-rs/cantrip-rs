@@ -1,0 +1,38 @@
+# Oppression: "Whenever a player casts a spell, that player discards a card." Turn 1 Bot1 plays a Swamp, casts the Moxen and
+# pays {1}{B}{B} for Oppression with Mox Jet, the Swamp and Mox Ruby. On turn 2 Bot2 casts Mox Pearl; the trigger is about
+# Bot2, so Bot2 chooses and discards an Island. Bot1 discards nothing: Oppression was not on the battlefield when Bot1 cast the Moxen.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Swamp x2
+Oppression
+Island x19
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Oppression.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Choose(Island)
+
+[Expect]
+Turn = 2
+Bot2.Graveyard = Island
+Bot2.Graveyard.Count = 1
+Bot2.Hand.Count = 6
+Bot1.Graveyard.Count = 0

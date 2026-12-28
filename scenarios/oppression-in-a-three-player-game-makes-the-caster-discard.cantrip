@@ -1,0 +1,37 @@
+# Oppression: "Whenever a player casts a spell, that player discards a card." In a game of three, Bot3 casts Mox Pearl on
+# turn 3 and only Bot3 discards.
+
+[Bot1 Deck]
+Oppression
+Mox Jet
+Mox Ruby
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Pearl
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Oppression.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Pearl.Cast
+Bot3.Choose(Forest)
+
+[Expect]
+Turn = 3
+Bot3.Graveyard = Forest
+Bot1.Graveyard.Count = 0
+Bot2.Graveyard.Count = 0
