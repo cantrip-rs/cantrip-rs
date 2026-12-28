@@ -3268,7 +3268,7 @@ pub fn source_deals_to_controller<const N: u32>(g: &mut dyn Game, item: &StackIt
     Ok(())
 }
 
-const HAVE_IT_DEAL_DAMAGE: Question = Question::new("DealDamage", "have this creature deal the damage to the target?", "", "Deal damage", "Don't").no_default();
+const HAVE_IT_DEAL_DAMAGE: Question = Question::new("DealDamage", "have {source} deal the damage to the target?", "", "Deal damage", "Don't").no_default();
 
 /// "You may have it deal [`amount`] damage to [target]" (CR 603.5, 608.2d, 120.3): the target, slot 0, was chosen as the ability was
 /// put on the stack; its controller chooses whether the damage is dealt as it resolves. The source deals it as it is or last
@@ -7597,6 +7597,23 @@ pub fn may_put_a_plus_one_counter_on_target(g: &mut dyn Game, item: &StackItem) 
     if ask_may(g, item.controller, item.object, Purpose::PutCounters(CounterKind::PlusOne, 1))? {
         g.add_counters(creature, CounterKind::PlusOne, 1);
     }
+    Ok(())
+}
+
+/// "Destroy each nonland permanent with mana value equal to the number of charge counters on this [permanent]" (CR 608.2h,
+/// 701.8a, 202.3): the counters are those the source has, or had as it last existed when it was sacrificed as a cost; every
+/// nonland permanent with that mana value (a token that copies nothing has 0, CR 202.3b) is destroyed together, and a land is
+/// none even if it is a creature. Engineered Explosives and Blast Zone print it.
+pub fn destroy_each_nonland_permanent_with_mana_value_of_charge_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let counters = g.obj(item.object).counters(CounterKind::Charge).max(0) as u32;
+    let doomed: Vec<ObjectId> = g
+        .state()
+        .battlefield()
+        .iter()
+        .copied()
+        .filter(|&id| !g.chars(id).is(CardType::Land) && g.mana_value(id) == counters)
+        .collect();
+    g.destroy_all(&doomed);
     Ok(())
 }
 
