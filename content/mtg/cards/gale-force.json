@@ -1,0 +1,6 @@
+{
+  "name": "Gale Force",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Gale Force deals 5 damage to each creature with flying."
+}
