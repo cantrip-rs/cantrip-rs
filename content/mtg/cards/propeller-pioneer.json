@@ -1,0 +1,11 @@
+{
+  "name": "Propeller Pioneer",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nFabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)",
+  "keywords": [
+    "Flying"
+  ]
+}
