@@ -1,0 +1,85 @@
+# Hulkbuster Armor "Equip {6}" (CR 702.6, 601.2f): turn 3 the four moxes and one Plains make five mana, one short of the
+# equip cost, so it is refused and the Armor stays unattached. Turn 5 a second Plains makes six mana and the equip
+# attaches the Armor to the Ornithopter: 9/9. On turn 7 Giant Growth adds +3/+3 to the base 9/9 (CR 613.4b, 613.4c):
+# 12/12.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Hulkbuster Armor
+Ornithopter
+Giant Growth
+Plains x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hulkbuster Armor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Hulkbuster Armor.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {6}; Mana: short)
+? Bot1.Battlefield.Hulkbuster Armor.AttachedTo = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Hulkbuster Armor.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {6})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 9
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 12
+? Bot1.Battlefield.Ornithopter.Toughness = 12
+
+[Expect]
+Bot1.Battlefield.Hulkbuster Armor.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Toughness = 12

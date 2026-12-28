@@ -1,0 +1,93 @@
+# Hulkbuster Armor (CR 702.6): turn 1 the Armor is cast for four moxes and the Ornithopter (not a Hero) is cast. Turn 3 Amateur Hero (a Human Hero)
+# is cast; with two mana left, "Equip Hero {3}" is refused one short. Turn 5 "Equip Hero {3}" refused on the Ornithopter, then accepted on Amateur Hero: 9/9 with flying. Turn 7 "Equip {6}" moves the Armor
+# to the Ornithopter: 9/9, and Amateur Hero is a plain 3/3 without flying again.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Hulkbuster Armor
+Amateur Hero
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hulkbuster Armor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Amateur Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Hulkbuster Armor.Activate(Bot1.Battlefield.Amateur Hero; Ability: Equip Hero; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Hulkbuster Armor.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip Hero)
+Bot1.Battlefield.Hulkbuster Armor.Activate(Bot1.Battlefield.Amateur Hero; Ability: Equip Hero)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Amateur Hero.Power = 9
+? Bot1.Battlefield.Amateur Hero.Keywords = Flying
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Hulkbuster Armor.Activate(Bot1.Battlefield.Ornithopter; Ability: Equip {6})
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hulkbuster Armor.AttachedTo = Ornithopter
+Bot1.Battlefield.Ornithopter.Power = 9
+Bot1.Battlefield.Ornithopter.Toughness = 9
+Bot1.Battlefield.Amateur Hero.Power = 3
+Bot1.Battlefield.Amateur Hero.Toughness = 3
+Bot1.Battlefield.Amateur Hero.Keywords = (absent)
+Bot1.Life = 22
