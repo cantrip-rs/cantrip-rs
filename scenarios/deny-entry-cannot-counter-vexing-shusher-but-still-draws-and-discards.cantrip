@@ -1,0 +1,44 @@
+# Deny Entry: Vexing Shusher can't be countered, and Bot1 still draws a card, then discards one (CR 608.2c).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mountain
+Deny Entry
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Emerald
+Vexing Shusher
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Vexing Shusher.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deny Entry.Cast(Vexing Shusher)
+? Bot1.Hand = Mountain; Island
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mountain)
+? Bot1.Hand = Island; Island
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mox Ruby; Mox Emerald; Vexing Shusher
+Bot1.Graveyard = Deny Entry; Mountain
