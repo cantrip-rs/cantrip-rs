@@ -1,0 +1,44 @@
+# Wildfire Awakener cast for X = 2 with a creature convoking: two 1/1 red Elementals. Both attack, which taps them, and
+# each deals 1 damage to a target player, Bot2 or Bot1 itself.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Wildfire Awakener
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wildfire Awakener.Cast(X: 2; Convoke: Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token#1.Colors = Red
+? Bot1.Battlefield.Elemental Token#2.Power = 1
+? Bot1.Battlefield.Elemental Token#3 = (absent)
+[T3 Bot1.Main1]
+Bot1.Attack(Elemental Token#1 > Bot2; Elemental Token#2 > Bot2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 19
+Bot1.Battlefield.Memnite.Tapped = false

@@ -1,0 +1,46 @@
+# A copy of the Wildfire Awakener spell has its X (CR 707.10, 107.3m), so Choreographed Sparks' token makes two Elementals
+# too, four in all. Cloudshift returns the card without casting it: X is 0 and no more are made.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Wildfire Awakener
+Choreographed Sparks
+Cloudshift
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wildfire Awakener.Cast(X: 2)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Choreographed Sparks.Cast
+Bot1.Modes(2)
+Bot1.Target(Stack.Wildfire Awakener)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Elemental Token#4.Power = 1
+? Bot1.Battlefield.Elemental Token#5 = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Wildfire Awakener#2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elemental Token#4.Power = 1
+Bot1.Battlefield.Elemental Token#5 = (absent)
