@@ -1,0 +1,8 @@
+{
+  "name": "Obsidian Acolyte",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Protection from black\n{W}: Target creature gains protection from black until end of turn."
+}
