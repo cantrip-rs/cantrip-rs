@@ -1,0 +1,6 @@
+{
+  "name": "Reach of Shadows",
+  "manaCost": "{4}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature that's one or more colors."
+}

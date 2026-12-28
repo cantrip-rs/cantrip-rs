@@ -1,0 +1,84 @@
+# Reach of Shadows ({4}{B}, cast on T9 with a Swamp and four Forests) destroys Bot2's Grizzly Bears, a creature that is one or
+# more colors. The refused targets are Bot2's Memnite, a creature that is colorless, and Bot2's Tranquil Grove, which is green
+# and no creature. The five mana the refusals leave in the pool then pay for the spell, and the pool is empty.
+
+[Bot1 Deck]
+Swamp
+Forest
+Forest
+Forest
+Forest
+Forest
+Reach of Shadows
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Grizzly Bears
+Tranquil Grove
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Tranquil Grove.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate(Ability: {B})
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+Bot1.Battlefield.Forest#4.Activate(Ability: {G})
+! Bot1.Hand.Reach of Shadows.Cast(Bot2.Battlefield.Memnite)
+! Bot1.Hand.Reach of Shadows.Cast(Bot2.Battlefield.Tranquil Grove)
+Bot1.Hand.Reach of Shadows.Cast(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Swamp
+Bot2.Battlefield = Forest; Forest; Forest; Forest; Memnite; Tranquil Grove
+Bot2.Graveyard = Grizzly Bears
