@@ -1,0 +1,64 @@
+# Sleight of Mind changes white to green in Virtue's Ruin on the stack (CR 612.1, 608.2). Bot1's Llanowar Elves and Bot2's
+# Grizzly Bears are destroyed, and Bot2's white Savannah Lions survives.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Llanowar Elves
+Virtue's Ruin
+Sleight of Mind
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Savannah Lions
+Grizzly Bears
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Virtue's Ruin.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Virtue's Ruin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Jet; Mox Jet; Mox Sapphire
+Bot2.Battlefield = Mox Emerald; Mox Emerald; Mox Pearl; Savannah Lions
+Bot2.Graveyard = Grizzly Bears
