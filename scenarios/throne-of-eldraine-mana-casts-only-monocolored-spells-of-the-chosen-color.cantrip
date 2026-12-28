@@ -1,0 +1,56 @@
+# Throne of Eldraine choosing green: "{T}: Add four mana of the chosen color. Spend this mana only to cast monocolored
+# spells of that color." Its {G}{G}{G}{G} casts Elvish Mystic and Hydra Trainer, generic mana too, but not Golgari
+# Signet (colorless), Wild Cantor ({R/G}: two colors, CR 105.2) or pay for an adapt (an ability): three other mana do.
+# Green mana from Mox Emerald casts Wild Cantor.
+
+[Bot1 Deck]
+Throne of Eldraine
+Mox Emerald
+Mox Ruby
+Black Lotus
+Elvish Mystic
+Wild Cantor
+Golgari Signet
+Hydra Trainer
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Throne of Eldraine.Cast
+Bot1.Colors(Green)
+? Bot1.Battlefield.Throne of Eldraine.ChosenColor = Green
+[T3 Bot1.Main1]
+Bot1.Battlefield.Throne of Eldraine.Activate(Ability: four mana; Color: Green)
+? Bot1.Mana = {G}{G}{G}{G} (MonocoloredGreenSpells)
+! Bot1.Hand.Golgari Signet.Cast(Ability: mana cost)
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Hand.Hydra Trainer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G} (MonocoloredGreenSpells)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Cantor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G} (MonocoloredGreenSpells)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Throne of Eldraine.Activate(Ability: four mana; Color: Green)
+Bot1.Battlefield.Hydra Trainer.Activate
+? Bot1.Mana = {G}{G}{G}{G} (MonocoloredGreenSpells)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Elvish Mystic.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Mana = {G}{G}{G}{G} (MonocoloredGreenSpells)
+Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2

@@ -1,0 +1,46 @@
+# Zirda, the Dawnwaker makes Throne of Eldraine's {3} cost {1} (CR 601.2f): that one mana still has to be of the chosen
+# color, red. Mox Emerald's and Sol Ring's don't pay it; Mox Ruby's does.
+
+[Bot1 Deck]
+Throne of Eldraine
+Mox Emerald
+Mox Ruby
+Black Lotus
+Sol Ring
+Mountain
+Zirda, the Dawnwaker
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Throne of Eldraine.Cast
+Bot1.Colors(Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Zirda, the Dawnwaker.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Throne of Eldraine.Activate(Ability: Draw; Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Throne of Eldraine.Activate(Ability: Draw)
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {C}{C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4

@@ -1,0 +1,58 @@
+# Mirage Mirror that became a copy of Throne of Eldraine has no chosen color, so "Spend only mana of the chosen color to
+# activate this ability" refers to an undefined choice and does nothing (CR 607.5a): {R}, {U} and {G} pay the {3}, though
+# the Throne it copied chose red. (That Throne goes to the legend rule.)
+
+[Bot1 Deck]
+Throne of Eldraine
+Mirage Mirror
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Sol Ring
+Mountain
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Throne of Eldraine.Cast
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mirage Mirror.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Throne of Eldraine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Throne of Eldraine#2)
+? Bot1.Graveyard = Throne of Eldraine; Black Lotus
+? Bot1.Mana =
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Throne of Eldraine.Activate(Ability: Draw)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Throne of Eldraine.Tapped = true

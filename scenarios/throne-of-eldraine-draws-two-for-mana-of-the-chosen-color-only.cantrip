@@ -1,0 +1,50 @@
+# Throne of Eldraine choosing red: "{3}, {T}: Draw two cards. Spend only mana of the chosen color to activate this
+# ability." With two red sources beside Sol Ring and Mox Emerald it can't be paid on turn 3; once a second Mountain is
+# played three red mana pay it, one of them tapped, taken back with undo and tapped again, and the {C}{C} already in the
+# pool stays there.
+
+[Bot1 Deck]
+Throne of Eldraine
+Mox Emerald
+Mox Ruby
+Black Lotus
+Sol Ring
+Mountain
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Throne of Eldraine.Cast
+Bot1.Colors(Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Throne of Eldraine.Activate(Ability: Draw; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Throne of Eldraine.Activate(Ability: Draw)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Undo
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {C}{C}
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Mana = {C}{C}
+Bot1.Battlefield.Throne of Eldraine.Tapped = true
