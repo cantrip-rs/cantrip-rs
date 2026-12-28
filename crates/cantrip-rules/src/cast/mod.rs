@@ -200,7 +200,7 @@ pub(crate) fn cast(
     by: CastBy,
     resolving: bool,
 ) -> R<()> {
-    let CastTerms { instead, any_type, any_color, colorless_as_any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, reduced, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
+    let CastTerms { instead, any_type, any_color, colorless_as_any_color, exile_instead, flashback, harmonize, life, discard: _, energy: _, waterbend: bent, more, reduced, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     // An {X} the cost paid instead defines (`ManaCost::x_defined`, CR 107.3c: Hama, the Bloodbender's "where X is its mana
     // value"), or the alternative cost another object gives does (Kentaro, the Smiling Cat's), is announced by no one: the cast
     // pays the generic mana it comes to, and the total contains {X} (below).
@@ -1397,9 +1397,19 @@ fn land_mana_begins(cx: &mut Cx, item: &StackItem, player: PlayerId, card: Objec
     kind
 }
 
+/// The cost with no mana in it that `terms` have a card cast for rather than its mana cost (CR 118.9): cards discarded (The
+/// Infamous Cruelclaw) or energy paid (Amped Raptor, CR 107.14).
+fn cost_paid_instead(terms: &CastTerms) -> Option<Cost> {
+    match terms.discard {
+        0 => terms.energy.map(Cost::pay_energy),
+        n => Some(cantrip_api::discard_cards(u32::from(n))),
+    }
+}
+
 fn cast_during_resolution_inner(cx: &mut Cx, card: ObjectId, terms: CastTerms) -> R<bool> {
     let Some(player) = terms.caster.or_else(|| cx.resolving().map(|i| i.controller)) else { return Ok(false) };
-    let pays_mana_cost = terms.instead.is_none() && terms.life == 0 && terms.discard == 0;
+    let paid_instead = cost_paid_instead(&terms);
+    let pays_mana_cost = terms.instead.is_none() && terms.life == 0 && paid_instead.is_none();
     let (ways, costs) = resolution_ways(cx, card, player, &terms);
     // CR 709.3, 716.3, 712.6a: which face is cast is chosen as it is cast, before it goes on the stack.
     let mut way = match (terms.way, ways.len()) {
@@ -1468,10 +1478,9 @@ fn cast_during_resolution_inner(cx: &mut Cx, card: ObjectId, terms: CastTerms) -
         by = choices[chosen].made_by(&*cx, cx.cards(), player).1;
     } else if pays_mana_cost && !face.has_cost {
         return Ok(false);
-    } else if terms.discard > 0 {
-        // CR 118.9: the cards discarded are the cost paid rather than the mana cost, announced with the cast; where the hand
-        // has too few, the cast is not made (CR 601.2h).
-        let cost = cantrip_api::discard_cards(u32::from(terms.discard));
+    } else if let Some(cost) = paid_instead {
+        // CR 118.9: the cards discarded or the energy are the cost paid rather than the mana cost, announced with the cast;
+        // where the hand has too few, or its caster too little energy, the cast is not made (CR 601.2h).
         if !can_pay_other(cx, card, player, &cost) {
             return Ok(false);
         }

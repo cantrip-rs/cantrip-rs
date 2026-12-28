@@ -1338,7 +1338,7 @@ pub(crate) fn cost_labels(cx: &mut Cx, card: ObjectId, player: PlayerId, face_in
 /// Whether a cast by `terms` is made for the card's own costs (CR 601.2b, 118.9a): neither without paying its mana cost nor for
 /// another cost, so for its mana cost or an alternative cost it has or is given, chosen as it is cast (`resolution_ways`).
 pub(super) fn pays_its_own_costs(terms: &CastTerms) -> bool {
-    terms.instead.is_none() && terms.life == 0 && terms.discard == 0 && !terms.flashback && !terms.harmonize
+    terms.instead.is_none() && terms.life == 0 && terms.discard == 0 && terms.energy.is_none() && !terms.flashback && !terms.harmonize
 }
 
 /// Each way `player` could cast `card` by `terms` as an effect resolves (CR 608.2g), whatever its cost: one that can't be paid

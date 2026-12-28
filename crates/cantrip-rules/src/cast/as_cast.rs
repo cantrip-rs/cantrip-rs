@@ -768,10 +768,10 @@ fn announced_x_of(cx: &Cx, player: PlayerId, o: &ActionOption, card: ObjectId) -
 }
 
 /// Whether a cast as an effect resolves by `terms` pays a cost with an X to announce (CR 107.3a-b): its mana cost - nothing
-/// paid instead, no life or card rather than it - or a cost paid instead that has an {X} of its own, not one the permission
+/// paid instead, no life, card or energy rather than it - or a cost paid instead that has an {X} of its own, not one the permission
 /// defines (`ManaCost::x_defined`).
 pub(crate) fn terms_announce_x(terms: &CastTerms) -> bool {
-    terms.instead.map_or(terms.life == 0 && terms.discard == 0, |instead| instead.x > 0 && !instead.x_defined)
+    terms.instead.map_or(terms.life == 0 && terms.discard == 0 && terms.energy.is_none(), |instead| instead.x > 0 && !instead.x_defined)
 }
 
 /// The casts among `options` judged as the spells they would be (CR 601.2a-c): a spell is put on the stack before its modes

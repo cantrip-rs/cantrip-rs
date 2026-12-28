@@ -536,9 +536,9 @@ static BESTOWED: CardDef = CardDef {
 };
 
 /// What the ways `WAYS_PROBE` asks of are cast by: the card's own costs, then each cost an effect may name instead (CR 118.9a).
-fn ways_terms() -> [CastTerms; 6] {
+fn ways_terms() -> [CastTerms; 7] {
     let own = CastTerms::default();
-    [own, CastTerms { instead: Some(ManaCost::ZERO), ..own }, CastTerms { life: 1, ..own }, CastTerms { discard: 1, ..own }, CastTerms { flashback: true, ..own }, CastTerms { harmonize: true, ..own }]
+    [own, CastTerms { instead: Some(ManaCost::ZERO), ..own }, CastTerms { life: 1, ..own }, CastTerms { discard: 1, ..own }, CastTerms { flashback: true, ..own }, CastTerms { harmonize: true, ..own }, CastTerms { energy: Some(1), ..own }]
 }
 
 /// Gains its controller life that says by which ways the first card of their graveyard could be cast by each of `ways_terms`:
@@ -591,6 +591,21 @@ static HAND_GRANTOR: CardDef = CardDef {
     granted_ways: &[GIVEN_PERMISSION, GIVEN_TIMED_COST, GIVEN_ESCAPE, GIVEN_COST, GIVEN_DEAR_COST],
     ..CardDef::BLANK
 };
+
+static X_FOR_ENERGY: CardDef = CardDef { name: "Route X For Energy", cost: ManaCost { x: 1, ..ManaCost::ZERO }, ..PROBE_SPELL };
+
+/// Has its controller cast the first card of their graveyard for {E}{E} rather than its mana cost (Amped Raptor's kind), and gain
+/// 1 life if it was cast.
+fn cast_first_for_two_energy(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(&card) = g.state().zone(Zone::graveyard(item.controller)).first() {
+        if g.cast_during_resolution_as(card, CastTerms { energy: Some(2), ..CastTerms::default() })? {
+            g.gain_life(item.controller, 1);
+        }
+    }
+    Ok(())
+}
+static CAST_FOR_ENERGY: CardDef =
+    CardDef { name: "Route Cast For Energy", cost: ManaCost::ZERO, spell: Some(SpellDef { targets: &[], effect: cast_first_for_two_energy }), ..PROBE_SPELL };
 
 /// Has its controller cast the first card of their graveyard, or else of their hand, for its own costs; required, if able.
 fn cast_first_card(g: &mut dyn cantrip_api::Game, item: &StackItem, if_able: bool) -> Result<(), Suspend> {
@@ -708,6 +723,8 @@ fn table() -> &'static CardTable {
             &BESTOWER,
             &BESTOWED,
             &WAYS_PROBE,
+            &CAST_FOR_ENERGY,
+            &X_FOR_ENERGY,
             &COSTS_SPELL,
             &NO_COST_SPELL,
             &X_SPELL,
@@ -1449,6 +1466,37 @@ fn an_energy_cost_is_judged_again_after_the_mana_abilities() {
             assert!(cast_made, "with energy to spare it is cast");
             assert_eq!(game.state.player(ME).energy(), 0);
         }
+    }
+}
+
+/// CR 608.2g, 118.9, 107.14, 118.3: a card an effect has cast "by paying {E}{E} rather than paying its mana cost" is cast for that
+/// energy and no mana, its X 0 with nothing asked (CR 107.3b); with one energy too few it is not cast, and the energy stays.
+#[test]
+fn a_cast_as_an_effect_resolves_is_paid_with_the_energy_it_names() {
+    let cards = table();
+    let find = |name: &str| cards.find(name).unwrap();
+    for (energy, name, cast) in [(1usize, "Route Costs Probe", false), (2, "Route Costs Probe", true), (3, "Route Costs Probe", true), (2, "Route X For Energy", true)] {
+        let (probe, card, gain, filler) = (find("Route Cast For Energy"), find(name), find("Route Energy Gain"), find("Route Filler"));
+        let mut game = RulesGame::new(cards, &Setup { decks: vec![vec![probe, card, gain, gain, gain, filler, filler], vec![filler; 7]], seed: 1, ..Setup::default() });
+        let held = |of| game.state.zone(Zone::hand(ME)).iter().copied().filter(|&c| game.state.obj(c).card == of).collect::<Vec<ObjectId>>();
+        let (probe, card, gains) = (held(probe)[0], held(card)[0], held(gain));
+        move_to(&mut game, card, Zone::graveyard(ME));
+        begin(&mut game, 0);
+        for &gain in &gains[..energy] {
+            game.run();
+            let option = casts_of(&game, gain).into_iter().next().expect("the energy for nothing");
+            take(&mut game, &option);
+            resolve(&mut game);
+        }
+        game.run();
+        assert_eq!(game.state.player(ME).energy() as usize, energy);
+        let option = casts_of(&game, probe).into_iter().next().expect("the instruction is castable");
+        take(&mut game, &option);
+        resolve(&mut game);
+        let paid = |r: &Record| matches!(r.event, Event::PlayerCountersRemoved { player: ME, kind: PlayerCounter::Energy, amount: 2, .. });
+        assert_eq!(game.log.iter().filter(|r| paid(r)).count(), usize::from(cast), "{name}, {energy} energy");
+        assert_eq!(game.state.player(ME).energy() as usize, if cast { energy - 2 } else { energy }, "{name}, {energy} energy");
+        assert_eq!(game.state.player(ME).life, 20 + i32::from(cast), "{name}, {energy} energy: told whether it was cast");
     }
 }
 
@@ -2461,7 +2509,7 @@ fn an_overload_cost_is_open_from_each_zone_a_rule_lets_the_card_be_cast_from() {
 /// be cast (CR 702.96b), so only then may it be at all; and with no creature to enchant it is not cast bestowed (CR 601.2c).
 #[test]
 fn a_cast_as_an_effect_resolves_is_open_to_overload_and_bestow_only_for_the_cards_own_costs() {
-    for (name, creature, ways) in [("Route Overloader", true, 0x00_0001), ("Route Bestower", true, 0x11_1113), ("Route Bestower", false, 0x11_1111)] {
+    for (name, creature, ways) in [("Route Overloader", true, 0x000_0001), ("Route Bestower", true, 0x111_1113), ("Route Bestower", false, 0x111_1111)] {
         let cards = table();
         let (probe, card, filler) = (cards.find("Route Ways Probe").unwrap(), cards.find(name).unwrap(), cards.find("Route Filler").unwrap());
         let mut game = RulesGame::new(cards, &Setup { decks: vec![vec![probe, card, filler, filler, filler, filler, filler], vec![filler; 7]], seed: 1, ..Setup::default() });
