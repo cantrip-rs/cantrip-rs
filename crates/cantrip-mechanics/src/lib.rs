@@ -168,6 +168,7 @@ pub mod night;
 pub mod ninjutsu;
 pub mod offering;
 pub mod offspring;
+pub mod opponent_gains_life;
 pub mod outlaw;
 pub mod outside;
 pub mod opening_hand;
