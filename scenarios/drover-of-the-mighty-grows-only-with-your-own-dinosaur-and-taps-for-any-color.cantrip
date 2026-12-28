@@ -1,0 +1,58 @@
+# Drover of the Mighty: "This creature gets +2/+2 as long as you control a Dinosaur. {T}: Add one mana of any color."
+# Bot2's Raptor Companion doesn't count: the Drover stays 1/1 until Bot1 has a Dinosaur of its own (CR 613.1f, 109.5). Shocked as a 3/3 it
+# lives, and dies of that damage once the Dinosaur is gone (its ruling, CR 704.5g).
+
+[Bot1 Deck]
+Black Lotus
+Drover of the Mighty
+Black Lotus
+Raptor Companion
+Mox Ruby
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Raptor Companion
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Drover of the Mighty.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Raptor Companion.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Drover of the Mighty.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Drover of the Mighty.Activate(Color: Red)
+? Bot1.Mana = {W}{R}
+? Bot1.Battlefield.Drover of the Mighty.Power = 3
+? Bot1.Battlefield.Drover of the Mighty.Toughness = 3
+Bot1.Hand.Shock.Cast(Drover of the Mighty)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drover of the Mighty.Damage = 2
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Raptor Companion)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Ruby
+Bot1.Graveyard.Drover of the Mighty.Power = 1
