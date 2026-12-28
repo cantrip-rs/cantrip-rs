@@ -1,0 +1,6 @@
+{
+  "name": "Tezzeret's Betrayal",
+  "manaCost": "{3}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. You may search your library and/or graveyard for a card named Tezzeret, Master of Metal, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
