@@ -1,0 +1,8 @@
+{
+  "name": "Rockslide Sorcerer",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Wizard Sorcerer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever you cast an instant, sorcery, or Wizard spell, this creature deals 1 damage to any target."
+}

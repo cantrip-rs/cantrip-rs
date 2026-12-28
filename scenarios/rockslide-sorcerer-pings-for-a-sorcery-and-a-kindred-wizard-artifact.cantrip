@@ -1,0 +1,42 @@
+# Rockslide Sorcerer (CR 603.2, the ruling of 2020-09-25): a Wizard spell needs no creature: Diviner's Wand, a Kindred Artifact - Wizard
+# Equipment, pings, where a Black Lotus doesn't; and a sorcery (Strike It Rich) pings.
+
+[Bot1 Deck]
+Rockslide Sorcerer
+Black Lotus
+Mox Ruby
+Black Lotus
+Diviner's Wand
+Mountain
+Strike It Rich
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rockslide Sorcerer.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Diviner's Wand.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Target(Bot2)
+
+[Expect]
+Turn = 1
+Bot2.Life = 18
