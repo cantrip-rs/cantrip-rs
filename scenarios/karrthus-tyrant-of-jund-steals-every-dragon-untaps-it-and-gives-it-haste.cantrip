@@ -1,0 +1,77 @@
+# Karrthus's trigger takes every Dragon on the battlefield, whoever controls it: Bot2's Dragon Whelp, attacking on turn 12 and so
+# tapped on turn 13, becomes Bot1's and is untapped. Karrthus gives the other Dragons Bot1 controls haste (CR 702.10), so the Whelp
+# has haste too. Bot1's own Mountain Goat is not a Dragon: it gets no haste. Bot2's Mountain Goat is not a Dragon either: it stays
+# Bot2's.
+
+[Bot1 Deck]
+Mountain
+Mountain Goat
+Swamp
+Forest
+Mountain
+Swamp
+Forest
+Mountain
+Karrthus, Tyrant of Jund
+Mountain x11
+
+[Bot2 Deck]
+Mountain x4
+Dragon Whelp
+Mountain Goat
+Mountain x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mountain Goat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mountain Goat.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Dragon Whelp.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T12 Bot2.Main1]
+Bot2.Attack(Dragon Whelp > Bot1)
+[T13 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Karrthus, Tyrant of Jund.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Whelp.Tapped = false
+? Bot1.Battlefield.Dragon Whelp.Keywords = Flying; Haste
+? Bot2.Battlefield.Dragon Whelp = (absent)
+? Bot1.Battlefield.Mountain Goat.Keywords = Mountainwalk
+? Bot2.Battlefield.Mountain Goat.Keywords = Mountainwalk
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Swamp; Swamp; Forest; Forest; Mountain Goat; Karrthus, Tyrant of Jund; Dragon Whelp
+Bot2.Battlefield = Mountain; Mountain; Mountain; Mountain; Mountain Goat

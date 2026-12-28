@@ -1,0 +1,44 @@
+# Artificial Evolution changes Dragon to Elf in Karrthus on the stack (CR 612.2): its trigger takes Bot2's Llanowar Elves and
+# leaves Dragon Whelp, and "Other Dragon creatures you control have haste" gives the Elves haste.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Karrthus, Tyrant of Jund
+Artificial Evolution
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Dragon Whelp
+Llanowar Elves
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Dragon Whelp.Cast(Ability: Without paying)
+Bot2.Hand.Llanowar Elves.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Karrthus, Tyrant of Jund.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Karrthus, Tyrant of Jund; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+
+[Expect]
+Bot1.Battlefield = Omniscience; Karrthus, Tyrant of Jund; Llanowar Elves
+Bot2.Battlefield = Omniscience; Dragon Whelp
