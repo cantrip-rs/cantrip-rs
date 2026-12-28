@@ -1,0 +1,68 @@
+# Resounding Wave, cycling costs {5}{W}{U}{B}: the {U} is blue, so eight mana with no blue source cannot pay it. On turn 7 Bot1 has
+# eight sources (Plains, Swamp, Forest, Mountain and four moxen Pearl, Jet, Ruby and Emerald), none of them blue. It taps all
+# eight, and the cycling is refused. Nothing is discarded and Bot2's Plains stay where they are.
+
+[Bot1 Deck]
+Resounding Wave
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Swamp
+Forest
+Mountain
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Resounding Wave.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 0
+Bot1.Life = 20
