@@ -1,0 +1,57 @@
+# Jenson Carthalion, Druid Exile: casting Azorius First-Wing ({W}{U}, two colors, not all five) scries 1 and makes no Angel.
+# Jenson is cast on turn 3 with Forest and Plains. The five Moxes are cast for nothing on turn 1 and pay for First-Wing on turn 5.
+# Deck order (no shuffle): the opening hand is Forest, Plains and the five Moxes; turn 3 draws Jenson, turn 5 draws First-Wing;
+# the top of the library is then Island (scried to the bottom), and the Plains under it is the next card.
+
+[Bot1 Deck]
+Forest
+Plains
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Jenson Carthalion, Druid Exile
+Azorius First-Wing
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Jenson Carthalion, Druid Exile.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Azorius First-Wing.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Arrange( | Island)
+? Bot1.Library.Top = Plains
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Library.Top = Plains
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Azorius First-Wing.Power = 2
