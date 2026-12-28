@@ -1,0 +1,43 @@
+# New Blood changes every instance of the type, the rules text included (CR 612.2): the stolen Goblin King is a Vampire and
+# reads "Other Vampires get +1/+1 and have mountainwalk", so Bot1's Vampire Interloper is a 3/2 with mountainwalk and Bot2's
+# Raging Goblin a 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vampire Interloper
+New Blood
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Goblin King
+Raging Goblin
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Vampire Interloper.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Goblin King.Cast(Ability: Without paying)
+Bot2.Hand.Raging Goblin.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Raging Goblin.Power = 2
+Bot1.Hand.New Blood.Cast(Bot2.Battlefield.Goblin King; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Goblin King.Subtypes = Vampire
+? Bot1.Battlefield.Vampire Interloper.Power = 3
+? Bot1.Battlefield.Vampire Interloper.Keywords = CantBlock; Flying; Mountainwalk
+
+[Expect]
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Raging Goblin.Keywords = Haste
