@@ -1,0 +1,36 @@
+# Jace's Defeat only counters a blue spell: Bot2's Lightning Bolt is red, so the target is refused and Bot1's Jace's Defeat is never
+# cast. The Bolt resolves and Bot2 sends it to the graveyard.
+
+[Bot1 Deck]
+Jace's Defeat
+Mox Sapphire
+Mox Pearl
+Swamp x4
+Island
+Mountain
+Swamp x8
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Jace's Defeat.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt
+Bot1.Library.Top = Island

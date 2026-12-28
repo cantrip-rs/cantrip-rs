@@ -1,0 +1,37 @@
+# Jace's Defeat counters a blue instant (Opt) that is not a Jace planeswalker spell: the counter happens and there is no scry, so
+# Bot1 is never asked to arrange cards and the Island on top stays there.
+
+[Bot1 Deck]
+Jace's Defeat
+Mox Sapphire
+Mox Pearl
+Swamp x4
+Island
+Mountain
+Swamp x8
+
+[Bot2 Deck]
+Opt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Opt.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jace's Defeat.Cast(Stack.Opt)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot2.Graveyard = Opt
+Bot1.Library.Top = Island

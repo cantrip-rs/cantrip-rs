@@ -1,0 +1,57 @@
+# Jace's Defeat ({1}{U}): "Counter target blue spell. If it was a Jace planeswalker spell, scry 2." Bot1 casts Mox Sapphire and Mox
+# Pearl on turn 1. On turn 2 Bot2 casts four Moxen and taps them for {2}{U}{U} to cast Jace, the Mind Sculptor; Bot1 answers in
+# Bot2's turn with Mox Sapphire (U) and Mox Pearl for Jace's Defeat. The Jace is countered and the scry sees the Island and Mountain
+# on top: Bot1 puts the Mountain on top.
+
+[Bot1 Deck]
+Jace's Defeat
+Mox Sapphire
+Mox Pearl
+Swamp x4
+Island
+Mountain
+Swamp x8
+
+[Bot2 Deck]
+Jace, the Mind Sculptor
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire#1.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Jace, the Mind Sculptor.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jace's Defeat.Cast(Stack.Jace, the Mind Sculptor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Island)
+
+[Expect]
+Bot2.Graveyard = Jace, the Mind Sculptor
+Bot1.Library.Top = Mountain
