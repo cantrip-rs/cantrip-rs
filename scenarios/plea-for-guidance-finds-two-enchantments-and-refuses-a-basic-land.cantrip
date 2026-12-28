@@ -1,0 +1,54 @@
+# Plea for Guidance: "Search your library for up to two enchantment cards, reveal them, put them into your hand, then shuffle." Six mana: Black
+# Lotus (White, three) and three Moxen. Bot1 finds Pacifism and Journey to Nowhere (both enchantments); a basic Plains is refused, since it
+# is not an enchantment (CR 205.2a), and three enchantments are one too many.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Plea for Guidance
+Plains
+Island
+Plains
+Pacifism
+Island
+Journey to Nowhere
+Forest x20
+Pacifism
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plea for Guidance.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+! Bot1.Search(Pacifism; Journey to Nowhere; Pacifism)
+Bot1.Search(Pacifism; Journey to Nowhere)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Sapphire
+Bot1.Hand = Island; Journey to Nowhere; Pacifism; Plains
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 23
+Bot1.Revealed = Journey to Nowhere; Pacifism
+Stack.Count = 0
+Bot1.Shuffles = 1
