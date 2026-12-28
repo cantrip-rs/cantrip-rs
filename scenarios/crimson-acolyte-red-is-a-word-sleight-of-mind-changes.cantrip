@@ -1,0 +1,44 @@
+# Crimson Acolyte: both its own "protection from red" and the one its ability gives name a color word of its text (CR 612.2). Sleight of Mind changes
+# red to blue throughout, so the Acolyte has protection from blue and gives Memnite the same.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Sapphire
+Crimson Acolyte
+Memnite
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Crimson Acolyte.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Crimson Acolyte)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Crimson Acolyte.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crimson Acolyte.ProtectionFrom = Blue
+Bot1.Battlefield.Memnite.ProtectionFrom = Blue

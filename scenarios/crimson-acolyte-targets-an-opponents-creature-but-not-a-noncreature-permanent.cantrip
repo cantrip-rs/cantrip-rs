@@ -1,0 +1,56 @@
+# Crimson Acolyte's {W} targets any creature, so Bot1 may give Bot2's Bloodfire Dwarf protection from red, and Bot2's Lightning Bolt cannot
+# target the Dwarf afterwards. Bot1 cannot target Bot2's Mountain, which is not a creature. Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Plains
+Crimson Acolyte
+Savannah Lions
+Island x4
+Plains
+Plains
+Island x20
+[Bot2 Deck]
+Mountain
+Bloodfire Dwarf
+Lightning Bolt
+Island x5
+Island
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Bloodfire Dwarf.Cast
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Crimson Acolyte.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Crimson Acolyte.Activate(Mountain)
+Bot1.Battlefield.Crimson Acolyte.Activate(Bloodfire Dwarf)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bloodfire Dwarf)
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Bloodfire Dwarf.Power = 1

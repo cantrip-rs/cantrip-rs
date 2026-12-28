@@ -1,0 +1,55 @@
+# Crimson Acolyte's protection from red is only from red: Savannah Lions, protected on turn 5, is still a legal target for Bot2's blue
+# Unsummon the same turn, which returns it to Bot1's hand.
+
+[Bot1 Deck]
+Plains
+Crimson Acolyte
+Savannah Lions
+Island x4
+Plains
+Plains
+Island x20
+[Bot2 Deck]
+Unsummon
+Island x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Crimson Acolyte.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Crimson Acolyte.Activate(Savannah Lions)
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.ProtectionFrom = Red
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot2.Graveyard = Unsummon
