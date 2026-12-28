@@ -1,0 +1,26 @@
+# Telim'Tor's Darts costs {2} and {T}: with only the Mountain's one red mana on turn 3 (Mox Ruby stays untapped), the activation is
+# refused for cost and Bot2 stays at 20. The Darts stays untapped (CR 601.2h: a cost that cannot be paid is not paid).
+[Bot1 Deck]
+Black Lotus
+Mountain
+Telim'Tor's Darts
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Telim'Tor's Darts.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Telim'Tor's Darts.Activate(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Telim'Tor's Darts.Tapped = false

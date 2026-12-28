@@ -1,0 +1,6 @@
+{
+  "name": "Telim'Tor's Darts",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}: This artifact deals 1 damage to target player or planeswalker."
+}
