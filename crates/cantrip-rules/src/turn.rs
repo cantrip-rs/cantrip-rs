@@ -215,6 +215,11 @@ fn advance(game: &mut Game) {
             ops::record_player_control(&mut cx, &controllers);
         }
         expire_combat_watchers(&mut cx);
+        // "Until end of combat on your next turn" permissions of the player whose turn it is, granted on an earlier turn.
+        let over = |p: &PlayPermission| p.grant.expiry == Expiry::EndOfCombatOnYourNextTurn && p.player == turn.active && turn.number > p.turn;
+        if game.state.permissions.iter().any(over) {
+            game.state.permissions_retain(|p| !over(p));
+        }
     }
     let s = &mut game.state;
     // Removing every creature from combat also happens when the phase or turn ended early.
@@ -3322,7 +3327,8 @@ pub(crate) fn cleanup(cx: &mut Cx) -> R<()> {
                 && match p.grant.expiry {
                     Expiry::Never => true,
                     Expiry::EndOfTurn => false,
-                    Expiry::EndOfYourNextTurn => !(p.player == active && number > p.turn),
+                    // The turn had no combat phase to end the second at, if it still stands.
+                    Expiry::EndOfYourNextTurn | Expiry::EndOfCombatOnYourNextTurn => !(p.player == active && number > p.turn),
                     Expiry::UntilYourNextEndStep | Expiry::UntilYourNextStep(_) | Expiry::UntilNextTurnOf(_) | Expiry::WhileControls(_) | Expiry::UntilAnotherExiledWith(_) => true,
                 }
         });
