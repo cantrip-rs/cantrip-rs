@@ -1,0 +1,49 @@
+# Rishkar's ability is for any kind of counter (its ruling): Channeler Initiate, with three -1/-1 counters on itself, has
+# "{T}: Add {G}." beside its own ability. After its own ability has removed all three it has no counter and only its own
+# ability, which can no longer be activated either. Rishkar targets nothing ("up to two").
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Rishkar, Peema Renegade
+Channeler Initiate
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Rishkar, Peema Renegade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Channeler Initiate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Channeler Initiate)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Channeler Initiate.Activate(Ability: {T}: Add {G})
+? Bot1.Mana = {G}
+[T7 Bot1.Main1]
+Bot1.Battlefield.Channeler Initiate.Activate(Ability: Remove; Color: U)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Channeler Initiate.Activate(Ability: Remove; Color: U)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Channeler Initiate.Activate(Ability: Remove; Color: U)
+? Bot1.Mana = {U}
+[T13 Bot1.Main1]
+! Bot1.Battlefield.Channeler Initiate.Activate
+[Expect]
+Bot1.Battlefield.Channeler Initiate.Counters.MinusOneMinusOne = (absent)
+Bot1.Battlefield.Channeler Initiate.Power = 3
+Bot1.Battlefield.Channeler Initiate.Tapped = false
