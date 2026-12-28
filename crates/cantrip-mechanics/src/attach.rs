@@ -182,7 +182,8 @@ pub fn may_attach_to(g: &mut dyn Game, player: PlayerId, equipment: ObjectId, cr
 
 /// "You may attach this Equipment to it" (CR 701.3a) as a trigger's effect, "it" the permanent the trigger is about: `may_attach_to`
 /// for the ability's controller, this Equipment and that creature. Doc Ock's Tentacles, Quintessential Katana, Cloak and Dagger,
-/// Diviner's Wand and Dredging Claw print it.
+/// Diviner's Wand, Dredging Claw, Hero's Blade, Thornbite Staff and Sword of the Squeak print it, and Shielded by Faith's "attach
+/// this Aura to that creature".
 pub fn may_attach_to_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(creature) = item.subject else { return Ok(()) };
     may_attach_to(g, item.controller, item.object, creature, Purpose::Attach)
