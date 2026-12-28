@@ -1,0 +1,46 @@
+# "You create a Treasure token for each opponent dealt damage": Malcolm hits Bot2 and Goblin Tomb Raider, also a Pirate, hits Bot3 at
+# the same time. That is one trigger and two Treasures. Three turns later both hit Bot2, and that is one more: the earlier damage to
+# Bot3 is not counted.
+
+[Bot1 Deck]
+Gleemox x4
+Malcolm, Keen-Eyed Navigator
+Goblin Tomb Raider
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Bot3 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Malcolm, Keen-Eyed Navigator.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goblin Tomb Raider.Cast
+[T4 Bot1.Attackers]
+Bot1.Attack(Malcolm, Keen-Eyed Navigator > Bot2; Goblin Tomb Raider > Bot3)
+[T4 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token#2.Token = true
+? Bot1.Battlefield.Treasure Token#3 = (absent)
+[T7 Bot1.Attackers]
+Bot1.Attack(Malcolm, Keen-Eyed Navigator > Bot2; Goblin Tomb Raider > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot3.Life = 18
+Bot1.Battlefield.Treasure Token#3.Token = true
+Bot1.Battlefield.Treasure Token#4 = (absent)
