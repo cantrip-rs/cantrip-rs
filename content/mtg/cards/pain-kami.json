@@ -1,0 +1,8 @@
+{
+  "name": "Pain Kami",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{X}{R}, Sacrifice this creature: It deals X damage to target creature."
+}
