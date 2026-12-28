@@ -1,0 +1,75 @@
+# Starfield Mystic: "Enchantment spells you cast cost {1} less to cast" (only yours: CR 601.2f) and "Whenever an enchantment you
+# control is put into a graveyard from the battlefield, put a +1/+1 counter on this creature". Turn 2: Bot2 cannot cast Pacifism
+# ({1}{W}) with one Plains. Turn 3: Bot1 casts Pacifism on Bot2's Memnite for {W} (Mox Pearl alone); its Aura, on an opponent's
+# permanent, is still yours (the ruling), so destroying it puts a counter on the Mystic. The Disenchant, no enchantment, costs all of {1}{W}. Turn 5: Disenchant on Bot2's Flood, an
+# enchantment the opponent controls, adds none.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Starfield Mystic
+Pacifism
+Disenchant
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Plains
+Memnite
+Flood
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Starfield Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Pacifism.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+? Bot1.Battlefield.Plains.Tapped = False
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Pacifism)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Starfield Mystic.Counters.PlusOnePlusOne = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Flood.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Flood)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Starfield Mystic.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Starfield Mystic.Power = 3
+Bot1.Battlefield.Starfield Mystic.Toughness = 3
