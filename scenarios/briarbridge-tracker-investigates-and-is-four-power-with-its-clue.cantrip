@@ -1,0 +1,52 @@
+# Briarbridge Tracker (2/3, {2}{G}): "Vigilance", "When this creature enters, investigate." and "As long as you control a token, this
+# creature gets +2/+0." Bot1 casts five Moxen on turn 1, then the Tracker from Mox Emerald (G), Mox Jet and Mox Ruby. Before the enters
+# trigger resolves there is no token and the Tracker is a plain 2/3; once the Clue is made it is a 4/3. On turn 3 it attacks and stays
+# untapped, because vigilance means attacking does not cause it to tap (CR 604.1, 111.1, 613.4c, 702.20b).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Briarbridge Tracker
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Briarbridge Tracker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Briarbridge Tracker.Power = 2
+? Bot1.Battlefield.Clue Token = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token.Token = true
+? Bot1.Battlefield.Briarbridge Tracker.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Briarbridge Tracker > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Briarbridge Tracker.Power = 4
+Bot1.Battlefield.Briarbridge Tracker.Toughness = 3
+Bot1.Battlefield.Briarbridge Tracker.Tapped = false
+Bot1.Battlefield.Clue Token.Token = true
+Bot2.Life = 16
