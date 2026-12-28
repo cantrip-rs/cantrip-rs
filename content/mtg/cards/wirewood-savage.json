@@ -1,0 +1,8 @@
+{
+  "name": "Wirewood Savage",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever a Beast enters, you may draw a card."
+}

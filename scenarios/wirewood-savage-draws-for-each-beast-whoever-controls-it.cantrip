@@ -1,0 +1,50 @@
+# Omniscience makes every spell free. A second Show and Tell puts a Kalonian Tusker onto each side together. "Whenever a Beast
+# enters" sees both: two triggers. Bot1 draws for the first and declines the second.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Wirewood Savage
+Show and Tell
+Kalonian Tusker
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Kalonian Tusker
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Wirewood Savage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Show and Tell.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kalonian Tusker)
+Bot2.Choose(Kalonian Tusker)
+Bot1.Triggers(Wirewood Savage; Wirewood Savage)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Library.Count = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Library.Count = 19
+Bot2.Library.Count = 15
