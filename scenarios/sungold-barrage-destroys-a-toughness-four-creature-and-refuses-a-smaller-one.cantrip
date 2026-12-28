@@ -1,0 +1,67 @@
+# Sungold Barrage ({2}{W}, an instant) is cast by Bot1 on Bot2's turn. Bot2's Kraken Hatchling (0/4) has toughness exactly 4 and
+# is destroyed. The refused targets are Bot2's Hill Giant (3/3), whose toughness is 3, and Bot2's Onakke Ogre (4/2), whose power
+# is 4 and toughness 2.
+
+[Variant]
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Sungold Barrage
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Kraken Hatchling
+Hill Giant
+Onakke Ogre
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Onakke Ogre.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Battlefield.Mox Ruby#4.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+! Bot1.Hand.Sungold Barrage.Cast(Bot2.Battlefield.Hill Giant)
+! Bot1.Hand.Sungold Barrage.Cast(Bot2.Battlefield.Onakke Ogre)
+Bot1.Hand.Sungold Barrage.Cast(Bot2.Battlefield.Kraken Hatchling)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Bot2.Battlefield = Hill Giant; Mox Ruby; Mox Ruby; Mox Ruby; Mox Ruby; Mox Sapphire; Onakke Ogre
+Bot2.Graveyard = Kraken Hatchling; Black Lotus
