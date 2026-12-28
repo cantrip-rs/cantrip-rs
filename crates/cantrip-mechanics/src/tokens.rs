@@ -3194,6 +3194,26 @@ pub static DRAGON_5_5: CardDef = CardDef {
     ..token!(Dragon)
 };
 
+/// The 5/5 red Dragon Spirit creature token with flying (CR 111.4). Goro-Goro, Disciple of Ryusei and Goro-Goro and Satoru
+/// make it.
+pub static DRAGON_SPIRIT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(5),
+    toughness: Some(5),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..token!(Dragon Spirit)
+};
+
+/// "Create a 5/5 red Dragon Spirit creature token with flying" (CR 111.1, 701.7) as an ability's whole effect: one `DRAGON_SPIRIT`
+/// under the ability's controller, the card file listing it in its `EXTRA`. Goro-Goro, Disciple of Ryusei and Goro-Goro and
+/// Satoru print it.
+pub fn create_a_dragon_spirit(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &DRAGON_SPIRIT, 1)?;
+    Ok(())
+}
+
 /// A 6/6 red Dragon creature token with flying. Utvara Hellkite, Mega Flare (kicked) and The Misty Mountains Cold make it.
 pub static DRAGON_6_6: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Red)),
