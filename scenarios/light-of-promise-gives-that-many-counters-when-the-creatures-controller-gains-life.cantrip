@@ -1,0 +1,56 @@
+# Light of Promise: "Enchanted creature has 'Whenever you gain life, put that many +1/+1 counters on this creature.'" Bot1
+# enchants Bot2's Grizzly Bears. Bot1's Healing Salve on itself does nothing to it; Bot2's gives it three counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Light of Promise
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Grizzly Bears
+Healing Salve
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Light of Promise.Cast(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 23
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 3
+Bot2.Battlefield.Grizzly Bears.Power = 5
