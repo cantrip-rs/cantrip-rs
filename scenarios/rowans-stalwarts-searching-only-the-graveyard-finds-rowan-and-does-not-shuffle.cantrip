@@ -1,0 +1,65 @@
+# Rowan's Stalwarts: Wheel of Fortune makes Bot1 discard Rowan, Fearless Sparkmage into its graveyard (Black Lotus goes there too, sacrificed for mana).
+# Bot1 then plays an Island and casts Rowan's Stalwarts. Bot1 answers "Graveyard only", so the library is not searched and not shuffled (CR 701.23,
+# 701.24): Rowan is found in the graveyard and put into the hand, and the library keeps its order (Forest on top after the Wheel draw).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Rowan, Fearless Sparkmage
+Wheel of Fortune
+Rowan's Stalwarts
+Island x4
+Swamp x2
+Forest x2
+Mountain
+Plains x2
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rowan's Stalwarts.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Choose(Rowan, Fearless Sparkmage)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Rowan, Fearless Sparkmage; Swamp; Swamp
+Bot1.Battlefield.Rowan's Stalwarts.Power = 5
+Bot1.Graveyard = Wheel of Fortune; Black Lotus
+Bot1.Library = Forest; Forest; Mountain; Plains; Plains
+Bot1.Revealed = Rowan, Fearless Sparkmage
+Bot1.Shuffles = 0
