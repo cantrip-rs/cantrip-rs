@@ -1,0 +1,6 @@
+{
+  "name": "Strider Harness",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1 and has haste.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)"
+}
