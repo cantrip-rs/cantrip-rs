@@ -1,0 +1,60 @@
+# Spiteful Blow: "Destroy target creature and target land." The first target refuses Bot2's Swamp and the second refuses
+# Bot2's Ornithopter; each has two legal targets beside the refused one.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Forest
+Spiteful Blow
+Swamp x20
+
+[Bot2 Deck]
+Gleemox x6
+Swamp
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Spiteful Blow.Cast
+! Bot1.Target(Bot2.Battlefield.Swamp)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Swamp; Llanowar Elves
+Bot1.Battlefield.Forest.Tapped = false
