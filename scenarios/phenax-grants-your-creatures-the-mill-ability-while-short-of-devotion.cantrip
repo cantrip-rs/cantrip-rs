@@ -1,0 +1,61 @@
+# Phenax with devotion below seven (CR 700.5) is no creature but still gives the ability: Hill Giant (toughness 3) mills Bot2
+# three, and Bot2's own Hill Giant has no ability. On turn 7 the Giant is murdered in response to a second activation: its
+# toughness as it last existed mills three more (the ruling).
+
+[Bot1 Deck]
+Phenax, God of Deception
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Hill Giant
+Swamp
+Murder
+Swamp
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phenax, God of Deception.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Phenax, God of Deception.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Hill Giant.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Hill Giant.Activate(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 9
+Bot1.Battlefield.Phenax, God of Deception.Power = (absent)

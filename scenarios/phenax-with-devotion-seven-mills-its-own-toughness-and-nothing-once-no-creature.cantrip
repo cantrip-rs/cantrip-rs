@@ -1,0 +1,68 @@
+# Devotion to blue and black of six leaves Phenax no creature (CR 700.5); Walking Corpse makes it exactly seven, and Phenax is a
+# creature and grants itself the ability, milling its toughness 7.
+# On turn 7 he activates it again and Phyrexian Obliterator is murdered in response: no longer a creature, Phenax has no
+# toughness as the ability resolves, so no cards are milled (the ruling).
+
+[Bot1 Deck]
+Phenax, God of Deception
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Swamp
+Swamp
+Phyrexian Obliterator
+Walking Corpse
+Murder
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Phenax, God of Deception.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Phyrexian Obliterator.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+? Bot1.Battlefield.Phenax, God of Deception.Power = (absent)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phenax, God of Deception.Power = 4
+Bot1.Battlefield.Phenax, God of Deception.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 14
+[T7 Bot1.Main1]
+Bot1.Battlefield.Phenax, God of Deception.Activate(Bot2)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Phyrexian Obliterator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 13
+Bot1.Battlefield.Phenax, God of Deception.Power = (absent)
