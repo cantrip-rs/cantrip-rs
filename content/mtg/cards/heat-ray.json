@@ -1,0 +1,6 @@
+{
+  "name": "Heat Ray",
+  "manaCost": "{X}{R}",
+  "type": "Instant",
+  "oracleText": "Heat Ray deals X damage to target creature."
+}
