@@ -1,0 +1,18 @@
+{
+  "name": "Mayor of Avabruck",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Advisor Werewolf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Other Human creatures you control get +1/+1.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "backFace": {
+    "name": "Howlpack Alpha",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Each other creature you control that's a Werewolf or a Wolf gets +1/+1.\nAt the beginning of your end step, create a 2/2 green Wolf creature token.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+  }
+}

@@ -1,0 +1,52 @@
+# Mayor of Avabruck gives the other Humans you control +1/+1, Howlpack Alpha the other Werewolves and Wolves, one that is both only
+# once (CR 613.4c): Kessig Forgemaster, a Human Werewolf, is pumped by each face, Elite Vanguard by the Mayor alone. Neither pumps
+# itself or a creature of the opponent. Howlpack Alpha makes a Wolf at its controller's end step.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mayor of Avabruck
+Mox Pearl
+Elite Vanguard
+Mountain
+Forest
+Mountain x20
+
+[Bot2 Deck]
+Mox Pearl
+Elite Vanguard
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mayor of Avabruck.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Elite Vanguard.Power = 3
+? Bot1.Battlefield.Elite Vanguard.Toughness = 2
+? Bot1.Battlefield.Mayor of Avabruck.Power = 1
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Elite Vanguard.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Elite Vanguard.Power = 2
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Howlpack Alpha.Power = 3
+? Bot1.Battlefield.Howlpack Alpha.Toughness = 3
+? Bot1.Battlefield.Elite Vanguard.Power = 2
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Elite Vanguard; Howlpack Alpha; Mox Emerald; Mox Jet; Mox Pearl; Wolf Token
+Bot1.Battlefield.Wolf Token.Power = 3
+Bot1.Battlefield.Wolf Token.Toughness = 3
+Bot1.Battlefield.Howlpack Alpha.Power = 3
+Bot2.Battlefield.Elite Vanguard.Power = 2
