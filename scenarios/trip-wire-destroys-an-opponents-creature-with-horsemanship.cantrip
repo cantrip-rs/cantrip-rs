@@ -1,0 +1,43 @@
+# Trip Wire ({2}{G}, "Destroy target creature with horsemanship.") destroys an opponent's Wei Scout, paid with three Moxen.
+# Refused: Bot2's Ornithopter, which has flying but no horsemanship.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Trip Wire
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Pearl
+Wei Scout
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Wei Scout.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Trip Wire.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Trip Wire.Cast(Bot2.Battlefield.Wei Scout)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Wei Scout
+Bot2.Battlefield = Mox Jet; Mox Pearl; Ornithopter
+Bot1.Graveyard = Trip Wire
