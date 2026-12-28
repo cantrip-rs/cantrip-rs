@@ -1,0 +1,48 @@
+# Ashiok's Forerunner: Bot1 casts it off Black Lotus (blue) and two Moxen, then searches its library and graveyard. Ashiok, Sculptor of Fears
+# is on top of the library, so it is found there and put into the hand, and the library is shuffled (CR 701.23, 701.24). The shuffle turns
+# the library over (Reverse), so the Forest at its bottom is on top afterwards. Island is refused: only a card named Ashiok may be taken.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Ashiok's Forerunner
+Island
+Island
+Island
+Ashiok, Sculptor of Fears
+Island x8
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashiok's Forerunner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Ashiok, Sculptor of Fears
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Ashiok, Sculptor of Fears)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Ashiok, Sculptor of Fears; Island; Island; Island
+Bot1.Battlefield.Ashiok's Forerunner.Power = 3
+Bot1.Library.Count = 9
+Bot1.Library.Top = Forest
+Bot1.Revealed = Ashiok, Sculptor of Fears
+Bot1.Shuffles = 1

@@ -1,0 +1,51 @@
+# Ashiok's Forerunner: flash (CR 702.8a) lets Bot1 cast it in Bot2's main phase, when Bot2 passes priority. It enters on Bot2's turn and
+# triggers there; Bot1 declines the search.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Ashiok's Forerunner
+Swamp
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ashiok's Forerunner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Step = Main1
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Ashiok's Forerunner.Power = 3
+Bot1.Battlefield.Ashiok's Forerunner.Toughness = 3
+Bot1.Shuffles = 0
