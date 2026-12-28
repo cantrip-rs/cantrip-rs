@@ -1,0 +1,6 @@
+{
+  "name": "Reckless Handling",
+  "manaCost": "{1}{R}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for an artifact card, reveal it, put it into your hand, shuffle, then discard a card at random. If an artifact card was discarded this way, Reckless Handling deals 2 damage to each opponent."
+}

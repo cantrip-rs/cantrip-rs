@@ -1,0 +1,27 @@
+# Reckless Handling with no artifact card in the library: the search finds nothing and still shuffles. The card discarded at random
+# is a Forest, not an artifact, so Bot2 takes no damage.
+
+[Bot1 Deck]
+Reckless Handling
+Mountain
+Forest x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Reckless Handling.Cast
+Bot1.Search()
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 5
+Bot1.Shuffles = 1
