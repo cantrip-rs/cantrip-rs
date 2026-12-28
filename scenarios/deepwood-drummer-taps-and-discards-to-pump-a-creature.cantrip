@@ -1,0 +1,36 @@
+# Deepwood Drummer: "{G}, {T}, Discard a card: Target creature gets +2/+2 until end of turn" (CR 613.4c). On turn 3 Bot1
+# targets the Drummer itself, which is 3/3 until the end of the turn and 1/1 again on turn 4.
+
+[Bot1 Deck]
+Deepwood Drummer
+Mox Emerald
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Deepwood Drummer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Deepwood Drummer.Activate(Bot1.Battlefield.Deepwood Drummer)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deepwood Drummer.Power = 3
+? Bot1.Battlefield.Deepwood Drummer.Toughness = 3
+? Bot1.Battlefield.Deepwood Drummer.Tapped = true
+? Turn = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Deepwood Drummer.Power = 1
+Bot1.Battlefield.Deepwood Drummer.Toughness = 1
+Bot1.Graveyard = Plains
