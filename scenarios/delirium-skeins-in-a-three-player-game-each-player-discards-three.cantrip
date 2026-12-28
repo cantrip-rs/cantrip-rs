@@ -1,0 +1,42 @@
+# Delirium Skeins: "Each player discards three cards" (CR 101.4). In a game of three, Bot1, then Bot2, then Bot3 choose
+# three cards each, the caster among them.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Delirium Skeins
+Swamp x3
+Island
+Plains x20
+
+[Bot2 Deck]
+Forest x3
+Island x20
+
+[Bot3 Deck]
+Mountain x3
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Delirium Skeins.Cast
+Bot1.Pass
+Bot1.Choose(Swamp; Swamp; Swamp)
+? Bot1.Hand.Count = 4
+Bot2.Choose(Forest; Forest; Forest)
+Bot3.Choose(Mountain; Mountain; Mountain)
+
+[Expect]
+Turn = 1
+Bot1.Hand = Island
+Bot2.Hand.Count = 4
+Bot3.Hand.Count = 4
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard = Forest; Forest; Forest
+Bot3.Graveyard = Mountain; Mountain; Mountain
