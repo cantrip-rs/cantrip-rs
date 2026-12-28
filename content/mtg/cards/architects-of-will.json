@@ -1,0 +1,8 @@
+{
+  "name": "Architects of Will",
+  "manaCost": "{2}{U}{B}",
+  "type": "Artifact Creature — Human Wizard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, look at the top three cards of target player's library, then put them back in any order.\nCycling {U/B} ({U/B}, Discard this card: Draw a card.)"
+}

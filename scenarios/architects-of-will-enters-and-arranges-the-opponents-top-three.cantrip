@@ -1,0 +1,47 @@
+# Architects of Will costs {2}{U}{B} (CR 202.1): four Moxen pay it, Sapphire for blue and Jet for black. Its enters trigger looks at the
+# top three cards of Bot2's library (CR 608.2c) and Bot1 puts them back as Dark Ritual, Lightning Bolt, Giant Growth. Bot2 has drawn
+# nothing yet, so those three are the eighth to tenth cards of its deck.
+
+[Bot1 Deck]
+Architects of Will
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x7
+Lightning Bolt
+Giant Growth
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Architects of Will.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Lightning Bolt; Giant Growth; Dark Ritual
+Bot1.Arrange(Dark Ritual; Lightning Bolt; Giant Growth)
+
+[Expect]
+Bot1.Battlefield.Architects of Will.Power = 3
+Bot1.Battlefield.Architects of Will.Toughness = 3
+Bot2.Library = Dark Ritual; Lightning Bolt; Giant Growth; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Island
+Stack.Count = 0
