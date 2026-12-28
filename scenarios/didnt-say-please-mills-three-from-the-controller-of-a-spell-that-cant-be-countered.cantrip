@@ -1,0 +1,47 @@
+# Didn't Say Please (CR 701.6, 701.17a): Vexing Shusher can't be countered; it is a legal target all the same, resolves, and its
+# controller still mills three (the ruling). The cost is paid from the Moxen exactly ({1}{U}{U}).
+
+[Bot1 Deck]
+Didn't Say Please
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Vexing Shusher
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Vexing Shusher.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Didn't Say Please.Cast(Stack.Vexing Shusher)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Vexing Shusher.Power = 2
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard = Didn't Say Please

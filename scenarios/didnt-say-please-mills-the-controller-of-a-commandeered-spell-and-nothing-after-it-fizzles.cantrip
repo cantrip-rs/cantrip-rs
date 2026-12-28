@@ -1,0 +1,47 @@
+# "Its controller" (CR 109.5): Bot1 commandeers Bot2's Lightning Bolt and counters it, so Bot1, not its owner Bot2, mills three.
+# A second Didn't Say Please aimed at the same Bolt finds it gone and does nothing, the mill included (CR 608.2b).
+
+[Bot1 Deck]
+Commandeer
+Didn't Say Please
+Didn't Say Please
+Thought Collapse
+Psychic Strike
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Hand.Commandeer.Cast(Stack.Lightning Bolt; Ability: Exile)
+Bot1.Choose(Thought Collapse; Psychic Strike)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Didn't Say Please#1.Cast(Stack.Lightning Bolt)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Didn't Say Please.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot1.Graveyard.Count = 8
+Bot2.Graveyard = Lightning Bolt

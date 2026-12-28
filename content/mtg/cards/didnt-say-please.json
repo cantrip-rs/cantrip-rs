@@ -1,0 +1,6 @@
+{
+  "name": "Didn't Say Please",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Its controller mills three cards."
+}
