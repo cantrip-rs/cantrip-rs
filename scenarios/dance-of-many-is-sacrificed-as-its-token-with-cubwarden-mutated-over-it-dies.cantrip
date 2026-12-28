@@ -1,0 +1,72 @@
+# Cubwarden mutates over the Ornithopter token Dance of Many made. The merged permanent is no token (CR 731.2d), but it is the same
+# object (CR 731.2c), and "the token" is the object the linked ability created (CR 607.1): Murder has Dance of Many sacrificed.
+
+[Shuffles]
+Keep
+Keep
+
+[Bot1 Deck]
+Gleemox x4
+Ornithopter
+Dance of Many
+Cubwarden
+Gleemox
+Plains x20
+
+[Bot2 Deck]
+Gleemox x3
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Dance of Many.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Token = true
+[T5 Bot1.Upkeep]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Cubwarden.Cast(Bot1.Battlefield.Ornithopter#2; Ability: Mutate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cubwarden.Power = 3
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Cubwarden)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Dance of Many; Cubwarden

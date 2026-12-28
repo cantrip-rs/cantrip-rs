@@ -24,11 +24,14 @@ fn exile_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "When the token leaves the battlefield" (CR 603.6c, 603.10a): for each of the tokens (`the_token`), as it leaves.
+/// "When the token leaves the battlefield" (CR 603.6c, 603.10a): for each of the tokens (`the_token`), as it leaves. One that a
+/// card has mutated over is a token no longer (CR 731.2d), but still the object the linked ability created (CR 607.1, 731.2c).
 fn when_token_leaves_battlefield(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { old, from, .. }
-            if from.is(ZoneKind::Battlefield) && q.obj(*old).token && the_token(q, q.linked_to(asker)).contains(old) =>
+            if from.is(ZoneKind::Battlefield)
+                && (q.obj(*old).token || q.state().merge_of(*old).is_some())
+                && the_token(q, q.linked_to(asker)).contains(old) =>
         {
             Fired::PLAIN
         }
