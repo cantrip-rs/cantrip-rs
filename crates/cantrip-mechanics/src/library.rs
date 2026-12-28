@@ -578,6 +578,49 @@ pub fn may_search_for_a_creature_onto_the_battlefield(g: &mut dyn Game, item: &S
     Ok(())
 }
 
+/// "A card named [name]" for a search (CR 201.2a, 701.23): `(may, ask, rule)`, the two questions of "You may search your library
+/// and/or graveyard for a card named [name]" and the rule that finds the card by any of its names wherever it is (`partner_with::named`).
+/// `may` and `ask` are for `may_search_library_and_or_graveyard_named_to_hand`; a search that is not a "may" uses `ask` and `rule`
+/// alone with `search_zone_and_or_library_to_hand`. Expands to a block: use it inside a function, as `let (may, ask, rule) = ...`.
+#[macro_export]
+macro_rules! named_card_search {
+    ($name:literal) => {{
+        use $crate::partner_with::api::{select::part, Choice, Query, Question, SelectFn, Verdict};
+        const MAY: Question = Question::new(
+            "SearchLibrary",
+            concat!("search your library and/or graveyard for ", $name, "?"),
+            "Reveal it and put it into your hand",
+            "Search",
+            "Don't search",
+        );
+        const ASK: Question = Question::new(
+            "SearchLibrary",
+            concat!("search your library and graveyard for ", $name, "?"),
+            "Reveal it and put it into your hand, then shuffle. If you don't, you search only your graveyard and must take a card that fits",
+            "Search both",
+            "Graveyard only",
+        );
+        fn named(q: &dyn Query, choice: &Choice, _: u32) -> Verdict {
+            $crate::partner_with::named(q, choice, $name)
+        }
+        const PART: $crate::select::Part = part(&(named as SelectFn), 0, concat!("named ", $name));
+        (&MAY, &ASK, $crate::select::cards($crate::select::up_to(1)).with(PART))
+    }};
+}
+
+/// "You may search your library and/or graveyard for a card named [name], reveal it, and put it into your hand. If you search your
+/// library this way, shuffle." (CR 701.23, 701.20a, 701.24): asked first with `may`, and declining searches and shuffles nothing.
+/// Then `search_zone_and_or_library_to_hand` searches the graveyard and, if `ask` ("Search both" or "Graveyard only") says so, the
+/// library too, so the library is shuffled only when it was searched. `named_card_search!` gives `may`, `ask` and `rule` for a
+/// name. Ajani's Aid, Angrath's Fury and Ashiok's Forerunner print it, each for its own name. The same sentence without "you may"
+/// (Tower Winder, Chandra's Outburst) is `search_zone_and_or_library_to_hand` alone, with the macro's `ask` and `rule`.
+pub fn may_search_library_and_or_graveyard_named_to_hand(g: &mut dyn Game, player: PlayerId, source: ObjectId, may: &'static Question, ask: &'static Question, rule: Selection) -> Result<(), Suspend> {
+    if !ask_may_search(g, player, source, may)? {
+        return Ok(());
+    }
+    search_zone_and_or_library_to_hand(g, player, source, &[Zone::graveyard(player)], ask, rule)
+}
+
 /// "Search [`owner`]'s graveyard, hand, and library for [`count`, or all] cards with [a name `named` accepts] and exile them. That
 /// player shuffles" (CR 701.23, 406.2): how many of the cards found reached exile from the hand, for what "for each card
 /// exiled from their hand this way" gives after the shuffle. One search of the three zones (CR 701.23a): `searcher` looks
