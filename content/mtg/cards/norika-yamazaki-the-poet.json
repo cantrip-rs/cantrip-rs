@@ -1,0 +1,11 @@
+{
+  "name": "Norika Yamazaki, the Poet",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Vigilance\nWhenever a Samurai or Warrior you control attacks alone, you may cast target enchantment card from your graveyard this turn.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
