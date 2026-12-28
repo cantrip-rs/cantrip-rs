@@ -1,0 +1,6 @@
+{
+  "name": "Oppression",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player casts a spell, that player discards a card."
+}
