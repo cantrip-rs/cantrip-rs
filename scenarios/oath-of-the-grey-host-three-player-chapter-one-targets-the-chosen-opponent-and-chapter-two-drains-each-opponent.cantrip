@@ -1,0 +1,88 @@
+# Oath of the Grey Host in a three-player game. Bot1 casts it on T10 with four Swamps. Chapter I (T10) targets Bot3 only: Bot1 may not
+# target itself, and Bot3 alone makes a Food, with Bot1's own. Chapter II (T13) drains each opponent for 3 (Bot2 and Bot3 both 20 -> 17) and
+# makes Bot1 a Treasure. Chapter III (T16) makes three Spirits and the Saga is sacrificed after it.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Oath of the Grey Host
+Swamp
+Swamp
+Forest
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Oath of the Grey Host.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Food Token = (absent)
+? Bot3.Battlefield.Food Token.Token = true
+? Bot1.Battlefield.Food Token.Token = true
+? Bot2.Life = 20
+? Bot3.Life = 20
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 17
+? Bot3.Life = 17
+? Bot1.Life = 20
+? Bot1.Battlefield.Treasure Token.Token = true
+? Bot1.Battlefield.Oath of the Grey Host.Counters.Lore = 2
+[T16 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Oath of the Grey Host = (absent)
+? Bot1.Battlefield.Count = 9
+
+[Expect]
+Bot1.Graveyard = Oath of the Grey Host
+Bot1.Battlefield.Food Token.Token = true
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Life = 20
+Bot2.Life = 17
+Bot3.Life = 17
+Bot3.Battlefield.Food Token.Token = true
+Bot2.Battlefield.Food Token = (absent)
+Stack.Count = 0
