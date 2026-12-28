@@ -1,0 +1,14 @@
+# New Benalia untaps on turn 3 and taps for {W}; the mana ability is not tapped on arrival.
+[Bot1 Deck]
+New Benalia
+Plains x6
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.New Benalia.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.New Benalia.Activate
+? Bot1.Mana = {W}
+[Expect]
+Bot1.Battlefield.New Benalia.Tapped = true

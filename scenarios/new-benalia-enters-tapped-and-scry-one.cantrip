@@ -1,0 +1,14 @@
+# New Benalia enters tapped, and its enters trigger scries one: the Mountain on top is put on the bottom, so the Island is on top when turn 1 ends.
+[Bot1 Deck]
+New Benalia
+Plains x6
+Mountain
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.New Benalia.Play
+? Bot1.Battlefield.New Benalia.Tapped = true
+Bot1.Arrange( | Mountain)
+[Expect]
+Bot1.Library.Top = Island
