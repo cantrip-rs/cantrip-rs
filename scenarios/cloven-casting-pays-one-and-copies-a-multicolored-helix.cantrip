@@ -1,0 +1,61 @@
+# Cloven Casting {5}{U}{R}: "Whenever you cast a multicolored instant or sorcery spell, you may pay {1}. If you do, copy that spell."
+# Turn 1 Bot1 casts Cloven Casting with four Moxen and Black Lotus (three red): seven mana, blue from Mox Sapphire, red from Mox Ruby.
+# On turn 3 (the eighth card is drawn) Bot1 casts Lightning Helix ({R}{W}) at Bot2 and pays {1} with Mox Sapphire. The copy targets
+# Bot2 too: Helix's copy and original each deal 3 and gain Bot1 3, so Bot1 is at 26 and Bot2 at 14.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Black Lotus
+Cloven Casting
+Plains
+Lightning Helix
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cloven Casting.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Helix.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 26
+Bot2.Life = 14
+Bot1.Graveyard = Lightning Helix; Black Lotus
+Bot1.Graveyard.Count = 2
