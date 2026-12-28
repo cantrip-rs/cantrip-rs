@@ -1,0 +1,30 @@
+# Haunt of the Dead Marshes: its enter trigger "scry 1" looks at Savannah Lions, and Bot1 puts it on the bottom
+# (Arrange( | Savannah Lions)), so the Island that was ninth is on top afterwards.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Haunt of the Dead Marshes
+Island
+Swamp
+Swamp
+Island
+Savannah Lions
+Island
+Swamp x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Haunt of the Dead Marshes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Savannah Lions)
+
+[Expect]
+Bot1.Library.Top = Island

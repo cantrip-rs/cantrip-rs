@@ -1,0 +1,8 @@
+{
+  "name": "Haunt of the Dead Marshes",
+  "manaCost": "{B}",
+  "type": "Creature — Nightmare Elf",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "When this creature enters, scry 1.\n{2}{B}: Return this card from your graveyard to the battlefield tapped. Activate only if you control a legendary creature."
+}

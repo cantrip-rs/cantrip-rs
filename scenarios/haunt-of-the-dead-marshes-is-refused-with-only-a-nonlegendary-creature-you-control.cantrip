@@ -1,0 +1,54 @@
+# Haunt of the Dead Marshes in Bot1's graveyard after Bot2's Lightning Bolt. Bot1 controls Dune Beetle, a creature that is not
+# legendary, so "a legendary creature" is not met; Mox Jet, Swamp and Island are floating for {2}{B} so only the condition refuses.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Haunt of the Dead Marshes
+Dune Beetle
+Island
+Swamp
+Swamp
+Savannah Lions
+Island
+Swamp x10
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Haunt of the Dead Marshes.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Savannah Lions | )
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Haunt of the Dead Marshes)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Haunt of the Dead Marshes
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dune Beetle.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Graveyard.Haunt of the Dead Marshes.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Haunt of the Dead Marshes
+Bot1.Battlefield = Swamp; Mox Jet; Island; Dune Beetle
