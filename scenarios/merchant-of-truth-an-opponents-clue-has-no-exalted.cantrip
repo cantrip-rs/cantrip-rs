@@ -1,0 +1,53 @@
+# Merchant of Truth: "Clues YOU control have exalted." (CR 702.83a, 109.5). Bot2's Thraben Inspector makes Bot2 a Clue. Bot1's Memnite attacks alone and Bot1 controls no Clue:
+# it deals 1.
+# On turn 5 Merchant attacks alone for 2, and the Inspector, without flying, can't block it (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Merchant of Truth
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Merchant of Truth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Mox Pearl; Thraben Inspector; Clue Token
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Merchant of Truth > Bot2)
+! Bot2.Block(Thraben Inspector > Merchant of Truth)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17

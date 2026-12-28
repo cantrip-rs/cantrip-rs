@@ -1,0 +1,83 @@
+# Merchant of Truth: "Clues you control have exalted" (CR 613.1f, 702.83). Two Thraben Inspectors make two Clues (turn 5 and turn 7),
+# so Merchant of Truth attacking alone on turn 7 gets +1/+1 for each of the two instances: 2/5 becomes 4/7, and Bot2 (no creatures,
+# so nothing can block it) goes from 20 to 16. Merchant itself has no exalted instance: it is not a Clue. Black Lotus is the only
+# sacrificed mana source; the Plains and the Thraben casts pay the rest.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Black Lotus
+Merchant of Truth
+Thraben Inspector
+Thraben Inspector
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Merchant of Truth.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Merchant of Truth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merchant of Truth.Power = 2
+? Bot1.Battlefield.Merchant of Truth.Toughness = 5
+? Bot1.Battlefield.Merchant of Truth.Types = Creature
+? Bot1.Battlefield.Merchant of Truth.Subtypes = Angel; Detective
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Merchant of Truth > Bot2)
+Bot1.Triggers(Clue Token; Clue Token)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Merchant of Truth.Power = 4
+? Bot1.Battlefield.Merchant of Truth.Toughness = 7
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Battlefield.Count = 9
