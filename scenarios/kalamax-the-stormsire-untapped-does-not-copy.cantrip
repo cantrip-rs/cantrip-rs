@@ -1,0 +1,54 @@
+# Kalamax, the Stormsire: "if Kalamax is tapped" is an intervening "if" (CR 603.4). Kalamax is cast on turn 1 and does not attack on
+# turn 3, so it is untapped when Bot1 casts its first instant of the turn, Lightning Bolt at Bot2. No copy is made (Stack.Count is 1,
+# only the Bolt), no counter is put on Kalamax, and the Bolt deals its 3 to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Kalamax, the Stormsire
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kalamax, the Stormsire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 17
+Bot1.Battlefield.Kalamax, the Stormsire.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Kalamax, the Stormsire.Tapped = false
+Bot1.Graveyard = Lightning Bolt

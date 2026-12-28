@@ -1,0 +1,60 @@
+# Kalamax, the Stormsire: "your first instant spell each turn" looks at the whole turn (the ruling). On turn 3 Bot1 casts Lightning Bolt while
+# Kalamax is untapped, so it is not copied (20 to 17). Kalamax then attacks and is tapped (17 to 13). The second Bolt, in the second main
+# phase, is the turn's second instant, so it is not copied either (13 to 10), and Kalamax has no counter.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Kalamax, the Stormsire
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kalamax, the Stormsire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Attack(Kalamax, the Stormsire > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Kalamax, the Stormsire.Tapped = true
+? Bot2.Life = 13
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Life = 10
+Bot1.Battlefield.Kalamax, the Stormsire.Counters.PlusOnePlusOne = (absent)

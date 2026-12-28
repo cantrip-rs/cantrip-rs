@@ -1,0 +1,80 @@
+# Kalamax, the Stormsire: "If an effect copies an instant spell multiple times, Kalamax's last ability triggers that many times" (the ruling).
+# On turn 5 Bot1 casts Storm King's Thunder for X = 2 and then Lightning Bolt. Kalamax is untapped, so it copies neither; the Thunder's delayed
+# ability copies the Bolt twice, and Kalamax gets a +1/+1 counter for each copy before either of them resolves.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Kalamax, the Stormsire
+Storm King's Thunder
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kalamax, the Stormsire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Storm King's Thunder.Cast(X: 2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Triggers(Kalamax, the Stormsire; Kalamax, the Stormsire)
+? Stack.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+? Bot2.Life = 20
+? Bot1.Battlefield.Kalamax, the Stormsire.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Life = 11
+Bot1.Battlefield.Kalamax, the Stormsire.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Kalamax, the Stormsire.Tapped = false

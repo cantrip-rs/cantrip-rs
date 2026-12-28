@@ -1,0 +1,73 @@
+# Kalamax, the Stormsire: "your first instant spell each turn". Kalamax attacks on turn 3 (20 to 16), so it is tapped in the second
+# main phase. The first Lightning Bolt Bot1 casts at Bot2 is copied (copy aimed at Bot1, 20 to 17; Kalamax gets its counter), and the
+# original deals 3 (16 to 13). The second Bolt cast that turn is not the first instant, so it is not copied: it deals its 3 to Bot2
+# (13 to 10), and Kalamax keeps its one counter.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Kalamax, the Stormsire
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kalamax, the Stormsire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kalamax, the Stormsire > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 13
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 10
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 10
+Bot1.Battlefield.Kalamax, the Stormsire.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
