@@ -1,0 +1,73 @@
+# Vacuumelt replicated once (CR 702.56a): {2}{U} plus replicate {2}{U} is six mana with two blue (Mox Sapphire and an Island). The
+# original returns Bot2's Llanowar Elves; the copy, given a new target, returns its Birds of Paradise (CR 707.10c). Bot2 keeps its Forests.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Vacuumelt
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Birds of Paradise
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Birds of Paradise.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vacuumelt.Cast(Bot2.Battlefield.Llanowar Elves; Kicked: 1)
+Bot1.Target(Bot2.Battlefield.Birds of Paradise)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 2
+Bot1.Graveyard = Vacuumelt

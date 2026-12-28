@@ -1,0 +1,57 @@
+# Vacuumelt {2}{U}: return target creature to its owner's hand (CR 400.3, 608.2b). Unreplicated, it costs three mana: Mox Sapphire
+# (blue), Mox Ruby and Mox Pearl. Bot2's Llanowar Elves, cast on its turn 2, goes back to Bot2's hand; its Forest stays.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Vacuumelt
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Forest
+Forest
+Llanowar Elves
+Llanowar Elves
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Vacuumelt.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Vacuumelt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 8
+Bot2.Graveyard.Count = 1
+Stack.Count = 0
+Bot2.Battlefield = Forest
+Bot1.Graveyard = Vacuumelt
