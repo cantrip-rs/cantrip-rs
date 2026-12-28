@@ -1,0 +1,8 @@
+{
+  "name": "Rustspore Ram",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Sheep",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, destroy target Equipment."
+}
