@@ -1,0 +1,51 @@
+# Sprouting Goblin kicked searches for a land card with a basic land type: Tropical Island, nonbasic (ruling), but not Strip
+# Mine. Its {R}, {T}, Sacrifice a land ability draws a card, and with no land its
+# cost can't be paid.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mountain
+Sprouting Goblin
+Island x3
+Tropical Island
+Strip Mine
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sprouting Goblin.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Strip Mine)
+Bot1.Search(Tropical Island)
+? Bot1.Shuffles = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Sprouting Goblin.Activate(Cost: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sprouting Goblin.Activate
+Bot1.Choose(Mountain)
+? Stack.Count = 1
+? Bot1.Battlefield.Mountain = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Tropical Island
+Bot1.Revealed = Tropical Island
+Bot1.Graveyard = Mountain; Black Lotus
+Bot1.Battlefield.Sprouting Goblin.Tapped = true

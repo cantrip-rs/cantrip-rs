@@ -1,0 +1,31 @@
+# Sprouting Goblin cast without kicker: the intervening "if it was kicked" keeps the trigger from happening, so nothing is
+# searched or shuffled. Its kicker is {G}: with {R}{R}{R} it can't be paid.
+
+[Bot1 Deck]
+Black Lotus
+Sprouting Goblin
+Island x10
+Tropical Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Sprouting Goblin.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Sprouting Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sprouting Goblin.Power = 2
+Bot1.Searches = 0
+Bot1.Shuffles = 0
