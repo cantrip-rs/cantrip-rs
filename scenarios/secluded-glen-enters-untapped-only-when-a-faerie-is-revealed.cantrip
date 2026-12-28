@@ -1,0 +1,29 @@
+# Revealing a Faerie card (CR 701.20a) lets it enter untapped and tap for {B}; declining leaves the second one tapped, which
+# taps for {U} later.
+
+[Bot1 Deck]
+Secluded Glen
+Secluded Glen
+Animating Faerie
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Secluded Glen.Play
+Bot1.Accept
+Bot1.Choose(Animating Faerie)
+? Bot1.Battlefield.Secluded Glen.Tapped = false
+Bot1.Battlefield.Secluded Glen.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Hand.Secluded Glen.Play
+Bot1.Decline
+? Bot1.Battlefield.Secluded Glen#2.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Secluded Glen#2.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Secluded Glen#1.Types = Land
