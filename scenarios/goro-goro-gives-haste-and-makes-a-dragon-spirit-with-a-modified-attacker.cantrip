@@ -1,0 +1,63 @@
+# Goro-Goro, Disciple of Ryusei: "{R}: Creatures you control gain haste until end of turn. {3}{R}{R}: Create a 5/5 red Dragon
+# Spirit creature token with flying. Activate only if you control an attacking modified creature." (CR 700.9, 602.5). Haste lets
+# Memnite attack the turn it comes in. With Goro-Goro equipped but not attacking and only Memnite attacking, the token can't be
+# made; with the equipped Goro-Goro attacking it can.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Goro-Goro, Disciple of Ryusei
+Bonesplitter
+Memnite
+Mountain
+Black Lotus
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Goro-Goro, Disciple of Ryusei.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goro-Goro, Disciple of Ryusei.Activate(Ability: haste)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Haste
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Goro-Goro, Disciple of Ryusei)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot1.Battlefield.Goro-Goro, Disciple of Ryusei.Activate(Ability: Dragon)
+[T3 Bot1.Main1]
+Bot1.Attack(Goro-Goro, Disciple of Ryusei > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Goro-Goro, Disciple of Ryusei.Activate(Ability: Dragon)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Spirit Token.Power = 5
+? Bot1.Battlefield.Dragon Spirit Token.Toughness = 5
+? Bot1.Battlefield.Dragon Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Dragon Spirit Token.Colors = Red
+? Bot1.Battlefield.Dragon Spirit Token.Subtypes = Dragon; Spirit
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
