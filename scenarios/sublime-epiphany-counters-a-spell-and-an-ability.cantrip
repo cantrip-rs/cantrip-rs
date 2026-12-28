@@ -1,0 +1,62 @@
+# Sublime Epiphany, all five modes: Bot2 casts Shock at Bot1 and, holding priority, pings Bot1 with Prodigal Sorcerer. Both are
+# countered, so Bot1 takes no damage; the Sorcerer returns to its owner's hand, Bot1's Ornithopter is copied and Bot1 draws (CR
+# 700.2d, 701.6a).
+
+[Bot1 Deck]
+Sublime Epiphany
+Black Lotus
+Black Lotus
+Mox Sapphire
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Prodigal Sorcerer
+Shock
+Black Lotus
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sublime Epiphany.Cast
+Bot1.Modes(1; 2; 3; 4; 5)
+Bot1.Target(Stack.Shock)
+Bot1.Target(Stack.Prodigal Sorcerer)
+Bot1.Target(Bot2.Battlefield.Prodigal Sorcerer)
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Shock; Black Lotus
+Bot2.Battlefield.Prodigal Sorcerer = (absent)
+Bot1.Battlefield.Ornithopter#2.Toughness = 2
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Sublime Epiphany; Black Lotus; Black Lotus

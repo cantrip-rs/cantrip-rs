@@ -1,0 +1,6 @@
+{
+  "name": "Sublime Epiphany",
+  "manaCost": "{4}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one or more —\n• Counter target spell.\n• Counter target activated or triggered ability.\n• Return target nonland permanent to its owner's hand.\n• Create a token that's a copy of target creature you control.\n• Target player draws a card."
+}

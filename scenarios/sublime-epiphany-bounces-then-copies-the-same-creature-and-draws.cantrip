@@ -1,0 +1,62 @@
+# Sublime Epiphany, modes 3, 4 and 5: the Grizzly Bears is returned and a token copy of it, as it last existed, is made (the
+# card's ruling: targets are checked once, as it resolves), then Bot1 draws. The third mode takes no land and the fourth
+# none of the opponent's creatures (CR 700.2d, 608.2c, 115.1).
+
+[Bot1 Deck]
+Sublime Epiphany
+Grizzly Bears
+Black Lotus
+Sol Ring
+Mox Sapphire
+Mox Emerald
+Island
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sublime Epiphany.Cast
+Bot1.Modes(3; 4; 5)
+! Bot1.Target(Bot1.Battlefield.Island)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand = Grizzly Bears; Island; Island
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Graveyard = Sublime Epiphany; Black Lotus
