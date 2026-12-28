@@ -1,0 +1,25 @@
+{
+  "name": "Runo Stromkirk",
+  "manaCost": "{1}{U}{B}",
+  "type": "Legendary Creature — Vampire Cleric",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen Runo enters, put up to one target creature card from your graveyard on top of your library.\nAt the beginning of your upkeep, look at the top card of your library. You may reveal that card. If a creature card with mana value 6 or greater is revealed this way, transform Runo.",
+  "keywords": [
+    "Flying"
+  ],
+  "backFace": {
+    "name": "Krothuss, Lord of the Deep",
+    "colorIndicator": [
+      "Black",
+      "Blue"
+    ],
+    "type": "Legendary Creature — Kraken Horror",
+    "power": 3,
+    "toughness": 5,
+    "oracleText": "Flying\nWhenever Krothuss attacks, create a tapped and attacking token that's a copy of another target attacking creature. If that creature is a Kraken, Leviathan, Octopus, or Serpent, create two of those tokens instead.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

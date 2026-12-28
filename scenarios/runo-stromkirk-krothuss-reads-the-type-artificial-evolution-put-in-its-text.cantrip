@@ -1,0 +1,42 @@
+# Artificial Evolution changes Kraken to Thopter in Krothuss's text (CR 612.2): an attacking Ornithopter is copied twice.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Swamp
+Runo Stromkirk
+Ornithopter
+Island
+Artificial Evolution
+Colossal Dreadmaw
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Runo Stromkirk.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Krothuss, Lord of the Deep)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Kraken)
+Bot1.Modes(Thopter)
+Bot1.Attack(Krothuss, Lord of the Deep; Ornithopter)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter#3.Token = true
+Bot1.Battlefield.Count = 7

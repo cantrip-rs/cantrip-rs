@@ -1,0 +1,54 @@
+# Runo puts the creature card from the graveyard on top; revealed in the upkeep with mana value 6 it transforms him, and stays on top
+# to be drawn. Krothuss, attacking with Kraken Hatchling, makes two tapped and attacking copies of the Kraken (CR 508.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Entomb
+Runo Stromkirk
+Kraken Hatchling
+Island
+Island x8
+Colossal Dreadmaw
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Colossal Dreadmaw)
+Bot1.Hand.Runo Stromkirk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Colossal Dreadmaw)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Runo Stromkirk.Keywords = Flying
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kraken Hatchling.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Revealed = Colossal Dreadmaw
+? Bot1.Battlefield.Krothuss, Lord of the Deep.Transformed = true
+[T3 Bot1.Main1]
+? Bot1.Hand = Colossal Dreadmaw
+Bot1.Attack(Krothuss, Lord of the Deep; Kraken Hatchling)
+[T3 Bot1.Blockers]
+? Combat.Attackers.Count = 4
+? Bot1.Battlefield.Kraken Hatchling#2.Tapped = true
+? Bot1.Battlefield.Kraken Hatchling#3.Token = true
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Island; Kraken Hatchling; Kraken Hatchling; Kraken Hatchling; Krothuss, Lord of the Deep; Mox Jet; Mox Sapphire
+Bot2.Life = 17

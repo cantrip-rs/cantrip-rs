@@ -1,0 +1,54 @@
+# Revealing Serra Angel, mana value 5, doesn't transform Runo, and neither does a Colossal Dreadmaw kept hidden; revealed two turns
+# later it does. With nothing in the graveyard his first ability has no target. Ornithopter is none of the four types: one token.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Swamp
+Runo Stromkirk
+Ornithopter
+Island
+Island
+Serra Angel
+Colossal Dreadmaw
+Colossal Dreadmaw
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Runo Stromkirk.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Serra Angel
+Bot1.Accept
+? Bot1.Revealed = Serra Angel
+? Bot1.Battlefield.Runo Stromkirk.Power = 1
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Runo Stromkirk.Power = 1
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Attack(Krothuss, Lord of the Deep; Ornithopter)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Krothuss, Lord of the Deep.Power = 3
+Bot1.Battlefield.Krothuss, Lord of the Deep.Keywords = Flying
+Bot1.Battlefield.Ornithopter#2.Token = true
+Bot1.Battlefield.Count = 6
+Bot2.Life = 17
