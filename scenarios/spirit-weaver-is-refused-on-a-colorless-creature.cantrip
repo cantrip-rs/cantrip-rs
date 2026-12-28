@@ -1,0 +1,42 @@
+# Spirit Weaver: its target must be green or blue (CR 115.1, 105.2). Bot2's Ornithopter is colorless, so it is not a legal target and the
+# ability is not offered, even with {2} available (CR 602.2b). Black Lotus pays {1}{W} on turn 1; the Forest and Plains pay on turn 3, and the
+# Ornithopter stays 0/2.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Spirit Weaver
+Plains
+Forest
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Spirit Weaver.Activate(Target: Ornithopter)
+? Bot2.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
