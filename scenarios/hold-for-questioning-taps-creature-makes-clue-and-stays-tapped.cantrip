@@ -1,0 +1,51 @@
+# Hold for Questioning ({3}{U} Aura, enchant creature or planeswalker): turn 7 it enchants Grizzly Bears. Its ETB taps the Bears and
+# investigates (a Clue for Bot1), and the Bears doesn't untap in Bot1's untap step on turn 9.
+[Bot1 Deck]
+Forest
+Forest
+Grizzly Bears
+Hold for Questioning
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hold for Questioning.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Hold for Questioning.AttachedTo = Grizzly Bears
