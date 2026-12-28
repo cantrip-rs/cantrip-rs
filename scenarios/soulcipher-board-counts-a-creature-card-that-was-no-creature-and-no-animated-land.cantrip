@@ -1,0 +1,56 @@
+# "Whenever a creature card is put into your graveyard": Memnite, made a Treasure that is no creature by Minimus Containment, is a
+# creature card in the graveyard and takes an omen counter off. Mutavault that dies while it is a creature is a land card there and
+# takes none.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Soulcipher Board
+Memnite
+Mox Pearl
+Black Lotus
+Minimus Containment
+Mutavault
+Mox Ruby
+Shock
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soulcipher Board.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Minimus Containment.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Types = Artifact
+Bot1.Battlefield.Memnite.Activate(Color: Blue)
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Soulcipher Board.Counters.Omen = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Mutavault.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mutavault.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Mutavault)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Mutavault; Shock; Minimus Containment; Memnite; Black Lotus
+Bot1.Battlefield.Soulcipher Board.Counters.Omen = 2

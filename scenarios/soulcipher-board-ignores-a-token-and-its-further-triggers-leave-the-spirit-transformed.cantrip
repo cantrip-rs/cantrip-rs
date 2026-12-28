@@ -1,0 +1,66 @@
+# A Goblin token that dies takes off no omen counter (the ruling), a creature card that dies does. Three creature cards discarded with
+# two counters left trigger three times: the second transforms it, and the third doesn't turn it back (CR 701.27g).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Soulcipher Board
+Mox Jet
+One with Nothing
+Memnite
+Ornithopter
+Mox Ruby
+Dragon Fodder
+Shock
+Shock
+Grizzly Bears
+Elvish Visionary
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Soulcipher Board.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dragon Fodder.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Goblin Token#1)
+[T7 Bot1.Main2]
+? Bot1.Battlefield = Goblin Token; Island; Memnite; Mox Jet; Mox Ruby; Mox Sapphire; Soulcipher Board
+? Bot1.Battlefield.Soulcipher Board.Counters.Omen = 3
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+[T9 Bot1.Main2]
+? Bot1.Battlefield.Soulcipher Board.Counters.Omen = 2
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soulcipher Board.Counters.Omen = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Cipherbound Spirit.Counters.Omen = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Cipherbound Spirit.Power = 3
+Bot1.Battlefield.Cipherbound Spirit.Transformed = true
