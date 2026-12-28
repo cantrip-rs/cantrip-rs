@@ -1,0 +1,73 @@
+# Kalamax, the Stormsire: "Whenever you cast your first instant spell each turn, if Kalamax is tapped, copy that spell. You may choose
+# new targets for the copy." and "Whenever you copy an instant spell, put a +1/+1 counter on Kalamax." Kalamax is cast on turn 1 with
+# three Moxes and a Mountain, and attacks on turn 3 (4 damage, 20 to 16), so it is tapped in the second main phase. Bot1 casts
+# Ornithopter, which is no instant and is not copied, and then Lightning Bolt at Bot2: the second spell of the turn but its first instant, so
+# Kalamax copies it, and Bot1 aims the copy at itself (3 damage, 20 to 17). The copy being made puts a +1/+1 counter on Kalamax (4/4 to 5/5). The original Bolt then deals 3 to Bot2 (16 to 13).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Kalamax, the Stormsire
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kalamax, the Stormsire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Kalamax, the Stormsire > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+? Bot1.Battlefield.Kalamax, the Stormsire.Counters.PlusOnePlusOne = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 13
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 13
+Bot1.Battlefield.Kalamax, the Stormsire.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Kalamax, the Stormsire.Tapped = true
+Bot1.Graveyard = Lightning Bolt
