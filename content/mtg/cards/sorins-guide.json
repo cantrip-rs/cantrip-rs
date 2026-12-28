@@ -1,0 +1,8 @@
+{
+  "name": "Sorin's Guide",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library and/or graveyard for a card named Sorin, Vampire Lord, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
