@@ -1,0 +1,51 @@
+# Lava Axe ({4}{R}): 5 damage to target player or planeswalker. Turn 2: Bot2 has Chandra, Acolyte of Flame (loyalty 4).
+# Turn 3: five mana (Mountain, Mox Ruby, Mox Jet, Mox Emerald, Island) pay for Lava Axe, which kills Chandra. A mutant that refuses planeswalkers rejects the cast.
+
+[Bot1 Deck]
+Lava Axe
+Mountain
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Chandra, Acolyte of Flame
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Chandra, Acolyte of Flame.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lava Axe.Cast(Bot2.Battlefield.Chandra, Acolyte of Flame)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Graveyard = Chandra, Acolyte of Flame
+Bot1.Graveyard = Lava Axe
