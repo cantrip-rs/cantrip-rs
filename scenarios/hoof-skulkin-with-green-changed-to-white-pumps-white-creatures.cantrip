@@ -1,0 +1,56 @@
+# Sleight of Mind changes "green" to "white" in Hoof Skulkin's text (CR 612.2): with {3} ready its ability is refused the green Llanowar Elves and takes the
+# white Savannah Lions, which is 3/2.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Hoof Skulkin
+Mox Sapphire
+Sleight of Mind
+Mox Emerald
+Llanowar Elves
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hoof Skulkin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Hoof Skulkin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Hoof Skulkin.Activate(Target: Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Hoof Skulkin.Activate(Target: Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 3
+Bot1.Battlefield.Savannah Lions.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
