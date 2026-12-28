@@ -1,0 +1,51 @@
+# Ultimate Price {1}{B} ("destroy target monocolored creature"): Bot1 destroys its own black Acolyte of Xathrid on T3, paid by Mox Jet ({B}) and Mox Emerald.
+# Refused: Bot2's Ornithopter (colourless, so not monocolored). Bot2's Llanowar Elves is a second legal creature and stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Acolyte of Xathrid
+Ultimate Price
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Acolyte of Xathrid.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Ultimate Price.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Ultimate Price.Cast(Bot1.Battlefield.Acolyte of Xathrid)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Graveyard = Ultimate Price; Acolyte of Xathrid
+Bot1.Battlefield = Mox Jet; Mox Emerald
+Bot2.Battlefield = Forest; Llanowar Elves; Ornithopter

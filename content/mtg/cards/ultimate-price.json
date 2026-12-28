@@ -1,0 +1,6 @@
+{
+  "name": "Ultimate Price",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target monocolored creature."
+}
