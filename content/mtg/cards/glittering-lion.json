@@ -1,0 +1,8 @@
+{
+  "name": "Glittering Lion",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Prevent all damage that would be dealt to this creature.\n{3}: Until end of turn, this creature loses \"Prevent all damage that would be dealt to this creature.\" Any player may activate this ability."
+}
