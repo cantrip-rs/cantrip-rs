@@ -411,11 +411,15 @@ mod tests {
     fn every_label_that_names_a_changeable_word() {
         const DECIDED: &[&str] = &[
             "Black Market Connections | \u{2022} Hire a Mercenary | label",
+            "Blue Mage's Cane | Spirit of the Whalaqee | label",
             "Boggart Mob | Champion a Goblin | rules text",
             "Breeches, Eager Pillager | Whenever a Pirate you control attacks, choose one that hasn't been chosen this turn | rules text",
             "Changeling Berserker | Champion a creature | rules text",
             "Changeling Hero | Champion a creature | rules text",
             "Changeling Titan | Champion a creature | rules text",
+            "Cloud's Limit Break | {0} | rules text",
+            "Cloud's Limit Break | {1} | rules text",
+            "Cloud's Limit Break | {3}{W} | rules text",
             "Dathon and Picard at El-Adrel | \u{2022} Shaka, When the Walls Fell | label",
             "Davros, Dalek Creator | At the beginning of your end step, create a 3/3 black Dalek artifact creature token with menace if an opponent lost 3 or more life this turn. Then each opponent who lost 3 or more life this turn faces a villainous choice | rules text",
             "Dread Presence | Whenever a Swamp you control enters, choose one | rules text",
