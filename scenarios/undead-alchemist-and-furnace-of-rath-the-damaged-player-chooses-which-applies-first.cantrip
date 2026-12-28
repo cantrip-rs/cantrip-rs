@@ -1,0 +1,50 @@
+# Undead Alchemist beside another replacement of the same damage (CR 616.1): Bot2, who would be dealt it, chooses. With Furnace of
+# Rath first the damage is 8 and Bot2 mills eight; with the Alchemist first Bot2 mills four and nothing is left to double.
+
+[Bot1 Deck]
+Undead Alchemist
+Furnace of Rath
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Undead Alchemist.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Furnace of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 22
+Bot1.Attack(Undead Alchemist > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(Furnace of Rath)
+? Bot2.Library.Count = 14
+[T5 Bot1.Main1]
+? Bot2.Library.Count = 13
+Bot1.Attack(Undead Alchemist > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(Undead Alchemist)
+
+[Expect]
+Bot2.Library.Count = 9
+Bot2.Life = 20

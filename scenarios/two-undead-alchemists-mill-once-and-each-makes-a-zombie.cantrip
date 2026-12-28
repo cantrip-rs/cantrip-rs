@@ -1,0 +1,50 @@
+# Two Undead Alchemists: the damage is replaced once, so Bot2 mills 4 and not 8, and each Alchemist's ability makes a Zombie
+# for the milled creature card, the second finding it already exiled (both rulings).
+
+[Bot1 Deck]
+Undead Alchemist
+Undead Alchemist
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x8
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Undead Alchemist#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Undead Alchemist.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Undead Alchemist#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard.Count = 4
+Exile.Count = 1
+Bot1.Battlefield.Zombie Token#2.Power = 2
+Bot1.Battlefield.Zombie Token#1.Power = 2
+Bot1.Battlefield.Count = 6
