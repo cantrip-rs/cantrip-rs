@@ -1,0 +1,6 @@
+{
+  "name": "Saltblast",
+  "manaCost": "{3}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target nonwhite permanent."
+}
