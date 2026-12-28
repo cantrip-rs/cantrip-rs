@@ -1,0 +1,59 @@
+# "Elf" is a word of the Saga's text in all three chapters (CR 612.2). Bot1 changes it to Bear with Artificial Evolution while the Saga is a
+# spell. Chapter I (T1) mills three Islands and returns Grizzly Bears, which Faithless Looting had put in the graveyard before, and
+# Elvish Mystic beside it is refused. Chapter II (T3) puts the counter on the Bears, and in chapter III (T5) the Bears' attack triggers.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Artificial Evolution
+Faithless Looting
+Grizzly Bears
+Harald Unites the Elves
+Elvish Mystic
+Island
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Faithless Looting.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Elvish Mystic)
+Bot1.Hand.Harald Unites the Elves.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Harald Unites the Elves; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Elvish Mystic)
+Bot1.Choose(Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Power = 2
+? Bot2.Battlefield.Hill Giant.Toughness = 2
