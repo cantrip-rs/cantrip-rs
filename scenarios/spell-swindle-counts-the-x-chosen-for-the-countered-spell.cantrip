@@ -1,0 +1,40 @@
+# The mana value of a spell with {X} in its cost uses the value chosen for X (CR 202.3e). Bot2 casts Blaze ({X}{R}) with X =
+# 2: its mana value is 3, so Spell Swindle makes three Treasures, not one.
+
+[Bot1 Deck]
+Gleemox x5
+Spell Swindle
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Blaze
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Blaze.Cast(Bot1; X: 2)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Spell Swindle.Cast(Blaze)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Blaze; Black Lotus
+Bot1.Battlefield.Treasure Token#3.Token = true
+Bot1.Battlefield.Treasure Token#4 = (absent)
