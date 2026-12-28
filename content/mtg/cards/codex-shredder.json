@@ -1,0 +1,6 @@
+{
+  "name": "Codex Shredder",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "{T}: Target player mills a card. (They put the top card of their library into their graveyard.)\n{5}, {T}, Sacrifice this artifact: Return target card from your graveyard to your hand."
+}
