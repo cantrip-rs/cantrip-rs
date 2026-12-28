@@ -1,0 +1,24 @@
+# Ravenous Bloodseeker costs {1}{R}. Mox Emerald and Mox Jet make two mana, enough in number, but none is red: the cast
+# can't be paid.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Ravenous Bloodseeker
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Ravenous Bloodseeker.Cast(Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
+Bot1.Graveyard.Count = 0
