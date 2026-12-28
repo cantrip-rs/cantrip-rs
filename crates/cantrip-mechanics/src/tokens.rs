@@ -2126,6 +2126,9 @@ pub static CAT_GREEN: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 1/1 green Cat creature token (CR 111.1). Rin and Seri, Inseparable and Waiting in the Weeds create this exact token.
+pub static CAT_GREEN_1_1: CardDef = CardDef { power: Some(1), toughness: Some(1), ..CAT_GREEN };
+
 /// "Create [COUNT] 1/1 white Cat creature tokens with lifelink" (CR 701.7, 111.1): every token is made at once, as one event,
 /// under the ability's controller, the card file listing `CAT_LIFELINK` in its `EXTRA`. Basri, Tomorrow's Champion makes one;
 /// Cubwarden and Regal Caracal make two.
