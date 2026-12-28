@@ -1,0 +1,6 @@
+{
+  "name": "Riveteers Ascendancy",
+  "manaCost": "{B}{R}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you sacrifice a creature, you may return target creature card with lesser mana value from your graveyard to the battlefield tapped. Do this only once each turn."
+}

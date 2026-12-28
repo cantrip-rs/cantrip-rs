@@ -1,0 +1,86 @@
+# Sacrificing Gray Ogre (mana value 3) may target only the lesser Grizzly Bears: Hill Giant and the other Gray Ogre are refused.
+# Declining leaves the once each turn unused (CR 603.2h), so sacrificing Hill Giant may return Gray Ogre, tapped. Once done, a
+# third sacrifice that turn triggers nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Riveteers Ascendancy
+Buried Alive
+Gray Ogre
+Hill Giant
+Ashnod's Altar
+Gray Ogre
+Hill Giant
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Riveteers Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre; Hill Giant; Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Gray Ogre)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Hill Giant)
+! Bot1.Target(Hill Giant)
+Bot1.Target(Gray Ogre#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Gray Ogre.Tapped = true
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Gray Ogre)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Gray Ogre = (absent)
+Bot1.Graveyard.Count = 8
