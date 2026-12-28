@@ -1,0 +1,34 @@
+# Shriekgeist: "Whenever this creature deals combat damage to a player, that player mills two cards." In a three-player game it
+# hits Bot3 on turn 4. Bot3 mills its Swamp and its Plains; Bot2 mills nothing.
+
+[Bot1 Deck]
+Black Lotus
+Shriekgeist
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x8
+Swamp
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Shriekgeist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Shriekgeist > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 19
+Bot3.Graveyard = Plains; Swamp
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = Black Lotus
