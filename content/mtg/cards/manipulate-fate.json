@@ -1,0 +1,6 @@
+{
+  "name": "Manipulate Fate",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for three cards, exile them, then shuffle.\nDraw a card."
+}
