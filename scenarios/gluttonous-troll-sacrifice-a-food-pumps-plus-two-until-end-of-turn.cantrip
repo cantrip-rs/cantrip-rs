@@ -1,0 +1,60 @@
+# Gluttonous Troll: "{1}{G}, Sacrifice another nonland permanent: This creature gets +2/+2 until end of turn." On turn 5 Bot1
+# has Mox Emerald's green and a Plains for {1}. The Troll cannot sacrifice itself or a land (CR 701.21a, "another nonland
+# permanent"), so both are refused; the Food token is sacrificed and the Troll is 5/5 until the end of the turn, and 3/3 on the next.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Gluttonous Troll
+Plains x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Gluttonous Troll.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Gluttonous Troll.Activate(Ability: {1}{G})
+! Bot1.Choose(Gluttonous Troll)
+! Bot1.Choose(Plains)
+Bot1.Choose(Food Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gluttonous Troll.Power = 5
+? Bot1.Battlefield.Gluttonous Troll.Toughness = 5
+? Bot1.Battlefield.Food Token = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Gluttonous Troll.Power = 3
+? Bot1.Battlefield.Gluttonous Troll.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Gluttonous Troll.Power = 3
+Bot1.Battlefield.Food Token = (absent)
