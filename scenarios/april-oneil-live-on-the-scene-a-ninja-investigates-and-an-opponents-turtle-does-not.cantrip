@@ -1,0 +1,50 @@
+# April O'Neil, Live on the Scene: "a Mutant, Ninja, or Turtle YOU control" (CR 109.5). Bot2's Turtle-Duck makes nobody a Clue; Bot1's own
+# Ninja of the Deep Hours makes Bot1 one.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+April O'Neil, Live on the Scene
+Ninja of the Deep Hours
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Turtle-Duck
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.April O'Neil, Live on the Scene.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Turtle-Duck.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = April O'Neil, Live on the Scene
+? Bot2.Battlefield = Mox Emerald; Turtle-Duck
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ninja of the Deep Hours.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = April O'Neil, Live on the Scene; Island; Ninja of the Deep Hours; Clue Token
