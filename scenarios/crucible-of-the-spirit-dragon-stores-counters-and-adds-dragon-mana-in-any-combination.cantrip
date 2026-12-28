@@ -1,0 +1,67 @@
+# Three storage counters, then {T}, remove three: three mana in any combination, for Dragon spells and abilities of Dragons only
+# (CR 106.6). It can't cast Lightning Bolt or pay for Timeless Dragon's plainscycling in the hand (the 2014-11-24 ruling); it casts Dragon Hatchling ({1}{R}) and, with a fourth turn's counter, pays for the
+# Hatchling's {R} ability. Removing none adds nothing.
+
+[Bot1 Deck]
+Crucible of the Spirit Dragon
+Mox Pearl
+Lightning Bolt
+Dragon Hatchling
+Timeless Dragon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crucible of the Spirit Dragon.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Crucible of the Spirit Dragon.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Crucible of the Spirit Dragon.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Crucible of the Spirit Dragon.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Crucible of the Spirit Dragon.Counters.Storage = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Crucible of the Spirit Dragon.Activate(Ability: Remove; X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Colors(Red; Red; Blue)
+? Bot1.Battlefield.Crucible of the Spirit Dragon.Counters.Storage = (absent)
+? Bot1.Mana = {U} (DragonSpellsOrAbilitiesOfPermanents) {R}{R} (DragonSpellsOrAbilitiesOfPermanents)
+! Bot1.Hand.Lightning Bolt.Cast(Mana: short)
+! Bot1.Hand.Timeless Dragon.Activate(Mana: short)
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Crucible of the Spirit Dragon.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Crucible of the Spirit Dragon.Activate(Ability: Remove; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Colors(Red)
+Bot1.Battlefield.Dragon Hatchling.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Hatchling.Power = 1
+[T13 Bot1.Main1]
+Bot1.Battlefield.Crucible of the Spirit Dragon.Activate(Ability: Remove; X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Crucible of the Spirit Dragon.Types = Land
+Bot1.Hand.Lightning Bolt.Colors = Red
