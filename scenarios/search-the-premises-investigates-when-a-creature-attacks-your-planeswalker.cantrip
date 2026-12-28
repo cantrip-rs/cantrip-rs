@@ -1,0 +1,41 @@
+# Search the Premises: "attacks you or a planeswalker you control" (CR 508.1b, 508.3a). On turn 4 Bot2's Memnite attacks
+# Bot1's Narset, Parter of Veils and not Bot1: one Clue.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Search the Premises
+Narset, Parter of Veils
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Narset, Parter of Veils.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Search the Premises.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1.Battlefield.Narset, Parter of Veils)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Clue Token#2 = (absent)
