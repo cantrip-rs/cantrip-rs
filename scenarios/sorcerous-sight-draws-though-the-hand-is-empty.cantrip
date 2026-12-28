@@ -1,0 +1,42 @@
+# Omniscience makes every spell free. Bot2 discards its hand with One with Nothing on turn 2. On turn 3 Sorcerous Sight has no
+# card to look at and Bot1 still draws (library 20, less the draw step, less one).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sorcerous Sight
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Swamp
+One with Nothing
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Swamp)
+[T2 Bot2.Main1]
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Sorcerous Sight.Cast(Bot2; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 0
+Bot1.Library.Count = 18
