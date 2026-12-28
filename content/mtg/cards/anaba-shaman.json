@@ -1,0 +1,8 @@
+{
+  "name": "Anaba Shaman",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Minotaur Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}, {T}: This creature deals 1 damage to any target."
+}
