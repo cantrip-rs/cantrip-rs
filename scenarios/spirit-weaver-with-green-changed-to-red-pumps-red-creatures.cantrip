@@ -1,0 +1,56 @@
+# Sleight of Mind changes "green" to "red" in Spirit Weaver's text (CR 612.2): with {2} ready its ability is refused the green Llanowar Elves and takes the red
+# Raging Goblin, which is 1/2.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Spirit Weaver
+Mox Sapphire
+Sleight of Mind
+Mox Emerald
+Llanowar Elves
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Spirit Weaver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Spirit Weaver.Activate(Target: Bot1.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Spirit Weaver.Activate(Target: Bot1.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Raging Goblin.Toughness = 2
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

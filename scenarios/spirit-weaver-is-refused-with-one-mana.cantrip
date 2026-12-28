@@ -1,0 +1,42 @@
+# Spirit Weaver's {2} ability (CR 602.2b, 118.3). Black Lotus (white) pays for the Weaver on turn 1 and one Plains stays untapped, so on turn 3 one mana is
+# available and the ability is refused with Mana: short. Bot2's blue Parapet Watchers, cast with its own Black Lotus on turn 2, is the target and stays 2/2.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Spirit Weaver
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Parapet Watchers
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spirit Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Parapet Watchers.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Spirit Weaver.Activate(Target: Bot2.Battlefield.Parapet Watchers; Mana: short)
+? Bot2.Battlefield.Parapet Watchers.Toughness = 2
+
+[Expect]
+Bot2.Battlefield.Parapet Watchers.Power = 2
+Bot2.Battlefield.Parapet Watchers.Toughness = 2
