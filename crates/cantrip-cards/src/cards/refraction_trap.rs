@@ -48,7 +48,7 @@ pub static CARD: CardDef = CardDef {
     ways: &[way(cost("{W}"), ZoneKind::Hand, "Pay {W}").condition(an_opponent_cast_a_red_instant_or_sorcery)],
     granted_preventions: &[GrantedPreventionDef {
         applies: to_you_or_your_permanents,
-        then: Some(refract),
+        then: Some(PreventionThen::IfPrevented(refract)),
         text: "Prevent the next 3 damage that a source of your choice would deal to you and/or permanents you control this turn. If damage is prevented this way, Refraction Trap deals that much damage to any target.",
         ..prevention::FROM_CHOSEN_SOURCE
     }],

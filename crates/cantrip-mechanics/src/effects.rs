@@ -4730,6 +4730,17 @@ pub fn exile_what_it_became(g: &mut dyn Game, left: ObjectId) -> Vec<ObjectId> {
     g.exile_all(&cards).into_iter().filter(|&c| g.obj(c).zone.is(ZoneKind::Exile)).collect()
 }
 
+/// "Exile it" of an ability whose card remembers what it exiled ("... exiled with this artifact"; CR 607.2a): the cards the permanent
+/// the trigger is about (its subject) became in the graveyard, every card of a merged permanent together (CR 731.3c), if they are
+/// still there (CR 400.7e), exiled with the ability's source. One that left the graveyard first, or never reached it (Rest in Peace),
+/// is not exiled with it. Bag of Devouring, Chaos Shrine's Black Crystal, Serpent's Soul-Jar and Shelob, Dread Weaver print it.
+pub fn exile_what_it_became_with_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Target::Object(left) = item.subject else { return Ok(()) };
+    let cards: Vec<ObjectId> = g.found_all_after_move(left).into_iter().filter(|&card| g.obj(card).zone.is(ZoneKind::Graveyard)).collect();
+    g.exile_with(&cards, g.linked(item), false);
+    Ok(())
+}
+
 /// "Return it to the battlefield under its owner's control" for a "when this dies" ability: the card the permanent became in the
 /// graveyard, if it is still there (CR 400.7e) - each card of a merged permanent, together (CR 731.3c, 101.4) - tapped if
 /// `tapped`, each entering with `counters` (CR 122.6). The permanents that entered; a replacement may have kept one out. Hellcat,
@@ -6931,6 +6942,21 @@ pub fn plus_one_counters_on_this_that_gains_until_end_of_turn<const COUNTERS: i3
     g.add_counters(item.object, CounterKind::PlusOne, COUNTERS);
     g.end_sentence();
     g.add_effect(item.object, item.object, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "Whenever one or more [creatures] ... attack, they gain [keywords] until end of turn" (CR 603.2c, 611.2c): "they" are the
+/// creatures that set the `once_per_batch` ability off, those still on the battlefield as it resolves, whoever controls them then,
+/// and whatever they have become. `KEYWORDS` is a `Keywords` as `u128`. Angelic Guardian and Tyvar the Bellicose print it.
+pub fn they_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let they = g.event_objects(item).to_vec();
+    instruction(g, |g| {
+        for creature in they {
+            if g.is_on_battlefield(creature) {
+                g.add_effect(item.object, creature, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+            }
+        }
+    });
     Ok(())
 }
 

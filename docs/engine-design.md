@@ -624,7 +624,7 @@ searches only the values those players have. An activated ability's defined X is
   leaves out a banned keyword that only the exceptions give; one that is copied is in the copiable values still.
 - **New timestamps (613.7d-g).** An object's timestamp (`Obj::timestamp`) is given as it enters a zone, and given anew,
   on the battlefield, by `GameState::give_new_timestamp` alone, from each event the rules name: an Aura, Equipment or
-  Fortification becoming attached (`ops::attach`, 613.7e), a permanent turned face up (`ops::turn_face_up_as`, 613.7f)
+  Fortification becoming attached (`ops::attach_all`, all one instruction attaches at once, 613.7e), a permanent turned face up (`ops::turn_face_up_as`, 613.7f)
   and a double-faced permanent transformed or converted (`ops::turn_over`, 613.7g; not a merged permanent, 731.2i, nor
   one phasing in, which the rules give none). Every effect of its static abilities reads it (613.7a, the later of it and
   a giver's), so they all move with it; keyword counters it entered with, which read it, keep the old one as their own
@@ -927,7 +927,7 @@ searches only the values those players have. An activated ability's defined X is
   modal one are chosen before X, and `announce::choose_modes` judges their targets with X 0: a card with a mode only some X gives
   a target needs the same question asked there. A permission to
   cast as though it had flash (601.3b, 601.3e) is judged the same way (`cast::as_cast::SpellsAsCast`, open while
-  `priority_options` answers): where one exists (an effect's `CastAsThoughFlash`, a permanent's `flash_rules`) and the spell
+  `priority_options` answers): where one exists (an effect's `CastAsThoughFlash` or `NextSpellAsThoughFlash`, a permanent's `flash_rules`) and the spell
   could differ from the card where it is - a static ability that functions outside the battlefield exists
   (`layers::statics_everywhere`), or the card has a characteristic-defining ability - the offer takes a cast it has not
   judged as having no permission, asks for it where a cast at instant speed could be paid, and is made again once a
@@ -1683,7 +1683,8 @@ event. Of a card that may stay hidden, neither its own replacement effect nor a 
 (`replace::effects_chosen`). Votes cast in secret and
 then revealed are kept by `choosing_in_turn` itself (`ChoicesTold::Together`) and recorded together once the last is cast; while
 one is still to be cast the waiting frame says which of its answers are secret (`Frame::secret`), and a search's world for a seat
-that may not know one is dealt another of its possible answers (`worlds::determinize`). The core asks through `Cx::ask_told`. The host tells such a
+that may not know one is dealt another of its possible answers (`worlds::determinize`). A number chosen so (Wheel of Misfortune)
+has no bound worth listing, so a world guesses it among those up to the highest life total (`possible_answers`), whatever it is. The core asks through `Cx::ask_told`. The host tells such a
 record ahead of the rest of the event (`Session::told_choices`), and one made again as it was, once a concession has the event worked out again, is not told twice.
 
 Damage uses that same life preparation and application within the existing `ops::DamageBatch`, with the four phases
@@ -1900,7 +1901,9 @@ number raised and lowered from 1 to the most (`ANY_NUMBER_OF_TIMES`: what the ma
 the mana that many times over paid at once, its number returned. "When you pay this cost one or more times" triggers once
 for any number above 0 (CR 603.12a), given that number (`reflexive_trigger_counted`), and a modal reflexive ability's "choose up
 to that many" is `ModalDef::up_to_that_many` (`max` `ModalDef::COUNTED`), its most modes read from that count as it is put on
-the stack (`settle::put_trigger`, CR 603.3c, 700.2b) - Tranquil Frillback, Hawkeye, Master Marksman. Not built, because no card in content has one: exchanges of life totals, costs
+the stack (`settle::put_trigger`, CR 603.3c, 700.2b) - Tranquil Frillback, Hawkeye, Master Marksman. "You may choose two" of a
+triggered ability is `ModalDef::may`: a yes or no first (`RequestKind::May`), then exactly that many modes; with a no, or where that
+many can't be chosen (then unasked), it is removed from the stack - Shadrix Silverquill. Not built, because no card in content has one: exchanges of life totals, costs
 that gain life, and an effect a spell or ability makes that a player can't lose life (CR 119.8: "can't lose life this turn").
 
 "Damage can't be prevented" (CR 615.12) is asked by `ops::damage_can_be_prevented` before any prevention: a turn an effect said
@@ -1990,8 +1993,10 @@ left it (CR 616.1f). There are three kinds besides protection's (CR 702.16e, `re
   (`source` is that permanent) takes what the others can't make up for up to all it could prevent there. Nothing is asked where
   the shield covers it all, or only one recipient is hit.
 
-None applies to damage that can't be prevented (CR 615.12): it would prevent nothing, and a shield is not reduced by it; nor
-is the rest of an effect run (every printed one says "if damage is prevented this way" or counts the damage prevented). A
+None prevents damage that can't be prevented, and a shield is not reduced by it (CR 615.12), but what an effect does besides
+follows unless it depends on the prevention: a static ability's `then` runs, and a resolved effect's says by its kind
+(`PreventionThen::IfPrevented`: "if damage is prevented this way", "the damage prevented this way"; `Regardless`: Gatta and
+Luzzu's "prevent that damage and put that many +1/+1 counters on it"). Only those with a rest to run apply to such damage at all. A
 player is not asked to order prevention effects that each prevent all the damage, use nothing up and do nothing else, since the
 order changes nothing (`replace::prevents_all`) - one with a `then`, a static ability's or a resolved effect's, does something only
 if it is the one to prevent the damage, so it is ordered (Fog or The Mindskinner, protection or Anti-Venom's own). Each prevention that prevents something records `Event::DamagePrevented { source, target, amount, combat,
@@ -3078,7 +3083,8 @@ with too few the cast is taken back. The advice counts every card that could be 
 value on the stack is X plus 1 whatever was paid (the ruling).
 
 An additional cost the targets define ("collect evidence X, where X is the total mana value of the permanents this spell
-targets", Urgent Necropsy) is `CardDef::cost_of_targets`, asked once the targets are chosen and added to the total then
+targets", Urgent Necropsy), or whose number the board gives as the total is locked in ("sacrifice half the lands you control",
+Tectonic Split), is `CardDef::cost_of_targets`, asked once the targets are chosen and added to the total then
 (CR 601.2c, 601.2f); one its caster can't pay takes the cast back (CR 601.2h). A batch of zone changes moves an object once
 however many times it is named (`move_together`), by the first of its moves (a later one to another zone is dropped): a
 permanent a spell targets in two slots is destroyed once.
@@ -3592,7 +3598,12 @@ CR 611.2c, 101.2): `resolve::can_be_countered` asks its set of each spell as a c
 the stack as the effect began and one cast later alike, judged on who controls the spell then; the counterspell still resolves
 and does the rest. A rule about spells (`LastingRuleKind::about_spells`) takes in nothing off the stack, and the client shows
 it on the spells it takes in. "The next spell you cast this turn can't be countered" (Mistrise Village) is different - one
-spell, marked as it is cast and used up (`EffectKind::NextSpellCantBeCountered`).
+spell, marked as it is cast and used up (`EffectKind::NextSpellCantBeCountered`). So is "the next spell of the chosen type
+you cast this turn can be cast as though it had flash" (Progenitor's Icon): `EffectKind::NextSpellAsThoughFlash(subtype)` is a
+permission like `CastAsThoughFlash` (`static_rules::flash_effects`) until a spell of the type is cast, which uses up every one of
+them, needed or not (`cast::apply_next_spell_effects`). "The next time target creature adapts this turn, it adapts as though it
+had no +1/+1 counters on it" (Biomancer's Familiar) is used up the same way: `EffectKind::AdaptsAsThoughNoCounters`, on the
+creature, by the next `cantrip_mechanics::adapt` (`Game::begin_to_adapt`), whether or not it had counters.
 
 A static ability may forbid some payments of the costs to cast spells and activate abilities (CR 101.2, 118.3, 601.2h, 602.2b:
 `CardDef::cost_bans`, a `CostBan` asked of the payer, what the cost is for - `CostFor::Spell`, `Ability` or `ManaAbility` - and the
@@ -3777,12 +3788,14 @@ already activated in the limit's span, and holds it to the same count of that ob
 permanent's, one loyalty ability a turn (CR 606.3): `activate::loyalty_available` asks
 `static_rules::loyalty_activations_allowed` once the turn's activation is used, so Urza, Planeswalker's "twice each turn
 rather than only once" is the same ability twice or two of them, and what a resolved ability allows
-(`Game::allow_extra_loyalty_activations`, Comet, Stellar Pup) is added to it.
+(`Game::allow_extra_loyalty_activations`, Comet, Stellar Pup, for one permanent; `EffectKind::ExtraLoyaltyActivation`, The Chain
+Veil, for each planeswalker its controller has, those that come later too) is added to it.
 
 Activation identity is separate from the grouping of linked abilities. `AbilityAcquisition` records the actual grant
 entry, physical donor and equal occurrence within that grant; it is captured before costs on `StackItem::instance`
 and `Event::AbilityActivated::instance`. The acquisition also names the `granter`, the object whose text gave the ability
-(`ObjectId::NONE` for the object's own text), so an ability that refers to its source as "the Equipment that gave it"
+(`ObjectId::NONE` for the object's own text; for one a permanent lends from another that was given it - Drana and Linvala, Marvin - the
+object that gave it to that other, CR 201.5a, `Giver::names`), so an ability that refers to its source as "the Equipment that gave it"
 reads `StackItem::instance.granter`, which is the object's id as it was when the ability went on the stack: a granter
 that has since left the zone it was in is a new object (CR 400.7) and the instruction does nothing to it
 (Trusty Boomerang). Availability conditions and mana callbacks receive the same exact definition
@@ -3979,7 +3992,9 @@ Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Caver
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset
 of the Ancient Way's "a noncreature spell": an artifact creature spell is a creature spell), `ColorlessSpells` only for
 casting a spell colorless as it is on the stack (CR 105.2c: Shrine of the Forsaken Gods; the advice works the card's colors
-out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`), `ManaValue(ManaValueSpells)`
+out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`), `MonocoloredSpells(color)` only for one that is
+exactly that color (CR 105.2a: Throne of Eldraine; printed with no color, "that color" being the chosen one, read as the mana is added),
+`ManaValue(ManaValueSpells)`
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
 `LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), `XCosts` only on a cost that
@@ -4158,6 +4173,11 @@ mana ability changes the text of the spell being paid for while it is on the bat
 mana during the payment, and one with a step that can't be undone (a die roll) before it - and Crypt Rats or Crimson
 Hellkite the one of its ability under Sleight of Mind.
 
+"Spend only mana of the chosen color to activate this ability" (Throne of Eldraine; CR 601.2h by way of 602.2b) is the same
+restriction on a whole cost, with no X in it: `ActivatedDef::spend_only` (`.spend_only(..)`) answers the colors, read as the total cost is
+determined, and `ManaCost::paid_only_with` makes all of the total's generic mana, a cost increase's too, the part only they pay; with
+no color chosen the choice is undefined and the sentence does nothing (CR 607.5a), so any mana pays. The payment, what looks payable and the client's payment go through the X part's code.
+
 The cost carries it once X is announced (`ManaCost::with_x_mana`, then `plus_x`): `generic` is still all the generic mana,
 `not_x` how much of it is not X's, and `x_part` the rest. A cost increase is not X's (Atalya's ruling; `add_generic`, which
 `add_cost`, `ManaCost::plus`, the cost changes and Trinisphere's least use), while a reduction of generic mana takes X's part
@@ -4232,8 +4252,9 @@ pays instead of mana still pays only its own share: delve and improvise the gene
 creature's color.
 
 One type of mana as though it were another ("You may spend white mana as though it were red mana": Sunglasses of Urza) is a
-`CardDef::spend_as_though` rule (`SpendAsThoughRule`: whether a player may spend a unit of one type as though it were
-another, for every payment), kept apart from `AnyMana` and the costs: a permanent with one is found with the other spenders
+`CardDef::spend_as_though` rule (`SpendAsThoughRule`: whether a unit of one type may be spent on a payment as though it were
+another; the rule reads the payment, so Quicksilver Elemental's "blue mana as though it were mana of any color to pay the activation
+costs of this creature's abilities" is one too), kept apart from `AnyMana` and the costs: a permanent with one is found with the other spenders
 (`static_rules::any_mana_spenders`), and only then is it asked (`static_rules::spend_as_though`: for each type, the others it
 may be spent as, chained by CR 609.4a), so a game without one runs as before. While one is in force for the payer, the
 advice matches each unit of mana it judges to the symbols the types it may be spent as pay (`Available::as_though`, asked
@@ -4244,6 +4265,13 @@ wherever that pays what it would not as its own (`ActionOption::spend_as`, `Spen
 {W} as though it were red mana"). Spent so, the unit pays as that type and stays its own - in the pool's history, on X
 (`Event::SpentOnX`), for converge and "if {R} was spent"; whether a rule for one spell was needed counts it as able to pay
 either (`credit_reading`). It is read as each unit is spent, as `AnyMana` is (`spend_any_now`).
+
+A resolved effect may let its controller spend a type of mana so on the abilities it gave alone ("each Horror you control gains all
+activated abilities of target artifact ... You may spend blue mana as though it were mana of any color to activate those abilities",
+Grell Philosopher): `Game::gains_activated_abilities_of` gives the abilities as one instruction, each an `EffectKind::AddAbility`, and
+an `EffectKind::SpendAsAnyColorToActivate` beside them that names their timestamp, which an ability given so carries
+(`Acquired::stamp`). The payment of an activation joins what that allows its ability (`static_rules::activating_as_though`) to the
+relation above, and so does the advice (`Available::for_activation`); an ability no effect gave asks nothing.
 
 Which mana pays which symbol is one relation, `mana::spending::pays(unit, symbol, how)` (#3334): a unit (`ManaGroup`: its
 type, snow source, restriction) pays a `Symbol` (a type, a hybrid pair, X's part only some mana may pay, the rest of the
@@ -4258,9 +4286,13 @@ every symbol any unit pays being generic there. Generic mana, X's part and {S} (
 (`spending::GENERIC`), and a unit that can't pay generic costs (`ManaRestriction::pays_generic`, CR 106.6) doesn't pay what is
 marked: a view keeps count of the symbols it made generic (`ManaCost::as_generic`, `Symbol::Any`), which it does pay (CR 609.4b), and a
 {2/W} is announced before mana pays it, so that only its colored half is (CR 107.4e). Only a player who has such mana has their
-pool and what they could make matched as a flow for it (`Spending::telling_apart`, `Available::tells_apart`); a unit
-that could pay a symbol or generic mana then pays whichever leaves less of the rest unpaid, and a creature tapped for convoke {1} rather
-than its color where that does. Whichever symbols the creatures tapped for convoke pay is the payer's choice (CR 702.51a): the payment
+pool and what they could make matched as a flow for it (`Spending::telling_apart`, `Available::tells_apart`).
+
+The mana a player spends by hand is judged as a set, never bound unit by unit to symbols: the payment keeps every way the units spent
+so far may have paid (`Way`: what is still owed, of the whole and of the mana cost's share, and what of each type went on X; `unit_pays`
+gives what one more unit may leave, `spend_unit` the ways after it), and offers what pays something in any of them that the pool can
+complete. So {R}, {R}, {B} pay {B/R}{R/G} and a generic in that order as in any other. A cost with no hybrid symbol, paid with ordinary
+mana, has one way, and costs what it did. Whichever symbols the creatures tapped for convoke pay is the payer's choice (CR 702.51a): the payment
 offers the mana each way leaves asked for (`convoked_ways`) and pays by itself only where every way the pool can pay spends the same. Plain mana keeps the search's count by color (`Available::fixed`, `flex`),
 built once a board; restricted mana joins it where `Spending::admits` lets it.
 
@@ -4277,7 +4309,7 @@ its color, a hybrid one announced as a half). What reduces the total takes the o
 an additional cost (Morophon's and Edgewalker's rulings) and the player determines the total and applies its reductions in
 any order (CR 601.2f), so the share is the mana cost's symbols the total still has (`ManaCost::paid_with_any_on`). The
 payment's view pays them as the rule says (`as_paid_on`), and a unit of mana pays a symbol outside the share before one in
-it (`spend_on`), never worse for the payer. Which symbol a unit paid is no part of the payment (CR 609.4b), so a rule for
+it (`unit_pays`), never worse for the payer. Which symbol a unit paid is no part of the payment (CR 609.4b), so a rule for
 one spell is used up only by a spell whose mana spent could not have paid without it (`use_up_mana_cost_spend_rule`:
 `paid_with`, a flow from the mana, by type and snow, and the creatures that convoked it to the symbols). The advice judges
 a cast for its mana cost with the share (`Share`, `mana_cost_share_judged`: `Offer::offer`, `covers_total`, `spell_covers`,
@@ -4298,6 +4330,13 @@ on resolution announces just before it is paid (CR 118.13b), and `pay_mana_used`
 (CR 106.12): `produced` is the mana that ability itself added, every restriction counted, told from every player's
 pools before and after it (its tapper's, and another's it adds to) - so a replacement of its mana counts, and the mana a triggered mana ability adds for the same tap
 does not (`pay::window::tapped_for_mana`).
+
+A mana ability that is no tap for mana - an activated one without {T}, a triggered one - is recorded as it resolves as
+`Event::ManaAbilityResolved { source, player, produced }` instead (CR 605.3b, 605.4a), so every mana ability that resolves is
+one record, never two; `Event::mana_ability_resolved` reads either. "Whenever a mana ability of this creature resolves"
+(Tyvar the Bellicose) listens for `EventMask::MANA_ABILITY_RESOLVED`, which a tap for mana is dispatched under too: also one
+that added nothing, which no "tapped for mana" ability triggers on (CR 106.12a). They are only recorded, and looked at for
+triggers only where something in the game could have one (`settle::mana_tap_watched`).
 
 Replacement effects on that mana (CR 106.12b: Damping Sphere's "produces {C} instead of any other type and amount", Mana
 Reflection's "twice as much of that mana", Contamination's {B}) are `ReplacementKind::ManaProduction` effects over a

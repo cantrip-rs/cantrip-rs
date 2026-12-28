@@ -1,0 +1,39 @@
+# Rocco's intervening "if you cast it": put onto the battlefield by Sneak Attack, nothing is searched.
+
+[Bot1 Deck]
+Sneak Attack
+Black Lotus
+Black Lotus
+Rocco, Cabaretti Caterer
+Black Lotus
+Island x2
+Grizzly Bears
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Sneak Attack.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Sneak Attack.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Rocco, Cabaretti Caterer)
+? Bot1.Battlefield.Rocco, Cabaretti Caterer.Power = 3
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Searches = 0
+Bot1.Shuffles = 0

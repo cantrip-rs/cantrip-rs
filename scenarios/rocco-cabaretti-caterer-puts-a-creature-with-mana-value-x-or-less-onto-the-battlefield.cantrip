@@ -1,0 +1,51 @@
+# Rocco, Cabaretti Caterer {X}{R}{G}{W}, "if you cast it, you may search your library for a creature card with mana value X or
+# less, put it onto the battlefield, then shuffle." Cast with X = 2: Centaur Courser (3) and an Island (no creature) are
+# refused and Grizzly Bears (2) is put onto the battlefield. Rocco is exiled by Swords to Plowshares with the trigger on the stack: X is still the 2 it was cast with.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Rocco, Cabaretti Caterer
+Swords to Plowshares
+Island
+Centaur Courser
+Grizzly Bears
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rocco, Cabaretti Caterer.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Rocco, Cabaretti Caterer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Centaur Courser)
+! Bot1.Search(Island)
+Bot1.Search(Grizzly Bears)
+[T1 Bot1.Main2]
+
+[Expect]
+Exile = Rocco, Cabaretti Caterer
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Searches = 1
+Bot1.Shuffles = 1

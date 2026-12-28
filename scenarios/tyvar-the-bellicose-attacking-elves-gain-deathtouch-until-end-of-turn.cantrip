@@ -1,0 +1,51 @@
+# Tyvar the Bellicose: "Whenever one or more Elves you control attack, they gain deathtouch until end of turn." Tyvar
+# and Llanowar Elves attack beside Ornithopter: one trigger, and the two Elves gain it, not Ornithopter nor Elvish
+# Mystic, which stayed home. It is gone the next turn, when Ornithopter attacks alone and nothing triggers.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Mox Emerald
+Mox Jet
+Tyvar the Bellicose
+Llanowar Elves
+Ornithopter
+Elvish Mystic
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tyvar the Bellicose.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Tyvar the Bellicose > Bot2; Llanowar Elves > Bot2; Ornithopter > Bot2)
+? Stack = Tyvar the Bellicose
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tyvar the Bellicose.Keywords = Deathtouch
+? Bot1.Battlefield.Llanowar Elves.Keywords = Deathtouch
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot1.Battlefield.Elvish Mystic.Keywords = (absent)
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Keywords = (absent)
+Bot1.Attack(Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 14

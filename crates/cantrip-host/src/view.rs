@@ -209,6 +209,15 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::CLASS_LEVELS => ManaSpendFilterView::GainingClassLevels,
         r if r == ManaRestriction::FACE_DOWN_SPELLS => ManaSpendFilterView::FaceDownSpells,
         r if r == ManaRestriction::COLORLESS_SPELLS => ManaSpendFilterView::ColorlessSpells,
+        // With no color chosen it may be spent on nothing (`restriction_from`).
+        ManaRestriction::MonocoloredSpells(color) => match color {
+            None => ManaSpendFilterView::Nothing,
+            Some(Color::White) => ManaSpendFilterView::MonocoloredWhiteSpells,
+            Some(Color::Blue) => ManaSpendFilterView::MonocoloredBlueSpells,
+            Some(Color::Black) => ManaSpendFilterView::MonocoloredBlackSpells,
+            Some(Color::Red) => ManaSpendFilterView::MonocoloredRedSpells,
+            Some(Color::Green) => ManaSpendFilterView::MonocoloredGreenSpells,
+        },
         r if r == ManaRestriction::TURN_FACE_UP => ManaSpendFilterView::TurningFaceUp,
         r if r == ManaRestriction::TURN_CREATURES_FACE_UP => ManaSpendFilterView::TurningCreaturesFaceUp,
         r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS => ManaSpendFilterView::InstantOrSorcerySpells,
@@ -1130,6 +1139,14 @@ impl<'a> Projector<'a> {
             let when = if e.duration == Duration::EndOfTurn { "this turn" } else { "each turn" };
             summary.pending_effects.push(format!("{cap} may activate the loyalty abilities of planeswalkers {they} control twice {when} rather than only once."));
         }
+        // "For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its
+        // loyalty abilities have been activated this turn" (CR 606.3): these add up, so they are told as one number.
+        let extra = s.effects.iter().filter(|e| e.controller == p && matches!(e.kind, EffectKind::ExtraLoyaltyActivation)).count();
+        if extra > 0 {
+            let (cap, they) = if p == self.viewer { ("You", "you") } else { ("They", "they") };
+            let times = if extra == 1 { "one additional time".to_string() } else { format!("{extra} additional times") };
+            summary.pending_effects.push(format!("{cap} may activate loyalty abilities of each planeswalker {they} control {times} this turn."));
+        }
         // "Your opponents can't cast spells from anywhere other than their hands" until a turn (CR 101.2, 611.2c): a restriction
         // on the player, on no object, so the player it stops is told where they may still cast from.
         for e in s.effects.iter() {
@@ -1190,6 +1207,12 @@ impl<'a> Projector<'a> {
                 // "You may cast [sorcery] spells as though they had flash" (CR 702.8a, 611.2c): a permission about the player, on no
                 // object (Borne Upon a Wind, Teferi, Time Raveler's +1).
                 EffectKind::CastAsThoughFlash(types) if e.controller == p => format!("{you} may cast {} as though they had flash", flash_spells_text(types)),
+                // "The next spell of the chosen type you cast this turn can be cast as though it had flash": used up by that spell, so
+                // two of them are two lines (Progenitor's Icon).
+                EffectKind::NextSpellAsThoughFlash(subtype) if e.controller == p => {
+                    summary.pending_effects.push(format!("The next {} spell {} cast this turn can be cast as though it had flash.", subtype.name(), you.to_lowercase()));
+                    continue;
+                }
                 _ => continue,
             };
             summary.pending_effects.push(format!("{text}{}.", self.effect_until_text(e)));
@@ -2231,6 +2254,20 @@ impl<'a> Projector<'a> {
                         view.granted_abilities.push(AbilityTextView { text: format!("Attacks {whom}{} if able.", self.effect_until_text(e)), spent: false });
                         continue;
                     }
+                    // About its controller, and said on the permanent whose abilities it is of (Grell Philosopher).
+                    EffectKind::SpendAsAnyColorToActivate { mana, .. } => {
+                        let (who, color) = (self.names.get(e.controller.index()).cloned().unwrap_or_default(), mana.color().map_or("colorless", |c| c.name()));
+                        let who = if e.controller == self.viewer { "You".to_string() } else { who };
+                        let until = self.effect_until_text(e);
+                        view.granted_abilities.push(AbilityTextView { text: format!("{who} may spend {} mana as though it were mana of any color to activate the abilities that effect gave it{until}.", color.to_lowercase()), spent: false });
+                        continue;
+                    }
+                    // Used up by the next time it adapts (Biomancer's Familiar).
+                    EffectKind::AdaptsAsThoughNoCounters => {
+                        let text = format!("The next time it adapts{}, it adapts as though it had no +1/+1 counters on it.", self.effect_until_text(e));
+                        view.granted_abilities.push(AbilityTextView { text, spent: false });
+                        continue;
+                    }
                     EffectKind::CantActivateAbilities => "Its activated abilities can't be activated",
                     EffectKind::CantBeSacrificed => "Can't be sacrificed",
                     EffectKind::CantBeSacrificedByYou => "Can't be sacrificed by the player who gained control of it",
@@ -3155,6 +3192,12 @@ mod tests {
                 .into_iter().map(|a| a.text).collect::<Vec<_>>()
         };
         assert!(lines(&game, owner).is_empty());
+        game.state.effect_push(ContinuousEffect {
+            source: id, controller: owner, timestamp: 1, affected: id,
+            kind: EffectKind::AdaptsAsThoughNoCounters, duration: Duration::EndOfTurn, words: Words::NONE,
+        });
+        assert_eq!(lines(&game, owner), ["The next time it adapts this turn, it adapts as though it had no +1/+1 counters on it."]);
+        game.state.effects_retain(|e| e.kind != EffectKind::AdaptsAsThoughNoCounters);
         for (kind, duration) in [
             (EffectKind::RegenerationShield, Duration::EndOfTurn),
             (EffectKind::CantBeRegenerated, Duration::EndOfCombat),
@@ -3239,6 +3282,10 @@ mod tests {
             assert_eq!((f, e), (filter, effect), "{}", both.name());
             assert_eq!(restriction_of(f, e, &subtypes, mana_value, ObjectId::NONE), Some(both), "{}", both.name());
         }
+        // Throne of Eldraine's: monocolored spells of the color its mana was made with.
+        let (filter, effect, subtypes, mana_value) = restriction_view(ManaRestriction::MonocoloredSpells(Some(Color::Black)));
+        assert_eq!((filter, effect), (ManaSpendFilterView::MonocoloredBlackSpells, ManaSpendEffectView::None));
+        assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(ManaRestriction::MonocoloredSpells(Some(Color::Black))));
         // Smoky Lounge's: Room spells and unlocking doors.
         let lounge = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let (filter, effect, subtypes, mana_value) = restriction_view(lounge);

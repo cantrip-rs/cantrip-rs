@@ -1,0 +1,68 @@
+# The Chain Veil's rulings: each time its ability resolves, one additional activation of each planeswalker Bot1 controls this turn, those that
+# arrive later included. On turn 3 Jace Beleren is activated once and, the Veil having resolved, again, and no third time; Voltaic Key untaps the
+# Veil, and its second resolution allows the third. Garruk Wildspeaker, cast after both, has three of his own: his -1 three times makes three Beasts
+# and leaves him with no loyalty. Loyalty abilities were activated on both of Bot1's turns, so the Veil costs no life.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Sol Ring
+The Chain Veil
+Jace Beleren
+Voltaic Key
+Black Lotus
+Black Lotus
+Black Lotus
+Forest
+Garruk Wildspeaker
+Island x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Chain Veil.Cast
+Bot1.Hand.Voltaic Key.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.The Chain Veil.Activate
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Voltaic Key.Activate(Bot1.Battlefield.The Chain Veil)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.The Chain Veil.Activate
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Jace Beleren.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Garruk Wildspeaker.Cast
+Bot1.Battlefield.Garruk Wildspeaker.Activate(Ability: −1)
+Bot1.Battlefield.Garruk Wildspeaker.Activate(Ability: −1)
+Bot1.Battlefield.Garruk Wildspeaker.Activate(Ability: −1)
+[T4 Bot2.Upkeep]
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 11
+Bot1.Battlefield = Beast Token; Beast Token; Beast Token; Forest; Jace Beleren; Mox Sapphire; Sol Ring; The Chain Veil; Voltaic Key

@@ -1,0 +1,6 @@
+{
+  "name": "Serpent's Soul-Jar",
+  "manaCost": "{2}{B}",
+  "type": "Artifact",
+  "oracleText": "Whenever an Elf you control dies, exile it.\n{T}, Pay 2 life: Until end of turn, you may cast a creature spell from among cards exiled with this artifact."
+}

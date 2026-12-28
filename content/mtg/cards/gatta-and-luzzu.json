@@ -1,0 +1,11 @@
+{
+  "name": "Gatta and Luzzu",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flash\nWhen Gatta and Luzzu enters, choose target creature you control. If damage would be dealt to that creature this turn, prevent that damage and put that many +1/+1 counters on it.",
+  "keywords": [
+    "Flash"
+  ]
+}

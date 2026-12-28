@@ -1,0 +1,11 @@
+{
+  "name": "Gimli, Counter of Kills",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Dwarf Warrior",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Trample\nWhenever a creature an opponent controls dies, Gimli deals 1 damage to that creature's controller.",
+  "keywords": [
+    "Trample"
+  ]
+}

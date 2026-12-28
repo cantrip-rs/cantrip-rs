@@ -1,0 +1,8 @@
+{
+  "name": "Vengeful Dead",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature or another Zombie dies, each opponent loses 1 life."
+}

@@ -1,0 +1,82 @@
+# Kyler: another Human entering under your control puts a +1/+1 counter on Kyler, and other Humans you control get +1/+1
+# for each counter on it, of any kind (a shield counter counts: the ruling, 2021-09-24). Two counters and a shield make
+# +3/+3. Kyler's own bonus is its counters alone, and Bot2's Human neither triggers it nor gets anything. Two Humans entering
+# together trigger it twice.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Kyler, Sigardian Emissary
+Alaborn Trooper
+Expedition Envoy
+Mox Pearl
+Boon of Safety
+Join the Dance
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Expedition Envoy
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kyler, Sigardian Emissary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alaborn Trooper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alaborn Trooper.Power = 3
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Expedition Envoy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alaborn Trooper.Power = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Expedition Envoy.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boon of Safety.Cast(Kyler, Sigardian Emissary)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kyler, Sigardian Emissary.Power = 4
+? Bot1.Battlefield.Kyler, Sigardian Emissary.Toughness = 4
+? Bot1.Battlefield.Kyler, Sigardian Emissary.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Alaborn Trooper.Power = 5
+? Bot1.Battlefield.Alaborn Trooper.Toughness = 6
+? Bot1.Battlefield.Expedition Envoy.Power = 5
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Join the Dance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Kyler, Sigardian Emissary; Kyler, Sigardian Emissary)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Kyler, Sigardian Emissary.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Human Token#1.Power = 6
+Bot2.Battlefield.Expedition Envoy.Power = 2

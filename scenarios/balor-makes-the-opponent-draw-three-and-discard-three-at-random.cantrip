@@ -1,0 +1,76 @@
+# Balor attacking: Bot2 draws three cards, then discards three at random, leaving the hand's size as it was.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Balor
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Balor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Balor)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Graveyard.Count = 4
+Bot2.Hand.Count = 8
+Bot2.Life = 15

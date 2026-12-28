@@ -1712,6 +1712,10 @@ pub struct ActivatedDef {
     /// (Crypt Rats, Crimson Hellkite, Atalya, Samite Master's modes), `XMana::ANY` for most. Written `.x_mana(..)`; held to
     /// the Oracle text by `cantrip-cards/tests/x_mana_matches_oracle.rs`.
     pub x_mana: XMana,
+    /// "Spend only mana of the chosen color to activate this ability" (CR 601.2h by way of 602.2b): the colors of mana that
+    /// may pay its mana cost, all of it, with what increases it (`ManaCost::paid_only_with`), read as the total cost is
+    /// determined; with none, no color was chosen and any mana may (CR 607.5a). Written `.spend_only(..)`: Throne of Eldraine. None for most.
+    pub spend_only: Option<fn(&dyn Query, &Asker) -> ColorSet>,
     /// "This ability can't be copied" (CR 101.2, 707.10): no effect copies it while it is on the stack, and an effect that
     /// would does nothing (Gogo, Master of Mimicry).
     pub cant_be_copied: bool,
@@ -1804,6 +1808,7 @@ impl ActivatedDef {
         x_cant_be_zero: false,
         x_defined: None,
         x_mana: XMana::ANY,
+        spend_only: None,
         cant_be_copied: false,
         divide: None,
         special_action: false,
@@ -1823,6 +1828,12 @@ impl TriggeredDef {
             return None;
         }
         self.condition_matches(q, asker, event)
+    }
+
+    /// Whether this is an ordinary triggered ability, one that uses the stack, that listens for a permanent being tapped for mana
+    /// or a mana ability resolving (`EventMask::TAPPED_FOR_MANA`, `MANA_ABILITY_RESOLVED`): what `mana_tap_observers` marks.
+    pub fn observes_mana_abilities(&self) -> bool {
+        !self.mana_ability && self.listens.intersects(EventMask(EventMask::TAPPED_FOR_MANA.0 | EventMask::MANA_ABILITY_RESOLVED.0))
     }
 
     /// Its trigger condition asked of `event`, without "this ability triggers only if" (`only_if`, which `fires` asks
@@ -1911,6 +1922,7 @@ impl TriggeredDef {
         state: None,
         modal: None,
         divide: None,
+        divide_up_to: false,
         subject_chooses_targets: false,
         resolves_without_legal_targets: false,
         ward: false,
@@ -2155,6 +2167,9 @@ pub struct TriggeredDef {
     pub modal: Option<&'static ModalDef>,
     /// Its first target slot divides a total among its targets (CR 601.2d).
     pub divide: Option<Divide>,
+    /// "Distribute up to that many" (CR 601.2d, 603.3d): the shares `divide` gives add up to no more than its total, rather than to
+    /// all of it, each target still getting at least one (Lathiel, the Bounteous Dawn).
+    pub divide_up_to: bool,
     /// "That player chooses target ..." (CR 603.3d): the player the event was about, not the ability's controller, chooses its
     /// targets (Oath of Druids and Oath of Mages at each player's upkeep). Targeting is otherwise the controller's: legality, hexproof
     /// and the ability itself stay theirs.
@@ -2707,6 +2722,11 @@ pub struct ModalDef {
     /// ability's: a modal triggered ability does not read it. Whether a mode may be chosen is judged before the opponent is
     /// decided on (CR 700.2a), so a slot that asks about them is an optional one ("up to two").
     pub opponent_chooses: bool,
+    /// "You may choose two" (CR 603.3c, 700.2b): all of the modes it chooses or none of them, never some (Shadrix
+    /// Silverquill's ruling). Its controller is asked this question first, as the ability is put on the stack, and with a no
+    /// it chooses no mode and is removed (`ModalDef::may`). Not asked where that many modes can't be chosen. A triggered
+    /// ability's alone: a spell or an activated ability does not read it.
+    pub may: Option<&'static Question>,
 }
 
 impl ModalDef {
@@ -2802,7 +2822,8 @@ pub type ModeCondition = fn(&dyn Query, &Asker) -> bool;
 /// cast, so whether you controlled a Dragon won't matter".
 pub type CastFact = fn(&dyn Query, &Asker) -> u32;
 
-/// An additional cost worked out from a spell's announced targets (`CardDef::cost_of_targets`, CR 601.2f).
+/// An additional cost worked out from a spell's announced targets, or from the game, as its total cost is determined
+/// (`CardDef::cost_of_targets`, CR 601.2f).
 pub type TargetedCost = fn(&dyn Query, &Asker, &[Target]) -> Cost;
 
 /// The cost a card in a graveyard or a hand may be cast for by a static ability's say-so (CR 113.6, 118.9), or none when it
@@ -4546,12 +4567,14 @@ pub enum SpendingFor {
 /// (`AnyMana::view`).
 pub type SpendAnyManaRule = fn(&dyn Query, &Asker, &SpendingAsked) -> AnyMana;
 
-/// Whether a static ability lets `player` spend a unit of the first type of mana as though it were the second, for every
-/// payment they make (CR 609.4b), given the rule's own asker: "You may spend white mana as though it were red mana" (Sunglasses
-/// of Urza) answers for its controller, white and red. It changes only how a cost may be paid: the cost is not changed, nor
+/// Whether a static ability lets the player who makes this payment spend a unit of the first type of mana on it as though it were
+/// the second (CR 609.4b), given the rule's own asker: "You may spend white mana as though it were red mana" (Sunglasses of Urza)
+/// answers for its controller's every payment, white and red; "You may spend blue mana as though it were mana of any color to pay the
+/// activation costs of this creature's abilities" (Quicksilver Elemental) for those of its source's abilities alone, blue and each
+/// color. It changes only how a cost may be paid: the cost is not changed, nor
 /// what mana was spent (the unit stays white for converge, "if {R} was spent" and the history). The payer chooses, unit by
 /// unit, to spend such mana as though it were the other type (`ActionOption::spend_as`).
-pub type SpendAsThoughRule = fn(&dyn Query, &Asker, PlayerId, Mana, Mana) -> bool;
+pub type SpendAsThoughRule = fn(&dyn Query, &Asker, &SpendingAsked, Mana, Mana) -> bool;
 
 /// A rule a resolved spell or ability gives a player for paying one spell's mana cost this turn (CR 609.4b, 611.2a,
 /// `Game::mana_cost_rule_for_one_spell_this_turn`): "for one spell this turn, you may spend mana as though it were mana of
@@ -4935,7 +4958,9 @@ pub struct CardDef {
     /// An additional cost that depends on the targets announced (CR 601.2b-c, 601.2f): "as an additional cost to cast this
     /// spell, collect evidence X, where X is the total mana value of the permanents this spell targets" (Urgent Necropsy).
     /// Asked of the spell (`Asker::source`) and its caster with the targets in slot order once they are chosen, and added to
-    /// the total cost determined then; a total its caster can't pay takes the cast back (CR 601.2h).
+    /// the total cost determined then; a total its caster can't pay takes the cast back (CR 601.2h). So is a cost that reads the
+    /// game rather than targets, which is asked once and locked in: "sacrifice half the lands you control, rounded up" (Tectonic
+    /// Split) is a number of lands no mana ability activated while paying changes (CR 601.2f-g).
     pub cost_of_targets: Option<TargetedCost>,
     /// Its targets are chosen after the kicker and X are announced, because what may be targeted depends on them
     /// (CR 601.2b-c): Bloodchief's Thirst's kicked target.
@@ -6453,7 +6478,7 @@ pub struct CardTable {
     /// functions off the battlefield (`TriggeredDef::functions`, CR 113.6): the only cards that `settle::collect_batch` asks of
     /// such an event in a hand, a graveyard, exile, a library or on the stack. False for every card printed so far.
     pub activation_triggers_elsewhere: Vec<bool>,
-    /// Per-card candidates for ordinary triggers on tapping for mana, read
+    /// Per-card candidates for ordinary triggers on tapping for mana, or on a mana ability resolving, read
     /// against actual objects in the game; triggered mana abilities are separate.
     pub mana_tap_observers: Vec<bool>,
     pub mana_tap_observers_elsewhere: Vec<bool>,
@@ -7416,12 +7441,12 @@ impl CardTable {
             .collect();
         let mana_tap_observers: Vec<bool> = cards.iter().map(|c| {
             c.abilities.iter().chain(c.delayed).any(|a| matches!(a, AbilityDef::Triggered(t)
-                if !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA)))
+                if t.observes_mana_abilities()))
                 || c.statics.iter().any(|s| s.own && s.layer == Layer::Ability)
         }).collect();
         let mana_tap_observers_elsewhere: Vec<bool> = cards.iter().map(|c| {
             c.abilities.iter().any(|a| matches!(a, AbilityDef::Triggered(t)
-                if !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA)
+                if t.observes_mana_abilities()
                 && t.functions.0 & !crate::ability::ON_THE_BATTLEFIELD.0 != 0))
         }).collect();
         let asks_producible: Vec<bool> = cards.iter().map(|c| {
@@ -7614,7 +7639,7 @@ impl CardTable {
                 table.state_triggers[front] |= triggered(|t| t.state.is_some());
                 table.mana_triggers[front] |= triggered(|t| t.mana_ability);
                 table.activation_triggers[front] |= triggered(|t| t.listens.intersects(EventMask::ABILITY_ACTIVATED));
-                table.mana_tap_observers[front] |= triggered(|t| !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA));
+                table.mana_tap_observers[front] |= triggered(TriggeredDef::observes_mana_abilities);
                 table.asks_producible[front] |= triggered(TriggeredDef::asks_what_its_subject_could_produce);
                 let ids = (table.find(left.name), table.find(right.name));
                 table.halves[front] = Some((ids.0.expect("a door is in the card table"), ids.1.expect("a door is in the card table")));

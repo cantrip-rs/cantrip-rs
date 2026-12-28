@@ -1,0 +1,63 @@
+# Cemetery Gatekeeper {1}{R}, "When this creature enters, exile a card from a graveyard. Whenever a player plays a land or casts a
+# spell, if it shares a card type with the exiled card, this creature deals 2 damage to that player." The exiled card is a Memnite
+# (an artifact creature): Bot2's Island shares no type with it, its Mox Emerald (an artifact) and its Grizzly Bears (a creature)
+# each share one, and so does Bot1's own second Memnite, which costs Bot1 2 and not 4.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Memnite
+Murder
+Cemetery Gatekeeper
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cemetery Gatekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+Bot2.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot2.Life = 16
+Bot1.Life = 18
+Bot1.Battlefield.Cemetery Gatekeeper.Keywords = FirstStrike

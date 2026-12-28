@@ -1,0 +1,39 @@
+# Oreskos Explorer {1}{W}, "search your library for up to X Plains cards, where X is the number of players who control more lands
+# than you." Bot2 has a land and Bot1 none, so X is 1 (one opponent): two Plains cards are refused, a Forest isn't offered, and a
+# Tundra, a Plains card by its type, is revealed and put into the hand before the shuffle.
+
+[Bot1 Deck]
+Black Lotus
+Oreskos Explorer
+Island x6
+Forest
+Tundra
+Plains
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oreskos Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+! Bot1.Search(Tundra; Plains)
+Bot1.Search(Tundra)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Revealed = Tundra
+Bot1.Hand.Count = 7
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Searches = 0

@@ -3,9 +3,9 @@ use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_mechanics::{choose, echo, targets};
 use cantrip_oracle as oracle;
 
-/// The most its controller may choose. The card names no limit (CR 107.1); this one is past any life total or toughness that
-/// matters, and small enough that the damage, doubled or marked again and again, is counted exactly.
-const MOST: u32 = 1_000_000;
+/// The most its controller may choose. The card names no limit (CR 107.1); this one is past any life total or toughness play
+/// reaches, and small enough that the damage, doubled four times over, is counted exactly (KI-197, beyond practical scale).
+const MOST: u32 = 10_000_000;
 
 /// "Echo {X}, where X is your life total": the total as the echo ability resolves (the ruling), and 0 of a negative one (CR
 /// 107.1b).

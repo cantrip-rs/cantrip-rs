@@ -1,0 +1,72 @@
+# Devil Dinosaur: other Dinosaurs you control get +1/+1 and hexproof; Firdoch Core, a Dinosaur by changeling and no creature,
+# has hexproof too. Devil Dinosaur gets neither. Bot2 can bolt Devil Dinosaur but not the
+# Frenzied Raptor; Bot1 still targets its own Raptor (CR 702.11b). Bot2's own Frenzied Raptor gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Devil Dinosaur
+Frenzied Raptor
+Firdoch Core
+Lightning Bolt
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Frenzied Raptor
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Devil Dinosaur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Frenzied Raptor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Frenzied Raptor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Frenzied Raptor)
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling; Hexproof
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1.Battlefield.Devil Dinosaur)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Battlefield.Frenzied Raptor.Keywords = Hexproof
+? Bot1.Battlefield.Frenzied Raptor.Power = 5
+? Bot1.Battlefield.Frenzied Raptor.Toughness = 3
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Frenzied Raptor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Devil Dinosaur.Power = 5
+Bot1.Battlefield.Devil Dinosaur.Toughness = 5
+Bot1.Battlefield.Devil Dinosaur.Keywords = Trample
+Bot2.Battlefield.Frenzied Raptor.Power = 4
+Bot2.Battlefield.Frenzied Raptor.Keywords = (absent)
+Bot1.Graveyard.Count = 5

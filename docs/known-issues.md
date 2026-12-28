@@ -119,6 +119,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-193](#ki-193-the-scenario-runner-loops-for-ever-when-its-default-answer-picks-a-card-that-cant-be-cast) | The scenario runner loops for ever when its default answer picks a card that can't be cast | Pri-2 | Open |
 | [KI-194](#ki-194-the-client-no-longer-shows-which-tokens-dance-of-many-made) | The client no longer shows which tokens Dance of Many made | Pri-2 | Open |
 | [KI-195](#ki-195-a-question-about-putting-more-than-255-counters-says-255) | A question about putting more than 255 counters says 255 | Pri-3 | Open |
+| [KI-197](#ki-197-a-freely-chosen-amount-of-damage-is-at-most-10000000) | A freely chosen amount of damage is at most 10,000,000 | Pri-3 | Won't fix: beyond practical scale |
 
 ## Issues
 
@@ -1504,6 +1505,20 @@ theirs the same way. Display only.
 **Notes.** `Purpose::PutCounters(CounterKind, u8)` carries the number the question shows, so past 255 the caption says 255 (Yuna,
 Vastwood Hydra, Soulstinger, bolster, amass). Every counter is put on: the effect has its own number. The fix is a 32-bit number in
 the purpose and what the host sends. Display only.
+
+### KI-197: A freely chosen amount of damage is at most 10,000,000
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-3 | Won't fix: beyond practical scale | cards (`wheel_of_misfortune.rs`, `volcano_hellion.rs`, `MOST`) | 2026-12-28, Wheel of Misfortune |
+
+**Notes.** Wheel of Misfortune's "a number 0 or greater" and Volcano Hellion's "an amount of damage of your choice" have no limit in
+the rules (CR 107.1). The question takes 0 to 10,000,000; a larger number is refused, never changed into another. Only a life total,
+a toughness or a loyalty past 10,000,000 could tell a larger number from this one, and a life total of 40 takes eighteen doublings
+with nothing lost between them to get there, further than a game on a clock gets. The bound isn't higher because life is a 32-bit
+signed number and the damage may be multiplied before it is lost: past 2,147,483,647 it would read as a life gain. Seven doublers
+(Furnace of Rath) or four triplers (Fiery Emancipation) at once still fit; eight or five, with a number in the millions, would not,
+and that many are not on the battlefield together in a game played by hand.
 
 ### KI-196: At most 16,777,215 symbols of a cost are told from generic mana when any mana pays them
 

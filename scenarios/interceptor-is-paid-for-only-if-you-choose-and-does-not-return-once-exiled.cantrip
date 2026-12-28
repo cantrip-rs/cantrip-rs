@@ -1,0 +1,64 @@
+# Interceptor: attacking with Memnite, no legend, triggers nothing. With Rograkh it triggers; "you may pay {2}{B}" declined,
+# it stays in the graveyard. On the next attack Bot2 exiles that graveyard with Tormod's Crypt while the trigger is on the
+# stack: the card is gone, so nothing is paid and nothing returns.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Interceptor, Shadow's Hound
+Lightning Bolt
+Rograkh, Son of Rohgahh
+Memnite
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Interceptor, Shadow's Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Interceptor, Shadow's Hound)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Rograkh, Son of Rohgahh > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard.Count = 4
+[T7 Bot1.Main1]
+Bot1.Attack(Rograkh, Son of Rohgahh > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard.Count = 0

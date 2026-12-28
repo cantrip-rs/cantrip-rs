@@ -1,0 +1,66 @@
+# "Create a 0/1 black Wizard creature token ..." and "Whenever your commander enters or attacks, you may pay {2}. If you do, return this
+# card from your graveyard to your hand." (CR 603.2, 903.3). Bot1 casts it at instant speed in Bot2's turn: a Wizard. The commander
+# Raging Goblin enters on turn 3 and {2} is paid from two Moxen: the card returns. It is cast again, and when the commander attacks
+# the offer is declined: it stays in the graveyard. The Wizard sees the two noncreature spells of turn 3, not the Goblin: 2 damage.
+
+[Format]
+Commander
+[Bot1 Commander]
+Raging Goblin
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Vivi's Persistence
+Mountain x30
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vivi's Persistence.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Wizard Token.Power = 0
+? Bot1.Battlefield.Wizard Token.Toughness = 1
+? Bot1.Battlefield.Wizard Token.Colors = Black
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Command.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 0
+? Bot2.Life = 40
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vivi's Persistence.Cast
+Bot1.Pass
+Bot1.Attack(Raging Goblin > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Vivi's Persistence; Black Lotus
+Bot2.Life = 38

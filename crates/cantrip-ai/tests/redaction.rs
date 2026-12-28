@@ -1648,6 +1648,61 @@ Turn = 1
     assert_eq!(dealt, BTreeSet::from([0, 1]), "Bot1 may have voted for either");
 }
 
+/// A number chosen in secret (Wheel of Misfortune) is no part of the next player's world either: whatever Bot1 chose, a number no
+/// life total reaches too, Bot2's worlds are the same, in which it is any number up to the life totals. Bot1's own worlds keep it.
+#[test]
+fn a_secret_number_is_not_in_a_later_players_worlds() {
+    let asked = |number: &str| {
+        let text = "
+[Bot1 Deck]
+Black Lotus
+Wheel of Misfortune
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Misfortune.Cast
+Bot1.Number(CHOSEN)
+[Handover Bot2.Number]
+
+[Expect]
+Turn = 1
+";
+        handed_over(&text.replace("CHOSEN", number))
+    };
+    // The life Bot1 loses once Bot2 chooses 0 in `world`: the number Bot1 chose there.
+    let chosen = |world: &mut Game| {
+        let life = |g: &Game| g.state.player(PlayerId(0)).life;
+        let before = life(world);
+        let request = world.pending().cloned().expect("Bot2's number");
+        assert!(matches!(request.kind, RequestKind::ChooseNumber { .. }) && request.player == PlayerId(1));
+        world.answer(request.id, request.player, Answer::Announce(0)).unwrap();
+        world.run();
+        before - life(world)
+    };
+    let world = |game: &Game, seat: PlayerId, seed: u64| {
+        let mut world = game.fork_for_search();
+        world.reseed(seed);
+        determinize(&mut world, &Knowledge::of(game, seat), seat, InfoMode::Decklist, prior(), &mut Rng::new(seed));
+        world
+    };
+    let (small, great) = (asked("3"), asked("10000000"));
+    let mut dealt = BTreeSet::new();
+    for seed in 0..32 {
+        let (mut a, mut b) = (world(&small, PlayerId(1), seed), world(&great, PlayerId(1), seed));
+        same_worlds("a secret number", 0, &a, &b);
+        let n = chosen(&mut a);
+        assert_eq!(n, chosen(&mut b), "seed {seed}: the number chosen tells on the world");
+        dealt.insert(n);
+        assert_eq!((chosen(&mut world(&small, PlayerId(0), seed)), chosen(&mut world(&great, PlayerId(0), seed))), (3, 10_000_000));
+    }
+    assert!(dealt.len() > 5 && dealt.iter().all(|n| (0..=20).contains(n)), "{dealt:?}");
+}
+
 /// A creature type chosen in secret and kept by the enchantment (A Killer Among Us, CR 607.2d) is no part of another seat's
 /// world: two games that differ only in the type chosen give the opponent the same worlds, in which it is each of the three
 /// types, before and after a rollback; the chooser's own worlds keep theirs, and so does Full mode.

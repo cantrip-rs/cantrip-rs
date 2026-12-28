@@ -6,7 +6,7 @@ use cantrip_state::{XCost, XCosted};
 
 use crate::{Cx, static_rules};
 use crate::actions::priority_options;
-use crate::activate::{activation_available, granted_by, ability_text, ability_words, activated, activation_cost, activation_total_waits, cost_asker, instance_nth, restriction_of_activation};
+use crate::activate::{activation_available, ability_text, ability_words, activated, activation_cost, activation_total_waits, cost_asker, instance_nth, restriction_of_activation};
 use crate::cast::announce::{at_least_x, most_x, x_only_zero};
 use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
@@ -25,7 +25,7 @@ use crate::pay::mana::{activation_any_of, activation_payment, mana_cost_share_ju
 use crate::pay::offer::{activating, can_pay_other_now, imposed_payable, Judged};
 use crate::pay::bans::may_sacrifice_for;
 use crate::pay::bans::can_pay_life_for;
-use crate::pay::offer::granter_pays;
+use crate::pay::offer::{giver_of, granter_pays};
 use crate::pay::window::{mana_ability_options, ManaWindow};
 use crate::permissions::{Allows, named_alternative, play_rule_at};
 use crate::special::{COMPANION_COST, own_special_actions, special_action_cost, special_action_paying, special_action_whole_cost};
@@ -46,7 +46,7 @@ pub fn activation_costs(advice: &Advice, player: PlayerId, source: ObjectId, ind
     let AbilityDef::Activated(def) = game.cards.ability(ability) else { return Vec::new() };
     // What the total is made from: the ability's mana cost, or the alternative paid rather than its whole cost.
     let Some((base, _)) = activation_cost(game, player, source, def, paid_by) else { return Vec::new() };
-    if def.special_action || activation_total_waits(def, base, paid_by) || !(advice.changers() || def.cost_change.is_some() || def.x_defined.is_some()) {
+    if def.special_action || activation_total_waits(def, base, paid_by) || !changes_total(advice, def) {
         return Vec::new();
     }
     advice.with(|cx| {
@@ -54,6 +54,12 @@ pub fn activation_costs(advice: &Advice, player: PlayerId, source: ObjectId, ind
         let row = ActivationRow::of(cx, advice, player, source, index, ability, def, base);
         if candidates.is_empty() { vec![row.total(&[])] } else { candidates.iter().map(|&t| row.total(&[t])).collect() }
     })
+}
+
+/// Whether the total cost of activating `def` may be other than its base: something changes costs, its own text does, or says what
+/// may pay it.
+fn changes_total(advice: &Advice, def: &ActivatedDef) -> bool {
+    advice.changers() || def.cost_change.is_some() || def.x_defined.is_some() || def.spend_only.is_some()
 }
 
 /// An activation's row asked of the advice copy: the ability as it is asked (CR 607.5, its own change reading its own
@@ -82,7 +88,9 @@ impl<'a> ActivationRow<'a> {
     /// The total with `targets` announced (CR 601.2f by way of 602.2b), and the life the changes add (CR 118.8).
     fn total(&self, targets: &[Target]) -> (ManaCost, u32) {
         let printed = with_defined_x(self.cx, &self.asker, self.def, self.x_mana, self.base, targets);
-        change_total(self.cx, self.sources, self.player, self.costed, printed, None, targets)
+        let (total, life) = change_total(self.cx, self.sources, self.player, self.costed, printed, None, targets);
+        // "Spend only mana of the chosen color to activate this ability": all of it, as `activate` has it.
+        (self.def.spend_only.map_or(total, |colors| total.paid_only_with(colors(self.cx, &self.asker))), life)
     }
 
     /// The life alone the changes add with `targets` announced, for a total that waits on what is announced.
@@ -283,8 +291,7 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         // "Sacrifice [the card that gives this ability]", "Tap [it]" (CR 201.5a): the permanent that gave it, still there,
         // untapped where it is tapped, and the payer's to sacrifice (CR 701.21a, 101.2).
         if whole.names_granter() {
-            let granted = granted_by(cx, source, None, index, ability, &std::cell::OnceCell::new());
-            let Some(granter) = granted.map(|g| g.object).filter(|&g| granter_pays(cx, &whole, player, g)) else { return false };
+            let Some(granter) = giver_of(&asker).filter(|&g| granter_pays(cx, &whole, player, g)) else { return false };
             if whole.parts.any(pay::What::Giver, pay::Act::Tap, pay::Zones::NONE) && cx.s().obj(granter).tapped
                 || whole.parts.any(pay::What::Giver, pay::Act::Remove, pay::Zones::GRAVEYARD) && !may_sacrifice_for(cx, player, granter, paid)
             {
@@ -316,6 +323,9 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         let a = own.as_ref().unwrap_or(&plain);
         let x_cost = def.cost.mana.x > 0;
         let payment = activation_payment(cx, source, &chars, def, x_cost);
+        // Mana that may be spent on this ability alone as though it were of any color (`Available::for_activation`).
+        let widened = a.for_activation(cx, player, source, instance, payment);
+        let a = widened.as_ref().unwrap_or(a);
         let any = activation_any_of(cx, player, source, def, x_cost, instance);
         // What the cost takes may add its mana cost to it (`PayRule::more_mana`): one of them is chosen, and what changes the total
         // meets it all (CR 601.2f).
@@ -464,7 +474,7 @@ fn activation_option_costs(advice: &Advice, player: PlayerId, option: &ActionOpt
     // An alternative to a cycling cost leaves the card's discard to be paid (CR 702.29a), which the row says.
     let paid = (option.paid_by.is_some() && def.cycling).then_some(whole);
     let mut costs = OptionCosts { life: own, own_life: own, base, paid, ..OptionCosts::default() };
-    if !(advice.changers() || def.cost_change.is_some() || def.x_defined.is_some()) {
+    if !changes_total(advice, def) {
         return costs;
     }
     let waits = activation_total_waits(def, base, option.paid_by);
@@ -700,12 +710,13 @@ pub fn looks_payable_with_mana_to_spare(game: &crate::Game, player: PlayerId, op
 /// the scenario harness to tell whether a unit a payment spent without asking may have been spent as another type. Mana
 /// spent as though it were mana of any color or any type (`AnyMana`: Mycosynth Lattice's, a permission's to cast one
 /// spell) is not among them: such a payment views the cost's colored symbols as generic (`AnyMana::view`), and each unit is
-/// spent as its own type. All zero, and nothing asked, while no permanent has such a rule. A copy of the game is read.
+/// spent as its own type; nor what is let for one ability's activation cost alone (Quicksilver Elemental, Grell Philosopher), where the
+/// payment itself asks. All zero, and nothing asked, while no permanent has such a rule. A copy of the game is read.
 pub fn spend_as_though_now(game: &crate::Game, player: PlayerId) -> [u8; 6] {
     let mut copy = advice_game(game);
     let cx = Cx { g: &mut copy, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let spenders = static_rules::any_mana_spenders(&cx);
-    if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(&cx, &spenders, player) }
+    if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(&cx, &spenders, &SpendingAsked { player, source: None, purpose: SpendingFor::Other }, [0; 6]) }
 }
 
 /// `options_with_mana_to_spare` for a payment: the mana abilities `player` could activate while paying a cost (CR 601.2g,

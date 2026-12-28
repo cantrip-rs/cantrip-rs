@@ -1,0 +1,45 @@
+# Bladestitched Skaab: "Other Zombies you control get +1/+0": Bot1's Gutter Skulk is 3/2; the Skaab itself, Bot1's Grizzly
+# Bears and Bot2's Gutter Skulk are not pumped. Cast for exactly {U}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Bladestitched Skaab
+Gutter Skulk
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gutter Skulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bladestitched Skaab.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+
+[Expect]
+Bot1.Battlefield.Gutter Skulk.Power = 3
+Bot1.Battlefield.Gutter Skulk.Toughness = 2
+Bot1.Battlefield.Bladestitched Skaab.Power = 2
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Gutter Skulk.Power = 2

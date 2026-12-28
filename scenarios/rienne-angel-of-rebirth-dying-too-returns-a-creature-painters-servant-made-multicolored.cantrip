@@ -1,0 +1,83 @@
+# Rienne, Angel of Rebirth: multicolored is judged of the creature as it is on the battlefield (the rulings). Painter's
+# Servant makes everything blue too: Savannah Lions is white and blue, so 3/1, the Memnite and the Servant only blue, and
+# Bot2's Lions not Bot1's. Bot2's Wrath of God kills them all with Rienne: one trigger, for Bot1's Lions. The card comes back
+# at the end step, not before, though Rienne has died and the Lions card in the hand is only white; Rienne herself does not.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Rienne, Angel of Rebirth
+Savannah Lions
+Painter's Servant
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Savannah Lions
+Wrath of God
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Rienne, Angel of Rebirth.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Hand.Painter's Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Painter's Servant.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Savannah Lions.Colors = Blue; White
+? Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 0
+[T2 Bot2.End]
+? Stack.Count = 1
+? Bot1.Graveyard.Savannah Lions.Power = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand = Savannah Lions
+Bot1.Hand.Savannah Lions.Colors = White
+Bot2.Graveyard.Savannah Lions.Power = 2

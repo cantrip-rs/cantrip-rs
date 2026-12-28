@@ -1,0 +1,60 @@
+# Archghoul of Thraben: "Whenever this creature or another Zombie you control dies, look at the top card of your
+# library. If it's a Zombie card, you may reveal it and put it into your hand. If you don't put the card into your hand,
+# you may put it into your graveyard." Bot1's own Pyroclasm kills the Archghoul and a Walking Corpse at once: two
+# triggers (the ruling). The first finds a Diregraf Ghoul and takes it; the second finds a Grizzly Bears, which can't
+# be taken whatever Bot1 answers, and Bot1 bins it. Only Bot1 looks.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Archghoul of Thraben
+Walking Corpse
+Pyroclasm
+Island
+Diregraf Ghoul
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Archghoul of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Archghoul of Thraben; Archghoul of Thraben)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Diregraf Ghoul
+? Bot2.Sees.Bot1.LibraryTop = (hidden)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+
+[Expect]
+Bot1.Hand = Diregraf Ghoul; Island
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Library.Count = 10
+Stack.Count = 0

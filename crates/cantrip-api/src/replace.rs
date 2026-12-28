@@ -869,8 +869,9 @@ pub struct GrantedPreventionDef {
     /// How much of the damage it applies to it prevents, where that is not all of it (CR 615.1: "completely or partially
     /// prevent"): "prevent half that damage, rounded down" (Dark Sphere). None for all of it.
     pub portion: Option<PreventionPortion>,
-    /// What the effect does besides preventing the damage (CR 615.5; see [`PreventionThen`]): "If damage is prevented this
-    /// way, Deflecting Palm deals that much damage to that source's controller." None for an effect that only prevents.
+    /// What the effect does besides preventing the damage (CR 615.5; see [`PreventionThen`]), and whether that depends on its
+    /// preventing any: "If damage is prevented this way, Deflecting Palm deals that much damage to that source's controller"
+    /// does, "put that many +1/+1 counters on it" doesn't. None for an effect that only prevents.
     pub then: Option<PreventionThen>,
     /// "You gain life equal to the damage prevented this way" (Reverse Damage, Awe Strike, Hallow): the effect's controller
     /// gains the damage it prevented of the event as one more life result of that same damage event (CR 120.4, its Worship
@@ -899,7 +900,8 @@ pub struct PreventionPortion {
 }
 
 /// Damage a prevention effect prevented of one part of a damage event (CR 615.5): from `source` to `target`, `amount` of it
-/// (more than 0), combat damage or not. "That much damage" is what was prevented, not what was proposed.
+/// (more than 0), combat damage or not. "That much damage" is what was prevented, not what was proposed - or, for a rest that
+/// doesn't depend on the prevention ([`PreventionThen::Regardless`]), what the effect applied to, prevented or not.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Prevented {
     pub source: ObjectId,
@@ -909,15 +911,42 @@ pub struct Prevented {
 }
 
 /// The rest of a prevention effect a spell or ability made (CR 615.5): "the prevention takes place at the time the original
-/// event would have happened; the rest of the effect takes place immediately afterward" - once the damage event it prevented
-/// damage of has been dealt and announced, before state-based actions are checked and before the spell or ability dealing
-/// that damage goes on resolving. Run once for that event, told what the effect prevented of each of its parts (every
-/// source and recipient the effect prevented damage of, in the order it did) and the object the effect is about
-/// (`ContinuousEffect::affected`: a chosen source). Never run where the effect prevented nothing, as of damage that can't be
-/// prevented (CR 615.12): every printed such effect says "if damage is prevented this way" or counts "the damage prevented
-/// this way". What it does and what it returns is as a [`ReplacementThen`]'s: the damage, the tokens, the counters are returned.
-/// The effect's source - the spell, as it last existed (CR 608.2h) - deals the damage it deals.
-pub type PreventionThen = fn(&mut dyn Game, &Asker, ObjectId, &[Prevented]) -> Vec<Together>;
+/// event would have happened; the rest of the effect takes place immediately afterward" - once the damage event it applied
+/// to has been dealt and announced, before state-based actions are checked and before the spell or ability dealing
+/// that damage goes on resolving. Its words say whether it depends on the prevention, which decides what damage that can't be
+/// prevented does to it (CR 615.12).
+#[derive(Clone, Copy)]
+pub enum PreventionThen {
+    /// "If damage is prevented this way", "the damage prevented this way" (Deflecting Palm, Inkshield): never run where the
+    /// effect prevented nothing, as of damage that can't be prevented.
+    IfPrevented(PreventionThenFn),
+    /// "Prevent that damage and put that many +1/+1 counters on it" (Gatta and Luzzu): the effect applies to damage that can't
+    /// be prevented too, prevents none of it and does the rest all the same, "that many" being the damage it applied to.
+    Regardless(PreventionThenFn),
+}
+
+/// What the rest of a prevention effect does ([`PreventionThen`]). Run once for the damage event, told what the effect
+/// prevented of each of its parts (every source and recipient the effect applied to damage of, in the order it did) and the
+/// object the effect is about (`ContinuousEffect::affected`: a chosen source). What it does and what it returns is as a
+/// [`ReplacementThen`]'s: the damage, the tokens, the counters are returned. The effect's source - the spell, as it last
+/// existed (CR 608.2h) - deals the damage it deals.
+pub type PreventionThenFn = fn(&mut dyn Game, &Asker, ObjectId, &[Prevented]) -> Vec<Together>;
+
+impl PreventionThen {
+    /// What it does.
+    pub fn run(self) -> PreventionThenFn {
+        match self {
+            PreventionThen::IfPrevented(then) | PreventionThen::Regardless(then) => then,
+        }
+    }
+}
+
+impl GrantedPreventionDef {
+    /// Whether the effect applies to damage that can't be prevented, for the rest of what it does (CR 615.12).
+    pub fn applies_unprevented(&self) -> bool {
+        matches!(self.then, Some(PreventionThen::Regardless(_)))
+    }
+}
 
 impl Prevented {
     /// How much the effect prevented in all, of these parts: "that much damage".

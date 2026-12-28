@@ -1,0 +1,43 @@
+# Memnite, tapped with three stun counters by Impede Momentum, is untapped for Halo Fountain's cost: a stun counter is removed instead and
+# the cost is paid (CR 118.11, 122.1d). Memnite stays tapped with two, and the Citizen is made.
+
+[Bot1 Deck]
+Black Lotus
+Halo Fountain
+Memnite
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Impede Momentum
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Halo Fountain.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Impede Momentum.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.Stun = 3
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Halo Fountain.Activate(Ability: Citizen)
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Counters.Stun = 2
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Mana =
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Citizen Token.Tapped = false

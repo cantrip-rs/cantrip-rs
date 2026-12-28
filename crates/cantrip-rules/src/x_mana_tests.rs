@@ -63,6 +63,29 @@ static RATS: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// Throne of Eldraine's ability, its chosen color red: "{3}: ... Spend only mana of the chosen color to activate this ability."
+static ONLY_RED: CardDef = CardDef {
+    name: "X Mana Test Only Red",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(of_mana(mana("{3}")), nothing, "{3}: Nothing. Spend only mana of the chosen color to activate this ability.").spend_only(|_, _| ColorSet::of(Color::Red))],
+    ..CardDef::BLANK
+};
+
+/// The same with no color chosen.
+static ONLY_NONE: CardDef = CardDef {
+    name: "X Mana Test Only None",
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(of_mana(mana("{3}")), nothing, "{3}: Nothing. Spend only mana of the chosen color to activate this ability.").spend_only(|_, _| ColorSet::NONE)],
+    ..CardDef::BLANK
+};
+
+/// "Abilities cost {1} more to activate."
+fn abilities_cost_more(_: &dyn Query, _: ObjectId, _: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    if matches!(costed, Costed::Ability(..)) { CostDelta::more(1) } else { CostDelta::NONE }
+}
+
+static ABILITY_TAXER: CardDef = CardDef { name: "X Mana Test Ability Taxer", types: TypeSet::of(&[CardType::Artifact]), cost_changes: &[abilities_cost_more], ..CardDef::BLANK };
+
 /// Emblazoned Golem: "{2}. Kicker {X}. Spend only colored mana on X. No more than one mana of each color may be spent this
 /// way."
 static GOLEM: CardDef = CardDef {
@@ -244,7 +267,7 @@ static DRAIN_SACRIFICING_AND_TAPPING: CardDef = CardDef {
 fn game() -> Game {
     let table: &'static CardTable = Box::leak(Box::new(CardTable::new([
         &SWAMP, &MOUNTAIN, &DRAIN, &RATS, &GOLEM, &REDUCER, &TAXER, &MARCH, &FODDER, &KICKED_RATS, &BEAR, &SAP, &WARDEN, &SOUL,
-        &LIFE_TAXER, &GAINING_SWAMP, &CHANGER, &DRAIN_SACRIFICING, &DRAIN_SACRIFICING_AND_TAPPING,
+        &ONLY_RED, &ONLY_NONE, &ABILITY_TAXER, &LIFE_TAXER, &GAINING_SWAMP, &CHANGER, &DRAIN_SACRIFICING, &DRAIN_SACRIFICING_AND_TAPPING,
     ])));
     let deck = || vec![table.id_of(&SWAMP); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
@@ -377,6 +400,70 @@ fn black_only_x_of_an_ability_is_refused_other_mana() {
     assert_eq!(spendable(&r), vec![Mana::B], "only the black mana pays the ability's X");
     let r = spend(&mut g, &r, Mana::B);
     assert!(spendable(&r).is_empty(), "the red can't pay the second");
+}
+
+/// Begins to activate the first ability of `source`, looking payable or not, and gives back what is asked next.
+fn activate(g: &mut Game, source: ObjectId) -> Request {
+    let r = next(g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+    let option = options.iter().find(|o| o.source == Some(source) && o.index == 0).expect("it is offered").clone();
+    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    next(g)
+}
+
+fn looks(g: &mut Game, source: ObjectId) -> bool {
+    let r = next(g);
+    let RequestKind::Priority { options } = &r.kind else { panic!("expected priority, got {:?}", r.kind) };
+    let option = options.iter().find(|o| o.source == Some(source) && o.index == 0).expect("it is offered");
+    crate::actions::looks(g, YOU, option)
+}
+
+/// "Spend only mana of the chosen color to activate this ability" (CR 601.2h by way of 602.2b): each mana of the total is of that
+/// color, what a cost increase adds with it, and three of another beside them neither pay nor look as though they could.
+#[test]
+fn a_cost_only_one_color_pays_takes_no_other_mana() {
+    let mut g = game();
+    let throne = put(&mut g, &ONLY_RED, Zone::BATTLEFIELD);
+    add_mana(&mut g, &[Mana::B, Mana::B, Mana::B, Mana::R, Mana::R]);
+    assert!(!looks(&mut g, throne), "two red mana");
+    let r = activate(&mut g, throne);
+    let r = spend(&mut g, &r, Mana::R);
+    let r = spend(&mut g, &r, Mana::R);
+    let RequestKind::PayCosts { remaining, .. } = &r.kind else { panic!("expected the payment, got {:?}", r.kind) };
+    assert_eq!((remaining.generic, remaining.x_part()), (1, 1));
+    assert!(spendable(&r).is_empty(), "the black mana pays none of it");
+
+    let taxed = |red: usize| {
+        let mut g = game();
+        let throne = put(&mut g, &ONLY_RED, Zone::BATTLEFIELD);
+        put(&mut g, &ABILITY_TAXER, Zone::BATTLEFIELD);
+        add_mana(&mut g, &[Mana::B]);
+        add_mana(&mut g, &vec![Mana::R; red]);
+        (g, throne)
+    };
+    let (mut g, throne) = taxed(3);
+    assert!(!looks(&mut g, throne), "the {{1}} more is of the cost too");
+    let (mut g, throne) = taxed(4);
+    assert!(looks(&mut g, throne));
+    let r = activate(&mut g, throne);
+    assert!(matches!(r.kind, RequestKind::Priority { .. }), "the four red mana pay it one way: {:?}", r.kind);
+    assert_eq!(g.state.player(YOU).pool, pool(&[Mana::B]));
+}
+
+/// With no color chosen the sentence that refers to it does nothing (CR 607.5a): any mana pays.
+#[test]
+fn a_cost_only_mana_of_an_undefined_color_pays_takes_any_mana() {
+    let mut g = game();
+    let throne = put(&mut g, &ONLY_NONE, Zone::BATTLEFIELD);
+    add_mana(&mut g, &[Mana::B, Mana::C, Mana::R]);
+    assert!(looks(&mut g, throne));
+    let r = activate(&mut g, throne);
+    assert!(matches!(r.kind, RequestKind::Priority { .. }), "the three pay it one way: {:?}", r.kind);
+    assert_eq!(g.state.player(YOU).pool, pool(&[]));
+    assert_eq!(mana("{3}").paid_only_with(ColorSet::NONE), mana("{3}"));
+    // A color chosen: any mana may be spent as though it were of it (CR 609.4b).
+    let red = mana("{3}").paid_only_with(ColorSet::of(Color::Red));
+    assert!(matches!(ways(&pool(&[Mana::C, Mana::W, Mana::B]), &red.paid_with_any_color()), Ways::One(_)));
 }
 
 #[test]

@@ -990,7 +990,7 @@ fn an_immediate_mana_ability_keeps_its_own_interval_through_real_nested_cost_pay
             assert_eq!(cx.g.mana_activation_x, Some(37));
             // What the inner ability did is kept as a span of the enclosing one (`ManaInterval::nested`).
             let nested = cx.g.mana_interval.as_ref().map(|i| i.nested.clone());
-            assert_eq!(nested.as_deref(), Some(&[(1, 6)][..]));
+            assert_eq!(nested.as_deref(), Some(&[(1, 7)][..]));
             assert_eq!(cx.g.mana_interval, Some(crate::ManaInterval { nested: nested.unwrap(), ..enclosing_interval }));
             continue;
         }
@@ -1013,7 +1013,7 @@ fn an_immediate_mana_ability_keeps_its_own_interval_through_real_nested_cost_pay
         );
         assert_eq!(cx.mana_source, Some(outer));
         assert_eq!(cx.g.mana_activation_x, Some(37));
-        assert_eq!(cx.g.mana_interval, Some(crate::ManaInterval { nested: vec![(1, 8)], ..enclosing_interval }));
+        assert_eq!(cx.g.mana_interval, Some(crate::ManaInterval { nested: vec![(1, 9)], ..enclosing_interval }));
     }
 }
 

@@ -34,7 +34,7 @@ use crate::pay::offer::{
     takes_a_permanent,
 };
 use crate::pay::bans::can_pay_life;
-use crate::pay::offer::{SizedByX, granter_pays, pays_permanents, permanent_parts, sized_by_x};
+use crate::pay::offer::{SizedByX, giver_of, granter_pays, pays_permanents, permanent_parts, sized_by_x};
 use crate::special::{granted_special_actions, mana_special_action, SPECIAL_ACTION_LIMIT, take_mana_special_action};
 
 /// CR 304.5, 602.5e, 605.3a: a mana ability may be used while paying unless it explicitly requires priority.
@@ -457,7 +457,7 @@ fn activate_mana_worded(
     note_activation(cx, source, index as usize, def);
     // How it was given, read before any cost moves the source (CR 113.7a).
     let granted = Grant::of(granted_by(cx, source, None, index as usize, ability, &std::cell::OnceCell::new()));
-    let granter = granted.some().map(|grant| grant.object).filter(|&id| granter_pays(cx, &whole, player, id));
+    let granter = giver_of(&Asker::ability(source, player, instance, by)).filter(|&id| granter_pays(cx, &whole, player, id));
     if whole.names_granter() && granter.is_none() { return Err(Stop::Cancel); }
     let colors = if def.colors_from_sacrifice && dynamic { color_place.map(|which| (which, color, colorless)) } else { None };
     let scope = PaymentScope::ManaAbility { linked: Linked { object: source, text: cx.g.cards.linked_card(ability.card), acquired }, asker: Asker::ability(source, player, instance, by), granter, colors };
@@ -490,7 +490,7 @@ fn activate_mana_worded(
     // What the ability itself produces (CR 106.12a), told from every pool before and after it - its tapper's, and another's
     // it adds to ("that player adds", Spectral Searchlight) - of whatever restriction, but not what the triggered mana
     // abilities it triggers add. Where a replacement effect could apply, the production says it instead (`produce`).
-    let before = if def.cost.taps() { mana_held_everywhere(cx) } else { ManaPool::default() };
+    let before = mana_held_everywhere(cx);
     // A permanent tapped for mana produces it as one event a replacement effect may change (CR 106.12b): where one could, the
     // mana the effect adds is held, not added, and proposed whole once the effect is done.
     let replaceable = def.cost.taps() && !adds_nothing && crate::replace::mana_may_be_replaced(cx);
@@ -576,12 +576,12 @@ fn activate_mana_worded(
     if def.cost.taps() {
         let produced = match replaced {
             Some(produced) => produced,
-            None => {
-                let after = mana_held_everywhere(cx);
-                ManaPool(std::array::from_fn(|m| after.0[m].saturating_sub(before.0[m])))
-            }
+            None => mana_added_since(cx, &before),
         };
         tapped_for_mana(cx, player, source, produced)?;
+    } else {
+        let produced = mana_added_since(cx, &before);
+        mana_ability_resolved(cx, Event::ManaAbilityResolved { source, player, produced: ManaTally::of(produced) });
     }
     Ok(())
 }
@@ -682,14 +682,28 @@ fn mana_held_everywhere(cx: &Cx) -> ManaPool {
     held
 }
 
+/// The mana in every player's pool that was not there `before` (`mana_held_everywhere`).
+fn mana_added_since(cx: &Cx, before: &ManaPool) -> ManaPool {
+    let after = mana_held_everywhere(cx);
+    ManaPool(std::array::from_fn(|m| after.0[m].saturating_sub(before.0[m])))
+}
+
 /// A permanent was tapped for mana (CR 106.12) and produced `produced`: the fact is recorded, and the triggered mana abilities
 /// it triggers are left to `activation_triggers`, which looks at everything the activation did as it ends.
 fn tapped_for_mana(cx: &mut Cx, player: PlayerId, source: ObjectId, produced: ManaPool) -> R<()> {
     let event = Event::TappedForMana { permanent: source, player, produced: ManaTally::of(produced) };
     // A "tapped for mana" trigger, ordinary or a mana ability, triggers only when the ability resolves and produces mana
-    // (CR 106.12a): a production replaced by nothing is recorded in the history but triggers no observer.
-    if !produced.is_empty() && crate::settle::mana_tap_watched(cx) { cx.emit(event); } else { cx.record(event); }
+    // (CR 106.12a): a production replaced by nothing triggers no observer of a tap (`EventMask::of`), only one of a mana ability
+    // resolving.
+    mana_ability_resolved(cx, event);
     Ok(())
+}
+
+/// A mana ability resolved (`event`, `Event::mana_ability_resolved`): recorded, and looked at for triggers where something in the
+/// game could have one (`settle::mana_tap_watched`). Such a trigger that is no mana ability waits for the next time a player would
+/// receive priority (CR 603.3), so while a spell is being cast it goes on the stack above it.
+fn mana_ability_resolved(cx: &mut Cx, event: Event) {
+    if crate::settle::mana_tap_watched(cx) { cx.emit(event); } else { cx.record(event); }
 }
 
 /// The triggered mana abilities (CR 605.1b) that what a mana ability did, from the history since it began (`since`), triggers:
@@ -809,9 +823,7 @@ fn resolve_mana_trigger(cx: &mut Cx, item: &StackItem, t: &'static TriggeredDef,
         if !cx.as_ability(item.object, item.words, |cx| crate::settle::still_holds(cx, item)) {
             continue;
         }
-        added = cx.with_mana_interval(item.object, |cx| {
-            cx.acting_as(item.controller, |cx| cx.as_ability(item.object, item.words, |cx| crate::resolve::triggered_effect(cx, item, t, false)))
-        });
+        added = resolve_triggered_mana_ability(cx, item, t);
         if added.is_err() {
             break;
         }
@@ -819,6 +831,19 @@ fn resolve_mana_trigger(cx: &mut Cx, item: &StackItem, t: &'static TriggeredDef,
     cx.mana_source = outer;
     Ok(added?)
 }
+
+/// One resolution of a triggered mana ability (CR 605.4a), a mana ability within the one that triggered it, recorded as it ends
+/// (`Event::ManaAbilityResolved`).
+fn resolve_triggered_mana_ability(cx: &mut Cx, item: &StackItem, t: &'static TriggeredDef) -> Result<(), Suspend> {
+    cx.with_mana_interval(item.object, |cx| {
+        let before = mana_held_everywhere(cx);
+        cx.acting_as(item.controller, |cx| cx.as_ability(item.object, item.words, |cx| crate::resolve::triggered_effect(cx, item, t, false)))?;
+        let produced = mana_added_since(cx, &before);
+        mana_ability_resolved(cx, Event::ManaAbilityResolved { source: item.object, player: item.controller, produced: ManaTally::of(produced) });
+        Ok(())
+    })
+}
+
 /// Whether a delayed triggered ability is a triggered mana ability that an event resolves at once (CR 605.1b, 605.4a).
 fn delayed_mana_ability(cx: &Cx, d: &cantrip_state::Delayed) -> bool {
     d.when.is_event() && d.when != DelayedWhen::AnyOfObjectsLeaves && matches!(cx.cards().ability(d.ability), AbilityDef::Triggered(t) if t.mana_ability)
@@ -875,9 +900,7 @@ pub(crate) fn delayed_mana_abilities(cx: &mut Cx, event: &Event, statics: &mut c
         // In the words of the text that created it (CR 603.7, 113.7a), as `delayed_fires` asked it.
         item.words = d.words.unwrap_or_else(|| cantrip_api::words(cx.cards(), cx.s(), d.source));
         let outer = cx.mana_source.replace(d.source);
-        let added = cx.with_mana_interval(d.source, |cx| {
-            cx.acting_as(d.controller, |cx| cx.as_ability(d.source, item.words, |cx| crate::resolve::triggered_effect(cx, &item, t, false)))
-        });
+        let added = resolve_triggered_mana_ability(cx, &item, t);
         cx.mana_source = outer;
         added?;
     }

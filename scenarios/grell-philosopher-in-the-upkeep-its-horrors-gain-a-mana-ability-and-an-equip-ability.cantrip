@@ -1,0 +1,78 @@
+# At the beginning of Bot1's upkeep Grell Philosopher targets Golgari Signet: Grell's "{1}, {T}: Add {B}{G}" is paid
+# with an Island and is a mana ability, activated while Fetid Horror's own {B} is being paid. In the next upkeep it
+# targets Bonesplitter: each Horror has "Equip {1}", an activated keyword ability (the ruling), at sorcery speed only
+# (CR 702.6a); a creature can't be attached to anything (CR 301.5c), so equipping does nothing.
+# Bot2's Loam Dryad is a Horror too, but none Bot1 controls: it gains nothing.
+
+[Bot1 Deck]
+Fetid Horror
+Grell Philosopher
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Black Lotus
+Island
+Island
+Island x12
+
+[Bot2 Deck]
+Forest
+Loam Dryad
+Golgari Signet
+Island
+Bonesplitter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fetid Horror.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grell Philosopher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Loam Dryad.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Golgari Signet.Cast
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Fetid Horror.Activate(Ability: +1/+1)
+Bot1.Battlefield.Grell Philosopher.Activate(Ability: Add {B}{G})
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+! Bot2.Battlefield.Loam Dryad.Activate(Ability: Add {B}{G})
+Bot2.Pass
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Grell Philosopher.Tapped = true
+? Bot1.Battlefield.Fetid Horror.Power = 2
+[T6 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Bonesplitter.Cast
+[T7 Bot1.Upkeep]
+Bot1.Target(Bot2.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Grell Philosopher.Activate(Ability: Equip)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Grell Philosopher.Activate(Bot1.Battlefield.Fetid Horror; Ability: Equip)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fetid Horror.Power = 1
+Stack.Count = 0

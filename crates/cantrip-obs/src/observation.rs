@@ -406,8 +406,9 @@ pub enum AskKind {
     Craft { cards: Vec<Ref>, minimum: u32, maximum: u32 },
     /// `total` counters from among the pools (sorted); with `up_to`, any number of them up to `total`, none included.
     RemoveCounters { pools: Vec<CounterPoolObs>, total: u32, up_to: bool },
-    /// A total divided among up to `max_targets` (0: any number) of `candidates`, each at least 1.
-    ChooseDividedTargets { candidates: Vec<Ref>, total: u32, max_targets: u32, optional: bool },
+    /// A total divided among up to `max_targets` (0: any number) of `candidates`, each at least 1; with `up_to`,
+    /// any part of the total.
+    ChooseDividedTargets { candidates: Vec<Ref>, total: u32, max_targets: u32, optional: bool, #[serde(default)] up_to: bool },
     /// Each of `eligible` attacks one of `defenders` or stays home. `requirements` how many of the requirements (CR 508.1d)
     /// each attack obeys (attacker, defender, how many; sorted, none for an attack that obeys none), of which a declaration
     /// obeys `most`. `costs` what an attack costs (attacker, defender, mana value of the cost); `can_pay` the most the seat

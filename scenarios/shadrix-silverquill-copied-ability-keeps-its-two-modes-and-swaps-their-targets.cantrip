@@ -1,0 +1,72 @@
+# Shadrix Silverquill copied by Strionic Resonator (CR 707.10, 700.2g; 707.10c, 115.7d). Bot1 chooses the second and third modes: Bot2 draws a
+# card and loses 1 life, and Bot1 puts a +1/+1 counter on each creature it controls. The copy has the same two modes and asks for none.
+# Its targets can't both be Bot1, a different player each (the first changed to Bot1 and the second kept is asked again), but they can change places: Bot1 draws and loses 1 life, and Bot2 puts a counter on
+# its own Memnite.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Shadrix Silverquill
+Strionic Resonator
+Island x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Strionic Resonator.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Shadrix Silverquill.Cast
+Bot1.Accept
+Bot1.Modes(2; 3)
+Bot1.Target(Bot2)
+? Bot1.Hand.Count = 0
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Strionic Resonator.Activate(Stack.Shadrix Silverquill)
+Bot1.Target(Bot1)
+Bot1.Target()
+Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Bot1.Life = 19
+? Bot2.Life = 20
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Shadrix Silverquill.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Hand.Count = 8
+Bot1.Battlefield.Shadrix Silverquill.Power = 3
+Bot2.Battlefield.Memnite.Power = 2

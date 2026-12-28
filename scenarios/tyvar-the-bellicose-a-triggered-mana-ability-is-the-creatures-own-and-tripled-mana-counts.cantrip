@@ -1,0 +1,68 @@
+# Badgermole Cub's "Whenever you tap a creature for mana, add an additional {G}" is a triggered mana ability (CR
+# 605.1b), and it is the Cub's: when the earthbent Forest is tapped under Virtue of Strength, the Forest's ability
+# produces {G}{G}{G} (CR 106.12b) and puts three +1/+1 counters on it beside earthbend's one, and the Cub's produces {G}
+# and puts one on the Cub. Tapping Llanowar Elves afterwards triggers the Elves' ability, but not the Cub's again that
+# turn.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Mox Emerald
+Mox Jet
+Tyvar the Bellicose
+Virtue of Strength
+Badgermole Cub
+Black Lotus
+Llanowar Elves
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tyvar the Bellicose.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Virtue of Strength.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Badgermole Cub.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}{G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Badgermole Cub.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Mana = {G}{G}{G}{G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Badgermole Cub.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1

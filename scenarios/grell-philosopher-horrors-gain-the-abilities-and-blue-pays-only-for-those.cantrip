@@ -1,0 +1,69 @@
+# Grell Philosopher enters targeting Bot2's Pyrite Spellbomb: each Horror Bot1 controls, Grell and Fetid Horror, gains
+# "{R}, Sacrifice this artifact: It deals 2 damage to any target" and "{1}, Sacrifice this artifact: Draw a card" until
+# end of turn. Blue mana pays the {R}, but not the {B} of Fetid Horror's own ability. "This artifact" is the creature
+# itself (the ruling), and Bot2 sacrificing the Spellbomb afterwards changes nothing (CR 611.2c). Next turn the
+# abilities are gone, until the upkeep trigger.
+
+[Bot1 Deck]
+Fetid Horror
+Grell Philosopher
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Black Lotus
+Island
+Island
+Loam Dryad
+Island x12
+
+[Bot2 Deck]
+Mountain
+Pyrite Spellbomb
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Fetid Horror.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Pyrite Spellbomb.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grell Philosopher.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack = Grell Philosopher
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Pyrite Spellbomb.Activate(Ability: Draw)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Pyrite Spellbomb
+! Bot1.Battlefield.Fetid Horror.Activate(Ability: +1/+1; Mana: short)
+Bot1.Battlefield.Fetid Horror.Activate(Bot2; Ability: 2 damage)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Fetid Horror; Black Lotus
+? Bot2.Life = 18
+[T6 Bot2.Upkeep]
+! Bot1.Battlefield.Grell Philosopher.Activate(Ability: 2 damage)
+! Bot1.Battlefield.Grell Philosopher.Activate(Ability: Draw)
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Grell Philosopher.Power = 1

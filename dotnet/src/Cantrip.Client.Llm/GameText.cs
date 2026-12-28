@@ -499,7 +499,8 @@ public static class GameText
         // Mana only some costs take, said so: cumulative upkeep's, and that for costs that contain {X} (Rosheen Meanderer's).
         foreach (RestrictedManaView apart in player.RestrictedMana.Where(mana => !mana.Source.IsNone || mana.SourceWas.Length > 0 || mana.Snow || mana.Filter is ManaSpendFilterView.CumulativeUpkeep or ManaSpendFilterView.XCosts
             or ManaSpendFilterView.SpellsWithXCosts or ManaSpendFilterView.Nothing or ManaSpendFilterView.NotGenericCosts
-            or ManaSpendFilterView.SpellsNotGenericCosts))
+            or ManaSpendFilterView.SpellsNotGenericCosts or ManaSpendFilterView.MonocoloredWhiteSpells or ManaSpendFilterView.MonocoloredBlueSpells
+            or ManaSpendFilterView.MonocoloredBlackSpells or ManaSpendFilterView.MonocoloredRedSpells or ManaSpendFilterView.MonocoloredGreenSpells))
         {
             string only = apart.Filter switch
             {
@@ -509,6 +510,11 @@ public static class GameText
                 ManaSpendFilterView.Nothing => " (can't be spent on anything)",
                 ManaSpendFilterView.NotGenericCosts => " (can't pay generic costs)",
                 ManaSpendFilterView.SpellsNotGenericCosts => " (only for spells, and can't pay generic costs)",
+                ManaSpendFilterView.MonocoloredWhiteSpells => " (only for monocolored white spells)",
+                ManaSpendFilterView.MonocoloredBlueSpells => " (only for monocolored blue spells)",
+                ManaSpendFilterView.MonocoloredBlackSpells => " (only for monocolored black spells)",
+                ManaSpendFilterView.MonocoloredRedSpells => " (only for monocolored red spells)",
+                ManaSpendFilterView.MonocoloredGreenSpells => " (only for monocolored green spells)",
                 _ => "",
             };
             text.Append(CultureInfo.InvariantCulture,

@@ -1,0 +1,31 @@
+# Moon-Blessed Cleric's search is a "may": declined, nothing is looked at or shuffled.
+
+[Bot1 Deck]
+Moon-Blessed Cleric
+Black Lotus
+Plains x5
+Grizzly Bears
+Glorious Anthem
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Moon-Blessed Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Grizzly Bears; Glorious Anthem
+Bot1.Searches = 0
+Bot1.Shuffles = 0

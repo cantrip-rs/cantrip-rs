@@ -1,0 +1,69 @@
+# Orator of Ojutai's rulings, with no Dragon card revealed. The first Orator is cast while Bot1 controls a Dragon Hatchling and copied
+# with Choreographed Sparks: the copy wasn't cast, so it draws nothing, and the original draws one. The second is paid for by
+# sacrificing the Hatchling to Phyrexian Altar: Bot1 controls no Dragon as it finishes casting, so nothing is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dragon Hatchling
+Orator of Ojutai
+Choreographed Sparks
+Orator of Ojutai
+Mox Pearl
+Phyrexian Altar
+Black Lotus
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Orator of Ojutai#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Choreographed Sparks.Cast
+Bot1.Modes(2)
+Bot1.Target(Stack.Orator of Ojutai)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand = Orator of Ojutai
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand = Mox Pearl; Orator of Ojutai
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Phyrexian Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Orator of Ojutai.Cast
+Bot1.Battlefield.Phyrexian Altar.Activate(Sacrifice: Dragon Hatchling; Color: White)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 0
+
+[Expect]
+Bot1.Graveyard.Dragon Hatchling.Power = 0
+Bot1.Battlefield = Mox Pearl; Orator of Ojutai; Orator of Ojutai; Phyrexian Altar

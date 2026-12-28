@@ -1,0 +1,54 @@
+# Acidic Slime {3}{G}{G}, "destroy target artifact, enchantment, or land." Deathtouch. Bot2's Grizzly Bears (a creature) is not
+# offered; its Swamp is destroyed. On turn 4 Bot2's Hill Giant attacks and the Slime's deathtouch kills the 3/3 as it blocks.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Acidic Slime
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Hill Giant
+Black Lotus
+Black Lotus
+Swamp x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Acidic Slime.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Swamp; Black Lotus; Black Lotus
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Acidic Slime > Hill Giant)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Swamp; Black Lotus; Black Lotus
+Bot1.Graveyard = Acidic Slime; Black Lotus; Black Lotus

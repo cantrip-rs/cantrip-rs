@@ -571,7 +571,7 @@ public sealed partial class MainPage
                         : "  ·  the player helping paid none";
                 // X's part that only some mana may pay (CR 107.3, 601.2h: "Spend only black mana on X"), while some is owed.
                 string xPart = prompt.RemainingX > 0 && Announcement.XManaNote(prompt) is { Length: > 0 } note
-                    ? $"  ·  {prompt.RemainingX} of it for {note}"
+                    ? (prompt.XManaWholeCost ? $"  ·  {note}" : $"  ·  {prompt.RemainingX} of it for {note}")
                     : string.Empty;
                 Prompt(
                     _actions.Assignable.Count > 0 ? $"Choose mana for {name}" : $"Pay for {name}",
@@ -1143,7 +1143,7 @@ public sealed partial class MainPage
         int targeted = DividedTargeted;
 
         Prompt(
-            $"Divide {prompt.Total} for {source}",
+            $"Divide {(prompt.UpTo ? "up to " : string.Empty)}{prompt.Total} for {source}",
             $"{prompt.Text}  ·  {assigned} of {prompt.Total} assigned, among {targeted} target{(targeted == 1 ? string.Empty : "s")}{(prompt.MaxTargets > 0 ? $" (up to {prompt.MaxTargets})" : string.Empty)}{(prompt.Optional ? "  ·  or no target at all" : string.Empty)}  ·  click a card to add one, or use its − and +");
 
         bool none = prompt.Optional && assigned == 0;
@@ -1162,7 +1162,7 @@ public sealed partial class MainPage
                         }),
                 ],
             }),
-            enabled: none || assigned == prompt.Total && (prompt.MaxTargets == 0 || targeted <= prompt.MaxTargets),
+            enabled: none || (assigned == prompt.Total || prompt.UpTo && assigned > 0) && (prompt.MaxTargets == 0 || targeted <= prompt.MaxTargets),
             primary: true).Tooltip = (none ? "Choose no target" : "Lock in the division") + Suffix(PassKey);
 
         if (assigned > 0)

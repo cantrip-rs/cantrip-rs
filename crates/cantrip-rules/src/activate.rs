@@ -18,7 +18,7 @@ use crate::pay::mana::{activation_any_of, activation_payment, Helpers, Paying};
 use crate::pay::offer::{
     activating, imposed_takes, life_payable_fed, mana_feed, takes_a_permanent,
 };
-use crate::pay::offer::{SizedByX, granter_pays, sized_by_x};
+use crate::pay::offer::{SizedByX, giver_of, granter_pays, sized_by_x};
 use crate::pay::bans::payable_life_for;
 use crate::pay::window::{mana_activation_window, ManaWindow};
 use crate::cast::ways::flash_for_some_target;
@@ -479,13 +479,15 @@ pub(crate) fn activation_available<'a>(cx: &Cx, player: PlayerId, id: ObjectId, 
 
 /// Whether a loyalty ability of `id` may be activated now (CR 606.3): none has been this turn, or effects have allowed
 /// more than have been: twice rather than once for its controller's planeswalkers (`static_rules::loyalty_twice`), and the
-/// additional times allowed this permanent. Those and the activations are counted in the history, where both are recorded.
+/// additional times allowed each of those planeswalkers (`static_rules::extra_loyalty_activations`) and this permanent. The
+/// last and the activations are counted in the history, where both are recorded.
 fn loyalty_available(cx: &Cx, id: ObjectId) -> bool {
-    let mut additional = 0usize;
     if cx.s().obj(id).loyalty_turn != cx.s().turn.number {
         return true;
     }
-    let (mut allowed, mut used) = (if crate::static_rules::loyalty_twice(cx, cx.s().obj(id).controller, id) { 2 } else { 1 }, 0usize);
+    let controller = cx.s().obj(id).controller;
+    let mut additional = static_rules::extra_loyalty_activations(cx, controller, id);
+    let (mut allowed, mut used) = (additional + if static_rules::loyalty_twice(cx, controller, id) { 2 } else { 1 }, 0usize);
     for r in cx.history().select(EventQuery::kind(EventMask::ABILITY_ACTIVATED).object(id).this_turn()) {
         if let Event::AbilityActivated { ability, .. } = r.event {
             if ability.index == EXTRA_LOYALTY_ALLOWED {
@@ -626,7 +628,7 @@ fn activate_worded(
         for l in &lessened { mana = mana.plus(&l.adds(cx, asker)); }
     }
     let granter = if whole.names_granter() {
-        match granted.map(|g| g.object).filter(|&g| granter_pays(cx, &whole, player, g)) {
+        match giver_of(&Asker::ability(source, player, instance, by)).filter(|&g| granter_pays(cx, &whole, player, g)) {
             Some(g) => Some(g),
             None => return Err(Stop::Cancel),
         }
@@ -750,6 +752,10 @@ fn activate_worded(
         let (cost, life, least) = change_parts_announced(cx, &changers, player, Costed::Ability(source, ability, by), mana, None, &targets, &split, &own_ways, 0);
         (at_least(cost, least), life)
     };
+    // "Spend only mana of the chosen color to activate this ability" (CR 601.2h): the whole total, as the color is now.
+    if let Some(colors) = def.spend_only {
+        mana = mana.paid_only_with(colors(&*cx, &Asker::ability(source, player, instance, by)));
+    }
     // CR 606.5, 601.2f: the loyalty the changes add and the ability's own loyalty cost are one cost, determined here, before any
     // counter moves.
     let base = if base.is_loyalty() {

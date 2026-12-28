@@ -1,0 +1,63 @@
+# Prize Pig: Bot2's own Healing Salve gives Bot1's Pig nothing. Bot1's gain of exactly 3 life puts three ribbon counters on it, which
+# is "three or more": they come off and it untaps. An untapped one loses them as well (its ruling): the second Salve.
+
+[Bot1 Deck]
+Prize Pig
+Mox Emerald
+Mox Jet
+Mox Pearl
+Healing Salve
+Healing Salve
+Plains x14
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prize Pig.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+? Stack.Count = 0
+? Bot1.Battlefield.Prize Pig.Counters.Ribbon = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prize Pig.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prize Pig.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prize Pig.Tapped = false
+? Bot1.Battlefield.Prize Pig.Counters.Ribbon = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Prize Pig.Tapped = false
+Bot1.Battlefield.Prize Pig.Counters.Ribbon = (absent)
+Stack.Count = 0

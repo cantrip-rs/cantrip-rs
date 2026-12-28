@@ -1,0 +1,37 @@
+# Wheel of Misfortune's number has no printed limit; the question takes up to 10,000,000 and refuses more (KI-197). Four Furnaces of Rath
+# double that damage four times over (CR 614.1a), and Bot3, who chose it, loses exactly 160,000,000 life.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Furnace of Rath
+Furnace of Rath
+Furnace of Rath
+Furnace of Rath
+Wheel of Misfortune
+Island x20
+[Bot2 Deck]
+Island x30
+[Bot3 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Furnace of Rath.Cast(Ability: Without paying)
+Bot1.Hand.Furnace of Rath.Cast(Ability: Without paying)
+Bot1.Hand.Furnace of Rath.Cast(Ability: Without paying)
+Bot1.Hand.Furnace of Rath.Cast(Ability: Without paying)
+Bot1.Hand.Wheel of Misfortune.Cast(Ability: Without paying)
+Bot1.Number(0)
+Bot2.Number(1000001)
+! Bot3.Number(10000001)
+Bot3.Number(10000000)
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Chose = Island; 1000001
+Bot3.Chose = Island; 10000000
+Bot3.Life = -159999980

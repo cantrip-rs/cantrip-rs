@@ -1,0 +1,51 @@
+# "Whenever a player attacks, add six {R}. Until end of combat, you don't lose this mana as steps end." and
+# "{R}{R}{R}: Target creature gets +3/+0 until end of turn." (CR 508.1, 500.5, 106.4). Bot2 attacks: Bot1 gets six {R}, keeps them into
+# the damage step, spends three there on Roku, and the other three are gone once combat ends.
+# On turn 5 Bot1's own attack with Roku adds six again.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Avatar Roku, Firebender
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avatar Roku, Firebender.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R} lasting {R}{R}{R}{R}{R}{R}
+[T4 Bot2.CombatDamage]
+? Bot1.Mana = {R}{R}{R}{R}{R}{R} lasting {R}{R}{R}{R}{R}{R}
+Bot2.Pass
+Bot1.Battlefield.Avatar Roku, Firebender.Activate(Bot1.Battlefield.Avatar Roku, Firebender)
+Bot1.Pass
+? Bot1.Mana = {R}{R}{R} lasting {R}{R}{R}
+[T4 Bot2.Main2]
+? Bot1.Mana =
+? Bot1.Battlefield.Avatar Roku, Firebender.Power = 9
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Avatar Roku, Firebender > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}{R}{R}{R}{R} lasting {R}{R}{R}{R}{R}{R}
+? Bot1.Battlefield.Avatar Roku, Firebender.Power = 6

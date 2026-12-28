@@ -1,0 +1,38 @@
+# The Chain Veil's end step trigger (CR 603.4) and its ruling: on turn 1 Bot1 activates no loyalty ability and loses 2 life. On turn 3 Jace Beleren is
+# activated and then returned to hand; it doesn't matter that he is gone, and no life is lost. On turn 5 nothing is activated: 2 more. Bot2's end
+# steps are not Bot1's.
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Sol Ring
+The Chain Veil
+Black Lotus
+Jace Beleren
+Boomerang
+Island x20
+[Bot2 Deck]
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Chain Veil.Cast
+[T2 Bot2.Main1]
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Battlefield.Jace Beleren.Activate(Ability: +2)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Jace Beleren)
+[T5 Bot1.Main1]
+? Bot1.Life = 18
+[T6 Bot2.Upkeep]
+[Expect]
+Bot1.Life = 16

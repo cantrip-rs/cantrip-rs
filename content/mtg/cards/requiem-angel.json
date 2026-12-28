@@ -1,0 +1,11 @@
+{
+  "name": "Requiem Angel",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhenever another non-Spirit creature you control dies, create a 1/1 white Spirit creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}

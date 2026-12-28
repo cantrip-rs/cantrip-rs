@@ -1,0 +1,8 @@
+{
+  "name": "Liliana's Devotee",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Warlock",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Zombies you control get +1/+0.\nAt the beginning of your end step, if a creature died this turn, you may pay {1}{B}. If you do, create a 2/2 black Zombie creature token."
+}

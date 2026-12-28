@@ -1,0 +1,67 @@
+# Species Specialist: choose a creature type as it enters; "Whenever a creature of the chosen type dies, you may draw a
+# card." Bot1 chooses Human, which the Specialist is. Bot2's Wrath of God kills it, Bot2's Selfless Spirit (no Human),
+# Bot2's Savannah Lions (Cat) and Bot2's Eager Cadet (a Human): two triggers, for itself (the ruling) and for Bot2's
+# Human. Bot1 draws for one and declines the other.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Species Specialist
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Eager Cadet
+Savannah Lions
+Wrath of God
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Species Specialist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Species Specialist; Species Specialist)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Hand.Count = 5
+Stack.Count = 0

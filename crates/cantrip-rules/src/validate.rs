@@ -266,7 +266,7 @@ pub fn check(game: &Game, request: &Request, answer: &Answer) -> Result<(), Reje
         (RequestKind::ChoosePlayer { candidates, .. }, Answer::Player(p)) => {
             if candidates.contains(p) { Ok(()) } else { no("not a player who may be chosen") }
         }
-        (RequestKind::ChooseDividedTargets { candidates, total, max_targets, optional, .. }, Answer::Divided(shares)) => {
+        (RequestKind::ChooseDividedTargets { candidates, total, up_to, max_targets, optional, .. }, Answer::Divided(shares)) => {
             // Added up in a u64, so no number of u32 shares overflows it.
             let sum: u64 = shares.iter().map(|s| u64::from(s.1)).sum();
             let targets: Vec<Target> = shares.iter().map(|s| s.0).collect();
@@ -276,8 +276,8 @@ pub fn check(game: &Game, request: &Request, answer: &Answer) -> Result<(), Reje
                 if shares.is_empty() { Ok(()) } else { no("there is nothing to divide") }
             } else if shares.is_empty() {
                 if *optional { Ok(()) } else { no("the total must be divided among at least one target (CR 601.2d)") }
-            } else if (*max_targets > 0 && shares.len() > *max_targets as usize) || shares.iter().any(|s| s.1 < 1) || sum != u64::from(*total) {
-                no(format!("the shares must each be at least 1 and add up to {total}"))
+            } else if (*max_targets > 0 && shares.len() > *max_targets as usize) || shares.iter().any(|s| s.1 < 1) || sum > u64::from(*total) || (sum < u64::from(*total) && !*up_to) {
+                no(format!("the shares must each be at least 1 and add up to {}{total}", if *up_to { "at most " } else { "" }))
             } else {
                 Ok(())
             }

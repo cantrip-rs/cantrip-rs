@@ -1,0 +1,55 @@
+# "Whenever you attack with two or more creatures, draw a card" (CR 508.1, 603.2) and "{2}, Discard a card: Create a 2/2 white and blue
+# Knight creature token with vigilance." One attacker on turn 3 draws nothing; two on turn 5 draw one card, once. On turn 5 two Moxen
+# pay exactly {2} and a card is discarded for the Knight.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Chivalric Alliance
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Chivalric Alliance.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+? Bot1.Hand.Count = 4
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Chivalric Alliance.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot1.Battlefield.Knight Token.Power = 2
+Bot1.Battlefield.Knight Token.Toughness = 2
+Bot1.Battlefield.Knight Token.Colors = Blue; White
+Bot1.Battlefield.Knight Token.Keywords = Vigilance
+Bot1.Graveyard.Count = 1
+Bot2.Life = 17

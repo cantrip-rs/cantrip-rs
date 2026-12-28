@@ -1,0 +1,86 @@
+# Guardian Augmenter: commander creatures you control get +2/+2, commanders you control have hexproof - a noncreature
+# commander too (Mox Amber), and Bot2's commander once Bot1 controls it (Act of Treason; the ruling, 2021-04-16). Bot2's
+# commander is neither while Bot2 controls it, and Bot1's Grizzly Bears never is. A Clone
+# of Bot2's commander is no commander.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Mox Amber
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Guardian Augmenter
+Grizzly Bears
+Black Lotus
+Act of Treason
+Black Lotus
+Mox Sapphire
+Clone
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Command.Mox Amber.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Guardian Augmenter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Mox Amber.Keywords = Hexproof
+? Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+? Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Mox Amber)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Haste; Hexproof
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Isamaru, Hound of Konda)
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Mox Amber.Keywords = Hexproof
+Bot1.Battlefield.Guardian Augmenter.Power = 2
+Bot1.Battlefield.Guardian Augmenter.Keywords = Flash

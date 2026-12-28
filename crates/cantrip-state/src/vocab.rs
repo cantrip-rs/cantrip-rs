@@ -450,6 +450,9 @@ impl ManaTally {
 /// reduce it (Drain Life's ruling), and what pays generic mana without spending mana (convoke, delve, improvise) may pay
 /// it. A cost increase is not X (Atalya's ruling), so it is not restricted.
 ///
+/// The same restriction holds the whole of a cost that only some mana may pay, with no X in it: "Spend only mana of the chosen
+/// color to activate this ability" (Throne of Eldraine, `ManaCost::paid_only_with`).
+///
 /// "Black" and "red" in it are color words of the text (CR 612.1): a text-changing effect on the spell or on the ability's
 /// text changes which mana may pay X (`through`). "Colored" and "colorless" are no color words.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -490,6 +493,11 @@ impl XMana {
         let colorless = self.types & 1 << Mana::C as u8;
         let types = Mana::ALL.into_iter().filter(|&m| self.may_pay(m)).filter_map(Mana::color).fold(colorless, |t, c| t | 1 << words.color(c).mana() as u8);
         XMana { types, ..self }
+    }
+
+    /// Mana of `colors` only, named by no color word ("the chosen color").
+    pub const fn of_colors(colors: ColorSet) -> XMana {
+        XMana { types: colors.0, one_each: false, color_words: false }
     }
 
     pub const fn is_any(self) -> bool {
@@ -1007,7 +1015,19 @@ impl ManaCost {
         self
     }
 
-    /// The generic mana only `x_mana` may pay: X's (CR 107.3).
+    /// The total cost where "spend only mana of [colors]" holds all of it (CR 601.2h by way of 602.2b; Throne of Eldraine's
+    /// last ability): each of its generic mana, a cost increase's with the rest, is paid only with mana of those colors. With
+    /// none, no color was chosen: the choice is undefined, and the part of the ability that refers to it does nothing (CR 607.5a), so any
+    /// mana pays. The cost has no X and no symbol of a type of mana (`AbilityDef::spend_only`).
+    pub fn paid_only_with(mut self, colors: ColorSet) -> ManaCost {
+        if !colors.is_empty() {
+            self.x_mana = XMana::of_colors(colors);
+            self.not_x = 0;
+        }
+        self
+    }
+
+    /// The generic mana only `x_mana` may pay: X's (CR 107.3), or all of it (`paid_only_with`).
     pub fn x_part(&self) -> u32 {
         if self.x_mana.is_any() { 0 } else { self.generic - self.not_x.min(self.generic) }
     }
@@ -3030,6 +3050,7 @@ counter_kinds! {
     Winch = 231, "winch", "Winch";
     Theft = 232, "theft", "Theft";
     Enlightened = 233, "enlightened", "Enlightened";
+    Ribbon = 234, "ribbon", "Ribbon";
 }
 
 impl CounterKind {
@@ -4195,10 +4216,10 @@ mod carrion_counter_tests {
         assert_eq!(CounterKind::Bait as usize, 115);
         assert_eq!(CounterKind::Gold as usize, 116);
         assert_eq!(CounterKind::Bloodline as usize, 117);
-        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231), (CounterKind::Theft, 232), (CounterKind::Enlightened, 233)] {
+        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231), (CounterKind::Theft, 232), (CounterKind::Enlightened, 233), (CounterKind::Ribbon, 234)] {
             assert_eq!(kind as usize, id);
         }
-        assert_eq!(CounterKind::COUNT, 234);
+        assert_eq!(CounterKind::COUNT, 235);
         assert!(!CounterKind::POWER_TOUGHNESS.iter().any(|(kind, _, _)| *kind == carrion));
     }
     #[test]

@@ -1,0 +1,115 @@
+# "Whenever this creature enters or attacks, exile a card from a graveyard. Spells you cast cost {1} less to cast for each card type they
+# share with cards exiled with this creature." (CR 601.2f, 118.7a, 205.2a). Entering it exiles Bot2's Memnite (artifact, creature); on
+# attacking (without tapping: vigilance) it exiles Bot2's Grizzly Bears too. Hill Giant ({3}{R}, creature) then costs {2}{R}, not {1}{R}
+# for two creature cards, and Solemn Simulacrum ({4}, artifact creature) {2}. Bot2's own Solemn Simulacrum is not reduced. Cloudshift
+# makes a new Prowler that has exiled only a Bolt, so the next Simulacrum is not reduced (CR 400.7).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Cemetery Prowler
+Hill Giant
+Solemn Simulacrum
+Solemn Simulacrum
+Cloudshift
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Sapphire
+Lightning Bolt
+Lightning Bolt
+Memnite
+Grizzly Bears
+Solemn Simulacrum
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cemetery Prowler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Cemetery Prowler > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Cemetery Prowler.Tapped = false
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+! Bot2.Hand.Solemn Simulacrum.Cast(Mana: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Solemn Simulacrum.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Cloudshift.Cast(Cemetery Prowler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+! Bot1.Hand.Solemn Simulacrum.Cast(Mana: short)
+
+[Expect]
+Exile.Count = 3
+Bot1.Battlefield.Cemetery Prowler.Power = 3
+Bot1.Battlefield.Cemetery Prowler.Toughness = 4
+Bot1.Battlefield.Cemetery Prowler.Subtypes = Wolf
+Bot1.Battlefield.Cemetery Prowler.Keywords = Vigilance

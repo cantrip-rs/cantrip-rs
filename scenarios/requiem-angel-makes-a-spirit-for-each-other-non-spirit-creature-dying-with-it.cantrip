@@ -1,0 +1,67 @@
+# Requiem Angel: "Whenever another non-Spirit creature you control dies, create a 1/1 white Spirit creature token with
+# flying." Bot2's Wrath of God kills the Angel, Bot1's Memnite and Selfless Spirit and Bot2's Memnite at once: one token,
+# for Bot1's Memnite alone (not the Spirit, not the Angel itself, not Bot2's creature), made though the Angel has died.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Requiem Angel
+Memnite
+Selfless Spirit
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Wrath of God
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Requiem Angel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Selfless Spirit.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Colors = White
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Battlefield.Spirit Token.Subtypes = Spirit
+Bot1.Battlefield.Count = 1

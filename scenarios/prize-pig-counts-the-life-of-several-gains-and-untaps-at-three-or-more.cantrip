@@ -1,0 +1,68 @@
+# Prize Pig: "Whenever you gain life, put that many ribbon counters on this creature. Then if there are three or more ribbon counters
+# on this creature, remove those counters and untap it." Two gains of 1 (Soul Warden) leave it tapped with two counters; Healing
+# Salve's 3 make five, and all five come off (its ruling), not three of them. Untapped, it taps for mana a second time that turn.
+
+[Bot1 Deck]
+Prize Pig
+Soul Warden
+Mox Emerald
+Mox Pearl
+Forest
+Ornithopter
+Memnite
+Healing Salve
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Prize Pig.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prize Pig.Activate(Color: White)
+? Bot1.Mana = {W}
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prize Pig.Counters.Ribbon = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prize Pig.Counters.Ribbon = 2
+? Bot1.Battlefield.Prize Pig.Tapped = true
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 25
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Prize Pig.Counters.Ribbon = (absent)
+? Bot1.Battlefield.Prize Pig.Tapped = false
+Bot1.Battlefield.Prize Pig.Activate(Color: Red)
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Prize Pig.Tapped = true
+Bot1.Battlefield.Prize Pig.Counters.Ribbon = (absent)

@@ -1,0 +1,35 @@
+# Wheel of Misfortune with three players: Bot1 chooses 2, Bot2 5 and Bot3 9, each before knowing what the others chose (while Bot3 is asked, nothing
+# of the first two is told). Bot3 chose the highest and is dealt 9. Everyone but Bot1, who chose the lowest, discards their hand and draws seven:
+# Bot2 too, who is dealt nothing.
+[Bot1 Deck]
+Black Lotus
+Wheel of Misfortune
+Island x20
+[Bot2 Deck]
+Mountain x30
+[Bot3 Deck]
+Forest x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Misfortune.Cast
+Bot1.Number(2)
+? Bot1.Chose.Count = 0
+Bot2.Number(5)
+? Bot1.Chose.Count = 0
+? Bot2.Chose.Count = 0
+Bot3.Number(9)
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Chose = 2
+Bot2.Chose = 5
+Bot3.Chose = 9
+Bot1.Life = 20
+Bot2.Life = 20
+Bot3.Life = 11
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Wheel of Misfortune; Black Lotus
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 7
+Bot3.Hand.Count = 7
+Bot3.Graveyard.Count = 7

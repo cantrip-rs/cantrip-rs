@@ -1,0 +1,79 @@
+# Rumbleweed {10}{G}, "costs {1} less to cast for each land card in your graveyard. Reach, vigilance, trample. When this creature
+# enters, other creatures you control get +3/+3 and gain trample until end of turn." Two Mox Diamonds discard two Forests, so the
+# cost is {8}{G}: paid exactly by two Diamonds, an Emerald, a Black Lotus and three Moxen; Bot2's graveyard of lands (it discards
+# to hand size) does not count, and one mana less is not enough. Bot1's Memnite grows, Rumbleweed and Bot2's Memnite do not, a
+# Memnite cast later the same turn does not, and the pump ends with the turn. The mana value stays 11.
+
+[Bot1 Deck]
+Rumbleweed
+Mox Diamond
+Mox Diamond
+Forest
+Forest
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Memnite
+Memnite
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Diamond.Cast
+Bot1.Accept
+Bot1.Choose(Forest)
+Bot1.Hand.Mox Diamond.Cast
+Bot1.Accept
+Bot1.Choose(Forest)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Diamond#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Diamond#2.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Rumbleweed.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rumbleweed.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Rumbleweed.ManaValue = 11
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Memnite.Toughness = 4
+? Bot1.Battlefield.Memnite.Keywords = Trample
+? Bot1.Battlefield.Rumbleweed.Power = 8
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Power = 1
+[T12 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#1.Keywords = (absent)
+Bot1.Battlefield.Rumbleweed.Toughness = 8
+Bot1.Battlefield.Rumbleweed.Keywords = Reach; Trample; Vigilance

@@ -1,7 +1,7 @@
 //! Prevention effects a spell or ability made that do more than prevent (CR 615.5), and "the next time ... would deal
 //! damage, prevent that damage" (CR 615.8), over test cards: the rest of the effect happens once the damage event has been
 //! dealt and is told what was prevented; the "next time" is used up by the one event; neither applies to damage that can't
-//! be prevented (CR 615.12); both are ordered with the other effects on the damage (CR 616.1); and the source chosen is
+//! be prevented unless its rest doesn't depend on the prevention (CR 615.12, `PreventionThen`); both are ordered with the other effects on the damage (CR 616.1); and the source chosen is
 //! asked of as it last existed (CR 608.2h, 609.7a).
 
 use crate::ops::{damage, damage_together, exile_all, move_to};
@@ -36,19 +36,25 @@ fn count_parts(_: &mut dyn cantrip_api::Game, asker: &Asker, _: ObjectId, preven
     vec![Together::Life { player: asker.controller, amount: prevented.len() as i32 }]
 }
 
+/// "Put that many +1/+1 counters on it" (Gatta and Luzzu): on the creature the effect is about.
+fn counters(_: &mut dyn cantrip_api::Game, _: &Asker, about: ObjectId, damage: &[Prevented]) -> Vec<Together> {
+    vec![Together::PutCounters { on: about, kind: CounterKind::PlusOne, count: Prevented::total(damage) }]
+}
+
 static PALM: CardDef = CardDef {
     name: "Prevention Then Test Palm",
     types: TypeSet::of(&[CardType::Instant]),
     granted_preventions: &[
         GrantedPreventionDef {
-            then: Some(deflect),
+            then: Some(PreventionThen::IfPrevented(deflect)),
             text: "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, Prevention Then Test Palm deals that much damage to that source's controller.",
             ..prevention::FROM_CHOSEN_SOURCE
         },
-        GrantedPreventionDef { then: Some(to_them), ..prevention::ANY_DAMAGE },
+        GrantedPreventionDef { then: Some(PreventionThen::IfPrevented(to_them)), ..prevention::ANY_DAMAGE },
         prevention::ANY_DAMAGE,
-        GrantedPreventionDef { then: Some(count_parts), ..prevention::FROM_CHOSEN_SOURCE },
+        GrantedPreventionDef { then: Some(PreventionThen::IfPrevented(count_parts)), ..prevention::FROM_CHOSEN_SOURCE },
         prevention::FROM_CHOSEN_SOURCE,
+        GrantedPreventionDef { then: Some(PreventionThen::Regardless(counters)), ..prevention::ANY_DAMAGE },
     ],
     granted_replacements: &[
         granted_replacement(ReplacementKind::Damage, never_applies, leave_it, "a replacement about its object"),
@@ -86,6 +92,7 @@ const REFRACT: u8 = 1;
 const PLAIN: u8 = 2;
 const COUNT: u8 = 3;
 const PLAIN_FROM_CHOSEN: u8 = 4;
+const COUNTERS: u8 = 5;
 
 struct Table {
     game: Game,
@@ -258,6 +265,66 @@ fn damage_that_cant_be_prevented_leaves_the_effect_and_does_nothing_more() {
     assert_eq!(cx.s().player(THEM).life, 20);
     assert!(prevented(&cx).is_empty());
     assert_eq!(prevention_effects(&cx), [Shield::NextTime]);
+}
+
+/// CR 615.12, 615.12a: "prevent that damage and put that many +1/+1 counters on it" applies to damage that can't be prevented,
+/// once: it is dealt, none of it recorded as prevented, and the counters are put on the creature all the same. Another
+/// "if damage is prevented this way" on the same damage does nothing, and its shield is whole.
+#[test]
+fn a_rest_that_does_not_depend_on_the_prevention_follows_damage_that_cant_be_prevented() {
+    let Table { mut game, palm, bear, mine, .. } = table();
+    let mut cx = cx(&mut game);
+    let to = Target::Object(mine);
+    shield(&mut cx, palm, mine, COUNTERS, to, Shield::All);
+    shield(&mut cx, palm, palm, REFRACT, to, Shield::Next(2));
+    cantrip_api::Game::damage_cant_be_prevented(&mut cx);
+    assert_eq!(damage(&mut cx, bear, to, 2, false), 2);
+    assert_eq!((cx.s().obj(mine).damage, cx.s().obj(mine).counters(CounterKind::PlusOne)), (2, 2));
+    assert_eq!(damage(&mut cx, bear, to, 1, true), 1, "each event once more");
+    assert_eq!((cx.s().obj(mine).damage, cx.s().obj(mine).counters(CounterKind::PlusOne)), (3, 3));
+    assert!(prevented(&cx).is_empty());
+    assert_eq!(cx.s().player(THEM).life, 20);
+    assert_eq!(prevention_effects(&cx), [Shield::All, Shield::Next(2)]);
+}
+
+/// CR 615.13, 615.5: the same effect on damage it prevents, dealt by two sources at the same time, counts all of it at once; and two
+/// such effects on damage that can't be prevented each do their own (CR 615.12).
+#[test]
+fn a_rest_that_does_not_depend_on_the_prevention_counts_every_part_of_the_event() {
+    for (unpreventable, effects, damage, counters) in [(false, 1, 0, 5), (true, 1, 5, 5), (true, 2, 5, 10)] {
+        let Table { mut game, palm, bear, other, mine } = table();
+        let mut cx = cx(&mut game);
+        let to = Target::Object(mine);
+        for _ in 0..effects {
+            shield(&mut cx, palm, mine, COUNTERS, to, Shield::All);
+        }
+        if unpreventable {
+            cantrip_api::Game::damage_cant_be_prevented(&mut cx);
+        }
+        answered(&mut cx, &[Answer::Index(0), Answer::Index(0)]);
+        damage_together(&mut cx, &[(bear, to, 2), (other, to, 3)]);
+        assert_eq!((cx.s().obj(mine).damage, cx.s().obj(mine).counters(CounterKind::PlusOne)), (damage, counters));
+        assert_eq!(prevented(&cx).len(), if unpreventable { 0 } else { 2 });
+    }
+}
+
+/// CR 616.1: ordered with a shield by the creature's controller: the shield first prevents 2 and the counters count the 1
+/// left; the counters' effect first prevents all 3, and the shield is untouched.
+#[test]
+fn a_rest_that_does_not_depend_on_the_prevention_counts_what_an_earlier_effect_left() {
+    // Offered in the order of their definitions: the plain shield, then the counters.
+    for (first, counters, left) in [(0, 1, vec![Shield::All]), (1, 3, vec![Shield::All, Shield::Next(2)])] {
+        let Table { mut game, palm, bear, mine, .. } = table();
+        let mut cx = cx(&mut game);
+        let to = Target::Object(mine);
+        shield(&mut cx, palm, mine, COUNTERS, to, Shield::All);
+        shield(&mut cx, palm, palm, PLAIN, to, Shield::Next(2));
+        answered(&mut cx, &[Answer::Index(first)]);
+        assert_eq!(damage(&mut cx, bear, to, 3, false), 0);
+        assert_eq!(cx.cursor, 1, "the order was asked");
+        assert_eq!(cx.s().obj(mine).counters(CounterKind::PlusOne), counters);
+        assert_eq!(prevention_effects(&cx), left);
+    }
 }
 
 /// "During that turn, damage can't be prevented" of an extra turn (CR 615.12, 611.2a; Alchemist's Gambit): the damage of any other

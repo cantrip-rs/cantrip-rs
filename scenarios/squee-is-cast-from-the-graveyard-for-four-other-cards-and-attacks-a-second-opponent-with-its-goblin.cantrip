@@ -1,0 +1,96 @@
+# "You may cast this card from your graveyard by paying {3}{R} and exiling four other cards from your graveyard rather than paying its
+# mana cost" (CR 118.9, 601.3) and "Whenever Squee attacks, create a 1/1 red Goblin creature token that's tapped and attacking" (CR
+# 508.4). Three players. Squee is bolted on turn 7; with only three other cards in the graveyard its cost can't be paid, with four it
+# can, but not in the upkeep: the permission changes no timing (the ruling). The four are exiled and nothing is left in Bot1's graveyard. Squee has haste and attacks Bot2 the same turn, and
+# Bot1 has the Goblin attack Bot3 (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Squee, Dubious Monarch
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mox Pearl
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Squee, Dubious Monarch.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Squee, Dubious Monarch)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 4
+! Bot1.Graveyard.Squee, Dubious Monarch.Cast(Cost: short)
+[T10 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T13 Bot1.Upkeep]
+! Bot1.Graveyard.Squee, Dubious Monarch.Cast
+[T13 Bot1.Main1]
+? Bot1.Graveyard.Count = 5
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Squee, Dubious Monarch.Cast(Ability: You may cast)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Mana =
+? Bot1.Graveyard.Count = 0
+Bot1.Attack(Squee, Dubious Monarch > Bot2)
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Combat.Attackers = Squee, Dubious Monarch > Bot2; Goblin Token > Bot3
+? Bot1.Battlefield.Goblin Token.Tapped = true
+
+[Expect]
+Exile.Count = 4
+Bot1.Battlefield.Squee, Dubious Monarch.Keywords = Haste
+Bot1.Battlefield.Squee, Dubious Monarch.Subtypes = Goblin; Noble
+Bot1.Battlefield.Goblin Token.Power = 1
+Bot1.Battlefield.Goblin Token.Colors = Red

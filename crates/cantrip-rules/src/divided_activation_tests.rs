@@ -88,6 +88,21 @@ static EMBER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "When this creature enters, distribute up to three +1/+1 counters among any number of target creatures." (Lathiel, the
+/// Bounteous Dawn's distribution, as another trigger.)
+static DAWN: CardDef = CardDef {
+    name: "Divide Test Dawn",
+    abilities: &[triggered(
+        cantrip_mechanics::triggers::THIS_ENTERS,
+        distribute_plus_ones,
+        "When this creature enters, distribute up to three +1/+1 counters among any number of target creatures.",
+    )
+    .targets(&[up_to(TargetSpec::ANY_NUMBER, creature)])
+    .divide_up_to(Divide { total: 3, reads: None })],
+    cost: mana("{0}"),
+    ..BEAR
+};
+
 fn ability_on_stack(_: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Ability(_))
 }
@@ -109,7 +124,7 @@ static ECHO: CardDef = CardDef {
 
 /// Your precombat main phase with priority, nothing anywhere.
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &RANGER, &ARC, &INFERNO, &EMBER, &ECHO])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &BEAR, &RANGER, &ARC, &INFERNO, &EMBER, &ECHO, &DAWN])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -226,6 +241,40 @@ fn up_to_two_targets_may_be_none_and_the_counters_go_nowhere() {
     let ranger = put(&mut g, &RANGER, YOU, Zone::BATTLEFIELD);
     crate::counters::put(&mut cx(&mut g), ranger, CounterKind::Loyalty, 3, YOU, crate::counters::How::Effect);
     assert!(offered(&mut g, ranger).is_some(), "\"up to two\" with no creature: activated with no target (CR 601.2c)");
+}
+
+/// "Distribute up to three" (CR 601.2d, 603.3d): any part of the total, each target at least one, or no target at all; never more
+/// than the total. Decided as the triggered ability is put on the stack.
+#[test]
+fn up_to_a_total_gives_out_any_part_of_it() {
+    for given in [vec![], vec![1], vec![1, 1], vec![2, 1]] {
+        let mut g = game();
+        let bears = [put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD), put(&mut g, &BEAR, THEM, Zone::BATTLEFIELD)];
+        let dawn = put(&mut g, &DAWN, YOU, Zone::hand(YOU));
+        let mut r = activate(&mut g, dawn);
+        if let RequestKind::PayCosts { options, .. } = &r.kind {
+            let confirm = options.iter().find(|o| o.kind == ActionKind::ConfirmCasting).expect("nothing to pay");
+            answer(&mut g, &r, Answer::Act(Action::of(confirm)));
+            r = next(&mut g);
+        }
+        while matches!(r.kind, RequestKind::Priority { .. }) {
+            answer(&mut g, &r, Answer::Pass);
+            r = next(&mut g);
+        }
+        let RequestKind::ChooseDividedTargets { total, up_to, max_targets, optional, .. } = &r.kind else { panic!("{:?}", r.kind) };
+        assert_eq!((*total, *up_to, *max_targets, *optional), (3, true, 0, true));
+        let shares = |n: &[u32]| Answer::Divided(bears.iter().zip(n).map(|(&b, &n)| (Target::Object(b), n)).collect());
+        for refused in [vec![4], vec![2, 2], vec![1, 0]] {
+            assert!(g.answer(r.id, r.player, shares(&refused)).is_err(), "{refused:?}");
+        }
+        answer(&mut g, &r, shares(&given));
+        let r = next(&mut g);
+        let item = *g.state.stack.last().expect("on the stack with any number of targets, none too");
+        assert_eq!(g.state.shares(&item)[..given.len()], given);
+        pay_and_resolve(&mut g, r);
+        let expected: Vec<i32> = (0..2).map(|i| given.get(i).map_or(0, |&n| n as i32)).collect();
+        assert_eq!(bears.map(|b| plus_ones(&g, b)).to_vec(), expected);
+    }
 }
 
 #[test]

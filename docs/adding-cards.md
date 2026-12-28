@@ -237,7 +237,7 @@ What a `CardDef` can carry (see `crates/cantrip-api/src/card.rs`):
 | `damage_stays: &[..]` | "damage isn't removed from this creature during cleanup steps" (CR 514.2), while it is on the battlefield: `fn(q, asker, object) -> bool`, true keeps the damage marked on that permanent through cleanup. Regeneration still removes it. Ancient Adamantoise |
 | `replacements: &[replacements::DAMAGE_TO_YOU_AND_YOUR_OTHER_PERMANENTS_IS_DEALT_TO_THIS]` | "all damage that would be dealt to you and other permanents you control is dealt to this creature instead" (CR 614.1a): a `Damage` replacement may set `DamageEvent::target`, and the core deals the damage there, judging protection, infect, lifelink and deathtouch against the new recipient (Ancient Adamantoise, Palisade Giant) |
 | `preventions: &[PreventionDef { hint, applies, amount, then }]` | a static ability's prevention effect (CR 615): "prevent all damage that would be dealt to [this]", `applies(q, asker, &DamageEvent)`. The core orders it with the replacement effects of the same damage (CR 616.1), skips it for damage that can't be prevented (CR 615.12) and records what it prevents (`Event::DamagePrevented`, the dump's `Prevented`) (Black Panther, Hope Enduring). `then` is what it does besides (CR 615.5), as a replacement effect's: run once for all the damage dealt at that time (CR 615.13), told each part of it (Anti-Venom, The Mindskinner), and for that it still applies to damage that can't be prevented, preventing none (CR 615.12: Rock Hydra's counter removal) |
-| `granted_preventions: &[prevention::ANY_DAMAGE]` | the prevention effects the card's spell or abilities make for a duration (CR 615.3): `cantrip_mechanics::prevention::this_turn(g, item, to, index, Shield::All \| Shield::Next(n))` makes the `index`th, of damage to an object, a player or anyone; `next_damage_to_target` and `all_combat_damage_this_turn` are the printed recipes (Healing Salve's shield, CR 615.7; Fog) |
+| `granted_preventions: &[prevention::ANY_DAMAGE]` | the prevention effects the card's spell or abilities make for a duration (CR 615.3): `cantrip_mechanics::prevention::this_turn(g, item, to, index, Shield::All \| Shield::Next(n))` makes the `index`th, of damage to an object, a player or anyone; `next_damage_to_target` and `all_combat_damage_this_turn` are the printed recipes (Healing Salve's shield, CR 615.7; Fog). What it does besides (CR 615.5) is `then`: `PreventionThen::IfPrevented(f)` for "if damage is prevented this way" (Deflecting Palm), `PreventionThen::Regardless(f)` for a rest that doesn't depend on the prevention and so follows damage that can't be prevented too (CR 615.12: Gatta and Luzzu) |
 | `loss_rules: &[..]`, `win_rules: &[..]` | "you can't lose the game", "you don't lose the game for having 0 or less life" (CR 104.3, 704.5a-c), "your opponents can't win the game" (CR 104.2b), while it is on the battlefield with its abilities: `fn(q, asker, player, LossReason) -> bool` (true: that player doesn't lose that way) and `fn(q, asker, player) -> bool` (true: that player can't win). The core asks them at every state-based action check that would make a player lose, and in `lose_game`/`win_game`; a concession still loses. Platinum Angel, Phyrexian Unlife |
 | `blocks_each_combat: &[..]` | "all creatures block each combat if able", "enchanted creature blocks each combat if able" (CR 509.1c): `fn(q, source, blocker) -> bool`, one requirement on each creature it is true of, obeyed by blocking any attacker (`combat::all_creatures_block_if_able`). "All creatures able to block this do so" is `block_requirements`. Grand Melee, Invasion Plans, Spirespine |
 | `attacking_player_chooses_blocks: true` | "the attacking player chooses how each creature blocks each combat" (CR 509.1, 101.1): the active player declares the blocks in each defending player's place. Invasion Plans |
@@ -580,7 +580,8 @@ shapes have an example:
   some zones is `EffectKind::CantCastSpellsFrom(player, CastZones)` (Avatar's Wrath: `CastZones::all_but_their(&[ZoneKind::Hand])`), both read by the core wherever a
   cast is begun, during a resolution too (CR 101.2, 601.3); "that player can't activate abilities" is
   `EffectKind::PlayerCantActivate(player)` (Sen Triplets), mana abilities too and special actions not (CR 602.5, 116.2); **as though it had flash** is
-  `EffectKind::CastAsThoughFlash(types)` for a resolved spell's effect and `CardDef.flash_rules` for a static ability
+  `EffectKind::CastAsThoughFlash(types)` for a resolved spell's effect (`EffectKind::NextSpellAsThoughFlash(subtype)` for "the next
+  spell of the chosen type", used up by it) and `CardDef.flash_rules` for a static ability
   ("You may cast Aura and Equipment spells as though they had flash", Sigarda's Aid; `fn(q, asker, spell, caster)`, the spell
   read through the query as it would be on the stack under the caster), and a card's own condition ("You may cast this spell as
   though it had flash if you control a Human", Bard's Company) is `CardDef.flash_if` (`fn(&dyn Query, &Asker) -> bool`, the card as
@@ -594,13 +595,16 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   (The Wandering Emperor), and a resolved spell's "you may activate loyalty abilities of [Jace] planeswalkers you control
   ... any time you could cast an instant" is `EffectKind::InstantLoyalty(Some(Subtype::Jace))` (Jace's Machinations; `None`
   for every planeswalker), which changes only the timing (CR 606.3); "twice this turn rather than only once" is `EffectKind::LoyaltyTwice` (Urza
-  Assembles the Titans), about the player, and two of them still allow two. The board is searched for these only when something is cast or activated.
+  Assembles the Titans), about the player, and two of them still allow two; one more activation of each planeswalker you control this turn is
+  `EffectKind::ExtraLoyaltyActivation` (The Chain Veil), about the player too, and each adds one to whatever else is allowed. The board is searched for these only when something is cast or activated.
 - **Mana**: `PlayGrant.any_type` / `CastTerms.any_type` (mana of any type pays, {C} included, CR 609.4b);
   `PlayGrant.any_color` / `CastTerms.any_color` ("as though it were mana of any color", which pays no {C}: read which the
   card says). A static ability that says so is `CardDef.spend_any_mana`, a function of the payment (`SpendingAsked`): "to cast
   planeswalker spells" (Oath of Nissa) reads `SpendingFor::Casting`, "to activate abilities of creatures you control" (Agatha's
   Soul Cauldron) the `ManaPayment` of `SpendingFor::Activating(payment, ability)`, and "to activate those abilities", the ones
-  this permanent's own static ability lends it, `ability.acquisition.lent_by(asker.source)`. Mana with a restriction on
+  this permanent's own static ability lends it, `ability.acquisition.lent_by(asker.source)`. "[One color of] mana as though it
+  were" another is `CardDef.spend_as_though`, a function of the same payment and the two types (Sunglasses of Urza for every payment,
+  Quicksilver Elemental for "the activation costs of this creature's abilities"). Mana with a restriction on
   what it may be spent on (CR 106.6) is added by a mana ability with `.only_for(restriction)` (or `g.add_restricted_mana(..)`
   from an effect): `ManaRestriction::Spells(types)` is "spend this mana only to cast [type] spells" (`ARTIFACT_SPELLS`,
   `INSTANT_OR_SORCERY_SPELLS`, `PLANESWALKER_SPELLS`, `CREATURE_SPELLS`, `ARTIFACT_OR_CREATURE_SPELLS`), `ManaRestriction::Abilities(types, of)` "spend this mana only to
@@ -626,6 +630,8 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   Courtyard), `ManaRestriction::NONCREATURE_SPELLS` "spend this mana only to cast a noncreature
   spell", `ManaRestriction::COLORLESS_SPELLS` "spend this mana only to cast colorless spells" (Shrine of the Forsaken Gods:
   colorless as the spell is on the stack; a part of an `AnyOf` union for "a colorless spell or ..."),
+  `ManaRestriction::MONOCOLORED_SPELLS_OF_THE_CHOSEN_COLOR` "spend this mana only to cast monocolored spells of that color" (Throne of
+  Eldraine, whose other ability's "spend only mana of the chosen color to activate this ability" is `.spend_only(lands::chosen_color)`),
   `ManaRestriction::SPELLS` "spend this mana only to cast spells" (any spell; Klauth, Unrivaled Ancient, Leyline Immersion,
   Piracy), `ManaRestriction::CLASS_LEVELS` "to gain a Class level" (CR 717.2c), a part of the union
   `INSTANT_OR_SORCERY_SPELLS_OR_CLASS_LEVELS` (Sorcerer Class), `ManaRestriction::mana_value_at_least(4)` "spells with mana value 4 or greater" (and `mana_value_at_least_or_x(5)`
@@ -667,11 +673,20 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
 - **Modal abilities** are `.modal(..)`. A modal spell whose number of modes is decided by its optional additional cost
   or its kicker ("If this spell's additional cost was paid, choose both instead", Pyrrhic Strike) says so with
   `ModalDef::when_paid(min, max)`: the core then announces the cost before the modes (CR 601.2b) and offers paying an
-  optional additional cost only when that many modes could be chosen (CR 700.2a); a kicker is not gated yet. **Playing from the top of a library for life** is
+  optional additional cost only when that many modes could be chosen (CR 700.2a); a kicker is not gated yet. A triggered ability's "you may choose two" is
+  `modes(..).choose(2, 2).may(&QUESTION)`: the question first, then exactly two, or none and the ability is removed (CR
+  603.3c; Shadrix Silverquill). "Each mode must target a different player" is `targets::PLAYER_OTHER_THAN_THOSE_CHOSEN` with
+  `targets::two_players_can_be_targeted`. **Playing from the top of a library for life** is
   `PlayRule::LibraryTop` (Bolas's Citadel).
+- **A total divided among targets** is `.divide(Divide { total, reads })` on an ability (`CardDef.divide` for a spell), its first slot's
+  targets and their shares one question, and `counters_divided` or `damage_divided` as it resolves (CR 601.2d, 608.2b). A trigger's
+  "distribute up to that many" is `.divide_up_to(..)`: the shares may add up to less (Lathiel, the Bounteous Dawn).
 
 ## Rules bricks added with the second wave of cards
 
+- **"Gains all activated abilities of"** as a one-shot effect (CR 611.2c, 602.1): `Game::gains_activated_abilities_of(source, receiver,
+  donor, as_any_color, duration)`, once for each receiver inside one `instruction`; `Some(Mana::U)` for "you may spend blue mana as though it were
+  mana of any color to activate those abilities" (Grell Philosopher).
 - **Control** (CR 613.1b): `Game::gain_control(source, permanent, player, duration)` and `exchange_control` for a resolved
   effect (`effects::gain_control_untap_haste` is Act of Treason's whole text), `gain_control_of_all(source, permanents,
   player, duration)` for one action on several ("gain control of all artifacts that player controls"), whose permanents
@@ -681,6 +696,8 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   ("for as long as this creature remains tapped and ...") is `Duration::AsLongAs(g.card_id(&CARD), i)` with the condition
   the card's `lasting[i]`, its `text` the client's words (`{source}` for the source's name). "You may choose not to untap
   this ... during your untap step" is `may_not_untap: true`.
+- **Attaching** several permanents by one instruction is `attach::attach_together` (to one host) or `Game::attach_all` (each its own):
+  at once, so none keeps another off (CR 701.3a).
 - **Printed "protection from [color]"** is `CardDef::protection` (White Knight); a text change reaches it, and a printed
   landwalk (Bog Wraith), in layer 3 (CR 612.2).
 

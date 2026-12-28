@@ -1,0 +1,35 @@
+# Ognis, the Dragon's Lash costs {1}{B/R}{R}{R/G}. With {R}{R}{B}{W}{U} in the pool the payer picks {R}, {R}, then {B}: the second
+# {R} can pay the {R/G}, so the {B} pays the {B/R} and {W} the generic mana. Which symbol a unit pays is no choice the payer makes, and
+# none it is held to while another way pays the cost (CR 601.2h, 107.4e).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Ognis, the Dragon's Lash
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ognis, the Dragon's Lash.Cast(Spend: R, R, B, W)
+Bot1.Pass
+? Bot1.Mana = {U}
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby; Mox Ruby; Mox Sapphire; Ognis, the Dragon's Lash

@@ -10,17 +10,6 @@ const PAY: Question = Question::new(
     "Don't pay",
 );
 
-/// "Whenever a nontoken creature an opponent controls dies" (CR 700.4, 603.10a, 111.7): a creature an opponent controlled as it died,
-/// that was not a token, the ability about that creature, whose card in the graveyard "that card" finds (CR 400.7e).
-fn nontoken_creature_an_opponent_controls_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    let Event::ZoneChange { old, .. } = event else { return None };
-    if q.obj(*old).token {
-        return None;
-    }
-    triggers::creature_an_opponent_controls_dies(q, me, event)?;
-    Fired::about(Target::Object(*old))
-}
-
 /// "You may pay {1}. If you do, return that card to the battlefield tapped under your control. It's a Treasure artifact with '{T},
 /// Sacrifice this artifact: Add one mana of any color,' and it loses all other card types." (CR 118.12, 205.1a, 613.1d, 613.7): the card
 /// returns only if it is still the card in the graveyard it died to (CR 400.7), and stays a Treasure artifact for as long as it is on the
@@ -49,7 +38,7 @@ fn pay_to_return_as_a_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(),
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when_asked(EventMask::ZONE_CHANGE, nontoken_creature_an_opponent_controls_dies),
+        when_asked(EventMask::ZONE_CHANGE, triggers::nontoken_creature_an_opponent_controls_dies),
         pay_to_return_as_a_treasure,
         "Whenever a nontoken creature an opponent controls dies, you may pay {1}. If you do, return that card to the battlefield tapped under your control. It's a Treasure artifact with \"{T}, Sacrifice this artifact: Add one mana of any color,\" and it loses all other card types.",
     )],

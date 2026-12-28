@@ -1,0 +1,91 @@
+# Athreos, Shroud-Veiled: Bot2's Mishra's Factory gets a coin counter while it is a creature and is destroyed on a later turn
+# while it is only a land: nothing triggers (the ruling). All Is Dust then has Bot1 sacrifice Athreos and Bot2 its Grizzly
+# Bears with a coin at the same time: Athreos still returns the Bears under Bot1's control (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Athreos, Shroud-Veiled
+Mox Jet
+Strip Mine
+All Is Dust
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mishra's Factory
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Athreos, Shroud-Veiled.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mishra's Factory.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: becomes a 2/2)
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: {C})
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Target(Mishra's Factory)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Mishra's Factory.Counters.Coin = 1
+? Bot2.Battlefield.Mishra's Factory.Types = Land
+Bot1.Battlefield.Strip Mine.Activate(Bot2.Battlefield.Mishra's Factory; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Mishra's Factory; Black Lotus
+? Stack.Count = 0
+[T5 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Counters.Coin = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.All Is Dust.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Athreos, Shroud-Veiled = (absent)
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard.Athreos, Shroud-Veiled.Power = 4
+Bot2.Graveyard = Mishra's Factory; Black Lotus

@@ -411,7 +411,7 @@ fn an_incoming_equipment_is_judged_as_it_would_exist_on_the_battlefield() {
             if animated { None } else { Some(host) }
         );
         assert_eq!(g.log.iter().any(|record| matches!(record.event,
-            Event::Attached { attachment, to: Target::Object(to) } if attachment == entered && to == host
+            Event::Attached { attachment, to: Target::Object(to), .. } if attachment == entered && to == host
         )), !animated, "an illegal attachment must never be emitted, even if an SBA would detach it later");
     }
 }
@@ -476,7 +476,7 @@ fn equipment_token_uses_prospective_battlefield_characteristics() {
         assert_eq!(g.chars(token).is(CardType::Creature), animated);
         assert_eq!(g.state.obj(token).attached_to, if animated { None } else { Some(host) });
         assert_eq!(g.log.iter().any(|record| matches!(record.event,
-            Event::Attached { attachment, to: Target::Object(to) } if attachment == token && to == host
+            Event::Attached { attachment, to: Target::Object(to), .. } if attachment == token && to == host
         )), !animated, "illegal token attachment must not occur even transiently");
     }
 }
@@ -512,7 +512,7 @@ fn transformed_equipment_token_uses_prospective_mana_value_for_protection() {
         assert_eq!(g.mana_value(token), 3);
         assert_eq!(g.state.obj(token).attached_to, if protected { None } else { Some(host) });
         assert_eq!(g.log.iter().any(|r| matches!(r.event,
-            Event::Attached { attachment, to: Target::Object(to) } if attachment == token && to == host
+            Event::Attached { attachment, to: Target::Object(to), .. } if attachment == token && to == host
         )), !protected);
     }
 }

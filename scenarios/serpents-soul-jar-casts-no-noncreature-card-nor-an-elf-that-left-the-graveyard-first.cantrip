@@ -1,0 +1,104 @@
+# Serpent's Soul-Jar: Llanowar Elves dies, and in response to the trigger Tormod's Crypt exiles the card: it is not exiled with
+# the Jar and can't be cast (the ruling). An animated Firdoch Core (a changeling, so an Elf) and Elvish Mystic die and are
+# exiled with the Jar. The first permission ends with its turn, the Mystic still there. Under the second the Core, no creature
+# spell, may not be cast, and the Mystic may.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Serpent's Soul-Jar
+Ashnod's Altar
+Llanowar Elves
+Elvish Mystic
+Tormod's Crypt
+Mox Emerald
+Firdoch Core
+Black Lotus
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Serpent's Soul-Jar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: becomes a 4/4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Llanowar Elves)
+? Stack.Count = 1
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Llanowar Elves.Power = 1
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Serpent's Soul-Jar.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+[T11 Bot1.Main1]
+! Bot1.Exile.Elvish Mystic.Cast
+Bot1.Battlefield.Serpent's Soul-Jar.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Llanowar Elves.Cast
+! Bot1.Exile.Firdoch Core.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Mystic.Power = 1
+Bot1.Life = 16
+Stack.Count = 0

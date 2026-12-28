@@ -1,0 +1,79 @@
+# Shire Shirriff's ruling: if it leaves before the reflexive "exile" ability resolves, the target is not exiled. On turn 3 Bot1
+# Murders its own Shirriff in response to that ability. On turn 7 a second Shirriff is Murdered in response to its enters ability:
+# a token can still be sacrificed, and the reflexive ability triggers all the same, but exiles nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dragon Fodder
+Shire Shirriff
+Shire Shirriff
+Murder
+Murder
+Black Lotus
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Shire Shirriff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token#1)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Shire Shirriff)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Exile =
+? Bot1.Battlefield = Goblin Token
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Shire Shirriff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Shire Shirriff)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Goblin Token
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Token)
+? Bot1.Battlefield.Count = 0
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile =
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3

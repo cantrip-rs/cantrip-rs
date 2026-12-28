@@ -1,0 +1,34 @@
+# Grim Draugr's {1}{S} with {B} from a snow source, {R} and {U} in the pool: the payer spends the snow {B} "for mana" first and then the
+# {R}. The two pay the cost, the {B} its {S} and the {R} its {1}: which symbol a unit pays is no part of the payment (CR 601.2h, 107.4h).
+
+[Bot1 Deck]
+Snow-Covered Swamp
+Black Lotus
+Grim Draugr
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Snow-Covered Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Grim Draugr.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Snow-Covered Swamp.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Grim Draugr.Activate(Spend: B Snow for mana, R)
+Bot1.Pass
+? Bot1.Mana = {U}
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Grim Draugr.Power = 4

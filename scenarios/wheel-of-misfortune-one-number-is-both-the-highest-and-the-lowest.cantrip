@@ -1,0 +1,30 @@
+# Where everyone chooses the same number it is both the highest and the lowest: each is dealt that much, and nobody discards. Bot1's first Wheel of
+# Misfortune has both choose 0, which deals no damage at all; the second has both choose 6.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Wheel of Misfortune
+Wheel of Misfortune
+Island x20
+[Bot2 Deck]
+Mountain x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Misfortune.Cast
+Bot1.Number(0)
+Bot2.Number(0)
+? Bot1.Life = 20
+? Bot2.Life = 20
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Misfortune.Cast
+Bot1.Number(6)
+Bot2.Number(6)
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 14
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
+Bot2.Graveyard =

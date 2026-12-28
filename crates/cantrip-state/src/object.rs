@@ -846,7 +846,9 @@ pub struct AbilityAcquisition {
     pub origin: ObjectId,
     /// The other object whose effect gave the object the ability (CR 113.10, 613.1f): the Equipment whose "Equipped creature has
     /// '...'" it is, which an instruction of that ability that names it ("Return Trusty Boomerang to its owner's hand") means
-    /// (CR 113.7a: the ability exists on the stack independently of both). `ObjectId::NONE` for the object's own text. It is the
+    /// (CR 201.5a, 113.7a: the ability exists on the stack independently of both). One an effect lent from another object that has it
+    /// (Drana and Linvala) means the same object still, not the lender (`acquired.source`). `ObjectId::NONE` for the object's own text,
+    /// and for a lent ability of the donor's own, whose names mean the object that has it (CR 201.5b). It is the
     /// object then - a stale id, one that has since changed zones (`Obj::became`), is a new object (CR 400.7) that effect finds nothing of.
     pub granter: ObjectId,
     /// Equal occurrences within one acquisition/origin, counted before slots can be packed or costs paid.
@@ -863,7 +865,7 @@ impl AbilityAcquisition {
     /// 113.2c), nor one a resolved ability of `lender` gave (an ability it was lent that says "gains all activated abilities of
     /// target creature").
     pub fn lent_by(&self, lender: ObjectId) -> bool {
-        self.static_grant && self.granter == lender && self.origin != ObjectId::NONE
+        self.static_grant && self.acquired.source == lender && self.origin != ObjectId::NONE
     }
 }
 impl Default for AbilityAcquisition { fn default() -> Self { Self::OWN } }
@@ -2509,6 +2511,11 @@ pub enum EffectKind {
     /// "You may cast [spells of these types] as though they had flash" (CR 307.5, 702.8): the effect's controller may
     /// cast them whenever they could cast an instant. Outlives its `affected` object, the source.
     CastAsThoughFlash(TypeSet),
+    /// "The next spell of the chosen type you cast this turn can be cast as though it had flash" (CR 601.3b, 611.2c, 702.8a;
+    /// Progenitor's Icon): the effect's controller may cast a spell with this subtype whenever they could cast an instant, and
+    /// the first such spell they cast uses the permission up, whether or not it needed it. It gives the spell nothing. The type is
+    /// the one chosen as the ability resolved. Outlives its `affected` object, the source.
+    NextSpellAsThoughFlash(Subtype),
     /// "You may activate loyalty abilities of [Jace] planeswalkers you control on any player's turn any time you could cast
     /// an instant" (CR 606.3, 611.2c; Jace's Machinations): the effect's controller may activate the loyalty abilities of the
     /// planeswalkers they control that have this planeswalker type (every planeswalker for `None`) whenever they have
@@ -2525,6 +2532,12 @@ pub enum EffectKind {
     /// planeswalkers that arrive later and outlives its `affected` object, which is only the source. What an effect allows one
     /// permanent "an additional time" (`Game::allow_extra_loyalty_activations`) is counted on top.
     LoyaltyTwice,
+    /// "For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its
+    /// loyalty abilities have been activated this turn" (CR 606.3, 611.2c; The Chain Veil): the effect's controller may activate
+    /// loyalty abilities of each planeswalker they control one more time a turn. Each such effect adds one, on top of whatever
+    /// else allows more than one (`LoyaltyTwice`, Oath of Teferi's "twice each turn rather than only once"). A rule about the
+    /// player, as `LoyaltyTwice` is, so it reaches planeswalkers that arrive later.
+    ExtraLoyaltyActivation,
     /// The effect's controller has this maximum hand size, `None` for none (CR 402.2), for as long as it lasts: Spirit Water
     /// Revival's "no maximum hand size for the rest of the game" (`Duration::Indefinite`). It is ordered by its timestamp with
     /// the permanents' `PlayRule::MaximumHandSize` (CR 613.11). About the player, so it outlives its `affected` object, which
@@ -2687,6 +2700,16 @@ pub enum EffectKind {
     /// means the object (CR 201.5). The Irencrag's "become a legendary Equipment artifact named Everflame, Heroes'
     /// Legacy".
     SetName(&'static str),
+    /// "You may spend blue mana as though it were mana of any color to activate those abilities" (CR 609.4b, 611.2a; Grell
+    /// Philosopher): the effect's controller may spend this type of mana so on activating an ability of the `affected` object that
+    /// the effect with the timestamp `gained` gave it (`AbilityAcquisition`; `Game::gains_activated_abilities_of`), not one it has
+    /// any other way, for the payment of that ability alone. About the player, so it outlives its `affected` object: one sacrificed
+    /// for the cost first leaves the rest of the cost to be paid so.
+    SpendAsAnyColorToActivate { mana: Mana, gained: u32 },
+    /// "The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it" (CR 611.2a, 701.46a;
+    /// Biomancer's Familiar): about its `affected` object, and used up by the next time it adapts, whether or not it had any
+    /// (`Game::begin_to_adapt`). It puts on and takes off no counter itself.
+    AdaptsAsThoughNoCounters,
     /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a; Mistrise Village): a rule about the
     /// effect's controller that reaches a spell that does not exist yet, so it outlives its `affected` object, which is only the
     /// source. It marks the next spell that player casts, as it is cast and before anyone has priority, and is used up by it.
@@ -2842,8 +2865,11 @@ impl EffectKind {
                 | EffectKind::PlayerProtectionFromPlayer(_)
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
+                | EffectKind::NextSpellAsThoughFlash(_)
+                | EffectKind::SpendAsAnyColorToActivate { .. }
                 | EffectKind::InstantLoyalty(_)
                 | EffectKind::LoyaltyTwice
+                | EffectKind::ExtraLoyaltyActivation
                 | EffectKind::MaximumHandSize(_)
                 | EffectKind::MaximumHandSizeReduced(_)
                 | EffectKind::ExtraLandPlays(_)
@@ -4169,6 +4195,12 @@ pub enum ManaRestriction {
     /// (CR 105.4, 612.2), so no text-changing effect changes it. Shrine of the Forsaken Gods; as a part of a union, Sage of
     /// the Unknowable's "a colorless spell or ... an ability" and Cultivator Drone's.
     ColorlessSpells,
+    /// "Spend this mana only to cast monocolored spells of that color" (CR 106.6, 105.2a; Throne of Eldraine): only on casting
+    /// a spell that is exactly one color, that one, as it is on the stack (CR 601.2a, 601.2g) - its colors the layers' (CR
+    /// 105.3, 613.1e) - so never a colorless spell nor one of that color and another; never an ability, even of a source of
+    /// that color. The color is the one the mana was made with, kept with it: a printed ability says none (`None`, "the chosen
+    /// color"), read as the mana is added (`restriction_from`), and with none chosen the mana may be spent on nothing.
+    MonocoloredSpells(Option<Color>),
     /// "Spend this mana only to turn [permanents | creatures] face up" (CR 106.6, 116.2b, 702.37e, 702.168d, 701.40b, 701.58b): only on the
     /// special action of turning a face-down permanent face up (CR 116.2) - the mana of its morph or disguise cost or of the
     /// mana cost of a manifested or cloaked creature card (the rulings of Creeping Peeper and Overgrown Zealot) - never on a
@@ -4519,6 +4551,8 @@ impl ManaRestriction {
     pub const CLASS_LEVELS: ManaRestriction = ManaRestriction::ClassLevels;
     pub const FACE_DOWN_SPELLS: ManaRestriction = ManaRestriction::FaceDownSpells;
     pub const COLORLESS_SPELLS: ManaRestriction = ManaRestriction::ColorlessSpells;
+    /// Monocolored spells of the color chosen for the source (Throne of Eldraine).
+    pub const MONOCOLORED_SPELLS_OF_THE_CHOSEN_COLOR: ManaRestriction = ManaRestriction::MonocoloredSpells(None);
     pub const TURN_FACE_UP: ManaRestriction = ManaRestriction::TurnFaceUp { creature: false };
     pub const TURN_CREATURES_FACE_UP: ManaRestriction = ManaRestriction::TurnFaceUp { creature: true };
     pub const CREATURE_ABILITIES: ManaRestriction = ManaRestriction::Abilities(TypeSet::of(&[CardType::Creature]), AbilitiesOf::Sources);
@@ -4591,7 +4625,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 44] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 49] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
@@ -4613,6 +4647,11 @@ impl ManaRestriction {
         (ManaRestriction::UNLOCK_DOORS, "UnlockDoors"),
         (ManaRestriction::FACE_DOWN_SPELLS, "FaceDownSpells"),
         (ManaRestriction::COLORLESS_SPELLS, "ColorlessSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::White)), "MonocoloredWhiteSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::Blue)), "MonocoloredBlueSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::Black)), "MonocoloredBlackSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::Red)), "MonocoloredRedSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::Green)), "MonocoloredGreenSpells"),
         (ManaRestriction::TURN_FACE_UP, "TurnFaceUp"),
         (ManaRestriction::TURN_CREATURES_FACE_UP, "TurnCreaturesFaceUp"),
         (ManaRestriction::CREATURE_ABILITIES, "CreatureAbilities"),
@@ -4681,6 +4720,7 @@ impl ManaRestriction {
             | ManaRestriction::Spells(_)
             | ManaRestriction::FaceDownSpells
             | ManaRestriction::ColorlessSpells
+            | ManaRestriction::MonocoloredSpells(_)
             | ManaRestriction::NonSpells(_)
             | ManaRestriction::ManaValue(_)
             | ManaRestriction::SpellsFrom(_)
@@ -4766,6 +4806,7 @@ impl ManaRestriction {
         | ManaRestriction::SubtypeGainsHaste(_)
         | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
         | ManaRestriction::ManaValue(_)
+        | ManaRestriction::MonocoloredSpells(_)
         | ManaRestriction::Card(_) = self
         {
             return true;
@@ -4798,19 +4839,21 @@ impl ManaRestriction {
             ManaRestriction::Subtypes(_)
             | ManaRestriction::SubtypeGainsHaste(_)
             | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
-            | ManaRestriction::ColorlessSpells => true,
+            | ManaRestriction::ColorlessSpells
+            | ManaRestriction::MonocoloredSpells(_) => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_subtypes_or_colors()),
             _ => false,
         }
     }
 
     /// Whether it limits mana by the colors of the spell it pays for (CR 105.2c): "colorless [subtype] spells"
-    /// (`SubtypeSpells::colorless`) or "colorless spells" (`ColorlessSpells`), as itself or as a part of a union. Only then
+    /// (`SubtypeSpells::colorless`), "colorless spells" (`ColorlessSpells`) or monocolored ones of a color
+    /// (`MonocoloredSpells`), as itself or as a part of a union. Only then
     /// does a spell's color need working out.
     pub fn reads_colors(self) -> bool {
         match self {
             ManaRestriction::Subtypes(s) => s.colorless,
-            ManaRestriction::ColorlessSpells => true,
+            ManaRestriction::ColorlessSpells | ManaRestriction::MonocoloredSpells(_) => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_colors()),
             _ => false,
         }
@@ -4907,6 +4950,7 @@ impl ManaRestriction {
             (ManaRestriction::ClassLevels, ManaPayment::Ability { class_level, .. }) => class_level,
             (ManaRestriction::FaceDownSpells, ManaPayment::Spell { face_down, .. }) => face_down,
             (ManaRestriction::ColorlessSpells, ManaPayment::Spell { colors, .. }) => colors.is_empty(),
+            (ManaRestriction::MonocoloredSpells(color), ManaPayment::Spell { colors, .. }) => color.is_some_and(|c| colors == ColorSet::of(c)),
             (ManaRestriction::TurnFaceUp { creature }, ManaPayment::TurnFaceUp { creature: is, .. }) => is || !creature,
             (ManaRestriction::MorphOrManifested, ManaPayment::TurnFaceUp { morph_or_manifested, .. }) => morph_or_manifested,
             _ => false,
@@ -4971,6 +5015,9 @@ impl ManaRestriction {
         }
         if let ManaRestriction::ManaValue(m) = self {
             return format!("ManaValue{}OrGreater{}{}Spells", m.at_least, if m.or_x { "OrX" } else { "" }, if m.creature { "Creature" } else { "" });
+        }
+        if let ManaRestriction::MonocoloredSpells(None) = self {
+            return "MonocoloredChosenColorSpells".to_string();
         }
         // The card is named by whoever can see it (the state dump: "Card Lightning Bolt").
         if let ManaRestriction::Card(_) = self {
@@ -6146,6 +6193,27 @@ mod tests {
         assert!(ManaRestriction::AnyOf(&[ManaRestriction::COLORLESS_SPELLS, ManaRestriction::ABILITIES]).reads_colors());
         assert!(!ManaRestriction::ARTIFACT_SPELLS_OR_ANY_ABILITY.reads_subtypes_or_colors() && !ManaRestriction::FACE_DOWN_SPELLS.reads_subtypes_or_colors());
         assert!(!ManaRestriction::ARTIFACT_SPELLS_OR_ANY_ABILITY.reads_colors() && !ManaRestriction::XCosts.reads_colors());
+    }
+
+    /// "Spend this mana only to cast monocolored spells of that color" (CR 106.6, 105.2a; Throne of Eldraine): a spell that is
+    /// exactly that color, whatever its card types; none that is colorless, another color or that color and another; no ability
+    /// of a source of the color; and with no color chosen, nothing.
+    #[test]
+    fn monocolored_spells_of_a_color() {
+        let green = ManaRestriction::MonocoloredSpells(Some(Color::Green));
+        let spell = |card, colors| ManaPayment::Spell { types: TypeSet::of(&[card]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, x_cost: false };
+        let only = ColorSet::of(Color::Green);
+        assert!(green.may_pay(&spell(CardType::Creature, only)) && green.may_pay(&spell(CardType::Artifact, only)));
+        for colors in [ColorSet::NONE, ColorSet::of(Color::White), only.with(Color::White)] {
+            assert!(!green.may_pay(&spell(CardType::Creature, colors)), "{colors:?}");
+        }
+        assert!(!green.may_pay(&ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: only, on_battlefield: true, equip: false, class_level: false, x_cost: false }));
+        assert!(!green.may_pay(&ManaPayment::OTHER));
+        assert!(!ManaRestriction::MONOCOLORED_SPELLS_OF_THE_CHOSEN_COLOR.may_pay(&spell(CardType::Creature, only)), "no color chosen");
+        assert_eq!(green.name(), "MonocoloredGreenSpells");
+        assert_eq!(ManaRestriction::parse(["MonocoloredGreenSpells"].into_iter()), Some(green));
+        assert!(green.is_known() && green.limits() && green.pays_generic() && green.effects() == 0 && green.reads_subtypes_or_colors() && green.reads_colors());
+        assert_eq!(green.only_to_cast_spells(), green);
     }
 
     /// "Spend this mana only to cast spells" (CR 106.6, 601.2g-h; Klauth, Unrivaled Ancient, Leyline Immersion, Piracy): the

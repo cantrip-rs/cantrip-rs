@@ -458,6 +458,13 @@ pub enum ManaSpendFilterView {
     NotGenericCosts,
     /// The same, only to cast spells: `NotGenericCosts` mana that may be spent only to cast spells too (Piracy).
     SpellsNotGenericCosts,
+    /// Only to cast monocolored spells of one color (CR 106.6, 105.2a): exactly that color, neither colorless nor of another color
+    /// besides (`ManaRestriction::MonocoloredSpells`; Throne of Eldraine). White here, and each other color below.
+    MonocoloredWhiteSpells,
+    MonocoloredBlueSpells,
+    MonocoloredBlackSpells,
+    MonocoloredRedSpells,
+    MonocoloredGreenSpells,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -1511,6 +1518,10 @@ pub struct PayCostsPrompt {
     /// How much of `remaining_generic` is X's, which only `x_mana` pays (`ManaCost::x_part`); the rest any mana pays.
     #[serde(default)]
     pub remaining_x: i32,
+    /// `x_mana` limits the whole of the mana cost, which has no X: "spend only mana of the chosen color to activate this ability"
+    /// (CR 601.2h; Throne of Eldraine).
+    #[serde(default)]
+    pub x_mana_whole_cost: bool,
     #[serde(default)]
     pub remaining_snow: u32,
     /// The blocking creatures whose cost to block this pays (CR 509.1d-f); `spell` is then the permanent that makes blocking
@@ -1858,6 +1869,9 @@ pub struct ChooseDividedTargetsPrompt {
     pub total: i32,
     pub max_targets: i32,
     pub optional: bool,
+    /// "Distribute up to that many": the shares may add up to less than `total` (CR 601.2d).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub up_to: bool,
 }
 
 /// Remove `Total` counters, of any kinds, from among permanents (CR 122.1): as part of a cost (CR 118.3), "remove three

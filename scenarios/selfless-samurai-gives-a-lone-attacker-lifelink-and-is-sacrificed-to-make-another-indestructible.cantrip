@@ -1,0 +1,62 @@
+# "Whenever a Samurai or Warrior you control attacks alone, it gains lifelink until end of turn" (CR 506.5) and "Sacrifice this
+# creature: Another target creature you control gains indestructible until end of turn" (CR 702.12b). On turn 3 the Samurai (a Fox
+# Samurai) attacks alone and gains Bot1 its 2 damage. In the second main phase it is sacrificed: neither Bot2's Memnite nor the Samurai
+# itself is a target, and Bot1's Memnite is indestructible through Bot2's Lightning Bolt. On turn 4 the keyword is gone.
+
+[Bot1 Deck]
+Black Lotus
+Selfless Samurai
+Memnite
+Ornithopter
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Selfless Samurai.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Selfless Samurai > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Selfless Samurai.Keywords = Lifelink
+[T3 Bot1.Main2]
+? Bot1.Life = 22
+! Bot1.Battlefield.Selfless Samurai.Activate(Bot2.Battlefield.Memnite)
+! Bot1.Battlefield.Selfless Samurai.Activate(Bot1.Battlefield.Selfless Samurai)
+Bot1.Battlefield.Selfless Samurai.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Damage = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Graveyard = Selfless Samurai; Black Lotus
+Bot2.Life = 18

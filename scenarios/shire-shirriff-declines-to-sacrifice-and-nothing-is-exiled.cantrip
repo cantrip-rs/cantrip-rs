@@ -1,0 +1,40 @@
+# Shire Shirriff's sacrifice is a "may": declined, the token stays and no reflexive ability triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Dragon Fodder
+Shire Shirriff
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shire Shirriff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Exile =
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3

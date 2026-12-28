@@ -1,0 +1,11 @@
+{
+  "name": "Rienne, Angel of Rebirth",
+  "manaCost": "{2}{R}{G}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nOther multicolored creatures you control get +1/+0.\nWhenever another multicolored creature you control dies, return it to its owner's hand at the beginning of the next end step.",
+  "keywords": [
+    "Flying"
+  ]
+}

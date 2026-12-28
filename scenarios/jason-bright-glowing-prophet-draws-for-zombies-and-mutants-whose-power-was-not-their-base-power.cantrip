@@ -1,0 +1,84 @@
+# Jason Bright: "Whenever a Zombie or Mutant you control dies, if its power was different from its base power, draw a
+# card." Come Fly With Me sacrifices an unpumped Walking Corpse (a Zombie): no draw, and puts a counter on Jason, who
+# flies. Then it sacrifices Jason (power 3, base 2) to counter the Memnite: Jason draws for itself.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Jason Bright, Glowing Prophet
+Walking Corpse
+Walking Corpse
+Memnite
+Mox Ruby
+Mox Jet
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jason Bright, Glowing Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Jason Bright, Glowing Prophet.Activate(Bot1.Battlefield.Jason Bright, Glowing Prophet; Sacrifice: Walking Corpse)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jason Bright, Glowing Prophet.Power = 3
+? Bot1.Battlefield.Jason Bright, Glowing Prophet.Keywords = Flying
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jason Bright, Glowing Prophet.Activate(Bot1.Battlefield.Memnite; Sacrifice: Jason Bright, Glowing Prophet)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Stack.Count = 0

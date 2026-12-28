@@ -1,0 +1,58 @@
+# Oreskos Explorer's rulings: X is counted as the ability resolves, and with X = 0 the library is still searched (for nothing) and
+# shuffled. Both players have one land as the Explorer enters, a tie; Bot2 has two and Bot1 one as it triggers on turn 5, but Bot2
+# sacrifices its Strip Mine in response, so again no player controls more lands than Bot1 and neither search may take a Plains.
+
+[Bot1 Deck]
+Black Lotus
+Oreskos Explorer
+Oreskos Explorer
+Black Lotus
+Island x5
+Plains x10
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oreskos Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+Bot1.Search()
+? Stack.Count = 0
+? Bot1.Searches = 1
+? Bot1.Shuffles = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Oreskos Explorer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot2.Battlefield.Strip Mine)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Island
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Plains)
+Bot1.Search()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Searches = 2
+Bot1.Shuffles = 2
+Bot1.Revealed = (absent)

@@ -1,0 +1,72 @@
+# Geralf, Visionary Stitcher: Zombies you control have flying. {U}, {T}, sacrifice another nontoken creature: an X/X blue
+# Zombie token, X the toughness it had (Dutiful Servants, 2/5 with a +1/+1 counter, gives a 6/6). With only Geralf and a token left there is nothing
+# to sacrifice. Bot2's Gutter Skulk gets no flying; Bot1's Gutter Skulk and Firdoch Core do.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Geralf, Visionary Stitcher
+Dutiful Servants
+Mox Pearl
+Honor
+Mox Sapphire
+Black Lotus
+Firdoch Core
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Geralf, Visionary Stitcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Dutiful Servants.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honor.Cast(Dutiful Servants)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Geralf, Visionary Stitcher.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Power = 6
+? Bot1.Battlefield.Zombie Token.Toughness = 6
+? Bot1.Battlefield.Zombie Token.Colors = Blue
+? Bot1.Battlefield.Zombie Token.Keywords = Flying
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling; Flying
+? Bot2.Battlefield.Gutter Skulk.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Geralf, Visionary Stitcher.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Geralf, Visionary Stitcher.Tapped = false
+Bot1.Battlefield.Geralf, Visionary Stitcher.Keywords = (absent)
+Bot1.Battlefield.Zombie Token.Toughness = 6
+Bot1.Graveyard = Dutiful Servants; Black Lotus; Honor; Black Lotus; Black Lotus

@@ -1024,6 +1024,7 @@ fn program(ask: &Ask, names: &[String], p: &mut Picker) -> Flow<FactoredAnswer> 
             total,
             max_targets,
             optional,
+            up_to,
         } => {
             let mut shares = vec![0u32; candidates.len()];
             let mut n = 0;
@@ -1036,7 +1037,8 @@ fn program(ask: &Ask, names: &[String], p: &mut Picker) -> Flow<FactoredAnswer> 
                         shares[i] > 0 || *max_targets == 0 || named < *max_targets as usize,
                     );
                 }
-                step.push(Token::new(Tok::Done), n == 0 && *optional);
+                // No target at all, or, of "up to" the total, no more of it.
+                step.push(Token::new(Tok::Done), if n == 0 { *optional } else { *up_to });
                 let t = p.pick(step)?;
                 if t.kind == Tok::Done {
                     break;
@@ -2236,6 +2238,7 @@ mod tests {
             total: 3,
             max_targets: 2,
             optional: false,
+            up_to: false,
         });
         let mut m = Machine::new(&a, &[]);
         assert!(!legal(&m, Token::new(Tok::Done)));
@@ -2260,8 +2263,16 @@ mod tests {
             total: 2,
             max_targets: 0,
             optional: true,
+            up_to: false,
         });
         round_trip(&optional, &FactoredAnswer::Divided(vec![]));
+        let begun = walk(&optional, &[Token::of(Tok::Unit, o(1), Ref::None, 0)]);
+        assert!(!legal(&begun, Token::new(Tok::Done)), "all of the total, once a target is chosen");
+        // "Distribute up to": any part of the total, or none.
+        let up_to = ask(AskKind::ChooseDividedTargets { candidates: vec![o(1), o(2)], total: 3, max_targets: 0, optional: true, up_to: true });
+        for shares in [vec![], vec![(o(1), 1)], vec![(o(1), 1), (o(2), 1)], vec![(o(1), 1), (o(2), 2)]] {
+            round_trip(&up_to, &FactoredAnswer::Divided(shares));
+        }
     }
 
     fn division(damage: u32, lethal: Vec<u32>, trample: bool) -> Ask {

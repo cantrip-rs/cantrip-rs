@@ -407,8 +407,9 @@ impl View<'_> {
             // (`DayNightChanged`): what it turned over and what it triggered are told by events of their own. And so is
             // a clash (`Clashed`), and a cumulative upkeep paid or not (`CumulativeUpkeep`) or an echo cost paid (`EchoPaid`), which the model was trained without,
             // or a card foretold (`Foretold`), whose exile is told,
+            // or a mana ability other than a tap for mana resolving (`ManaAbilityResolved`), whose activation and mana are told, as a tap's are,
             // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::WouldHaveDrawn { .. }))
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::WouldHaveDrawn { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;
@@ -544,6 +545,8 @@ mod tests {
         for (player, kind) in [(PlayerId(0), PlayerCounter::Energy), (PlayerId(1), PlayerCounter::Poison), (PlayerId(0), PlayerCounter::Experience)] {
             push(&mut game, Event::PlayerCountersPut { player, kind, amount: 2, total: 2, by: PlayerId(0) });
         }
+        // Nor does a mana ability that is no tap for mana, which the engine did not record before.
+        push(&mut game, Event::ManaAbilityResolved { source: ObjectId::NONE, player: PlayerId(0), produced: ManaTally([0, 0, 0, 1, 0, 0]) });
         assert_eq!(window(&game), before, "the oldest event is still in the window, and nothing new is");
     }
 }
