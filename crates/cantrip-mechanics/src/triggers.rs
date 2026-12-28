@@ -2295,7 +2295,8 @@ fn its_controller(g: &dyn Game, item: &StackItem) -> PlayerId {
 
 /// "Counter that spell or ability unless its controller pays {N}" (CR 118.12a, 701.6a) after a trigger on "becomes the target of
 /// a spell or ability an opponent controls" whose event carries what `ward_matches` does: ward's payment and counter on a card
-/// that does not print ward, asked of `its_controller`. Diffusion Sliver and Frost Titan print it with {2}, Unsettled Mariner with {1}.
+/// that does not print ward, asked of `its_controller`. Diffusion Sliver and Frost Titan print it with {2}, Unsettled Mariner and
+/// Valkmira, Protector's Shield with {1}.
 pub fn counter_that_spell_or_ability_unless_its_controller_pays<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let payer = its_controller(&*g, item);
     countered_unless_mana_and_life(g, item, payer, u32::from(N), 0)

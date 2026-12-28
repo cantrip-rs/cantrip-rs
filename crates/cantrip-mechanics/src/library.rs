@@ -1360,7 +1360,7 @@ pub fn look_for_type_or_two_basic_land_types(g: &mut dyn Game, item: &StackItem,
 /// library: those still in it, a card taken having left. Narset, Parter of Veils, Once Upon a Time and United Battlefront print it.
 /// "Put the rest on the bottom of their library in a random order" (CR 401.4, 701.57a): the cards an exiling walk exiled
 /// that are still in exile - the card it stopped on has been cast, put into a hand or assimilated - go to the bottom of
-/// their owner's library, shuffled among themselves. Discover and The Borg Queen print it, the first as "the other
+/// their owner's library, shuffled among themselves. Discover, The Borg Queen and Sanwell, Avenger Ace print it, the first as "the other
 /// exiled cards go to the bottom of the library in a random order".
 pub fn rest_of_exiled_to_bottom_in_random_order(g: &mut dyn Game, exiled: &[ObjectId]) {
     let rest: Vec<ObjectId> = exiled.iter().copied().filter(|&c| is_live(g, c) && g.obj(c).zone.is(ZoneKind::Exile)).collect();
@@ -2107,8 +2107,8 @@ pub fn exile_top_play_this_turn(g: &mut dyn Game, player: PlayerId, count: usize
 
 /// "Exile the top card of your library. You may play it this turn" as a resolving ability's whole effect:
 /// `exile_top_play_this_turn` for the ability's controller, one card. An empty library exiles nothing. Laelia, the Blade Reforged,
-/// Emberheart Challenger, Experimental Synthesizer, Gwen Stacy's Ghost-Spider, Kirk, Commanding Officer, Chandra, Pyromaster and
-/// Bell Borca, Spectral Sergeant print it.
+/// Emberheart Challenger, Experimental Synthesizer, Gwen Stacy's Ghost-Spider, Kirk, Commanding Officer, Chandra, Pyromaster,
+/// Bell Borca, Spectral Sergeant and Urabrask, Heretic Praetor print it.
 pub fn exile_top_card_play_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     exile_top_play_this_turn(g, item.controller, 1);
     Ok(())

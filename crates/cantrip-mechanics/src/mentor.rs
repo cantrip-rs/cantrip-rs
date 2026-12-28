@@ -22,10 +22,29 @@ fn put_counter(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
+const TEXT: &str = "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)";
+
 /// Mentor, with the reminder text its cards print.
 pub const MENTOR: AbilityDef = triggered(
     crate::triggers::THIS_ATTACKS,
     put_counter,
-    "Mentor (Whenever this creature attacks, put a +1/+1 counter on target attacking creature with lesser power.)",
+    TEXT,
 )
 .targets(&[target(attacking_creature_with_lesser_power)]);
+
+/// "Whenever a creature mentors another creature" (CR 702.134c): the creature that did and the one it mentored, if `event` is the
+/// resolution of a mentor ability - the source of that ability and its target, an ability that did nothing for want of a legal target not
+/// having resolved (CR 608.2b). Aegis of the Legion asks it of the equipped creature.
+pub fn mentored(q: &dyn Query, event: &Event) -> Option<(ObjectId, ObjectId)> {
+    let Event::Resolved { source, ability, serial } = *event else { return None };
+    if q.triggered_ability(ability).is_none_or(|resolved| resolved.text != TEXT) {
+        return None;
+    }
+    // The last target the ability had, one it was changed to included (CR 115.7).
+    let targets = q.history().select(EventQuery::kind(EventMask::BECAME_TARGET).object(source));
+    let mentored = targets.filter_map(|r| match r.event {
+        Event::BecameTarget { target: Target::Object(creature), by, ability: true, serial: s, .. } if by == source && s == serial => Some(creature),
+        _ => None,
+    });
+    mentored.last().map(|creature| (source, creature))
+}
