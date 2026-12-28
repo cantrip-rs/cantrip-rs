@@ -1,0 +1,60 @@
+# Treefolk Healer's ability targets any target (CR 115.4), here a creature: on turn 4 Bot1 pays {2}{W} and taps the Healer targeting
+# itself during the declare attackers step. Bot2 then casts Lightning Bolt at the Healer (3 damage): 2 is prevented and 1 is dealt,
+# so the 2/3 Healer survives with 1 damage. Only the 2 next damage is prevented, and it is damage from a spell, not combat (CR 615.7).
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Treefolk Healer
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Treefolk Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Treefolk Healer.Activate(Bot1.Battlefield.Treefolk Healer)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Treefolk Healer)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.EndCombat]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Treefolk Healer.Damage = 1
+Bot2.Graveyard = Lightning Bolt
