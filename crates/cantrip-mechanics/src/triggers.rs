@@ -6517,3 +6517,16 @@ pub fn permanent_you_control_targeted_by_an_opponent(q: &dyn Query, me: &Asker, 
         _ => None,
     }
 }
+
+/// "Whenever a token you control leaves the battlefield" (CR 603.6c, 603.10a, 111.7): any token, creature or not, leaving for
+/// any zone, looked back on as it last was on the battlefield, under the controller it last had - one trigger for each token,
+/// this permanent leaving beside them still seeing them. A token phasing out does not leave (CR 702.26d). Boomer Scrapper and
+/// Nadier's Nightblade print it. The `listens` mask is `ZONE_CHANGE`.
+pub fn token_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, .. } if from.is(ZoneKind::Battlefield) && q.obj(*old).token && q.obj(*old).controller == me.controller => {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
