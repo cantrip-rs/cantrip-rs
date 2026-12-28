@@ -222,9 +222,7 @@ pub const CREATURE_THAT_DEALT_DAMAGE_TO_YOU_THIS_TURN: TargetSpec = target(creat
 
 fn creature_that_dealt_damage_to_you_this_turn(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t)
-        && matches!(t, Target::Object(id) if q.history().damage_dealt().any(|d| {
-            d.source == id && d.target == Target::Player(asker.controller) && d.amount > 0
-        }))
+        && matches!(t, Target::Object(id) if crate::history::dealt_damage_to_player_this_turn(q.history(), id, asker.controller))
 }
 
 /// "Creature defending player controls" for a trigger about an attacking creature (its subject): the ability refers to the

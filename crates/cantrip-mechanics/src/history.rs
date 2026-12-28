@@ -223,6 +223,14 @@ pub fn dealt_damage_this_turn(history: History<'_>, source: ObjectId) -> bool {
     history.damage_dealt().any(|d| d.source == source && d.amount > 0)
 }
 
+/// "[A creature] that dealt damage to you this turn" (CR 120.2): `source` dealt `player` damage this turn, combat or not. Damage that
+/// was prevented, or whose amount was zero, was not dealt (CR 615.6). The object is the one that dealt it, so one that left and
+/// came back is another (CR 400.7). Retaliate prints it, and Spear of Heliod and Giltspire Avenger of a target
+/// (`targets::CREATURE_THAT_DEALT_DAMAGE_TO_YOU_THIS_TURN`).
+pub fn dealt_damage_to_player_this_turn(history: History<'_>, source: ObjectId, player: PlayerId) -> bool {
+    history.damage_dealt().any(|d| d.source == source && d.target == Target::Player(player) && d.amount > 0)
+}
+
 /// "[It] was dealt damage this turn" (CR 120.2): `object` was the recipient of damage this turn, combat or not. Damage that was
 /// prevented, or whose amount was zero, was not dealt (CR 615.6). The object is the one that was dealt it, so a permanent that
 /// left and came back has been dealt none (CR 400.7). Faller's Faithful and Sold Out print it.
