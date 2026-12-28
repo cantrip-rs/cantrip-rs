@@ -1,0 +1,117 @@
+# Athreos, God of Passage: with devotion to white and black below seven it isn't a creature, with Devoted Hero, Black Knight and White
+# Knight it is. A creature Bot1 owns dies: the opponent declines 3 life and it returns; the next one they pay for. Their own creature dying
+# asks nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Athreos, God of Passage
+Black Knight
+White Knight
+Devoted Hero
+Swamp
+Plains
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Diregraf Ghoul
+Mox Emerald
+Go for the Throat
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Athreos, God of Passage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Athreos, God of Passage.Types = Enchantment
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Hero.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Athreos, God of Passage.Types = Enchantment; Creature
+? Bot1.Battlefield.Athreos, God of Passage.Power = 5
+[T6 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Go for the Throat.Cast(Bot1.Battlefield.Athreos, God of Passage)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Athreos, God of Passage.Toughness = 4
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Black Knight)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Bot1.Hand.Black Knight.Power = 2
+? Bot2.Life = 20
+? Bot1.Battlefield.Athreos, God of Passage.Types = Enchantment
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.White Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.PayCost
+? Bot2.Life = 17
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; White Knight; Lightning Bolt; Lightning Bolt; Black Lotus
+Bot1.Hand = Black Knight

@@ -1,0 +1,11 @@
+{
+  "name": "Athreos, God of Passage",
+  "manaCost": "{1}{W}{B}",
+  "type": "Legendary Enchantment Creature — God",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Indestructible\nAs long as your devotion to white and black is less than seven, Athreos isn't a creature.\nWhenever another creature you own dies, return it to your hand unless target opponent pays 3 life.",
+  "keywords": [
+    "Indestructible"
+  ]
+}
