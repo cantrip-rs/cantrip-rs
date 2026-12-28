@@ -1,0 +1,62 @@
+# Beseech the Queen ({2/B}x3, mana value 6): paid with three Swamps ({B}{B}{B}) on turn 5. Bot1 controls three lands; Bot2
+# controls two Islands, which must not count. Hematite Golem (mana value 4) is refused, Silent Dart (mana value 1) is found.
+# CR 701.23, 202.3: the search is for a card whose mana value is at most the number of lands Bot1 controls.
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Beseech the Queen
+Island
+Island
+Island
+Island
+Island
+Hematite Golem
+Silent Dart
+Island x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Beseech the Queen.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Hematite Golem)
+Bot1.Search(Silent Dart)
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Silent Dart
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Swamp; Swamp; Swamp
+Bot1.Graveyard = Beseech the Queen
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
+Bot2.Battlefield = Island; Island
