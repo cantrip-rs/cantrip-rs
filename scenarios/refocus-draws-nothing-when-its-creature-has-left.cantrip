@@ -1,0 +1,49 @@
+# Refocus's only target leaves in response (CR 608.2b): Bot2 answers with Unsummon, returning Bot1's Memnite to its hand. Refocus
+# has no legal target, so it does nothing: nothing untaps, and Bot1 draws no card (the library keeps its Mox Sapphire).
+
+[Bot1 Deck]
+Memnite
+Island
+Island
+Refocus
+Island
+Island
+Island
+Plains
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Refocus.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Memnite; Plains
+Bot1.Battlefield = Island; Island
+Bot1.Library.Count = 21
+Bot1.Graveyard = Refocus
+Bot2.Graveyard = Unsummon
