@@ -1,0 +1,6 @@
+{
+  "name": "Ray of Dissolution",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment. You gain 3 life."
+}
