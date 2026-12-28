@@ -1,0 +1,8 @@
+{
+  "name": "Devout Harpist",
+  "manaCost": "{W}",
+  "type": "Creature — Human",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Destroy target Aura attached to a creature."
+}
