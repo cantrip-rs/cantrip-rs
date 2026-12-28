@@ -1,0 +1,6 @@
+{
+  "name": "Fae Offering",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each end step, if you've cast both a creature spell and a noncreature spell this turn, create a Clue token, a Food token, and a Treasure token."
+}

@@ -1,0 +1,88 @@
+# Fae Offering triggers at each end step, not only its controller's: on turn 10 (Bot2's turn) Bot1 flashes in Affa Guard Hound
+# (creature, {2}{W}) and casts Lightning Bolt at Bot2 (noncreature) during Bot2's second main phase, before the end step begins. At
+# the beginning of Bot2's end step Bot1 has cast both this turn, so Bot1 gets a Clue, a Food and a Treasure, and Bolt deals 3
+# (Bot2 goes from 20 to 17). Bot1's Fae was cast on turn 5; the Plains, Mountain, Affa Guard Hound and Lightning Bolt are drawn on
+# turns 3, 5, 7 and 9.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Fae Offering
+Memnite
+Mox Ruby
+Island
+Plains
+Mountain
+Affa Guard Hound
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Fae Offering.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main2]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Affa Guard Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Affa Guard Hound; Clue Token; Fae Offering; Food Token; Forest; Island; Island; Mountain; Plains; Treasure Token
+Bot2.Life = 17
+Bot1.Life = 20

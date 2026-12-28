@@ -1,0 +1,78 @@
+# Fae Offering ({2}{G}, enchantment): "At the beginning of each end step, if you've cast both a creature spell and a noncreature
+# spell this turn, create a Clue token, a Food token, and a Treasure token." On turn 5 Bot1 casts Fae Offering (a noncreature spell)
+# and no creature: at Bot1's end step nothing happens. On turn 7 Bot1 casts Memnite and Mox Ruby: at that end step Bot1 gets one
+# Clue, one Food and one Treasure. On turn 9 Bot1 casts only a second Memnite: the turn-7 spells do not carry over, so nothing new.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Fae Offering
+Memnite
+Memnite
+Mox Ruby
+Plains
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Fae Offering.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Fae Offering.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Fae Offering.Types = Enchantment
+Bot1.Battlefield = Clue Token; Fae Offering; Food Token; Forest; Island; Island; Memnite; Memnite; Mox Ruby; Treasure Token
+Bot1.Life = 20

@@ -1,0 +1,65 @@
+# Fae Offering counts only its controller's spells ("you've cast"). Bot1 has Fae Offering from turn 5 and casts nothing on
+# turn 7. On turn 6 Bot2 casts Memnite and Mox Ruby, a creature and a noncreature spell, on its own turn: at the end step of
+# turn 6 Bot1 has cast neither, so Bot1 gets no Clue, Food or Treasure. Bot2 has no Fae Offering.
+
+[Bot1 Deck]
+Forest
+Island
+Island
+Fae Offering
+Memnite
+Memnite
+Mox Ruby
+Plains
+Mountain
+Island x12
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Fae Offering.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Fae Offering; Forest; Island; Island
+Bot2.Battlefield = Memnite; Mox Ruby
+Bot1.Life = 20
+Bot2.Life = 20
