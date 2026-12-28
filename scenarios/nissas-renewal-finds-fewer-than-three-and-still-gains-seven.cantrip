@@ -1,0 +1,54 @@
+# Nissa's Renewal: "up to three" allows fewer. Bot1's library holds one basic land, a Forest, beside a nonbasic Breeding Pool, which
+# is refused, so Bot1 finds the one Forest, enters it tapped, and gains 7 life from 20 to 27 all the same. Bot2's library, with
+# Forests, is not searched.
+
+[Bot1 Deck]
+Nissa's Renewal
+Forest
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Breeding Pool
+Forest
+Ornithopter
+Ornithopter
+Ornithopter
+Ornithopter
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nissa's Renewal.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Breeding Pool)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Forest#2.Tapped = true
+Bot1.Life = 27
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Nissa's Renewal
+Bot1.Library.Count = 6
+Bot1.Shuffles = 1
+Bot2.Library.Count = 13
+Bot2.Shuffles = 0
+Stack.Count = 0
