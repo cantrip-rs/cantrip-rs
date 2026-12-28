@@ -1,0 +1,90 @@
+# Brotherhood Outcast ({2}{W}, 3/2). Of the cards Faithless Looting discarded, Hedron Matrix (an Equipment of mana value 4) and
+# Memnite (no Aura or Equipment) are no legal targets; nor is Bot2's Bone Saw. Holy Strength returns and Bot1 chooses what it
+# enchants (CR 303.4f), here Bot2's Ornithopter; a second Outcast returns Fireshrieker, of mana value 3.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 5; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Brotherhood Outcast x2
+Faithless Looting x2
+Hedron Matrix
+Memnite
+Holy Strength
+Fireshrieker
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Tormenting Voice
+Bone Saw
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Hedron Matrix; Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength; Fireshrieker)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Tormenting Voice.Cast
+Bot2.Choose(Bone Saw)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Tormenting Voice; Bone Saw
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Brotherhood Outcast.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Brotherhood Outcast.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+! Bot1.Target(Hedron Matrix)
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot2.Graveyard.Bone Saw)
+Bot1.Target(Holy Strength)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Brotherhood Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Fireshrieker.Tapped = false
+Bot1.Battlefield.Holy Strength.Tapped = false
+Bot1.Battlefield.Brotherhood Outcast#1.Power = 3
+Bot1.Battlefield.Brotherhood Outcast#1.Toughness = 2
