@@ -1,0 +1,41 @@
+# With Isamaru, a legendary creature, the second Camp enters untapped. Two activations are two delayed abilities, and both
+# trigger on the same Bird (CR 603.7b): two counters.
+
+[Bot1 Deck]
+Chocobo Camp
+Mox Pearl
+Isamaru, Hound of Konda
+Chocobo Camp
+Birds of Paradise
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Chocobo Camp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Chocobo Camp.Play
+? Bot1.Battlefield.Chocobo Camp#2.Tapped = false
+Bot1.Battlefield.Chocobo Camp#1.Activate(Ability: Add {G})
+Bot1.Battlefield.Chocobo Camp#2.Activate(Ability: Add {G})
+? Bot1.Mana = {G}{G}
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Triggers(next cast; next cast)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Birds of Paradise.Power = 2
+Bot1.Battlefield.Birds of Paradise.Toughness = 3
