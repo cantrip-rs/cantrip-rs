@@ -1,0 +1,67 @@
+# Gideon's Battle Cry puts one +1/+1 counter on each of Bot1's two creatures and none on Bot2's Memnite. Bot1 accepts the "may" and searches
+# both zones: an Island is refused, Gideon, the Oathsworn is taken from the library and revealed, and the library is shuffled (CR 701.23,
+# 701.24): Reverse turns it over, so the Forest at the bottom is on top.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Gideon's Battle Cry
+Memnite
+Ornithopter
+Swamp
+Swamp
+Island
+Island
+Gideon, the Oathsworn
+Island
+Forest
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gideon's Battle Cry.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Gideon, the Oathsworn)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Revealed = Gideon, the Oathsworn
+Bot1.Shuffles = 1
+Bot1.Library.Count = 3
+Bot1.Library.Top = Forest
