@@ -591,7 +591,7 @@ pub fn target_creature_gets_and_you_gain_life<const P: i32, const T: i32, const 
 
 /// "Target creature gets +`P`/+`T` until end of turn. Draw a card." (CR 611.2a, 121.1): two sentences, the creature being the spell's first
 /// target; if it is no longer a legal target as the spell resolves, the spell does not resolve and nothing, the draw included, happens (CR 608.2b).
-/// Killian's Confidence (+1/+1), Fleeting Distraction (-1/-0), Rebellious Strike and Sugar Rush (+3/+0) print it.
+/// Killian's Confidence (+1/+1), Fleeting Distraction (-1/-0), Rebellious Strike and Sugar Rush (+3/+0) and Gallantry (+4/+4) print it.
 pub fn target_creature_gets_then_draw_a_card<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     target_creature_gets::<P, T>(g, item)?;
     g.end_sentence();
@@ -943,6 +943,16 @@ pub fn pump_creatures_you_control(g: &mut dyn Game, item: &StackItem, power: i32
 /// Barbs, Prudent Fateseer, Shatterwing Pegasus, Shefet Dunes, Steeling Stance, Thorin's Last Stand and Winter, Team Player print it.
 pub fn creatures_you_control_get<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     pump_creatures_you_control(g, item, P, T);
+    Ok(())
+}
+
+/// "Creatures you control get +`P`/+`T` until end of turn. Untap them" (CR 611.2c, 701.26b): `pump_creatures_you_control`, then the
+/// same creatures untap at one time (CR 603.2c). Jeskai Ascendancy ("Untap those creatures"), Rally to Battle (+1/+3) and Rallying
+/// Roar (+1/+1) print it.
+pub fn creatures_you_control_get_and_untap<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures = pump_creatures_you_control(g, item, P, T);
+    g.end_sentence();
+    g.untap_together(&creatures);
     Ok(())
 }
 
@@ -5235,13 +5245,25 @@ pub fn this_doesnt_untap_during_your_next_untap_step(g: &mut dyn Game, item: &St
 
 /// "Target creature gets +`P`/+`T` until end of turn. Untap that creature." (CR 608.2c, 611.2a, 701.26b): the target is chosen as
 /// the ability goes on the stack; one instruction holds the pump and the sentence after it is the untap. Nothing happens if the
-/// target is no longer legal (CR 608.2b). Seedcradle Witch (+3/+3) prints it, and of "another target attacking creature" Restless
-/// Ridgeline (+2/+0) and Bazaar Krovod (+0/+2).
+/// target is no longer legal (CR 608.2b). Seedcradle Witch (+3/+3), Refuse to Yield (+2/+7) and Savage Surge (+2/+2) print it, and of
+/// "another target attacking creature" Restless Ridgeline (+2/+0) and Bazaar Krovod (+0/+2).
 pub fn target_creature_gets_and_untaps<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     instruction(g, |g| g.add_effect(item.object, creature, EffectKind::Pump(P, T), Duration::EndOfTurn));
     g.end_sentence();
     g.untap(creature);
+    Ok(())
+}
+
+/// "Untap target creature. It gets +`P`/+`T` until end of turn." (CR 608.2c, 611.2a, 701.26b): the target is chosen as the spell goes on
+/// the stack; the untap is one sentence and the pump the next. Nothing happens if the target is no longer legal (CR 608.2b).
+/// Gerrard's Command (+3/+3), Gift of Growth (+2/+2, kicked +4/+4), Inspirit (+2/+4) and Ornamental Courage (+1/+3) print it, and
+/// Alarum (+1/+3) of a nonattacking creature.
+pub fn untap_target_creature_and_it_gets<const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.untap(creature);
+    g.end_sentence();
+    crate::pump(g, item.object, creature, P, T);
     Ok(())
 }
 
@@ -7231,10 +7253,23 @@ pub fn exile_target_players_graveyards(g: &mut dyn Game, item: &StackItem) -> Re
 
 /// "All [color] creatures" for a one-shot effect (CR 608.2c): the creatures on the battlefield that are `color`, whoever controls
 /// them, the color read through the words of the source's text (CR 612.2). Cleanse destroys the black ones, Major Teroh
-/// exiles them, and Martyr's Cry exiles the white ones.
+/// exiles them, and Martyr's Cry exiles the white ones; `creatures_of_color_get` pumps them.
 pub fn creatures_on_the_battlefield_of_color(g: &dyn Game, source: ObjectId, color: Color) -> Vec<ObjectId> {
     let color = g.words(source).color(color);
     creatures_on_the_battlefield(g).into_iter().filter(|&id| g.chars(id).colors.has(color)).collect()
+}
+
+/// "[Color] creatures get +`P`/+`T` until end of turn" (CR 611.2c): the `creatures_on_the_battlefield_of_color` as the spell or ability
+/// resolves, whoever controls them, and none that enters or changes color later. `COLOR` is a `Color` as `u8`. Nocturnal Raid (black,
+/// +2/+0) and Valorous Charge (white, +2/+0) print it.
+pub fn creatures_of_color_get<const COLOR: u8, const P: i32, const T: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let creatures = creatures_on_the_battlefield_of_color(g, item.object, Color::ALL[COLOR as usize]);
+    instruction(g, |g| {
+        for id in creatures {
+            crate::pump(g, item.object, id, P, T);
+        }
+    });
+    Ok(())
 }
 
 /// "Exile all creatures" (CR 406.2, 608.2f): every creature on the battlefield, whoever controls it, in one move, tokens too.

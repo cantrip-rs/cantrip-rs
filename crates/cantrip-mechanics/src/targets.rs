@@ -446,6 +446,14 @@ fn unblocked_creature_filter(q: &dyn Query, _: &Asker, t: Target) -> bool {
 /// declared (`combat::is_unblocked`). Gossamer Chains and Mirror Strike print it.
 pub const UNBLOCKED_CREATURE: TargetSpec = target(unblocked_creature_filter);
 
+fn nonattacking_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    creature_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.is_attacking(id))
+}
+
+/// "Target nonattacking creature" (CR 115.1, 506.4, 508.1k): a creature on the battlefield that is not attacking as it is chosen, and
+/// still is not as the spell resolves, or the target is illegal. Alarum and Domineering Will ("up to three") print it.
+pub const NONATTACKING_CREATURE: TargetSpec = target(nonattacking_creature_filter);
+
 fn attacking_creature_token_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     attacking_creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.obj(id).token)
 }
@@ -499,8 +507,8 @@ fn blocking_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_filter(q, asker, t) && matches!(t, Target::Object(id) if q.is_blocking(id))
 }
 
-/// "Target blocking creature" (CR 115.1, 509.1): a creature on the battlefield that is blocking when it is chosen. Righteousness
-/// and Elven Fortress print it.
+/// "Target blocking creature" (CR 115.1, 509.1): a creature on the battlefield that is blocking when it is chosen. Righteousness,
+/// Elven Fortress and Gallantry print it.
 pub const BLOCKING_CREATURE: TargetSpec = target(blocking_creature_filter);
 
 /// "Target creature it's blocking" (CR 115.1, 509.1g): a creature on the battlefield among `creatures_blocked_by` the ability's
