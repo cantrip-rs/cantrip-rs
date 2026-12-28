@@ -1,0 +1,6 @@
+{
+  "name": "Halt Order",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target artifact spell.\nDraw a card."
+}
