@@ -1,0 +1,48 @@
+# Omniscience makes every spell free. Three players: Bot1 draws two and Bot3, the target, discards two cards of its choice. Bot2
+# keeps its hand, and Bot1 can't name itself.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mindculling
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Bot3 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot3.Choose(Island)
+! Bot1.Hand.Mindculling.Cast(Bot1; Ability: Without paying)
+Bot1.Hand.Mindculling.Cast(Bot3; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Memnite; Island)
+
+[Expect]
+Bot3.Graveyard.Count = 2
+Bot3.Hand.Memnite = (absent)
+Bot3.Hand.Count = 4
+Bot2.Hand.Count = 6
+Bot1.Library.Count = 17
