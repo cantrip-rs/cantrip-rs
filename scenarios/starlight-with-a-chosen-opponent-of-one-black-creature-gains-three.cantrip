@@ -1,0 +1,67 @@
+# Starlight ({1}{W}, sorcery): "You gain 3 life for each black creature target opponent controls." Same board as the two-creature scenario:
+# Bot2 has two black Acolytes, Bot3 has one. On turn 7 Bot1 targets Bot3, which controls one black creature, so Bot1 gains 3 (23). Bot2's
+# two black creatures are not counted.
+
+[Bot1 Deck]
+Plains
+Plains
+Starlight
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Acolyte of Xathrid
+Acolyte of Xathrid
+Island x20
+
+[Bot3 Deck]
+Swamp
+Acolyte of Xathrid
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Hand.Acolyte of Xathrid.Cast
+Bot3.Battlefield.Swamp.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Starlight.Cast(Bot3)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0

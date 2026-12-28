@@ -1,0 +1,74 @@
+# Starlight ({1}{W}, sorcery): "You gain 3 life for each black creature target opponent controls." Three players. Bot2 casts two black
+# Acolytes of Xathrid (turns 2 and 5); Bot3 casts one (turn 3). Bot2 also enchants its own Swamp with Evil Presence (a black Aura,
+# not a creature) on turn 5. On turn 7 Bot1 targets Bot2: two black creatures, so Bot1 gains 6 (26). Bot3's black creature and the
+# black Aura are not counted.
+
+[Bot1 Deck]
+Plains
+Plains
+Starlight
+Island x20
+
+[Bot2 Deck]
+Swamp
+Swamp
+Acolyte of Xathrid
+Acolyte of Xathrid
+Evil Presence
+Island x20
+
+[Bot3 Deck]
+Swamp
+Acolyte of Xathrid
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+Bot3.Hand.Acolyte of Xathrid.Cast
+Bot3.Battlefield.Swamp.Activate
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Acolyte of Xathrid.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Evil Presence.Cast(Bot2.Battlefield.Swamp)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Starlight.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0
