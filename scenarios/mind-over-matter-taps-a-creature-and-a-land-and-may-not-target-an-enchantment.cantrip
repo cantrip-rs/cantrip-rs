@@ -1,0 +1,61 @@
+# Mind Over Matter targets an artifact, creature or land. On turn 2 Bot1 taps Bot2's Eager Cadet, a creature only, then
+# its untapped Plains, a land; the enchantment itself may not be the target.
+
+[Bot1 Deck]
+Mind Over Matter
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Eager Cadet
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mind Over Matter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mind Over Matter.Activate(Bot1.Battlefield.Mind Over Matter)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Eager Cadet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Battlefield.Mind Over Matter.Activate(Bot2.Battlefield.Eager Cadet)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+? Bot2.Battlefield.Eager Cadet.Tapped = true
+Bot2.Pass
+Bot1.Battlefield.Mind Over Matter.Activate(Bot2.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+
+[Expect]
+Turn = 2
+Bot2.Battlefield.Eager Cadet.Tapped = true
+Bot2.Battlefield.Plains.Tapped = true
+Bot1.Graveyard = Swamp; Plains; Black Lotus

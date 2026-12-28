@@ -1,0 +1,6 @@
+{
+  "name": "Mind Over Matter",
+  "manaCost": "{2}{U}{U}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Discard a card: You may tap or untap target artifact, creature, or land."
+}
