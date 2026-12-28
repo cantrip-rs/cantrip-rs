@@ -1,0 +1,25 @@
+{
+  "name": "Enduring Angel",
+  "manaCost": "{2}{W}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, double strike\nYou have hexproof.\nIf your life total would be reduced to 0 or less, instead transform this creature and your life total becomes 3. Then if this creature didn't transform this way, you lose the game.",
+  "keywords": [
+    "Flying",
+    "DoubleStrike"
+  ],
+  "backFace": {
+    "name": "Angelic Enforcer",
+    "colorIndicator": [
+      "White"
+    ],
+    "type": "Creature — Angel",
+    "power": "*",
+    "toughness": "*",
+    "oracleText": "Flying\nYou have hexproof.\nAngelic Enforcer's power and toughness are each equal to your life total.\nWhenever this creature attacks, double your life total.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

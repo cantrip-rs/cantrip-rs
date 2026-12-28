@@ -1,0 +1,63 @@
+# A token created as a copy of Enduring Angel has both faces and can transform (CR 707.8a, 701.27a; the ruling of 2021 is older than the
+# rule). Three Memnites attack at once: that is one loss of life, and only one of the two replaces it - here the token. The next attack
+# transforms the card, and the third has nothing left to replace it.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Sol Ring
+Enduring Angel
+Mox Sapphire
+Island
+Cackling Counterpart
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Forest x20
+
+[Life]
+Bot1: 2
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Enduring Angel.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Cackling Counterpart.Cast(Enduring Angel)
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite#1; Memnite#2; Memnite#3)
+Bot1.Replace(2)
+[T6 Bot2.Main2]
+? Bot1.Life = 3
+? Bot1.Battlefield.Angelic Enforcer.Token = true
+? Bot1.Battlefield.Enduring Angel.Token = (absent)
+[T8 Bot2.Main1]
+Bot2.Attack(Memnite#1; Memnite#2; Memnite#3)
+[T8 Bot2.Main2]
+? Bot1.Life = 3
+? Bot1.Battlefield.Angelic Enforcer#2.Power = 3
+[T10 Bot2.Main1]
+Bot2.Attack(Memnite#1; Memnite#2; Memnite#3)
+[T10 Bot2.Blockers]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Status = Lost
+Bot1.Life = 0

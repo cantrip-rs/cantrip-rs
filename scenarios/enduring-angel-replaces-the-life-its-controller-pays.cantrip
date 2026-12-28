@@ -1,0 +1,41 @@
+# Paying life is losing it (CR 119.4): Bot1, at 4 life, pays 4 for Dismember. Enduring Angel transforms, Bot1 has 3 life, and the cost
+# is paid: Memnite dies.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Sol Ring
+Enduring Angel
+Dismember
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Life]
+Bot1: 4
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Enduring Angel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Dismember.Cast(Memnite)
+Bot1.Modes(1; 2)
+? Bot1.Life = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 3
+Bot1.Battlefield.Angelic Enforcer.Power = 3
+Bot2.Graveyard = Memnite
