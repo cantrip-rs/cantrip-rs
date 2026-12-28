@@ -1,0 +1,82 @@
+# The payment is part of the ability's resolution. Hauken's Insight lets its controller play the card Jacob Hauken exiled at once, free,
+# and one card a turn after that: the Forest from exile is the turn's land; with two there, only one; none in an opponent's turn.
+# The leave is for the mana cost alone: Colossal Growth's kicker of {R} can't be paid with blue mana.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Jacob Hauken, Inspector
+Sol Ring
+Black Lotus
+Colossal Dreadmaw
+Divination
+Island
+Island
+Forest
+Island
+Shock
+Island
+Memnite
+Island
+Colossal Growth
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jacob Hauken, Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jacob Hauken, Inspector.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Colossal Dreadmaw)
+? Bot1.Sees.Bot1.FaceDownExile = Colossal Dreadmaw
+? Bot2.Sees.Bot1.FaceDownExile =
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Hauken's Insight.Types = Enchantment
+Bot1.Exile.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Colossal Dreadmaw.Power = 6
+[T5 Bot1.Main1]
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+[T8 Bot2.Main1]
+! Bot1.Exile.Shock.Cast(Bot2)
+[T9 Bot1.Main1]
+Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Memnite.Cast
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Exile.Colossal Growth.Cast(Colossal Dreadmaw; Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Battlefield.Memnite.Power = 1
