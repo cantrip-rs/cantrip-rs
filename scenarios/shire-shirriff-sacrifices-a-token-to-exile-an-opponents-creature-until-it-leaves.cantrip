@@ -1,0 +1,62 @@
+# Shire Shirriff {1}{W}, 2/2 vigilance: "When this creature enters, you may sacrifice a token. When you do, exile target creature an
+# opponent controls until this creature leaves the battlefield." Bot1 sacrifices one of its two Goblin tokens (the nontoken Memnite
+# is refused); Bot1's Memnite is not a target, Bot2's Phyrexian Walker is. Murder kills the Shirriff and the Walker returns.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Dragon Fodder
+Shire Shirriff
+Murder
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Shire Shirriff.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Goblin Token#1)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Exile = Phyrexian Walker
+? Bot1.Battlefield.Shire Shirriff.Keywords = Vigilance
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Shire Shirriff)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Count = 2
