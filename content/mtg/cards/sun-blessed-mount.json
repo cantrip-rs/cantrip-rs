@@ -1,0 +1,8 @@
+{
+  "name": "Sun-Blessed Mount",
+  "manaCost": "{3}{R}{W}",
+  "type": "Creature — Dinosaur",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you may search your library and/or graveyard for a card named Huatli, Dinosaur Knight, reveal it, then put it into your hand. If you search your library this way, shuffle."
+}

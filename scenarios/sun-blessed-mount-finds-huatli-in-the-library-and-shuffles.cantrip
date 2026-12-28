@@ -1,0 +1,52 @@
+# Sun-Blessed Mount: Bot1 plays Plains, casts Mox Pearl and Black Lotus, and casts Sun-Blessed Mount ({3}{R}{W}) from Lotus (red), Pearl and the Plains.
+# Bot1 accepts the may and answers "Search both": Huatli, Dinosaur Knight on the library is found and put into the hand, and the library is shuffled
+# (CR 701.23, 701.24). Reverse puts the last-listed card, the Plains, on top. Island is refused: only a card named Huatli may be taken.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Sun-Blessed Mount
+Plains
+Mountain
+Forest
+Swamp
+Huatli, Dinosaur Knight
+Island x4
+Mountain
+Plains
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sun-Blessed Mount.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Huatli, Dinosaur Knight)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Huatli, Dinosaur Knight; Mountain; Swamp
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 6
+Bot1.Library.Top = Plains
+Bot1.Revealed = Huatli, Dinosaur Knight
+Bot1.Shuffles = 1
