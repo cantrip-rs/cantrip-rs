@@ -1,0 +1,31 @@
+# Ongoing Investigation: "deal combat damage to a player" is one trigger for each player damaged (CR 603.2c; the ruling for
+# two opponents). In a three-player game Bot1's two Memnites hit Bot2 and Bot3 on turn 4: two Clues.
+
+[Bot1 Deck]
+Black Lotus
+Ongoing Investigation
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ongoing Investigation.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot3.Life = 19
+Bot1.Battlefield.Clue Token#2.Token = true
+Bot1.Battlefield.Clue Token#3 = (absent)
