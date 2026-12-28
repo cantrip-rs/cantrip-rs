@@ -1,0 +1,40 @@
+# Kozilek's Shrieker's {C} cost (devoid CR 702.114a) cannot be paid with colored mana. Bot1 has no colorless source (no Wastes in the deck):
+# on T3 the Shrieker's ability is refused while Mox Emerald is untapped and able to pay any colored cost. Power stays 3.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Kozilek's Shrieker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kozilek's Shrieker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Kozilek's Shrieker.Activate(Mana: short)
+? Bot1.Battlefield.Kozilek's Shrieker.Power = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Kozilek's Shrieker.Power = 3
+Bot1.Battlefield.Kozilek's Shrieker.Toughness = 2
+Bot1.Battlefield.Kozilek's Shrieker.Colors = (absent)

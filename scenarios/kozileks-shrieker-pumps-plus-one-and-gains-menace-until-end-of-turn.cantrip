@@ -1,0 +1,58 @@
+# Kozilek's Shrieker ({2}{B}, devoid CR 702.114a): "{C}: This creature gets +1/+0 and gains menace until end of turn" (CR 611.2a, 702.111b).
+# Bot1 casts the Shrieker on T1 with Swamp, Mox Pearl and Mox Sapphire, then on T3 pays {C} with Wastes: Power 3 becomes 4, Toughness stays 2.
+# Memnite alone may not block it (menace); Memnite and Ornithopter together may. Both blockers die and Bot2 stays at 20. The pump is gone on T5.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Kozilek's Shrieker
+Wastes
+Island x15
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x22
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Kozilek's Shrieker.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kozilek's Shrieker.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Kozilek's Shrieker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kozilek's Shrieker.Power = 4
+? Bot1.Battlefield.Kozilek's Shrieker.Toughness = 2
+Bot1.Attack(Kozilek's Shrieker > Bot2)
+! Bot2.Block(Memnite > Kozilek's Shrieker)
+! Bot2.Block(Ornithopter > Kozilek's Shrieker)
+Bot2.Block(Memnite > Kozilek's Shrieker; Ornithopter > Kozilek's Shrieker)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Kozilek's Shrieker.Power = 3
+
+[Expect]
+Bot1.Battlefield.Kozilek's Shrieker.Power = 3
+Bot1.Battlefield.Kozilek's Shrieker.Toughness = 2
+Bot1.Battlefield.Kozilek's Shrieker.Colors = (absent)
+Bot1.Life = 20
+Bot2.Life = 20
