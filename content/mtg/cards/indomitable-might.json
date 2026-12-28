@@ -1,0 +1,9 @@
+{
+  "name": "Indomitable Might",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Flash\nEnchant creature\nEnchanted creature gets +3/+3.\nEnchanted creature's controller may have it assign its combat damage as though it weren't blocked.",
+  "keywords": [
+    "Flash"
+  ]
+}
