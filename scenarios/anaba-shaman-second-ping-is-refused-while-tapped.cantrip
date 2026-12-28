@@ -1,0 +1,44 @@
+# Anaba Shaman ({3}{R}): {R}, {T}: 1 damage to any target. Turn 1: four sources pay {3}{R}. Turn 3: Ruby pays {R} and Anaba taps to ping Bot2.
+# With Anaba tapped, a second activation (paid by the untapped Mountain) is refused. A mutant with no tap in the cost would accept it.
+
+[Bot1 Deck]
+Anaba Shaman
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Anaba Shaman.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Anaba Shaman.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Anaba Shaman.Activate(Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 19
+Bot1.Battlefield = Anaba Shaman; Mountain; Mox Ruby; Mox Sapphire; Mox Jet
