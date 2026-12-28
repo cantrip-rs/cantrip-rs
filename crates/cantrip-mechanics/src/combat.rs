@@ -445,6 +445,37 @@ pub fn swap_blocks(g: &mut dyn Game, first: Option<ObjectId>, second: Option<Obj
     else { g.change_blocks(&[first,second],&ending,&starting); }
 }
 
+/// "You may reselect which player or permanent [that attacking creature] is attacking" (CR 508.4, 508.5): the players and
+/// permanents offered are those the creature's controller could attack, so it is never made to attack its controller, and
+/// an answer of none leaves it attacking what it was. Nothing for a creature that is not attacking. It is not newly
+/// declared as an attacker, so nothing triggers on attacking. `source` is the spell or ability asking. Tuvok, Chief Tactical
+/// Officer and Misleading Signpost print it.
+pub fn may_reselect_what_it_attacks(g: &mut dyn Game, item: &StackItem, creature: ObjectId) -> Result<(), Suspend> {
+    if !g.is_attacking(creature) {
+        return Ok(());
+    }
+    let candidates = g.enter_attacking_targets(g.obj(creature).controller);
+    let ask = RequestKind::ChooseTarget {
+        replacing: None,
+        ability: None,
+        label: "Reselect which player or permanent that creature is attacking (choose none to leave it attacking what it was).",
+        slot_player: None,
+        together: None,
+        source: item.object,
+        purpose: Purpose::ReselectAttackTarget,
+        candidates,
+        optional: true,
+        least: 0,
+        count: 1,
+        any_number: false,
+    };
+    let Answer::Targets(chosen) = g.ask(item.controller, ask)? else { return Ok(()) };
+    if let Some(&defender) = chosen.first() {
+        g.set_attack_target(creature, defender);
+    }
+    Ok(())
+}
+
 /// "During combat" (CR 506.1): any step of the combat phase, beginning of combat through end of combat. Yuriko, Blade of the
 /// Mighty ("During combat, players can't cast spells") and Jade Statue print it.
 pub fn during_combat(q: &dyn Query) -> bool {
