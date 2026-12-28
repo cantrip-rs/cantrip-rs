@@ -1,0 +1,11 @@
+{
+  "name": "Angel of Serenity",
+  "manaCost": "{4}{W}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Flying\nWhen this creature enters, you may exile up to three other target creatures from the battlefield and/or creature cards from graveyards.\nWhen this creature leaves the battlefield, return the exiled cards to their owners' hands.",
+  "keywords": [
+    "Flying"
+  ]
+}

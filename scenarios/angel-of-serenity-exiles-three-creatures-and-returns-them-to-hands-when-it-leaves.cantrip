@@ -1,0 +1,72 @@
+# Angel of Serenity (CR 607.2a, its rulings): up to three targets among other creatures and creature cards in graveyards - the
+# opponent's Hill Giant and Ornithopter and Bot1's own Memnite card - with a noncreature card and a fourth target refused; when
+# the Angel leaves (Bot1 returns it to hand) the cards return to their owners' hands.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Mox Sapphire
+Angel of Serenity
+Memnite
+Unsummon
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby x2
+Hill Giant
+Lightning Bolt
+Memnite
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angel of Serenity.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot2.Battlefield.Hill Giant; Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter; Bot1.Graveyard.Memnite)
+Bot1.Target(Bot2.Battlefield.Hill Giant; Bot2.Battlefield.Ornithopter; Bot1.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Angel of Serenity.Keywords = Flying
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Angel of Serenity)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Memnite.Power = 1
+Bot2.Hand.Hill Giant.Power = 3
+Bot2.Hand.Ornithopter.Power = 0
+Bot2.Battlefield = Memnite; Mox Ruby; Mox Ruby
+Exile =

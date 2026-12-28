@@ -1,0 +1,71 @@
+# Angel of Serenity (its rulings): of three targets, the Ornithopter dies in response and stays in the graveyard, a creature card
+# there though it is; a Goblin token and the Memnite card in Bot2's graveyard are exiled. As the Angel leaves, the Memnite goes to
+# Bot2's hand and the token has ceased to exist (CR 111.7).
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Pearl
+Mox Sapphire
+Angel of Serenity
+Unsummon
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Krenko's Command
+Lightning Bolt x2
+Memnite
+Ornithopter
+Island x15
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Krenko's Command.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angel of Serenity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Goblin Token#1; Bot2.Battlefield.Ornithopter; Bot2.Graveyard.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Memnite
+? Bot2.Graveyard = Ornithopter; Lightning Bolt; Lightning Bolt; Krenko's Command; Black Lotus
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Angel of Serenity)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile =
+Bot2.Hand.Memnite.Power = 1
+Bot2.Battlefield = Goblin Token; Mox Ruby
+Bot2.Graveyard = Ornithopter; Lightning Bolt; Lightning Bolt; Krenko's Command; Black Lotus
