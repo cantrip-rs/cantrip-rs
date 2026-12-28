@@ -66,6 +66,14 @@ pub fn counter_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
+/// "Counter target spell. You gain N life." (CR 701.6, 119.3, 608.2c): the spell in the first target slot is countered as the
+/// first instruction, and the life is gained as the second. A target that is no longer legal makes the whole spell fizzle, so
+/// no life is gained then (CR 608.2b). Absorb and Fall of the Gavel print it, of three and five.
+pub fn counter_first_target_and_gain_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    crate::counter_target(g, item, 0);
+    gain_life(g, item, N)
+}
+
 /// "Counter target spell. Its controller mills N cards." (CR 701.6, 701.17a, 608.2h): "its controller" is the player who controlled
 /// the spell on the stack, read before it is countered, so a stolen spell's controller mills and not its owner; a spell that
 /// can't be countered is still a legal target and its controller still mills (the rulings); a target that is no longer legal
@@ -2900,7 +2908,7 @@ pub fn gain_life(g: &mut dyn Game, item: &StackItem, n: i32) -> Result<(), Suspe
 
 /// "Exile up to one target card from a graveyard. You gain N life" (CR 701.13, 119.3): the life is gained even when no target was
 /// chosen; a chosen target that is illegal as it resolves ends the whole ability first (CR 608.2b). Commander Raffi Musiker
-/// (two) and Wreck Remover (one) print it.
+/// (two) and Wreck Remover (one) print it, and Vraska's Contempt (two) of a permanent it must target.
 pub fn exile_target_card_and_gain_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::exile_target(g, item, 0);
     gain_life(g, item, N)
@@ -2926,6 +2934,20 @@ pub fn gain_life_per_creature_you_control<const N: i32>(g: &mut dyn Game, item: 
 pub fn gain_life_per_other_creature_you_control<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let others = crate::creatures_you_control_except(g, item.controller, item.object) as i32;
     gain_life(g, item, N * others)
+}
+
+/// "You gain N life for each land you control" (CR 119.3, 608.2c): the lands are counted as the spell resolves, whatever
+/// entered or left since it was cast. Bountiful Harvest and Joyous Respite print it of one.
+pub fn gain_life_per_land_you_control<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let lands = crate::lands_you_control(g, item.controller) as i32;
+    gain_life(g, item, N * lands)
+}
+
+/// "You gain N life for each card in your hand" (CR 119.3, 608.2c): counted as the spell resolves, when the spell itself is on
+/// the stack and no longer in the hand. Gerrard's Wisdom and Presence of the Wise print it of two.
+pub fn gain_life_per_card_in_your_hand<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let cards = crate::cards_in_hand(g, item.controller) as i32;
+    gain_life(g, item, N * cards)
 }
 
 /// "Target player's life total becomes N" (CR 119.5): the target gains or loses the difference, so a player who can't gain life
