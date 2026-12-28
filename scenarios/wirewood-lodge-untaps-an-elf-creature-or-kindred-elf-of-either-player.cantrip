@@ -1,0 +1,65 @@
+# {G}, {T}: untap target Elf. Llanowar Elves taps for {G} and is untapped with that mana; a noncreature changeling Kindred
+# permanent (Firdoch Core) is an Elf too; a Memnite is not.
+
+[Bot1 Deck]
+Wirewood Lodge
+Mox Emerald
+Mox Emerald
+Llanowar Elves
+Firdoch Core
+Black Lotus
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Llanowar Elves
+Mox Emerald
+Forest x20
+
+[Actions]
+Bot1.Hand.Wirewood Lodge.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Firdoch Core.Activate(Ability: any color; Color: Black)
+? Bot1.Battlefield.Firdoch Core.Tapped = true
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Battlefield.Llanowar Elves.Tapped = true
+! Bot1.Battlefield.Wirewood Lodge.Activate(Ability: Untap; Target: Memnite)
+Bot1.Battlefield.Wirewood Lodge.Activate(Ability: Untap; Target: Firdoch Core)
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Wirewood Lodge.Activate(Ability: Untap; Target: Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Mana =
+[T6 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Wirewood Lodge.Activate(Ability: Untap; Target: Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Wirewood Lodge.Tapped = true

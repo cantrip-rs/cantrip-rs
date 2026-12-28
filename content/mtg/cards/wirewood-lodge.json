@@ -1,0 +1,5 @@
+{
+  "name": "Wirewood Lodge",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{G}, {T}: Untap target Elf."
+}
