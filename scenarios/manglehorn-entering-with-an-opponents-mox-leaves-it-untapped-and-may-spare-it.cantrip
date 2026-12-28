@@ -1,0 +1,32 @@
+# Manglehorn (its ruling, CR 614.12): Show and Tell puts it and Bot2's Mox Ruby onto the battlefield at the same time, so the Mox
+# enters untapped. The declined "may" leaves the targeted Mox where it is.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Manglehorn
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Manglehorn)
+Bot2.Choose(Mox Ruby)
+? Bot2.Battlefield.Mox Ruby.Tapped = false
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Manglehorn
+Bot2.Battlefield = Mox Ruby

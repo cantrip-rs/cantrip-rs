@@ -1,0 +1,43 @@
+# Manglehorn (CR 614.1d, 701.8): accepted, the "may" destroys the opponent's Mox Ruby; artifacts an opponent controls enter
+# tapped from then on, your own do not. A land is no target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Manglehorn
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Island x13
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Manglehorn.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Mox Pearl.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Ruby
+Bot2.Battlefield.Mox Sapphire.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = false
