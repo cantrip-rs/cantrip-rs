@@ -1,0 +1,52 @@
+# Kitsune Palliator's {T} ability on turn 7 gives Bot2 (an opponent, a player) its own shield of 1, so Bot1's Lightning Bolt to Bot2
+# deals 2 and Bot2 goes from 20 to 18 (CR 615.7). The shield is on each player, not only the controller.
+
+[Bot1 Deck]
+Plains x4
+Mountain
+Lightning Bolt
+Kitsune Palliator
+Plains x20
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitsune Palliator.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Kitsune Palliator.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
