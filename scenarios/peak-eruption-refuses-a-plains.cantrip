@@ -1,0 +1,33 @@
+# Peak Eruption targets only a Mountain (CR 115.1): Bot2's Plains is refused, and with the same mana Bot1's own Mountain is a legal
+# target; Bot1, its controller, is dealt the 3.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Peak Eruption
+Mountain x20
+[Bot2 Deck]
+Plains
+Forest x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+! Bot1.Hand.Peak Eruption.Cast(Bot2.Battlefield.Plains)
+Bot1.Hand.Peak Eruption.Cast(Bot1.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 20
+Bot1.Graveyard = Peak Eruption; Mountain
+Bot2.Battlefield.Plains.Types = Land
+Turn = 3

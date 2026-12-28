@@ -1,0 +1,39 @@
+# Magical Hack changes Peak Eruption's text on the stack, Mountain to Island (CR 612.2). Its target, a Mountain, is illegal as the spell
+# would resolve (CR 608.2b): the land stays and Bot2 is dealt nothing.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x4
+Peak Eruption
+Magical Hack
+Mountain x20
+[Bot2 Deck]
+Mountain
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Peak Eruption.Cast(Bot2.Battlefield.Mountain)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Magical Hack.Cast(Stack.Peak Eruption)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mountain)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Battlefield.Mountain.Types = Land
+Bot1.Graveyard = Peak Eruption; Magical Hack
+Turn = 3

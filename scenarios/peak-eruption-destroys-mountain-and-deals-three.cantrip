@@ -1,0 +1,29 @@
+# Peak Eruption ({2}{R}): "Destroy target Mountain. Peak Eruption deals 3 damage to that land's controller." Mox Ruby, Mox Jet and Mox Pearl pay three.
+# Bot2's Mountain is destroyed and Bot2 goes from 20 to 17 (CR 608.2h).
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Peak Eruption
+Mountain x20
+[Bot2 Deck]
+Mountain
+Island x20
+[Actions]
+Bot2.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Peak Eruption.Cast(Bot2.Battlefield.Mountain)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Battlefield.Mountain = (absent)

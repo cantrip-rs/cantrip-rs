@@ -1,0 +1,6 @@
+{
+  "name": "Peak Eruption",
+  "manaCost": "{2}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target Mountain. Peak Eruption deals 3 damage to that land's controller."
+}
