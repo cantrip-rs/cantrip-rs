@@ -1,0 +1,37 @@
+# Weather the Storm (CR 702.40a): storm counts spells cast by either player this turn. Bot2's Lightning Bolt is cast in Bot1's
+# upkeep, then Bot1 casts Mox Ruby, so two spells come before Weather the Storm: two copies. Bot1 takes 3 from the Bolt
+# (20 to 17), then the original and both copies gain 3 each: 17 to 26.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Ruby
+Weather the Storm
+Forest x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Weather the Storm.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Graveyard = Lightning Bolt
+Stack.Count = 0
