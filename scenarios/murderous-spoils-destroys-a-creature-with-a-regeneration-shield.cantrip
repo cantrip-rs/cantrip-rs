@@ -1,0 +1,42 @@
+# "It can't be regenerated" (CR 701.19c): Bot2 answers Murderous Spoils by paying {G} for River Boa's regeneration, and the Boa
+# is destroyed anyway.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Murderous Spoils
+Island x23
+
+[Bot2 Deck]
+Omniscience
+River Boa
+Forest
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.River Boa.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Murderous Spoils.Cast(Bot2.Battlefield.River Boa; Ability: Without paying)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.River Boa.Activate(Ability: Regenerate)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = River Boa
+Bot2.Battlefield = Omniscience; Forest

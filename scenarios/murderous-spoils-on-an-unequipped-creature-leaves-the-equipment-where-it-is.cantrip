@@ -1,0 +1,55 @@
+# Bot2's Bonesplitter is attached to its Memnite, and Bot1 targets the unequipped Mountain Goat instead. Murderous Spoils takes the
+# Equipment attached to the target, which is none, so the Bonesplitter stays Bot2's and stays on the Memnite (CR 701.8a, 701.19c).
+
+[Bot1 Deck]
+Swamp x7
+Murderous Spoils
+Swamp x12
+
+[Bot2 Deck]
+Mountain x4
+Memnite
+Bonesplitter
+Mountain Goat
+Mountain x14
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mountain Goat.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Bonesplitter.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Memnite; Ability: Equip)
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Murderous Spoils.Cast(Bot2.Battlefield.Mountain Goat)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Swamp; Swamp; Swamp; Swamp; Swamp; Swamp
+Bot2.Battlefield = Mountain; Mountain; Mountain; Memnite; Bonesplitter
+Bot2.Graveyard = Mountain Goat
+Bot1.Graveyard = Murderous Spoils
