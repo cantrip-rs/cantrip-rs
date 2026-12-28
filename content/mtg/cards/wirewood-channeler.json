@@ -1,0 +1,8 @@
+{
+  "name": "Wirewood Channeler",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Add X mana of any one color, where X is the number of Elves on the battlefield."
+}

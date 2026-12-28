@@ -1,0 +1,48 @@
+# Wirewood Channeler: "{T}: Add X mana of any one color, where X is the number of Elves on the battlefield." Every Elf of
+# every player counts: itself, your Llanowar Elves, the opponent's Llanowar Elves and Firdoch Core, a noncreature that is
+# every creature type. Grizzly Bears does not. All four mana are the one chosen color.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wirewood Channeler
+Llanowar Elves
+Firdoch Core
+Grizzly Bears
+Black Lotus
+Forest x20
+[Bot2 Deck]
+Llanowar Elves
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wirewood Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wirewood Channeler.Activate(Color: U)
+? Stack.Count = 0
+[Expect]
+Bot1.Mana = {U}{U}{U}{U}

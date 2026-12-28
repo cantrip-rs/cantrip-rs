@@ -1,0 +1,54 @@
+# Wirewood Channeler with "Elf" changed to "Bear" by Artificial Evolution (CR 612.2): it counts the Bears, itself (now a Bear
+# Druid) and Grizzly Bears, and not the opponent's Llanowar Elves.
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wirewood Channeler
+Mox Sapphire
+Artificial Evolution
+Grizzly Bears
+Forest x20
+[Bot2 Deck]
+Llanowar Elves
+Llanowar Elves
+Llanowar Elves
+Mox Emerald
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wirewood Channeler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Wirewood Channeler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Bear)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield = Llanowar Elves; Mox Emerald
+Bot1.Battlefield.Wirewood Channeler.Activate(Color: U)
+[Expect]
+Bot1.Mana = {U}{U}
