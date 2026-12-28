@@ -1,0 +1,56 @@
+# Tranquil Grove's ability costs {1}{G}{G}: with {R}{R}{G} it is refused, and with a second {G} it is paid and one {R} is left.
+# Bot2's Glorious Anthem is destroyed, and the Grove itself stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Emerald
+Mox Emerald
+Tranquil Grove
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Glorious Anthem
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Tranquil Grove.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Glorious Anthem.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Tranquil Grove.Activate(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Tranquil Grove.Activate
+? Bot1.Mana = {R}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Emerald; Mox Emerald; Mox Ruby; Mox Ruby; Tranquil Grove
+Bot2.Battlefield = Mox Pearl; Mox Pearl; Mox Pearl
+Bot2.Graveyard = Glorious Anthem

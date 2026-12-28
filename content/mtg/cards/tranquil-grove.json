@@ -1,0 +1,6 @@
+{
+  "name": "Tranquil Grove",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "{1}{G}{G}: Destroy all other enchantments."
+}

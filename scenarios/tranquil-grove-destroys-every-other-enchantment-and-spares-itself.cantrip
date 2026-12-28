@@ -1,0 +1,76 @@
+# Tranquil Grove's ability ({1}{G}{G}: destroy all other enchantments) destroys Bot1's Ashes of the Abhorrent and Bot2's Ashes of the
+# Abhorrent. The Grove is the source of the ability and stays on the battlefield. Bot1 has one Forest on T7 when it floats G, W, W:
+# no untapped land is left, so {1}{G}{G} is refused (one green); a Forest played after the refusal then pays it.
+
+[Bot1 Deck]
+Forest
+Forest
+Tranquil Grove
+Plains
+Ashes of the Abhorrent
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Plains
+Plains
+Ashes of the Abhorrent
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tranquil Grove.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Ashes of the Abhorrent.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Ashes of the Abhorrent.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Tranquil Grove.Activate(Mana: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Tranquil Grove.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Forest; Forest; Plains; Plains; Tranquil Grove
+Bot1.Graveyard = Ashes of the Abhorrent
+Bot2.Battlefield = Forest; Plains; Plains
+Bot2.Graveyard = Ashes of the Abhorrent
