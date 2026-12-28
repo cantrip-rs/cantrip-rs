@@ -1,0 +1,6 @@
+{
+  "name": "Second Thoughts",
+  "manaCost": "{4}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target attacking creature.\nDraw a card."
+}
