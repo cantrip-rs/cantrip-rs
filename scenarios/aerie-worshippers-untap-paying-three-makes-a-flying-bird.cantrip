@@ -1,0 +1,54 @@
+# Aerie Worshippers {3}{U} (four Moxen, turn 1): "Inspired — Whenever this creature becomes untapped, you may pay {2}{U}. If you do,
+# create a 2/2 blue Bird enchantment creature token with flying" (CR 603.2, 118.12, 111.4). It attacks Bot2 on turn 3 and untaps in
+# Bot1's untap step of turn 5: the trigger waits for the upkeep (Stack.Count 1). Bot1 pays {2}{U} with three Moxen, and the pool is
+# empty after. The Bird token is a blue 2/2 with flying.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Aerie Worshippers
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aerie Worshippers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Aerie Worshippers > Bot2)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.PayCost
+? Bot1.Mana =
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Bird Token.Token = true
+Bot1.Battlefield.Bird Token.Types = Enchantment; Creature
+Bot1.Battlefield.Bird Token.Power = 2
+Bot1.Battlefield.Bird Token.Toughness = 2
+Bot1.Battlefield.Bird Token.Colors = Blue
+Bot1.Battlefield.Bird Token.Keywords = Flying
+Bot1.Battlefield.Aerie Worshippers.Power = 2
