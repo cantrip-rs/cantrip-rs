@@ -1,0 +1,95 @@
+# Mauhúr: "If one or more +1/+1 counters would be put on an Army, Goblin, or Orc you control, that many plus one +1/+1 counters are
+# put on it instead." Snakeskin Veil on Mauhúr (an Orc): two counters. On Grizzly Bears (none of them): one. On Bot2's Goblin Piker (not
+# yours): one. Amass Zombies 1 puts the counter on the new Army (the ruling): two. Goblin Boarders, after an attack, enters with a
+# +1/+1 counter (raid), and so with two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mauhúr, Uruk-hai Captain
+Snakeskin Veil
+Grizzly Bears
+Snakeskin Veil
+River Heralds' Boon
+Lazotep Reaver
+Goblin Boarders
+Island x20
+
+[Bot2 Deck]
+Goblin Piker
+Mountain
+Mox Ruby
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mauhúr, Uruk-hai Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Mauhúr, Uruk-hai Captain)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mauhúr, Uruk-hai Captain.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Snakeskin Veil.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.River Heralds' Boon.Cast
+Bot1.Target(Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Goblin Piker.Counters.PlusOnePlusOne = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lazotep Reaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Army Token.Counters.PlusOnePlusOne = 2
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+[T9 Bot1.Main2]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Goblin Boarders.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Goblin Boarders.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mauhúr, Uruk-hai Captain.Power = 4
+Bot1.Battlefield.Mauhúr, Uruk-hai Captain.Keywords = Menace
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lazotep Reaver.Counters.PlusOnePlusOne = (absent)

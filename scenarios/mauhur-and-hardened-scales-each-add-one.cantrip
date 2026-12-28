@@ -1,0 +1,75 @@
+# Mauhúr beside Hardened Scales: two replacement effects, each applies once (CR 614.5, 616.1), so one Snakeskin Veil on Mauhúr puts three.
+# Then Artificial Evolution makes Mauhúr's text say Bear for Orc (CR 612.2), and Bot2 puts a +1/+1 counter on Bot1's Grizzly Bears:
+# whoever puts it, both effects apply, three counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Emerald
+Hardened Scales
+Mauhúr, Uruk-hai Captain
+Snakeskin Veil
+Grizzly Bears
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+River Heralds' Boon
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hardened Scales.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mauhúr, Uruk-hai Captain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Snakeskin Veil.Cast(Mauhúr, Uruk-hai Captain)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Mauhúr, Uruk-hai Captain.Counters.PlusOnePlusOne = 3
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Mauhúr, Uruk-hai Captain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Orc)
+Bot1.Modes(Bear)
+[T8 Bot2.Main1]
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.River Heralds' Boon.Cast
+Bot2.Target(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mauhúr, Uruk-hai Captain.Counters.PlusOnePlusOne = 3
