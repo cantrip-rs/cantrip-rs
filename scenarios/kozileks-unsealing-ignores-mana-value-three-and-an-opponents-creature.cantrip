@@ -1,0 +1,45 @@
+# Kozilek's Unsealing: "Whenever you cast a creature spell with mana value 4, 5, or 6". Bot2 casts Cogwork Librarian
+# (mana value 4) on turn 2 and Bot1 casts Alpine Grizzly (mana value 3) on turn 3: neither makes Spawns or draws.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Kozilek's Unsealing
+Alpine Grizzly
+Island x15
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Cogwork Librarian
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kozilek's Unsealing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Cogwork Librarian.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Alpine Grizzly.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 3
+Bot2.Battlefield.Cogwork Librarian.Power = 3

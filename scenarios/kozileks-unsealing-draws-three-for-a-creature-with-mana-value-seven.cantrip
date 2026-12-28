@@ -1,0 +1,51 @@
+# Kozilek's Unsealing {2}{U} (devoid, turn 1): "Whenever you cast a creature spell with mana value 7 or greater, draw three cards" (CR 603.2,
+# 202.3). Turn 1 Bot1 casts four Moxen, Black Lotus and the Unsealing (paid by three Moxen), leaving Gigantic Big Bear ({5}{G}{G}, mana
+# value 7) in hand. On turn 3 Bot1 draws an Island and taps Black Lotus for three green and the four Moxen for four: seven mana. The
+# trigger resolves first and draws three cards (hand 4: the Island and three more), and the Big Bear resolves to the battlefield. No
+# Eldrazi Spawn token is made, since the spell's mana value is not 4, 5 or 6: the battlefield holds four Moxen, the Unsealing and the Big
+# Bear only (Black Lotus was sacrificed).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Kozilek's Unsealing
+Gigantic Big Bear
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kozilek's Unsealing.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gigantic Big Bear.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Gigantic Big Bear.Power = 10
+Bot2.Life = 20
