@@ -1,0 +1,43 @@
+# With no card in hand Mage il-Vec's cost can't be paid. Two turns later the die, not
+# Bot1, picks the second of the two cards in Bot1's hand, and Bot2 is dealt 1.
+
+[Bot1 Deck]
+Gleemox x5
+Mage il-Vec
+Shield Sphere
+Memnite
+Mountain
+Shock
+Mountain x11
+
+[Bot2 Deck]
+Island x15
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Mage il-Vec.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mage il-Vec.Activate(Bot2; Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mage il-Vec.Activate(Bot2)
+? Bot1.Graveyard = Shock
+? Bot1.Battlefield.Mage il-Vec.Tapped = true
+
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Shock
+Bot1.Hand = Mountain
