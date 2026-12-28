@@ -1,0 +1,29 @@
+# Jace's Scrutiny targets a creature: Bot2's Mox Ruby is an artifact but not a creature, so the cast is refused and no Clue is made.
+
+[Bot1 Deck]
+Jace's Scrutiny
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Jace's Scrutiny.Cast(Bot2.Battlefield.Mox Ruby)
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot2.Battlefield = Mox Ruby
