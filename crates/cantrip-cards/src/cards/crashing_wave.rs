@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// The targets are tapped (CR 701.26a, 608.2b: those still legal), and that sentence is over before the next reads the board
 /// (CR 608.2c, "then"), so a creature already tapped, or one of an opponent's that was tapped before, is among those the counters may go
 /// on. They are not targeted: their controller decides where each goes as the spell resolves (CR 608.2d), from the creatures that
-/// are tapped and an opponent's then.
+/// are tapped and an opponent's then, or chooses none of them (CR 107.1c).
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::tap_targets(g, item)?;
     g.end_sentence();
@@ -16,7 +16,8 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         .flat_map(|opponent| g.permanents_of(opponent))
         .filter(|&id| g.chars(id).is(CardType::Creature) && g.state().obj(id).tapped)
         .collect();
-    counters::distribute(g, item.controller, item.object, &tapped, CounterKind::Stun, 3)?;
+    let puts = counters::choose_shares_among_any_number(g, item.controller, item.object, &tapped, CounterKind::Stun, 3)?;
+    g.add_counters_together(&puts);
     Ok(())
 }
 

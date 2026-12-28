@@ -193,6 +193,27 @@ public sealed class CardChoiceCaptionTests
     }
 
     /// <summary>
+    /// The first of the counters distributed among any number of creatures (Feast of the Victorious Dead) may be answered with
+    /// none (CR 107.1c), and the caption and the button say what that does.
+    /// </summary>
+    [Fact]
+    public void Counters_that_may_go_on_no_creature_say_so()
+    {
+        ObjectView bear = Card(3, "Grizzly Bears", ZoneKindView.Battlefield, Me);
+        GameClient client = Seated([Spell(), bear]);
+        ChooseCardsPromptMessage prompt = Choice(CardChoicePurposeView.PutCounters, 1, true, bear);
+        prompt.Kind = "creature";
+        prompt.Counter = "+1/+1";
+        prompt.CounterCount = 1;
+
+        CardChoicePresentation none = CardChoicePresentation.Describe(client, prompt, []);
+        Assert.Equal("Strategic Betrayal: you may choose a creature to put a +1/+1 counter on; choose none to put no counters", none.Title);
+        Assert.Equal("Put no counters", none.Confirm);
+        Assert.False(none.AnswersOnLastPick);
+        Assert.Equal("Put a +1/+1 counter on it", CardChoicePresentation.Describe(client, prompt, [3]).Confirm);
+    }
+
+    /// <summary>
     /// An effect's own choice as it resolves (CR 608.2d), with nothing yet done to what is chosen: Spry and Mighty's "choose
     /// exactly two creatures you control". The caption names what is chosen and no verb, and the button says how many.
     /// </summary>

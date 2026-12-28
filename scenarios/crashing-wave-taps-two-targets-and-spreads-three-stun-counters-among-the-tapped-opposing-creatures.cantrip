@@ -1,6 +1,6 @@
 # Crashing Wave with waterbend {2}: Bot1 taps Memnite and Ornithopter to pay it (CR 701.67a), and taps Bot2's Grizzly Bears and Phyrexian Walker (up to X = 2 targets).
 # Then (CR 608.2c) the three stun counters are distributed, one at a time, among the tapped creatures Bot2 controls: two on the Bears, one on the Walker.
-# Bot1's own tapped Memnite and Ornithopter are no choice, and neither is Bot2's untapped Llanowar Elves. The pool is empty after the cast:
+# With the first on the Bears no other may be kept back (CR 608.2c-d: `! Bot1.Choose()`). Bot1's own tapped Memnite and Ornithopter are no choice, and neither is Bot2's untapped Llanowar Elves. The pool is empty after the cast:
 # X = 2 took exactly two taps.
 
 [Bot1 Deck]
@@ -45,6 +45,7 @@ Bot1.Target(Bot2.Battlefield.Grizzly Bears; Bot2.Battlefield.Phyrexian Walker)
 Bot1.Pass
 Bot2.Pass
 Bot1.Choose(Grizzly Bears)
+! Bot1.Choose()
 Bot1.Choose(Grizzly Bears)
 Bot1.Choose(Phyrexian Walker)
 ? Bot1.Mana =

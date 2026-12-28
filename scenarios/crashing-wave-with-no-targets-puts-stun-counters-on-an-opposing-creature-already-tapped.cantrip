@@ -38,12 +38,14 @@ Bot1.Hand.Crashing Wave.Cast(X: 1; Convoke: Memnite)
 Bot1.Target(Bot2.Battlefield.Grizzly Bears)
 Bot1.Pass
 Bot2.Pass
+Bot1.Choose(Grizzly Bears)
 ? Bot2.Battlefield.Grizzly Bears.Counters.Stun = 3
 Bot1.Battlefield.Island.Activate
 Bot1.Battlefield.Island.Activate
 Bot1.Hand.Crashing Wave.Cast(X: 0)
 Bot1.Pass
 Bot2.Pass
+Bot1.Choose(Grizzly Bears)
 ? Bot1.Mana = {U}
 [T3 Bot1.Main2]
 

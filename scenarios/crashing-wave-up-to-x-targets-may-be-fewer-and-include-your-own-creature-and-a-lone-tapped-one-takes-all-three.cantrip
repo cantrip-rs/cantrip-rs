@@ -1,6 +1,6 @@
 # "Up to X target creatures": Crashing Wave announced with waterbend {3} (Memnite, Ornithopter and Phyrexian Walker tapped) takes only two targets, Bot1's own Memnite
-# (already tapped to pay, but a legal target) and Bot2's Llanowar Elves. The only tapped creature Bot2 controls is the Elves, so all three stun counters go on it
-# with nothing to ask (CR 608.2d); Bot2's untapped Grizzly Bears, and Bot1's own tapped creatures, take none.
+# (already tapped to pay, but a legal target) and Bot2's Llanowar Elves. The only tapped creature Bot2 controls is the Elves, so once it is
+# chosen all three stun counters go on it with nothing more to ask (CR 107.1c, 608.2d); Bot2's untapped Grizzly Bears, and Bot1's own tapped creatures, take none.
 
 [Bot1 Deck]
 Island
@@ -42,6 +42,7 @@ Bot1.Hand.Crashing Wave.Cast(X: 3; Convoke: Memnite, Ornithopter, Phyrexian Walk
 Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Llanowar Elves)
 Bot1.Pass
 Bot2.Pass
+Bot1.Choose(Llanowar Elves)
 ? Bot1.Mana =
 [T3 Bot1.Main2]
 

@@ -37,6 +37,7 @@ Bot2.Block(Memnite > Grizzly Bears)
 [T3 Bot1.End]
 Bot1.Pass
 Bot2.Pass
+Bot1.Choose(Grizzly Bears)
 ? Bot1.Life = 21
 ? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
 [Expect]

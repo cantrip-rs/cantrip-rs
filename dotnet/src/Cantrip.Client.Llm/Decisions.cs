@@ -1714,7 +1714,8 @@ public sealed class Decisions
             : mine ? "so choose the one they help most"
                 : theirs ? "which help it, so choose the one they help least"
                 : "so choose one of yours they help most, or else an opponent's they help least";
-        return $"{source}: choose one{(kind.Length > 0 ? kind : " permanent")}{whose} to put {CardChoicePresentation.Counters(prompt)} on. It is not a target: the one chosen gets the counters, {hint}.";
+        string none = prompt.UpTo ? " You may choose none: then no counters are put at all." : string.Empty;
+        return $"{source}: {(prompt.UpTo ? "you may choose" : "choose")} one{(kind.Length > 0 ? kind : " permanent")}{whose} to put {CardChoicePresentation.Counters(prompt)} on. It is not a target: the one chosen gets the counters, {hint}.{none}";
     }
 
     /// <summary>The zones the cards of a choice are in, as " from your graveyard", " from Alice's hand", " from the battlefield".</summary>

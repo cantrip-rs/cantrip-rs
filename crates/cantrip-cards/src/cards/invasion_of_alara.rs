@@ -45,7 +45,9 @@ fn maelstrom(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     }
     g.end_sentence();
     let creatures: Vec<ObjectId> = g.permanents_of(you).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
-    counters::distribute(g, you, item.object, &creatures, CounterKind::PlusOne, 3)?;
+    // "Among one, two, or three creatures": not none, so every counter is put (`choose_shares`).
+    let puts = counters::choose_shares(g, you, item.object, &creatures, CounterKind::PlusOne, 3)?;
+    g.add_counters_together(&puts);
     g.end_sentence();
     destroy_target(g, item, 1);
     Ok(())

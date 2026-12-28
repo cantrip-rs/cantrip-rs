@@ -122,6 +122,9 @@ public sealed record CardChoicePresentation(string Title, string Detail, string 
             // Not a target (empower Jace's token, amass's Army): the one chosen gets the counters, and nothing is kept or lost.
             : prompt.Purpose == CardChoicePurposeView.PutCounters && prompt.Count == 1 && !prompt.UpTo
                 ? $"{source}: choose {article} {kind} to put {Counters(prompt)} on"
+            // Counters distributed among any number of creatures (CR 107.1c): the first question may be answered with none.
+            : prompt.Purpose == CardChoicePurposeView.PutCounters && prompt.Count == 1
+                ? $"{source}: you may choose {article} {kind} to put {Counters(prompt)} on; choose none to put no counters"
             // "As this creature enters, choose another creature you control" (CR 614.12a): the one its text calls "the chosen
             // creature" from then on (CR 607.2d). Not a target, and nothing happens to it now.
             : prompt.Purpose == CardChoicePurposeView.ChooseAsEnters && prompt.Count == 1
@@ -227,7 +230,7 @@ public sealed record CardChoicePresentation(string Title, string Detail, string 
             CardChoicePurposeView.Encode => picked.Count == 0 ? "Encode on nothing" : "Encode on it",
             CardChoicePurposeView.Behold => picked.Count == 0 && prompt.UpTo ? "Behold nothing" : picked.Count == 1 ? "Behold it" : $"Behold {picked.Count}",
             CardChoicePurposeView.Blight => "Blight it",
-            CardChoicePurposeView.PutCounters => $"Put {Counters(prompt)} on it",
+            CardChoicePurposeView.PutCounters => picked.Count == 0 && prompt.UpTo ? "Put no counters" : $"Put {Counters(prompt)} on it",
             CardChoicePurposeView.Craft => picked.Count == 1 ? "Exile it" : $"Exile {picked.Count}",
             CardChoicePurposeView.Reveal => picked.Count == 0 ? "Reveal nothing" : "Reveal it",
             CardChoicePurposeView.Plot => picked.Count == 0 ? "Plot nothing" : picked.Count == 1 ? "Exile and plot it" : $"Exile and plot {picked.Count}",

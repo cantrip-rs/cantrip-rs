@@ -97,45 +97,59 @@ pub fn put_on_creature_you_control(g: &mut dyn Game, item: &StackItem, kind: Cou
     Ok(())
 }
 
-/// "Distribute `n` `kind` counters among any number of `among`" (CR 122.1, 608.2d): as the effect resolves, its controller decides
-/// where each of the `n` counters goes, one at a time, among the creatures listed, not targeting them. A creature may get several and
-/// the rest none; all `n` go on (a lone creature is taken without a question), and with none listed nothing is distributed. They are put
-/// on together (CR 101.4: one event, so a "one or more counters" ability triggers once). It is not 601.2d's distribution among targets,
-/// which is fixed as the spell is cast (`counters_divided`). Crashing Wave (three stun counters among tapped creatures its
-/// controller's opponents control), Feast of the Victorious Dead and Blessing of Frost print it with +1/+1 counters among creatures
-/// their controller controls.
-pub fn distribute(g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, n: u8) -> Result<(), Suspend> {
-    let puts = choose_shares(g, controller, source, among, kind, u32::from(n))?;
-    g.add_counters_together(&puts);
-    Ok(())
+/// "Distribute `n` `kind` counters among any number of `among`" (CR 107.1c, 608.2d): where each counter goes, as `choose_shares` asks
+/// it, but `controller` may choose none of them, even a lone one, and then no counter is put. That is the first question's answer: once
+/// a creature is chosen all `n` are distributed, for the effect says how many (CR 608.2c, 609.3). Stumpsquall Hydra's ruling reads the
+/// same words so ("any number of commanders, including none of them"). It is not 601.2d's distribution among targets, which is fixed as
+/// the spell is cast (`counters_divided`). Crashing Wave, Feast of the Victorious Dead and Blessing of Frost print it.
+pub fn choose_shares_among_any_number(
+    g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, n: u32,
+) -> Result<Vec<(ObjectId, CounterKind, i32)>, Suspend> {
+    if n == 0 || among.is_empty() {
+        return Ok(Vec::new());
+    }
+    let Some(first) = choose_share(g, controller, source, among, kind, select::up_to(1))? else { return Ok(Vec::new()) };
+    shares_after(g, controller, source, among, kind, n - 1, vec![(first, kind, 1)])
 }
 
-/// Where each of `n` `kind` counters goes among `among`, chosen as `distribute` asks it (CR 608.2d): by `controller`, one counter at a
-/// time, not targeting, a lone creature taken without a question; nothing is put. One entry for each creature that gets any, with
-/// its count, ready for one simultaneous placement (`Game::add_counters_together`). The question is asked in this one place for every card that has a
-/// player divide counters among creatures as its effect resolves: `distribute` puts them (Crashing Wave, Feast of the Victorious
-/// Dead, Blessing of Frost), Vastwood Hydra puts one for each it had, and Forgotten Ancient moves them off itself (CR 122.5: "you choose how many ... and onto which
-/// creatures as the ability resolves", its ruling).
+/// Where each of `n` `kind` counters goes among `among` (CR 608.2d), every one of them: chosen by `controller` as the effect resolves,
+/// one counter at a time, not targeting, a lone creature taken without a question; nothing is put. A creature may get several, and one
+/// that gets none is not chosen. One entry for each creature that gets any, with its count, ready for one simultaneous placement
+/// (`Game::add_counters_together`: one event, so a "one or more counters" ability triggers once). It is for a player who can't choose
+/// no creature here: Awaken the Maelstrom's "among one, two, or three creatures", Vastwood Hydra once its "you may" is taken, and
+/// Forgotten Ancient once the number it moves is chosen (CR 122.5). "Among any number of" is `choose_shares_among_any_number`.
 pub fn choose_shares(
     g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, n: u32,
 ) -> Result<Vec<(ObjectId, CounterKind, i32)>, Suspend> {
-    let mut puts: Vec<(ObjectId, CounterKind, i32)> = Vec::new();
+    shares_after(g, controller, source, among, kind, n, Vec::new())
+}
+
+/// `puts` with where each of `n` more counters goes.
+fn shares_after(
+    g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, n: u32,
+    mut puts: Vec<(ObjectId, CounterKind, i32)>,
+) -> Result<Vec<(ObjectId, CounterKind, i32)>, Suspend> {
     for _ in 0..n {
         let chosen = match among {
-            [] => break,
+            [] => None,
             [only] => Some(*only),
-            _ => {
-                let rule = select::Selection::of(select::exactly(1), &[select::CREATURE]).called("creature");
-                choose::select(g, controller, source, Purpose::PutCounters(kind, 1), among.to_vec(), rule)?.first().copied()
-            }
+            _ => choose_share(g, controller, source, among, kind, select::exactly(1))?,
         };
-        let Some(creature) = chosen else { continue };
+        let Some(creature) = chosen else { break };
         match puts.iter_mut().find(|(object, ..)| *object == creature) {
             Some((.., counters)) => *counters += 1,
             None => puts.push((creature, kind, 1)),
         }
     }
     Ok(puts)
+}
+
+/// The creature one counter goes on.
+fn choose_share(
+    g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, count: select::Count,
+) -> Result<Option<ObjectId>, Suspend> {
+    let rule = select::Selection::of(count, &[select::CREATURE]).called("creature");
+    Ok(choose::select(g, controller, source, Purpose::PutCounters(kind, 1), among.to_vec(), rule)?.first().copied())
 }
 
 fn player_puts_subtype_onto_battlefield<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {

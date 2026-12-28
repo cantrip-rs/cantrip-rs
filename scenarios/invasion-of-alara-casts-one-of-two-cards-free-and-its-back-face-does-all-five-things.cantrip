@@ -78,6 +78,7 @@ Bot2.Pass
 ! Bot1.Choose(Shock)
 Bot1.Choose(Memnite)
 Bot1.Choose(Memnite)
+! Bot1.Choose()
 Bot1.Choose(Hill Giant)
 Bot1.Choose(Memnite#1)
 Bot1.Choose(Memnite#2)
