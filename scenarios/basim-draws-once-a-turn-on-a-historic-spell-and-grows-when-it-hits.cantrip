@@ -1,0 +1,60 @@
+# Basim Ibn Ishaq. Turn 3: a Mox (historic) draws a card and makes Basim unblockable; a second Mox the same turn draws nothing
+# (once each turn). He hits and gets a counter. Turn 5: no historic spell yet, so
+# the same Memnite can block him; then a Mox draws again, a new turn.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Basim Ibn Ishaq
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Basim Ibn Ishaq.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Attack(Basim Ibn Ishaq > Bot2)
+! Bot2.Block(Memnite > Basim Ibn Ishaq)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Basim Ibn Ishaq > Bot2)
+Bot2.Block(Memnite > Basim Ibn Ishaq)
+[T5 Bot1.Main2]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+
+[Expect]
+Bot1.Battlefield.Basim Ibn Ishaq.Counters.PlusOnePlusOne = 1
+Bot2.Life = 18
+Bot2.Graveyard = Memnite; Island
