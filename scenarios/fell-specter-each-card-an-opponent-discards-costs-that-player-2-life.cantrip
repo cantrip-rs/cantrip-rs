@@ -1,0 +1,53 @@
+# Fell Specter with three players: its enters trigger makes Bot3 discard, and Bot3 alone loses 2. Dark Deal then has each player
+# discard their hand: each card is a trigger of its own (CR 603.2c), so Bot2 loses 14 for seven cards and Bot3 12 for six, each
+# for their own cards, and Bot1, no opponent of its own Specter, loses nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Fell Specter
+Dark Deal
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fell Specter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 18
+? Bot3.Hand.Count = 6
+? Bot2.Life = 20
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Dark Deal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 6
+Bot3.Life = 6

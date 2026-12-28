@@ -1,0 +1,11 @@
+{
+  "name": "Fell Specter",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Specter",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Flying\nWhen this creature enters, target opponent discards a card.\nWhenever an opponent discards a card, that player loses 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}
