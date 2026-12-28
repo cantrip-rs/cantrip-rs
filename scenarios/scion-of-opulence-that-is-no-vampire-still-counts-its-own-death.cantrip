@@ -1,0 +1,46 @@
+# "Whenever this creature or another nontoken Vampire you control dies": this creature counts whatever it is. Conspiracy makes
+# Scion of Opulence a Goblin and no Vampire; its death still makes one Treasure.
+
+[Bot1 Deck]
+Gleemox x5
+Scion of Opulence
+Conspiracy
+Shock
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scion of Opulence.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Conspiracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+? Bot1.Battlefield.Scion of Opulence.Subtypes = Goblin
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Scion of Opulence)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Scion of Opulence; Shock
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)

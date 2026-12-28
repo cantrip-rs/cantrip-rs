@@ -4626,8 +4626,8 @@ pub fn creature_an_opponent_controls_with_counter_dies<const KIND: usize>(q: &dy
 /// "Whenever this creature or another nontoken [subtype] you control dies" (CR 700.4, 603.10a, 700.7, 111.7), `SUBTYPE` a
 /// `Subtype` as `u16` (`lands::sub`), read through the words of the source's text (CR 612): "nontoken" and the subtype qualify
 /// only "another ...", so this permanent triggers it whatever it is, a token copy included; another permanent of the subtype
-/// only if it was not a token, under the controller it last had. Polukranos, Engine of Ruin (Hydras) and Headless Rider
-/// (Zombies) print it.
+/// only if it was not a token, under the controller it last had. Polukranos, Engine of Ruin (Hydras), Headless Rider
+/// (Zombies) and Scion of Opulence (Vampires) print it.
 pub fn this_or_another_nontoken_of_subtype_you_control_dies<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     let old = dying(q, me.source, Which::ThisOrAnother, event, |q, old| {
         !q.obj(old).token && q.chars(old).has_subtype(crate::lands::word(q, me.source, SUBTYPE))

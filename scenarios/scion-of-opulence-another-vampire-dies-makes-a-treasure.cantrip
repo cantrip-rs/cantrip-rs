@@ -1,0 +1,50 @@
+# "Whenever this creature or another nontoken Vampire you control dies, create a Treasure token."
+# Turn 3 Vampire Hexmage is cast with Mox Jet and Swamp paying {B}{B}. On turn 5 Scion of Opulence is cast with Mountain, Mox Pearl and Island.
+# Then Vampire Hexmage is sacrificed (its own ability, targeting Mox Pearl), a nontoken Vampire you control dying. Scion makes one untapped Treasure.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mountain
+Swamp
+Vampire Hexmage
+Scion of Opulence
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Scion of Opulence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Vampire Hexmage = (absent)
