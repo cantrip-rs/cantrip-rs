@@ -1,0 +1,78 @@
+# Mass of Mysteries targets another Elemental you control: not itself and not the changeling an opponent controls (CR 702.73a). The granted myriad makes
+# a copy of Earth Elemental attacking the other opponent. It lasts until end of turn: on the next turn, with the Automaton chosen,
+# Earth Elemental attacking triggers nothing.
+
+[Bot1 Deck]
+Mass of Mysteries
+Earth Elemental
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Universal Automaton
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Universal Automaton
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Earth Elemental.Cast
+Bot1.Hand.Universal Automaton.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Universal Automaton.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mass of Mysteries.Cast
+[T4 Bot1.BeginCombat]
+! Bot1.Target(Mass of Mysteries)
+! Bot1.Target(Bot2.Battlefield.Universal Automaton)
+Bot1.Target(Bot1.Battlefield.Earth Elemental)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Earth Elemental > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Bot1.Battlefield.Earth Elemental#2.Token = true
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Earth Elemental#2 = (absent)
+[T7 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Earth Elemental > Bot2)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Earth Elemental#2 = (absent)
+Bot2.Life = 16
+Bot3.Life = 16
