@@ -1,0 +1,38 @@
+# Screams from Within on a Memnite (1/1) kills it at once; it returns, its controller enchants another Memnite, which dies,
+# and so on. With no creature left to enchant it stays in the graveyard (the ruling of 2005-08-01, CR 303.4g).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Memnite
+Memnite
+Screams from Within
+Swamp x3
+Swamp x20
+
+[Bot2 Deck]
+Swamp x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Screams from Within.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield =
+Bot1.Graveyard.Screams from Within.Colors = Black
+Bot1.Graveyard.Count = 5

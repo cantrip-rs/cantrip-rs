@@ -1,0 +1,55 @@
+# Screams from Within controlled by Bot2 (Harmless Offering) goes to its owner Bot1's graveyard when the creature dies; the
+# ability looks only in Bot2's graveyard, so nothing happens (the ruling of 2004-12-01).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Screams from Within
+Harmless Offering
+Lightning Bolt
+Mox Ruby
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Hand.Screams from Within.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot2)
+Bot1.Target(Screams from Within)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Screams from Within.Colors = Black
+Bot1.Battlefield.Screams from Within = (absent)
+Bot2.Battlefield.Screams from Within = (absent)
