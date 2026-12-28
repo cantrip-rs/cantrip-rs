@@ -1,0 +1,66 @@
+# Strength Bobblehead: two Bobbleheads of Bot1's (itself and Charisma Bobblehead), so two counters on Bot2's Grizzly Bears;
+# Bot2's Bobblehead does not count, and Bot1's own Bears are a real second choice. Only a creature can be targeted, and only at
+# sorcery speed (CR 602.5d).
+
+[Bot1 Deck]
+Black Lotus
+Strength Bobblehead
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Grizzly Bears
+Mox Sapphire
+Charisma Bobblehead
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Charisma Bobblehead
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Strength Bobblehead.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Charisma Bobblehead.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Charisma Bobblehead.Cast
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Strength Bobblehead.Activate(Ability: {3}; Bot2.Battlefield.Grizzly Bears)
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Strength Bobblehead.Activate(Ability: {3}; Bot1.Battlefield.Charisma Bobblehead)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Strength Bobblehead.Activate(Ability: {3}; Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Grizzly Bears.Power = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Strength Bobblehead.Tapped = true

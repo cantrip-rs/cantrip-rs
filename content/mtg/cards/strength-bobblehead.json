@@ -1,0 +1,6 @@
+{
+  "name": "Strength Bobblehead",
+  "manaCost": "{3}",
+  "type": "Artifact — Bobblehead",
+  "oracleText": "{T}: Add one mana of any color.\n{3}, {T}: Put X +1/+1 counters on target creature, where X is the number of Bobbleheads you control. Activate only as a sorcery."
+}
