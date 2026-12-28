@@ -1,0 +1,42 @@
+# Bot2's Wizard doesn't help: with one Gleemox untapped Bot1 can't pay {2}{R}. Once Bot1 has a Wizard, {R} is enough, and the
+# 3 damage kills Bot2's Hill Giant.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x2
+Fugitive Wizard
+Wizard's Lightning
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Fugitive Wizard
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Wizard's Lightning.Cast(Bot2.Battlefield.Hill Giant; Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Fugitive Wizard.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Wizard's Lightning.Cast(Bot2.Battlefield.Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Black Lotus; Black Lotus
