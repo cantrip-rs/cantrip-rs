@@ -1,0 +1,67 @@
+# Lulu (CR 506.3, 508.1b): an opponent attacking you triggers once; the target is a creature attacking you (Memnite, attacking your
+# planeswalker, is refused: the card's ruling) and it gets a stun counter. {3}{U} proliferates it up to two, and Bot2's untap step
+# takes one off (CR 122.1c).
+
+[Bot1 Deck]
+Lulu, Stern Guardian
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Dack Fayden
+Island x20
+
+[Bot2 Deck]
+Raging Goblin
+Raging Goblin
+Memnite
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lulu, Stern Guardian.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dack Fayden.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1; Memnite > Dack Fayden)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Raging Goblin#2)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raging Goblin#2.Counters.Stun = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lulu, Stern Guardian.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Raging Goblin#2)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Raging Goblin#2.Counters.Stun = 1
+Bot2.Battlefield.Raging Goblin#2.Tapped = true
+Bot2.Battlefield.Raging Goblin#1.Tapped = false
