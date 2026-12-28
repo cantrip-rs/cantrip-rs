@@ -1,0 +1,6 @@
+{
+  "name": "Renegade Tactics",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Target creature can't block this turn.\nDraw a card."
+}
