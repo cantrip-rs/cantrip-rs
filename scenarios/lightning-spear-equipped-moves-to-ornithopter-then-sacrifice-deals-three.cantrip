@@ -1,0 +1,68 @@
+# Lightning Spear {1}{R}, Equip {1}: Equipped creature gets +1/+0 and has trample; {2}{R}, Sacrifice this Equipment: it deals 3 damage to any
+# target. Turn 1 Memnite is equipped from the pool (a 2/1 trample). Turn 3 Ornithopter enters and the Spear moves to it (CR 701.3c): Memnite is
+# a 1/1 with no keyword, Ornithopter a 1/2 with trample. Then the Spear is sacrificed for {2}{R} to deal 3 to Bot2: 20 - 3 = 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Spear
+Memnite
+Ornithopter
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Lightning Spear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lightning Spear.Activate(Ability: Equip {1}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Spear.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Trample
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Lightning Spear.Activate(Ability: Equip {1}; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Spear.AttachedTo = Ornithopter
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Trample
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Lightning Spear.Activate(Ability: {2}{R}; Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Spear
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Keywords = Flying

@@ -1,0 +1,49 @@
+# Lightning Spear {1}{R}, Equip {1} (CR 601.2f, 602.2b): turn 1 two sources pay for the Spear and nothing is left, so the equip onto Memnite is
+# one mana short and refused. Turn 3 a Plains pays {1}: Memnite is a 2/1 with trample.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Lightning Spear
+Memnite
+Plains
+Plains
+Ornithopter
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lightning Spear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Lightning Spear.Activate(Ability: Equip {1}; Memnite; Mana: short)
+? Bot1.Battlefield.Lightning Spear.AttachedTo = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Lightning Spear.Activate(Ability: Equip {1}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lightning Spear.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Trample
+
+[Expect]
+Bot1.Battlefield.Lightning Spear.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Keywords = Trample
