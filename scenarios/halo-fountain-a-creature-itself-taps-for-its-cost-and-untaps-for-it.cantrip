@@ -1,0 +1,42 @@
+# March of the Machines makes Halo Fountain a 3/3 creature, the only one Bot1 has. Its {T} paid first, it is a tapped creature Bot1
+# controls, so it untaps for the rest of the cost (CR 601.2h: the parts of a cost are paid in any order).
+
+[Bot1 Deck]
+Black Lotus
+Halo Fountain
+Plains
+Black Lotus
+March of the Machines
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Halo Fountain.Cast
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.March of the Machines.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Halo Fountain.Power = 3
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Halo Fountain.Activate(Ability: Citizen)
+Bot1.Pass
+? Bot1.Battlefield.Halo Fountain.Tapped = false
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Citizen Token; Halo Fountain; Island; March of the Machines; Plains
+Bot1.Battlefield.Halo Fountain.Tapped = false
