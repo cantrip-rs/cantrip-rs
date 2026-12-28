@@ -1,0 +1,6 @@
+{
+  "name": "Guardians' Pledge",
+  "manaCost": "{1}{W}{W}",
+  "type": "Instant",
+  "oracleText": "White creatures you control get +2/+2 until end of turn."
+}
