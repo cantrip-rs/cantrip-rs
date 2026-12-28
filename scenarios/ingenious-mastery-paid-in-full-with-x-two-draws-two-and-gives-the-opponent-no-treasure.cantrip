@@ -1,0 +1,50 @@
+# Ingenious Mastery cast for its mana cost {X}{2}{U} with X = 2 (five mana: {2}{2}{U}), so the alternative cost is not paid. "If that cost
+# wasn't paid, you draw X cards": Bot1 draws two (not three), and Bot2 gets no Treasure and does not scry. Five Moxen, one per mana, are
+# cast on turn 1 and activated on turn 3; the pool is empty after the cast. Hand: 7, five Moxen cast (2), turn-3 draw (3), Mastery cast
+# (2), two drawn from X (4). Library: 16 - 7 = 9, turn-3 draw 8, two drawn 6.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ingenious Mastery
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ingenious Mastery.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 6
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Count = 0
