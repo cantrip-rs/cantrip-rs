@@ -1,0 +1,41 @@
+# Mind Sludge counts the Swamps its controller controls as it resolves. On turn 3 Bot1 has a Swamp and an Underground Sea,
+# which is a Swamp too (CR 205.3i); Bot2's two Swamps and Bot1's Moxen do not count. Bot2 discards two cards.
+
+[Bot1 Deck]
+Mind Sludge
+Mox Jet
+Mox Pearl
+Mox Ruby
+Swamp
+Underground Sea
+Plains x20
+
+[Bot2 Deck]
+Swamp
+Forest
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Underground Sea.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Underground Sea.Activate(Ability: {B})
+Bot1.Hand.Mind Sludge.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest; Mountain)
+
+[Expect]
+Turn = 3
+Bot2.Hand = Island; Island; Island; Island; Island
+Bot2.Graveyard.Count = 2

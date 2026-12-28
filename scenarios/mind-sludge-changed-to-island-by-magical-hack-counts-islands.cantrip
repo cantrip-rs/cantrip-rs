@@ -1,0 +1,39 @@
+# "Swamp" is a land type word in Mind Sludge's text (CR 612.2): Magical Hack changes it to Island on the stack. Bot1
+# controls one Island and no Swamp, so Bot2 discards one card.
+
+[Bot1 Deck]
+Mind Sludge
+Black Lotus
+Mox Jet
+Mox Pearl
+Magical Hack
+Island
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mind Sludge.Cast(Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Magical Hack.Cast(Mind Sludge)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest)
+
+[Expect]
+Turn = 1
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Forest
