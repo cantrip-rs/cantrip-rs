@@ -1,0 +1,94 @@
+# Dread Tiller: its enters ability puts a -1/-1 counter on a Llanowar Elves, which dies; Bot1 puts the Strip Mine from its own
+# graveyard onto the battlefield tapped (the opponent's Island in theirs is not offered). A second death with a counter lets it
+# put a Forest from hand, tapped. A creature dying without a counter asks nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Strip Mine
+Forest
+Dread Tiller
+Contagion Clasp
+Mox Ruby
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island
+Llanowar Elves
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Strip Mine.Play
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dread Tiller.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Strip Mine)
+? Bot1.Battlefield.Strip Mine.Tapped = true
+? Bot1.Battlefield.Dread Tiller.Power = 2
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Contagion Clasp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Strip Mine.Tapped = false
+Bot1.Battlefield.Dread Tiller.Toughness = 4
+Bot1.Battlefield.Dread Tiller.Types = Artifact; Creature
+Bot1.Graveyard = Lightning Bolt; Black Lotus

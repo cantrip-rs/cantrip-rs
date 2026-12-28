@@ -1,0 +1,8 @@
+{
+  "name": "Dread Tiller",
+  "manaCost": "{1}{B}{G}",
+  "type": "Artifact Creature — Scarecrow",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When this creature enters, put a -1/-1 counter on target creature.\nWhenever a creature with a -1/-1 counter on it dies, you may put a land card from your hand or graveyard onto the battlefield tapped."
+}
