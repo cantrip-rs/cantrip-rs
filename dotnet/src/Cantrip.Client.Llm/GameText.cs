@@ -498,7 +498,8 @@ public static class GameText
         // by what that was: "1 green (as a source that was: creature)".
         // Mana only some costs take, said so: cumulative upkeep's, and that for costs that contain {X} (Rosheen Meanderer's).
         foreach (RestrictedManaView apart in player.RestrictedMana.Where(mana => !mana.Source.IsNone || mana.SourceWas.Length > 0 || mana.Snow || mana.Filter is ManaSpendFilterView.CumulativeUpkeep or ManaSpendFilterView.XCosts
-            or ManaSpendFilterView.SpellsWithXCosts or ManaSpendFilterView.Nothing))
+            or ManaSpendFilterView.SpellsWithXCosts or ManaSpendFilterView.Nothing or ManaSpendFilterView.NotGenericCosts
+            or ManaSpendFilterView.SpellsNotGenericCosts))
         {
             string only = apart.Filter switch
             {
@@ -506,6 +507,8 @@ public static class GameText
                 ManaSpendFilterView.XCosts => " (only for costs that contain {X})",
                 ManaSpendFilterView.SpellsWithXCosts => " (only for spells whose cost contains {X})",
                 ManaSpendFilterView.Nothing => " (can't be spent on anything)",
+                ManaSpendFilterView.NotGenericCosts => " (can't pay generic costs)",
+                ManaSpendFilterView.SpellsNotGenericCosts => " (only for spells, and can't pay generic costs)",
                 _ => "",
             };
             text.Append(CultureInfo.InvariantCulture,

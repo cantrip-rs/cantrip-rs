@@ -453,6 +453,12 @@ by whatever lets them be cast from there (CR 106.6, 109.5: Rootcoil Creeper), an
 casting from a graveyard, any player's, a card that has flashback there, whichever cost it is cast for (CR 702.34a: Altar of the
 Lost). The pool chips read "your graveyard" and "flashback spells". Version 273.
 
+**Mana that can't pay generic costs.** `NotGenericCosts` (54) is mana that "can't be spent to pay generic mana costs" (CR 106.6, 107.4b:
+Jegantha, the Wellspring): it limits which symbols of a cost it pays, not what it is spent on - colored symbols, {C} and hybrid
+symbols, never a number, {X} or {S}. `SpellsNotGenericCosts` (55) is the same mana when it may be spent only to cast spells too (Piracy). A
+mana ability that would add it while nothing but generic mana is owed is marked `PaysNothing`. The pool chips read "not generic costs"
+and "spells, not generic costs". Version 275.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -754,6 +760,9 @@ Rootcoil Creeper and Altar of the Lost. Prior filter values are unchanged.
 
 Protocol 274 adds `LoyaltyAdded` (key 38) to a decision: what static abilities add to the loyalty cost whose X is chosen (CR 606.5, 601.2f),
 for Carth the Lion.
+
+Protocol 275 adds the mana spend filters `NotGenericCosts` (54) and `SpellsNotGenericCosts` (55; CR 106.6, 107.4b), for Jegantha, the
+Wellspring. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

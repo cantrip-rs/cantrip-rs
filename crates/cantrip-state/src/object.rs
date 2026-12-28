@@ -4222,6 +4222,14 @@ pub enum ManaRestriction {
     /// as a spell or ability resolves (Condescend's), a cost to attack - on any part of it, not only its {X}, and with X 0
     /// as well (the rulings of Rosheen Meanderer, Nexos and Elementalist's Palette). Rosheen Meanderer.
     XCosts,
+    /// "This mana can't be spent to pay generic mana costs" (CR 106.6, 107.4b): on any payment, but there only a symbol that asks
+    /// for a type of mana - a colored one, {C}, a hybrid one, a {2/W} announced as its colored half (CR 107.4e, 601.2b), a
+    /// Phyrexian one: never a number, an {X}, a cost increase or {S} ("a generic mana symbol", its ruling of 2021-02-05), whatever the mana may be spent as though it were (CR 609.4b).
+    /// It limits which symbol a unit pays, not what is paid for, so `may_pay` allows it every payment and the relation of mana to
+    /// symbols asks `pays_generic` (`mana::spending::takes`). Jegantha, the Wellspring.
+    NotGeneric,
+    /// `NotGeneric`'s mana that may be spent only to cast spells as well (`only_to_cast_spells`).
+    OnlySpellsNotGeneric,
     /// `GainsHaste`'s mana that may be spent only to cast spells as well (CR 106.6; `only_to_cast_spells`): any spell, and a creature
     /// spell gains haste. Piracy's Arena of Glory.
     OnlySpellsGainsHaste,
@@ -4572,7 +4580,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 42] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 44] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
@@ -4614,6 +4622,8 @@ impl ManaRestriction {
         (ManaRestriction::OnlySpellsGainsRiot, "Spells, GainsRiot"),
         (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, "Spells, InstantOrSorcerySpellsCantBeCountered"),
         (ManaRestriction::OnlySpellsXCosts, "SpellsWithXCosts"),
+        (ManaRestriction::NotGeneric, "NotGenericCosts"),
+        (ManaRestriction::OnlySpellsNotGeneric, "Spells, NotGenericCosts"),
         (ManaRestriction::Nothing, "Nothing"),
     ];
 
@@ -4628,6 +4638,7 @@ impl ManaRestriction {
             ManaRestriction::SubtypeGainsHaste(subtypes) => ManaRestriction::OnlySpellsSubtypeGainsHaste(subtypes),
             ManaRestriction::InstantOrSorceryUncounterable => ManaRestriction::OnlySpellsInstantOrSorceryUncounterable,
             ManaRestriction::XCosts => ManaRestriction::OnlySpellsXCosts,
+            ManaRestriction::NotGeneric => ManaRestriction::OnlySpellsNotGeneric,
             ManaRestriction::NotNonartifactSpells => ManaRestriction::ARTIFACT_SPELLS,
             ManaRestriction::NotSpellsFrom(zone) => ManaRestriction::SpellsNotFrom(zone),
             ManaRestriction::SpellsOrAbilities(types, _) => ManaRestriction::Spells(types),
@@ -4670,7 +4681,8 @@ impl ManaRestriction {
             | ManaRestriction::OnlySpellsGainsRiot
             | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
             | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable
-            | ManaRestriction::OnlySpellsXCosts => self,
+            | ManaRestriction::OnlySpellsXCosts
+            | ManaRestriction::OnlySpellsNotGeneric => self,
         }
     }
 
@@ -4694,6 +4706,8 @@ impl ManaRestriction {
             | (ManaRestriction::OnlySpellsGainsRiot, ManaRestriction::OnlySpellsGainsRiot)
             | (ManaRestriction::OnlySpellsInstantOrSorceryUncounterable, ManaRestriction::OnlySpellsInstantOrSorceryUncounterable)
             | (ManaRestriction::OnlySpellsXCosts, ManaRestriction::OnlySpellsXCosts)
+            | (ManaRestriction::NotGeneric, ManaRestriction::NotGeneric)
+            | (ManaRestriction::OnlySpellsNotGeneric, ManaRestriction::OnlySpellsNotGeneric)
             | (ManaRestriction::Nothing, ManaRestriction::Nothing)
             | (ManaRestriction::UnlockDoors, ManaRestriction::UnlockDoors) => true,
             (ManaRestriction::TurnFaceUp { creature: a }, ManaRestriction::TurnFaceUp { creature: b }) => a == b,
@@ -4797,6 +4811,12 @@ impl ManaRestriction {
         !matches!(self, ManaRestriction::GainsHaste | ManaRestriction::GainsRiot | ManaRestriction::SubtypeGainsHaste(_) | ManaRestriction::InstantOrSorceryUncounterable)
     }
 
+    /// Whether it lets the mana pay generic mana (CR 107.4b), X's included, of what it may be spent on: all but `NotGeneric`'s.
+    #[inline]
+    pub const fn pays_generic(self) -> bool {
+        !matches!(self, ManaRestriction::NotGeneric | ManaRestriction::OnlySpellsNotGeneric)
+    }
+
     /// The card it limits mana to (`Card`), whose spell is the only one it pays for.
     pub fn names_card(self) -> Option<ObjectId> {
         match self {
@@ -4831,9 +4851,12 @@ impl ManaRestriction {
                 ManaRestriction::OnlySpellsGainsHaste
                 | ManaRestriction::OnlySpellsGainsRiot
                 | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
-                | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable,
+                | ManaRestriction::OnlySpellsInstantOrSorceryUncounterable
+                | ManaRestriction::OnlySpellsNotGeneric,
                 ManaPayment::Spell { .. },
             ) => true,
+            // Any payment: which of its symbols it pays is `pays_generic`'s.
+            (ManaRestriction::NotGeneric, _) => true,
             (ManaRestriction::OnlySpellsXCosts, ManaPayment::Spell { x_cost, .. }) => x_cost,
             // Any part of a cost that contains {X}, whatever it is spent for (Rosheen Meanderer's rulings).
             (ManaRestriction::XCosts, payment) => payment.contains_x(),

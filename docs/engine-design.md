@@ -2978,7 +2978,7 @@ or convoke where it may be, which pays at least what the waterbend would, and ot
 `available_as` makes being tapped for it one more alternative of each such permanent's mana sources - its own abilities, an
 altar that would sacrifice it, Urza that would tap it - so the existing search over alternatives decides, alike
 permanents counted together; one nothing else would spend is sure to be tapped (`Available::tapped`, taken off the cost
-by `less_taps`). Several instances are redundant (CR 702.51d, 702.66c, 702.126c). "The next spell you cast this turn
+by `taps_left`). Several instances are redundant (CR 702.51d, 702.66c, 702.126c). "The next spell you cast this turn
 has improvise" (Archway of Innovation) is what a resolved ability gives a spell as it is put on the stack, the `LastingSpellGain`
 that gives one cascade: its ability is an `AbilityDef::PayWith` of the card's `delayed` list (`given_pay_with`: convoke, delve,
 improvise or assist), so the spell has it among its abilities on the stack, "loses all abilities" takes it and a copy of the
@@ -4018,7 +4018,9 @@ special action for its cost or the mana cost it pays (X 0 there and still an {X}
 given (`PayX`, `ManaCost::defined_x`), a cost to attack or block for its total (`ManaCost::defined_x`) - at any X, 0 included, a reduction taking
 no symbol off. `ManaRestriction::may_pay` is the one rule, read by the payment (`restricted_for`), by the advice whether a
 cost can be paid (`Available::covers_for`), and by the options offered while paying: a mana ability whose mana could pay
-nothing of this cost is still offered (CR 601.2g) and is marked `pays_nothing`, which the bots read. The restriction's
+nothing of this cost is still offered (CR 601.2g) and is marked `pays_nothing`, which the bots read. "This mana can't be spent to pay generic mana costs" (`NotGeneric`: Jegantha, the
+Wellspring) limits which symbol a unit pays instead: `may_pay` allows it every payment, and the relation of mana to symbols
+asks `pays_generic` (below). The restriction's
 mana goes where the player sends it: two mana of one restriction may pay one ability or two. The pool empties at the end
 of each step and phase as any mana does (CR 106.4).
 
@@ -4172,7 +4174,8 @@ Every judgment of a cost with an X part splits the mana between X and the rest b
 in (`ManaCost::x_shapes`): that many symbols of its one type, each split of it among two types, or each set of as many
 colors as it is for one of each (at most ten). The pool's way of paying (`ways`), the advice (`Available::covers_left`, and
 `Search::staged`'s flow, after what is tapped for the cost has paid its share), and the AI's payment (`owed_shapes`) each
-take a cost as paid if one shape is. Costs with no X part never make one, so nothing else pays for it. The most X an
+take a cost as paid if one shape is. A flow of X's part with no limit of one each needs no shapes: it is one demand, of the types
+that may pay it (`Demand::shapes`). Costs with no X part never make one, so nothing else pays for it. The most X an
 announcement could be paid for (`most_affordable_x`, the host's `MostAffordable`) is found by doubling and halving X over
 that advice, so it is the split's too. Each X is judged by the total the cast or activation would lock in: the announcement
 carries what the total is made of (`RequestKind::PayCosts::x_cost`, an `XCost`: the cost before X, what each X adds, a
@@ -4251,7 +4254,14 @@ player has restricted mana, `payment_now`), its `AnyMana` and the "as though" ty
 it reads may change between units. The search's flows (each `Demand` carries it), the pool's options
 (`quality_assign_options`, `assign_options`), the check of an answer (`viable_pool_assignments`), what is left uncovered
 (`uncovered_as`) and the payment ask it; a cost viewed for `AnyMana` (`Spending::view`) is matched with `Spending::viewed`,
-every symbol any unit pays being generic there. Plain mana keeps the search's count by color (`Available::fixed`, `flex`),
+every symbol any unit pays being generic there. Generic mana, X's part and {S} (a generic symbol too, by its ruling) are marked so
+(`spending::GENERIC`), and a unit that can't pay generic costs (`ManaRestriction::pays_generic`, CR 106.6) doesn't pay what is
+marked: a view keeps count of the symbols it made generic (`ManaCost::as_generic`, `Symbol::Any`), which it does pay (CR 609.4b), and a
+{2/W} is announced before mana pays it, so that only its colored half is (CR 107.4e). Only a player who has such mana has their
+pool and what they could make matched as a flow for it (`Spending::telling_apart`, `Available::tells_apart`); a unit
+that could pay a symbol or generic mana then pays whichever leaves less of the rest unpaid, and a creature tapped for convoke {1} rather
+than its color where that does. Whichever symbols the creatures tapped for convoke pay is the payer's choice (CR 702.51a): the payment
+offers the mana each way leaves asked for (`convoked_ways`) and pays by itself only where every way the pool can pay spends the same. Plain mana keeps the search's count by color (`Available::fixed`, `flex`),
 built once a board; restricted mana joins it where `Spending::admits` lets it.
 
 A rule may reach only a spell's mana cost, its additional costs and cost increases still paid normally (CR 601.2f keeps

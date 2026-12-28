@@ -839,6 +839,8 @@ public sealed partial class MainPage
             ManaSpendFilterView.Spells => "Spend this mana only to cast spells.",
             ManaSpendFilterView.SpellsWithXCosts => "Spend this mana only to cast spells whose total cost contains {X}.",
             ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
+            ManaSpendFilterView.NotGenericCosts => "This mana can't be spent to pay generic mana costs.",
+            ManaSpendFilterView.SpellsNotGenericCosts => "Spend this mana only to cast spells, and never to pay generic mana costs.",
             ManaSpendFilterView.ColorlessSubtypeSpells => $"Spend this mana only to cast colorless {CardActions.Subtypes(subtypes)} spells.",
             ManaSpendFilterView.GainingClassLevels => "Spend this mana only to gain a Class level.",
             ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels =>

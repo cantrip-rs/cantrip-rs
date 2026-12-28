@@ -196,6 +196,8 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             ManaSpendFilterView::Spells
         }
         ManaRestriction::OnlySpellsXCosts => ManaSpendFilterView::SpellsWithXCosts,
+        ManaRestriction::NotGeneric => ManaSpendFilterView::NotGenericCosts,
+        ManaRestriction::OnlySpellsNotGeneric => ManaSpendFilterView::SpellsNotGenericCosts,
         ManaRestriction::Nothing => ManaSpendFilterView::Nothing,
         // Told apart on the wire by their effects.
         ManaRestriction::LegendaryUncounterable | ManaRestriction::LegendarySpells => ManaSpendFilterView::LegendarySpells,
@@ -3228,6 +3230,7 @@ mod tests {
             (ManaRestriction::GainsRiot, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsRiot),
             (carnelian, ManaSpendFilterView::Spells, ManaSpendEffectView::GainsHaste),
             (ManaRestriction::XCosts, ManaSpendFilterView::SpellsWithXCosts, ManaSpendEffectView::None),
+            (ManaRestriction::NotGeneric, ManaSpendFilterView::SpellsNotGenericCosts, ManaSpendEffectView::None),
             (ManaRestriction::ABILITIES, ManaSpendFilterView::Nothing, ManaSpendEffectView::None),
             (ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities_of_permanents()), ManaSpendFilterView::ColorlessSubtypeSpells, ManaSpendEffectView::None),
         ] {

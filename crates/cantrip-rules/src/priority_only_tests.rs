@@ -205,7 +205,7 @@ fn a_copy_keeps_priority_only_mana_but_produces_nothing_during_payment() {
     game.state.update_obj(ordinary, |o| o.copy = Some(Copiable::of(card)));
     let mut cx = cx(&mut game);
     assert_eq!(priority_options(&mut cx, YOU).iter().filter(|o| o.source == Some(ordinary)).count(), 1);
-    assert!(mana_options_while_paying(&cx, YOU, restricted, Paying::OTHER).is_empty());
+    assert!(mana_options_while_paying(&cx, YOU, restricted, Paying::OTHER, &mana("{1}")).is_empty());
     assert_eq!(available(&cx, YOU).most_unrestricted(), 0);
 }
 

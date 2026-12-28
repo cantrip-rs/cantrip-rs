@@ -854,6 +854,11 @@ pub struct ManaCost {
     /// instead of mana (convoke, delve, improvise): each could pay either, and X's is the part fewer kinds of mana may pay,
     /// so that is never worse for the payer (Drain Life's ruling: "Cost reducers can be used to reduce the X part").
     pub not_x: u32,
+    /// How much of `generic` is no generic mana but symbols any mana pays, as a payment views a cost whose mana may be spent as
+    /// though it were of any color or type (CR 609.4b, `AnyMana::view`): 0 in every cost but such a view. Only mana that can't pay
+    /// generic costs (`ManaRestriction::NotGeneric`) tells the two apart, so what pays some of `generic` leaves this as it is and it
+    /// is read through `any_symbols`, no more than what is left of `generic`.
+    pub as_generic: AsGeneric,
     /// Hybrid Phyrexian symbols (CR 107.4f) of each pair of colors, by their place in `HYBRID_PHYREXIAN`: each paid with
     /// one mana of either color or 2 life, which is announced as the cost is (CR 601.2b, `announce_life`); one announced
     /// as mana becomes that two-color hybrid symbol (`hybrid`). Each counts 1 toward the mana value (CR 202.3g) and is
@@ -866,8 +871,40 @@ pub struct ManaCost {
     pub x_defined: bool,
 }
 
-/// As the derived form would write it, with `hybrid_phyrexian` only where the cost has such a symbol and `x_defined` only
-/// where its X is defined: a cost without them reads as it always has, wherever its words are kept (a label's name, a log).
+/// A count of symbols viewed as generic mana (`ManaCost::as_generic`) in three bytes, which fit where a fourth would not: a cost is copied
+/// with every judgement of a payment, and only a view has any. Up to 16,777,215, far past the symbols of any cost; those past it count as
+/// the generic mana they are viewed as (KI-196).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub struct AsGeneric([u8; 3]);
+
+impl AsGeneric {
+    pub const ZERO: AsGeneric = AsGeneric([0; 3]);
+
+    pub const fn of(n: u32) -> AsGeneric {
+        let [a, b, c, _] = (if n < 1 << 24 { n } else { (1 << 24) - 1 }).to_le_bytes();
+        AsGeneric([a, b, c])
+    }
+
+    pub const fn get(self) -> u32 {
+        let [a, b, c] = self.0;
+        u32::from_le_bytes([a, b, c, 0])
+    }
+
+    /// `n` more of them.
+    const fn plus(self, n: u32) -> AsGeneric {
+        AsGeneric::of(self.get() + n)
+    }
+}
+
+impl fmt::Debug for AsGeneric {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.get().fmt(f)
+    }
+}
+
+/// As the derived form would write it, with `hybrid_phyrexian` only where the cost has such a symbol, `as_generic` only in a payment's
+/// view, and `x_defined` only where its X is defined: a cost without them reads as it always has, wherever its words are kept (a label's
+/// name, a log).
 impl fmt::Debug for ManaCost {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mut s = f.debug_struct("ManaCost");
@@ -883,6 +920,9 @@ impl fmt::Debug for ManaCost {
         if self.hybrid_phyrexian != [0; 10] {
             s.field("hybrid_phyrexian", &self.hybrid_phyrexian);
         }
+        if self.as_generic != AsGeneric::ZERO {
+            s.field("as_generic", &self.as_generic);
+        }
         if self.x_defined {
             s.field("x_defined", &self.x_defined);
         }
@@ -897,7 +937,7 @@ impl fmt::Debug for ManaCost {
 /// always has, and so does one with no `less`.
 impl std::hash::Hash for ManaCost {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined } = self;
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x, as_generic, hybrid_phyrexian, x_defined } = self;
         generic.hash(state);
         snow.hash(state);
         symbols.hash(state);
@@ -911,6 +951,9 @@ impl std::hash::Hash for ManaCost {
         if *x_defined {
             x_defined.hash(state);
         }
+        if *as_generic != AsGeneric::ZERO {
+            as_generic.hash(state);
+        }
         if *less > 0 {
             (less, less_on).hash(state);
         }
@@ -919,7 +962,7 @@ impl std::hash::Hash for ManaCost {
 
 impl ManaCost {
     pub const ZERO: ManaCost =
-        ManaCost { generic: 0, snow: 0, symbols: [0; 6], hybrid: Hybrids::NONE, twobrid: [0; 5], less: 0, less_on: [0; 5], phyrexian: [0; 5], x: 0, x_mana: XMana::ANY, not_x: 0, hybrid_phyrexian: [0; 10], x_defined: false };
+        ManaCost { generic: 0, snow: 0, symbols: [0; 6], hybrid: Hybrids::NONE, twobrid: [0; 5], less: 0, less_on: [0; 5], phyrexian: [0; 5], x: 0, x_mana: XMana::ANY, not_x: 0, as_generic: AsGeneric::ZERO, hybrid_phyrexian: [0; 10], x_defined: false };
 
     /// How many Phyrexian symbols it has (CR 107.4f, 107.4g: any of the fifteen), each paid with mana or 2 life: of one
     /// color and hybrid ones alike.
@@ -967,6 +1010,17 @@ impl ManaCost {
     /// The generic mana only `x_mana` may pay: X's (CR 107.3).
     pub fn x_part(&self) -> u32 {
         if self.x_mana.is_any() { 0 } else { self.generic - self.not_x.min(self.generic) }
+    }
+
+    /// The cost without X's part (`x_part`), its other generic mana any mana's.
+    pub fn without_x_part(&self) -> ManaCost {
+        ManaCost { generic: self.plain_generic(), x_mana: XMana::ANY, not_x: 0, ..*self }
+    }
+
+    /// How much of its `generic` is symbols any mana pays (`as_generic`), which mana that can't pay generic costs pays too.
+    #[inline]
+    pub fn any_symbols(&self) -> u32 {
+        self.as_generic.get().min(self.generic)
     }
 
     /// `amount` generic mana of X added (CR 107.3a: each {X} announced is that much generic mana), restricted to what
@@ -1054,10 +1108,7 @@ impl ManaCost {
         if part == 0 {
             return vec![*self];
         }
-        let mut base = *self;
-        base.generic -= part;
-        base.x_mana = XMana::ANY;
-        base.not_x = 0;
+        let base = self.without_x_part();
         let types: Vec<usize> = (0..6).filter(|&m| self.x_mana.types & (1 << m) != 0).collect();
         let mut out = Vec::new();
         if self.x_mana.one_each {
@@ -1215,6 +1266,7 @@ impl ManaCost {
         paid.twobrid = [0; 5];
         (paid.less, paid.less_on) = (0, [0; 5]);
         paid.generic = generic;
+        paid.as_generic = paid.as_generic.plus(generic - self.generic);
         // Mana spent on X as though it were black is black mana spent on X (Celestial Dawn's ruling: white mana spent as
         // though it were another color pays what only that color may).
         if self.x_mana.types & 0b1_1111 != 0 {
@@ -1252,6 +1304,7 @@ impl ManaCost {
         paid.twobrid = [0; 5];
         (paid.less, paid.less_on) = (0, [0; 5]);
         paid.generic = self.generic + symbols + hybrid;
+        paid.as_generic = paid.as_generic.plus(symbols + hybrid);
         paid.lift_x(self);
         paid
     }
@@ -1285,6 +1338,7 @@ impl ManaCost {
             paid.less = 0;
         }
         paid.generic = self.generic + moved;
+        paid.as_generic = paid.as_generic.plus(moved);
         if part.x > 0 && (any_type || self.x_mana.types & 0b1_1111 != 0) {
             paid.lift_x(self);
         } else if !self.x_mana.is_any() {
@@ -1305,13 +1359,14 @@ impl ManaCost {
     /// count a game reaches: 32-bit counts, plain arithmetic; the bytes (X symbols, hybrid Phyrexian ones) only printed mana
     /// costs and the {X} of a cost add to (KI-181).
     pub const fn plus(&self, other: &ManaCost) -> ManaCost {
-        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x: _, hybrid_phyrexian, x_defined } = *other;
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x: _, as_generic, hybrid_phyrexian, x_defined } = *other;
         // An {X} the text defines is added only to others it defines (costs to attack, each with its own X): one beside an X
         // still to be announced would leave the sum's X neither.
         debug_assert!(self.x == 0 || x == 0 || self.x_defined == x_defined, "a defined X added to one announced");
         let mut sum = *self;
         sum.x_defined = self.x_defined || x_defined;
         sum.generic += generic;
+        sum.as_generic = sum.as_generic.plus(as_generic.get());
         // X's part stays X's, whichever side has it; the rest of the generic mana is not X's.
         if !x_mana.is_any() && self.x_mana.is_any() {
             sum.x_mana = x_mana;
@@ -1348,7 +1403,7 @@ impl ManaCost {
     /// field named as in `plus`. `None` where a count kept in a byte would pass it - {X} symbols, or hybrid Phyrexian ones
     /// of one pair - which no printed cost paid over comes to (KI-181): never a smaller cost than `n` payments.
     pub fn times(&self, n: u32) -> Option<ManaCost> {
-        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined } = *self;
+        let ManaCost { generic, snow, symbols, hybrid, twobrid, less, less_on, phyrexian, x, x_mana, not_x, as_generic, hybrid_phyrexian, x_defined } = *self;
         let mut out = ManaCost {
             generic: generic * n,
             snow: snow * n,
@@ -1361,6 +1416,7 @@ impl ManaCost {
             x: u8::try_from(u32::from(x) * n).ok()?,
             x_mana,
             not_x: not_x * n,
+            as_generic: AsGeneric::of(as_generic.get() * n),
             hybrid_phyrexian: [0; 10],
             x_defined,
         };
@@ -3657,7 +3713,7 @@ mod tests {
         };
         let derived = {
             use std::hash::{Hash, Hasher};
-            let ManaCost { generic, snow, symbols, hybrid, twobrid, less: _, less_on: _, phyrexian, x, x_mana, not_x, hybrid_phyrexian, x_defined: _ } = undefined;
+            let ManaCost { generic, snow, symbols, hybrid, twobrid, less: _, less_on: _, phyrexian, x, x_mana, not_x, as_generic: _, hybrid_phyrexian, x_defined: _ } = undefined;
             let mut h = std::collections::hash_map::DefaultHasher::new();
             (generic, snow, symbols, hybrid, twobrid, phyrexian, x, x_mana, not_x, hybrid_phyrexian).hash(&mut h);
             h.finish()
@@ -3961,7 +4017,10 @@ mod tests {
         cost.symbols[Mana::C as usize] = 1;
         cost.hybrid = Hybrids::of(&[(Mana::R, Mana::G)]);
         let paid = cost.paid_with_any_color();
-        assert_eq!(paid.generic, 3);
+        assert_eq!((paid.generic, paid.any_symbols()), (3, 2));
+        // Added to and paid twice, the symbols are counted with it, never past the count's own limit (KI-196).
+        assert_eq!((paid.plus(&paid).any_symbols(), paid.times(2).unwrap().any_symbols()), (4, 4));
+        assert_eq!((AsGeneric::of(1 << 20).get(), AsGeneric::of(u32::MAX).get()), (1 << 20, 0xFF_FFFF));
         assert_eq!(paid.symbols, [0, 0, 0, 0, 0, 1]);
         assert!(paid.hybrid.is_empty());
         assert_eq!(paid.x, 1);
@@ -3978,7 +4037,7 @@ mod tests {
         cost.hybrid = Hybrids::of(&[(Mana::R, Mana::G)]);
         cost.phyrexian[Color::Black as usize] = 1;
         let paid = cost.paid_with_any_type();
-        assert_eq!(paid.generic, 4);
+        assert_eq!((paid.generic, paid.any_symbols()), (4, 3));
         assert_eq!(paid.symbols, [0; 6]);
         assert!(paid.hybrid.is_empty());
         assert_eq!((paid.x, paid.phyrexian), (1, cost.phyrexian));
@@ -4001,8 +4060,8 @@ mod tests {
         paid.symbols[Mana::W as usize] = 1;
         paid.symbols[Mana::G as usize] = 1;
         assert_eq!(cost.with_twobrids_paid(&[false, true, false]), paid);
-        assert_eq!(cost.paid_with_any_type(), ManaCost { generic: 3, ..ManaCost::ZERO });
-        assert_eq!(cost.paid_with_any_color(), ManaCost { generic: 3, ..ManaCost::ZERO });
+        let any = ManaCost { generic: 3, as_generic: AsGeneric::of(3), ..ManaCost::ZERO };
+        assert_eq!((cost.paid_with_any_type(), cost.paid_with_any_color()), (any, any));
         let colorless_white = ManaCost { hybrid: Hybrids::of(&[(Mana::C, Mana::W)]), ..ManaCost::ZERO };
         assert_eq!((colorless_white.mana_value(), colorless_white.colors()), (1, ColorSet::NONE.with(Color::White)));
         assert_eq!(colorless_white.to_string(), "{C/W}");
@@ -4037,7 +4096,8 @@ mod tests {
                         assert_eq!(total.with_twobrids_paid(&ways), expected, "{total:?} {ways:?}");
                         cheapest = cheapest.min(expected.mana_value());
                     }
-                    let cheapest = ManaCost { generic: cheapest, ..ManaCost::ZERO };
+                    // All but its own generic mana is symbols any mana pays (`any_symbols`).
+                    let cheapest = ManaCost { generic: cheapest, as_generic: AsGeneric::of(cheapest - own), ..ManaCost::ZERO };
                     assert_eq!(total.paid_with_any_color(), cheapest, "{total:?}");
                     assert_eq!(total.paid_with_any_type(), cheapest);
                     assert_eq!(total.paid_with_any_on(&total, true), cheapest);

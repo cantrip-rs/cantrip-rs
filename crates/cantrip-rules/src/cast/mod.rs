@@ -31,7 +31,7 @@ use crate::cast::ways::{
 use crate::pay::executor::{Bill, commit, Deferred, Paid, pay_scheduled_costs, PaymentScope};
 use crate::mana::spending::Spending;
 use crate::pay::mana::{
-    any_type_part, has_mana_cost_spend_rules, Helpers, mana_cost_spending, pay_mana_used, Paying, payment_now, spendable,
+    any_type_part, has_mana_cost_spend_rules, Helpers, mana_cost_spending, pay_mana_used, Paying, payment_now, generic_payable,
 };
 use crate::pay::offer::{
     can_pay_other, can_pay_other_known, Judged, life_payable_fed, mana_feed, takes_a_permanent,
@@ -1174,7 +1174,7 @@ fn assist(cx: &mut Cx, caster: PlayerId, spell: ObjectId, total: ManaCost, payin
     assist_window(cx, caster, spell, total, AssistStep::CasterActivates, paying)?;
     // Any amount of the generic mana, as much as their pool could pay of it (any mana, restricted mana that may pay for this
     // spell, CR 106.6): announced, then paid from the pool.
-    let most = total.generic.min(spendable(cx, helper, &Spending::of(payment_now(cx, helper, spell, paying))).total());
+    let most = total.generic.min(generic_payable(cx, helper, &Spending::of(payment_now(cx, helper, spell, paying))));
     let mut n: u32 = 0;
     if most > 0 {
         loop {
@@ -1234,7 +1234,7 @@ fn assist(cx: &mut Cx, caster: PlayerId, spell: ObjectId, total: ManaCost, payin
 /// help, the whole total for the caster.
 fn assist_window(cx: &mut Cx, player: PlayerId, spell: ObjectId, owed: ManaCost, step: AssistStep, paying: Paying) -> R<()> {
     loop {
-        let mut options = mana_options_while_paying(cx, player, spell, paying);
+        let mut options = mana_options_while_paying(cx, player, spell, paying, &owed);
         if options.is_empty() {
             return Ok(());
         }

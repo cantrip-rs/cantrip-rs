@@ -291,6 +291,7 @@ public sealed class CardActions
                         ManaSpendFilterView.NotNonartifactSpells => "can't be spent on nonartifact spells",
                         ManaSpendFilterView.NotSpellsFromHand => "can't be spent on spells cast from your hand",
                         ManaSpendFilterView.Nothing => "can't be spent on anything",
+                        ManaSpendFilterView.NotGenericCosts => "can't pay generic costs",
                         _ => $"only for {Restricted(option.Filter, option.SpendSubtypes, option.SpendManaValue)}",
                     });
                 }
@@ -769,6 +770,8 @@ public sealed class CardActions
         ManaSpendFilterView.Card => "casting one card",
         ManaSpendFilterView.SpellsWithXCosts => "spells whose cost contains {X}",
         ManaSpendFilterView.Nothing => "nothing",
+        ManaSpendFilterView.NotGenericCosts => "anything but generic costs",
+        ManaSpendFilterView.SpellsNotGenericCosts => "the symbols of spells' costs, never generic costs",
         ManaSpendFilterView.ColorlessSubtypeSpells => $"colorless {Subtypes(subtypes)} spells",
         _ => "anything",
     };
@@ -845,6 +848,8 @@ public sealed class CardActions
             (ManaSpendFilterView.Spells, _) => "spells",
             (ManaSpendFilterView.SpellsWithXCosts, _) => "spells with {X}",
             (ManaSpendFilterView.Nothing, _) => "nothing",
+            (ManaSpendFilterView.NotGenericCosts, _) => "not generic costs",
+            (ManaSpendFilterView.SpellsNotGenericCosts, _) => "spells, not generic costs",
             (ManaSpendFilterView.ColorlessSubtypeSpells, _) => $"colorless {named} spells",
             (ManaSpendFilterView.GainingClassLevels, _) => "Class levels",
             (ManaSpendFilterView.InstantOrSorcerySpellsOrGainingClassLevels, _) => "instants, sorceries & Class levels",

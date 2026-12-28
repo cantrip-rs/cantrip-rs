@@ -453,6 +453,11 @@ pub enum ManaSpendFilterView {
     /// Only to cast a spell from a graveyard, any player's, whose card had flashback there: "spend this mana only to cast spells with
     /// flashback from a graveyard" (Altar of the Lost).
     FlashbackSpellsFromGraveyards,
+    /// Anything but generic costs: "this mana can't be spent to pay generic mana costs" (CR 106.6, 107.4b) - only the symbols of a cost
+    /// that ask for a type of mana, never a number, {X} or {S} (`ManaRestriction::NotGeneric`; Jegantha, the Wellspring).
+    NotGenericCosts,
+    /// The same, only to cast spells: `NotGenericCosts` mana that may be spent only to cast spells too (Piracy).
+    SpellsNotGenericCosts,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

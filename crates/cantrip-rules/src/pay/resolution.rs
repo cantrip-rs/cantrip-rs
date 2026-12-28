@@ -245,7 +245,7 @@ fn pay_during_resolution_inner(
         let bent = bendable(cx, payer, bend.generic);
         let judged = ManaCost { generic: total.generic - bent.min(total.generic), ..total };
         let life_room = payable_life(cx, payer) - life_paid(life);
-        let flow = judged.snow > 0 || how.spends_as_though();
+        let flow = judged.snow > 0 || how.by_flow();
         let covers = |judged: &ManaCost, life_room: i32| if flow {
             let groups = quality_groups(cx, payer, &how, &[]);
             pool_announcements_pay(judged, life_room, any, &|cost| quality_plan(&groups, cost, &viewed).is_some())
@@ -284,7 +284,7 @@ fn pay_during_resolution_inner(
         }
         first = false;
         if may_become && mana_asked {
-            options = mana_options_while_paying(cx, payer, source, purpose);
+            options = mana_options_while_paying(cx, payer, source, purpose, &how.view(&total));
         }
         if payable && !refused && (judged == ManaCost::ZERO || pool_covers) {
             options.push(ActionOption::simple(ActionKind::PayCost));

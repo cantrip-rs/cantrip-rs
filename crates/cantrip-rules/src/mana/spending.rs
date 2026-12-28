@@ -7,7 +7,9 @@ use cantrip_state::ManaPart;
 
 /// A symbol of a cost as one unit of mana pays it (CR 107.4): a colored symbol or {C}, one mana of that type (CR 107.4b-c); a
 /// hybrid symbol, one of either type (CR 107.4e); X's part where only some mana may pay it ("Spend only black mana on X", CR
-/// 107.3, 601.2h); the rest of the generic mana, any mana (CR 107.4b); {S}, one mana from a snow source (CR 107.4h). A Phyrexian
+/// 107.3, 601.2h); the rest of the generic mana, any mana (CR 107.4b) but what can't pay generic costs (`GENERIC`); a symbol any mana
+/// pays as though it were of its color or type (CR 609.4b, `ManaCost::as_generic`); {S}, one mana from a snow source (CR 107.4h), a generic
+/// symbol too. A Phyrexian
 /// or monocolored hybrid symbol is announced before any mana pays it (CR 601.2b), and is then one of these.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Symbol {
@@ -15,17 +17,24 @@ pub(crate) enum Symbol {
     Hybrid(Mana, Mana),
     X(XMana),
     Generic,
+    Any,
     Snow,
 }
 
+/// The mark on what a symbol asks for (`Symbol::types`) that says it is generic mana, X's included (CR 107.4b), or {S} ("a generic
+/// mana symbol", its ruling of 2021-02-05, though no reduction of generic mana reaches it, CR 107.4h): mana that can't be spent to pay
+/// generic costs doesn't pay it (CR 106.6, `ManaRestriction::pays_generic`). No mana is of it.
+pub(crate) const GENERIC: u8 = 1 << 7;
+
 impl Symbol {
-    /// The types of mana that pay it, a bit for each `Mana` (W U B R G C).
+    /// The types of mana that pay it, a bit for each `Mana` (W U B R G C), with `GENERIC` where it is a generic symbol.
     pub(crate) const fn types(self) -> u8 {
         match self {
             Symbol::Type(m) => 1 << m as u8,
             Symbol::Hybrid(a, b) => 1 << a as u8 | 1 << b as u8,
-            Symbol::X(x) => x.types,
-            Symbol::Generic | Symbol::Snow => 0b11_1111,
+            Symbol::X(x) => x.types | GENERIC,
+            Symbol::Generic | Symbol::Snow => 0b11_1111 | GENERIC,
+            Symbol::Any => 0b11_1111,
         }
     }
 
@@ -36,13 +45,14 @@ impl Symbol {
 }
 
 /// The symbols mana pays of what is still owed, `owed`, each with how many: one for each type (W U B R G C), one for each kind
-/// of hybrid symbol (`Hybrids::kinds`), X's part where only some mana may pay it, the rest of the generic mana, and {S}.
+/// of hybrid symbol (`Hybrids::kinds`), X's part where only some mana may pay it, the rest of the generic mana, the symbols any mana
+/// pays, and {S}.
 pub(crate) fn owed_symbols(owed: &ManaCost) -> impl Iterator<Item = (Symbol, u32)> + '_ {
     Mana::ALL
         .into_iter()
         .map(|m| (Symbol::Type(m), owed.symbols[m as usize]))
         .chain(owed.hybrid.kinds().map(|((a, b), n)| (Symbol::Hybrid(a, b), n)))
-        .chain([(Symbol::X(owed.x_mana), owed.x_part()), (Symbol::Generic, owed.plain_generic()), (Symbol::Snow, owed.snow)])
+        .chain([(Symbol::X(owed.x_mana), owed.x_part()), (Symbol::Generic, owed.plain_generic() - owed.any_symbols().min(owed.plain_generic())), (Symbol::Any, owed.any_symbols()), (Symbol::Snow, owed.snow)])
         .filter(|&(_, n)| n > 0)
 }
 
@@ -55,6 +65,14 @@ pub(crate) struct ManaGroup {
     pub(crate) restriction: Option<ManaRestriction>,
     pub(crate) from: Option<ManaPart>,
     pub(crate) n: u32,
+}
+
+impl ManaGroup {
+    /// What is left of its restriction once that is judged (`Spending::admits`): only that it can't pay generic costs (CR 106.6),
+    /// which every symbol asks it.
+    pub(crate) fn judged(&self) -> Option<ManaRestriction> {
+        self.restriction.filter(|r| !r.pays_generic()).map(|_| ManaRestriction::NotGeneric)
+    }
 }
 
 /// How a payment may spend mana, built once for it (and again where what it reads may have changed, CR 611.3a): what it is for,
@@ -71,14 +89,33 @@ pub(crate) struct Spending {
     as_though: [u8; 6],
     /// Whether some unit pays a symbol of a type not its own (`any` or `as_though`): only then is a unit's type widened.
     wide: bool,
+    /// Whether some mana of the payer's can't pay generic costs (`ManaRestriction::pays_generic`), so that which unit pays which symbol
+    /// matters beyond its type.
+    apart: bool,
 }
 
 impl Spending {
     /// Unrestricted mana, each unit as its own type.
-    pub(crate) const PLAIN: Spending = Spending { payment: None, any: AnyMana::No, as_though: [0; 6], wide: false };
+    pub(crate) const PLAIN: Spending = Spending { payment: None, any: AnyMana::No, as_though: [0; 6], wide: false, apart: false };
 
     pub(crate) fn new(payment: Option<ManaPayment>, any: AnyMana, as_though: [u8; 6]) -> Spending {
-        Spending { payment, any, as_though, wide: any != AnyMana::No || as_though != [0; 6] }
+        Spending { payment, any, as_though, wide: any != AnyMana::No || as_though != [0; 6], apart: false }
+    }
+
+    /// The same, `apart` whether some of the payer's mana can't pay generic costs.
+    pub(crate) fn telling_apart(self, apart: bool) -> Spending {
+        Spending { apart, ..self }
+    }
+
+    /// Whether some mana of the payer's can't pay generic costs (CR 106.6, `ManaRestriction::pays_generic`).
+    pub(crate) fn tells_apart(&self) -> bool {
+        self.apart
+    }
+
+    /// Whether the pool is matched to a cost as a flow from its groups to the symbols, a count of each type not telling what may pay
+    /// what: some type may be spent as though it were another (`spends_as_though`), or some mana can't pay generic costs.
+    pub(crate) fn by_flow(&self) -> bool {
+        self.apart || self.spends_as_though()
     }
 
     /// For `payment`, each unit as its own type.
@@ -109,14 +146,14 @@ impl Spending {
     /// The same, a unit spent as itself: no type spent as though it were another, though mana of any color or type still is
     /// (that is how the whole cost is paid, never a choice for a unit).
     pub(crate) fn as_itself(&self) -> Spending {
-        Spending::new(self.payment, self.any, [0; 6])
+        Spending::new(self.payment, self.any, [0; 6]).telling_apart(self.apart)
     }
 
     /// What matches the mana to what is left of a cost once it is viewed as such a payment asks for it (`view`): every symbol
     /// mana of any color or type pays is generic there, so what is left is matched by each unit's own type and what it may be
     /// spent as though it were.
     pub(crate) fn viewed(&self) -> Spending {
-        Spending::new(self.payment, AnyMana::No, self.as_though)
+        Spending::new(self.payment, AnyMana::No, self.as_though).telling_apart(self.apart)
     }
 
     /// The same, its restriction judged for `payment`.
@@ -124,10 +161,11 @@ impl Spending {
         Spending { payment, ..*self }
     }
 
-    /// Whether mana under `restriction` may be spent on this payment (CR 106.6).
+    /// Whether mana under `restriction` may be spent on this payment (CR 106.6) - any, for mana limited only in the symbols it pays
+    /// (`ManaRestriction::NotGeneric`, `takes`).
     #[inline]
     pub(crate) fn admits(&self, restriction: Option<ManaRestriction>) -> bool {
-        restriction.is_none_or(|r| self.payment.as_ref().is_some_and(|p| r.may_pay(p)))
+        restriction.is_none_or(|r| matches!(r, ManaRestriction::NotGeneric) || self.payment.as_ref().is_some_and(|p| r.may_pay(p)))
     }
 
     /// The types of symbol a unit that may be one of `types` (a bit for each `Mana`) may pay: its own, those it may be spent as
@@ -160,7 +198,7 @@ pub(crate) const fn stands_for(any: AnyMana) -> u8 {
 }
 
 /// The relation: whether one unit of the mana of `unit` pays `symbol` of a cost paid as `how` spends mana - its restriction lets
-/// it be spent on what is paid for (CR 106.6), it comes from a snow source if the symbol is {S} (CR 107.4h), and its type, or a
+/// it be spent on what is paid for and on the symbol (CR 106.6), it comes from a snow source if the symbol is {S} (CR 107.4h), and its type, or a
 /// type it may be spent as though it were (CR 609.4b), is one the symbol asks for (CR 107.4).
 #[inline]
 pub(crate) fn pays(unit: &ManaGroup, symbol: Symbol, how: &Spending) -> bool {
@@ -168,11 +206,17 @@ pub(crate) fn pays(unit: &ManaGroup, symbol: Symbol, how: &Spending) -> bool {
 }
 
 /// `pays`, for mana that may be any one of `types` - a type yet to be chosen (`Supply`) - and a symbol that takes any one of
-/// `asks` (a bit for each `Mana`; a higher bit is what pays instead of mana, `pay::mana::paid_with`): whether some choice of it
-/// pays.
+/// `asks` (a bit for each `Mana`, with `GENERIC` for generic mana; another is what pays instead of mana, `pay::mana::paid_with`): whether
+/// some choice of it pays.
 #[inline]
 pub(crate) fn takes(how: &Spending, types: u8, snow: bool, restriction: Option<ManaRestriction>, asks: u8, asks_snow: bool) -> bool {
-    (!asks_snow || snow) && how.types(types) & asks != 0 && how.admits(restriction)
+    (!asks_snow || snow) && how.types(types) & asks != 0 && how.admits(restriction) && (asks & GENERIC == 0 || restriction.is_none_or(ManaRestriction::pays_generic))
+}
+
+/// Whether `cost` has a symbol mana that can't pay generic costs might pay (CR 106.6, `ManaRestriction::pays_generic`): any but generic
+/// mana, {X} and {S}.
+pub(crate) fn asks_symbols(cost: &ManaCost) -> bool {
+    cost.symbols != [0; 6] || !cost.hybrid.is_empty() || cost.twobrid != [0; 5] || cost.has_phyrexian() || cost.any_symbols() > 0
 }
 
 /// Whether a unit of `unit`, spent as itself, pays some symbol of `owed` other than {S}.
@@ -184,7 +228,8 @@ pub(crate) fn pays_owed(unit: &ManaGroup, owed: &ManaCost, how: &Spending) -> bo
 /// a symbol of that type, a hybrid one with a half of it and none of its own, X's part where that type may pay it and its own
 /// may not. What both pay (generic mana) it pays as itself.
 pub(crate) fn pays_only_as(unit: &ManaGroup, owed: &ManaCost, spent_as: Mana) -> bool {
-    let (itself, other) = (ManaGroup { restriction: None, ..*unit }, ManaGroup { mana: spent_as, restriction: None, ..*unit });
+    let itself = ManaGroup { restriction: unit.judged(), ..*unit };
+    let other = ManaGroup { mana: spent_as, ..itself };
     owed_symbols(owed).any(|(symbol, _)| !symbol.snow() && pays(&other, symbol, &Spending::PLAIN) && !pays(&itself, symbol, &Spending::PLAIN))
 }
 
@@ -224,6 +269,30 @@ mod tests {
         assert!(pays(&unit(Mana::C), Symbol::Type(Mana::U), &lattice));
         assert!(!pays(&unit(Mana::R), Symbol::Type(Mana::C), &lattice));
         assert!(pays(&unit(Mana::R), Symbol::Type(Mana::C), &Spending::new(None, AnyMana::Type, [0; 6])));
+    }
+
+    /// CR 106.6, 107.4b, 107.4h, 609.4b: mana that can't be spent to pay generic mana costs pays a colored symbol, {C} and a hybrid one as
+    /// other mana does, and one it may be spent on as though it were of its color; never generic mana, X nor {S}, a generic symbol too, whatever the
+    /// permissions, on any payment. With "only to cast spells" beside it, only a spell's.
+    #[test]
+    fn mana_that_cant_pay_generic_costs_pays_symbols_alone() {
+        let green = ManaGroup { restriction: Some(ManaRestriction::NotGeneric), ..unit(Mana::G) };
+        let payment = Some(ManaPayment::OTHER);
+        for how in [Spending::PLAIN, Spending::of(payment)] {
+            assert!(pays(&green, Symbol::Type(Mana::G), &how) && pays(&green, Symbol::Hybrid(Mana::G, Mana::U), &how));
+            assert!(pays(&ManaGroup { mana: Mana::C, ..green }, Symbol::Type(Mana::C), &how));
+            assert!(!pays(&ManaGroup { snow: true, ..green }, Symbol::Snow, &how) && pays(&ManaGroup { snow: true, ..unit(Mana::G) }, Symbol::Snow, &how));
+            assert!(!pays(&green, Symbol::Generic, &how) && !pays(&green, Symbol::X(XMana::only(Mana::G)), &how) && !pays(&green, Symbol::Type(Mana::R), &how));
+        }
+        let lattice = Spending::new(payment, AnyMana::Color, [0; 6]);
+        assert!(pays(&green, Symbol::Type(Mana::R), &lattice) && !pays(&green, Symbol::Generic, &lattice));
+        // {1}{R}{G} viewed as mana of any color pays it: three generic, two of them symbols.
+        let view = AnyMana::Color.view(&mana("{1}{R}{G}"));
+        assert_eq!((view.generic, view.any_symbols()), (3, 2));
+        assert!(pays_owed(&green, &view, &lattice.viewed()) && !pays_owed(&green, &AnyMana::Type.view(&mana("{3}")), &lattice.viewed()));
+        let x = ManaCost::ZERO.plus_x(2, XMana::only(Mana::R));
+        assert!(!pays_only_as(&green, &x, Mana::R) && pays_only_as(&green, &mana("{R}"), Mana::R));
+        assert!(!pays(&ManaGroup { restriction: Some(ManaRestriction::OnlySpellsNotGeneric), ..green }, Symbol::Type(Mana::G), &Spending::of(payment)));
     }
 
     #[test]

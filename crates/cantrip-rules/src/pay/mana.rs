@@ -10,7 +10,7 @@ use crate::cast::announce::{
 };
 use crate::cast::as_cast::{AsFace, face_of};
 use crate::mana::search::{Demand, Supply, transport_flow, transport_flow_as, transports};
-use crate::mana::spending::{ManaGroup, pays, pays_only_as, pays_owed, Spending, stands_for, Symbol};
+use crate::mana::spending::{GENERIC, ManaGroup, pays, pays_only_as, pays_owed, Spending, stands_for, Symbol};
 use crate::pay::bans;
 use crate::pay::executor::PaymentScope;
 use crate::pay::bans::life_paid;
@@ -36,8 +36,13 @@ fn spend(owed: &mut ManaCost, mana: Mana) {
 /// (CR 609.4b). X's part is what is left of it once what has paid generic mana instead of mana (`generic_paid`: delve,
 /// improvise, waterbend) and the creatures tapped for convoke have paid theirs (`convoked`), which take X's part first.
 fn spend_noting_x(any: AnyMana, on_any: AnyMana, on: &mut ManaCost, owed: &mut ManaCost, mana: Mana, generic_paid: u32, convoking: &[ColorSet], on_x: &mut [u32; 6]) {
+    noting_x(owed, mana, generic_paid, convoking, on_x, |owed| spend_on(any, on_any, on, owed, mana));
+}
+
+/// `spend`, one unit of `mana` spent on `owed`, counted in `on_x` where it paid X's part (`spend_noting_x`).
+fn noting_x(owed: &mut ManaCost, mana: Mana, generic_paid: u32, convoking: &[ColorSet], on_x: &mut [u32; 6], spend: impl FnOnce(&mut ManaCost)) {
     if owed.x_mana.is_any() {
-        return spend_on(any, on_any, on, owed, mana);
+        return spend(owed);
     }
     let x_left = |owed: &ManaCost| {
         let mut cost = *owed;
@@ -45,7 +50,7 @@ fn spend_noting_x(any: AnyMana, on_any: AnyMana, on: &mut ManaCost, owed: &mut M
         convoked(&cost, convoking).x_part()
     };
     let before = x_left(owed);
-    spend_on(any, on_any, on, owed, mana);
+    spend(owed);
     if x_left(owed) < before {
         on_x[mana as usize] += 1;
     }
@@ -246,18 +251,20 @@ fn spend_on(any: AnyMana, on_any: AnyMana, on: &mut ManaCost, owed: &mut ManaCos
 /// Urza's), each unit of which stands for the types that reading let it, by its own type (any color, any type, red for white)
 /// as well as its own - as it could when it was spent.
 #[allow(clippy::too_many_arguments)]
-fn paid_with(any: AnyMana, on_any: AnyMana, on: &ManaCost, total: &ManaCost, paid: &ManaPool, snow: &[u32; 6], wider: &[([u8; 6], ManaPool, [u32; 6])], convoking: &[ColorSet], generic_paid: u32) -> bool {
+fn paid_with(any: AnyMana, on_any: AnyMana, on: &ManaCost, total: &ManaCost, paid: &ManaPool, snow: &[u32; 6], wider: &[SpentAs], convoking: &[ColorSet], generic_paid: u32) -> bool {
     /// The mark on a creature's supply: it pays generic mana and X's part whatever restricts X's mana.
     const CREATURE: u8 = 1 << 6;
     let mut cost = as_paid_on(any, on_any, on, total);
     // What paid generic mana other than with mana takes X's part first, as the payment takes it (`ManaCost::x_part`).
     cost.generic -= generic_paid.min(cost.generic);
     let mut supply: Vec<Supply> = Vec::new();
-    for (stands_for, paid, snow) in std::iter::once(([0u8; 6], paid, snow)).chain(wider.iter().map(|(a, p, s)| (*a, p, s))) {
+    for SpentAs { stood, paid, snow, apart } in std::iter::once(SpentAs { stood: [0; 6], paid: *paid, snow: *snow, apart: false }).chain(wider.iter().copied()) {
+        // Mana that can't pay generic costs (CR 106.6) paid only symbols.
+        let restriction = apart.then_some(ManaRestriction::NotGeneric);
         for m in 0..6 {
             let plain = paid.0[m] - snow[m].min(paid.0[m]);
-            supply.push(Supply { snow: false, stage: 0, types: 1 << m | stands_for[m], restriction: None, n: plain });
-            supply.push(Supply { snow: true, stage: 0, types: 1 << m | stands_for[m], restriction: None, n: snow[m].min(paid.0[m]) });
+            supply.push(Supply { snow: false, stage: 0, types: 1 << m | stood[m], restriction, n: plain });
+            supply.push(Supply { snow: true, stage: 0, types: 1 << m | stood[m], restriction, n: snow[m].min(paid.0[m]) });
         }
     }
     for &colors in convoking {
@@ -268,15 +275,17 @@ fn paid_with(any: AnyMana, on_any: AnyMana, on: &ManaCost, total: &ManaCost, pai
     let demand = |n: u32, types: u8, snow: bool| Demand { snow, stage: 1, types, how: Spending::PLAIN, n };
     let mut base: Vec<Demand> = (0..6).map(|m| demand(cost.symbols[m], 1 << m, false)).collect();
     base.extend(cost.hybrid.kinds().map(|((a, b), n)| demand(n, (1 << a as usize) | (1 << b as usize), false)));
-    base.push(demand(cost.plain_generic(), 0b0011_1111 | CREATURE, false));
-    base.push(demand(cost.snow, 0b0011_1111, true));
+    let any_symbols = cost.any_symbols().min(cost.plain_generic());
+    base.push(demand(cost.plain_generic() - any_symbols, Symbol::Generic.types() | CREATURE, false));
+    base.push(demand(any_symbols, Symbol::Any.types() | CREATURE, false));
+    base.push(demand(cost.snow, Symbol::Snow.types(), true));
     let part = cost.x_part();
     if part == 0 {
         base.retain(|d| d.n > 0);
         return transports(&supply, &base);
     }
     if !cost.x_mana.one_each {
-        base.push(demand(part, cost.x_mana.types | CREATURE, false));
+        base.push(demand(part, Symbol::X(cost.x_mana).types() | CREATURE, false));
         base.retain(|d| d.n > 0);
         return transports(&supply, &base);
     }
@@ -288,11 +297,21 @@ fn paid_with(any: AnyMana, on_any: AnyMana, on: &ManaCost, total: &ManaCost, pai
         (0u32..1 << types.len()).filter(|set| set.count_ones() == by_mana).any(|set| {
             let mut demands = base.clone();
             demands.push(demand(by_creatures, CREATURE, false));
-            demands.extend(types.iter().enumerate().filter(|(i, _)| set & (1 << i) != 0).map(|(_, &m)| demand(1, 1 << m, false)));
+            demands.extend(types.iter().enumerate().filter(|(i, _)| set & (1 << i) != 0).map(|(_, &m)| demand(1, 1 << m | GENERIC, false)));
             demands.retain(|d| d.n > 0);
             transports(&supply, &demands)
         })
     })
+}
+
+/// Mana spent under one reading of what it could be spent as (`paid_with`): by type, how much of it from snow sources, the types each
+/// type of it stood for besides its own, and whether it can't pay generic costs (`ManaRestriction::pays_generic`).
+#[derive(Clone, Copy)]
+struct SpentAs {
+    stood: [u8; 6],
+    paid: ManaPool,
+    snow: [u32; 6],
+    apart: bool,
 }
 
 /// Uses up the rule for paying one spell's mana cost (`EffectKind::ManaCostRuleForOneSpell`, CR 611.2a: "for one spell this
@@ -302,7 +321,7 @@ fn paid_with(any: AnyMana, on_any: AnyMana, on: &ManaCost, total: &ManaCost, pai
 /// `any`, the last, for a payment that spent none. `spent_as_though`: the mana spent while some type could be spent as though
 /// it were another (`credit_reading`), with what each type of it stood for. Each unit could pay what it could as it was spent.
 #[allow(clippy::too_many_arguments)]
-fn use_up_mana_cost_spend_rule(cx: &mut Cx, player: PlayerId, spell: ObjectId, any: AnyMana, spent_under: &[(ManaPool, [u32; 6]); 3], spent_as_though: &[(AnyMana, [u8; 6], ManaPool, [u32; 6])], on: &ManaCost, total: &ManaCost, convoking: &[ColorSet], generic_paid: u32) {
+fn use_up_mana_cost_spend_rule(cx: &mut Cx, player: PlayerId, spell: ObjectId, any: AnyMana, spent_under: &[(ManaPool, [u32; 6]); 3], spent_as_though: &[(AnyMana, SpentAs)], on: &ManaCost, total: &ManaCost, convoking: &[ColorSet], generic_paid: u32) {
     let judged: &Cx = cx;
     let mut answers = mana_cost_spend_answers(judged, judged, player, spell);
     // The narrowest reading any mana was spent under is the cost's view; what was spent under a wider one stands for more.
@@ -311,12 +330,12 @@ fn use_up_mana_cost_spend_rule(cx: &mut Cx, player: PlayerId, spell: ObjectId, a
         .into_iter()
         .find(|&a| spent_under[a as usize].0 != ManaPool::default() || spent_as_though.iter().any(|&(under, ..)| under == a))
         .unwrap_or(any);
-    let mut wider: Vec<([u8; 6], ManaPool, [u32; 6])> = readings
+    let mut wider: Vec<SpentAs> = readings
         .into_iter()
         .filter(|&a| a > base && spent_under[a as usize].0 != ManaPool::default())
-        .map(|a| ([stands_for(a); 6], spent_under[a as usize].0, spent_under[a as usize].1))
+        .map(|a| SpentAs { stood: [stands_for(a); 6], paid: spent_under[a as usize].0, snow: spent_under[a as usize].1, apart: false })
         .collect();
-    wider.extend(spent_as_though.iter().map(|&(_, stood, paid, snow)| (stood, paid, snow)));
+    wider.extend(spent_as_though.iter().map(|&(_, spent)| spent));
     let (paid, snow) = &spent_under[base as usize];
     let pays = |lets: AnyMana| paid_with(base, lets, on, total, paid, snow, &wider, convoking, generic_paid);
     if pays(AnyMana::No) {
@@ -483,61 +502,82 @@ pub(super) fn quality_groups(cx: &Cx, player: PlayerId, how: &Spending, told: &[
 }
 
 /// The groups as the flow supplies them, their restrictions already judged (`quality_groups`): what each unit pays is the
-/// relation's, as the demands spend it (`Demand::how`).
+/// relation's, as the demands spend it (`Demand::how`), mana that can't pay generic costs still said to be (`ManaGroup::judged`).
 fn group_supply(groups: &[ManaGroup]) -> Vec<Supply> {
-    groups.iter().map(|g| Supply { stage: 0, types: 1 << g.mana as u8, restriction: None, n: g.n, snow: g.snow }).collect()
+    groups.iter().map(|g| Supply { stage: 0, types: 1 << g.mana as u8, restriction: g.judged(), n: g.n, snow: g.snow }).collect()
 }
 
 /// A full allocation of `groups` to `owed`, as `how` spends them, and whether it is unique. Residual alternative paths identify
 /// choices without enumerating mana units, so even a large {S} cost paid one way is one operation (CR 601.2h).
 pub(super) fn quality_plan(groups: &[ManaGroup], owed: &ManaCost, how: &Spending) -> Option<(Vec<u32>, bool)> {
     let supply = group_supply(groups);
-    let mut demand = Vec::new();
-    Demand::of(owed, 1, how, &mut demand);
-    demand.retain(|d| d.n > 0);
-    let flow = transport_flow(&supply, &demand)?;
-    let first = 1 + supply.len();
-    let used: Vec<u32> = (0..supply.len()).map(|i| (0..demand.len()).map(|j| flow[first + j][1 + i]).sum::<u64>() as u32).collect();
-    for i in 0..supply.len() {
-        for j in 0..demand.len() {
-            let (start, end) = (1 + i, first + j);
-            if flow[end][start] == 0 { continue; }
-            let mut seen = vec![false; flow.len()];
-            let mut queue = std::collections::VecDeque::from([start]);
-            seen[start] = true;
-            while let Some(here) = queue.pop_front() {
-                for next in 0..flow.len() {
-                    if (here, next) == (start, end) || seen[next] || flow[here][next] == 0 { continue; }
-                    if next == end { return Some((used, false)); }
-                    seen[next] = true;
-                    queue.push_back(next);
-                }
+    let mut found: Option<(Vec<u32>, bool)> = None;
+    // X's part that only some mana may pay (CR 107.3, 601.2h) in each way it could be paid.
+    for mut demand in Demand::shapes(owed, 1, how) {
+        demand.retain(|d| d.n > 0);
+        let Some(flow) = transport_flow(&supply, &demand) else { continue };
+        if let Some((used, _)) = found { return Some((used, false)); }
+        let first = 1 + supply.len();
+        let used = (0..supply.len()).map(|i| (0..demand.len()).map(|j| flow[first + j][1 + i]).sum::<u64>() as u32).collect();
+        found = Some((used, allocated_one_way(&flow, supply.len(), demand.len())));
+    }
+    found
+}
+
+/// Whether the full allocation `flow` leaves of `supplies` to `demands` is the only one: no other path from a supply to a demand it pays.
+fn allocated_one_way(flow: &[Vec<u64>], supplies: usize, demands: usize) -> bool {
+    for (i, j) in (0..supplies).flat_map(|i| (0..demands).map(move |j| (i, j))) {
+        let (start, end) = (1 + i, 1 + supplies + j);
+        if flow[end][start] == 0 { continue; }
+        let mut seen = vec![false; flow.len()];
+        let mut queue = std::collections::VecDeque::from([start]);
+        seen[start] = true;
+        while let Some(here) = queue.pop_front() {
+            for next in 0..flow.len() {
+                if (here, next) == (start, end) || seen[next] || flow[here][next] == 0 { continue; }
+                if next == end { return false; }
+                seen[next] = true;
+                queue.push_back(next);
             }
         }
     }
-    Some((used, true))
+    true
 }
 
 /// What a maximum valid allocation of `groups` to `owed`, as `how` spends them, leaves unpaid, without counting one snow unit
-/// twice.
+/// twice; X's part that only some mana may pay (CR 107.3, 601.2h) in the way that leaves the least.
 pub(super) fn quality_uncovered(groups: &[ManaGroup], owed: &ManaCost, how: &Spending) -> ManaCost {
     let supply = group_supply(groups);
-    let mut demand = Vec::new();
-    Demand::of(owed, 1, how, &mut demand);
-    let Some(residual) = transport_flow_as(&supply, &demand, true) else { return *owed };
-    let (first, sink) = (1 + supply.len(), residual.len() - 1);
-    let mut out = *owed;
-    for m in 0..6 { out.symbols[m] = residual[first + m][sink] as u32; }
-    // A demand for each kind of hybrid symbol after the types' (`Demand::of`): what of it is still unpaid.
-    let mut at = 6;
-    out.hybrid = Hybrids::NONE;
-    for (pair, _) in owed.hybrid.kinds() {
-        out.hybrid.add(pair, residual[first + at][sink] as u32);
-        at += 1;
+    let part = owed.x_part();
+    let left_of = |demand: &[Demand]| {
+        let Some(residual) = transport_flow_as(&supply, demand, true) else { return *owed };
+        let (first, sink) = (1 + supply.len(), residual.len() - 1);
+        let mut left = (first..sink).map(|d| residual[d][sink] as u32);
+        // The demands in their order (`Demand::of`, `Demand::shapes`): each type, each kind of hybrid symbol, the generic and the snow
+        // mana, the symbols any mana pays where there are some, then X's part.
+        let mut next = || left.next().unwrap_or(0);
+        let mut out = *owed;
+        for symbol in &mut out.symbols { *symbol = next(); }
+        out.hybrid = Hybrids::NONE;
+        for (pair, _) in owed.hybrid.kinds() { out.hybrid.add(pair, next()); }
+        out.generic = next();
+        out.snow = next();
+        let any_symbols = if owed.any_symbols() > 0 { next() } else { 0 };
+        out.as_generic = AsGeneric::of(any_symbols);
+        out.generic += any_symbols;
+        if part > 0 {
+            out.not_x = out.generic;
+            // Asked for more of one each than there are types, it can't be paid: all of it is left.
+            let asked = demand.len() - Demand::fixed(owed);
+            out.generic += if asked == 0 { part } else { (0..asked).map(|_| next()).sum::<u32>() };
+        }
+        out
+    };
+    let mut shapes = Demand::shapes(owed, 1, how);
+    if shapes.is_empty() {
+        shapes = Demand::shapes(&owed.without_x_part(), 1, how);
     }
-    out.generic = residual[first + at][sink] as u32;
-    out.snow = residual[first + at + 1][sink] as u32;
-    out
+    shapes.iter().map(|demand| left_of(demand)).min_by_key(ManaCost::mana_value).unwrap_or(*owed)
 }
 
 /// Names in an `AssignMana` option the part its mana is of (`ManaPart`), none for mana no rule tells apart.
@@ -611,7 +651,7 @@ pub(crate) fn viable_pool_assignments(state: &GameState, player: PlayerId, remai
         }
         mapped.push((index, at));
     }
-    let how = Spending::as_though(as_though);
+    let how = Spending::as_though(as_though).telling_apart(groups.iter().any(|g| g.judged().is_some()));
     mapped.into_iter().filter_map(|(index, at)| {
         if groups[at].n == 0 { return None; }
         let option = &options[index];
@@ -619,16 +659,39 @@ pub(crate) fn viable_pool_assignments(state: &GameState, player: PlayerId, remai
         if option.pay_snow {
             if !option.snow || rest.snow == 0 { return None; }
             rest.snow -= 1;
-        } else { spend(&mut rest, option.spend_as.unwrap_or(groups[at].mana)); }
+        }
         let mut with = groups.clone();
         with[at].n -= 1;
-        quality_plan(&with, &rest, &how).is_some().then_some(index)
+        let pays = |rest: &ManaCost| quality_plan(&with, rest, &how).is_some();
+        if option.pay_snow { return pays(&rest).then_some(index); }
+        let mana = option.spend_as.unwrap_or(groups[at].mana);
+        let generic = generic_first(&how, &groups[at], &rest, mana);
+        if generic.is_some_and(|rest| pays(&rest)) { return Some(index); }
+        spend(&mut rest, mana);
+        pays(&rest).then_some(index)
     }).collect()
+}
+
+/// `n` units of `group`, which can't pay generic costs, noted in `spent`: by type, and how much from snow sources.
+fn note_apart(spent: &mut (ManaPool, [u32; 6]), group: &ManaGroup, n: u32) {
+    spent.0.0[group.mana as usize] += n;
+    if group.snow { spent.1[group.mana as usize] += n; }
 }
 
 fn take_group(cx: &mut Cx, player: PlayerId, group: ManaGroup, n: u32, told: &[ManaPart], taken: &mut Vec<ManaTaken>, record: bool) -> u32 {
     crate::takeback::spend(cx, player, group.restriction, group.mana, n,
         cantrip_state::ManaPick::Quality { snow: group.snow, from: group.from, except: told }, taken, record)
+}
+
+/// `owed` with one unit of `unit`'s mana, spent as `mana`, put to its generic mana though it could pay a symbol: tried where the payer
+/// has mana that can't pay generic costs (CR 106.6), for which that symbol may have to be left. Which symbol a unit pays is no choice
+/// the payer is asked (CR 601.2h): either is as they spent it. `None` where nothing tells the two apart.
+fn generic_first(how: &Spending, unit: &ManaGroup, owed: &ManaCost, mana: Mana) -> Option<ManaCost> {
+    if !how.tells_apart() || unit.judged().is_some() || owed.generic == 0 {
+        return None;
+    }
+    let mut left = *owed;
+    left.spend_generic(mana).then_some(left)
 }
 
 /// The pool units that would pay something owed, as `how` spends them (`pays`), as `AssignMana` options, in the C# engine's
@@ -870,7 +933,21 @@ fn spent_effects(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, r
 /// How `player` may spend mana on the payment for `source` (`Paying`), `any` and `as_though` what they may spend it as though it
 /// were (CR 609.4b, `spend_any_now`): what it pays for is worked out only where some of their mana is restricted (CR 106.6).
 pub(crate) fn spending(cx: &Cx, player: PlayerId, source: ObjectId, purpose: Paying, any: AnyMana, as_though: [u8; 6]) -> Spending {
-    Spending::new(payment_now(cx, player, source, purpose), any, as_though)
+    let payment = payment_now(cx, player, source, purpose);
+    // Where some of it is restricted, whether some can't pay generic costs.
+    let apart = payment.is_some() && holds_apart(cx, player);
+    Spending::new(payment, any, as_though).telling_apart(apart)
+}
+
+/// Whether some mana in `player`'s pool can't pay generic costs (CR 106.6, `ManaRestriction::pays_generic`).
+fn holds_apart(cx: &Cx, player: PlayerId) -> bool {
+    cx.s().restricted_of(player).any(|(r, pool)| !r.pays_generic() && !pool.is_empty())
+}
+
+/// How much of `player`'s pool could pay generic mana on what `how` pays for (CR 107.4b, 106.6).
+pub(crate) fn generic_payable(cx: &Cx, player: PlayerId, how: &Spending) -> u32 {
+    let restricted = restricted_for(cx, player, how).into_iter().filter(|(r, _)| r.pays_generic()).map(|(_, pool)| pool.total());
+    cx.s().player(player).pool.total() + restricted.sum::<u32>()
 }
 
 /// What paying for `source` is (`payment_for`), where some of `player`'s mana is restricted (CR 106.6); none where none is.
@@ -1105,6 +1182,48 @@ pub(crate) fn convoked(cost: &ManaCost, creatures: &[ColorSet]) -> ManaCost {
     left
 }
 
+/// What each way creatures with these colors, tapped for convoke, could pay `cost` leaves of it (CR 702.51a), each once: `convoked`'s
+/// first, then the others - whichever symbols they pay, which is the payer's choice. A creature pays {1} where it could pay a symbol
+/// only where that may matter (`apart`: some mana can't pay generic costs, or X's part): any other mana that pays the symbol pays {1}
+/// too. As many ways at most as there are ways to pay some of each kind of symbol, however many the creatures.
+pub(crate) fn convoked_ways(cost: &ManaCost, creatures: &[ColorSet], apart: bool) -> Vec<ManaCost> {
+    let first = convoked(cost, creatures);
+    let has = |colors: ColorSet, m: Mana| m.color().is_some_and(|c| colors.has(c));
+    let kinds = |colors: ColorSet| {
+        Mana::ALL.into_iter().filter(|&m| cost.symbols[m as usize] > 0 && has(colors, m)).count() + cost.hybrid.kinds().filter(|&((a, b), _)| has(colors, a) || has(colors, b)).count()
+    };
+    if creatures.iter().all(|&colors| kinds(colors) <= usize::from(!apart)) {
+        return vec![first];
+    }
+    let mut ways = vec![*cost];
+    for &colors in creatures {
+        let mut seen = std::collections::HashSet::new();
+        let mut next: Vec<ManaCost> = Vec::new();
+        for cost in &ways {
+            let mut pays: Vec<ManaCost> = Vec::new();
+            for m in Mana::ALL.into_iter().filter(|&m| has(colors, m) && cost.symbols[m as usize] > 0) {
+                let mut left = *cost;
+                left.symbols[m as usize] -= 1;
+                pays.push(left);
+            }
+            for (pair, _) in cost.hybrid.kinds().filter(|&((a, b), _)| has(colors, a) || has(colors, b)) {
+                let mut left = *cost;
+                left.hybrid.remove(pair);
+                pays.push(left);
+            }
+            if cost.generic > 0 && (apart || pays.is_empty()) {
+                pays.push(ManaCost { generic: cost.generic - 1, ..*cost });
+            }
+            if pays.is_empty() {
+                pays.push(*cost);
+            }
+            next.extend(pays.into_iter().filter(|&left| seen.insert(left)));
+        }
+        ways = next;
+    }
+    std::iter::once(first).chain(ways.into_iter().filter(|&left| left != first)).collect()
+}
+
 /// Whether creatures with these colors could all be tapped for convoke towards a cost: each paying a different symbol
 /// of a color it has, and the rest no more than the generic mana.
 fn can_convoke(cost: &ManaCost, creatures: &[ColorSet]) -> bool {
@@ -1288,13 +1407,23 @@ pub(crate) fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers
 /// `uncovered`, where `how` lets the payer spend some mana as though it were another type (CR 609.4b): as a flow. `owed` is the
 /// cost as the payment views it (`Spending::view`), `how` what matches the pool to it (`Spending::viewed`).
 pub(super) fn uncovered_as(pool: &ManaPool, owed: &ManaCost, how: &Spending) -> ManaCost {
-    if !how.spends_as_though() { uncovered(pool, owed) } else { quality_uncovered(&pool_groups(pool), owed, how) }
+    if !how.by_flow() { uncovered(pool, owed) } else { quality_uncovered(&pool_groups(pool), owed, how) }
+}
+
+/// What of `due` the pool of `player` does not cover now, `how` what they may spend and on what (its view of the cost already in `due`):
+/// matched as a flow where the kinds of mana there tell more than their types (CR 107.4h, 609.4b, 106.6).
+pub(super) fn uncovered_now(cx: &Cx, player: PlayerId, how: &Spending, due: &ManaCost) -> ManaCost {
+    if due.snow > 0 || how.tells_apart() {
+        quality_uncovered(&quality_groups(cx, player, how, &[]), due, &how.viewed())
+    } else {
+        uncovered_as(&spendable(cx, player, how), due, &how.viewed())
+    }
 }
 
 /// Whether `after`, what more mana leaves uncovered, is less than `before`: another cost, or where `how` lets mana be spent as
 /// though it were another type (found as a flow whose leftover symbols may fall differently), less of it.
 pub(super) fn uncovered_helps(after: &ManaCost, before: &ManaCost, how: &Spending) -> bool {
-    if !how.spends_as_though() { after != before } else { after.mana_value() < before.mana_value() }
+    if !how.by_flow() { after != before } else { after.mana_value() < before.mana_value() }
 }
 
 /// Pays the mana of a cost (CR 601.2h), its mana abilities' window past (CR 601.2g): silently when the pool pays it in exactly one
@@ -1330,8 +1459,11 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
     // (`use_up_mana_cost_spend_rule`). `credited`, how much of `paid` and `snow_spent` is already counted there. Mana spent
     // while some type could be spent as though it were another is counted apart, with what each type could stand for then.
     let mut spent_under = [(ManaPool::default(), [0u32; 6]); 3];
-    let mut spent_as_though: Vec<(AnyMana, [u8; 6], ManaPool, [u32; 6])> = Vec::new();
-    let mut credited = (ManaPool::default(), [0u32; 6]);
+    let mut spent_as_though: Vec<(AnyMana, SpentAs)> = Vec::new();
+    let mut credited = [(ManaPool::default(), [0u32; 6]); 2];
+    // The mana spent that can't pay generic costs (CR 106.6), with how much of it from snow sources: counted apart too, as it paid only
+    // symbols (`credit_reading`).
+    let mut apart_spent = (ManaPool::default(), [0u32; 6]);
     // The symbols of the spell's mana cost that a rule reaching only them lets other mana pay (CR 609.4b, 601.2f), losing
     // those it pays.
     let on_any = helpers.mana_cost_any;
@@ -1364,12 +1496,11 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
         x_mana_as_paid(cx, source, helpers, &mut total);
         let mut cost = owed;
         cost.generic = cost.generic.saturating_sub(generic_paid);
-        let left = convoked(&cost, &convoking);
-        if left.is_zero() {
+        if convoked(&cost, &convoking).is_zero() {
             break;
         }
         if read_any {
-            credit_reading(&mut spent_under, &mut spent_as_though, &mut credited, &read, &paid, &snow_spent);
+            credit_reading(&mut spent_under, &mut spent_as_though, &mut credited, &read, &paid, &snow_spent, &apart_spent);
             read = spend_any_now(cx, player, source, helpers);
             read_any = false;
         }
@@ -1378,33 +1509,53 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
         let how = read.for_payment(payment_now(cx, player, source, helpers.purpose));
         let viewed = how.viewed();
         let any = how.any();
-        let due = as_paid_on(any, on_any, &on, &left);
         let pool = if helpers.no_mana { ManaPool::default() } else { spendable(cx, player, &how) };
+        // What the creatures tapped for convoke leave: whichever symbols, or {1}, each pays is the payer's choice (CR 702.51a), made by what
+        // the mana pays. One way for any other payment.
+        let lefts = if convoking.is_empty() { vec![cost] } else { convoked_ways(&cost, &convoking, how.tells_apart() || cost.x_part() > 0) };
+        let by_flow = how.by_flow() || cost.snow > 0;
+        // The pool in groups no source tells apart, where a way is judged by them.
+        let untold = if !helpers.no_mana && (how.tells_apart() || by_flow && lefts.len() > 1) { quality_groups(cx, player, &how, &[]) } else { Vec::new() };
+        // The mana asked for in each of those ways, one the pool pays as it is first: the question's (`remaining`).
+        let mut dues: Vec<ManaCost> = lefts.iter().map(|left| as_paid_on(any, on_any, &on, left)).collect();
+        let covers = |due: &ManaCost| if by_flow { quality_plan(&untold, due, &viewed).is_some() } else { !matches!(ways(&pool, due), Ways::None) };
+        if dues.len() > 1 { dues.sort_by_key(|due| !covers(due)); }
+        let due = dues[0];
+        // The others the pool pays as it is: it pays the cost one way only where it pays each of them so.
+        let also: Vec<ManaCost> = dues[1..].iter().copied().filter(|due| covers(due)).collect();
+        // `convoked`'s way leaves the most generic mana, for what pays only that.
         let candidates =
-            if helpers.any() { pay_candidates(cx, player, source, helpers, scope, &cost, &left, &convoking, &for_mana, &took) } else { Vec::new() };
+            if helpers.any() { pay_candidates(cx, player, source, helpers, scope, &cost, &lefts[0], &convoking, &for_mana, &took) } else { Vec::new() };
         let mut decided = ways(&pool, &due);
-        let x_restricted = left.x_part() > 0 && !left.x_mana.is_any();
+        if let Ways::One(spent) = decided
+            && also.iter().any(|due| !matches!(ways(&pool, due), Ways::One(other) if other == spent))
+        {
+            decided = Ways::Many;
+        }
+        let x_restricted = cost.x_part() > 0;
         // Every unit that could be spent on this is, as itself and from no snow source, and nothing else could pay instead:
         // there is nothing to choose, so nothing is told apart.
-        let all_spent = candidates.is_empty() && !x_restricted && !how.spends_as_though() && due.snow == 0
+        let all_spent = candidates.is_empty() && !x_restricted && !how.by_flow() && due.snow == 0
             && matches!(decided, Ways::One(spent) if spent == pool.0) && !cx.s().mana_from_of(player).any(|m| m.snow());
         // Mana a rule tells apart by its source (CR 106.3), by the source that produced it.
         let told = if helpers.no_mana || all_spent { Vec::new() } else { static_rules::mana_told_apart(cx.s(), cx.cards(), player, source) };
         let told_mana = told_pools(cx, player, &told);
         // Mana that may be spent as though it were another type is paid as a flow too (`Spending::spends_as_though`), and so is
-        // restricted mana (CR 106.6) told apart by its source, each restriction's mana from each source a group of its own.
-        let qualified = due.snow > 0 || how.spends_as_though()
+        // restricted mana (CR 106.6) told apart by its source, each restriction's mana from each source a group of its own, and mana
+        // that can't pay generic costs.
+        let qualified = due.snow > 0 || how.by_flow()
             || cx.s().mana_from_of(player).any(|m| m.snow() || m.restriction.is_some() && told.iter().any(|p| p.holds(m)));
         let groups = if qualified && !helpers.no_mana { Some(quality_groups(cx, player, &how, &told)) } else { None };
         // Which mana pays X's part, where only some mana may (CR 107.3, 601.2h), is the payer's choice as much as which pays
         // the rest: the pool pays the cost one way only where it pays X's part one way. Mana spent as though it were another
         // type pays X as its own type still (CR 609.4b), so a payment that may spend it so has no one way of paying X's part.
         let x_one_way = |pays: &dyn Fn(&ManaCost) -> bool| {
-            if !x_restricted { Some([0; 6]) } else if any == AnyMana::No && !how.spends_as_though() && (on_any == AnyMana::No || on.x == 0) { x_paid_one_way(&due, pays) } else { None }
+            if !x_restricted { Some([0; 6]) } else if any == AnyMana::No && !how.by_flow() && also.is_empty() && (on_any == AnyMana::No || on.x == 0) { x_paid_one_way(&due, pays) } else { None }
         };
         if let Some(groups) = &groups {
             decided = Ways::Many;
             if let Some((plan, true)) = quality_plan(groups, &due, &viewed).filter(|_| candidates.is_empty() && checkpoint.is_none())
+                && also.iter().all(|due| matches!(quality_plan(groups, due, &viewed), Some((other, true)) if other == plan))
                 && let Some(x) = x_one_way(&|shape| quality_plan(groups, shape, &viewed).is_some())
             {
                 for (group, n) in groups.iter().copied().zip(plan) {
@@ -1412,6 +1563,7 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
                     if take_group(cx, player, group, n, &told, &mut taken, record) != n { return Err(Stop::Cancel); }
                     paid.0[group.mana as usize] += n;
                     if group.snow { snow_spent[group.mana as usize] += n; }
+                    if group.judged().is_some() { note_apart(&mut apart_spent, &group, n); }
                     if let Some(r) = group.restriction { used = mana_effects_with(used, spent_effects(cx, player, source, helpers.purpose, r), n); }
                 }
                 add_on_x(&mut on_x, Some(x));
@@ -1484,10 +1636,13 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
             options.push(ActionOption::simple(ActionKind::ConfirmCasting));
         } else if !helpers.no_mana {
             let restricted = restricted_for(cx, player, &how);
-            options.extend(match &groups {
-                Some(groups) => quality_assign_options(groups, &due, &viewed),
-                None => assign_options(&cx.s().player(player).pool, &restricted, &told_mana, &due, &viewed),
-            });
+            for due in &dues {
+                let more = match &groups {
+                    Some(groups) => quality_assign_options(groups, due, &viewed),
+                    None => assign_options(&cx.s().player(player).pool, &restricted, &told_mana, due, &viewed),
+                };
+                if options.is_empty() { options = more; } else { for option in more { if !options.contains(&option) { options.push(option); } } }
+            }
         }
         // Which part each object offered is for: its place among them.
         let offered: Vec<(ActionKind, Option<ObjectId>, u8, usize)> = candidates.iter().map(|c| (c.option.kind, c.option.source, c.option.index, c.place)).collect();
@@ -1521,8 +1676,27 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
                         if let Some(r) = action.restriction { used = mana_effects_with(used, spent_effects(cx, player, source, helpers.purpose, r), 1); }
                         paid.0[mana as usize] += 1;
                         if action.snow { snow_spent[mana as usize] += 1; }
+                        if group.judged().is_some() { note_apart(&mut apart_spent, &group, 1); }
+                        let spent_as = action.spend_as.unwrap_or(mana);
+                        // A unit that could pay a symbol or generic mana is put to the generic mana where the pool, some of it unable to
+                        // pay generic costs (CR 106.6), then pays more of the rest: which it pays is no choice the payer is asked.
+                        let generic = (!action.pay_snow && how.tells_apart() && group.judged().is_none()).then(|| {
+                            let mut with = untold.clone();
+                            if let Some(g) = with.iter_mut().find(|g| (g.mana, g.snow, g.restriction) == (mana, group.snow, group.restriction)) { g.n -= 1; }
+                            let left = |owed: &ManaCost, on: &ManaCost| {
+                                let cost = ManaCost { generic: owed.generic - generic_paid.min(owed.generic), ..*owed };
+                                convoked_ways(&cost, &convoking, true).iter().map(|left| quality_uncovered(&with, &as_paid_on(any, on_any, on, left), &viewed).mana_value()).min()
+                            };
+                            let (mut symbol, mut symbol_on, mut put) = (owed, on, owed);
+                            spend_on(any, on_any, &mut symbol_on, &mut symbol, spent_as);
+                            // X's part as though it were mana that may pay it (CR 609.4b), as `spend_on` does.
+                            let as_x = any != AnyMana::No || on_any != AnyMana::No && on.x > 0;
+                            ((as_x && put.spend_x_as_any(spent_as) || put.spend_generic(spent_as)) && left(&put, &on) < left(&symbol, &symbol_on)).then_some(put)
+                        }).flatten();
                         if action.pay_snow {
                             owed.snow -= 1;
+                        } else if let Some(put) = generic {
+                            noting_x(&mut owed, mana, generic_paid, &convoking, &mut on_x, |owed| *owed = put);
                         } else if let Some(spent_as) = action.spend_as {
                             // Spent as though it were another type (CR 609.4b): it pays as that type, and is still its own -
                             // spent on X as its own (`Event::SpentOnX`).
@@ -1629,7 +1803,7 @@ pub(crate) fn pay_mana_used(cx: &mut Cx, player: PlayerId, source: ObjectId, mut
     }
     // A rule for paying a mana cost that is for one spell (CR 611.2a) is used up by the spell whose payment needed it.
     if on_any != AnyMana::No && any_type_part(&helpers.mana_cost) {
-        credit_reading(&mut spent_under, &mut spent_as_though, &mut credited, &read, &paid, &snow_spent);
+        credit_reading(&mut spent_under, &mut spent_as_though, &mut credited, &read, &paid, &snow_spent, &apart_spent);
         use_up_mana_cost_spend_rule(cx, player, source, read.any(), &spent_under, &spent_as_though, &helpers.mana_cost, &total, &convoking, generic_paid);
     }
     if on_x != [0; 6] {
@@ -1655,17 +1829,26 @@ fn credit_spent(under: &mut (ManaPool, [u32; 6]), credited: &mut (ManaPool, [u32
 /// `credit_spent` under the reading `read` (its `AnyMana`), or - where some type could be spent as though it were another
 /// (`Spending::spends_as_though`) - apart, with what each type of it could stand for then (`paid_with`'s `wider`): every type
 /// its `AnyMana` lets, and those it could be spent as though it were (CR 609.4b).
-fn credit_reading(spent_under: &mut [(ManaPool, [u32; 6]); 3], spent_as_though: &mut Vec<(AnyMana, [u8; 6], ManaPool, [u32; 6])>, credited: &mut (ManaPool, [u32; 6]), read: &Spending, paid: &ManaPool, snow: &[u32; 6]) {
+/// `apart`, how much of the mana can't pay generic costs (CR 106.6), is always counted apart. `credited`: what is counted already, of
+/// the rest and of that.
+#[allow(clippy::too_many_arguments)]
+fn credit_reading(spent_under: &mut [(ManaPool, [u32; 6]); 3], spent_as_though: &mut Vec<(AnyMana, SpentAs)>, credited: &mut [(ManaPool, [u32; 6]); 2], read: &Spending, paid: &ManaPool, snow: &[u32; 6], apart: &(ManaPool, [u32; 6])) {
     let any = read.any();
+    let wide = stands_for(any);
+    let mut note = |credited: &mut (ManaPool, [u32; 6]), paid: &ManaPool, snow: &[u32; 6], apart: bool| {
+        let mut under = (ManaPool::default(), [0u32; 6]);
+        credit_spent(&mut under, credited, paid, snow);
+        if under.0 != ManaPool::default() {
+            spent_as_though.push((any, SpentAs { stood: read.as_though_of().map(|t| t | wide), paid: under.0, snow: under.1, apart }));
+        }
+    };
+    note(&mut credited[1], &apart.0, &apart.1, true);
+    let paid = &ManaPool(std::array::from_fn(|m| paid.0[m] - apart.0.0[m]));
+    let snow = &std::array::from_fn(|m| snow[m] - apart.1[m]);
     if !read.spends_as_though() {
-        return credit_spent(&mut spent_under[any as usize], credited, paid, snow);
+        return credit_spent(&mut spent_under[any as usize], &mut credited[0], paid, snow);
     }
-    let mut under = (ManaPool::default(), [0u32; 6]);
-    credit_spent(&mut under, credited, paid, snow);
-    if under.0 != ManaPool::default() {
-        let wide = stands_for(any);
-        spent_as_though.push((any, read.as_though_of().map(|t| t | wide), under.0, under.1));
-    }
+    note(&mut credited[0], paid, snow, false);
 }
 
 /// `x`, the mana of each type a payment made one way spent on X's part (`x_paid_one_way`), added to what it has spent on it.
@@ -1774,6 +1957,91 @@ pub(crate) fn pool_announcements_pay(owed: &ManaCost, life_room: i32, any: AnyMa
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `cost` as a payment views it, `n` of its generic mana symbols any mana pays.
+    fn viewed(cost: &str, n: u32) -> ManaCost {
+        ManaCost { as_generic: AsGeneric::of(n), ..mana(cost) }
+    }
+
+    fn spent_as(stood: [u8; 6], paid: ManaPool, apart: bool) -> SpentAs {
+        SpentAs { stood, paid, snow: [0; 6], apart }
+    }
+
+    /// CR 106.6, 107.4b, 702.51a: the pool's mana that can't pay generic costs pays the symbols, an ordinary unit then the generic mana it
+    /// can't; what is left is what neither pays, a symbol any mana pays told from the generic mana. A creature tapped for convoke pays {1}
+    /// where that is what the mana can't. A payment with it could have been made without a rule only as it could be spent.
+    #[test]
+    fn mana_that_cant_pay_generic_costs_is_matched_to_symbols() {
+        let group = |mana, restriction| ManaGroup { mana, snow: false, restriction, from: None, n: 1 };
+        let apart = Some(ManaRestriction::NotGeneric);
+        let how = Spending::of(Some(ManaPayment::OTHER)).telling_apart(true);
+        let reds = [group(Mana::R, None), group(Mana::R, apart)];
+        assert_eq!(quality_plan(&reds, &mana("{1}{R}"), &how), Some((vec![1, 1], true)));
+        assert!(quality_plan(&reds, &mana("{2}"), &how).is_none() && quality_plan(&reds, &mana("{R}{R}"), &how).is_some());
+        assert_eq!(quality_uncovered(&reds, &mana("{2}"), &how), mana("{1}"));
+        assert_eq!(quality_uncovered(&reds, &mana("{3}{R}"), &how), mana("{2}"));
+        let view = AnyMana::Type.view(&mana("{1}{U}{C}"));
+        let left = quality_uncovered(&reds[1..], &view, &how);
+        assert_eq!((left.generic, left.any_symbols()), (2, 1));
+        assert_eq!(quality_uncovered(&reds, &view, &how).mana_value(), 1);
+
+        let white = ColorSet::of(Color::White);
+        assert_eq!(convoked(&mana("{1}{W}"), &[white]), mana("{1}"));
+        assert_eq!(convoked_ways(&mana("{1}{W}"), &[white], true), [mana("{1}"), mana("{W}")]);
+        assert_eq!(convoked_ways(&mana("{1}{W}"), &[white], false), [mana("{1}")]);
+        assert!(!convoked_ways(&mana("{2}{W}"), &[white], true).contains(&mana("{W}")));
+        let gold = ColorSet(white.0 | ColorSet::of(Color::Green).0);
+        for left in ["{W}", "{G}", "{G/U}"] {
+            let cost = mana(left).plus(&mana(if left == "{W}" { "{G}" } else { "{W}" }));
+            assert!(convoked_ways(&cost, &[gold], false).contains(&mana(left)), "{left}");
+        }
+
+        let red = ManaPool([0, 0, 0, 1, 0, 0]);
+        let none = ManaPool::default();
+        let with = |cost: &str| paid_with(AnyMana::No, AnyMana::No, &ManaCost::ZERO, &mana(cost), &none, &[0; 6], &[spent_as([0; 6], red, true)], &[], 0);
+        assert!(with("{R}") && !with("{1}") && !with("{U}"));
+        assert!(paid_with(AnyMana::No, AnyMana::Type, &mana("{U}"), &mana("{U}"), &none, &[0; 6], &[spent_as([0; 6], red, true)], &[], 0));
+    }
+
+    /// CR 702.51a: many creatures of every color leave each way of paying a wide cost once, at most one for each number of each kind of
+    /// symbol they could have paid.
+    #[test]
+    fn the_ways_many_creatures_convoke_are_each_told_once() {
+        let all = ColorSet(Color::ALL.iter().fold(0, |c, &color| c | ColorSet::of(color).0));
+        let cost = mana("{10}{W}{W}{W}{U}{U}{U}{B}{B}{B}{R}{R}{R}{G}{G}{G}");
+        for apart in [false, true] {
+            let ways = convoked_ways(&cost, &[all; 12], apart);
+            assert!(ways.len() <= 4usize.pow(5), "{}", ways.len());
+            assert_eq!(ways.iter().collect::<std::collections::HashSet<_>>().len(), ways.len());
+            assert!(ways.iter().all(|left| left.mana_value() == cost.mana_value() - 12));
+        }
+        assert!(convoked_ways(&cost, &[all; 12], true).contains(&mana("{W}{W}{W}{U}{U}{U}{B}{B}{B}{R}{R}{R}{G}")));
+    }
+
+    /// CR 107.3, 601.2h, 106.6: X that only black mana may pay is no generic mana any other unit pays, where some of the mana can't pay
+    /// generic costs either: that mana pays the {B}, the ordinary black X.
+    #[test]
+    fn x_only_black_mana_pays_is_paid_by_it_beside_mana_that_cant_pay_generic_costs() {
+        let group = |mana, restriction| ManaGroup { mana, snow: false, restriction, from: None, n: 1 };
+        let apart = Some(ManaRestriction::NotGeneric);
+        let how = Spending::of(Some(ManaPayment::OTHER)).telling_apart(true);
+        let owed = |x_mana| ManaCost { generic: 2, not_x: 1, x_mana, ..mana("{B}") };
+        let black = owed(XMana::only(Mana::B));
+        assert_eq!(black.x_part(), 1);
+        let pool = [group(Mana::B, None), group(Mana::R, None), group(Mana::B, apart)];
+        assert_eq!(quality_plan(&pool, &black, &how), Some((vec![1, 1, 1], true)));
+        let without = [group(Mana::R, None), group(Mana::R, None), group(Mana::B, apart)];
+        assert!(quality_plan(&without, &black, &how).is_none());
+        let left = quality_uncovered(&without, &black, &how);
+        assert_eq!((left.mana_value(), left.x_part()), (1, 1));
+        assert!(quality_plan(&without, &ManaCost { generic: 2, ..mana("{B}") }, &how).is_some());
+        let each = ManaCost { x_mana: XMana::COLORED_ONE_EACH, not_x: 0, ..mana("{2}") };
+        let reds = [group(Mana::R, None), group(Mana::R, None)];
+        assert!(quality_plan(&reds, &each, &how).is_none());
+        assert_eq!(quality_uncovered(&reds, &each, &how).mana_value(), 1);
+        assert!(quality_plan(&pool[..2], &each, &how).is_some());
+    }
+
     use crate::cast::ways::tests::{BEAR, cx, EXILER, ME, table, THEM};
 
     /// "Spend this mana only to cast your commander" (Queen's Diamond, CR 106.6): your commander is a commander you own (CR
@@ -1800,7 +2068,7 @@ mod tests {
         // CR 609.4b: mana of any type pays {1}{U}{C} as {3}, and a unit pays its own symbol, then another, the generic
         // last, which is left for delve or improvise (CR 702.66a, 702.126a).
         let mut owed = mana("{1}{U}{C}");
-        assert_eq!(AnyMana::Type.view(&owed), mana("{3}"));
+        assert_eq!(AnyMana::Type.view(&owed), viewed("{3}", 2));
         spend_as(AnyMana::Type, &mut owed, Mana::C);
         assert_eq!(owed, mana("{1}{U}"));
         spend_as(AnyMana::Type, &mut owed, Mana::R);
@@ -1814,7 +2082,7 @@ mod tests {
         assert_eq!(owed, mana("{C}"));
         // As though of any color, mana pays no {C} (Mycosynth Lattice's ruling): red pays the {U} and then the generic.
         let mut owed = mana("{1}{U}{C}");
-        assert_eq!(AnyMana::Color.view(&owed), mana("{2}{C}"));
+        assert_eq!(AnyMana::Color.view(&owed), viewed("{2}{C}", 1));
         spend_as(AnyMana::Color, &mut owed, Mana::R);
         spend_as(AnyMana::Color, &mut owed, Mana::R);
         assert_eq!(owed, mana("{C}"));
@@ -1825,16 +2093,16 @@ mod tests {
         // CR 609.4b, 601.2f: Muck Rats' {B} under Derelor's {B} more is {B}{B}, of which one {B} is the mana cost's; mana of
         // any type pays that one, and the increase is still paid with black.
         let (share, total) = (mana("{B}"), mana("{B}{B}"));
-        assert_eq!(as_paid_on(AnyMana::No, AnyMana::Type, &share, &total), mana("{1}{B}"));
+        assert_eq!(as_paid_on(AnyMana::No, AnyMana::Type, &share, &total), viewed("{1}{B}", 1));
         // {C} is a type and no color (CR 106.1b): any type pays it, as though of any color it does not.
-        assert_eq!(as_paid_on(AnyMana::No, AnyMana::Type, &mana("{C}"), &mana("{1}{C}")), mana("{2}"));
+        assert_eq!(as_paid_on(AnyMana::No, AnyMana::Type, &mana("{C}"), &mana("{1}{C}")), viewed("{2}", 1));
         assert_eq!(as_paid_on(AnyMana::No, AnyMana::Color, &mana("{C}"), &mana("{1}{C}")), mana("{1}{C}"));
         // A share the total no longer has (a reduction took it, Morophon's ruling) is no part of it.
-        assert_eq!(as_paid_on(AnyMana::No, AnyMana::Type, &mana("{G}{G}"), &mana("{G}")), mana("{1}"));
+        assert_eq!(as_paid_on(AnyMana::No, AnyMana::Type, &mana("{G}{G}"), &mana("{G}")), viewed("{1}", 1));
         // No rule: the total as it is.
         assert_eq!(as_paid_on(AnyMana::No, AnyMana::No, &share, &total), total);
         // A hybrid symbol of the share is paid as generic; one of an additional cost is not.
-        assert_eq!(as_paid_on(AnyMana::No, AnyMana::Type, &mana("{G/W}"), &mana("{G/W}{U/R}")), mana("{1}{U/R}"));
+        assert_eq!(as_paid_on(AnyMana::No, AnyMana::Type, &mana("{G/W}"), &mana("{G/W}{U/R}")), viewed("{1}{U/R}", 1));
     }
 
     #[test]
@@ -1898,12 +2166,12 @@ mod tests {
         let blue = |n: u32| ManaPool([0, n, 0, 0, 0, 0]);
         let color = [stands_for(AnyMana::Color); 6];
         let any_type = [stands_for(AnyMana::Type); 6];
-        assert!(paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(1), &[0; 6], &[(color, blue(1), [0; 6])], &[], 0));
+        assert!(paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(1), &[0; 6], &[spent_as(color, blue(1), false)], &[], 0));
         assert!(!paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(2), &[0; 6], &[], &[], 0));
         // Mana as though it were of any color pays no {C} (CR 105.1); mana of any type does (CR 106.1b).
         let (share, total) = (mana("{1}{C}"), mana("{1}{C}"));
-        assert!(!paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(1), &[0; 6], &[(color, blue(1), [0; 6])], &[], 0));
-        assert!(paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(1), &[0; 6], &[(any_type, blue(1), [0; 6])], &[], 0));
+        assert!(!paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(1), &[0; 6], &[spent_as(color, blue(1), false)], &[], 0));
+        assert!(paid_with(AnyMana::No, AnyMana::No, &share, &total, &blue(1), &[0; 6], &[spent_as(any_type, blue(1), false)], &[], 0));
     }
 
     #[test]
@@ -1916,9 +2184,9 @@ mod tests {
         let blue = ManaPool([0, 1, 0, 0, 0, 0]);
         let mut white_as_red = [0u8; 6];
         white_as_red[Mana::W as usize] = 1 << Mana::R as u8;
-        assert!(paid_with(AnyMana::No, AnyMana::No, &share, &total, &ManaPool::default(), &[0; 6], &[(white_as_red, white, [0; 6])], &[], 0));
+        assert!(paid_with(AnyMana::No, AnyMana::No, &share, &total, &ManaPool::default(), &[0; 6], &[spent_as(white_as_red, white, false)], &[], 0));
         assert!(!paid_with(AnyMana::No, AnyMana::No, &share, &total, &white, &[0; 6], &[], &[], 0));
-        assert!(!paid_with(AnyMana::No, AnyMana::No, &share, &total, &ManaPool::default(), &[0; 6], &[(white_as_red, blue, [0; 6])], &[], 0));
+        assert!(!paid_with(AnyMana::No, AnyMana::No, &share, &total, &ManaPool::default(), &[0; 6], &[spent_as(white_as_red, blue, false)], &[], 0));
     }
 
     /// CR 702.51a: each creature tapped for convoke pays a hybrid symbol of a color it has, whichever of the cost's symbols

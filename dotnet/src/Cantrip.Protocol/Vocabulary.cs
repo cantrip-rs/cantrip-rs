@@ -558,6 +558,13 @@ public enum ManaSpendFilterView
     /// 702.34a; Altar of the Lost).
     /// </summary>
     FlashbackSpellsFromGraveyards = 53,
+    /// <summary>
+    /// Anything but generic costs (CR 106.6, 107.4b): only the symbols of a cost that ask for a type of mana, never a number,
+    /// {X} or {S} (Jegantha, the Wellspring).
+    /// </summary>
+    NotGenericCosts = 54,
+    /// <summary><see cref="NotGenericCosts"/> mana that may be spent only to cast spells too (Piracy).</summary>
+    SpellsNotGenericCosts = 55,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

@@ -95,6 +95,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-162](#ki-162-the-client-shows-no-duration-for-an-effect-that-changes-a-lands-types) | The client shows no duration for an effect that changes a land's types | Pri-2 | Open |
 | [KI-163](#ki-163-a-choose-question-offering-one-card-drops-its-rules-words-from-the-caption) | A choose question offering one card drops its rule's words from the caption | Pri-2 | Open |
 | [KI-164](#ki-164-an-x-paid-in-mana-is-announced-at-most-about-two-billion) | An X paid in mana is announced at most about two billion | Pri-3 | Won't fix: beyond practical scale |
+| [KI-196](#ki-196-at-most-16777215-symbols-of-a-cost-are-told-from-generic-mana-when-any-mana-pays-them) | At most 16,777,215 symbols of a cost are told from generic mana when any mana pays them | Pri-3 | Won't fix: beyond practical scale |
 | [KI-165](#ki-165-a-player-is-offered-at-most-136-actions-effects-let-them-take-at-a-later-time) | A player is offered at most 136 actions effects let them take at a later time | Pri-3 | Won't fix: beyond practical scale |
 | [KI-167](#ki-167-jotun-grunts-graveyard-choice-is-captioned-as-choosing-an-opponent) | Jötun Grunt's graveyard choice is captioned as choosing an opponent | Pri-2 | Open |
 | [KI-168](#ki-168-card-mutate-hangs-on-a-mutant-that-loops-forever) | card-mutate hangs on a mutant that loops forever | Pri-3 | Open |
@@ -1502,3 +1503,16 @@ theirs the same way. Display only.
 **Notes.** `Purpose::PutCounters(CounterKind, u8)` carries the number the question shows, so past 255 the caption says 255 (Yuna,
 Vastwood Hydra, Soulstinger, bolster, amass). Every counter is put on: the effect has its own number. The fix is a 32-bit number in
 the purpose and what the host sends. Display only.
+
+### KI-196: At most 16,777,215 symbols of a cost are told from generic mana when any mana pays them
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-3 | Won't fix: beyond practical scale | engine (`cantrip-state/src/vocab.rs`, `AsGeneric`) | 2026-12-28, Jegantha, the Wellspring |
+
+**Notes.** Where mana may be spent as though it were of any color or type (CR 609.4b), a payment views the cost's symbols as generic mana
+and counts them beside it (`ManaCost::as_generic`), so that mana that can't pay generic costs still pays them (CR 106.6). The count is
+three bytes, which a cost copied with every judgement of a payment has room for. Past 16,777,215 such symbols in one cost the rest count as
+generic mana, which only that mana can't pay. Play cannot reach it: a cost's colored symbols are those printed on the card and on the
+additional costs announced for it, each with an object or an announcement of its own, and a player would need 16 million mana that
+can't pay generic costs to notice.

@@ -611,7 +611,8 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   spent to cast spells from your hand", `SPELLS_NOT_FROM_HAND` "spend this mana only to cast a spell from anywhere other
   than your hand" (your own: a card cast from an opponent's hand is not from yours), `SPELLS_FROM_YOUR_GRAVEYARD` "spend this mana
   only to cast spells from your graveyard", `FlashbackSpellsFromGraveyards` "spend this mana only to cast spells with flashback from
-  a graveyard" (anyone's, for whatever cost),
+  a graveyard" (anyone's, for whatever cost), `NotGeneric` "this mana can't be spent to pay generic mana costs" (Jegantha, the
+  Wellspring: on anything, but only the colored, hybrid and {C} symbols of its cost),
   `ManaRestriction::Subtypes(..)` "spend this mana only to cast [subtype] [creature] spells" (`SubtypeSpells::of(Dragon)`,
   `::either(Dragon, Omen)`, `SubtypeSpells::CHOSEN_TYPE_CREATURE` for "a creature spell of the chosen type",
   `.uncounterable()` for Cavern of Souls, `.or_abilities()` for "or activate abilities of [subtype] sources",

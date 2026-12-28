@@ -1913,7 +1913,7 @@ fn life_activations(life: i64, each: u32) -> u32 {
 /// pay: what a choice can pay is a flow from the mana to the symbols (`transports`), each restricted unit only to what it
 /// may pay (CR 106.6) and none of it ever owed (no mana burn: unspent mana empties, CR 500.4), a mana ability's own cost
 /// paid with mana there before it (`Search::orders`), X's part in any of the shapes it could be paid in, the permanents tapped
-/// for the cost taken off first (`less_taps`); a unit more only adds a path. Every question asked of it is one of
+/// for the cost taken off first (`Available::taps_left`); a unit more only adds a path. Every question asked of it is one of
 /// "could this be paid" or "at most how much" (`covers_for`, `most_for`, `attack_total_payable`), none "exactly", and the
 /// permanents a cost itself taps or sacrifices are judged apart from it (#3848). A tap or sacrifice that costs mana is no
 /// such dominance (it may net nothing, or a color the cost can't use): both are kept.
