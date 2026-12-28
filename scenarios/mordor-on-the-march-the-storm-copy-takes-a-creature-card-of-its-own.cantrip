@@ -1,0 +1,64 @@
+# Mordor on the March after Mox Emerald (CR 702.40a): one copy. As each resolves Bot1 chooses a creature card in its
+# graveyard, not a target; Buried Alive is no creature card. The copy takes Elvish Visionary, the original Walking
+# Ballista, whose token has X = 0 (the ruling) and dies at once as a 0/0 (CR 704.5f). Memnite stays in the graveyard,
+# and both cards stay in exile.
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Buried Alive
+Mordor on the March
+Mox Emerald
+Swamp x5
+Elvish Visionary
+Walking Ballista
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Buried Alive.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Search(Elvish Visionary; Walking Ballista; Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mordor on the March.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+? Bot1.Mana =
+! Bot1.Choose(Buried Alive)
+Bot1.Choose(Elvish Visionary)
+Bot1.Choose(Walking Ballista)
+[T3 Bot1.Main2]
+? Bot1.Battlefield = Swamp; Mox Jet; Mox Ruby; Mox Sapphire; Mox Pearl; Mox Emerald; Elvish Visionary
+? Exile = Elvish Visionary; Walking Ballista
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Swamp; Mox Jet; Mox Ruby; Mox Sapphire; Mox Pearl; Mox Emerald
+Exile = Elvish Visionary; Walking Ballista
+Bot1.Graveyard = Mordor on the March; Buried Alive; Memnite

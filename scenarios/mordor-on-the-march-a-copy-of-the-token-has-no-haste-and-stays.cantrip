@@ -1,0 +1,63 @@
+# Phantasmal Image enters as a copy of the token Mordor on the March made: it is an Elvish Visionary without haste,
+# since haste is no part of the token's copiable values, and the end step exiles only the token (the ruling; CR 707.2).
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Bot1 Deck]
+Swamp
+Entomb
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Sol Ring
+Mordor on the March
+Island
+Phantasmal Image
+Swamp x5
+Elvish Visionary
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Entomb.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Search(Elvish Visionary)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mordor on the March.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Elvish Visionary.Keywords = Haste
+Bot1.Hand.Phantasmal Image.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Elvish Visionary#1.Token = true
+? Bot1.Battlefield.Elvish Visionary#2.Token = (absent)
+? Bot1.Battlefield.Elvish Visionary#2.Keywords = (absent)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Swamp; Island; Mox Jet; Mox Ruby; Mox Sapphire; Sol Ring; Elvish Visionary
+Bot1.Battlefield.Elvish Visionary.Token = (absent)
+Exile = Elvish Visionary
