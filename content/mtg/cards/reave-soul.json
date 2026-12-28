@@ -1,0 +1,6 @@
+{
+  "name": "Reave Soul",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature with power 3 or less."
+}
