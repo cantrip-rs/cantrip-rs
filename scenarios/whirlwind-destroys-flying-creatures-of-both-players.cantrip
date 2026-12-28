@@ -1,0 +1,77 @@
+# Whirlwind destroys all creatures with flying (CR 701.8a): Bot1's Birds of Paradise and Bot2's Pegasus Courser go, whoever controls them.
+# Both players' Grizzly Bears have no flying and survive. Whirlwind ({2}{G}{G}) is paid with four Forests on T7.
+
+[Bot1 Deck]
+Forest
+Birds of Paradise
+Forest
+Grizzly Bears
+Forest
+Whirlwind
+Forest
+Forest x20
+
+[Bot2 Deck]
+Plains
+Pegasus Courser
+Forest
+Grizzly Bears
+Plains
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Pegasus Courser.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Whirlwind.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Grizzly Bears
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Forest; Grizzly Bears; Plains; Plains
+Bot2.Graveyard = Pegasus Courser
