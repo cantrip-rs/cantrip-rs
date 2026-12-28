@@ -1,0 +1,25 @@
+# Billiard Room enters tapped, so it cannot tap for mana on the turn it is played. Once it has untapped it taps for {B}, and on a
+# later turn for {R}; a color it does not make (White) is refused.
+
+[Bot1 Deck]
+Billiard Room
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Billiard Room.Play
+? Bot1.Battlefield.Billiard Room.Tapped = true
+! Bot1.Battlefield.Billiard Room.Activate(Color: Black)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Billiard Room.Tapped = false
+! Bot1.Battlefield.Billiard Room.Activate(Color: White)
+Bot1.Battlefield.Billiard Room.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Billiard Room.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Billiard Room.Tapped = true
