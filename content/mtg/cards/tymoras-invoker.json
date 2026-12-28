@@ -1,0 +1,8 @@
+{
+  "name": "Tymora's Invoker",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Orc Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Sleight of Hand — {8}: Draw two cards."
+}
