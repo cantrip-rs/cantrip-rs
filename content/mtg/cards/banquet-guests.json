@@ -1,0 +1,11 @@
+{
+  "name": "Banquet Guests",
+  "manaCost": "{X}{G}{W}",
+  "type": "Creature — Halfling Citizen",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Affinity for Foods (This spell costs {1} less to cast for each Food you control.)\nTrample\nThis creature enters with twice X +1/+1 counters on it.\n{2}, Sacrifice a Food: This creature gains indestructible until end of turn.",
+  "keywords": [
+    "Trample"
+  ]
+}

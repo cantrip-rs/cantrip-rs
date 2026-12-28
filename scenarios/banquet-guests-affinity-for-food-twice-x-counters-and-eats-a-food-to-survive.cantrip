@@ -1,0 +1,73 @@
+# Banquet Guests: affinity for Foods (CR 702.41a), "enters with twice X +1/+1 counters on it", "{2}, Sacrifice a Food: indestructible".
+# With Golden Egg (a Food) on the battlefield, X=3 costs {2}{G}{W}, four mana where it would be five: six counters. Then the Egg is sacrificed for
+# indestructible, and Murder fails to destroy the Guests.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Golden Egg
+Banquet Guests
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Golden Egg.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Banquet Guests.Cast(X: 3)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Jet.Tapped = False
+? Bot1.Battlefield.Island.Tapped = False
+? Bot1.Mana =
+? Bot1.Battlefield.Banquet Guests.Counters.PlusOnePlusOne = 6
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Banquet Guests)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Banquet Guests.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Banquet Guests.Power = 6
+Bot1.Battlefield.Banquet Guests.Keywords = Indestructible; Trample
+Bot2.Graveyard = Murder; Island
+Bot1.Graveyard = Golden Egg
