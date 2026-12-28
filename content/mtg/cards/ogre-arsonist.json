@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Arsonist",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Ogre",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, destroy target land."
+}
