@@ -1,0 +1,61 @@
+# Tip the Scales: Giant Growth is cast on Bot1's Memnite while the spell waits, and only as it resolves does Bot1 choose the
+# Memnite over its Wall of Wood. The Memnite's toughness as it last was is 4 (CR 608.2h), so the reflexive ability gives all
+# creatures -4/-4: both Walls of Wood die and Leatherback Baloth (4/5) lives at 0/1. A Memnite that enters after the ability has
+# resolved is unaffected (CR 611.2c).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Wall of Wood
+Memnite
+Tip the Scales
+Giant Growth
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Leatherback Baloth
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Tip the Scales.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth.Power = 0
+Bot2.Battlefield.Leatherback Baloth.Toughness = 1
+Bot2.Battlefield.Wall of Wood = (absent)
+Bot1.Battlefield.Wall of Wood = (absent)
+Bot1.Battlefield.Memnite.Toughness = 1
