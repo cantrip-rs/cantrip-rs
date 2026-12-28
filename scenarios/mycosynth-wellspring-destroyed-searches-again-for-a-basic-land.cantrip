@@ -1,0 +1,52 @@
+# Mycosynth Wellspring is destroyed by Bot2's Shatter on turn 2: its ability triggers again for its controller (Bot1), who may search for a
+# basic land card into hand. Bot1 finds a Forest when it enters and an Island when it dies (the two triggers, CR 603.6a and 603.10a).
+
+[Bot1 Deck]
+Mycosynth Wellspring
+Mox Pearl
+Mox Sapphire
+Swamp
+Mountain
+Plains
+Island
+Forest
+Island
+Forest x18
+
+[Bot2 Deck]
+Black Lotus
+Shatter
+Island x5
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mycosynth Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mycosynth Wellspring)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire
+Bot1.Hand = Forest; Island; Island; Mountain; Plains; Swamp
+Bot1.Graveyard = Mycosynth Wellspring
+Bot1.Library.Count = 18
+Stack.Count = 0
+Bot1.Shuffles = 2

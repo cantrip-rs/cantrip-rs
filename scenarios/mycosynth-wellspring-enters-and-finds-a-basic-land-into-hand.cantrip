@@ -1,0 +1,41 @@
+# Mycosynth Wellspring ({2} artifact): when it enters, Bot1 may search its library for a basic land card, reveal it, put it into hand, then
+# shuffle. Bot1 pays {2} with Mox Pearl and Mox Sapphire, accepts, is refused the nonbasic Tropical Island, and finds a Forest, which goes into hand (not the battlefield).
+
+[Bot1 Deck]
+Mycosynth Wellspring
+Mox Pearl
+Mox Sapphire
+Swamp
+Mountain
+Plains
+Island
+Forest x20
+Tropical Island
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mycosynth Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Tropical Island)
+Bot1.Search(Forest)
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mycosynth Wellspring
+Bot1.Hand = Forest; Island; Mountain; Plains; Swamp
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 20
+Bot1.Shuffles = 1
+Stack.Count = 0
+Bot1.Revealed = Forest
