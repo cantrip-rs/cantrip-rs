@@ -1,0 +1,64 @@
+# Bot1's own two Elixirs. The first is Disenchanted by Bot2 in response: it is in Bot1's graveyard as the ability resolves, so it
+# is shuffled in with the rest (the 2011 ruling). The second goes in from the battlefield with the graveyard. One shuffle each
+# time, and Bot2's graveyard and library are left alone (CR 701.24).
+
+[Bot1 Deck]
+Elixir of Immortality x2
+Mox Pearl
+Mox Jet
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elixir of Immortality.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Elixir of Immortality.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Elixir of Immortality#1.Activate
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Elixir of Immortality#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Elixir of Immortality; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard =
+? Bot1.Life = 25
+? Bot1.Shuffles = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Elixir of Immortality.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 30
+Bot1.Battlefield = Mox Jet; Mox Pearl
+Bot1.Graveyard =
+Bot1.Shuffles = 2
+Bot2.Graveyard = Disenchant
+Bot2.Shuffles = 0
