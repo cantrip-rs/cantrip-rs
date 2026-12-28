@@ -1,0 +1,95 @@
+# The copy Primal Wellspring makes has the X and the mode of the spell (CR 707.10): Blaze with X = 3 is copied for 3 more damage, and
+# Izzet Charm's copy deals 2 damage to another creature, the mode chosen for the spell. Bot2 is at 36 after four Gut Shots.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Primal Amulet
+Gut Shot
+Gut Shot
+Gut Shot
+Gut Shot
+Sol Ring
+Blaze
+Izzet Charm
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Life]
+Bot2: 40
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Primal Amulet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gut Shot.Cast(Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Primal Wellspring.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Blaze.Cast(Bot2; X: 3)
+[T5 Bot1.Main2]
+? Bot2.Life = 30
+[T6 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Primal Wellspring.Activate(Color: Red)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Izzet Charm.Cast
+Bot1.Modes(2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears#2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard.Grizzly Bears#2.Power = 2
+Bot2.Battlefield.Count = 2
+Bot2.Life = 30
