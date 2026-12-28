@@ -1,0 +1,8 @@
+{
+  "name": "Fulminator Mage",
+  "manaCost": "{1}{B/R}{B/R}",
+  "type": "Creature — Elemental Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice this creature: Destroy target nonbasic land."
+}
