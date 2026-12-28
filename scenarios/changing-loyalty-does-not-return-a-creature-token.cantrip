@@ -1,0 +1,40 @@
+# A token that dies ceases to exist (CR 111.7), so Changing Loyalty has nothing to return: of Dragon Fodder's two
+# Goblins, the enchanted one dies to Shock and only the other is left.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Dragon Fodder
+Changing Loyalty
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Changing Loyalty.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot1.Battlefield.Mountain.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Mountain; Mox Jet; Mox Sapphire; Mox Pearl; Goblin Token
+Bot1.Graveyard.Count = 3

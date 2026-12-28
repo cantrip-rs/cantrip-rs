@@ -1,0 +1,58 @@
+# Changing Loyalty {1}{B}, cast with flash in Bot2's end step and replicated once for {2} (CR 702.56a): the copy
+# resolves first and becomes a token Aura (CR 608.3f) on its new target, Bot1's Ornithopter; the original enchants
+# Bot2's Memnite. On turn 3 Bot1 kills both creatures: each returns under Bot1's control (CR 110.2a), Memnite though
+# Bot2 owns it. The Aura card goes to the graveyard, the token ceases to exist. A land is refused as a target.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Ornithopter
+Changing Loyalty
+Disfigure
+Disfigure
+Swamp x20
+
+[Bot2 Deck]
+Island
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T2 Bot2.End]
+! Bot1.Hand.Changing Loyalty.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Changing Loyalty.Cast(Bot2.Battlefield.Memnite; Kicked: 1)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Bot1.Mana =
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Changing Loyalty#1.Token = true
+? Bot1.Battlefield.Changing Loyalty#1.AttachedTo = Ornithopter
+? Bot1.Battlefield.Changing Loyalty#2.Token = (absent)
+? Bot1.Battlefield.Changing Loyalty#2.AttachedTo = Memnite
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Swamp; Mox Jet; Mox Sapphire; Mox Pearl; Memnite; Ornithopter
+Bot2.Battlefield = Island
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard.Count = 3
