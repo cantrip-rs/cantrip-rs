@@ -1,0 +1,6 @@
+{
+  "name": "Imaginary Threats",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Creatures target opponent controls attack this turn if able. During that player's next untap step, creatures they control don't untap.\nCycling {2} ({2}, Discard this card: Draw a card.)"
+}

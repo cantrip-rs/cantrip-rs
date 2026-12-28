@@ -1,0 +1,36 @@
+# Imaginary Threats' Cycling {2} (CR 702.29a): on turn 1 Bot1 has one Island, one mana, and the cycling is refused with no other
+# source to pay. On turn 3 a second Island is played and both Islands pay {2}: the card is discarded, and Bot1 draws a card.
+
+[Bot1 Deck]
+Island
+Imaginary Threats
+Island
+Island
+Island
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Imaginary Threats.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Imaginary Threats.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Imaginary Threats
+Bot1.Hand.Count = 6

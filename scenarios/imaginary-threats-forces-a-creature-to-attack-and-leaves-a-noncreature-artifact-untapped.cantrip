@@ -1,0 +1,58 @@
+# Imaginary Threats, cast on Bot2's turn 4 before attackers, forces Grizzly Bears, a creature that is not an artifact, to attack:
+# an empty attack is refused. Bot2's Mox Emerald, an artifact that is not a creature, is tapped for mana before the spell
+# resolves. "During that player's next untap step, creatures they control don't untap": on turn 6 the Bears stay tapped, and
+# the Mox, which is not a creature, untaps in the same untap step, so it is untapped at the end of the scenario (turn 6).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Imaginary Threats
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Grizzly Bears
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Imaginary Threats.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Grizzly Bears > Bot1)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Tapped = true
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Imaginary Threats
+Bot1.Life = 18
+Bot2.Battlefield.Mox Emerald.Tapped = false
