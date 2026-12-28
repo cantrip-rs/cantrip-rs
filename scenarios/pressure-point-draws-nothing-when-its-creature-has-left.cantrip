@@ -1,0 +1,38 @@
+# Omniscience makes every spell free. Bot1 answers its own Pressure Point with Unsummon. The only target is illegal as the spell
+# would resolve, so it does nothing at all (CR 608.2b): no card is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Pressure Point
+Unsummon
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Pressure Point.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Pressure Point; Unsummon; Show and Tell; Black Lotus
+Bot1.Library.Count = 20

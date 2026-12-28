@@ -1,0 +1,6 @@
+{
+  "name": "Pressure Point",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Tap target creature.\nDraw a card."
+}

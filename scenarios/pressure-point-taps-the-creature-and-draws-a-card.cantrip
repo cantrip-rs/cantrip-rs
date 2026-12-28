@@ -1,0 +1,31 @@
+# Pressure Point: "Tap target creature. Draw a card." Bot1 casts it on turn 3 at Bot2's Memnite (Plains and one more land paid): the Memnite is tapped and Bot1 draws the spell's card. Library 20 - 1 (turn 3 draw) - 1 (spell draw) = 18.
+
+[Bot1 Deck]
+Pressure Point
+Plains x6
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Pressure Point.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Graveyard = Pressure Point
+Bot1.Library.Count = 18
