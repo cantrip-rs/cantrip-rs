@@ -1,0 +1,40 @@
+# "Whenever one or more Pirates you control deal damage" means permanents (CR 109.2). Artificial Evolution makes Malcolm look
+# for Goblins; Tarfire, a Kindred Instant that is a Goblin, deals 2 damage to Bot2 as a spell, so nothing triggers.
+
+[Bot1 Deck]
+Gleemox x4
+Malcolm, Keen-Eyed Navigator
+Artificial Evolution
+Tarfire
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Malcolm, Keen-Eyed Navigator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Malcolm, Keen-Eyed Navigator)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pirate)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tarfire.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Treasure Token = (absent)

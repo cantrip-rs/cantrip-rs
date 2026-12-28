@@ -1,0 +1,35 @@
+# "Whenever one or more Pirates you control deal damage to your opponents" (CR 120.3, 603.2c). Malcolm stays home; on turn 3 Memnite,
+# an artifact creature that is not a Pirate, attacks Bot2 and deals 1 (Bot2 at 19). No Treasure appears.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Malcolm, Keen-Eyed Navigator
+Memnite
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Malcolm, Keen-Eyed Navigator.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Treasure Token = (absent)
