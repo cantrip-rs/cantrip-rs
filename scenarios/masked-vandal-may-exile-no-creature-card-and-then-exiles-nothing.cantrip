@@ -1,0 +1,56 @@
+# "You may": with no card exiled the targeted Mox stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Entomb
+Masked Vandal
+Swamp x3
+Gray Ogre
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Masked Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Exile =
+Bot2.Battlefield = Mox Pearl; Mox Ruby
+Bot1.Graveyard.Count = 5

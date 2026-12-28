@@ -1,0 +1,62 @@
+# The target is chosen as the ability goes on the stack (CR 603.3d), the creature card as it resolves: Grizzly Bears of the two
+# is exiled, then Mox Pearl. Masked Vandal is every creature type by its changeling, in the hand too (CR 702.73a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Entomb
+Masked Vandal
+Swamp x3
+Gray Ogre
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+? Bot1.Hand.Masked Vandal.Subtypes = (every creature type)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Masked Vandal.Cast
+? Bot1.Mana = {G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Exile = Grizzly Bears; Mox Pearl
+Bot2.Battlefield = Mox Ruby
+Bot1.Graveyard = Black Lotus; Entomb; Entomb; Gray Ogre
+Bot1.Battlefield.Masked Vandal.Power = 1
+Bot1.Battlefield.Masked Vandal.Toughness = 3
+Bot1.Battlefield.Masked Vandal.Keywords = Changeling

@@ -1,0 +1,48 @@
+# Bot2 sacrifices Black Lotus, the only target, for mana in response: the ability does not resolve (CR 608.2b), so no creature card
+# is asked for and Gray Ogre stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Masked Vandal
+Swamp x4
+Gray Ogre
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Gray Ogre)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Masked Vandal.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile =
+Bot1.Graveyard = Black Lotus; Entomb; Gray Ogre
+Bot2.Graveyard = Black Lotus
