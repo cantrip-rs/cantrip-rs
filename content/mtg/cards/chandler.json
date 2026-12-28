@@ -1,0 +1,8 @@
+{
+  "name": "Chandler",
+  "manaCost": "{4}{R}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{R}{R}{R}, {T}: Destroy target artifact creature."
+}
