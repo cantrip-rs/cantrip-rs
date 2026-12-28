@@ -1,0 +1,6 @@
+{
+  "name": "Strafe",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Strafe deals 3 damage to target nonred creature."
+}

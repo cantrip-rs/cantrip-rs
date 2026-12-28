@@ -1,0 +1,30 @@
+# Strafe ({R}): 3 damage to target nonred creature. Turn 2: Bot2 has a Phyrexian Walker (colourless, 0/3).
+# Turn 3: Mountain pays {R} and the Walker takes 3 and dies. A 2-damage Strafe would leave it alive.
+
+[Bot1 Deck]
+Strafe
+Mountain
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strafe.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Phyrexian Walker
+Bot1.Graveyard = Strafe

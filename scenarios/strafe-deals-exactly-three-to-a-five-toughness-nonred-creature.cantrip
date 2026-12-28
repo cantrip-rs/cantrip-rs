@@ -1,0 +1,38 @@
+# Strafe ({R}): 3 damage to target nonred creature. Turn 2: Bot2 casts a Dragon Turtle (3/5, blue), paid by Island, Mox Sapphire and Mox Jet.
+# Turn 3: Mountain pays {R}; the Turtle survives with exactly 3 damage marked. A 4-damage Strafe leaves it at 4.
+
+[Bot1 Deck]
+Strafe
+Mountain
+Island x20
+
+[Bot2 Deck]
+Dragon Turtle
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Strafe.Cast(Bot2.Battlefield.Dragon Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Dragon Turtle.Damage = 3
+Bot1.Graveyard = Strafe
