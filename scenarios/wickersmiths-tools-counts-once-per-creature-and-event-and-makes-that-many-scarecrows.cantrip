@@ -1,0 +1,105 @@
+# Wickersmith's Tools: one charge counter per creature per event of -1/-1 counters put on it, whoever puts them on
+# whosever creature: Bot2's Encumbered Reejerey entering with three gives one. Two on one creature at once
+# give one (Plague Belcher), one on each of two creatures at once give two (The Reaper), and a persist creature entering
+# with one counts too (CR 122.6). Its last ability makes a tapped Scarecrow for each counter it had when sacrificed.
+
+[Bot1 Deck]
+Black Lotus
+Wickersmith's Tools
+Black Lotus
+Black Lotus
+Plague Belcher
+Putrid Goblin
+Mox Ruby
+Shock
+Black Lotus
+The Reaper, King No More
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Encumbered Reejerey
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Wickersmith's Tools.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Encumbered Reejerey.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Wickersmith's Tools.Counters.Charge = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Belcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wickersmith's Tools.Counters.Charge = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Putrid Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Putrid Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wickersmith's Tools.Counters.Charge = 3
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Reaper, King No More.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Plague Belcher; Putrid Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wickersmith's Tools.Counters.Charge = 5
+[T11 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Wickersmith's Tools.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scarecrow Token#5.Tapped = True
+Bot1.Battlefield.Scarecrow Token#6 = (absent)
+Bot1.Battlefield.Scarecrow Token#1.Power = 2
+Bot1.Battlefield.Scarecrow Token#1.Toughness = 2
+Bot1.Battlefield.Scarecrow Token#1.Colors = (absent)
