@@ -1,0 +1,32 @@
+# With no card in hand Sage of Ancient Lore is 0/0: it is put into the graveyard before its ability can resolve (CR 704.5f), and the
+# card is drawn all the same (CR 113.7a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Sage of Ancient Lore
+Ornithopter
+Memnite
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sage of Ancient Lore.Cast
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Sage of Ancient Lore; Black Lotus
+Bot1.Hand = Forest
