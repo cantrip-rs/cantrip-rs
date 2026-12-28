@@ -1,0 +1,47 @@
+# Lavinia, Foil to Conspiracy: "Whenever you cast your second spell each turn, investigate" (CR 601.2i, 603.2, 701.16a). Turn 1: Bot1 casts
+# three Moxen and then Lavinia ({1}{W/U}{W/U}: Pearl W, Sapphire U, Emerald generic); the Moxen were its spells before it arrived.
+# Turn 3: Bot1's first spell is Mox Jet, its second is Memnite, and the second one investigates once.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lavinia, Foil to Conspiracy
+Mox Jet
+Memnite
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lavinia, Foil to Conspiracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+# The first spell of the turn: no investigation.
+? Bot1.Battlefield.Clue Token = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Types = Artifact
+Bot1.Battlefield.Lavinia, Foil to Conspiracy.Power = 2
+Bot1.Battlefield.Lavinia, Foil to Conspiracy.Toughness = 3

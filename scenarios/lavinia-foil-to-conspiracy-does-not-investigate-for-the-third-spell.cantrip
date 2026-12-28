@@ -1,0 +1,45 @@
+# Lavinia, Foil to Conspiracy counts the spells of the turn, those cast before it entered included (the ruling). On turn 1
+# Black Lotus and Lavinia are Bot1's first and second spells, and Memnite, the third, investigates nothing. On turn 3 Memnite
+# is the first, Ornithopter the second, which investigates, and Mox Jet the third: one Clue.
+
+[Bot1 Deck]
+Black Lotus
+Lavinia, Foil to Conspiracy
+Memnite
+Memnite
+Ornithopter
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lavinia, Foil to Conspiracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Clue Token#2 = (absent)
