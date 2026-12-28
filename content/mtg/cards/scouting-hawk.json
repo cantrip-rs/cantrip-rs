@@ -1,0 +1,11 @@
+{
+  "name": "Scouting Hawk",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Bird",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nKeen Sight — When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+  "keywords": [
+    "Flying"
+  ]
+}
