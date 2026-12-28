@@ -1,0 +1,6 @@
+{
+  "name": "Liberating Combustion",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Liberating Combustion deals 6 damage to target creature. You may search your library and/or graveyard for a card named Chandra, Pyrogenius, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
