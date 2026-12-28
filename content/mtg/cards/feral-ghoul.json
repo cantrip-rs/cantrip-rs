@@ -1,0 +1,11 @@
+{
+  "name": "Feral Ghoul",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Mutant",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace\nWhenever another creature you control dies, put a +1/+1 counter on this creature.\nWhen this creature dies, each opponent gets a number of rad counters equal to its power.",
+  "keywords": [
+    "Menace"
+  ]
+}
