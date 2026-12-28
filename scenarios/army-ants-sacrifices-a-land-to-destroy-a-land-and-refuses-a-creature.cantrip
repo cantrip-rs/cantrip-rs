@@ -1,0 +1,47 @@
+# Army Ants {T}, Sacrifice a land: Destroy target land. Army Ants is cast on T1 paid by Mountain ({R}), Mox Jet ({B}) and Mox Emerald. On T3 it sacrifices its controller's Mountain to destroy Bot2's Forest.
+# Refused: Bot2's Ornithopter (a creature, not a land). Army Ants is untapped on T3 (cast on T1).
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Emerald
+Army Ants
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Army Ants.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Army Ants.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Army Ants.Activate(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Graveyard = Forest
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard = Mountain
+Bot1.Battlefield = Mox Jet; Mox Emerald; Army Ants
