@@ -1,0 +1,46 @@
+# Ulvenwald Mysteries: "Whenever a nontoken creature you control dies" (CR 700.4, 603.10a, 111.7). Only creatures Bot1 controls count.
+# Bot2 casts its own Memnite on turn 2 and bolts it: a nontoken creature Bot2 controls dies, so Bot1 investigates nothing.
+# Bot1 has no Clue token afterwards.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Ulvenwald Mysteries
+Island x25
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ulvenwald Mysteries.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield.Ulvenwald Mysteries.Types = Enchantment
