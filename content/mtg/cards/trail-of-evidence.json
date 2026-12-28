@@ -1,0 +1,6 @@
+{
+  "name": "Trail of Evidence",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast an instant or sorcery spell, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}

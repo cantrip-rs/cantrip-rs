@@ -1,0 +1,35 @@
+# Trail of Evidence (CR 603.1): "Whenever you cast an instant or sorcery spell, investigate." Bot1 casts Trail with three Moxen on turn 1, then on turn 3
+# casts Hard Evidence (a sorcery): the cast makes one Clue, and Hard Evidence makes a Crab and a second Clue.
+
+[Bot1 Deck]
+Trail of Evidence
+Hard Evidence
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trail of Evidence.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hard Evidence.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#1.Token = true
+Bot1.Battlefield.Clue Token#2.Token = true
+Bot1.Battlefield.Clue Token#3 = (absent)
+Bot1.Battlefield.Crab Token.Token = true
