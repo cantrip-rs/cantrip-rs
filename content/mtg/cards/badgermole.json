@@ -1,0 +1,8 @@
+{
+  "name": "Badgermole",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Badger Mole",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, earthbend 2. (Target land you control becomes a 0/0 creature with haste that's still a land. Put two +1/+1 counters on it. When it dies or is exiled, return it to the battlefield tapped.)\nCreatures you control with +1/+1 counters on them have trample."
+}

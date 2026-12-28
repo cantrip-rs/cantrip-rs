@@ -1,0 +1,45 @@
+# Badgermole: "When this creature enters, earthbend 2" (CR 701.66) makes the Forest a 0/0 creature with haste and two +1/+1
+# counters; "creatures you control with +1/+1 counters on them have trample" gives the Forest trample and Badgermole, with no
+# counter, none. Bot2's Arcbound Worker has a counter and no trample: it is not Bot1's.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Emerald
+Badgermole
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Arcbound Worker
+Forest x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Badgermole.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Forest.Power = 2
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Forest.Keywords = Haste; Trample
+Bot1.Battlefield.Badgermole.Keywords = (absent)
+Bot2.Battlefield.Arcbound Worker.Keywords = (absent)
