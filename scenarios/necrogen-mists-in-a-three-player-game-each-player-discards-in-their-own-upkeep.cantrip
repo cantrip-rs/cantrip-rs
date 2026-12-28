@@ -1,0 +1,41 @@
+# Necrogen Mists in a game of three: Bot2 discards at its upkeep on turn 2, Bot3 at its own on turn 3 and Bot1 at its own
+# on turn 4, one card each.
+
+[Bot1 Deck]
+Necrogen Mists
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Bot3 Deck]
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Necrogen Mists.Cast
+Bot2.Choose(Forest)
+[T2 Bot2.Main1]
+? Bot1.Graveyard.Count = 0
+? Bot2.Graveyard = Forest
+? Bot3.Graveyard.Count = 0
+Bot3.Choose(Mountain)
+Bot1.Choose(Swamp)
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Graveyard = Swamp
+Bot2.Graveyard = Forest
+Bot3.Graveyard = Mountain
