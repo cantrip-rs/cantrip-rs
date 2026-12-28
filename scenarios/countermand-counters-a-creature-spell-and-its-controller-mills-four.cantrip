@@ -1,0 +1,42 @@
+# Bot2 casts Acolyte of Xathrid, a creature spell; Bot1 counters it with Countermand. Bot2, the spell's controller, mills four.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Countermand
+4 Island
+10 Island
+
+[Bot2 Deck]
+Swamp
+Acolyte of Xathrid
+5 Swamp
+10 Swamp
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Acolyte of Xathrid.Cast
+? Stack = Acolyte of Xathrid
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Countermand.Cast(Acolyte of Xathrid)
+? Stack = Countermand; Acolyte of Xathrid
+
+[Expect]
+Turn = 2
+ActivePlayer = Bot2
+Stack.Count = 0
+Bot1.Graveyard = Countermand
+Bot2.Graveyard.Count = 5
+Bot2.Library.Count = 5
+Bot2.Battlefield = Swamp
+Bot1.Library.Count = 12
