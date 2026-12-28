@@ -1,0 +1,12 @@
+{
+  "name": "The Balrog of Moria",
+  "manaCost": "{4}{B}{B}{R}",
+  "type": "Legendary Creature — Avatar Demon",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "Trample, haste\nWhen The Balrog of Moria dies, you may exile it. When you do, for each opponent, exile up to one target creature that player controls.\nCycling {3}{R} ({3}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, create two Treasure tokens.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

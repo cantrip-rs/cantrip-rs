@@ -1,0 +1,34 @@
+# The Balrog of Moria's "Cycling {3}{R}" is refused with six mana of black, blue and white (Jet, Pearl, Sapphire and Black Lotus), since none of it is {R}
+# (CR 602.2b, 601.2g). No Treasure is created and the Balrog stays in hand; only the Lotus, sacrificed for its mana, is in the graveyard.
+
+[Bot1 Deck]
+The Balrog of Moria
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.The Balrog of Moria.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Graveyard = Black Lotus
+Exile.Count = 0
+Bot2.Life = 20

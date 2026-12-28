@@ -1,0 +1,56 @@
+# The same turn-1 Balrog, killed by Bot2's Murder on turn 2, but Bot1 declines the may-exile (CR 603.12: the reflexive trigger never happens when the
+# "you may" is declined). The Balrog stays in Bot1's graveyard, and Bot2's Memnite is untouched on the battlefield: nothing is exiled.
+
+[Bot1 Deck]
+The Balrog of Moria
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Plains
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Memnite
+Swamp
+Murder
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.The Balrog of Moria.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Murder.Cast(Target: Bot1.Battlefield.The Balrog of Moria)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = The Balrog of Moria; Black Lotus
+Bot2.Battlefield = Memnite; Mox Jet; Mox Ruby; Swamp
+Bot2.Graveyard = Murder
