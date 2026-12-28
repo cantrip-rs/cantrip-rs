@@ -1,0 +1,6 @@
+{
+  "name": "Vexing Bauble",
+  "manaCost": "{1}",
+  "type": "Artifact",
+  "oracleText": "Whenever a player casts a spell, if no mana was spent to cast it, counter that spell.\n{1}, {T}, Sacrifice this artifact: Draw a card."
+}

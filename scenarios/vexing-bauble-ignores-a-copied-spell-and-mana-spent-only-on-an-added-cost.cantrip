@@ -1,0 +1,55 @@
+# Vexing Bauble and mana spent: Fork's copy of Lightning Bolt was not cast (CR 707.10), so nothing triggers for it and it resolves. The
+# opponent's Gush, cast by returning two Islands, costs {1} more with Sphere of Resistance: mana was spent, though none on its mana
+# cost, so nothing triggers (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Vexing Bauble
+Lightning Bolt
+Fork
+Forest x20
+
+[Bot2 Deck]
+Island x4
+Sphere of Resistance
+Gush
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vexing Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Fork.Cast(Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack = Lightning Bolt; Lightning Bolt
+[T2 Bot2.Main1]
+? Bot2.Life = 14
+Bot2.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sphere of Resistance.Cast
+[T6 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Gush.Cast(Ability: Return)
+Bot2.Choose(Island; Island)
+? Stack.Count = 1
+? Bot2.Hand.Count = 8
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Vexing Bauble.Tapped = false
+Bot2.Graveyard = Gush
+Bot2.Hand.Count = 10

@@ -1,0 +1,72 @@
+# Vexing Bauble: "Whenever a player casts a spell, if no mana was spent to cast it, counter that spell." The opponent's Mox and
+# its controller's Sol Ring, reduced to {0} by Etherium Sculptor, are countered; a Grizzly Bears paid with mana is not.
+# "{1}, {T}, Sacrifice this artifact: Draw a card.", used while the trigger waits for the opponent's second Mox: the Bauble is gone, a
+# card is drawn, and the Mox is countered all the same (CR 113.7a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Vexing Bauble
+Etherium Sculptor
+Sol Ring
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Sapphire
+Forest x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Etherium Sculptor.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vexing Bauble.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 6
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Sol Ring
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vexing Bauble.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Mox Sapphire; Mox Ruby
+Bot1.Graveyard = Vexing Bauble; Sol Ring
+Bot1.Hand.Count = 1
+Stack.Count = 0
