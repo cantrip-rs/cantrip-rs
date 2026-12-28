@@ -1,0 +1,6 @@
+{
+  "name": "Plummet",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with flying."
+}
