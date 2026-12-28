@@ -798,3 +798,36 @@ fn a_waiting_replacement_offers_what_it_is_about_and_a_source_it_names() {
         assert!(!sources.contains(&id), "{what}");
     }
 }
+
+/// Two cards that print the same prevention, the first beside another (Glittering Lion and Lynx, with a line of their own).
+const fn warded(name: &'static str, preventions: &'static [PreventionDef]) -> CardDef {
+    CardDef { name, types: TypeSet::of(&[CardType::Creature]), power: Some(3), toughness: Some(3), preventions, ..CardDef::BLANK }
+}
+static WARDED: CardDef = warded("Prevention Test Warded", &[prevention::ALL_DAMAGE_TO_THIS, prevention::ALL_DAMAGE_TO_YOU]);
+static LIKE_WARDED: CardDef = warded("Prevention Test Like Warded", &[prevention::ALL_DAMAGE_TO_THIS]);
+
+/// CR 113.10, 613.1f: `EffectKind::LosePrevention` takes the one static ability it names from the object it is about. Its other
+/// prevention stays, another object with the ability keeps it, and every instance goes whichever card prints it (CR 113.10b).
+#[test]
+fn a_prevention_ability_lost_alone_leaves_the_others() {
+    let cards: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &WARDED, &LIKE_WARDED])));
+    let mut game = Game::new(cards, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    game.state.update_turn(|t| t.number = 1);
+    let mut put = |card: &'static CardDef, owner: PlayerId| {
+        let id = game.state.push_obj(Obj::new(cards.id_of(card), owner, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, id);
+        id
+    };
+    let (source, warded, twin, like) = (put(&BEAR, THEM), put(&WARDED, YOU), put(&WARDED, THEM), put(&LIKE_WARDED, YOU));
+    let mut cx = cx(&mut game);
+    let hit = |cx: &mut Cx, to: Target| damage(cx, source, to, 1, false);
+    assert_eq!(hit(&mut cx, Target::Object(warded)), 0, "it has the ability");
+    for lost in [warded, like] {
+        let kind = EffectKind::LosePrevention { card: cards.id_of(&WARDED), index: 0 };
+        cantrip_api::Game::add_effect(&mut cx, lost, lost, kind, Duration::EndOfTurn);
+    }
+    assert_eq!(hit(&mut cx, Target::Object(warded)), 1, "the ability is lost");
+    assert_eq!(hit(&mut cx, Target::Player(YOU)), 0, "the other one is not");
+    assert_eq!(hit(&mut cx, Target::Object(twin)), 0, "nor is another object's");
+    assert_eq!(hit(&mut cx, Target::Object(like)), 1, "the same ability is lost whichever card prints it");
+}

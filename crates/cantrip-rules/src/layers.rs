@@ -2300,6 +2300,7 @@ fn part_rank(kind: &EffectKind) -> u8 {
         | EffectKind::LoseBandsWithOthers
         | EffectKind::LoseFlanking
         | EffectKind::LoseEnchant(_)
+        | EffectKind::LosePrevention { .. }
         | EffectKind::SetColors(_) => 1,
         EffectKind::AddTypes(_) | EffectKind::AddSupertypes(_) => 2,
         EffectKind::SetCreatureType(_) | EffectKind::SetLandType(_) => 3,
@@ -4238,6 +4239,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::AddAbility(_)
         | EffectKind::Enchant(_)
         | EffectKind::LoseEnchant(_)
+        | EffectKind::LosePrevention { .. }
         | EffectKind::MustAttack
         | EffectKind::Toxic(_) => Layer::Ability,
         EffectKind::SetPt(..) | EffectKind::SetPower(_) | EffectKind::SetToughness(_) => Layer::PtSet,
@@ -4294,6 +4296,16 @@ fn lose_bands_with_others(cards: &CardTable, chars: &mut Chars) {
 fn lose_flanking(cards: &CardTable, chars: &mut Chars) {
     for slot in &mut chars.abilities {
         if slot.is_some_and(|a| matches!(cards.ability(a), AbilityDef::Triggered(t) if t.flanking)) {
+            *slot = None;
+        }
+    }
+}
+
+/// CR 113.10b: every instance of the prevention ability `card` prints `index`th that it was given (`AbilityDef::Prevention`) by this
+/// timestamp goes.
+fn lose_prevention(cards: &CardTable, card: CardId, index: u8, chars: &mut Chars) {
+    for slot in &mut chars.abilities {
+        if slot.is_some_and(|a| matches!(cards.ability(a), AbilityDef::Prevention(given) if cards.same_prevention(card, index, &given.rule))) {
             *slot = None;
         }
     }
@@ -4426,6 +4438,9 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
                 }
                 chars.abilities = kept;
             }
+            // A prevention ability lost: the instances given it by now go here, one given later is kept (CR 613.7, 113.10c). The printed
+            // one, which every such effect is later than, is no field of `Chars`: `CardTable::lost_prevention` answers for it.
+            (Layer::Ability, EffectKind::LosePrevention { card, index }) => lose_prevention(cards, card, index, chars),
             // A gained "this creature attacks each combat if able" (Carnage, Crimson Chaos). Goad and "attacks that player this
             // combat if able" are effects, not abilities: they are read from the effects as attackers are declared.
             (Layer::Ability, EffectKind::MustAttack) => chars.must_attack += 1,
