@@ -1,0 +1,42 @@
+# The Cabbage Merchant: "Whenever an opponent casts a noncreature spell, create a Food token" (CR 603.2, 111.10b). Bot2's
+# Lotus Petal is a noncreature artifact spell, so the cast triggers Bot1's Merchant once and Bot1 gets one Food. Black Lotus
+# pays the {2}{G} of the Merchant on turn 1 (three green from the one activation).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+The Cabbage Merchant
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Lotus Petal
+Forest
+Llanowar Elves
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Cabbage Merchant.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; The Cabbage Merchant
+[T2 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Food Token; Forest; The Cabbage Merchant
+? Bot2.Battlefield = Lotus Petal
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Food Token; Forest; The Cabbage Merchant
