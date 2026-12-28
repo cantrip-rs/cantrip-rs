@@ -1,0 +1,6 @@
+{
+  "name": "Lava Spike",
+  "manaCost": "{R}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Lava Spike deals 3 damage to target player or planeswalker."
+}
