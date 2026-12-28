@@ -1,0 +1,35 @@
+# Meteor Blast ({X}{R}{R}{R}) with X = 1: four mana, three of it red (two Mountains and Mox Ruby) and Mox Jet for the generic. It deals 4 damage to
+# each of its one target: Bot2 goes from 20 to 16. Meteor Blast goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Meteor Blast
+Mountain
+Mox Ruby
+Mox Jet
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Meteor Blast.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 16
+Bot1.Graveyard = Meteor Blast

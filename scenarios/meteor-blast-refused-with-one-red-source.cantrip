@@ -1,0 +1,29 @@
+# Meteor Blast ({X}{R}{R}{R}) with X = 1 needs three red; Mox Ruby and a Mountain give two, so it is refused (Mana: short; the colour is missing even at X = 0).
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Meteor Blast
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Meteor Blast.Cast(X: 1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Count = 4
