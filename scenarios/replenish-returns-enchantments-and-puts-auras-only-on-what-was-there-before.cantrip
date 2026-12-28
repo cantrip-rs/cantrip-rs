@@ -1,0 +1,54 @@
+# Replenish returns the enchantment cards of its caster's graveyard at once. Holy Strength and Pacifism can enchant only what
+# was on the battlefield before, so they go on Bot2's Memnite (the caster's enchantments on an opponent's permanent, the
+# ruling 2005-08-01) and not on Gravebreaker Lamia, an enchantment creature returning with them; with one host neither is
+# asked. Curse of Opulence goes on the player its caster picks (CR 303.4f), and Wild Growth, with no land to enchant, stays in the
+# graveyard (CR 303.4g). Lamia enters and searches. Memnite, an artifact, is no enchantment card and stays.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+One with Nothing
+Holy Strength
+Pacifism
+Gravebreaker Lamia
+Curse of Opulence
+Wild Growth
+Replenish
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Replenish.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+
+[Expect]
+Bot1.Battlefield.Gravebreaker Lamia.Power = 4
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+Bot1.Battlefield.Pacifism.AttachedTo = Memnite
+Bot1.Battlefield.Curse of Opulence.AttachedTo = Bot2
+Bot1.Battlefield.Wild Growth = (absent)
