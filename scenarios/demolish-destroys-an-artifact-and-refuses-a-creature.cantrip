@@ -1,0 +1,54 @@
+# Demolish {3}{R} ("destroy target artifact or land"): paid exactly by Mountain and three moxen. Destroys Bot2's Ornithopter (an artifact creature).
+# Refused: Bot2's Llanowar Elves (a creature, neither artifact nor land). Mox Sapphire stays untapped.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Demolish
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Demolish.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Demolish.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot1.Graveyard = Demolish
+Bot1.Battlefield = Mountain; Mox Jet; Mox Emerald; Mox Pearl; Mox Sapphire
