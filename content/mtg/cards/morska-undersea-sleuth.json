@@ -1,0 +1,8 @@
+{
+  "name": "Morska, Undersea Sleuth",
+  "manaCost": "{G}{W}{U}",
+  "type": "Legendary Creature — Vedalken Fish Detective",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "You have no maximum hand size.\nAt the beginning of your upkeep, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you draw your second card each turn, put two +1/+1 counters on Morska."
+}
