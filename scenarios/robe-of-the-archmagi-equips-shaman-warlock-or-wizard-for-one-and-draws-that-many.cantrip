@@ -1,0 +1,85 @@
+# Robe of the Archmagi ({2}{U}): "equip Shaman, Warlock, or Wizard {1}" moves it onto a Goblin Shaman, a Frog Warlock and a
+# Wizard for one mana each, and is refused on Hill Giant, which the {4} equip takes. The Giant's 3 combat damage draws 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Robe of the Archmagi
+Goblin Chirurgeon
+Burrog Banemaker
+Fugitive Wizard
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Chirurgeon.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Robe of the Archmagi.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Robe of the Archmagi.Activate(Goblin Chirurgeon; Ability: Shaman)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Robe of the Archmagi.AttachedTo = Goblin Chirurgeon
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Burrog Banemaker.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Robe of the Archmagi.Activate(Burrog Banemaker; Ability: Shaman)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Robe of the Archmagi.AttachedTo = Burrog Banemaker
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Robe of the Archmagi.Activate(Fugitive Wizard; Ability: Shaman)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Robe of the Archmagi.AttachedTo = Fugitive Wizard
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+[T9 Bot1.Main1]
+! Bot1.Battlefield.Robe of the Archmagi.Activate(Hill Giant; Ability: Shaman)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Robe of the Archmagi.Activate(Hill Giant; Ability: Equip {4})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+[T9 Bot1.CombatDamage]
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+
+[Expect]
+Bot2.Life = 17

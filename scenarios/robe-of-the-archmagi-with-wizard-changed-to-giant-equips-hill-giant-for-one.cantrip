@@ -1,0 +1,54 @@
+# Artificial Evolution changes Robe of the Archmagi's "Wizard" to "Giant" (CR 612.2): Hill Giant is then equipped for {1},
+# and the Wizard no longer is.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Black Lotus
+Robe of the Archmagi
+Fugitive Wizard
+Artificial Evolution
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Robe of the Archmagi.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Robe of the Archmagi)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wizard)
+Bot1.Modes(Giant)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Robe of the Archmagi.Activate(Fugitive Wizard; Ability: Shaman)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Robe of the Archmagi.Activate(Hill Giant; Ability: Shaman)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Robe of the Archmagi.AttachedTo = Hill Giant
