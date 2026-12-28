@@ -1,0 +1,40 @@
+# Final Parting (CR 701.23d, 701.23e): two cards must be found; Bot1 puts Hill Giant in hand and Grizzly Bears into the graveyard,
+# nothing is revealed, and the library is shuffled once.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Final Parting
+Swamp
+Swamp
+Swamp
+Grizzly Bears
+Hill Giant
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Final Parting.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search()
+Bot1.Search(Grizzly Bears; Hill Giant)
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Bot1.Hand.Hill Giant.Colors = Red
+Bot1.Graveyard.Grizzly Bears.Colors = Green
+Bot1.Graveyard.Hill Giant = (absent)
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)

@@ -1,0 +1,41 @@
+# With one card in the library that one is found (CR 701.23d) and goes to the hand, the first destination named (the ruling on
+# Jarad's Orders, the same words). A second copy with an empty library finds nothing and still shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Final Parting
+Final Parting
+Swamp
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Final Parting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+? Bot1.Hand.Grizzly Bears.Colors = Green
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Final Parting.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Shuffles = 2
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Grizzly Bears = (absent)

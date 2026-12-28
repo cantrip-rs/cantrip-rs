@@ -1,0 +1,6 @@
+{
+  "name": "Final Parting",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for two cards. Put one into your hand and the other into your graveyard. Then shuffle."
+}
