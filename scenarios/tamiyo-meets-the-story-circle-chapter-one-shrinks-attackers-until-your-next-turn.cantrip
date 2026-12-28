@@ -1,0 +1,87 @@
+# Tamiyo Meets the Story Circle: chapter I (CR 714.2) is "until your next turn, whenever a creature attacks you or a planeswalker you
+# control, it gets -2/-0 until end of turn". Bot1 casts the Saga on turn 5 with two Islands (CR 202.1: {1}{U} exactly). Bot2's Cathodion
+# (3/3, cast turn 4 with Mox Pearl and an Island) attacks Bot1 on turn 6, inside the effect: 3 - 2 = 1 damage, Bot1 20 -> 19. Bot1's
+# next turn begins on turn 7, the delayed ability ends, and Cathodion hits for all 3 on turn 8: 19 -> 16. Turn 7 is chapter II, where
+# Bot1 chooses nothing (see the chapter II scenarios for what is discarded).
+
+[Bot1 Deck]
+Island
+Island
+Tamiyo Meets the Story Circle
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Cathodion
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Tamiyo Meets the Story Circle.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Cathodion.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Tamiyo Meets the Story Circle.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Cathodion > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T7 Bot1.Main1]
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Cathodion > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Tamiyo Meets the Story Circle.Types = Enchantment
+Bot1.Battlefield.Tamiyo Meets the Story Circle.Subtypes = Saga
