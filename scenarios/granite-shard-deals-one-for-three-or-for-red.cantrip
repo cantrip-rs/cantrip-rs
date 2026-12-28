@@ -1,0 +1,50 @@
+# Two blue mana pay neither of Granite Shard's costs. One red mana pays {R} and deals 1 to Bot2; tapped, the Shard can't
+# be activated again that turn. On a later turn two blue and one red mana pay {3} and deal 1 to Bot2's Shield Sphere.
+
+[Bot1 Deck]
+Gleemox x2
+Black Lotus
+Granite Shard
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Granite Shard.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Granite Shard.Activate(Bot2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Granite Shard.Activate(Bot2)
+Bot1.Modes(Pay {R})
+? Bot1.Mana =
+? Bot1.Battlefield.Granite Shard.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Granite Shard.Activate(Bot2; Cost: short)
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Granite Shard.Activate(Bot2.Battlefield.Shield Sphere)
+Bot1.Modes(Pay {3})
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Shield Sphere.Damage = 1

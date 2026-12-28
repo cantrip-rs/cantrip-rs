@@ -1,0 +1,6 @@
+{
+  "name": "Granite Shard",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{3}, {T} or {R}, {T}: This artifact deals 1 damage to any target."
+}
