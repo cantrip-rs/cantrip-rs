@@ -1,0 +1,81 @@
+# Batterhorn ({4}{R}, cast on T9 with four Forests and a Mountain) targets Bot2's Memnite. Bot1 declines the "you may", so the Memnite
+# stays. Bot2's Ornithopter is a second artifact, so the trigger asks for its target.
+
+[Bot1 Deck]
+Mountain
+Forest
+Forest
+Forest
+Forest
+Forest
+Batterhorn
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Ornithopter
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+Bot1.Battlefield.Forest#4.Activate(Ability: {G})
+Bot1.Hand.Batterhorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Bot1.Battlefield = Batterhorn; Forest; Forest; Forest; Forest; Mountain
+Bot2.Battlefield = Forest; Forest; Forest; Forest; Grizzly Bears; Memnite; Ornithopter

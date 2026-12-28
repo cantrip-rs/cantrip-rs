@@ -1,0 +1,8 @@
+{
+  "name": "Batterhorn",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Beast",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may destroy target artifact."
+}
