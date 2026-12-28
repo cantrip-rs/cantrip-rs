@@ -1,0 +1,83 @@
+# Forerunner of the Empire: an opponent's Dinosaur doesn't trigger it. Two Dinosaur Egg tokens entering together trigger it twice,
+# and killed in response it deals the damage of both as it last existed (CR 113.7a): 2 to Palani's Hatcher.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forerunner of the Empire
+Palani's Hatcher
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Raptor Companion
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Forerunner of the Empire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Raptor Companion.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Raptor Companion.Power = 3
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Palani's Hatcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Palani's Hatcher; Forerunner of the Empire)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Forerunner of the Empire)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+? Bot1.Battlefield.Forerunner of the Empire = (absent)
+? Bot1.Battlefield.Dinosaur Egg Token#2.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Palani's Hatcher.Damage = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Palani's Hatcher.Damage = 2
+Bot1.Battlefield.Dinosaur Egg Token = (absent)
+Bot2.Battlefield.Raptor Companion = (absent)

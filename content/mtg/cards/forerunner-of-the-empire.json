@@ -1,0 +1,8 @@
+{
+  "name": "Forerunner of the Empire",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may search your library for a Dinosaur card, reveal it, then shuffle and put that card on top.\nWhenever a Dinosaur you control enters, you may have this creature deal 1 damage to each creature."
+}

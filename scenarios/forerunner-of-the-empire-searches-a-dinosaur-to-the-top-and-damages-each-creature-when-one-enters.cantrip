@@ -1,0 +1,62 @@
+# Forerunner of the Empire may search a Dinosaur card to the top of the library; when a Dinosaur you control enters, it may
+# deal 1 damage to each creature: itself, the Dinosaur and both players' Llanowar Elves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Llanowar Elves
+Forerunner of the Empire
+Island x5
+Raptor Companion
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Forerunner of the Empire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Raptor Companion)
+? Bot1.Revealed = Raptor Companion
+? Bot1.Shuffles = 1
+? Bot1.Library.Top = Raptor Companion
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Forerunner of the Empire.Damage = 1
+Bot1.Battlefield.Raptor Companion = (absent)
+Bot2.Battlefield.Llanowar Elves = (absent)

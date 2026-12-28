@@ -1,0 +1,43 @@
+# Both of Forerunner of the Empire's "may"s declined: no search or shuffle, and the Dinosaur that entered deals nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Forerunner of the Empire
+Raptor Companion
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Forerunner of the Empire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Raptor Companion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Searches = 0
+Bot1.Shuffles = 0
+Bot1.Battlefield.Forerunner of the Empire.Damage = 0
+Bot1.Battlefield.Raptor Companion.Damage = 0
