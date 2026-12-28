@@ -1,0 +1,6 @@
+{
+  "name": "Urza's Guilt",
+  "manaCost": "{2}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each player draws two cards, then discards three cards, then loses 4 life."
+}
