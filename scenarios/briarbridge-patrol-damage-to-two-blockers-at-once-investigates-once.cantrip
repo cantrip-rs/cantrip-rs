@@ -1,0 +1,41 @@
+# Briarbridge Patrol: "Whenever this creature deals damage to ONE OR MORE creatures, investigate." (CR 603.2c). Two Memnites block it and it kills both with one
+# deal of combat damage: one trigger, one Clue.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Briarbridge Patrol
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Briarbridge Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Briarbridge Patrol > Bot2)
+Bot2.Block(Memnite#1 > Briarbridge Patrol; Memnite#2 > Briarbridge Patrol)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite; Memnite
+Bot1.Battlefield = Mox Emerald; Briarbridge Patrol; Clue Token
