@@ -1,0 +1,43 @@
+# Only a creature sets Bereavement off. On turn 3 Bot1's Disenchant destroys Bot2's Exploration, a green enchantment that is no
+# creature: nothing triggers, and Bot2 keeps its hand.
+
+[Bot1 Deck]
+Bereavement
+Mox Jet
+Mox Pearl
+Disenchant
+Plains x20
+
+[Bot2 Deck]
+Exploration
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bereavement.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Exploration.Colors = Green
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Exploration)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Exploration
+Bot2.Hand.Count = 6
+Bot1.Hand.Count = 4

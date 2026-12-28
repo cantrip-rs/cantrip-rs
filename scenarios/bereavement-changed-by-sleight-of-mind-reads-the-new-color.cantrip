@@ -1,0 +1,69 @@
+# Sleight of Mind changes "green" to "red" in Bereavement's text (CR 612.1, 612.2). On turn 3 Bot1 kills Bot2's red Raging
+# Goblin, and Bot2 discards; then it kills Bot2's green Grizzly Bears, and nobody does.
+
+[Bot1 Deck]
+Bereavement
+Mox Jet
+Mox Ruby
+Sleight of Mind
+Island
+Shock
+Shock
+Mountain
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Black Lotus
+Grizzly Bears
+Raging Goblin
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bereavement.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bereavement)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Red)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Swamp)
+? Bot2.Hand.Count = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Graveyard = Grizzly Bears; Swamp; Raging Goblin; Black Lotus
+Bot2.Hand.Count = 3

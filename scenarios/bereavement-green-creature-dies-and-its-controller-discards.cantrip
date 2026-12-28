@@ -1,0 +1,50 @@
+# Bereavement: "Whenever a green creature dies, its controller discards a card" (CR 700.4, 603.10a). On turn 4 Bot2's
+# Shock kills Bot1's green Grizzly Bears, and Bot1, its controller, discards an Island.
+[Bot1 Deck]
+Bereavement
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Shock
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bereavement.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
