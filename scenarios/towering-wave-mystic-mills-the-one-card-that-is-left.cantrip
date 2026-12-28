@@ -1,0 +1,28 @@
+# Towering-Wave Mystic deals 2 damage to Bot2, whose library holds one card. Bot2 mills that card (CR 701.17b) and does not
+# lose, because a mill is not a draw.
+
+[Bot1 Deck]
+Black Lotus
+Towering-Wave Mystic
+Island x18
+
+[Bot2 Deck]
+Island x8
+Swamp
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Towering-Wave Mystic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Towering-Wave Mystic > Bot2)
+Bot1.Target(Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Result = InProgress
+Bot2.Life = 18
+Bot2.Graveyard = Swamp
+Bot2.Library.Count = 0

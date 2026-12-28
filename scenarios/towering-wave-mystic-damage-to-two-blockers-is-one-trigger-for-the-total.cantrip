@@ -1,0 +1,47 @@
+# Towering-Wave Mystic is blocked by two Llanowar Elves and deals 1 damage to each at the same time. That is one event, so it
+# triggers once (CR 603.2c), and "that many" is the 2 damage it dealt in all. Bot1 targets itself and mills its top two cards,
+# the Swamp and then the Plains.
+
+[Bot1 Deck]
+Black Lotus
+Towering-Wave Mystic
+Island x6
+Swamp
+Plains
+Forest
+Island x9
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Llanowar Elves x2
+Forest x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Towering-Wave Mystic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves#1.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Towering-Wave Mystic > Bot2)
+Bot2.Block(Llanowar Elves#1 > Towering-Wave Mystic; Llanowar Elves#2 > Towering-Wave Mystic)
+Bot1.AssignDamage(Towering-Wave Mystic > Llanowar Elves#1: 1; Towering-Wave Mystic > Llanowar Elves#2: 1)
+Bot1.Target(Bot1)
+? Stack.Count = 1
+? Bot1.Library.Count = 12
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 10
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Llanowar Elves; Llanowar Elves
+Bot2.Library.Count = 12
+Bot1.Graveyard = Plains; Swamp; Towering-Wave Mystic; Black Lotus
