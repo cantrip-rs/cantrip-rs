@@ -1,0 +1,47 @@
+# Bot1 discards an Island to Fiery Encore: a land card is no nonland card, so nothing triggers and no target is asked
+# for. The card is still drawn.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Fiery Encore
+Serra Angel
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Shield Sphere
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Fiery Encore.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Shield Sphere.Damage = 0
+Bot1.Hand = Serra Angel; Swamp
+Bot1.Graveyard = Fiery Encore; Island
