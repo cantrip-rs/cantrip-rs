@@ -1,0 +1,60 @@
+# Resounding Wave, cast for {2}{U}: "Return target permanent to its owner's hand." On turn 3 Bot1 has five sources (Plains, Island and
+# three moxen). It taps the Island for {U} and two more sources for the generic mana, then casts the spell and returns Bot2's Island:
+# a land is a permanent. The spell goes to Bot1's graveyard, and Bot2's Ornithopter, Memnite and Mox Emerald stay.
+
+[Bot1 Deck]
+Resounding Wave
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Plains
+Island
+Swamp
+Island
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Mox Emerald
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Resounding Wave.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Resounding Wave
+Bot1.Life = 20
+Bot2.Battlefield = Ornithopter; Memnite; Mox Emerald
