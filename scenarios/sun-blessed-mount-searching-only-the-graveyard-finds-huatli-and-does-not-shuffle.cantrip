@@ -1,0 +1,68 @@
+# Sun-Blessed Mount: Wheel of Fortune ({2}{R}, paid with Mox Jet, Mox Sapphire and Mox Ruby) makes Bot1 discard Huatli, Dinosaur Knight into its graveyard
+# and draw seven. Bot1 plays a Plains and casts Sun-Blessed Mount ({3}{R}{W}) from Black Lotus (red), Mox Pearl and the Plains, and answers "Graveyard
+# only", so the library is not searched and not shuffled (CR 701.23, 701.24): Huatli is found in the graveyard and the library keeps its order.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Wheel of Fortune
+Huatli, Dinosaur Knight
+Sun-Blessed Mount
+Plains
+Island
+Island
+Island
+Mountain
+Forest
+Swamp
+Island
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sun-Blessed Mount.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Choose(Huatli, Dinosaur Knight)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Huatli, Dinosaur Knight; Island; Island; Island; Mountain
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Black Lotus; Wheel of Fortune
+Bot1.Library = Swamp; Island
+Bot1.Revealed = Huatli, Dinosaur Knight
+Bot1.Shuffles = 0
