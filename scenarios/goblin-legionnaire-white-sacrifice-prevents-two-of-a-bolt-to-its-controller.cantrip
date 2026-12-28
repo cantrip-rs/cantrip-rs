@@ -1,0 +1,47 @@
+# Goblin Legionnaire's {W} ability, paid by Mox Pearl in response to Bot2's Lightning Bolt at Bot1: the Legionnaire is sacrificed, 2 of the 3 damage is prevented, and Bot1 goes 20 to 19.
+
+[Bot1 Deck]
+Mountain
+Plains
+Goblin Legionnaire
+Mox Pearl
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Goblin Legionnaire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Goblin Legionnaire.Activate(Bot1; Ability: Prevent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Goblin Legionnaire
+Bot2.Graveyard = Lightning Bolt
