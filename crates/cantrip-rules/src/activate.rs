@@ -18,7 +18,7 @@ use crate::pay::mana::{activation_any_of, activation_payment, Helpers, Paying};
 use crate::pay::offer::{
     activating, imposed_takes, life_payable_fed, mana_feed, takes_a_permanent,
 };
-use crate::pay::offer::{SizedByX, granter_pays, sized_by_x};
+use crate::pay::offer::{SizedByX, giver_of, granter_pays, sized_by_x};
 use crate::pay::bans::payable_life_for;
 use crate::pay::window::{mana_activation_window, ManaWindow};
 use crate::cast::ways::flash_for_some_target;
@@ -628,7 +628,7 @@ fn activate_worded(
         for l in &lessened { mana = mana.plus(&l.adds(cx, asker)); }
     }
     let granter = if whole.names_granter() {
-        match granted.map(|g| g.object).filter(|&g| granter_pays(cx, &whole, player, g)) {
+        match giver_of(&Asker::ability(source, player, instance, by)).filter(|&g| granter_pays(cx, &whole, player, g)) {
             Some(g) => Some(g),
             None => return Err(Stop::Cancel),
         }

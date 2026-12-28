@@ -34,7 +34,7 @@ use crate::pay::offer::{
     takes_a_permanent,
 };
 use crate::pay::bans::can_pay_life;
-use crate::pay::offer::{SizedByX, granter_pays, pays_permanents, permanent_parts, sized_by_x};
+use crate::pay::offer::{SizedByX, giver_of, granter_pays, pays_permanents, permanent_parts, sized_by_x};
 use crate::special::{granted_special_actions, mana_special_action, SPECIAL_ACTION_LIMIT, take_mana_special_action};
 
 /// CR 304.5, 602.5e, 605.3a: a mana ability may be used while paying unless it explicitly requires priority.
@@ -457,7 +457,7 @@ fn activate_mana_worded(
     note_activation(cx, source, index as usize, def);
     // How it was given, read before any cost moves the source (CR 113.7a).
     let granted = Grant::of(granted_by(cx, source, None, index as usize, ability, &std::cell::OnceCell::new()));
-    let granter = granted.some().map(|grant| grant.object).filter(|&id| granter_pays(cx, &whole, player, id));
+    let granter = giver_of(&Asker::ability(source, player, instance, by)).filter(|&id| granter_pays(cx, &whole, player, id));
     if whole.names_granter() && granter.is_none() { return Err(Stop::Cancel); }
     let colors = if def.colors_from_sacrifice && dynamic { color_place.map(|which| (which, color, colorless)) } else { None };
     let scope = PaymentScope::ManaAbility { linked: Linked { object: source, text: cx.g.cards.linked_card(ability.card), acquired }, asker: Asker::ability(source, player, instance, by), granter, colors };

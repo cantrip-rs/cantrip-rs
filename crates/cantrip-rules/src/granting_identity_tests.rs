@@ -1075,3 +1075,24 @@ fn a_static_ability_a_permanent_gives_itself_waits_for_what_it_depends_on() {
     put(&mut g, &SWELLING);
     assert_eq!(power_and_toughness(&mut g, strong), (Some(5), Some(5)));
 }
+
+/// CR 201.5a: "Return Trusty Boomerang to its owner's hand" of an ability that a permanent lends itself from the creature the Boomerang
+/// gave it to still names the Boomerang, however many lend it on, while the lender is what gives it (`acquired.source`). An ability of
+/// the creature's own text names nothing that gave it.
+#[test]
+fn an_ability_lent_from_the_creature_an_equipment_gave_it_names_the_equipment() {
+    let mut g = game();
+    let (boomerang, mimic) = (real(&g, "Trusty Boomerang"), real(&g, "Marvin, Murderous Mimic"));
+    let bear = put(&mut g, &PAIRED);
+    let equipment = put(&mut g, boomerang);
+    attach(&mut g, equipment, bear);
+    let of = |g: &mut Game, id: ObjectId| given(g, id).into_iter().map(|(_, _, by)| by).collect::<Vec<_>>();
+    let named = |g: &mut Game, id: ObjectId| of(g, id).into_iter().filter(|by| by.granter == equipment).count();
+    let on_bear = named(&mut g, bear);
+    assert_eq!(on_bear, 1);
+    let marvin = put(&mut g, mimic);
+    assert_eq!(named(&mut g, marvin), 1);
+    let lent = of(&mut g, marvin);
+    assert!(lent.iter().all(|by| by.lent_by(marvin) && by.granter != marvin), "{lent:?}");
+    assert!(lent.iter().any(|by| by.granter == ObjectId::NONE), "the creature's own ability names no granter: {lent:?}");
+}

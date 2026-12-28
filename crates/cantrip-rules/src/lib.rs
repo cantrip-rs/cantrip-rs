@@ -4248,12 +4248,17 @@ impl cantrip_api::Game for Cx<'_> {
     fn gains_activated_abilities_of(&mut self, source: ObjectId, receiver: ObjectId, donor: ObjectId, as_any_color: Option<Mana>, duration: Duration) {
         let chars = self.chars(donor);
         let givers = std::cell::OnceCell::new();
-        // Each with the object whose text it is, which its effect is from: the one another gave the donor names that one.
+        // Each with the object whose text it is, which its effect is from: one a text quotes names the object that text is of, though
+        // another lent it to the donor (CR 201.5a).
         let given: Vec<(AbilityRef, ObjectId)> = chars
             .abilities()
             .enumerate()
             .filter(|&(_, ability)| matches!(self.cards().ability(ability), AbilityDef::Activated(def) if !def.special_action))
-            .map(|(index, ability)| (ability, activate::granted_by(self, donor, Some(&chars), index, ability, &givers).map_or(donor, |by| by.object)))
+            .map(|(index, ability)| {
+                let named = if ability.is_delayed() { activate::instance_nth(self, donor, &chars, index).granter } else { ObjectId::NONE };
+                let by = || activate::granted_by(self, donor, Some(&chars), index, ability, &givers).map_or(donor, |by| by.object);
+                (ability, if named == ObjectId::NONE { by() } else { named })
+            })
             .collect();
         if given.is_empty() {
             return;

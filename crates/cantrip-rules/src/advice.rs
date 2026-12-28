@@ -6,7 +6,7 @@ use cantrip_state::{XCost, XCosted};
 
 use crate::{Cx, static_rules};
 use crate::actions::priority_options;
-use crate::activate::{activation_available, granted_by, ability_text, ability_words, activated, activation_cost, activation_total_waits, cost_asker, instance_nth, restriction_of_activation};
+use crate::activate::{activation_available, ability_text, ability_words, activated, activation_cost, activation_total_waits, cost_asker, instance_nth, restriction_of_activation};
 use crate::cast::announce::{at_least_x, most_x, x_only_zero};
 use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
@@ -25,7 +25,7 @@ use crate::pay::mana::{activation_any_of, activation_payment, mana_cost_share_ju
 use crate::pay::offer::{activating, can_pay_other_now, imposed_payable, Judged};
 use crate::pay::bans::may_sacrifice_for;
 use crate::pay::bans::can_pay_life_for;
-use crate::pay::offer::granter_pays;
+use crate::pay::offer::{giver_of, granter_pays};
 use crate::pay::window::{mana_ability_options, ManaWindow};
 use crate::permissions::{Allows, named_alternative, play_rule_at};
 use crate::special::{COMPANION_COST, own_special_actions, special_action_cost, special_action_paying, special_action_whole_cost};
@@ -291,8 +291,7 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         // "Sacrifice [the card that gives this ability]", "Tap [it]" (CR 201.5a): the permanent that gave it, still there,
         // untapped where it is tapped, and the payer's to sacrifice (CR 701.21a, 101.2).
         if whole.names_granter() {
-            let granted = granted_by(cx, source, None, index, ability, &std::cell::OnceCell::new());
-            let Some(granter) = granted.map(|g| g.object).filter(|&g| granter_pays(cx, &whole, player, g)) else { return false };
+            let Some(granter) = giver_of(&asker).filter(|&g| granter_pays(cx, &whole, player, g)) else { return false };
             if whole.parts.any(pay::What::Giver, pay::Act::Tap, pay::Zones::NONE) && cx.s().obj(granter).tapped
                 || whole.parts.any(pay::What::Giver, pay::Act::Remove, pay::Zones::GRAVEYARD) && !may_sacrifice_for(cx, player, granter, paid)
             {
