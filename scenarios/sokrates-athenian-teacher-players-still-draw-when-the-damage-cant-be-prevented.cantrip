@@ -1,0 +1,76 @@
+# With Flaring Pain Hill Giant's 3 combat damage is dealt, and the rest of the ability still happens: each player draws one card (CR
+# 615.12). A blocked creature with the ability deals its damage to the blocker, and nobody draws.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Gleemox x9
+Sokrates, Athenian Teacher
+Hill Giant
+Flaring Pain
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Aegis Turtle
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sokrates, Athenian Teacher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Flaring Pain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sokrates, Athenian Teacher.Activate(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Hand.Count = 2
+? Bot2.Hand.Count = 3
+? Prevented = (absent)
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Aegis Turtle.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Sokrates, Athenian Teacher.Activate(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Aegis Turtle > Hill Giant)
+[T5 Bot1.Main2]
+? Bot2.Battlefield.Aegis Turtle.Damage = 3
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 3
+Bot2.Life = 17

@@ -1,0 +1,59 @@
+# Bot1 gives the ability to Bot2's attacking Craw Wurm: its 6 damage to Bot1 is prevented, and the Wurm's controller, Bot2, and
+# "that player", Bot1, each draw three. The effect lasts until end of turn: on turn 6 the Wurm deals 6.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Sokrates, Athenian Teacher
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Craw Wurm
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Sokrates, Athenian Teacher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Craw Wurm > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Sokrates, Athenian Teacher.Activate(Bot2.Battlefield.Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+? Bot1.Hand.Count = 4
+? Bot2.Hand.Count = 5
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Craw Wurm > Bot1)
+Bot1.Block()
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 14
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6
