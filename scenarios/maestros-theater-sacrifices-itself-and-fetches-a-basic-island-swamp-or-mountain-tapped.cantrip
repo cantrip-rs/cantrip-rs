@@ -1,0 +1,31 @@
+# Entering, it is sacrificed; the reflexive ability (CR 603.12) searches for a basic Island, Swamp or Mountain (not a Forest or
+# Plains), puts it onto the battlefield tapped, shuffles and gains 1 life.
+
+[Bot1 Deck]
+Maestros Theater
+Plains x6
+Forest
+Plains
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Maestros Theater.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Maestros Theater
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Forest)
+! Bot1.Search(Plains)
+Bot1.Search(Swamp)
+
+[Expect]
+Bot1.Battlefield.Swamp.Tapped = true
+Bot1.Life = 21
+Bot1.Graveyard = Maestros Theater
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

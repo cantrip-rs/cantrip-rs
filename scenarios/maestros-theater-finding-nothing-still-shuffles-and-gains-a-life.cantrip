@@ -1,0 +1,23 @@
+# The search may fail (CR 701.23b); the shuffle and the life still happen.
+
+[Bot1 Deck]
+Maestros Theater
+Plains x6
+Swamp
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Maestros Theater.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Battlefield.Swamp = (absent)
+Bot1.Life = 21
+Bot1.Shuffles = 1
