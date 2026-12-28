@@ -1,0 +1,64 @@
+# Songstitcher: its cost is {1}{W}. On Bot2's turn 4 Bot1 has red and blue mana (Mox Ruby and an Island), two but no white, and the
+# activation is refused; on turn 6 it has one white mana (Mox Pearl), and it is refused again. Each attack deals 3: 20, 17, 14.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Songstitcher
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Savannah Lions
+Aven Skirmisher
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Songstitcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Aven Skirmisher.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aven Skirmisher; Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Songstitcher.Activate(Bot2.Battlefield.Aven Skirmisher; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 17
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Aven Skirmisher; Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Songstitcher.Activate(Bot2.Battlefield.Aven Skirmisher; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Life = 14
+
+[Expect]
+Bot1.Life = 14

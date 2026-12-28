@@ -1,0 +1,50 @@
+# Songstitcher ({1}{W}): "Prevent all combat damage that would be dealt this turn by target attacking creature with flying."
+# On Bot2's turn 4 Bot2 attacks with Aven Skirmisher (1/1 flying) and Savannah Lions (2/1). Bot1 targets the Skirmisher: its
+# 1 damage is prevented, and the Lions still deal 2 to Bot1 (CR 615.1, 611.2a). Targeting the Lions is refused: it has no flying.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Songstitcher
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Savannah Lions
+Aven Skirmisher
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Songstitcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Aven Skirmisher.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Aven Skirmisher; Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Songstitcher.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Songstitcher.Activate(Bot2.Battlefield.Aven Skirmisher)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot2.Battlefield.Aven Skirmisher.Power = 1
