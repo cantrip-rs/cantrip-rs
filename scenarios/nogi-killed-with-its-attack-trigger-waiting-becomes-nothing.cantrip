@@ -1,0 +1,55 @@
+# Bot1 Lightning Bolts its own Nogi with the attack trigger on the stack: the ability resolves with Nogi gone and changes
+# nothing. The three Furnace Whelps met "three or more Dragons" as it triggered.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Nogi, Draco-Zealot
+Furnace Whelp
+Furnace Whelp
+Furnace Whelp
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nogi, Draco-Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace Whelp.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace Whelp.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Nogi, Draco-Zealot > Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Nogi, Draco-Zealot)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Nogi, Draco-Zealot; Lightning Bolt; Black Lotus; Black Lotus; Black Lotus; Black Lotus
+Bot1.Battlefield.Furnace Whelp#1.Power = 2
+Bot1.Graveyard.Nogi, Draco-Zealot.Power = 3

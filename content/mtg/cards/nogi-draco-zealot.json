@@ -1,0 +1,8 @@
+{
+  "name": "Nogi, Draco-Zealot",
+  "manaCost": "{1}{R}{R}",
+  "type": "Legendary Creature — Kobold Shaman",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Dragon spells you cast cost {1} less to cast.\nWhenever Nogi attacks, if you control three or more Dragons, until end of turn, Nogi becomes a Dragon with base power and toughness 5/5 and gains flying."
+}

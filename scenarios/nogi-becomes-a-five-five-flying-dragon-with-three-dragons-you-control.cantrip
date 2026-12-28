@@ -1,0 +1,56 @@
+# Nogi: a Dragon spell costs {1} less - Furnace Whelp ({2}{R}{R}) is cast with the three red mana of one Lotus. With
+# three Whelps, attacking makes Nogi a Dragon with base 5/5 and flying until end of turn; it is no Kobold or Shaman
+# meanwhile (CR 205.1a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Nogi, Draco-Zealot
+Furnace Whelp
+Furnace Whelp
+Furnace Whelp
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Nogi, Draco-Zealot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace Whelp.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace Whelp.Cast
+[T5 Bot1.Main1]
+Bot1.Attack(Nogi, Draco-Zealot > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nogi, Draco-Zealot.Power = 5
+? Bot1.Battlefield.Nogi, Draco-Zealot.Toughness = 5
+? Bot1.Battlefield.Nogi, Draco-Zealot.Subtypes = Dragon
+? Bot1.Battlefield.Nogi, Draco-Zealot.Keywords = Flying
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Nogi, Draco-Zealot.Power = 3
+Bot1.Battlefield.Nogi, Draco-Zealot.Subtypes = Kobold; Shaman
+Bot1.Battlefield.Nogi, Draco-Zealot.Keywords = (absent)
