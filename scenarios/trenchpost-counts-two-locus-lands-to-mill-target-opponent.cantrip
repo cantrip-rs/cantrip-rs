@@ -1,0 +1,46 @@
+# Trenchpost: "{3}, {T}: Target player mills a card for each Locus you control." Cloudpost (a Locus) is played on turn 1 and Trenchpost (also a
+# Locus) on turn 3: two Loci, so Bot2 mills two of its twelve cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Cloudpost
+Trenchpost
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cloudpost.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 7
+Bot1.Hand.Trenchpost.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Trenchpost.Activate(Ability: Target player mills a card for each Locus; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 7
+Bot2.Library.Count = 10
+Result = InProgress

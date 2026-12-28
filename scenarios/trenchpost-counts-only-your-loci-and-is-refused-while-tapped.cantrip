@@ -1,0 +1,41 @@
+# Trenchpost: "{3}, {T}: Target player mills a card for each Locus you control." On turn 5 Bot1 controls two Cloudposts and
+# Trenchpost, and Bot2 controls a Cloudpost of its own. Bot2 mills three cards, not four. Trenchpost is then tapped, so the
+# ability is refused with two untapped Cloudposts to pay for it.
+
+[Bot1 Deck]
+Cloudpost x2
+Trenchpost
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x18
+
+[Bot2 Deck]
+Cloudpost
+Island x19
+
+[Actions]
+Bot1.Hand.Cloudpost.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Cloudpost.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Cloudpost.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Trenchpost.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Trenchpost.Activate(Ability: Target player mills a card for each Locus; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 8
+! Bot1.Battlefield.Trenchpost.Activate(Ability: Target player mills a card for each Locus; Bot2; Cost: short)
+
+[Expect]
+Bot2.Library.Count = 8
+Bot1.Graveyard.Count = 0
