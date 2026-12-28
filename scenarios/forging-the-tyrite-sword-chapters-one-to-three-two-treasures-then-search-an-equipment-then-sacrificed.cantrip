@@ -1,0 +1,77 @@
+# Forging the Tyrite Sword cast on T5 by Bot1 with three lands (Mountain T1, Plains T3, Forest T5). Chapters I (T5) and II (T7) each
+# make a Treasure; chapter III (T9) searches the library for an Equipment card (Bonesplitter, fifth card of the library, so the
+# four draws T3 to T9 do not reach it) and puts it into hand. The Saga is sacrificed after III.
+# Bot1 opening hand: Mountain, Plains, Forest, Forest, Forging the Tyrite Sword, Plains, Forest.
+
+[Bot1 Deck]
+Mountain
+Plains
+Forest
+Forest
+Forging the Tyrite Sword
+Plains
+Forest
+Plains x4
+Bonesplitter
+Plains x20
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Forging the Tyrite Sword.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forging the Tyrite Sword.Counters.Lore = 1
+? Bot1.Battlefield.Count = 5
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forging the Tyrite Sword.Counters.Lore = 2
+? Bot1.Battlefield.Count = 6
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bonesplitter)
+? Bot1.Revealed = Bonesplitter
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forging the Tyrite Sword = (absent)
+? Bot1.Library.Count = 20
+? Bot1.Hand.Count = 8
+? Bot1.Hand = Bonesplitter; Forest; Forest; Plains; Plains; Plains; Plains; Plains
+? Bot1.Battlefield.Count = 5
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Forging the Tyrite Sword = (absent)
+Bot1.Hand.Count = 8
