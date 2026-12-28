@@ -1,0 +1,32 @@
+# Recoil costs {1}{U}{B}. Mox Jet, Mox Pearl and Mox Ruby make three mana, enough in number, but none is blue: the cast on
+# Mox Pearl can't be paid.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Recoil
+Island
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Recoil.Cast(Mox Pearl; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 0
+Bot2.Hand.Count = 7

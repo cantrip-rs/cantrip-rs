@@ -1,0 +1,6 @@
+{
+  "name": "Recoil",
+  "manaCost": "{1}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Return target permanent to its owner's hand. Then that player discards a card."
+}
