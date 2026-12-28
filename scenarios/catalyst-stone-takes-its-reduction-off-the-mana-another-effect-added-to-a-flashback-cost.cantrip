@@ -1,0 +1,60 @@
+# The total cost is the alternative cost, plus every increase, minus every reduction (CR 601.2f). Lava Dart's flashback, "sacrifice a
+# Mountain", has no mana in it. Under Bot2's Thalia, Guardian of Thraben it costs {1} beside the Mountain: refused while Bot1's Catalyst
+# Stone is still on the stack, with every mana source tapped for it. Once the Stone is out its {2} comes off that {1}, and the Mountain
+# alone pays.
+
+[Bot1 Deck]
+Mountain
+Lotus Petal
+Sol Ring
+Lava Dart
+Catalyst Stone
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Thalia, Guardian of Thraben
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Lotus Petal.Activate(Color: Red)
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Thalia, Guardian of Thraben.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Catalyst Stone.Cast
+? Bot1.Mana =
+! Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Lava Dart
+Bot1.Battlefield = Sol Ring; Catalyst Stone
+Bot1.Graveyard = Mountain; Lotus Petal
