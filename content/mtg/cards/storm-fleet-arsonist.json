@@ -1,0 +1,8 @@
+{
+  "name": "Storm Fleet Arsonist",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Orc Pirate",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Raid — When this creature enters, if you attacked this turn, target opponent sacrifices a permanent of their choice."
+}

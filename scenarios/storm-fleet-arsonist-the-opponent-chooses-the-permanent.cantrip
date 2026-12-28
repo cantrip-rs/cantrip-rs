@@ -1,0 +1,41 @@
+# Fanatical Firebrand attacks on turn 3, so Storm Fleet Arsonist makes Bot2 sacrifice a permanent. Bot2 chooses which: it gives up
+# Memnite, any permanent and not only a land, and keeps its Island.
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Black Lotus
+Mountain
+Mox Jet
+Storm Fleet Arsonist
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Fanatical Firebrand > Bot2)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Storm Fleet Arsonist.Cast
+Bot2.Choose(Memnite)
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Island
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Storm Fleet Arsonist.Toughness = 4
