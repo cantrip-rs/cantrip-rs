@@ -1,0 +1,65 @@
+# Devout Harpist: "{T}: Destroy target Aura attached to a creature." Bot2's Bonesplitter is attached to a creature but is no
+# Aura, and is refused; Pacifism on the same Llanowar Elves is destroyed.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Devout Harpist
+Plains x20
+
+[Bot2 Deck]
+Gleemox x6
+Llanowar Elves
+Bonesplitter
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Devout Harpist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#4.Activate(Color: White)
+Bot2.Battlefield.Gleemox#5.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Bonesplitter.AttachedTo = Llanowar Elves
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Devout Harpist.Activate(Bot2.Battlefield.Bonesplitter)
+Bot1.Battlefield.Devout Harpist.Activate(Bot2.Battlefield.Pacifism)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Pacifism
+Bot2.Battlefield.Bonesplitter.AttachedTo = Llanowar Elves
