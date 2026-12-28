@@ -512,6 +512,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect reads the number chosen at random as it entered, a choice no synthetic state holds; its scenarios show protection from every mana value but the chosen one, and a copy with a number of its own",
     ),
     (
+        "Diligent Farmhand",
+        "its ability changes no characteristic: Muscle Burst asks for it as it counts the graveyards; its scenarios show the count with it in either player's graveyard, and without its abilities",
+    ),
+    (
         "Myr Welder",
         "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
     ),
