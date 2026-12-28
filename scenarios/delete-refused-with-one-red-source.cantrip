@@ -1,0 +1,28 @@
+# Delete ({X}{R}{R}) with X = 2 needs two red; Mox Ruby is the only red source, so it is refused (Mana: short, as the colour is missing even at X = 0).
+# Both players stay at 20.
+
+[Bot1 Deck]
+Delete
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Hand.Delete.Cast(X: 2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20

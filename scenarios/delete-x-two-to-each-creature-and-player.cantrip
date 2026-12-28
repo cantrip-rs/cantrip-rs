@@ -1,0 +1,46 @@
+# Delete ({X}{R}{R}) with X = 2: 2 damage to each nonartifact creature and each player. Four mana: Ruby and Mountain (red), Sapphire and Jet.
+# Bot2's Monastery Swiftspear (1/2) dies; its Ornithopter is an artifact and survives. Both players drop from 20 to 18.
+
+[Bot1 Deck]
+Delete
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Delete.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 18
+Bot2.Graveyard = Monastery Swiftspear
+Bot2.Battlefield.Ornithopter.Damage = 0
