@@ -1,0 +1,49 @@
+# Chapter III (T5): Mox Pearl, an artifact but no Equipment, is refused, and so are two Equipment cards at once. The card looked for has
+# stated qualities, so Bot1 may find nothing though two Bonesplitters are in the library (CR 701.23b); the hand stays at five cards and no
+# Bonesplitter is in it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Forging the Tyrite Sword
+Island x3
+Island x2
+Bonesplitter
+Bonesplitter
+Mox Pearl
+Island x19
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Forging the Tyrite Sword.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token#2.Subtypes = Treasure
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Mox Pearl)
+! Bot1.Search(Bonesplitter; Bonesplitter)
+Bot1.Search()
+? Bot1.Hand = Island; Island; Island; Island; Island
+? Bot1.Library.Count = 22
+? Bot1.Battlefield.Forging the Tyrite Sword = (absent)
