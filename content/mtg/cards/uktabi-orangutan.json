@@ -1,0 +1,8 @@
+{
+  "name": "Uktabi Orangutan",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Ape",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, destroy target artifact."
+}
