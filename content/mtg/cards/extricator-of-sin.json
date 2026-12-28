@@ -1,0 +1,15 @@
+{
+  "name": "Extricator of Sin",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may sacrifice another permanent. If you do, create a 3/2 colorless Eldrazi Horror creature token.\nDelirium — At the beginning of your upkeep, if there are four or more card types among cards in your graveyard, transform this creature.",
+  "backFace": {
+    "name": "Extricator of Flesh",
+    "type": "Creature — Eldrazi Horror",
+    "power": 3,
+    "toughness": 5,
+    "oracleText": "Eldrazi you control have vigilance.\n{2}, {T}, Sacrifice a non-Eldrazi creature: Create a 3/2 colorless Eldrazi Horror creature token."
+  }
+}
