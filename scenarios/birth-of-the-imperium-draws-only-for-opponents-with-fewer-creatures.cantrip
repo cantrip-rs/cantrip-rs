@@ -1,0 +1,66 @@
+# Three players. Chapter I (T1) makes two Warriors, one for each opponent. Chapter II (T4): Bot2 sacrifices its only creature and Bot3 chooses
+# Memnite over Ornithopter. Chapter III (T7): Bot1 controls two creatures, Bot2 none and Bot3 two, so only Bot2 counts and Bot1 draws two
+# cards: the hand of 3 that Bot1 had after the draw for the turn becomes 5.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Birth of the Imperium
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot3.Choose(Memnite)
+Bot1.Hand.Birth of the Imperium.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Astartes Warrior Token#2.Keywords = Vigilance
+? Bot1.Battlefield.Astartes Warrior Token#3 = (absent)
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot3.Choose(Memnite)
+? Bot2.Graveyard = Hill Giant
+? Bot3.Graveyard = Memnite
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Hand.Count = 8
+? Stack.Count = 0
