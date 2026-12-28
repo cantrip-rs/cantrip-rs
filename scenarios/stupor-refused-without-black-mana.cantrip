@@ -1,0 +1,27 @@
+# Stupor costs {2}{B}. Mox Pearl, Mox Ruby and Mox Sapphire make three mana, enough in number, but none is black: the cast
+# can't be paid.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Stupor
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Stupor.Cast(Bot2; Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 4
+Bot2.Hand.Count = 7
+Bot1.Graveyard.Count = 0
