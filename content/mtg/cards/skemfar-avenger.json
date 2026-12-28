@@ -1,0 +1,8 @@
+{
+  "name": "Skemfar Avenger",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Elf Berserker",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever another nontoken Elf or Berserker you control dies, you draw a card and you lose 1 life."
+}
