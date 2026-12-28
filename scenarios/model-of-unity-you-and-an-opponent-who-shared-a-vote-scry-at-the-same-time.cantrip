@@ -1,0 +1,68 @@
+# Model of Unity: on turn 2 Bot2's Tivit has Bot2 vote for evidence and, an additional time, for bribery, and Bot1 votes for bribery: a choice of both, so
+# each may scry 2 (CR 701.38a). Bot2, the active player, decides first (CR 101.4), both have looked at their cards before either puts one away, and
+# Bot2's cards haven't moved while Bot1 chooses (CR 701.22c). Bot2's two votes ask it once.
+
+[Bot1 Deck]
+Black Lotus
+Model of Unity
+Island
+Island
+Island
+Island
+Island
+Memnite
+Plains
+Ornithopter
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Tivit, Seller of Secrets
+Island
+Island
+Island
+Swamp
+Forest
+Mountain
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Model of Unity.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Tivit, Seller of Secrets.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(evidence)
+Bot2.Accept
+Bot2.Modes(bribery)
+Bot1.Modes(bribery)
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot1.Accept
+? Bot1.Looked = Memnite; Plains
+? Bot2.Looked = Swamp; Forest
+Bot2.Arrange(Forest | Swamp)
+? Bot2.Library = Swamp; Forest; Mountain
+Bot1.Arrange( | Plains; Memnite)
+? Bot2.Library = Forest; Mountain; Swamp
+? Bot1.Library = Ornithopter; Plains; Memnite
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Library = Ornithopter; Plains; Memnite
+Bot2.Library = Forest; Mountain; Swamp
