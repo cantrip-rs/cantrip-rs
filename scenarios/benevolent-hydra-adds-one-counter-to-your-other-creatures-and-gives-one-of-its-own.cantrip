@@ -1,0 +1,49 @@
+# Benevolent Hydra (X = 2, not increased for itself): Servant of the Scale enters with 1 + 1 counters (its 2022-12-02 ruling);
+# Bot2's Arcbound Worker is not Bot1's. On turn 3 the Hydra gives one counter away, which becomes two on the Servant;
+# neither the Worker nor the Hydra itself can be the target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Benevolent Hydra
+Servant of the Scale
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Arcbound Worker
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Benevolent Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Benevolent Hydra.Activate(Bot1.Battlefield.Benevolent Hydra)
+! Bot1.Battlefield.Benevolent Hydra.Activate(Bot2.Battlefield.Arcbound Worker)
+Bot1.Battlefield.Benevolent Hydra.Activate(Bot1.Battlefield.Servant of the Scale)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Benevolent Hydra.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Benevolent Hydra.Tapped = true
+Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 4
+Bot2.Battlefield.Arcbound Worker.Counters.PlusOnePlusOne = 1

@@ -1,0 +1,37 @@
+# Two Benevolent Hydras: the second, cast for X = 1, enters with 1 + 1 counters from the first, and Servant of the Scale then
+# with 1 + 1 + 1, one more from each Hydra (their 2022-12-02 rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Benevolent Hydra
+Benevolent Hydra
+Servant of the Scale
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Benevolent Hydra.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Benevolent Hydra.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Servant of the Scale.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Benevolent Hydra#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Benevolent Hydra#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 3
