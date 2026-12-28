@@ -1,0 +1,49 @@
+# Quiet Purity {W} (Instant — Arcane) ("Destroy target enchantment", CR 701.8a): paid exactly by one Plains, the pool is empty after. Bot2's Anthem of Champions
+# ({G}{W}, an enchantment, not an Aura) is destroyed. Refused: Bot2's Mox Pearl (artifact), Bot2's Ornithopter (creature) and Bot1's Plains (land).
+
+[Bot1 Deck]
+Plains
+Quiet Purity
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Pearl
+Anthem of Champions
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Anthem of Champions.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Quiet Purity.Cast(Bot2.Battlefield.Ornithopter)
+! Bot1.Hand.Quiet Purity.Cast(Bot2.Battlefield.Mox Pearl)
+! Bot1.Hand.Quiet Purity.Cast(Bot1.Battlefield.Plains)
+Bot1.Hand.Quiet Purity.Cast(Bot2.Battlefield.Anthem of Champions)
+Bot1.Battlefield.Plains.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Anthem of Champions
+Bot2.Battlefield = Forest; Mox Pearl; Ornithopter
+Bot1.Graveyard = Quiet Purity
+Bot1.Battlefield = Plains
