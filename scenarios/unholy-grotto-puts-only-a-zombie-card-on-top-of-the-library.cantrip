@@ -1,0 +1,52 @@
+# With only a Memnite card in the graveyard the ability has no target, though {B} is there to pay it. Once a Scathe Zombies
+# card joins it, {B}, {T} puts that card on top of the library, and Bot1 draws it (CR 205.3m, 400.7).
+
+[Bot1 Deck]
+Unholy Grotto
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Lightning Bolt
+Scathe Zombies
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Unholy Grotto.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Unholy Grotto.Activate(Ability: Zombie)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Scathe Zombies.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Scathe Zombies)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Unholy Grotto.Activate(Scathe Zombies; Ability: Zombie)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Hand.Scathe Zombies.Power = 2
+Bot1.Battlefield.Unholy Grotto.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Unholy Grotto.Types = Land
