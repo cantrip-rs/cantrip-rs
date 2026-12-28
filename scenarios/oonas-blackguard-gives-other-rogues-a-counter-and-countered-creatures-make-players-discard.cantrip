@@ -1,0 +1,44 @@
+# Oona's Blackguard. A second Blackguard (a Rogue) enters with a counter; the first had none. Turn 3: both attack Bot2; only the
+# one with a counter makes Bot2 discard, once for each Blackguard's ability.
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Oona's Blackguard
+Oona's Blackguard
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Oona's Blackguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Oona's Blackguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island#1.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Oona's Blackguard#1 > Bot2; Oona's Blackguard#2 > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Oona's Blackguard#1.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Oona's Blackguard#2.Counters.PlusOnePlusOne = 1
+Bot2.Graveyard.Count = 2
+Bot2.Life = 17

@@ -1,0 +1,64 @@
+# Oona's Blackguard: "each other Rogue creature you control". Living Death returns her together with Ali Baba, a Rogue: neither gets
+# a counter (ruling 2008-04-01, CR 614.12). Afterwards Bot2's own Ali Baba, Bot1's Bitterblossom (a Kindred Enchantment - Faerie Rogue, no
+# creature) and Bot1's Memnite (no Rogue) enter with none; the Faerie Rogue token Bitterblossom makes has one.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Ruby
+Faithless Looting
+Oona's Blackguard
+Ali Baba
+Plains x2
+Living Death
+Bitterblossom
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Mox Ruby
+Ali Baba
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Oona's Blackguard; Ali Baba)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Ali Baba; Mox Jet; Mox Jet; Mox Ruby; Oona's Blackguard
+? Bot1.Battlefield.Ali Baba.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Oona's Blackguard.Counters.PlusOnePlusOne = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Ali Baba.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Bitterblossom.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Ali Baba.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Bitterblossom.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Faerie Rogue Token.Counters.PlusOnePlusOne = 1
