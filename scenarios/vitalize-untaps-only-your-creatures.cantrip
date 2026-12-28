@@ -1,0 +1,42 @@
+# On Bot2's turn both players have tapped their Llanowar Elves; Bot1's Vitalize untaps its own creature only, and not its
+# tapped Mox (CR 701.26b).
+# Vitalize {G}: Instant - Untap all creatures you control.
+
+[Bot1 Deck]
+Vitalize
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Pass
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Vitalize.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Tapped = false
+Bot2.Battlefield.Llanowar Elves.Tapped = true
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Graveyard = Vitalize
