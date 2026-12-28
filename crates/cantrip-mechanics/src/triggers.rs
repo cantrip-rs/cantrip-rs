@@ -4953,6 +4953,29 @@ pub fn you_commit_a_crime(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fi
 /// "Whenever you commit a crime" as a trigger condition: `triggered(YOU_COMMIT_A_CRIME, ..)`.
 pub const YOU_COMMIT_A_CRIME: Trigger = when_asked(EventMask::CRIME, you_commit_a_crime);
 
+/// "Whenever you put one or more counters on a creature you don't control" (CR 122.6, 603.2): a placement of counters of
+/// any kind by the ability's controller on a creature on the battlefield that another player controls, those it enters with
+/// among them. The trigger is about that creature. Written with `.once_per_batch().batch_by_data()`, counters of several
+/// kinds put on it at once are one trigger for it, and counters put on several creatures at once one for each (CR 603.2c):
+/// the batch is split by the creature. Kros, Defense Contractor and Generous Patron print it.
+pub fn you_put_counters_on_a_creature_you_dont_control(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::CountersPut { object, amount, by, types, .. }
+            if *amount > 0
+                && *by == me.controller
+                && types.has(CardType::Creature)
+                && q.is_on_battlefield(*object)
+                && q.controller(*object) != me.controller =>
+        {
+            Some(Fired { subject: Target::Object(*object), data: [0, object.0] })
+        }
+        _ => None,
+    }
+}
+
+/// The trigger condition of `you_put_counters_on_a_creature_you_dont_control`.
+pub const YOU_PUT_COUNTERS_ON_A_CREATURE_YOU_DONT_CONTROL: Trigger = when_asked(EventMask::COUNTERS, you_put_counters_on_a_creature_you_dont_control);
+
 /// "Whenever you face a dilemma" ("A player faces a dilemma whenever they choose one or more modes for a spell or ability", CR
 /// 700.17, 601.2b, 602.2b, 603.3c): the ability's controller chose at least one mode, once however many they chose
 /// (`history::faced_a_dilemma`). Choosing none is no dilemma, and a copy chooses none (CR 700.2g). Elim Garak, Simple
