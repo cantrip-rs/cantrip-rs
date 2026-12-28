@@ -1,0 +1,8 @@
+{
+  "name": "Patrol Hound",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Discard a card: This creature gains first strike until end of turn."
+}

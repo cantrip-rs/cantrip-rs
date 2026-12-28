@@ -1,0 +1,46 @@
+# Patrol Hound: "Discard a card: This creature gains first strike until end of turn" (CR 702.7b). On turn 3 the 2/2 Hound
+# attacks, Bot2's 2/2 Grizzly Bears blocks, and the Hound gains first strike: the Bears dies before it deals damage and
+# the Hound lives. On turn 4 the Hound has no first strike.
+
+[Bot1 Deck]
+Patrol Hound
+Mox Pearl
+Mox Ruby
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Patrol Hound.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Patrol Hound > Bot2)
+Bot2.Block(Grizzly Bears > Patrol Hound)
+Bot1.Battlefield.Patrol Hound.Activate
+Bot1.Choose(Plains)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Battlefield.Patrol Hound.Damage = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Patrol Hound.Keywords = (absent)
+Bot1.Graveyard = Plains
+Bot2.Graveyard = Grizzly Bears
