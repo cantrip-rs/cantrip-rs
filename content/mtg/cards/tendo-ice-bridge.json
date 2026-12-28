@@ -1,0 +1,5 @@
+{
+  "name": "Tendo Ice Bridge",
+  "type": "Land",
+  "oracleText": "This land enters with a charge counter on it.\n{T}: Add {C}.\n{T}, Remove a charge counter from this land: Add one mana of any color."
+}

@@ -1,0 +1,21 @@
+# It enters with a charge counter (CR 614.1c); removing it is the cost of the colored mana (CR 118.3), so only {C} is left.
+
+[Bot1 Deck]
+Tendo Ice Bridge
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Tendo Ice Bridge.Play
+? Bot1.Battlefield.Tendo Ice Bridge.Counters.Charge = 1
+Bot1.Battlefield.Tendo Ice Bridge.Activate(Ability: charge counter; Color: Green)
+? Bot1.Mana = {G}
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Tendo Ice Bridge.Activate(Ability: charge counter; Color: Blue)
+Bot1.Battlefield.Tendo Ice Bridge.Activate(Ability: {C}.)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Tendo Ice Bridge.Counters.Charge = (absent)
