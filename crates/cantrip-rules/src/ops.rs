@@ -8101,6 +8101,16 @@ pub fn unsuspect(cx: &mut Cx, id: ObjectId) {
     }
 }
 
+/// `creatures` are no longer goaded (CR 701.15a): the goad effects on them end together.
+pub fn end_goads(cx: &mut Cx, creatures: &[ObjectId]) {
+    let over = |e: &ContinuousEffect| e.kind == EffectKind::Goaded && creatures.contains(&e.affected);
+    if cx.s().effects.iter().any(over) {
+        cx.st().effects_retain(|e| !over(e));
+        // An effect that ends changes the game with no event (CR 603.8).
+        cx.state_changed();
+    }
+}
+
 /// Two creatures fight (CR 701.14a), or several pairs at the same time (`Game::fight_together`): each deals damage equal to its power to
 /// the other, all of it at once, as one event (CR 120.2; not combat damage, CR 701.14d). A creature that fights itself deals damage to
 /// itself equal to twice its power (CR 701.14c). A pair does nothing unless both are creatures on the battlefield (CR 701.14b). That
