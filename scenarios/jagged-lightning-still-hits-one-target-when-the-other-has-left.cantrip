@@ -1,0 +1,40 @@
+# Bot2 returns one of Jagged Lightning's two targets to hand. The other is still dealt 3 (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox x5
+Jagged Lightning
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Memnite
+Unsummon
+Gleemox
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jagged Lightning.Cast
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Shield Sphere)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot2.Battlefield.Shield Sphere.Damage = 3
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Graveyard = Unsummon

@@ -1,0 +1,6 @@
+{
+  "name": "Jagged Lightning",
+  "manaCost": "{3}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Jagged Lightning deals 3 damage to each of two target creatures."
+}
