@@ -1,0 +1,43 @@
+# Knight of the White Orchid: the condition holds, and Bot1 declines the "may". Nothing is searched, the library is not shuffled, and
+# the Knight is the only new permanent.
+
+[Bot1 Deck]
+Knight of the White Orchid
+Plains
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Plains
+Forest
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Knight of the White Orchid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Knight of the White Orchid; Mox Pearl; Plains
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 3
+Bot1.Shuffles = 0

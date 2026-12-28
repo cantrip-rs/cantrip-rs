@@ -1,0 +1,42 @@
+# Knight of the White Orchid: the intervening "if" is checked again on resolution (CR 603.4). Bot2 controls one land and Bot1
+# none as the creature enters, so the ability triggers; in response Bot2 sacrifices its Island to Zuran Orb, so no opponent
+# controls more lands when it resolves: nothing is asked or searched for, and the library is not shuffled.
+
+[Bot1 Deck]
+Knight of the White Orchid
+Mox Pearl
+Mox Pearl
+Swamp x6
+Plains x3
+
+[Bot2 Deck]
+Zuran Orb
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Zuran Orb.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Knight of the White Orchid.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Zuran Orb.Activate(Sacrifice: Island)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Pearl; Mox Pearl; Knight of the White Orchid
+Bot1.Library.Count = 4
+Bot1.Shuffles = 0
+Bot2.Life = 22
