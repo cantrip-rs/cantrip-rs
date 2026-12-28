@@ -1,0 +1,57 @@
+# Gruul Cluestone's draw costs {R}{G}, {T} and the Cluestone. Two mana that hold {R} but no {G} do not pay for it on turn 1, nor
+# do two that hold {G} but no {R} on turn 3 (CR 118.3): the Cluestone cannot tap for the missing colour too, as {T} is in the
+# cost. On turn 5 {R}{G} pays, it is sacrificed and a card is drawn. Its own mana is {R} or {G}, so white is refused.
+
+[Bot1 Deck]
+Gruul Cluestone
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gruul Cluestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{R}
+! Bot1.Battlefield.Gruul Cluestone.Activate(Ability: Draw a card.; Cost: short)
+! Bot1.Battlefield.Gruul Cluestone.Activate(Ability: {T}; Color: White)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{G}
+! Bot1.Battlefield.Gruul Cluestone.Activate(Ability: Draw a card.; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Gruul Cluestone.Activate(Ability: Draw a card.)
+? Bot1.Battlefield.Gruul Cluestone = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Gruul Cluestone; Black Lotus
