@@ -1,0 +1,59 @@
+# Yoshimaru, Ever Faithful: "Whenever another legendary permanent you control enters". Its own entry is no trigger. Bot1's
+# Tolarian Academy (a legendary land) and Lunatic Pandora (a legendary artifact) each add a counter; Bot1's Memnite
+# (not legendary) and Bot2's Isamaru (not Bot1's) add none (CR 603.6a, 205.4a).
+
+[Bot1 Deck]
+Yoshimaru, Ever Faithful
+Mox Pearl
+Tolarian Academy
+Lunatic Pandora
+Memnite
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Isamaru, Hound of Konda
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Yoshimaru, Ever Faithful.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Tolarian Academy.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Yoshimaru, Ever Faithful.Power = 2
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lunatic Pandora.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Yoshimaru, Ever Faithful.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Yoshimaru, Ever Faithful.Power = 3
+Bot1.Battlefield.Yoshimaru, Ever Faithful.Toughness = 3

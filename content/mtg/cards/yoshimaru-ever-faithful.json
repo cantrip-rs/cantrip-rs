@@ -1,0 +1,8 @@
+{
+  "name": "Yoshimaru, Ever Faithful",
+  "manaCost": "{W}",
+  "type": "Legendary Creature — Dog",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Whenever another legendary permanent you control enters, put a +1/+1 counter on Yoshimaru.\nPartner (You can have two commanders if both have partner.)"
+}
