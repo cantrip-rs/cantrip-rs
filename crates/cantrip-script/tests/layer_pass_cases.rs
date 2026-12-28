@@ -584,6 +584,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect grants the activated and triggered abilities of the last card chosen among those exiled with it, a chosen-object record and exile links no synthetic state holds; its scenarios show the tap ability and tapped trigger of the chosen card, a granted linked pair kept apart from Koh's own, the replacement by a later choice, and the loss when the card leaves exile",
     ),
     (
+        "Thorin, King of Durin's Folk",
+        "its effect counts artifact tokens its controller controls, and the synthetic boards hold none; its scenarios show the +1/+0 for each Treasure on another Dwarf, and none for a nontoken artifact",
+    ),
+    (
         "Hazel's Brewmaster",
         "its effect gives the activated abilities of the creature cards exiled with it, a link no synthetic state makes; it reads them through the view and writes abilities only",
     ),
