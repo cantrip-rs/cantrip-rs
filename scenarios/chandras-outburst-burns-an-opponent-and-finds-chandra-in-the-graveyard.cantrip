@@ -1,0 +1,63 @@
+# Chandra's Outburst deals 4 damage to Bot2. With the spell on the stack Bot1 activates Lion's Eye Diamond, which discards the hand,
+# Chandra, Bold Pyromancer with it. Bot1 searches only the graveyard: an Island there is refused, Chandra, Bold Pyromancer is found and
+# revealed, and the library is neither searched nor shuffled (CR 701.23, 701.24), so it keeps its order.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Chandra's Outburst
+Lion's Eye Diamond
+Chandra, Bold Pyromancer
+Swamp
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chandra's Outburst.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Chandra, Bold Pyromancer)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand = Chandra, Bold Pyromancer
+Bot1.Revealed = Chandra, Bold Pyromancer
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest
