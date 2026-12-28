@@ -164,6 +164,27 @@ fn a_keyword_counter_it_entered_with_keeps_its_timestamp_as_it_transforms() {
     assert!(!flies(&cx, dfc), "the counter's flying is still earlier than the loss");
 }
 
+/// CR 122.1b, 702.83a: each exalted counter gives the permanent one exalted, a triggered ability. CR 613.1f, 613.7c: it is given in
+/// layer 6 at the timestamp of the counters, so "loses all abilities" takes it from those put on before, and one put on
+/// after gives the counters there one new timestamp, so all of them give it again. With the counters gone it is gone.
+#[test]
+fn each_exalted_counter_gives_one_exalted_at_the_timestamp_of_the_counters() {
+    let mut game = game();
+    let mut cx = cx(&mut game);
+    let bear = onto_battlefield(&mut cx, &BEAR, &[(CounterKind::Exalted, 1)]);
+    let exalted = AbilityRef { card: cx.cards().intrinsic, index: intrinsic::EXALTED };
+    let instances = |cx: &Cx| cx.chars(bear).abilities().filter(|&a| a == exalted).count();
+    assert_eq!(instances(&cx), 1);
+    cx.acting_as(PlayerId(0), |cx| cantrip_api::Game::add_counters(cx, bear, CounterKind::Exalted, 1));
+    assert_eq!(instances(&cx), 2);
+    cantrip_api::Game::add_effect(&mut cx, bear, bear, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+    assert_eq!(instances(&cx), 0);
+    cx.acting_as(PlayerId(0), |cx| cantrip_api::Game::add_counters(cx, bear, CounterKind::Exalted, 1));
+    assert_eq!(instances(&cx), 3);
+    cx.acting_as(PlayerId(0), |cx| cantrip_api::Game::remove_counters(cx, bear, CounterKind::Exalted, 3));
+    assert_eq!(instances(&cx), 0);
+}
+
 /// Phasing in gives no new timestamp (CR 702.26d: the permanent never left; nothing in CR 613.7 names phasing): the Giver
 /// phases out, the Bear's "loses flying" is created, and the Giver phases in with the timestamp it had, so its grant is
 /// still earlier than the loss and the Bear does not fly.

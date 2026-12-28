@@ -3069,19 +3069,21 @@ counter_kinds! {
     Enlightened = 233, "enlightened", "Enlightened";
     Ribbon = 234, "ribbon", "Ribbon";
     Suspect = 235, "suspect", "Suspect";
+    Ember = 236, "ember", "Ember";
+    Exalted = 237, "exalted", "Exalted";
 }
 
 impl CounterKind {
     /// The keyword counters (CR 122.1b): "flying, first strike, double strike, deathtouch, decayed, exalted, haste, hexproof,
-    /// indestructible, lifelink, menace, reach, shadow, trample, and vigilance". Exalted is not here: it is a triggered
-    /// ability the core does not give (`triggers::EXALTED` is printed on the cards that have it), and no card in content puts
-    /// an exalted counter.
-    pub const KEYWORDS: [CounterKind; 14] = [
+    /// indestructible, lifelink, menace, reach, shadow, trample, and vigilance". Each grants a `Keyword` (`keyword`), but
+    /// exalted, which is a triggered ability (CR 702.83a) the layers give for each such counter.
+    pub const KEYWORDS: [CounterKind; 15] = [
         CounterKind::Flying,
         CounterKind::FirstStrike,
         CounterKind::DoubleStrike,
         CounterKind::Deathtouch,
         CounterKind::Decayed,
+        CounterKind::Exalted,
         CounterKind::Haste,
         CounterKind::Hexproof,
         CounterKind::Indestructible,
@@ -3093,7 +3095,8 @@ impl CounterKind {
         CounterKind::Vigilance,
     ];
 
-    /// The keyword a keyword counter grants (CR 122.1b).
+    /// The keyword a keyword counter grants (CR 122.1b). None for an exalted counter, whose keyword is only a triggered ability
+    /// (CR 702.83a) and no `Keyword`.
     pub fn keyword(self) -> Option<Keyword> {
         match self {
             CounterKind::Flying => Some(Keyword::Flying),
@@ -4234,10 +4237,10 @@ mod carrion_counter_tests {
         assert_eq!(CounterKind::Bait as usize, 115);
         assert_eq!(CounterKind::Gold as usize, 116);
         assert_eq!(CounterKind::Bloodline as usize, 117);
-        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231), (CounterKind::Theft, 232), (CounterKind::Enlightened, 233), (CounterKind::Ribbon, 234), (CounterKind::Suspect, 235)] {
+        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231), (CounterKind::Theft, 232), (CounterKind::Enlightened, 233), (CounterKind::Ribbon, 234), (CounterKind::Suspect, 235), (CounterKind::Ember, 236), (CounterKind::Exalted, 237)] {
             assert_eq!(kind as usize, id);
         }
-        assert_eq!(CounterKind::COUNT, 236);
+        assert_eq!(CounterKind::COUNT, 238);
         assert!(!CounterKind::POWER_TOUGHNESS.iter().any(|(kind, _, _)| *kind == carrion));
     }
     #[test]
