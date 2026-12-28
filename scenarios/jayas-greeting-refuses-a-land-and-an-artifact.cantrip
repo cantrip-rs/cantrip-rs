@@ -1,0 +1,44 @@
+# Jaya's Greeting takes a target creature only (CR 115.1): Bot1 is refused on Bot2's Swamp (a land), on its own Mox Ruby (an
+# artifact) and on Bot2 itself (a player), both with mana already floating for {1}{R}, and then the creature Agate-Blade Assassin is accepted and dies to the
+# 3 damage. The refused casts spend nothing, so the mana pool is empty only after the accepted cast.
+
+[Bot1 Deck]
+Jaya's Greeting
+Mox Ruby
+Mox Pearl
+Mountain x4
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Agate-Blade Assassin
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Agate-Blade Assassin.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Jaya's Greeting.Cast(Bot2.Battlefield.Swamp)
+! Bot1.Hand.Jaya's Greeting.Cast(Bot1.Battlefield.Mox Ruby)
+! Bot1.Hand.Jaya's Greeting.Cast(Bot2)
+Bot1.Hand.Jaya's Greeting.Cast(Bot2.Battlefield.Agate-Blade Assassin)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Savannah Lions)
+
+[Expect]
+Bot2.Graveyard = Agate-Blade Assassin

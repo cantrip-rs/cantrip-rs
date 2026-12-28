@@ -1,0 +1,47 @@
+# Jaya's Greeting's only target is Bot2's Memnite, and Bot2 returns it to hand with Unsummon in response. The spell's one target is
+# illegal, so it does not resolve (CR 608.2b): no damage and no scry, so Bot1 is asked nothing and Savannah Lions stays on top.
+# Unsummon itself is the card in Bot2's graveyard afterwards; Memnite is back in Bot2's hand, not dead.
+
+[Bot1 Deck]
+Jaya's Greeting
+Mox Ruby
+Mox Pearl
+Mountain x4
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Island
+Unsummon
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jaya's Greeting.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Island.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Top = Savannah Lions
+Bot2.Graveyard = Unsummon
+Bot2.Life = 20
