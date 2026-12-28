@@ -1,0 +1,74 @@
+# Silver-Inlaid Dagger (+2/+0; +1/+0 more while equipped creature is a Human; equip {2}). The Dagger moves from Accorder Paladin (a
+# Human Knight, 6/1 with the bonus) on turn 5 to Memnite on turn 7: Memnite is 3/1 (1/1 +2/+0, no Human bonus) and Paladin is its bare 3/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Silver-Inlaid Dagger
+Accorder Paladin
+Memnite
+Lightning Bolt
+Lightning Bolt
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silver-Inlaid Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Accorder Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Silver-Inlaid Dagger.Activate(Bot1.Battlefield.Accorder Paladin; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Silver-Inlaid Dagger.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Silver-Inlaid Dagger.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Accorder Paladin.Power = 3
+Bot1.Battlefield.Accorder Paladin.Toughness = 1
+Bot1.Life = 20

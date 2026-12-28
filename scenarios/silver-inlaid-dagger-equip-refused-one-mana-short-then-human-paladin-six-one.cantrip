@@ -1,0 +1,68 @@
+# Silver-Inlaid Dagger (+2/+0; a Human it is on gets +1/+0 more; equip {2}). Turn 1: Mox Pearl pays for the Dagger, so only Mox Jet is
+# untapped and the equip of Memnite is refused one mana short. Turn 3 Plains and Mox Pearl pay for Accorder Paladin (a Human Knight,
+# 3/1). Turn 5 the equip of the Dagger to Paladin is paid with Mox Pearl and Mox Jet: Paladin is 6/1 (3 +2 +1).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Silver-Inlaid Dagger
+Accorder Paladin
+Memnite
+Lightning Bolt
+Lightning Bolt
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silver-Inlaid Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Silver-Inlaid Dagger.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Accorder Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Silver-Inlaid Dagger.Activate(Bot1.Battlefield.Accorder Paladin; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Silver-Inlaid Dagger.AttachedTo = Accorder Paladin
+Bot1.Battlefield.Accorder Paladin.Power = 6
+Bot1.Battlefield.Accorder Paladin.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Life = 20
