@@ -1,0 +1,6 @@
+{
+  "name": "Chandra's Flame Wave",
+  "manaCost": "{3}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Chandra's Flame Wave deals 2 damage to target player and each creature that player controls. Search your library and/or graveyard for a card named Chandra, Flame's Fury, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}

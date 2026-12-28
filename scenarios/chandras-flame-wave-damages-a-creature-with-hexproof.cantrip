@@ -1,0 +1,56 @@
+# Chandra's Flame Wave targets the player, not the creatures: Bot2's Slippery Bogle, a 1/1 with hexproof (CR 702.11b), is dealt 2 damage
+# and dies (Scryfall ruling). Bot1 searches only the graveyard, where no card named Chandra, Flame's Fury is.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Chandra's Flame Wave
+Plains
+Plains
+Plains
+Island
+Plains
+Forest
+
+[Bot2 Deck]
+Slippery Bogle
+Forest
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Slippery Bogle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Chandra's Flame Wave.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Slippery Bogle
+Bot1.Shuffles = 0
