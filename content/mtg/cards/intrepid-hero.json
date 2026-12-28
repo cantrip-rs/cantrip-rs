@@ -1,0 +1,8 @@
+{
+  "name": "Intrepid Hero",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Destroy target creature with power 4 or greater."
+}

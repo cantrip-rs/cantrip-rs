@@ -1,0 +1,45 @@
+# The power is checked again as Intrepid Hero's ability resolves (CR 608.2b; the ruling of 2004-10-04): Bot2 answers with Turn
+# to Frog on its own Onakke Ogre, a 4/2 that is a 1/1 until end of turn. The ability does not resolve and the Ogre survives.
+
+[Bot1 Deck]
+Black Lotus
+Intrepid Hero
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Onakke Ogre
+Turn to Frog
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Intrepid Hero.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Onakke Ogre.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Intrepid Hero.Activate(Bot2.Battlefield.Onakke Ogre)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Turn to Frog.Cast(Bot2.Battlefield.Onakke Ogre)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Onakke Ogre.Power = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Intrepid Hero.Tapped = true
+Bot2.Battlefield = Mox Sapphire; Mox Sapphire; Onakke Ogre
+Bot2.Graveyard = Turn to Frog; Black Lotus
