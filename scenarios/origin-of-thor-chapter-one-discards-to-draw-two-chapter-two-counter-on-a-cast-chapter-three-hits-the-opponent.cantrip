@@ -1,0 +1,73 @@
+# Origin of Thor: chapter I (T5) discards Bot1's Plains and draws two, so the hand goes from four cards to five. Chapter II (T7) makes
+# a delayed ability for that turn; casting Llanowar Elves #2 after it resolves puts a +1/+1 counter on Llanowar Elves #1 (1/1 to 2/2).
+# Chapter III (T9) has Llanowar Elves #1 deal its power, 2, to Bot2 (20 to 18), after Bot2's own Llanowar Elves is refused as the target.
+# The Saga is sacrificed after III. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Origin of Thor
+Mountain
+Mountain
+Llanowar Elves
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Origin of Thor.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+? Bot1.Hand.Count = 5
+? Bot1.Graveyard.Count = 1
+? Bot1.Battlefield.Origin of Thor.Counters.Lore = 1
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Thor.Counters.Lore = 2
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Llanowar Elves#1.Counters.PlusOnePlusOne = 1
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves#1.Power = 2
+? Bot2.Life = 18
+
+[Expect]
+Bot1.Battlefield.Origin of Thor = (absent)
+Bot1.Battlefield.Llanowar Elves#1.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 18
+Stack.Count = 0

@@ -1,0 +1,73 @@
+# Chapter II (T3): Bot2's Giant Growth, cast that turn, triggers nothing. Bot1's Opt, no creature spell, does trigger: the counter goes on
+# Vampire Nighthawk, chosen over Elvish Mystic. On T5 the ability of chapter II is over, so Llanowar Elves triggers nothing. Chapter III (T5)
+# has the Nighthawk (3/4, lifelink) deal 3 damage to Bot2: the creature deals it, not the Saga, so Bot1 gains 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elvish Mystic
+Vampire Nighthawk
+Origin of Thor
+Opt
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Giant Growth
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Elvish Mystic.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire Nighthawk.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Origin of Thor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Hill Giant)
+Bot2.Battlefield.Forest.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Hand.Opt.Cast(Ability: Without paying)
+Bot1.Target(Bot1.Battlefield.Vampire Nighthawk)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Nighthawk.Counters.PlusOnePlusOne = 1
+? Stack.Count = 1
+[T5 Bot1.Main1]
+Bot1.Target(Bot1.Battlefield.Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 23
+? Bot1.Battlefield.Vampire Nighthawk.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Elvish Mystic.Counters.PlusOnePlusOne = (absent)
+? Stack.Count = 0
