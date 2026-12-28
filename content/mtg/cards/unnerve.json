@@ -1,0 +1,6 @@
+{
+  "name": "Unnerve",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each opponent discards two cards."
+}
