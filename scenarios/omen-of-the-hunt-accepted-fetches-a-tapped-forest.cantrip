@@ -1,0 +1,28 @@
+# Omen of the Hunt's enters trigger is optional; accepted, the first basic land in the library is put onto the battlefield tapped and the library shrinks by one.
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Omen of the Hunt
+Plains x3
+Forest
+Swamp
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Omen of the Hunt.Cast
+Bot1.Accept
+Bot1.Search(Forest)
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Library.Count = 11
