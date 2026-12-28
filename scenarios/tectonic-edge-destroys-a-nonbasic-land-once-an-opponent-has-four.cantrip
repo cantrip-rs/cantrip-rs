@@ -1,0 +1,49 @@
+# "Activate only if an opponent controls four or more lands" (CR 602.5b): at turn 7 Bot1 has four lands and Bot2 three, refused;
+# at turn 9 Bot2 has four. A basic Island is no target.
+
+[Bot1 Deck]
+Tectonic Edge
+Mox Pearl
+Swamp
+Swamp
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Tundra
+Island x20
+
+[Actions]
+Bot1.Hand.Tectonic Edge.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tectonic Edge.Activate(Ability: {C})
+? Bot1.Mana = {C}
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Tectonic Edge.Activate(Ability: Destroy)
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Tectonic Edge.Activate(Bot2.Battlefield.Island#1; Ability: Destroy)
+Bot1.Battlefield.Tectonic Edge.Activate(Bot2.Battlefield.Tundra; Ability: Destroy)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Tundra
+Bot1.Graveyard = Tectonic Edge
