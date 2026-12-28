@@ -7413,6 +7413,19 @@ pub fn gain_control_of_untap_haste(g: &mut dyn Game, item: &StackItem, creature:
     crate::haste_until_end_of_turn(g, item.object, creature);
 }
 
+/// "Gain control of target creature until end of turn. Untap it. It gains haste and [an ability] until end of turn." (CR 611.2a, 613.1f):
+/// `gain_control_and_untap`, then the haste and the card's `delayed` ability number `GRANTED` in one instruction, as the one sentence
+/// says. Firbolg Flutist (myriad) and Shackles of Treachery (a quoted ability) print it.
+pub fn gain_control_untap_haste_and_grant_until_end_of_turn<const GRANTED: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = gain_control_and_untap(g, item, Duration::EndOfTurn) else { return Ok(()) };
+    let granted = AbilityRef::delayed(item.ability.card, GRANTED);
+    instruction(g, |g| {
+        crate::haste_until_end_of_turn(g, item.object, creature);
+        g.add_effect(item.object, creature, EffectKind::AddAbility(granted), Duration::EndOfTurn);
+    });
+    Ok(())
+}
+
 /// "Those creatures gain haste until end of turn" (CR 611.2c, 702.10): one instruction, so one effect on them all. Reins of Power
 /// and Twist Allegiance print it after `you_and_opponent_swap_creatures_until_end_of_turn`.
 pub fn each_gains_haste_until_end_of_turn(g: &mut dyn Game, item: &StackItem, permanents: &[ObjectId]) {
