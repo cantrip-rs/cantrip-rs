@@ -1,0 +1,66 @@
+# Champion of Lambholt: it grows for each other creature Bot1 gets (Memnite), becoming 2/2. Then Bot1's Memnite attacks:
+# Bot2's Memnite (power 1 < 2) can't block it, though the Champion doesn't attack (ruling 2020-08-07), and Bot2's Walking
+# Corpse (power 2, equal) can. Bot2's own attacker is not restricted: Bot1's Ornithopter (power 0, less than the Champion's 3
+# by then) blocks Bot2's Memnite.
+
+[Bot1 Deck]
+Champion of Lambholt
+Black Lotus
+Memnite
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Walking Corpse
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Champion of Lambholt.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Champion of Lambholt.Power = 2
+[T5 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Memnite > Memnite)
+Bot2.Block(Walking Corpse > Memnite)
+[T5 Bot1.Main2]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Ornithopter > Memnite)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Champion of Lambholt.Subtypes = Human; Warrior
+Bot1.Battlefield.Champion of Lambholt.Toughness = 3
+Bot1.Battlefield.Champion of Lambholt.Power = 3
+Bot1.Battlefield.Ornithopter.Damage = 1
+Bot1.Life = 20
+Bot1.Graveyard.Memnite.Colors.Count = 0
