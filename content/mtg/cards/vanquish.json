@@ -1,0 +1,6 @@
+{
+  "name": "Vanquish",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target blocking creature."
+}
