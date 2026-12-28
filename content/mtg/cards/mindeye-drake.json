@@ -1,0 +1,11 @@
+{
+  "name": "Mindeye Drake",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Drake",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature dies, target player mills five cards.",
+  "keywords": [
+    "Flying"
+  ]
+}
