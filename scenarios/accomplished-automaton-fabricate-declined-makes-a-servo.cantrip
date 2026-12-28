@@ -1,0 +1,49 @@
+# Accomplished Automaton, Fabricate 1 (CR 702.123a): the controller declines the counter, so one 1/1 colorless Servo artifact creature token
+# is created and the Automaton stays 5/7 with no counter. The four Moxes stay (they tap for mana); Black Lotus is sacrificed. The Automaton,
+# the Servo and the four Moxes are the six permanents left.
+
+[Bot1 Deck]
+Accomplished Automaton
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Accomplished Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Count = 6
+? Bot1.Battlefield.Servo Token.Power = 1
+? Bot1.Battlefield.Servo Token.Types = Artifact; Creature
+
+[Expect]
+Bot1.Battlefield.Accomplished Automaton.Power = 5
+Bot1.Battlefield.Accomplished Automaton.Toughness = 7
+Bot1.Battlefield.Accomplished Automaton.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Servo Token.Toughness = 1
+Bot1.Battlefield.Count = 6
