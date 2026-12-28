@@ -1,0 +1,6 @@
+{
+  "name": "Artificer's Intuition",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment",
+  "oracleText": "{U}, Discard an artifact card: Search your library for an artifact card with mana value 1 or less, reveal it, put it into your hand, then shuffle."
+}

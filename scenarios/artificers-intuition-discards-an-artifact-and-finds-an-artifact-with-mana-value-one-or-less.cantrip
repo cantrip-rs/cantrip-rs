@@ -1,0 +1,58 @@
+# Artificer's Intuition, {1}{U} enchantment. Its ability: "{U}, Discard an artifact card: Search your library for an artifact card with mana value 1 or
+# less, reveal it, put it into your hand, then shuffle." (CR 701.23, 202.3, 602.2). The library is in the order listed (unshuffled), so the top seven
+# are the opening hand and the next two are Bot1's draws on turns 3 and 5. Bot1 casts Artificer's Intuition on turn 3 with two Islands, then on turn 5
+# pays {U} with a third Island and discards Mox Pearl (an artifact, mana value 0). Sol Ring (mana value 1) is found; Talisman of Hierarchy (mana value 2)
+# and Vampire Neonate (mana value 1, not an artifact) are refused, and so is discarding a Mountain for the cost.
+
+[Bot1 Deck]
+Island x2
+Artificer's Intuition
+Mox Pearl
+Mountain x3
+Island x2
+Sol Ring
+Talisman of Hierarchy
+Mountain x20
+Vampire Neonate
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Artificer's Intuition.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Artificer's Intuition.Activate
+Bot1.Battlefield.Island#3.Activate
+! Bot1.Choose(Mountain)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Talisman of Hierarchy)
+! Bot1.Search(Vampire Neonate)
+Bot1.Search(Sol Ring)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Island; Island; Island; Artificer's Intuition
+Bot1.Graveyard = Mox Pearl
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 22
+Bot1.Revealed = Sol Ring
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
