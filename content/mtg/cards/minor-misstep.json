@@ -1,0 +1,6 @@
+{
+  "name": "Minor Misstep",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell with mana value 1 or less."
+}

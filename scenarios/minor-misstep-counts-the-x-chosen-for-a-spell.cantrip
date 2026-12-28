@@ -1,0 +1,37 @@
+# Minor Misstep reads the mana value of a spell with {X} in its cost with the X chosen for it (the ruling): refused against Walking Ballista
+# cast with X = 1 (mana value 2), and legal against one cast with X = 0.
+
+[Bot1 Deck]
+Island
+Minor Misstep
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Walking Ballista
+Walking Ballista
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+! Bot1.Hand.Minor Misstep.Cast(Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Minor Misstep.Cast(Stack.Walking Ballista)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Minor Misstep
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mox Ruby; Mox Pearl; Walking Ballista
+Bot2.Graveyard = Walking Ballista
