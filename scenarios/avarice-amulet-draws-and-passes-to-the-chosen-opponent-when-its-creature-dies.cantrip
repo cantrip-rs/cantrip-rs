@@ -1,0 +1,74 @@
+# Avarice Amulet ({4}, equip {2}) on Memnite: 3/1 with vigilance, and it draws at Bot1's upkeep. The Memnite is Bolted; Bot1
+# chooses Bot3, not Bot2, to gain control of the Amulet, and Bot3 equips it to its own Ornithopter.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Black Lotus
+Memnite
+Avarice Amulet
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Mox Sapphire
+Mox Jet
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Avarice Amulet.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Avarice Amulet.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Vigilance
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Hand.Mox Jet.Cast
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+[T4 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Battlefield.Avarice Amulet.AttachedTo = (absent)
+[T6 Bot3.Main1]
+Bot3.Battlefield.Mox Sapphire.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Battlefield.Avarice Amulet.Activate(Ornithopter)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot3.Main1]
+
+[Expect]
+Bot3.Battlefield.Ornithopter.Power = 2
+Bot3.Battlefield.Ornithopter.Keywords = Flying; Vigilance
+Bot3.Hand.Count = 8
