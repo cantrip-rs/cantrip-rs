@@ -1,0 +1,8 @@
+{
+  "name": "Selhoff Entomber",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}, Discard a creature card: Draw a card."
+}
