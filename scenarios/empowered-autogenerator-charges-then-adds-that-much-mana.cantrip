@@ -1,0 +1,32 @@
+# Empowered Autogenerator enters tapped. Its mana ability puts the charge counter on first and adds mana of one color for each
+# counter then on it (CR 608.2c), without using the stack: {U} on turn 3, {G}{G} on turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Empowered Autogenerator
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Empowered Autogenerator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Empowered Autogenerator.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Empowered Autogenerator.Activate(Color: Blue)
+? Bot1.Mana = {U}
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Empowered Autogenerator.Activate(Color: Green)
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Empowered Autogenerator.Counters.Charge = 2
