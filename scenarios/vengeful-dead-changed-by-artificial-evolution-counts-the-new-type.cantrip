@@ -1,0 +1,79 @@
+# Vengeful Dead reads "Zombie" as a word of its text (CR 612): after Artificial Evolution makes it "Elf", Bot2's
+# Pyroclasm kills it with Bot1's Llanowar Elves and two Walking Corpses of Bot2's: it triggers for itself and for the
+# Elves only, so Bot2 loses 2 (read as printed it would be 3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Vengeful Dead
+Artificial Evolution
+Llanowar Elves
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Walking Corpse
+Walking Corpse
+Pyroclasm
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vengeful Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Vengeful Dead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Vengeful Dead; Vengeful Dead)
+? Stack.Count = 2
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20

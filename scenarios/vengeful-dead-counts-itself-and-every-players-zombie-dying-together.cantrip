@@ -1,0 +1,63 @@
+# Vengeful Dead: "Whenever this creature or another Zombie dies, each opponent loses 1 life." Bot2's Wrath of God kills
+# the Dead, Bot1's Walking Corpse and Memnite and Bot2's Walking Corpse at once. Three triggers (itself, its
+# controller's Zombie and the opponent's; none for the Memnite), so Bot2 loses 3 and Bot1 nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Vengeful Dead
+Walking Corpse
+Memnite
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Walking Corpse
+Wrath of God
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vengeful Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vengeful Dead.Subtypes = Zombie
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Vengeful Dead; Vengeful Dead; Vengeful Dead)
+? Stack.Count = 3
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
