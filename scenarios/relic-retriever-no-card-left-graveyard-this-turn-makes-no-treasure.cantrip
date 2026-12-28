@@ -1,0 +1,38 @@
+# The same board as the trigger's scenario without the flashback: Faithless Looting stays in the graveyard, nothing left it this
+# turn, so at the end steps of turns 3, 4 and 5 Relic Retriever makes no Treasure. Checked at Bot2's upkeep on turn 6.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Black Lotus
+Faithless Looting
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Relic Retriever
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Relic Retriever.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Relic Retriever.Types = Creature
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Relic Retriever.Keywords = FirstStrike

@@ -1,0 +1,11 @@
+{
+  "name": "Relic Retriever",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Spirit Monkey",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "First strike\nAt the beginning of each end step, if a card left your graveyard this turn, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "keywords": [
+    "FirstStrike"
+  ]
+}

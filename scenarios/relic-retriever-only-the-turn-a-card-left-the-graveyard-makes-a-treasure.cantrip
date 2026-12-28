@@ -1,0 +1,43 @@
+# "This turn" in the trigger: Looting's flashback on turn 5 makes one Treasure at Bot1's turn 5 end step. On turn 7 nothing leaves
+# Bot1's graveyard, so the turn 7 end step makes no second Treasure, and the first one is still there, untapped, at turn 8.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Black Lotus
+Faithless Looting
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Relic Retriever
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Relic Retriever.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main2]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Faithless Looting.Cast(Ability: Flashback)
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Upkeep]
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)

@@ -1,0 +1,47 @@
+# "At the beginning of each end step, if a card left your graveyard this turn": on Bot2's turn 2 Bot1 exiles its own graveyard with
+# Tormod's Crypt and gets a Treasure at that end step. On turn 3 the second Crypt empties Bot2's graveyard, and there is no second
+# Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Relic Retriever
+Tormod's Crypt x2
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Relic Retriever.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Hand.Tormod's Crypt.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Battlefield.Tormod's Crypt#1.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token = (absent)
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
