@@ -1,0 +1,43 @@
+# Galvanic Iteration {U}{R} on turn 1 sets up the delayed copy ability and casts nothing else; it ends with the turn (CR 603.7b).
+# On turn 3 Bot1's Lightning Bolt is not copied: one Bolt on the stack, 3 damage, not 6.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Island
+Galvanic Iteration
+Lightning Bolt
+Mountain
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Galvanic Iteration.Cast
+Bot1.Pass
+Bot2.Pass
+? Delayed = Galvanic Iteration
+[T1 Bot1.Main2]
+? Delayed = Galvanic Iteration
+[T2 Bot2.Main1]
+? Delayed.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Delayed.Count = 0

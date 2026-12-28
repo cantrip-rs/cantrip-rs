@@ -1,0 +1,61 @@
+# Galvanic Iteration is cast from hand on turn 1 and resolves, so it goes to the graveyard. Turn 3: Flashback {1}{U}{R} casts it from
+# the graveyard (CR 702.34a) and it is exiled after resolving. Its delayed ability copies the next Lightning Bolt, and Bot1 aims the
+# copy at itself (CR 707.10c): the copy deals 3 to Bot1 and the original deals 3 to Bot2, so both are at 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Island
+Galvanic Iteration
+Lightning Bolt
+Mountain
+Mountain
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Galvanic Iteration.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Galvanic Iteration.Cast(Ability: Flashback)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Delayed = Galvanic Iteration
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Bot2.Life = 17
+Exile = Galvanic Iteration
+Bot1.Graveyard = Lightning Bolt
+Delayed.Count = 0
