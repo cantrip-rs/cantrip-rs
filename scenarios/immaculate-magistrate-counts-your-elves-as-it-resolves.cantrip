@@ -1,0 +1,86 @@
+# Immaculate Magistrate: "{T}: Put a +1/+1 counter on target creature for each Elf you control." Counted as it resolves (CR 608.2h, the
+# ruling): your Llanowar Elves is killed in response, so only the Magistrate counts. Bot2's Llanowar Elves never counts. Turn 5: with two
+# Llanowar Elves of your own it is three, on Bot2's creature. Turn 7: Artificial Evolution made its text say Goblin (CR 612.2), and it is
+# itself the only Goblin: one more, not two.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Immaculate Magistrate
+Mox Ruby
+Llanowar Elves
+Lightning Bolt
+Llanowar Elves
+Forest
+Llanowar Elves
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Immaculate Magistrate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Immaculate Magistrate.Activate(Bot1.Battlefield.Immaculate Magistrate)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Immaculate Magistrate.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Immaculate Magistrate.Power = 3
+? Bot1.Battlefield.Immaculate Magistrate.Tapped = True
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Immaculate Magistrate.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 3
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Artificial Evolution.Cast(Immaculate Magistrate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Immaculate Magistrate.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Immaculate Magistrate.Counters.PlusOnePlusOne = 1

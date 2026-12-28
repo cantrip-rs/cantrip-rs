@@ -1,0 +1,8 @@
+{
+  "name": "Immaculate Magistrate",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Put a +1/+1 counter on target creature for each Elf you control."
+}
