@@ -3207,8 +3207,9 @@ pub struct CombatGroupRule {
 pub type LandwalkException = fn(&dyn Query, &Asker, ObjectId, ObjectId) -> Keywords;
 
 /// "[A creature] can block [creatures] as though it had reach" (CR 509.1b, 609.4, 702.9b, 702.17b): asked with the source's asker of a
-/// blocker without flying or reach and an attacker with flying, true letting that creature block that one. The blocker gains no
-/// reach, and every other blocking restriction still applies. A printed creature type or color is read through the source's words
+/// blocker without reach and an attacker, true letting that creature block that one as though it had reach: against flying, and
+/// against any `block_rules` that ask for reach ("creatures without flying or reach can't block ...", Sidar Kondo of Jamuraa). The
+/// blocker gains no reach, and every other blocking restriction still applies. A printed creature type or color is read through the source's words
 /// (CR 612.2). Dragon Hunter prints it of itself and Dragons.
 pub type BlockAsThoughReachRule = fn(&dyn Query, &Asker, ObjectId, ObjectId) -> bool;
 

@@ -1916,9 +1916,21 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
     }
     // CR 509.1b: a static ability that limits who may block whom, of the blocker, of the attacker, or of another permanent
     // ("creatures you control with power 2 or less can't be blocked by ...", Delney, Streetwise Lookout).
-    for &id in rule_sources {
-        // Of every definition it has, a merged permanent's other components' among them (CR 702.140e).
-        if !cx.cards().texts(cx.s(), cx.s().obj(id)).all(|card| cx.card(card).block_rules.iter().all(|rule| rule(cx, id, blocker, attacker))) {
+    let forbidden = |q: &dyn Query| {
+        rule_sources.iter().any(|&id| {
+            // Of every definition it has, a merged permanent's other components' among them (CR 702.140e).
+            !cx.cards().texts(cx.s(), cx.s().obj(id)).all(|card| cx.card(card).block_rules.iter().all(|rule| rule(q, id, blocker, attacker)))
+        })
+    };
+    // A creature that may block this one as though it had reach has reach for each of these too (CR 609.4): "creatures without
+    // flying or reach can't block ..." (Sidar Kondo of Jamuraa) does not stop it. Asked only of a block one of them forbids.
+    if forbidden(cx) {
+        if b.has(Keyword::Reach) || !blocks_as_though_reach(cx, blocker, attacker, rule_sources) {
+            return false;
+        }
+        let mut reaching = b;
+        reaching.keywords = reaching.keywords.with(Keyword::Reach);
+        if forbidden(&cast::as_cast::AsSpell { q: cx, spell: blocker, chars: reaching }) {
             return false;
         }
     }
@@ -1926,7 +1938,7 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
 }
 
 /// Whether a static ability lets `blocker` block `attacker` as though it had reach (CR 609.4, 702.9b;
-/// `CardDef::blocks_as_though_reach`). It lifts the flying restriction alone.
+/// `CardDef::blocks_as_though_reach`): for that block it has reach wherever a restriction asks, and nowhere else.
 fn blocks_as_though_reach(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sources: &[ObjectId]) -> bool {
     rule_sources.iter().any(|&source| {
         cx.cards().texts_linked(cx.s(), source).any(|(card, by)| {

@@ -1,0 +1,67 @@
+# Dragon Hunter blocks a Dragon as though it had reach, and for that block every restriction that asks for reach finds it (CR 609.4): Bot2's
+# Sidar Kondo of Jamuraa ("creatures your opponents control without flying or reach can't block creatures with power 2 or less")
+# does not stop it from blocking Dragon Hatchling (0/1, flying). It still stops the Hunter from blocking the 2-power Grizzly Bears, no
+# Dragon, and Memnite from blocking the Hatchling. The Hunter kills the Hatchling; the Bears deal 2.
+
+[Variant]
+Bot2: hand 14; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Dragon Hunter
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Gleemox x7
+Sidar Kondo of Jamuraa
+Dragon Hatchling
+Grizzly Bears
+Mountain x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dragon Hunter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Dragon Hatchling.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Sidar Kondo of Jamuraa.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Dragon Hatchling > Bot1; Grizzly Bears > Bot1)
+[T4 Bot2.DeclareBlockers]
+! Bot1.Block(Dragon Hunter > Grizzly Bears)
+! Bot1.Block(Memnite > Dragon Hatchling)
+Bot1.Block(Dragon Hunter > Dragon Hatchling)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Graveyard = Dragon Hatchling

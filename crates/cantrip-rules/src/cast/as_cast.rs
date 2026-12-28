@@ -229,6 +229,7 @@ fn chars_as_cast(cx: &mut Cx, card: ObjectId, face: Option<CardId>, by: Option<G
 
 /// Any query, with the spell a card would be read as `chars` (`spell_chars`): an alternative cost's or a cost change's rule
 /// asks its characteristics of the spell, and everything else of the card where it is (Omniscience's "from your hand").
+/// So too a creature that blocks as though it had reach, for the blocking rules (CR 609.4, `turn::can_block`).
 pub(crate) struct AsSpell<'a> {
     pub(crate) q: &'a dyn Query,
     pub(crate) spell: ObjectId,

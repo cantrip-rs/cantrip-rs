@@ -20,7 +20,7 @@ fn position(keyword: Keyword, land_type: Option<Subtype>, supertype: Supertypes,
     let land = Box::leak(Box::new(CardDef { name: "Walked land", types: TypeSet::of(&[CardType::Land]),
         subtypes: land_type.map_or(SubtypeSet::NONE, |t| SubtypeSet::NONE.with(t)), supertypes: supertype, ..CardDef::BLANK }));
     let walker = Box::leak(Box::new(CardDef { name: "Attacking walker", keywords: Keywords::of(&[keyword]), ..CREATURE }));
-    let cards = Box::leak(Box::new(CardTable::new([walker, &CREATURE, land, &SNOW, &BASIC, &LEGENDARY, &IGNORE_FOREST, &IGNORE_ALL, &LIMITED, &REFUSE, &REACHES_ELVES])));
+    let cards = Box::leak(Box::new(CardTable::new([walker, &CREATURE, land, &SNOW, &BASIC, &LEGENDARY, &IGNORE_FOREST, &IGNORE_ALL, &LIMITED, &REFUSE, &REACHES_ELVES, &ONLY_REACH])));
     let deck = vec![cards.id_of(&CREATURE); 20];
     let mut g = Game::new(cards, &Setup { decks: vec![deck; 2], ..Default::default() });
     while !g.state.agenda.is_empty() { g.state.frame_remove(0); }
@@ -305,7 +305,30 @@ fn this_blocks_elves(q: &dyn Query, asker: &Asker, blocker: ObjectId, attacker: 
 }
 static REACHES_ELVES: CardDef = CardDef { name: "Elf hunter", blocks_as_though_reach: &[this_blocks_elves], ..CREATURE };
 
-/// CR 609.4, 702.9b: blocking as though with reach lifts flying alone, for the creature and the attackers the rule names, while
+/// "Creatures without flying or reach can't block" (CR 509.1b).
+fn only_flying_or_reach(q: &dyn Query, _: ObjectId, blocker: ObjectId, _: ObjectId) -> bool {
+    q.chars(blocker).has(Keyword::Flying) || q.chars(blocker).has(Keyword::Reach)
+}
+static ONLY_REACH: CardDef = CardDef { name: "Only flying or reach blocks", block_rules: &[only_flying_or_reach], ..IGNORE_FOREST };
+
+/// CR 609.4: a creature that blocks as though it had reach has it for a rule that asks for reach too, whether or not the attacker
+/// flies, for that attacker alone, and no other rule is lifted.
+#[test]
+fn blocking_as_though_with_reach_satisfies_a_rule_that_asks_for_reach() {
+    for walk in [Keyword::Flying, Keyword::Vigilance] {
+        let (mut g, a, other, _) = position(walk, None, supertype(false, false, false), THEM);
+        let hunter = put_rule(&mut g, &REACHES_ELVES, THEM);
+        put_rule(&mut g, &ONLY_REACH, YOU);
+        assert!(!excepted_blockable(&mut g, a, hunter), "the attacker is no Elf");
+        cx(&mut g).add_effect(a, a, EffectKind::AddSubtype(Subtype::Elf), Duration::EndOfTurn);
+        assert!(excepted_blockable(&mut g, a, hunter));
+        assert!(!excepted_blockable(&mut g, a, other));
+        put_rule(&mut g, &REFUSE, YOU);
+        assert!(!excepted_blockable(&mut g, a, hunter));
+    }
+}
+
+/// CR 609.4, 702.9b: blocking as though with reach lifts, of the attacker's own abilities, flying alone, for the creature and the attackers the rule names, while
 /// its source has its abilities; the type follows a text change (CR 612.2).
 #[test]
 fn blocking_as_though_with_reach_lifts_flying_alone_for_the_named_pair() {
