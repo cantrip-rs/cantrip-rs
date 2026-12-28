@@ -1,0 +1,59 @@
+# Putrefaction with Bot2 casting on turn 2: the colorless Black Lotus and the red Raging Goblin trigger nothing, and the
+# white Savannah Lions makes Bot2, who cast it, discard a card.
+
+[Bot1 Deck]
+Putrefaction
+Black Lotus
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Raging Goblin
+Savannah Lions
+Forest
+Plains
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Putrefaction.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Plains)
+? Stack.Count = 1
+
+[Expect]
+Turn = 2
+Bot2.Graveyard = Plains
+Bot2.Hand = Forest; Island
+Bot1.Hand.Count = 3

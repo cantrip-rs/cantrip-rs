@@ -1,0 +1,6 @@
+{
+  "name": "Putrefaction",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a player casts a green or white spell, that player discards a card."
+}
