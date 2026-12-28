@@ -1,0 +1,30 @@
+# Valiant Rescuer counts only its controller's cycling ("you cycle"): Bot2 cycles a Street Wraith on its own turn 2 and Bot1's
+# Rescuer, already on the battlefield, makes no Human Soldier. Bot2 pays 2 life (20 to 18).
+
+[Bot1 Deck]
+Mox Pearl
+Valiant Rescuer
+Plains x20
+
+[Bot2 Deck]
+Street Wraith
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Valiant Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Street Wraith
+Bot1.Battlefield.Valiant Rescuer.Power = 3
+Bot1.Battlefield.Human Soldier Token = (absent)

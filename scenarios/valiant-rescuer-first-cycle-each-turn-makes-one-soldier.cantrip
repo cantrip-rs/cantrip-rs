@@ -1,0 +1,45 @@
+# Valiant Rescuer (cast with Mox Pearl and a Plains on turn 1): on turn 3 Bot1 cycles a Street Wraith, the first cycle that turn,
+# and makes one 1/1 Human Soldier; a second cycle the same turn makes none. On turn 5 the third Wraith (drawn) makes a second one.
+
+[Bot1 Deck]
+Mox Pearl
+Valiant Rescuer
+Street Wraith
+Street Wraith
+Plains x6
+Street Wraith
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Valiant Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Street Wraith#1.Activate(Ability: Cycling)
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Human Soldier Token#1.Power = 1
+Bot1.Battlefield.Human Soldier Token#2.Power = 1
+Bot1.Battlefield.Human Soldier Token#3 = (absent)
+Bot1.Graveyard.Count = 3
