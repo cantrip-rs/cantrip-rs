@@ -1,0 +1,47 @@
+# Troubled Healer's cost is sacrificing a land (CR 602.2b): on turn 1 Bot1 casts it with three Moxes and plays no land, so it has nothing
+# to sacrifice on turn 4. Its ability is refused (no cost can be paid), no shield is made, and the unblocked Savannah Lions deal their 2
+# damage: Bot1 goes to 18.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Troubled Healer
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Troubled Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+! Bot1.Battlefield.Troubled Healer.Activate(Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.EndCombat]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
