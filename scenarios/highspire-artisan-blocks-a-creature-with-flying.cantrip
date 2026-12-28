@@ -1,0 +1,32 @@
+# Highspire Artisan (1/4 with its counter) has reach, so it blocks Ornithopter, a 0/2 with flying, and deals 1 damage to it.
+
+[Bot1 Deck]
+Black Lotus
+Highspire Artisan
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Highspire Artisan.Cast
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Highspire Artisan > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot1.Battlefield.Highspire Artisan.Toughness = 4

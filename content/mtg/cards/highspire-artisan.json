@@ -1,0 +1,11 @@
+{
+  "name": "Highspire Artisan",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Artificer",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Reach (This creature can block creatures with flying.)\nFabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)",
+  "keywords": [
+    "Reach"
+  ]
+}

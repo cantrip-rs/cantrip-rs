@@ -1,0 +1,35 @@
+# Highspire Artisan, Fabricate 1 (CR 702.123a): accepted, so the counter goes on it. Three Moxes make {2}{G}.
+
+[Bot1 Deck]
+Highspire Artisan
+Mox Jet
+Mox Emerald
+Mox Ruby
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Highspire Artisan.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Highspire Artisan.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Servo Token = (absent)
