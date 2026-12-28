@@ -1,0 +1,40 @@
+# Shattering Spree cast without paying its replicate cost (CR 702.56a): no copies are made, so only the original destroys
+# Bot2's Mox Sapphire and the other two artifacts stay on the battlefield.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Shattering Spree
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Shattering Spree.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Shattering Spree.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard = Shattering Spree
+Stack.Count = 0
