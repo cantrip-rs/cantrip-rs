@@ -1,21 +1,11 @@
 use cantrip_api::*;
-use cantrip_mechanics::{pump, triggers::THIS_ATTACKS};
+use cantrip_mechanics::{artifacts_your_opponents_control, pump, triggers::THIS_ATTACKS};
 use cantrip_oracle as oracle;
-
-/// "The number of artifacts your opponents control": the artifact permanents on the battlefield whose controller is
-/// an opponent of `player`, read as they are now (CR 608.2h).
-fn artifacts_your_opponents_control(q: &dyn Query, player: PlayerId) -> i32 {
-    q.state()
-        .battlefield()
-        .iter()
-        .filter(|&&id| q.controller(id) != player && q.chars(id).is(CardType::Artifact))
-        .count() as i32
-}
 
 /// "Whenever this creature attacks, it gets +X/+0 until end of turn, where X is the number of artifacts your opponents control"
 /// (CR 608.2h): X is counted on resolution.
 fn grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let x = artifacts_your_opponents_control(g, item.controller);
+    let x = artifacts_your_opponents_control(g, item.controller) as i32;
     pump(g, item.object, item.object, x, 0);
     Ok(())
 }

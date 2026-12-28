@@ -1805,6 +1805,18 @@ pub fn metalcraft(q: &dyn Query, asker: &Asker) -> bool {
     artifacts_you_control(q, asker.controller) >= 3
 }
 
+/// "The number of artifacts your opponents control" (CR 608.2h): every artifact on the battlefield whose controller is not
+/// `you`, read when asked. Dragon's Desire, Elephant-Mandrill, Sardian Avenger and Smaug, Wicked Worm print it.
+pub fn artifacts_your_opponents_control(q: &dyn Query, you: PlayerId) -> usize {
+    q.state().battlefield().iter().filter(|&&id| q.obj(id).controller != you && q.chars(id).is(CardType::Artifact)).count()
+}
+
+/// "The number of legendary creatures [player] controls" (CR 205.4a): every creature `player` controls whose supertypes include
+/// legendary, read through the layers. Bosco, Just a Bear and The Ring Goes South print it.
+pub fn legendary_creatures_you_control(q: &dyn Query, player: PlayerId) -> usize {
+    q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Creature) && q.chars(id).supertypes.legendary).count()
+}
+
 /// "If you control an enchantment": `player` controls at least one enchantment permanent now, its types read through the layers,
 /// whenever the caller asks: as Roadside Reliquary's second draw and Taken by Nightmares's scry resolve (CR 608.2c), and as
 /// Geistlight Snare's total cost is determined (CR 601.2f).

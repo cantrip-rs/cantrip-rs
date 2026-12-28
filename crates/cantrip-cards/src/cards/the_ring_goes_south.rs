@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library, the_ring};
+use cantrip_mechanics::{legendary_creatures_you_control, library, the_ring};
 use cantrip_oracle as oracle;
 
 /// "The Ring tempts you. Then reveal cards from the top of your library until you reveal X land cards, where X is the number of
@@ -11,14 +11,7 @@ use cantrip_oracle as oracle;
 fn the_ring_tempts_you_then_lands_for_each_legend(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     the_ring::the_ring_tempts_you(g, item)?;
-    let x = g
-        .permanents_of(you)
-        .into_iter()
-        .filter(|&id| {
-            let c = g.chars(id);
-            c.is(CardType::Creature) && c.supertypes.legendary
-        })
-        .count();
+    let x = legendary_creatures_you_control(g, you);
     let (lands, rest) = library::reveal_until_n(g, you, x, &|q, card| q.chars(card).is(CardType::Land));
     if !lands.is_empty() {
         g.put_all_onto_battlefield_as(&lands.iter().map(|&card| (card, you, true)).collect::<Vec<_>>())?;

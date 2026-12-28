@@ -1,13 +1,12 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, spent, tokens, triggers};
+use cantrip_mechanics::{artifacts_your_opponents_control, effects, spent, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "Create X tapped Treasure tokens, where X is the number of artifacts your opponents control" (CR 111.10a, 701.7a): counted as
 /// the ability resolves, over every artifact any opponent controls as the layers make it (a land that is an artifact counts, a
 /// Treasure of Smaug's own controller does not). The tokens are created together, tapped; none for a count of zero.
 fn create_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
-    let x = opponents.into_iter().flat_map(|p| g.permanents_of(p)).filter(|&id| g.chars(id).is(CardType::Artifact)).count() as u32;
+    let x = artifacts_your_opponents_control(g, item.controller) as u32;
     tokens::create_by_rule(g, item.controller, &tokens::TREASURE, x, true)?;
     Ok(())
 }
