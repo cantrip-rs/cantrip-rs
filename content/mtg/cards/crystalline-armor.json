@@ -1,0 +1,6 @@
+{
+  "name": "Crystalline Armor",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature gets +1/+1 for each land you control and has trample."
+}

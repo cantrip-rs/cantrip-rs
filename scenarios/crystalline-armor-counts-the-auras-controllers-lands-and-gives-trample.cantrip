@@ -1,0 +1,42 @@
+# Crystalline Armor: "Enchanted creature gets +1/+1 for each land you control and has trample." Bot1 enchants Bot2's Hill
+# Giant: it counts Bot1's two Forests, not Bot2's one Mountain, so the 3/3 is a 5/5.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Crystalline Armor
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Hill Giant
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Crystalline Armor.Cast(Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 5
+Bot2.Battlefield.Hill Giant.Toughness = 5
+Bot2.Battlefield.Hill Giant.Keywords = Trample
