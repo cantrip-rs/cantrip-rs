@@ -6887,13 +6887,16 @@ pub fn that_player_loses_life_you_gain_life<const N: i32>(g: &mut dyn Game, item
     Ok(())
 }
 
-/// "Remove all counters from `permanent`" (CR 122.1, 122.8): every kind it has, all of each. Vampire Hexmage (a target) and
-/// Enchanted River's Grasp (the enchanted creature) print it.
-pub fn remove_all_counters(g: &mut dyn Game, permanent: ObjectId) {
+/// "Remove all counters from `permanent`" (CR 122.1, 122.8): every kind it has, all of each; how many came off, for "for each
+/// counter removed this way". Vampire Hexmage (a target), Enchanted River's Grasp (the enchanted creature) and Sin, Unending
+/// Cataclysm (the permanents chosen as it enters) print it.
+pub fn remove_all_counters(g: &mut dyn Game, permanent: ObjectId) -> i32 {
+    let mut removed = 0;
     for kind in CounterKind::ALL {
         let n = g.obj(permanent).counters(kind);
-        g.remove_counters(permanent, kind, n);
+        removed += g.remove_counters(permanent, kind, n);
     }
+    removed
 }
 
 /// "Remove all [kind] counters from this [permanent]" (CR 122.1), the kind `CounterKind::ALL[KIND]`: from the source as it is now; one

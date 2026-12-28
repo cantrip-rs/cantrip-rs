@@ -36,7 +36,9 @@ fn remove_x_counters(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     let on = |g: &dyn Game, kind| g.obj(permanent).counters(kind);
     let mut kinds: Vec<(CounterKind, i32)> = CounterKind::ALL.iter().map(|&kind| (kind, 0)).filter(|&(kind, _)| on(g, kind) > 0).collect();
     if x >= kinds.iter().map(|&(kind, _)| on(g, kind)).sum() {
-        instruction(g, |g| effects::remove_all_counters(g, permanent));
+        instruction(g, |g| {
+            effects::remove_all_counters(g, permanent);
+        });
         return Ok(());
     }
     while x > 0 {
