@@ -87,8 +87,8 @@ fn card_put_into_an_opponents_graveyard(q: &dyn Query, me: &Asker, event: &Event
 pub const CARD_PUT_INTO_AN_OPPONENTS_GRAVEYARD: Trigger = when_asked(EventMask::ZONE_CHANGE, card_put_into_an_opponents_graveyard);
 
 /// "Whenever a creature card is put into an opponent's graveyard from anywhere" (CR 603.2c): `card_put_into_an_opponents_graveyard` for a
-/// card that is a creature there; the card is the subject.
-fn creature_card_put_into_an_opponents_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+/// card that is a creature there; the card is the subject. Undead Alchemist asks it of the cards that come from a library.
+pub fn creature_card_put_into_an_opponents_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     card_put_into_an_opponents_graveyard(q, me, event)?;
     match event {
         Event::ZoneChange { new, .. } if q.chars(*new).is(CardType::Creature) => Fired::about(Target::Object(*new)),

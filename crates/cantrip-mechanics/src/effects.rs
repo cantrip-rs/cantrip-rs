@@ -66,6 +66,19 @@ pub fn counter_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
     Ok(())
 }
 
+/// "Counter target spell. Its controller mills N cards." (CR 701.6, 701.17a, 608.2h): "its controller" is the player who controlled
+/// the spell on the stack, read before it is countered, so a stolen spell's controller mills and not its owner; a spell that
+/// can't be countered is still a legal target and its controller still mills (the rulings); a target that is no longer legal
+/// does nothing at all (CR 608.2b). Didn't Say Please and Thought Collapse (three) and Psychic Strike (two) print it.
+pub fn counter_first_target_then_its_controller_mills<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let its_controller = g.controller(spell);
+    g.counter(spell);
+    g.end_sentence();
+    g.mill(its_controller, N);
+    Ok(())
+}
+
 /// "Counter target spell, activated ability, or triggered ability" as a whole effect (CR 701.6, 608.2b): the object in the first
 /// target slot, countered only while it is still a legal target as this resolves. Disallow and
 /// Overcharged Amalgam print it; Consign to Memory and Louisoix's Sacrifice too, of the abilities and spells their targets allow.

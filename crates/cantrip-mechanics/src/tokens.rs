@@ -483,6 +483,16 @@ pub fn create_map(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend>
     Ok(())
 }
 
+/// A colorless Junk artifact token with "{T}, Sacrifice this token: Exile the top card of your library. You may play that card
+/// this turn. Activate only as a sorcery." (CR 111.10t). Dogmeat, Ever Loyal and Junk Jet make it.
+pub static JUNK: CardDef = CardDef {
+    types: TypeSet::of(&[CardType::Artifact]),
+    abilities: &[ability(TAP.and(SACRIFICE_THIS), crate::library::exile_top_card_play_this_turn, "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.")
+        .sorcery_speed()],
+    text: "{T}, Sacrifice this token: Exile the top card of your library. You may play that card this turn. Activate only as a sorcery.",
+    ..token!(Junk)
+};
+
 /// A colorless Food artifact token with "{2}, {T}, Sacrifice this token: You gain 3 life." (CR 111.10b). Generous Ent
 /// and Oko, Thief of Crowns create it.
 pub static FOOD: CardDef = CardDef {

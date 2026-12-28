@@ -150,9 +150,26 @@ pub fn one_of_each_card_type(g: &mut dyn Game, player: PlayerId, source: ObjectI
 /// Michelangelo, Improviser (from the hand), In the Presence of Ages (revealed), Ojer Kaslem (revealed) and Sludge Titan (milled)
 /// print it.
 pub fn a_creature_card_and_or_a_land_card(g: &mut dyn Game, player: PlayerId, source: ObjectId, purpose: Purpose, shown: Vec<ObjectId>) -> Result<Vec<ObjectId>, Suspend> {
-    let mut chosen = select(g, player, source, purpose, shown.clone(), crate::select::creature_cards(crate::select::up_to(1)))?;
+    let creature = crate::select::creature_cards(crate::select::up_to(1));
+    a_card_and_or_a_card(g, player, source, purpose, shown, creature, crate::select::land_cards(crate::select::up_to(1)))
+}
+
+/// "A [first] card and/or a [second] card" from among `shown` (CR 608.2d): what each rule allows, both chosen with every card in
+/// view before either moves. A card that is both can be the one or the other but not both, so the second is chosen from the
+/// rest. The cards chosen, the first kind first. Eivor, Wolf-Kissed (a Saga card and/or a land card) prints it, and
+/// `a_creature_card_and_or_a_land_card` is it for those two.
+pub fn a_card_and_or_a_card(
+    g: &mut dyn Game,
+    player: PlayerId,
+    source: ObjectId,
+    purpose: Purpose,
+    shown: Vec<ObjectId>,
+    first: Selection,
+    second: Selection,
+) -> Result<Vec<ObjectId>, Suspend> {
+    let mut chosen = select(g, player, source, purpose, shown.clone(), first)?;
     let rest: Vec<ObjectId> = shown.into_iter().filter(|card| !chosen.contains(card)).collect();
-    chosen.extend(select(g, player, source, purpose, rest, crate::select::land_cards(crate::select::up_to(1)))?);
+    chosen.extend(select(g, player, source, purpose, rest, second)?);
     Ok(chosen)
 }
 
