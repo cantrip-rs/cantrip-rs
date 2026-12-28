@@ -1,0 +1,68 @@
+# Blitzball Stadium cast with X = 2 (CR 107.3m, 701.41a): its enters trigger takes up to two creatures; Bot1's Memnite and one of
+# Bot2's Ornithopters each get a +1/+1 counter. Boon of Safety gives the Memnite a shield counter. "Go for the Goal!" makes it
+# unblockable; its combat damage draws two cards, one for each kind of counter.
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Memnite
+Blitzball Stadium
+Boon of Safety
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blitzball Stadium.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter#1; Bot2.Battlefield.Ornithopter#2)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter#1.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Ornithopter#2.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Boon of Safety.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains |)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Blitzball Stadium.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter#1 > Memnite)
+? Bot1.Hand.Count = 2
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot2.Life = 18
