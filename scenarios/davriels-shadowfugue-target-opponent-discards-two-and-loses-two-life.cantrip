@@ -1,0 +1,42 @@
+# "Target player discards two cards and loses 2 life" (CR 701.9a, 119.3): Bot2 chooses Forest and Mountain from its seven cards and loses 2
+# life, from 20 to 18. Davriel's Shadowfugue ({3}{B}) is paid by four Moxen with Mox Jet's black.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Davriel's Shadowfugue
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Davriel's Shadowfugue.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest; Mountain)
+
+[Expect]
+Bot2.Hand = Island; Plains; Swamp; Island; Island
+Bot2.Graveyard.Count = 2
+Bot2.Life = 18
+Bot1.Graveyard = Davriel's Shadowfugue

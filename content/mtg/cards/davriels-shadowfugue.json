@@ -1,0 +1,6 @@
+{
+  "name": "Davriel's Shadowfugue",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards two cards and loses 2 life."
+}
