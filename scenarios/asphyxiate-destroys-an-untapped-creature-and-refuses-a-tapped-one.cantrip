@@ -1,0 +1,61 @@
+# Asphyxiate {1}{B}{B} ("destroy target untapped creature"): Bot2's Llanowar Elves attacks on T4 and stays tapped on T5. On T5 Asphyxiate, paid by Swamp ({B}), Mox Jet ({B}) and Mox Emerald, destroys the untapped Ornithopter.
+# Refused: the tapped Llanowar Elves. Elves hit Bot1 for 1 on T4.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Emerald
+Asphyxiate
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Asphyxiate.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Asphyxiate.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 19
+Bot2.Graveyard = Ornithopter
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot1.Graveyard = Asphyxiate
+Bot1.Battlefield = Swamp; Mox Jet; Mox Emerald
