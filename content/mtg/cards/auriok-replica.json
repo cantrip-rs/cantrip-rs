@@ -1,0 +1,8 @@
+{
+  "name": "Auriok Replica",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{W}, Sacrifice this creature: Prevent all damage a source of your choice would deal to you this turn."
+}
