@@ -1,0 +1,81 @@
+# Estinien Varlineau (CR 510.2, 800.4i, 505.1a): "At the beginning of your second main phase, you draw X cards and lose X life,
+# where X is the number of your opponents who were dealt combat damage by Estinien Varlineau or a Dragon this turn." On turn 7
+# Estinien, given flying by a Mox, attacks Bot2 and a Shivan Dragon attacks Bot3, which dies (life 5). Bot3 has left the game
+# and still counts: X is 2. On turn 4, when only a Memnite had dealt damage, X was 0.
+# Relentless Assault then gives turn 7 a third main phase, which is not the second: nothing triggers.
+
+[Life]
+Bot3: 5
+
+[Bot1 Deck]
+Estinien Varlineau
+Black Lotus
+Black Lotus
+Memnite
+Shivan Dragon
+Mox Pearl
+Mox Jet
+Black Lotus
+Black Lotus
+Mox Ruby
+Relentless Assault
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Estinien Varlineau.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T4 Bot1.Main2]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 20
+? Bot1.Hand.Count = 5
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shivan Dragon.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Estinien Varlineau.Keywords = Flying
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Estinien Varlineau > Bot2; Shivan Dragon > Bot3)
+[T7 Bot1.Main2]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Relentless Assault.Cast
+[T7 Bot1.BeginCombat]
+[T7 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Life = 18
+Bot3.Life = 0
+Bot1.Battlefield.Estinien Varlineau.Counters.PlusOnePlusOne = 6
