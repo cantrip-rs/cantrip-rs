@@ -1,0 +1,56 @@
+# Pinnacle of Rage ({4}{R}{R}): 3 damage to each of two targets. Turn 2: Bot2 casts a Dragon Turtle (3/5), paid by Island, Mox Sapphire and Mox Jet.
+# Turn 3: six sources pay; Bot2 is the first target and the Turtle the second. The Turtle survives with exactly 3 damage marked, so a
+# 4-damage mutant on the second target is caught.
+
+[Bot1 Deck]
+Pinnacle of Rage
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Dragon Turtle
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Turtle.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pinnacle of Rage.Cast
+Bot1.Target(Bot2; Bot2.Battlefield.Dragon Turtle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot2.Battlefield.Dragon Turtle.Damage = 3
+Bot1.Graveyard = Pinnacle of Rage

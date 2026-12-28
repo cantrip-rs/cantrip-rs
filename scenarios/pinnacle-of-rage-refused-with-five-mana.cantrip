@@ -1,0 +1,33 @@
+# Pinnacle of Rage ({4}{R}{R}) is refused with five moxen (five mana) on the battlefield; the moxen resolve first, and the Mountain is
+# played only after the refusal. Bot2 stays at 20.
+
+[Bot1 Deck]
+Pinnacle of Rage
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Pinnacle of Rage.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Count = 6
