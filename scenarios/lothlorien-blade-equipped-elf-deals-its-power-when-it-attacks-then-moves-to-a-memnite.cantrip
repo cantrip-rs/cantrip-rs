@@ -1,0 +1,84 @@
+# Lothlórien Blade: Equip Elf {2} onto Nomadic Elf (2/2) on turn 3. When the Elf attacks, the Blade's own trigger (Bot1's)
+# makes the Elf deal 2 damage (its power) to Bot2's Memnite#1, a creature defending player controls; it dies.
+# Turn 5: Equip {5} moves the Blade to Memnite (1/1); the attack's trigger deals 1 (its power) to Bot2's other Memnite, which dies.
+# The Elf is the source of its damage (it is not the Blade), so nothing else changes.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Lothlórien Blade
+Nomadic Elf
+Memnite
+Plains x12
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lothlórien Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nomadic Elf.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Lothlórien Blade.Activate(Ability: Equip Elf {2}; Nomadic Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lothlórien Blade.AttachedTo = Nomadic Elf
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Nomadic Elf > Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Lothlórien Blade.Activate(Ability: Equip {5}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lothlórien Blade.AttachedTo = Memnite
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lothlórien Blade.AttachedTo = Memnite
+Bot2.Graveyard = Memnite; Memnite
+Bot2.Battlefield =
+Bot1.Life = 20

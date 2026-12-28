@@ -1,0 +1,58 @@
+# Lothlórien Blade's Equip {5} is refused on turn 3 with four untapped moxes (one mana short). Then the Plains drawn that turn is played,
+# and Equip Elf {2} onto Memnite (not an Elf) is refused on the target alone, with five sources available. Equip {5} is paid onto Memnite.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Lothlórien Blade
+Memnite
+Island
+Plains
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lothlórien Blade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Lothlórien Blade.Activate(Ability: Equip {5}; Memnite; Mana: short)
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Lothlórien Blade.Activate(Ability: Equip Elf {2}; Memnite)
+? Bot1.Battlefield.Lothlórien Blade.AttachedTo = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Lothlórien Blade.Activate(Ability: Equip {5}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lothlórien Blade.AttachedTo = Memnite
+
+[Expect]
+Bot1.Battlefield.Lothlórien Blade.AttachedTo = Memnite
+Bot1.Life = 20
+Bot2.Life = 20
