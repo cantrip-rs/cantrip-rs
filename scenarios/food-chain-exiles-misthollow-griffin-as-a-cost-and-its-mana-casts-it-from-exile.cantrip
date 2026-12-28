@@ -1,0 +1,52 @@
+# Food Chain: exiling the creature is the ability's cost, a mana ability's, so Misthollow Griffin is in exile at once with nothing
+# on the stack. Its five blue mana cast it from exile, a creature spell wherever it is cast from (CR 106.6), and one is left. A
+# Goblin token has no mana cost, so its mana value is 0 and it adds one (CR 202.3a).
+
+[Bot1 Deck]
+Black Lotus
+Food Chain
+Black Lotus
+Mox Sapphire
+Misthollow Griffin
+Black Lotus
+Dragon Fodder
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Food Chain.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Misthollow Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Food Chain.Activate(Color: Blue)
+? Stack.Count = 0
+? Exile = Misthollow Griffin
+? Bot1.Mana = {U}{U}{U}{U}{U} (CreatureSpells)
+Bot1.Exile.Misthollow Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {U} (CreatureSpells)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Food Chain.Activate(Sacrifice: Goblin Token; Color: Red)
+? Bot1.Mana = {R} (CreatureSpells)
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Food Chain; Goblin Token; Misthollow Griffin; Mox Sapphire

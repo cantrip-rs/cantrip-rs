@@ -1,0 +1,47 @@
+# Food Chain: exiling Grizzly Bears (mana value 2) adds three red, and Walking Ballista - mana value 0 on the battlefield,
+# whatever X it was cast for (CR 202.3e) - adds one: four, exactly Hill Giant's {3}{R}. The mana pays creature spells alone,
+# so Mind Stone can't be cast with it (CR 106.6).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Food Chain
+Grizzly Bears
+Walking Ballista
+Hill Giant
+Mind Stone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Food Chain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Food Chain.Activate(Sacrifice: Grizzly Bears; Color: Red)
+Bot1.Battlefield.Food Chain.Activate(Color: Red)
+! Bot1.Hand.Mind Stone.Cast(Mana: short)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Exile.Grizzly Bears.Power = 2
+Bot1.Exile.Walking Ballista.Power = 0
+Bot1.Mana =

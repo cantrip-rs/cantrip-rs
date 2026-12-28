@@ -1,0 +1,6 @@
+{
+  "name": "Food Chain",
+  "manaCost": "{2}{G}",
+  "type": "Enchantment",
+  "oracleText": "Exile a creature you control: Add X mana of any one color, where X is 1 plus the exiled creature's mana value. Spend this mana only to cast creature spells."
+}
