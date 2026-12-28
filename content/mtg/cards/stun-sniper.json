@@ -1,0 +1,8 @@
+{
+  "name": "Stun Sniper",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Archer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}, {T}: This creature deals 1 damage to target creature. Tap that creature."
+}
