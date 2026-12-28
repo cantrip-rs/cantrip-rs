@@ -1139,6 +1139,14 @@ impl<'a> Projector<'a> {
             let when = if e.duration == Duration::EndOfTurn { "this turn" } else { "each turn" };
             summary.pending_effects.push(format!("{cap} may activate the loyalty abilities of planeswalkers {they} control twice {when} rather than only once."));
         }
+        // "For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its
+        // loyalty abilities have been activated this turn" (CR 606.3): these add up, so they are told as one number.
+        let extra = s.effects.iter().filter(|e| e.controller == p && matches!(e.kind, EffectKind::ExtraLoyaltyActivation)).count();
+        if extra > 0 {
+            let (cap, they) = if p == self.viewer { ("You", "you") } else { ("They", "they") };
+            let times = if extra == 1 { "one additional time".to_string() } else { format!("{extra} additional times") };
+            summary.pending_effects.push(format!("{cap} may activate loyalty abilities of each planeswalker {they} control {times} this turn."));
+        }
         // "Your opponents can't cast spells from anywhere other than their hands" until a turn (CR 101.2, 611.2c): a restriction
         // on the player, on no object, so the player it stops is told where they may still cast from.
         for e in s.effects.iter() {

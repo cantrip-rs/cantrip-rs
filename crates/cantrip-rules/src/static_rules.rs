@@ -1354,6 +1354,13 @@ pub fn loyalty_twice(cx: &Cx, player: PlayerId, permanent: ObjectId) -> bool {
         || lasting_rules_on(cx, cx.cards(), permanent, LastingRuleKind::LoyaltyAbilitiesTwice).any(|e| e.controller == player)
 }
 
+/// How many more times this turn effects let `player` activate loyalty abilities of `permanent`, which they control
+/// (`EffectKind::ExtraLoyaltyActivation`, CR 606.3, 611.2c): one for each such effect, of a planeswalker alone.
+pub fn extra_loyalty_activations(cx: &Cx, player: PlayerId, permanent: ObjectId) -> usize {
+    let effects = cx.s().effects.iter().filter(|e| e.controller == player && matches!(e.kind, EffectKind::ExtraLoyaltyActivation)).count();
+    if effects > 0 && cx.chars(permanent).is(CardType::Planeswalker) { effects } else { 0 }
+}
+
 /// The permanents whose cards forbid activating abilities (CR 602.5): found from the board, not the card table, and empty
 /// (so unallocated) in nearly every game. Asked once per question, then `activation_barred` per ability.
 pub fn activation_forbidders(cx: &Cx) -> Vec<ObjectId> {

@@ -2530,6 +2530,12 @@ pub enum EffectKind {
     /// planeswalkers that arrive later and outlives its `affected` object, which is only the source. What an effect allows one
     /// permanent "an additional time" (`Game::allow_extra_loyalty_activations`) is counted on top.
     LoyaltyTwice,
+    /// "For each planeswalker you control, you may activate one of its loyalty abilities once this turn as though none of its
+    /// loyalty abilities have been activated this turn" (CR 606.3, 611.2c; The Chain Veil): the effect's controller may activate
+    /// loyalty abilities of each planeswalker they control one more time a turn. Each such effect adds one, on top of whatever
+    /// else allows more than one (`LoyaltyTwice`, Oath of Teferi's "twice each turn rather than only once"). A rule about the
+    /// player, as `LoyaltyTwice` is, so it reaches planeswalkers that arrive later.
+    ExtraLoyaltyActivation,
     /// The effect's controller has this maximum hand size, `None` for none (CR 402.2), for as long as it lasts: Spirit Water
     /// Revival's "no maximum hand size for the rest of the game" (`Duration::Indefinite`). It is ordered by its timestamp with
     /// the permanents' `PlayRule::MaximumHandSize` (CR 613.11). About the player, so it outlives its `affected` object, which
@@ -2861,6 +2867,7 @@ impl EffectKind {
                 | EffectKind::SpendAsAnyColorToActivate { .. }
                 | EffectKind::InstantLoyalty(_)
                 | EffectKind::LoyaltyTwice
+                | EffectKind::ExtraLoyaltyActivation
                 | EffectKind::MaximumHandSize(_)
                 | EffectKind::MaximumHandSizeReduced(_)
                 | EffectKind::ExtraLandPlays(_)

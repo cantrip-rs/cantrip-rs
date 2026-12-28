@@ -3786,7 +3786,8 @@ already activated in the limit's span, and holds it to the same count of that ob
 permanent's, one loyalty ability a turn (CR 606.3): `activate::loyalty_available` asks
 `static_rules::loyalty_activations_allowed` once the turn's activation is used, so Urza, Planeswalker's "twice each turn
 rather than only once" is the same ability twice or two of them, and what a resolved ability allows
-(`Game::allow_extra_loyalty_activations`, Comet, Stellar Pup) is added to it.
+(`Game::allow_extra_loyalty_activations`, Comet, Stellar Pup, for one permanent; `EffectKind::ExtraLoyaltyActivation`, The Chain
+Veil, for each planeswalker its controller has, those that come later too) is added to it.
 
 Activation identity is separate from the grouping of linked abilities. `AbilityAcquisition` records the actual grant
 entry, physical donor and equal occurrence within that grant; it is captured before costs on `StackItem::instance`

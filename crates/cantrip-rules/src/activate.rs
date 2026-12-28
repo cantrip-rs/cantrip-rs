@@ -479,13 +479,15 @@ pub(crate) fn activation_available<'a>(cx: &Cx, player: PlayerId, id: ObjectId, 
 
 /// Whether a loyalty ability of `id` may be activated now (CR 606.3): none has been this turn, or effects have allowed
 /// more than have been: twice rather than once for its controller's planeswalkers (`static_rules::loyalty_twice`), and the
-/// additional times allowed this permanent. Those and the activations are counted in the history, where both are recorded.
+/// additional times allowed each of those planeswalkers (`static_rules::extra_loyalty_activations`) and this permanent. The
+/// last and the activations are counted in the history, where both are recorded.
 fn loyalty_available(cx: &Cx, id: ObjectId) -> bool {
-    let mut additional = 0usize;
     if cx.s().obj(id).loyalty_turn != cx.s().turn.number {
         return true;
     }
-    let (mut allowed, mut used) = (if crate::static_rules::loyalty_twice(cx, cx.s().obj(id).controller, id) { 2 } else { 1 }, 0usize);
+    let controller = cx.s().obj(id).controller;
+    let mut additional = static_rules::extra_loyalty_activations(cx, controller, id);
+    let (mut allowed, mut used) = (additional + if static_rules::loyalty_twice(cx, controller, id) { 2 } else { 1 }, 0usize);
     for r in cx.history().select(EventQuery::kind(EventMask::ABILITY_ACTIVATED).object(id).this_turn()) {
         if let Event::AbilityActivated { ability, .. } = r.event {
             if ability.index == EXTRA_LOYALTY_ALLOWED {
