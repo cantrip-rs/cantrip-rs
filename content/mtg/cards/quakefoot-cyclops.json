@@ -1,0 +1,8 @@
+{
+  "name": "Quakefoot Cyclops",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Cyclops",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, up to two target creatures can't block this turn.\nCycling {1}{R} ({1}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, target creature can't block this turn."
+}

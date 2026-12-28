@@ -1,0 +1,44 @@
+# Quakefoot Cyclops, cycling costs {1}{R}: on turn 3 Bot1 has only one Mountain untapped (it played no land), one mana short. The
+# cycling is refused, and Quakefoot Cyclops stays in hand.
+
+[Bot1 Deck]
+Memnite
+Quakefoot Cyclops
+Mountain
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Quakefoot Cyclops.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 6

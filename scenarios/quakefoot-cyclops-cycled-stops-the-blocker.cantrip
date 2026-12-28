@@ -1,0 +1,54 @@
+# Quakefoot Cyclops, cycled for {1}{R} on turn 3: "When you cycle this card, target creature can't block this turn." Bot2's only
+# creature is an Ornithopter (0/2 flyer). Bot1 has Memnite (1/1) from turn 1 and attacks with it on turn 3 after cycling: the
+# Ornithopter cannot block, so Bot2 takes one damage (20 to 19). Bot1 draws for the cycling.
+
+[Bot1 Deck]
+Memnite
+Quakefoot Cyclops
+Mountain
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Quakefoot Cyclops.Activate(Ability: Cycling)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Quakefoot Cyclops
+Bot1.Hand.Count = 5
+Bot2.Life = 19
+Bot2.Battlefield = Ornithopter; Plains
