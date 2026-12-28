@@ -1,0 +1,56 @@
+# With Parallel Lives, Faebloom Trick creates four Faeries. "When you do" triggers as two Faeries are created (the 2024-11-08 ruling), so
+# once for every two (CR 603.12a; the 2024-06-07 ruling on Craig Boone, Novac Guard): two of Bot2's three Memnites are tapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Parallel Lives
+Faebloom Trick
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Faebloom Trick.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite#1)
+Bot1.Target(Memnite#2)
+? Stack.Count = 2
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Faerie Token#4.Power = 1
+Bot2.Battlefield.Memnite#1.Tapped = true
+Bot2.Battlefield.Memnite#2.Tapped = true
+Bot2.Battlefield.Memnite#3.Tapped = false

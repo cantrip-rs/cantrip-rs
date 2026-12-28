@@ -1123,6 +1123,27 @@ pub fn create(g: &mut dyn Game, controller: PlayerId, def: &'static CardDef, cou
     g.create_tokens(def, controller, count, false)
 }
 
+/// The tokens of `made` that are the ones a "create [`def`]" asked for, and not those of another kind a replacement effect made
+/// beside or instead of them (Chatterfang's Squirrels). "When you create [`def`] this way" is about these alone
+/// (the 2024-06-07 ruling on Ajani, Nacatl Avenger). Curse of the Werefox and `create_and_when_you_do` ask it.
+pub fn made_as_asked(g: &dyn Game, made: &[ObjectId], def: &'static CardDef) -> Vec<ObjectId> {
+    let def = g.card_id(def);
+    made.iter().copied().filter(|&token| g.obj(token).card == def).collect()
+}
+
+/// "Create `count` [`def`]. When you do, ..." (CR 603.12): the card's delayed ability number 0 triggers once for each time that was
+/// done (CR 603.12a): with a token doubler once for each token of "create a [token]" (the 2024-06-07 ruling on Ajani, Nacatl
+/// Avenger), once for every two of "create two" (as the ruling of that date on Craig Boone, Novac Guard has it of counters), and
+/// never for a token of another kind (`made_as_asked`). Each is about the token, the first of them, it triggered for: "attach it".
+/// Ajani, Dáin Ironfoot, Faebloom Trick and Generous Plunderer print it.
+pub fn create_and_when_you_do(g: &mut dyn Game, item: &StackItem, def: &'static CardDef, count: u32) -> Result<(), Suspend> {
+    let made = create(g, item.controller, def, count)?;
+    for once in made_as_asked(g, &made, def).chunks_exact(count.max(1) as usize) {
+        g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::Object(once[0]));
+    }
+    Ok(())
+}
+
 /// "Create `count` tapped [token]" (CR 111.1, 110.5b): `create`, the tokens entering tapped, their colors and creature
 /// types the words of the text making them (CR 612.2a, 612.4). Arnim Zola, Bio-Fanatic, Gisa, the Hellraiser, Girder
 /// Goons, HYDRA Troopers, Infinite Guideline Station, The Final Days and Zahur, Glory's Past print it.

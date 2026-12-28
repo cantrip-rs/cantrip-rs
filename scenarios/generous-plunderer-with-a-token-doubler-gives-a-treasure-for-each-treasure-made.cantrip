@@ -1,0 +1,48 @@
+# With Parallel Lives, Generous Plunderer's upkeep trigger creates two Treasures for Bot1, and "When you do" triggers once for each (CR
+# 603.12a; the 2024-06-07 ruling on Ajani, Nacatl Avenger): Bot2 creates two tapped Treasures.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Parallel Lives
+Mox Ruby
+Mox Ruby
+Generous Plunderer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Generous Plunderer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot2.Battlefield = Treasure Token; Treasure Token

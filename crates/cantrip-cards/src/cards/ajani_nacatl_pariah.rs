@@ -13,12 +13,8 @@ pub static CAT_WARRIOR: CardDef = CardDef {
     ..token!(Cat Warrior)
 };
 
-fn create_cat(g: &mut dyn Game, controller: PlayerId) -> Result<bool, Suspend> {
-    Ok(!tokens::create(g, controller, &CAT_WARRIOR, 1)?.is_empty())
-}
-
 fn enters_make_cat(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    create_cat(g, item.controller)?;
+    tokens::create(g, item.controller, &CAT_WARRIOR, 1)?;
     Ok(())
 }
 
@@ -57,15 +53,11 @@ fn controls_other_red(q: &dyn Query, asker: &Asker) -> bool {
 }
 
 /// "0: Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani,
-/// he deals damage equal to the number of creatures you control to any target." The reflexive trigger exists only if
-/// the token was created (CR 603.12), and, like any triggered ability, only triggers if its condition holds (CR 603.4), checked again as it resolves.
+/// he deals damage equal to the number of creatures you control to any target." The reflexive ability triggers for each
+/// Cat Warrior created (CR 603.12a, the 2024-06-07 ruling), and, like any triggered ability, only if its condition holds
+/// (CR 603.4), checked again as it resolves.
 fn zero(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let created = create_cat(g, item.controller)?;
-    if created {
-        let me = g.card_id(&BACK);
-        g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(me, 0), Target::None);
-    }
-    Ok(())
+    tokens::create_and_when_you_do(g, item, &CAT_WARRIOR, 1)
 }
 
 fn damage_for_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

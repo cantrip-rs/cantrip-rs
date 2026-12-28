@@ -5,13 +5,9 @@ use cantrip_mechanics::{targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "When Dáin enters, create a colorless Equipment artifact token named Axe ... When you do, attach it to target creature you
-/// control." The reflexive ability (CR 603.12) triggers only if the token was created, and is about that token.
+/// control": the reflexive ability triggers for each Axe created, and is about that one.
 fn create_axe(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let made = tokens::create(g, item.controller, &tokens::AXE, 1)?;
-    let Some(&axe) = made.first() else { return Ok(()) };
-    let this = g.card_id(&CARD);
-    g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(this, 0), Target::Object(axe));
-    Ok(())
+    tokens::create_and_when_you_do(g, item, &tokens::AXE, 1)
 }
 
 /// "When you do, attach it to target creature you control": the Axe is attached if it is still on the battlefield as this

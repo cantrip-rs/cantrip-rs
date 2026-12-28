@@ -1,0 +1,47 @@
+# With Parallel Lives, Dain Ironfoot's enters ability makes two Axes, and "When you do, attach it to target creature you control"
+# triggers once for each (CR 603.12a; the 2024-06-07 ruling on Ajani, Nacatl Avenger of the same wording): each trigger has its own
+# target and attaches its own Axe, so one goes on Ornithopter and the other on Dain.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Parallel Lives
+Dáin Ironfoot
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Dáin Ironfoot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ornithopter)
+Bot1.Target(Dáin Ironfoot)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Axe#3 = (absent)
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Dáin Ironfoot.Power = 2

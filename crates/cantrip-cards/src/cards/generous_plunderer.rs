@@ -6,18 +6,12 @@ use cantrip_oracle as oracle;
 const ASK: Question = Question::new("CreateTreasure", "create a Treasure token?", "If you do, target opponent creates a tapped Treasure token", "Create a Treasure", "No Treasure");
 
 /// You may create a Treasure token. When you do (CR 603.12), target opponent creates a tapped Treasure token: a
-/// creation that did not happen does not satisfy "when you do".
+/// creation that did not happen does not satisfy "when you do", and two of them satisfy it twice.
 fn maybe_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if !cantrip_mechanics::effects::ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
         return Ok(());
     }
-    let made = cantrip_mechanics::tokens::create(g, item.controller, &TREASURE, 1)?;
-    if made.is_empty() {
-        return Ok(());
-    }
-    let this = g.card_id(&CARD);
-    g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(this, 0), Target::None);
-    Ok(())
+    cantrip_mechanics::tokens::create_and_when_you_do(g, item, &TREASURE, 1)
 }
 
 /// Target opponent creates a tapped Treasure token. An opponent who has left the game took the only target with them.

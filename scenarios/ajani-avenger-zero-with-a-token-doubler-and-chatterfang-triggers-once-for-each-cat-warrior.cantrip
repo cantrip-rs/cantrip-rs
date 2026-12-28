@@ -1,0 +1,81 @@
+# With Parallel Lives and Chatterfang, Squirrel General, Ajani, Nacatl Avenger's 0 makes two Cat Warriors and two Squirrels. "When you
+# do" triggers once for each Cat Warrior and not for a Squirrel (the 2024-06-07 ruling; CR 603.12a): twice, each dealing damage equal
+# to Bot1's creatures - Ragavan, Chatterfang, two Cat Warriors and two Squirrels - so 12 in all.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Ajani, Nacatl Pariah
+Black Lotus
+Black Lotus
+Parallel Lives
+Ragavan, Nimble Pilferer
+Chatterfang, Squirrel General
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ajani, Nacatl Pariah.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Cat Warrior Token)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ragavan, Nimble Pilferer.Cast(Ability: #1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ajani, Nacatl Avenger.Activate(Ability: 0: Create)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.Cat Warrior Token#2.Power = 2
+Bot1.Battlefield.Squirrel Token#2.Power = 1

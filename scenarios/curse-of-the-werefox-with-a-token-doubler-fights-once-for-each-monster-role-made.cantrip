@@ -1,0 +1,60 @@
+# With Parallel Lives, Curse of the Werefox creates two Monster Roles attached to Ornithopter, and "When you do" triggers once for each
+# (CR 603.12a; the 2024-06-07 ruling on Ajani, Nacatl Avenger). One Role is put into the graveyard (CR 704.5z), and the 1/3 Ornithopter
+# fights a Memnite for each trigger.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Parallel Lives
+Curse of the Werefox
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Curse of the Werefox.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite#1)
+Bot1.Target(Memnite#2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite; Memnite
+Bot1.Battlefield.Ornithopter.Damage = 2

@@ -1,0 +1,39 @@
+# With Chatterfang, Squirrel General, Dain Ironfoot's enters ability makes an Axe and a Squirrel. "When you do, attach it" is about
+# creating the Axe: it triggers once, for the Axe, and not for the Squirrel made beside it (CR 603.12a; the 2024-06-07 ruling on
+# Ajani, Nacatl Avenger: tokens a replacement effect makes different don't cause the reflexive ability to trigger).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Chatterfang, Squirrel General
+Dáin Ironfoot
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Chatterfang, Squirrel General.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Dáin Ironfoot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Squirrel Token)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Axe.AttachedTo = Squirrel Token
+Bot1.Battlefield.Squirrel Token.Power = 2
+Bot1.Battlefield.Squirrel Token#2 = (absent)
