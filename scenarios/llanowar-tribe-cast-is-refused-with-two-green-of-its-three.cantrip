@@ -1,0 +1,38 @@
+# Llanowar Tribe costs {G}{G}{G}: on turn 3 two Forests and Mox Pearl make three mana of which only two are green, so the cast
+# is refused (CR 118.3); on turn 5 a third Forest pays for it.
+
+[Bot1 Deck]
+Llanowar Tribe
+Mox Pearl
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Llanowar Tribe.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Llanowar Tribe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Llanowar Tribe.Power = 3
