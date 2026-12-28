@@ -1,0 +1,6 @@
+{
+  "name": "Crackle with Power",
+  "manaCost": "{X}{X}{X}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Crackle with Power deals five times X damage to each of up to X targets."
+}

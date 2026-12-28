@@ -1,0 +1,43 @@
+# X = 1 costs {3}{R}{R} exactly and deals 5 damage to one target; X = 0 costs {R}{R} and has no targets and deals nothing
+# (the card's ruling, CR 601.2b-c).
+
+[Bot1 Deck]
+Crackle with Power
+Crackle with Power
+Black Lotus
+Sol Ring
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Crackle with Power.Cast(X: 1)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Crackle with Power.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Mana =
+Bot1.Graveyard = Crackle with Power; Crackle with Power; Black Lotus

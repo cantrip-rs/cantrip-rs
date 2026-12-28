@@ -1,0 +1,52 @@
+# X = 2: Crackle with Power costs {6}{R}{R} and deals 10 damage to each of up to two targets (the card's ruling), here Bot2
+# and a Hill Giant.
+# Crackle with Power {X}{X}{X}{R}{R}: Sorcery - deals five times X damage to each of up to X targets.
+
+[Bot1 Deck]
+Crackle with Power
+Black Lotus
+Black Lotus
+Mox Ruby
+Mountain
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: R)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Crackle with Power.Cast(X: 2)
+! Bot1.Target(Bot2; Bot2.Battlefield.Hill Giant; Bot1)
+Bot1.Target(Bot2; Bot2.Battlefield.Hill Giant)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 10
+Bot1.Life = 20
+Bot2.Graveyard = Hill Giant; Black Lotus
