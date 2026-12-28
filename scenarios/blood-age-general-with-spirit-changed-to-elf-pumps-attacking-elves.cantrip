@@ -1,0 +1,56 @@
+# Artificial Evolution changes "Spirit" to "Elf" in Blood Age General's text (CR 612.2): of the two attackers on turn 3 the Llanowar Elves is 2/1 and Dust
+# Animus, a Spirit, stays 2/3.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Blood Age General
+Dust Animus
+Mox Sapphire
+Artificial Evolution
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Blood Age General.Cast
+Bot1.Hand.Dust Animus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Blood Age General)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Spirit)
+Bot1.Modes(Elf)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves; Dust Animus)
+Bot1.Battlefield.Blood Age General.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Toughness = 1
+? Bot1.Battlefield.Dust Animus.Power = 2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
