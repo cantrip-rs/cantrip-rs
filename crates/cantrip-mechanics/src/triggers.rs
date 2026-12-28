@@ -4697,6 +4697,27 @@ pub fn multicolored_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> 
 }
 pub const MULTICOLORED_SPELL_YOU_CAST: Trigger = when_asked(EventMask::SPELL_CAST, multicolored_spell_you_cast);
 
+/// "Whenever you cast a multicolored spell, ... that spell" (CR 603.2): `multicolored_spell_you_cast` as a trigger that is about the
+/// spell cast. Jenson Carthalion, Druid Exile and Mana Cannons print it.
+pub const MULTICOLORED_SPELL_YOU_CAST_ABOUT_IT: Trigger = when_asked(EventMask::SPELL_CAST, |q, me, event| match event {
+    Event::SpellCast { spell, .. } => multicolored_spell_you_cast(q, me, event).and_then(|_| Fired::about(Target::Object(*spell))),
+    _ => None,
+});
+
+/// "When you spend this mana to cast a Dragon creature spell" (CR 603.7a, 106.3): a delayed ability a mana ability creates, riding the
+/// mana it produced (`Adds::when_spent`), so it triggers once for each mana of it spent - wherever its source has gone by then - and the
+/// core counts which mana was. The spell is a creature as it is on the stack (a kindred instant that is a Dragon is none), and "Dragon"
+/// is read through the source's text (CR 612.1: Artificial Evolution changes the word). Scaled Nurturer and Lapis Orb of Dragonkind
+/// print it.
+pub const SPENT_ON_A_DRAGON_CREATURE_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, |q, me, event| match *event {
+    Event::SpellCast { spell, .. }
+        if q.chars(spell).is(CardType::Creature) && q.chars(spell).has_subtype(q.words(me.source).subtype(Subtype::Dragon)) =>
+    {
+        Fired::PLAIN
+    }
+    _ => None,
+});
+
 /// "Whenever you cast a spell that's both [color] and [color]" (CR 603.2, 105.2b, 601.2i): a spell its controller casts that has
 /// both colors, judged on the spell as it stands on the stack once cast. A hybrid spell counts as each of its colors (CR 105.2),
 /// and a spell with a third color still triggers. The two colors are words of this permanent's own text (CR 612.2). Battlegate
