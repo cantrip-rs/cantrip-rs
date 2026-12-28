@@ -1,0 +1,72 @@
+# Arachnus Web put onto an attacking creature by Arachnus Spinner does not remove it from combat (card ruling, CR 506.4): Bot2's Memnite
+# stays an attacker and deals its 1 damage to Bot1. On turn 6 it can't attack again.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Arachnus Spinner
+Swamp
+Swamp
+Island
+Island
+Arachnus Web
+Island
+Forest
+Island x3
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arachnus Spinner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Arachnus Web)
+? Bot1.Battlefield.Arachnus Web.AttachedTo = Memnite
+? Combat.Attackers = Memnite > Bot1
+[T4 Bot2.Main2]
+? Bot1.Life = 19
+[T6 Bot2.DeclareAttackers]
+! Bot2.Attack
+
+[Expect]
+Turn = 6
+Bot1.Life = 19

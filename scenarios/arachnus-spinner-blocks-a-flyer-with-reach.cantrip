@@ -1,0 +1,55 @@
+# Arachnus Spinner: reach lets it block Bot2's attacking Ornithopter, which has flying (CR 702.17b), and its 5 damage kills the 0/2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Arachnus Spinner
+Swamp
+Swamp
+Island x8
+
+[Bot2 Deck]
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arachnus Spinner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Arachnus Spinner > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Arachnus Spinner.Toughness = 7

@@ -1,0 +1,11 @@
+{
+  "name": "Arachnus Spinner",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Spider",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Reach\nTap an untapped Spider you control: Search your graveyard and/or library for a card named Arachnus Web and put it onto the battlefield attached to target creature. If you search your library this way, shuffle.",
+  "keywords": [
+    "Reach"
+  ]
+}

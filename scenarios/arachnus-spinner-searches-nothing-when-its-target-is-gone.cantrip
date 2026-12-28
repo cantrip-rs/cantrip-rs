@@ -1,0 +1,70 @@
+# Arachnus Spinner: Lightning Bolt kills Bot2's Memnite in response. The ability has no legal target left, so it does not resolve (CR
+# 608.2b): nothing is searched and the library is not shuffled.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Arachnus Spinner
+Lightning Bolt
+Mountain
+Island
+Island
+Arachnus Web
+Island
+Forest
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arachnus Spinner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Stack.Count = 0
+Bot1.Shuffles = 0
+Bot1.Library = Island; Arachnus Web; Island; Forest

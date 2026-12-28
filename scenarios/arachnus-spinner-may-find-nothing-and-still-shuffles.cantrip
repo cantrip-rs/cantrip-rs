@@ -1,0 +1,65 @@
+# Arachnus Spinner: Bot1 searches both zones and takes no card, though Arachnus Web is in the library (CR 701.23b). The library was
+# searched, so it is shuffled: Reverse puts the Forest on top.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Arachnus Spinner
+Swamp
+Swamp
+Island
+Island
+Arachnus Web
+Island
+Forest
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arachnus Spinner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search()
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Arachnus Web = (absent)
+Bot1.Shuffles = 1
+Bot1.Library = Forest; Island; Arachnus Web; Island
