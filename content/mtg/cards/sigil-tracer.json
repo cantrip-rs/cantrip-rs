@@ -1,0 +1,8 @@
+{
+  "name": "Sigil Tracer",
+  "manaCost": "{1}{U}{U}",
+  "type": "Creature — Merfolk Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{U}, Tap two untapped Wizards you control: Copy target instant or sorcery spell. You may choose new targets for the copy."
+}
