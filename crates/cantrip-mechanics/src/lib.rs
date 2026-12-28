@@ -236,6 +236,7 @@ pub mod surge;
 pub mod sweep;
 pub mod spent;
 pub mod suspend;
+pub mod support;
 pub mod teamwork;
 pub mod typecycling;
 pub mod scavenge;

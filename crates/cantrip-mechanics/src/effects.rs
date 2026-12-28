@@ -4907,7 +4907,7 @@ pub fn untap_all_nonland_permanents_you_control(g: &mut dyn Game, item: &StackIt
 
 /// "Put a +1/+1 counter on each of up to N target creatures" (CR 122.1, 601.2c, 608.2b): on every target of the ability that is still
 /// legal as it resolves, put on together (CR 101.4), so a "one or more" ability triggers once. Agent Bishop, Man in Black, White
-/// Widow, Free Agent and Predictive Preparations (one or two targets) print it, and The Crowd Goes Wild as "support X".
+/// Widow, Free Agent and Predictive Preparations (one or two targets) print it; `support::support` is it for the keyword action.
 pub fn plus_one_counter_on_each_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::counters::one_on_each_target::<{ CounterKind::PlusOne as usize }>(g, item)
 }
