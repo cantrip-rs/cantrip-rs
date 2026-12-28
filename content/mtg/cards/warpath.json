@@ -1,0 +1,6 @@
+{
+  "name": "Warpath",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Warpath deals 3 damage to each blocking creature and each blocked creature."
+}
