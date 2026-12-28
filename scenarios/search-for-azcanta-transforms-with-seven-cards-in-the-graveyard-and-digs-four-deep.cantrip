@@ -1,0 +1,105 @@
+# With six cards in the graveyard after the surveil there is nothing to do; with seven its controller may decline, and with eight may
+# transform it, the surveilled card counted or not. The Sunken Ruin takes one noncreature, nonland card at most, or none.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Search for Azcanta
+Mox Jet
+One with Nothing
+Memnite
+Ornithopter
+Forest
+Thought Scour
+Swamp
+Plains
+Opt
+Island
+Island
+Mountain
+Swamp
+Forest
+Grizzly Bears
+Shock
+Plains
+Opt
+Island
+Shock
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Search for Azcanta.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Forest)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 6
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Arrange(Island | )
+! Bot1.Accept
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Search for Azcanta.Types = Enchantment
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+? Bot1.Graveyard.Count = 7
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | )
+Bot1.Decline
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Search for Azcanta.Types = Enchantment
+Bot1.Hand.Island.Play
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Swamp)
+Bot1.Accept
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Azcanta, the Sunken Ruin.Types = Land
+? Bot1.Battlefield.Azcanta, the Sunken Ruin.ManaValue = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Azcanta, the Sunken Ruin.Activate(Ability: Look at the top four)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Grizzly Bears | Plains; Opt; Shock)
+! Bot1.Arrange(Plains | Grizzly Bears; Opt; Shock)
+! Bot1.Arrange(Shock; Opt | Grizzly Bears; Plains)
+Bot1.Arrange(Shock | Grizzly Bears; Opt; Plains)
+? Bot1.Revealed = Shock
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Azcanta, the Sunken Ruin.Activate(Ability: Look at the top four)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Shock; Island; Island; Island)
+
+[Expect]
+Bot1.Hand = Forest; Island; Island; Mountain; Shock
+Bot1.Battlefield.Azcanta, the Sunken Ruin.Tapped = true
