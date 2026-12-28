@@ -1,0 +1,45 @@
+# Archmage's Charm, third mode: "Gain control of target nonland permanent with mana value 1 or less." Bot2's Accorder Paladin has mana
+# value 2 and is refused. The Savannah Lions (mana value 1, the limit itself) beside it is taken.
+# Bot2 casts Savannah Lions on turn 2 and Accorder Paladin on turn 4 (two Plains); Bot1 takes the Lions on turn 5.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Archmage's Charm
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Accorder Paladin
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Accorder Paladin.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archmage's Charm.Cast
+Bot1.Modes(Gain control of target nonland permanent)
+! Bot1.Target(Bot2.Battlefield.Accorder Paladin)
+Bot1.Target(Bot2.Battlefield.Savannah Lions)
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Savannah Lions
+Bot2.Battlefield = Plains; Plains; Accorder Paladin

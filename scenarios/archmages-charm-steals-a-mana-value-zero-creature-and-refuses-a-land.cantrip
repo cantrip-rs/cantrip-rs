@@ -1,0 +1,36 @@
+# Archmage's Charm, third mode: "Gain control of target nonland permanent with mana value 1 or less." On turn 2 Bot2 casts Memnite
+# (mana value 0) and plays an Island. On turn 3 Bot1 refuses the Island (a land), then takes Memnite with Archmage's Charm (UUU from a
+# Black Lotus given blue). Memnite stays under Bot1's control, so it is on Bot1's battlefield at the end.
+
+[Bot1 Deck]
+Mox Sapphire
+Black Lotus
+Archmage's Charm
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Archmage's Charm.Cast
+Bot1.Modes(Gain control of target nonland permanent)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Memnite
+Bot2.Battlefield = Island
