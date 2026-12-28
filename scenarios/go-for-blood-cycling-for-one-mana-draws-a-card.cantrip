@@ -1,0 +1,21 @@
+# Go for Blood's cycling costs {1} (CR 702.29a): with no land it is refused (Mana: short); with one Mountain it discards Go for Blood
+# and draws the top card, so the hand is six cards again (seven, a Mountain played, the Go for Blood cycled, one drawn).
+
+[Bot1 Deck]
+Go for Blood
+Mountain x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+! Bot1.Hand.Go for Blood.Activate(Ability: Cycling; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Go for Blood.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Go for Blood
+Bot1.Hand.Count = 6
