@@ -1,0 +1,57 @@
+# Rend Flesh {2}{B} ("destroy target non-Spirit creature"): paid by Mox Jet ({B}), Mox Emerald and Mox Pearl. Destroys Bot2's Llanowar Elves (an Elf Druid, not a Spirit).
+# Refused: Bot2's Bile Urchin (a Spirit) and Forest (no creature). Bot2's Ornithopter is a second legal non-Spirit and stays.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Rend Flesh
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Bile Urchin
+Llanowar Elves
+Ornithopter
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Hand.Bile Urchin.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Rend Flesh.Cast(Bot2.Battlefield.Bile Urchin)
+! Bot1.Hand.Rend Flesh.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Rend Flesh.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield = Mox Jet; Bile Urchin; Ornithopter; Forest
+Bot1.Graveyard = Rend Flesh
+Bot1.Battlefield = Mox Jet; Mox Emerald; Mox Pearl
