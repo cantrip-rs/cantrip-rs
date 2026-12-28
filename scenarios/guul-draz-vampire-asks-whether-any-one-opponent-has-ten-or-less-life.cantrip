@@ -1,0 +1,58 @@
+# Guul Draz Vampire in a three-player game: Bot1, its controller, pays 10 life for Phyrexian Processor, and that does nothing for it. When Bot3
+# pays 10 it is 3/2 with intimidate, though Bot2 is at 20 (CR 611.3a, "an opponent").
+
+[Bot1 Deck]
+Gleemox x5
+Phyrexian Processor
+Guul Draz Vampire
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Gleemox x4
+Phyrexian Processor
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Phyrexian Processor.Cast
+Bot1.Number(10)
+Bot1.Accept
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Guul Draz Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Life = 10
+? Bot1.Battlefield.Guul Draz Vampire.Power = 1
+? Bot1.Battlefield.Guul Draz Vampire.Keywords = (absent)
+[T3 Bot3.Main1]
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Hand.Gleemox.Cast
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Battlefield.Gleemox.Activate(Color: Blue)
+Bot3.Hand.Phyrexian Processor.Cast
+Bot3.Number(10)
+Bot3.Accept
+
+[Expect]
+Turn = 3
+Bot2.Life = 20
+Bot3.Life = 10
+Bot1.Battlefield.Guul Draz Vampire.Power = 3
+Bot1.Battlefield.Guul Draz Vampire.Toughness = 2
+Bot1.Battlefield.Guul Draz Vampire.Keywords = Intimidate
