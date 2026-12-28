@@ -1,0 +1,70 @@
+# Arachnus Spinner: with the ability on the stack Lion's Eye Diamond discards Arachnus Web. Bot1 searches only the graveyard: the Island
+# there is refused, the Web enters attached to the Spinner itself, and the library is not shuffled (CR 701.24): it keeps its order. The
+# Spinner's power is 5, so the Web is destroyed at the end step.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Arachnus Spinner
+Lion's Eye Diamond
+Arachnus Web
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arachnus Spinner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T3 Bot1.Main1]
+Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot1.Battlefield.Arachnus Spinner)
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Arachnus Web)
+? Bot1.Battlefield.Arachnus Web.AttachedTo = Arachnus Spinner
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Arachnus Web = (absent)
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest
+Bot1.Graveyard.Count = 4

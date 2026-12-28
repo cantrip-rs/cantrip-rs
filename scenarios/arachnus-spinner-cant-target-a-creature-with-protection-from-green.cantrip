@@ -1,0 +1,72 @@
+# Arachnus Spinner: Bot2's Spectral Lynx has protection from green. The ability's source is green, so it can't target the Lynx (CR 702.16b).
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Arachnus Spinner
+Swamp
+Swamp
+Island
+Island
+Arachnus Web
+Island
+Forest
+
+[Bot2 Deck]
+Spectral Lynx
+Plains
+Mox Pearl
+Memnite
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arachnus Spinner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Spectral Lynx.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot2.Battlefield.Spectral Lynx)
+Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Arachnus Web)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Arachnus Web.AttachedTo = Memnite

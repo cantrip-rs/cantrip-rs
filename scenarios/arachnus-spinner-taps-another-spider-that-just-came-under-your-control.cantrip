@@ -1,0 +1,78 @@
+# Arachnus Spinner: "Tap an untapped Spider you control" takes Universal Automaton, a Spider through changeling (CR 702.73a), cast this same
+# turn: the cost has no {T} symbol, so summoning sickness does not matter (CR 302.6). The Spinner taps itself for the second activation.
+# With both tapped a third is refused, although Bot2's Universal Automaton is an untapped Spider.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Forest
+Arachnus Spinner
+Universal Automaton
+Swamp
+Island
+Island
+Forest
+
+[Bot2 Deck]
+Universal Automaton
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Arachnus Spinner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Universal Automaton.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot2.Battlefield.Universal Automaton)
+! Bot1.Choose(Bot2.Battlefield.Universal Automaton)
+Bot1.Choose(Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Universal Automaton.Tapped = true
+? Bot1.Battlefield.Arachnus Spinner.Tapped = false
+Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot2.Battlefield.Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Battlefield.Arachnus Spinner.Activate(Ability: Tap an untapped; Bot2.Battlefield.Universal Automaton; Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Arachnus Spinner.Tapped = true
+Bot2.Battlefield.Universal Automaton.Tapped = false
+Bot1.Shuffles = 0
