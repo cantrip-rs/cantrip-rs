@@ -1,0 +1,114 @@
+# Fall of the Thran cast on T11 by Bot1 with six lands (one land a turn, T1 to T11). Chapter I (T11) destroys all lands: Bot1's six
+# and Bot2's five. Chapter II (T13) and chapter III (T15) each have each player return two land cards from their own graveyard to
+# the battlefield, chosen by name with two distinct names each time so the choice is real: Bot1 Plains and Forest, then Plains and
+# Forest again; Bot2 Mountain and Swamp, then Mountain and Island. The Saga is sacrificed after III.
+# Bot1 opening hand: Plains, Plains, Forest, Forest, Plains, Forest, Fall of the Thran.
+# Bot2 opening hand: Mountain, Swamp, Island, Mountain, Swamp, Island, Mountain.
+
+[Bot1 Deck]
+Plains
+Plains
+Forest
+Forest
+Plains
+Forest
+Fall of the Thran
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Swamp
+Island
+Mountain
+Swamp
+Island
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fall of the Thran.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fall of the Thran.Counters.Lore = 1
+? Bot1.Battlefield.Count = 1
+? Bot2.Battlefield.Count = 0
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Forest)
+Bot2.Choose(Mountain; Swamp)
+? Bot1.Battlefield.Count = 3
+? Bot2.Battlefield.Count = 2
+Bot1.Pass
+Bot2.Pass
+[T14 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T15 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains; Forest)
+Bot2.Choose(Mountain; Island)
+? Bot1.Battlefield.Fall of the Thran = (absent)
+? Bot1.Battlefield.Count = 4
+? Bot2.Battlefield.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot2.Battlefield.Count = 4
+Bot1.Battlefield.Fall of the Thran = (absent)
