@@ -1,0 +1,48 @@
+# Frenetic Ogre: "{R}, Discard a card at random: This creature gets +3/+0 until end of turn" (CR 701.9b). On turn 3 Bot1
+# holds Forest, Plains and Swamp, and face 2 of a die of three sides picks the Plains. The 2/3 Ogre is 5/3 until the end
+# of the turn and 2/3 again on turn 4.
+
+[Bot1 Deck]
+Frenetic Ogre
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Forest
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frenetic Ogre.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Frenetic Ogre.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frenetic Ogre.Power = 5
+? Bot1.Battlefield.Frenetic Ogre.Toughness = 3
+? Bot1.Hand = Forest; Swamp
+? Turn = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Frenetic Ogre.Power = 2
+Bot1.Battlefield.Frenetic Ogre.Toughness = 3
+Bot1.Graveyard = Plains; Black Lotus
