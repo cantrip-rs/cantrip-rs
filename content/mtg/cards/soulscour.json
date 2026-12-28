@@ -1,0 +1,6 @@
+{
+  "name": "Soulscour",
+  "manaCost": "{7}{W}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all nonartifact permanents."
+}
