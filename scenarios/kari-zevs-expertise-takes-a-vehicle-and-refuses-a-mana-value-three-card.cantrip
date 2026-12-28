@@ -1,0 +1,46 @@
+# Kari Zev's Expertise may take a Vehicle that is no creature: Smuggler's Copter is Bot1's, untapped, with haste, while the
+# enchantment Omniscience is refused as a target. The free spell has mana value 2 or less: Dominating Vampire (3) is refused and
+# Grizzly Bears (2) is cast. On turn 4 the Copter is Bot2's again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Kari Zev's Expertise
+Dominating Vampire
+Grizzly Bears
+Island x21
+
+[Bot2 Deck]
+Omniscience
+Smuggler's Copter
+Memnite
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Smuggler's Copter.Cast(Ability: Without paying)
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Kari Zev's Expertise.Cast(Bot2.Battlefield.Omniscience; Ability: Without paying)
+Bot1.Hand.Kari Zev's Expertise.Cast(Bot2.Battlefield.Smuggler's Copter; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Dominating Vampire)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Smuggler's Copter.Keywords = Flying; Haste
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Smuggler's Copter.Keywords = Flying
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Omniscience; Grizzly Bears

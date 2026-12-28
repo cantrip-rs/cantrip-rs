@@ -1,0 +1,53 @@
+# Kari Zev's Expertise: "Gain control of target creature or Vehicle until end of turn. Untap it. It gains haste until end of turn.
+# You may cast a spell with mana value 2 or less from your hand without paying its mana cost." Bot2's Llanowar Elves is tapped on
+# Bot2's turn 6. On turn 7 Bot1 pays {1}{R}{R} with three Mountains and takes it: it is untapped and has haste (CR 613.1b, 702.10),
+# so it attacks Bot2 for 1. Then Bot1 casts Grizzly Bears (mana value 2, at the limit) for no mana, during the resolution with its
+# timing waived (CR 118.9a, 608.2g). On Bot2's turn 8 the Elves is Bot2's again, without haste (CR 611.2a).
+
+[Bot1 Deck]
+Mountain x3
+Kari Zev's Expertise
+Grizzly Bears
+Mountain x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Battlefield.Llanowar Elves.Activate
+? Bot2.Battlefield.Llanowar Elves.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kari Zev's Expertise.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Tapped = false
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+Bot1.Choose(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Llanowar Elves > Bot2)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Grizzly Bears
+Bot1.Graveyard = Kari Zev's Expertise
+Bot2.Battlefield = Forest; Llanowar Elves
+Bot2.Life = 19

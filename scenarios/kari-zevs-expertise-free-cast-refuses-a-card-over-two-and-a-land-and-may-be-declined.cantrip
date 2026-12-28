@@ -1,0 +1,41 @@
+# Kari Zev's Expertise's free cast takes only a spell with mana value 2 or less from hand: Alpha Tyrranax (mana value 6) and a
+# Mountain (a land, no spell, CR 305.1) are refused. The cast is optional: Bot1 declines (CR 118.9). Bot2's Llanowar Elves is
+# stolen on turn 5, and at the end of the turn it goes back to Bot2 (CR 611.2a), so on turn 6 it has no haste.
+
+[Bot1 Deck]
+Mountain x3
+Kari Zev's Expertise
+Alpha Tyrranax
+Mountain x15
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kari Zev's Expertise.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Alpha Tyrranax)
+! Bot1.Choose(Mountain)
+Bot1.Choose()
+? Stack.Count = 0
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Bot1.Graveyard = Kari Zev's Expertise
+Bot2.Battlefield = Forest; Llanowar Elves
