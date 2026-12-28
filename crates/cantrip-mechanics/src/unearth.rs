@@ -32,7 +32,12 @@ fn unearth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub const fn ability(cost: ManaCost, text: &'static str) -> AbilityDef {
-    cantrip_api::ability(Cost::mana(cost), unearth, text)
+    ability_for(Cost::mana(cost), text)
+}
+
+/// `ability` for a cost that is not mana (CR 702.84a: "[Cost]"). Salvation Colossus prints "Unearth\u{2014}Pay eight {E}".
+pub const fn ability_for(cost: Cost, text: &'static str) -> AbilityDef {
+    cantrip_api::ability(cost, unearth, text)
         .sorcery_speed()
         .from(ZoneKind::Graveyard)
 }
