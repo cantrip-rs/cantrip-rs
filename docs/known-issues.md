@@ -116,6 +116,8 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-191](#ki-191-a-play-that-mana-abilities-acting-make-payable-looks-unpayable) | A play that mana abilities acting make payable looks unpayable | Pri-2 | By design |
 | [KI-192](#ki-192-the-naive-guess-of-what-looks-payable-misses-some-one-step-cost-facts) | The naive guess of what looks payable misses some one-step cost facts | Pri-2 | Open |
 | [KI-193](#ki-193-the-scenario-runner-loops-for-ever-when-its-default-answer-picks-a-card-that-cant-be-cast) | The scenario runner loops for ever when its default answer picks a card that can't be cast | Pri-2 | Open |
+| [KI-194](#ki-194-the-client-no-longer-shows-which-tokens-dance-of-many-made) | The client no longer shows which tokens Dance of Many made | Pri-2 | Open |
+| [KI-195](#ki-195-a-question-about-putting-more-than-255-counters-says-255) | A question about putting more than 255 counters says 255 | Pri-3 | Open |
 
 ## Issues
 
@@ -1490,3 +1492,13 @@ chosen object, so its card lists no creature and hovering it draws no arrow to a
 second record of the history, and hold one token only. A fix has `describe` add a `ChoiceView` for each living token the
 permanent's ability created; the client draws several arrows already. Saproling Burst, Tetravus and Arcane Artisan could show
 theirs the same way. Display only.
+
+### KI-195: A question about putting more than 255 counters says 255
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-3 | Open | protocol (`crates/cantrip-state/src/decision.rs`, `Purpose::PutCounters`) | 2026-12-27, reviewing Yuna, Grand Summoner |
+
+**Notes.** `Purpose::PutCounters(CounterKind, u8)` carries the number the question shows, so past 255 the caption says 255 (Yuna,
+Vastwood Hydra, Soulstinger, bolster, amass). Every counter is put on: the effect has its own number. The fix is a 32-bit number in
+the purpose and what the host sends. Display only.
