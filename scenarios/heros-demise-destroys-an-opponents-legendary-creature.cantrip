@@ -1,0 +1,40 @@
+# Hero's Demise ({1}{B}, "Destroy target legendary creature.") destroys an opponent's Agent Maria Hill, paid with Mox Jet and Mox Emerald.
+# Refused: Bot2's Llanowar Elves, which is not legendary.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Hero's Demise
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Emerald
+Agent Maria Hill
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Agent Maria Hill.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Hero's Demise.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Hero's Demise.Cast(Bot2.Battlefield.Agent Maria Hill)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Agent Maria Hill
+Bot2.Battlefield = Plains; Mox Emerald; Llanowar Elves
+Bot1.Graveyard = Hero's Demise

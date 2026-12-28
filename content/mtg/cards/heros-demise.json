@@ -1,0 +1,6 @@
+{
+  "name": "Hero's Demise",
+  "manaCost": "{1}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target legendary creature."
+}
