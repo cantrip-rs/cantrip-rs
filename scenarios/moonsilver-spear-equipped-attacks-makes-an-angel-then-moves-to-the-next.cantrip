@@ -1,0 +1,88 @@
+# Moonsilver Spear cast on turn 1 with the four moxes (Pearl, Ruby, Jet, Sapphire) for {4}.
+# T3: the Plains drawn that turn plus three moxes pay Equip {4} onto Memnite. Memnite attacks; the Equipment's own
+# attack trigger (controlled by Bot1) makes one 4/4 white Angel with flying. Memnite has first strike and deals 1 (20 -> 19).
+# T5: the Spear moves to Ornithopter (paid by Plains and three moxes). Ornithopter attacks and makes a second Angel.
+# Memnite loses first strike. Ornithopter has power 0, so Bot2 stays at 19.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Moonsilver Spear
+Memnite
+Ornithopter
+Plains
+Plains x12
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Moonsilver Spear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Moonsilver Spear.Activate(Ability: Equip {4}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moonsilver Spear.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Keywords = FirstStrike
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel Token.Power = 4
+? Bot1.Battlefield.Angel Token.Keywords = Flying
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Moonsilver Spear.Activate(Ability: Equip {4}; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moonsilver Spear.AttachedTo = Ornithopter
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Keywords = FirstStrike; Flying
+Bot1.Attack(Ornithopter > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel Token#2.Power = 4
+? Bot1.Battlefield.Angel Token#2.Keywords = Flying
+
+[Expect]
+Bot1.Battlefield.Moonsilver Spear.AttachedTo = Ornithopter
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Life = 19
+Bot1.Life = 20
