@@ -1649,7 +1649,9 @@ public sealed partial class MainPage
         }
         else
         {
-            Prompt($"{source}: choose an opponent", $"The player you choose {action}");
+            // "An opponent" only where the chooser is not among those who may be chosen.
+            string whom = prompt.Candidates.Contains(prompt.Player) ? "a player" : "an opponent";
+            Prompt($"{source}: choose {whom}", $"The player you choose {action}");
         }
 
         foreach (int seat in prompt.Candidates)
