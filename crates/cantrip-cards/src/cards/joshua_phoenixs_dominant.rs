@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{effects, exile_this_then_return_it_transformed_under_its_owners_control, exile_and_return_under, hand, select, targets};
+use cantrip_mechanics::{effects, exile_this_then_return_it_front_face_up, exile_this_then_return_it_transformed_under_its_owners_control, hand, select, targets};
 use cantrip_oracle as oracle;
 
 /// "Discard up to two cards, then draw that many cards."
@@ -11,12 +11,12 @@ fn loot(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// III: "Return any number of target creature cards with total mana value 6 or less from your graveyard to the battlefield.
 /// Exile Phoenix, then return it to the battlefield (front face up)." The total was judged as the targets were chosen and is
 /// judged again on resolution: if it has grown past 6 every target is illegal (CR 608.2b); otherwise the targets still legal
-/// enter under this ability's controller's control (CR 110.2a). Then the second sentence (CR 608.2c): Phoenix, if it is still on the
-/// battlefield, returns as a new object with its front face up (CR 712.11a), under the same player's control.
+/// enter under the control of this ability's controller (CR 110.2a). Then the second sentence (CR 608.2c): Phoenix, if it is
+/// still on the battlefield, returns as a new object with its front face up, under that player too (CR 712.11, 110.2a).
 fn flames_of_rebirth(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let cards: Vec<(ObjectId, PlayerId)> = targets::legal_objects(g, item).into_iter().map(|c| (c, item.controller)).collect();
     g.put_all_onto_battlefield(&cards)?;
-    exile_and_return_under(g, item.object, item.controller)
+    exile_this_then_return_it_front_face_up(g, item)
 }
 
 /// Flying and lifelink are core keywords read from its characteristics.

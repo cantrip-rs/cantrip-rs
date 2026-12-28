@@ -1191,8 +1191,9 @@ pub fn exile_and_return_target_0_under_your_control(g: &mut dyn Game, item: &Sta
 }
 
 /// "Exile this Saga, then return it to the battlefield (front face up)" as an ability's whole effect (CR 701.13, 400.7, 110.2a):
-/// `exile_and_return_under` the ability's controller, since the text names no other player. Jin-Gitaxias, Sheoldred, Urabrask and
-/// Vorinclex print it, each on its Saga's last chapter.
+/// `exile_and_return_under` the ability's controller, since the text names no owner: whoever controls the Saga by then, or owns
+/// it, makes no difference. Jin-Gitaxias, Sheoldred, Urabrask and Vorinclex print it on their Sagas' last chapters, and so do Terra,
+/// Magical Adept, Jill, Shiva's Dominant, Dion, Bahamut's Dominant, Clive, Ifrit's Dominant and Joshua, Phoenix's Dominant.
 pub fn exile_this_then_return_it_front_face_up(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     exile_and_return_under(g, item.object, item.controller)
 }

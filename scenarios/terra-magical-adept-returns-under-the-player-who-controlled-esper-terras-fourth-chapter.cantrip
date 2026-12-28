@@ -1,0 +1,77 @@
+# Bot2 takes Esper Terra with Confiscate after her third chapter (no chapter so far had a nonlegendary enchantment to target). The
+# fourth is Bot2's ability: Bot2 gets the ten mana, and as the text names no owner, Terra enters front face up under the control of the
+# player whose ability it is, Bot2 (CR 110.2a), and mills five of Bot2's cards.
+
+[Bot1 Deck]
+Terra, Magical Adept
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Gleemox
+Ornithopter x20
+
+[Bot2 Deck]
+Island
+Island
+Black Lotus
+Mox Sapphire
+Confiscate
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Terra, Magical Adept.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Terra, Magical Adept.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Confiscate.Cast(Esper Terra)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Esper Terra.Counters.Lore = 3
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Turn = 10
+Bot2.Mana = {W}{W}{U}{U}{B}{B}{R}{R}{G}{G}
+Bot2.Battlefield.Terra, Magical Adept.Power = 4
+Bot1.Battlefield.Terra, Magical Adept = (absent)
+Bot2.Graveyard = Island; Island; Island; Island; Island; Confiscate; Black Lotus
