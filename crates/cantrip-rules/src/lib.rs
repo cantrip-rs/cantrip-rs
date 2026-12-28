@@ -5221,6 +5221,10 @@ impl cantrip_api::Game for Cx<'_> {
         ops::unsuspect(self, permanent);
     }
 
+    fn end_goads(&mut self, creatures: &[ObjectId]) {
+        ops::end_goads(self, creatures);
+    }
+
     fn fight_together(&mut self, pairs: &[(ObjectId, ObjectId)]) -> DamageResult {
         ops::fight(self, pairs)
     }

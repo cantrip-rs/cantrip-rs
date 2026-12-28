@@ -2558,6 +2558,9 @@ pub trait Game: Query {
     /// A permanent is no longer suspected (CR 701.60a): a suspected one loses the designation, and the menace and "This
     /// creature can't block" it gave (CR 701.60c). One that is not suspected is unchanged.
     fn unsuspect(&mut self, permanent: ObjectId);
+    /// `creatures` are no longer goaded (CR 701.15a): every goad an effect gave one ends, whoever goaded it and however long it was
+    /// to last, all at once. A static ability that says a creature is goaded (`CardDef::goads`) goes on saying so (CR 611.3a).
+    fn end_goads(&mut self, creatures: &[ObjectId]);
     /// The Ring tempts `player` (CR 701.54a, 701.54d), once they have their Ring (`cantrip_mechanics::the_ring`, CR 701.54c)
     /// and have chosen `bearer`, a creature they control, or none when they control none: `bearer` becomes their
     /// Ring-bearer (CR 701.54b) - whatever was stops being it - which `Event::RingBearerChosen` says even when it was
