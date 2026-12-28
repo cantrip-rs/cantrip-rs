@@ -1,0 +1,8 @@
+{
+  "name": "Vernal Sovereign",
+  "manaCost": "{4}{G}{W}",
+  "type": "Creature — Elemental Elk",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever this creature enters or attacks, create a green and white Elemental creature token with \"This token's power and toughness are each equal to the number of creatures you control.\""
+}
