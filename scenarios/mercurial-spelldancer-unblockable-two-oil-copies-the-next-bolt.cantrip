@@ -1,0 +1,78 @@
+# Mercurial Spelldancer: "This creature can't be blocked." and "Whenever you cast a noncreature spell, put an oil counter on this creature."
+# "Whenever this creature deals combat damage to a player, you may remove two oil counters from it. If you do, when you next cast an
+# instant or sorcery spell this turn, copy that spell. You may choose new targets for the copy." Bot1 casts Spelldancer on turn 1 with
+# Mox Sapphire and an Island, then Mox Ruby and Mox Pearl (two noncreature spells, two oil counters). On turn 3 Bot1 casts Lightning Bolt
+# at Bot2 before combat (third oil counter), which is not copied: nothing is set up yet. Spelldancer is unblockable, so it deals 2 past
+# Bot2's Ornithopter (20 to 17 with the Bolt, 17 to 15 with combat damage). Bot1 removes two oil counters, leaving one, and the second
+# Lightning Bolt, cast after combat, is copied (new target: Bot1). Bot2 takes 3 (15 to 12) and Bot1 takes 3 from the copy (20 to 17).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mercurial Spelldancer
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mercurial Spelldancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 3
+Bot1.Attack(Mercurial Spelldancer > Bot2)
+! Bot2.Block(Ornithopter > Mercurial Spelldancer)
+[T3 Bot1.CombatDamage]
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 1
+? Bot2.Life = 15
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 12
+Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 2
+Bot1.Battlefield.Mercurial Spelldancer.Tapped = true
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt

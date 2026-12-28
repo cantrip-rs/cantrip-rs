@@ -1,0 +1,70 @@
+# Mercurial Spelldancer: "You may remove two oil counters from it." Same setup as the unblockable scenario: Spelldancer on turn 1 with two
+# oil counters from Mox Ruby and Mox Pearl, a third from Lightning Bolt before combat on turn 3, then 2 unblockable combat damage
+# (20 to 17 with the Bolt, 17 to 15). Bot1 declines to remove the counters, so all three stay on it, and the Lightning Bolt cast after
+# combat is not copied: nothing was set up. That Bolt makes a fourth counter and deals 3 (15 to 12). Bot1 keeps 20.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mercurial Spelldancer
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mercurial Spelldancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Attack(Mercurial Spelldancer > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Decline
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 3
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 4
+Bot1.Battlefield.Mercurial Spelldancer.Tapped = true
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
