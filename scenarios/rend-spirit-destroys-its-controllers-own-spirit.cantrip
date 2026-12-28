@@ -1,0 +1,56 @@
+# Rend Spirit {2}{B} ("destroy target Spirit"): Bot1 casts its own Bile Urchin on T1 and then destroys it on T3, paid by Mox Jet, Mox Emerald and Mox Pearl.
+# Refused: Bot2's Llanowar Elves (not a Spirit). Bot2's Bile Urchin is also a legal Spirit and stays on the battlefield.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Rend Spirit
+Bile Urchin
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Bile Urchin
+Llanowar Elves
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Bile Urchin.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Hand.Bile Urchin.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Rend Spirit.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Rend Spirit.Cast(Bot1.Battlefield.Bile Urchin)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Graveyard = Rend Spirit; Bile Urchin
+Bot1.Battlefield = Mox Jet; Mox Emerald; Mox Pearl
+Bot2.Battlefield = Mox Jet; Bile Urchin; Llanowar Elves; Forest
