@@ -1,0 +1,45 @@
+# Primal Boost cycling {2}{G}: on turn 3 Bot1 taps Black Lotus (GGG) and cycles it. The trigger asks whether target
+# creature gets +1/+1; Bot1 accepts, so Bot2's Grizzly Bears becomes 3/3 until end of turn.
+# On turn 4 the Bears is 2/2 again.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Primal Boost
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Primal Boost.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Grizzly Bears.Toughness = 3
+[T4 Bot2.Main1]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
