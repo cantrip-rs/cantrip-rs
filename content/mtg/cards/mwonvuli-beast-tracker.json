@@ -1,0 +1,8 @@
+{
+  "name": "Mwonvuli Beast Tracker",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Human Scout",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, search your library for a creature card with deathtouch, hexproof, reach, or trample and reveal it. Shuffle and put that card on top."
+}
