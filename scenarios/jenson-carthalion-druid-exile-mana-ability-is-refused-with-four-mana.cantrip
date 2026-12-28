@@ -1,0 +1,35 @@
+# Jenson Carthalion, Druid Exile: "{5}, {T}: Add {W}{U}{B}{R}{G}." is refused on turn 5 with only four mana sources (Forest, Plains and
+# two Moxes), because the ability costs five. Jenson is cast on turn 3 with Forest and Plains, so on turn 5 it has no summoning
+# sickness and the only reason for the refusal is the mana. No land is played on turn 5, so the Island in hand stays there.
+
+[Bot1 Deck]
+Forest
+Plains
+Jenson Carthalion, Druid Exile
+Mox Pearl
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Jenson Carthalion, Druid Exile.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Jenson Carthalion, Druid Exile.Activate(Mana: short)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Jenson Carthalion, Druid Exile.Tapped = false
