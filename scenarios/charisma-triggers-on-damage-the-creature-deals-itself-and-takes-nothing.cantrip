@@ -1,0 +1,43 @@
+# Bot1's Charisma enchants Bot2's Giant Spider, which Repentance has deal 2 damage to itself: damage to a creature, so Charisma
+# triggers (CR 603.2), but there is no other creature, and the Spider stays Bot2's.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Charisma
+Repentance
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Giant Spider
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Giant Spider.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Charisma.Cast(Bot2.Battlefield.Giant Spider; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Repentance.Cast(Bot2.Battlefield.Giant Spider; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Giant Spider.Damage = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Giant Spider.Damage = 2
+Bot1.Battlefield = Omniscience; Charisma

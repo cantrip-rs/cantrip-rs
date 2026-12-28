@@ -1,0 +1,49 @@
+# Charisma on Prodigal Sorcerer: its 1 damage to Hill Giant is damage to a creature outside combat, so Bot1 gains control of the
+# Giant for as long as Charisma remains on the battlefield (CR 611.2b). It is still Bot1's on turn 5; there Disenchant destroys
+# Charisma and the Giant is Bot2's again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Prodigal Sorcerer
+Charisma
+Disenchant
+Island x21
+
+[Bot2 Deck]
+Omniscience
+Hill Giant
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Prodigal Sorcerer.Cast(Ability: Without paying)
+Bot1.Hand.Charisma.Cast(Bot1.Battlefield.Prodigal Sorcerer; Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Damage = 1
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Charisma; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant = (absent)
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Omniscience; Prodigal Sorcerer
+Bot2.Battlefield = Omniscience; Hill Giant
