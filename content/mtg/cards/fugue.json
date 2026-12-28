@@ -1,0 +1,6 @@
+{
+  "name": "Fugue",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards three cards."
+}

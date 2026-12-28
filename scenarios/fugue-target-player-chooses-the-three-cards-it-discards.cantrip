@@ -1,0 +1,43 @@
+# "Target player discards three cards" (CR 701.9a): Bot2 chooses three of its seven cards, Forest, Mountain and Plains, and they are discarded
+# together. Fugue ({3}{B}{B}) is paid by Mox Jet and a Swamp for the two black and three Moxen for the rest; the pool is left empty.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Fugue
+Swamp
+Swamp
+Swamp x18
+
+[Bot2 Deck]
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fugue.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest; Mountain; Plains)
+
+[Expect]
+Bot2.Hand = Island; Swamp; Island; Island
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard = Fugue
