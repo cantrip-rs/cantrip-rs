@@ -1,0 +1,64 @@
+# Unshakable Tail ({2}{B}) is cast on turn 5 and its surveil puts Grizzly Bears into the graveyard, so Bot1 has a Clue. On turn 6
+# Bot2's Lightning Bolt kills the Tail. On turn 7 Bot1 pays {2} and sacrifices the Clue to return the Tail from the graveyard to hand.
+[Bot1 Deck]
+Swamp x3
+Unshakable Tail
+Swamp x3
+Island x2
+Grizzly Bears
+Island x20
+[Bot2 Deck]
+Mountain x3
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Unshakable Tail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Unshakable Tail)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Unshakable Tail.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Unshakable Tail.Power = 3
+Bot1.Battlefield.Clue Token = (absent)

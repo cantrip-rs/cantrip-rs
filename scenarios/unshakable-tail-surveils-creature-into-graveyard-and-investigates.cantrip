@@ -1,0 +1,46 @@
+# Unshakable Tail ({2}{B}, 3/2): cast on turn 5 with three Swamps. Its enter-the-battlefield surveil 1 puts Grizzly Bears (the top
+# card) into the graveyard, a creature card put there from the library, so Bot1 investigates (a Clue token).
+[Bot1 Deck]
+Swamp x3
+Unshakable Tail
+Swamp x3
+Island x2
+Grizzly Bears
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Unshakable Tail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Unshakable Tail.Power = 3
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Battlefield.Clue Token.Tapped = false
