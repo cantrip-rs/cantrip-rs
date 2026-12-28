@@ -3386,6 +3386,14 @@ pub fn attached_creature_dies_about_it(q: &dyn Query, source: ObjectId, event: &
     attached_creature_that_died(q, source, event).and_then(|(old, _)| Fired::about(Target::Object(old)))
 }
 
+/// "Whenever equipped creature dies, if it was a Human" (CR 603.4, 603.10a): the creature is read as it last existed on the
+/// battlefield, and "Human" through the words of the Equipment's text (CR 612.2). Avacyn's Collar and Slayer's Plate print it.
+pub fn attached_human_dies(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
+    let Event::ZoneChange { old, .. } = event else { return None };
+    attached_creature_dies(q, source, event).filter(|_| q.chars(*old).has_subtype(q.words(source).subtype(Subtype::Human)))
+}
+pub const ATTACHED_HUMAN_DIES: Trigger = when(EventMask::ZONE_CHANGE, attached_human_dies);
+
 /// "When enchanted permanent is put into a graveyard", for a permanent of any type, a land included (CR 603.6c, 603.10a).
 /// Only the Aura's host leaving the battlefield counts; the host's card types are not asked. Genju of the Cedars, the Fens,
 /// the Fields and the Falls print it: each returns itself from the graveyard to the hand.
