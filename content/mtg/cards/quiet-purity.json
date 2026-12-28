@@ -1,0 +1,6 @@
+{
+  "name": "Quiet Purity",
+  "manaCost": "{W}",
+  "type": "Instant — Arcane",
+  "oracleText": "Destroy target enchantment."
+}
