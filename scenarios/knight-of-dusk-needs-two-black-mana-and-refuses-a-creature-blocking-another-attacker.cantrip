@@ -1,0 +1,57 @@
+# Knight of Dusk's ability costs {B}{B}: with {B}{R} it is refused, and out of the {B}{B}{B}{R} that Dark Ritual makes, {B}{R}
+# is left. Knight of Dusk and Memnite attack together; Bot2's Ornithopter blocks Memnite, not the Knight, and is refused, while
+# Bot2's Memnite, which blocks the Knight, is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Knight of Dusk
+Dark Ritual
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Knight of Dusk.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Knight of Dusk > Bot2; Memnite > Bot2)
+Bot2.Block(Memnite > Knight of Dusk; Ornithopter > Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Knight of Dusk.Activate(Bot2.Battlefield.Memnite; Mana: short)
+Bot1.Hand.Dark Ritual.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {B}{B}{B}{R}
+! Bot1.Battlefield.Knight of Dusk.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Knight of Dusk.Activate(Bot2.Battlefield.Memnite)
+? Bot1.Mana = {B}{R}
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Blockers
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite
+Bot1.Battlefield = Knight of Dusk; Memnite; Mox Jet; Mox Ruby
