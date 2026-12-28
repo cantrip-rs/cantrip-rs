@@ -1,0 +1,42 @@
+# Lavinia, Foil to Conspiracy: "{T}: Add {C}{C}. Activate only during an opponent's turn." (CR 605.1a, 602.5b). Lavinia (vigilance, CR 702.20)
+# is cast on turn 1 with three Moxen. It has summoning sickness on turn 2, so its {T} is first usable on turn 3, Bot1's own turn, where it
+# is refused (the active player is Bot1). On turn 4, Bot2's turn, it adds {C}{C}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Lavinia, Foil to Conspiracy
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lavinia, Foil to Conspiracy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+# Bot1's own turn: the ability may not be activated here.
+! Bot1.Battlefield.Lavinia, Foil to Conspiracy.Activate
+[T4 Bot2.Main1]
+# Bot2's turn: the ability adds {C}{C}, which stays in the pool for this step.
+Bot1.Battlefield.Lavinia, Foil to Conspiracy.Activate
+? Bot1.Mana = {C}{C}
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Lavinia, Foil to Conspiracy.Keywords = Vigilance
+Bot1.Battlefield.Clue Token = (absent)
