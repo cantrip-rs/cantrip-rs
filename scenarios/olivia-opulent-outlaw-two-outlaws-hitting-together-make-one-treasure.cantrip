@@ -1,0 +1,33 @@
+# "Whenever one or more outlaws you control deal combat damage to a player, create a Treasure token": Olivia (Assassin, 3) and Goblin
+# Tomb Raider (Pirate, 2) hit together and make one. Olivia's lifelink gains 3.
+
+[Bot1 Deck]
+Gleemox x4
+Olivia, Opulent Outlaw
+Goblin Tomb Raider
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Olivia, Opulent Outlaw.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goblin Tomb Raider.Cast
+Bot1.Attack(Olivia, Opulent Outlaw > Bot2; Goblin Tomb Raider > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 23
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)

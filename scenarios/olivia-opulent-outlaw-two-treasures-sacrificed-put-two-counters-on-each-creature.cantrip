@@ -1,0 +1,55 @@
+# Turn 3 Olivia's attack makes one Treasure and turn 5 her second attack makes another. On turn 5 the Moxes pay {3} and two Treasures are
+# sacrificed, so every creature Bot1 controls gets two +1/+1 counters: Olivia (3/3) becomes 5/5 and Memnite (1/1) becomes 3/3.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Olivia, Opulent Outlaw
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Olivia, Opulent Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Olivia, Opulent Outlaw > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Olivia, Opulent Outlaw > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token#2.Token = true
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Olivia, Opulent Outlaw.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Olivia, Opulent Outlaw.Power = 5
+Bot1.Battlefield.Olivia, Opulent Outlaw.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
