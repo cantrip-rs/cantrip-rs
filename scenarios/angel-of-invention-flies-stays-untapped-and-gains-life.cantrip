@@ -1,0 +1,38 @@
+# Angel of Invention (4/3 with its two counters) attacks on turn 3. Memnite cannot block it, as it flies; it does not tap to attack
+# (vigilance); and its 4 damage gains Bot1 4 life (lifelink). Its anthem is for Bot1's creatures: Bot2's Memnite stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Angel of Invention
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Angel of Invention.Cast
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Angel of Invention > Bot2)
+? Bot1.Battlefield.Angel of Invention.Tapped = false
+! Bot2.Block(Memnite > Angel of Invention)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Life = 24
+Bot2.Life = 16
+Bot1.Battlefield.Angel of Invention.Toughness = 3
+Bot2.Battlefield.Memnite.Power = 1

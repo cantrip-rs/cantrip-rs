@@ -1,0 +1,40 @@
+# Angel of Invention, Fabricate 2 (CR 702.123a) and its anthem: accepted, so two +1/+1 counters go on it. It is 4/3 (base 2/1). The anthem only reaches other creatures, so the Angel's own power is not raised again. Four Moxes and a Plains make {3}{W}{W}.
+
+[Bot1 Deck]
+Angel of Invention
+Mox Pearl
+Plains
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Angel of Invention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Angel of Invention.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Servo Token = (absent)
+Bot1.Battlefield.Angel of Invention.Power = 4

@@ -1,0 +1,46 @@
+# Angel of Invention, Fabricate 2 (CR 702.123a) and its anthem: declined, so two 1/1 Servo tokens are created and the anthem makes each a 2/2. The Angel itself stays 2/1.
+
+[Bot1 Deck]
+Angel of Invention
+Mox Pearl
+Plains
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Angel of Invention.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Angel of Invention.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Servo Token#1.Power = 2
+Bot1.Battlefield.Servo Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token#2.Power = 2
+Bot1.Battlefield.Servo Token#2.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token#3 = (absent)
+Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Angel of Invention.Power = 2
+Bot1.Battlefield.Servo Token#1.Toughness = 2
