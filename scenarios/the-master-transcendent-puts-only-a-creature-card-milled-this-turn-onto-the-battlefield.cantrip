@@ -1,0 +1,92 @@
+# The Master, Transcendent: two rad counters for Bot1, whose main phase on turn 3 mills Psychosis Crawler and Dryad Arbor. The Crawler (colorless, its
+# power and toughness defined by its text) enters as a green Mutant, an artifact still, 3/3 before Sylvan Anthem's +1/+1; it entered green, so
+# the Anthem triggers (CR 614.12, 105.3, 205.1a, 613.4b). On turn 5 the Arbor milled two turns ago and the Memnite that died
+# are no targets: Bot2's Arbor, milled by Codex Shredder, is, and enters under Bot1's control, a Forest land still.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Memnite
+The Master, Transcendent
+Sylvan Anthem
+Codex Shredder
+Psychosis Crawler
+Dryad Arbor
+Shock
+Elvish Lookout
+Island x30
+
+[Bot2 Deck]
+Island x9
+Dryad Arbor
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.The Master, Transcendent.Cast
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 2
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Dryad Arbor; Psychosis Crawler
+? Bot1.Rad = 1
+? Bot1.Life = 19
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Sylvan Anthem.Cast
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Codex Shredder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.The Master, Transcendent.Activate(Psychosis Crawler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+? Bot1.Battlefield.Psychosis Crawler.Colors = Green
+? Bot1.Battlefield.Psychosis Crawler.Types = Artifact; Creature
+? Bot1.Battlefield.Psychosis Crawler.Subtypes = Mutant
+? Bot1.Battlefield.Psychosis Crawler.Power = 4
+? Bot1.Battlefield.Psychosis Crawler.Toughness = 4
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Codex Shredder.Activate(Ability: mills; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Dryad Arbor; Island; Island
+! Bot1.Battlefield.The Master, Transcendent.Activate(Bot1.Graveyard.Dryad Arbor)
+! Bot1.Battlefield.The Master, Transcendent.Activate(Bot1.Graveyard.Memnite)
+Bot1.Battlefield.The Master, Transcendent.Activate(Bot2.Graveyard.Dryad Arbor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Dryad Arbor.Types = Land; Creature
+Bot1.Battlefield.Dryad Arbor.Subtypes = Forest; Mutant
+Bot1.Battlefield.Dryad Arbor.Colors = Green
+Bot1.Battlefield.Dryad Arbor.Power = 4

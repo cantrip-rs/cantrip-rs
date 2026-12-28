@@ -1,0 +1,8 @@
+{
+  "name": "The Master, Transcendent",
+  "manaCost": "{1}{B}{G}{U}",
+  "type": "Legendary Artifact Creature — Mutant",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "When The Master enters, target player gets two rad counters.\n{T}: Put target creature card in a graveyard that was milled this turn onto the battlefield under your control. It's a green Mutant with base power and toughness 3/3. (It loses its other colors and creature types.)"
+}

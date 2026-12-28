@@ -1,0 +1,60 @@
+# The Master, Transcendent with "green" changed to "blue" by Sleight of Mind (CR 612.2): what his ability puts onto the battlefield is a blue
+# Mutant alone. The opponent got the rad counters, and mills on their own turn 2; Gladecover Scout is milled by Codex Shredder on turn 3,
+# loses Elf and Scout, and keeps hexproof.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+The Master, Transcendent
+Codex Shredder
+Sleight of Mind
+Island x30
+
+[Bot2 Deck]
+Island x10
+Gladecover Scout
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.The Master, Transcendent.Cast
+Bot1.Target(Bot2)
+[T2 Bot2.Main1]
+? Bot2.Rad = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Island; Island
+[T3 Bot1.Main1]
+? Bot1.Rad = (absent)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Codex Shredder.Cast
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.The Master, Transcendent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Codex Shredder.Activate(Ability: mills; Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.The Master, Transcendent.Activate(Bot2.Graveyard.Gladecover Scout)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gladecover Scout.Colors = Blue
+Bot1.Battlefield.Gladecover Scout.Subtypes = Mutant
+Bot1.Battlefield.Gladecover Scout.Power = 3
+Bot1.Battlefield.Gladecover Scout.Toughness = 3
+Bot1.Battlefield.Gladecover Scout.Keywords = Hexproof
