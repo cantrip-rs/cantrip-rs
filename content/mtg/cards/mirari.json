@@ -1,0 +1,6 @@
+{
+  "name": "Mirari",
+  "manaCost": "{5}",
+  "type": "Legendary Artifact",
+  "oracleText": "Whenever you cast an instant or sorcery spell, you may pay {3}. If you do, copy that spell. You may choose new targets for the copy."
+}
