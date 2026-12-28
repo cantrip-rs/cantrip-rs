@@ -1,0 +1,86 @@
+# Sekki in the graveyard: "Sacrifice eight Spirits" takes any permanents of that type (the ruling). Four colorless Spirits of its
+# own and two white ones of Lingering Souls are six, not enough; two more make eight. Memnite is no Spirit and stays. Sekki returns
+# with eight new counters.
+
+[Variant]
+Bot1: hand 19; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x13
+Sekki, Seasons' Guide
+Shock x2
+Murder
+Lingering Souls
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sekki, Seasons' Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Sekki, Seasons' Guide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Sekki, Seasons' Guide)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Sekki, Seasons' Guide)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token#4.Power = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Lingering Souls.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token#6.Power = 1
+! Bot1.Graveyard.Sekki, Seasons' Guide.Activate(Cost: short)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Graveyard.Lingering Souls.Cast(Ability: Flashback)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Sekki, Seasons' Guide.Activate
+Bot1.Choose(Spirit Token#1; Spirit Token#2; Spirit Token#3; Spirit Token#4; Spirit Token#5; Spirit Token#6; Spirit Token#7; Spirit Token#8)
+? Bot1.Battlefield.Spirit Token = (absent)
+? Bot1.Graveyard.Sekki, Seasons' Guide.Colors.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Sekki, Seasons' Guide.Counters.PlusOnePlusOne = 8
+Bot1.Battlefield.Memnite.Power = 1
