@@ -1,0 +1,91 @@
+# General Tazri's pump, {W}{U}{B}{R}{G}: Allies Bot1 controls (Tazri, white; Coralhelm Guide, blue) get +2/+2, X being 2 colors.
+# Bot2's Earthen Ally is green and an Ally, but Bot2's, so it is not counted (X stays 2, not 3). Bot1's Llanowar Elves is green but
+# not an Ally, so it is not counted either, and is not pumped. The bonus is until end of turn: on Bot1's next turn Tazri is 3/4 and
+# Coralhelm Guide 2/1 again.
+
+[Bot1 Deck]
+Black Lotus
+Coralhelm Guide
+General Tazri
+Gleemox
+Gleemox
+Gleemox
+Llanowar Elves
+Gleemox
+Island x8
+
+[Bot2 Deck]
+Forest
+Earthen Ally
+Island x5
+Island x8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Coralhelm Guide.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Earthen Ally.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.General Tazri.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Battlefield.General Tazri.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.General Tazri.Power = 5
+? Bot1.Battlefield.General Tazri.Toughness = 6
+? Bot1.Battlefield.Coralhelm Guide.Power = 4
+? Bot1.Battlefield.Coralhelm Guide.Toughness = 3
+? Bot2.Battlefield.Earthen Ally.Power = 1
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.General Tazri.Power = 3
+Bot1.Battlefield.General Tazri.Toughness = 4
+Bot1.Battlefield.Coralhelm Guide.Power = 2
+Bot1.Battlefield.Coralhelm Guide.Toughness = 1
+Bot2.Battlefield.Earthen Ally.Power = 1
+Stack.Count = 0
