@@ -1,0 +1,11 @@
+{
+  "name": "Thaumatic Compass",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "{3}, {T}: Search your library for a basic land card, reveal it, put it into your hand, then shuffle.\nAt the beginning of your end step, if you control seven or more lands, transform this artifact.",
+  "backFace": {
+    "name": "Spires of Orazca",
+    "type": "Land",
+    "oracleText": "(Transforms from Thaumatic Compass.)\n{T}: Add {C}.\n{T}: Untap target attacking creature an opponent controls and remove it from combat."
+  }
+}
