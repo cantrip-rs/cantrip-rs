@@ -838,6 +838,10 @@ public sealed partial class MainPage
             ManaSpendFilterView.ColorlessSpells => "Spend this mana only to cast colorless spells.",
             ManaSpendFilterView.Spells => "Spend this mana only to cast spells.",
             ManaSpendFilterView.SpellsWithXCosts => "Spend this mana only to cast spells whose total cost contains {X}.",
+            ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts =>
+                "Spend this mana only to cast a colorless spell, activate an ability of a colorless permanent, or pay a cost that contains {C}.",
+            ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts =>
+                "Spend this mana only to cast colorless spells or spells whose total cost contains {C}.",
             ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
             ManaSpendFilterView.NotGenericCosts => "This mana can't be spent to pay generic mana costs.",
             ManaSpendFilterView.SpellsNotGenericCosts => "Spend this mana only to cast spells, and never to pay generic mana costs.",

@@ -117,9 +117,9 @@ fn restriction_is_rejected_for_spells_and_activations_and_union_remains_additive
     let r = ManaRestriction::CumulativeUpkeep;
     assert!(r.may_pay(&ManaPayment::CumulativeUpkeep));
     assert!(!r.may_pay(&ManaPayment::OTHER));
-    assert!(!r.may_pay(&ManaPayment::PlayerAbility { x_cost: false }));
-    assert!(!r.may_pay(&ManaPayment::Ability { source: TypeSet::NONE, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, x_cost: false }));
-    let spell = ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, x_cost: false };
+    assert!(!r.may_pay(&ManaPayment::PlayerAbility { symbols: CostSymbols::NONE }));
+    assert!(!r.may_pay(&ManaPayment::Ability { source: TypeSet::NONE, subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, on_battlefield: true, equip: false, class_level: false, symbols: CostSymbols::NONE }));
+    let spell = ManaPayment::Spell { types: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: ColorSet::NONE, legendary: false, mana_value: 1, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, symbols: CostSymbols::NONE };
     assert!(!r.may_pay(&spell));
     static PARTS: [ManaRestriction; 2] = [ManaRestriction::CumulativeUpkeep, ManaRestriction::CREATURE_SPELLS];
     let union = ManaRestriction::AnyOf(&PARTS);

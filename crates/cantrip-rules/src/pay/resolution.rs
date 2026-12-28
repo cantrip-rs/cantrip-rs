@@ -44,9 +44,9 @@ fn chosen_x(cost: &Cost) -> Option<u32> {
 /// What paying `cost` as a spell or ability resolves is (CR 118.12, 106.6): anything else, a cost that contains {X} where its
 /// mana or its waterbend has one (CR 107.3; Rosheen Meanderer's ruling: "a cost you're asked to pay as part of the
 /// resolution of a spell or ability (such as Condescend)"), whatever X is paid at, chosen or defined - the {X} stays on the
-/// cost (`PayX`, `ManaCost::defined_x`).
+/// cost (`PayX`, `ManaCost::defined_x`) - or one that contains {C} (CR 107.4c).
 fn resolving(cost: &Cost) -> Paying {
-    Paying::Other { x_cost: cost.mana.x > 0 || cost.bends().x > 0 }
+    Paying::Other { symbols: CostSymbols::of(&cost.mana).or_x(cost.bends().x > 0) }
 }
 
 /// `may_pay` whose "exile it" (`Cost::exile_self`) exiles `with` together with `source`: every object a merged permanent

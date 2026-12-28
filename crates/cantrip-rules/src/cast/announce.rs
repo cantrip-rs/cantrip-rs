@@ -1044,7 +1044,7 @@ pub(super) fn x_spent_as_the_text_says(cx: &Cx, player: PlayerId, spell: ObjectI
 }
 
 /// `cost` as the least it could be announced to come to: each {X} as the least X may be (`least_x`), in generic mana.
-/// The `x` symbols are kept, for mana that pays for costs that contain {X} (`spell_x_cost`).
+/// The `x` symbols are kept, for mana that pays for costs that contain {X} (`spell_symbols`); the {C} too.
 pub(crate) fn at_least_x(cost: ManaCost, x_cant_be_zero: bool) -> ManaCost {
     cost.plus_x(u32::from(cost.x) * least_x(x_cant_be_zero), cost.x_mana)
 }

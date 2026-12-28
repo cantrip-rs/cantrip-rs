@@ -459,6 +459,12 @@ symbols, never a number, {X} or {S}. `SpellsNotGenericCosts` (55) is the same ma
 mana ability that would add it while nothing but generic mana is owed is marked `PaysNothing`. The pool chips read "not generic costs"
 and "spells, not generic costs". Version 275.
 
+**Mana for what is colorless.** Cultivator Drone's "Spend this mana only to cast a colorless spell, activate an ability of a colorless
+permanent, or pay a cost that contains {C}" (CR 106.6, 105.2c, 107.4c) is the `ManaSpendFilterView`
+`ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (56): one word for the three, since a cost with {C} may be a colored spell's, a
+special action's or one paid as something resolves. The pool chip reads "colorless & costs with {C}". Where Piracy lets the mana
+be spent only to cast spells as well it is `ColorlessSpellsOrSpellsWithColorlessCosts` (57). Version 276.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -763,6 +769,9 @@ for Carth the Lion.
 
 Protocol 275 adds the mana spend filters `NotGenericCosts` (54) and `SpellsNotGenericCosts` (55; CR 106.6, 107.4b), for Jegantha, the
 Wellspring. Prior filter values are unchanged.
+
+Protocol 276 adds the mana spend filters `ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (56) and
+`ColorlessSpellsOrSpellsWithColorlessCosts` (57; CR 106.6), for Cultivator Drone. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

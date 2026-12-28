@@ -370,7 +370,7 @@ fn activate_mana_worded(
     let chars = cx.chars(source);
 
     // What mana may pay for it (CR 609.4b), which the advice of each choice below reads as the payment will.
-    let any = activation_any(cx, player, source, false, def.cost.mana.x > 0, instance);
+    let any = activation_any(cx, player, source, false, CostSymbols::of(&def.cost.mana), instance);
     // CR 601.2b by way of 602.2b, 605.3a: the way of paying a cost that names a choice ("{T}, Forage") is chosen first, as
     // for any activated ability; its mana joins the total below and its other parts are paid with the rest of the cost.
     let chosen_cost = choose_cost_way(cx, &Asker::ability(source, player, instance, by), def, def.cost.mana, Some(CostFor::ManaAbility), any)?;
@@ -401,9 +401,9 @@ fn activate_mana_worded(
     // Its source retains the independent X chosen when it was cast, even if the cost moves it.
     let mut mana = def.cost.mana;
     if let Some(part) = chosen_cost { mana = mana.plus(&part.mana); }
-    // Whether its cost contains {X} (CR 602.2b, 605.3a, 107.3): the ability's own or the way chosen, before X is announced.
+    // Whether its cost contains {X} or {C} (CR 602.2b, 605.3a, 107.3): the ability's own or the way chosen, before X is announced.
     // Nothing has been paid yet: the source is where it was as the activation began.
-    let paying = ability_payment(cx, source, &chars, false, mana.x > 0);
+    let paying = ability_payment(cx, source, &chars, false, CostSymbols::of(&mana));
     let types = crate::activate::permanent_types(cx, source, &chars);
     // "Remove any number of storage counters", "Tap X untapped tokens you control" (`PayPart::measures_x`): X announced with the
     // activation, up to what could pay it once the mana abilities that pay its mana have had their chance (`sized_by_x`).

@@ -1393,7 +1393,7 @@ pub(crate) fn pay_bill(cx: &mut Cx, bill: &Bill) -> R<Paid> {
 /// those creatures, where X is ..."), an {X} the text defines (`ManaCost::defined_x`): the mana for costs that contain {X} may
 /// pay it (CR 106.6), and the total is paid as the generic mana it comes to (`ManaCost::comes_to`).
 pub(crate) fn pay_combat_costs(cx: &mut Cx, player: PlayerId, (source, asks): (ObjectId, Asking), total: ManaCost, fixed: &[static_rules::LockedAttackPayment], attackers: &[ObjectId], blockers: &[ObjectId]) -> R<()> {
-    let purpose = Paying::Other { x_cost: total.x > 0 };
+    let purpose = Paying::Other { symbols: CostSymbols::of(&total) };
     let mut total = total.comes_to();
     let life = if total.has_phyrexian() { announce_life_for(cx, player, source, &mut total, AnyMana::No, None, Some(purpose), true)? } else { 0 };
     if total.twobrid != [0; 5] {

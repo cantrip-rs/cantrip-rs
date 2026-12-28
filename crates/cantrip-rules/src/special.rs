@@ -68,7 +68,7 @@ fn unlocks_a_door(cx: &Cx, ability: AbilityRef) -> bool {
 
 /// What paying for the special action `ability` is, as far as restricted mana is concerned (CR 116.2, 106.6): unlocking a
 /// door, turning a face-down permanent face up (its morph, disguise or mana cost: `Cards::turn_up`), or any other special
-/// action - each with whether its cost contains {X} (`special_action_x`).
+/// action - each with whether its cost contains {X} or {C} (`special_action_symbols`).
 pub(crate) fn special_action_paying(cx: &Cx, source: ObjectId, ability: AbilityRef, def: &ActivatedDef) -> Paying {
     if unlocks_a_door(cx, ability) {
         Paying::Unlocking
@@ -81,21 +81,21 @@ pub(crate) fn special_action_paying(cx: &Cx, source: ObjectId, ability: AbilityR
                 cx.s().obj(source).face_down_values() == Some(cx.cards().face_down) && cx.chars(source).types.has(CardType::Creature)
             }
         };
-        Paying::TurningUp { morph_or_manifested, x_cost: special_action_x(cx, source, ability, def) }
+        Paying::TurningUp { morph_or_manifested, symbols: special_action_symbols(cx, source, ability, def) }
     } else {
-        Paying::Other { x_cost: special_action_x(cx, source, ability, def) }
+        Paying::Other { symbols: special_action_symbols(cx, source, ability, def) }
     }
 }
 
 /// Whether the cost of the special action `ability` of `source` contains {X} (CR 107.3; the rulings of Rosheen Meanderer and
 /// Nexos: "a suspend cost", "costs for special actions (such as morph)"): its own mana's (a suspend {X}{R}, a disguise
 /// {X}{3}{W}), or the mana cost of the card it pays (turning a manifested or cloaked card face up, CR 701.40b, 701.58b;
-/// plotting the top of a library), whose {X} is there at X 0 (CR 107.3g-h).
-fn special_action_x(cx: &Cx, source: ObjectId, ability: AbilityRef, def: &ActivatedDef) -> bool {
+/// plotting the top of a library), whose {X} is there at X 0 (CR 107.3g-h). Or {C} (CR 107.4c), likewise.
+fn special_action_symbols(cx: &Cx, source: ObjectId, ability: AbilityRef, def: &ActivatedDef) -> CostSymbols {
     let card = cx.s().obj(source).card;
     let pays_mana_cost = matches!(cx.cards().turn_up(ability), Some(TurnUp::ManaCost))
         || ability.card == cx.cards().intrinsic && ability.index == cantrip_api::intrinsic::PLOT_FROM_LIBRARY;
-    if pays_mana_cost { cx.card(card).cost.x > 0 } else { special_action_printed_cost(cx, source, ability, def).x > 0 }
+    CostSymbols::of(&if pays_mana_cost { cx.card(card).cost } else { special_action_printed_cost(cx, source, ability, def) })
 }
 
 pub(crate) fn special_action_printed_cost(cx: &Cx, source: ObjectId, ability: AbilityRef, def: &ActivatedDef) -> ManaCost {

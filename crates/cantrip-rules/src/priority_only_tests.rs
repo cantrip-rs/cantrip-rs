@@ -138,11 +138,11 @@ fn every_payment_context_uses_the_same_restricted_inventory() {
         let mut cx = cx(&mut game);
         cx.frame = 0;
         let purpose = match kind {
-            0 => Paying::Casting { x_cost: false },
+            0 => Paying::Casting { symbols: CostSymbols::NONE },
             1 => {
                 let chars = cx.chars(source);
                 let ability = AbilityInstance { ability: AbilityRef { card: cx.s().obj(source).card, index: 0 }, acquisition: AbilityAcquisition::OWN };
-                Paying::Activating(ability_payment(&cx, source, &chars, false, false), ability)
+                Paying::Activating(ability_payment(&cx, source, &chars, false, CostSymbols::NONE), ability)
             }
             _ => Paying::OTHER,
         };

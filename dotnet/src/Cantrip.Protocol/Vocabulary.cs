@@ -565,6 +565,16 @@ public enum ManaSpendFilterView
     NotGenericCosts = 54,
     /// <summary><see cref="NotGenericCosts"/> mana that may be spent only to cast spells too (Piracy).</summary>
     SpellsNotGenericCosts = 55,
+    /// <summary>
+    /// Only to cast colorless spells, to activate abilities of colorless permanents, or on any cost that contains {C} (CR 106.6,
+    /// 105.2c, 107.4c): Cultivator Drone's.
+    /// </summary>
+    ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts = 56,
+    /// <summary>
+    /// Only to cast colorless spells, or spells whose total cost contains {C}: Cultivator Drone's mana that may be spent only to cast
+    /// spells too (Piracy).
+    /// </summary>
+    ColorlessSpellsOrSpellsWithColorlessCosts = 57,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

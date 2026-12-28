@@ -1407,7 +1407,7 @@ fn taps_to_attack(cx: &Cx, id: ObjectId) -> bool {
 /// The mana `player` has for a total cost to attack in `a` (CR 508.1h-j): the most that may pay a total without {X} and with
 /// it, a total being paid as `ManaPayment::Other` (`pay::executor::pay_combat_costs`).
 fn attack_mana(a: &mana::available::Available) -> AttackMana {
-    AttackMana { without_x: a.most_for(&ManaPayment::OTHER), with_x: a.most_for(&ManaPayment::Other { x_cost: true }) }
+    AttackMana { without_x: a.most_for(&ManaPayment::OTHER), with_x: a.most_for(&ManaPayment::Other { symbols: CostSymbols::X }) }
 }
 
 /// What the mana `active` has comes to for declaring `attacks`, a declaration of attackers whose attacks cost `costs` (CR

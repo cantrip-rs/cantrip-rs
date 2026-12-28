@@ -1270,7 +1270,7 @@ mod tests {
         card: ObjectId::NONE,
         flashback: false,
         face_down: false,
-        x_cost: false,
+        symbols: CostSymbols::NONE,
     };
 
     #[test]

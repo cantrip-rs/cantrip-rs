@@ -258,7 +258,7 @@ mod tests {
         assert!(pays(&ManaGroup { snow: true, ..unit(Mana::G) }, Symbol::Snow, &plain));
         let creatures = ManaGroup { restriction: Some(ManaRestriction::CREATURE_SPELLS), ..unit(Mana::G) };
         assert!(!pays(&creatures, Symbol::Generic, &plain));
-        assert!(!pays(&creatures, Symbol::Generic, &Spending::of(Some(ManaPayment::Other { x_cost: false }))));
+        assert!(!pays(&creatures, Symbol::Generic, &Spending::of(Some(ManaPayment::Other { symbols: CostSymbols::NONE }))));
         let mut white_as_red = [0u8; 6];
         white_as_red[Mana::W as usize] = 1 << Mana::R as u8;
         let sunglasses = Spending::as_though(white_as_red);
