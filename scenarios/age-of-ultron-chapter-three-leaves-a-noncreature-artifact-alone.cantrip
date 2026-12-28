@@ -1,0 +1,75 @@
+# Age of Ultron, chapter III: "artifact creatures you control" is the whole set. Bot1's Mind Stone is an artifact that is not a
+# creature, so it gets neither deathtouch nor a +1/+1 counter, while the Robot Villain made in chapter II does. Age of Ultron is cast on
+# turn 7 with four lands and Mind Stone (five mana), so chapter I is on turn 7, chapter II on turn 9 and chapter III on turn 11. Bot2's
+# Llanowar Elves is the one legal chapter I target. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Forest
+Mind Stone
+Age of Ultron
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest x10
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mind Stone.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Age of Ultron.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mind Stone.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Llanowar Elves = (absent)
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Age of Ultron.Counters.Lore = 2
+? Bot1.Battlefield.Robot Villain Token.Power = 2
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Age of Ultron.Counters.Lore = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Robot Villain Token.Power = 3
+? Bot1.Battlefield.Robot Villain Token.Keywords = Deathtouch
+
+[Expect]
+Bot1.Battlefield.Age of Ultron = (absent)
+Bot1.Battlefield.Robot Villain Token.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mind Stone.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Mind Stone.Keywords = (absent)
+Bot2.Battlefield.Llanowar Elves = (absent)
+Stack.Count = 0
