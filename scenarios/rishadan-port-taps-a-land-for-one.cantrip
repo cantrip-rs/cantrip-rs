@@ -1,0 +1,28 @@
+# Rishadan Port pays {1} from a Forest and taps the opponent's Deserted Temple, a nonbasic land.
+
+[Bot1 Deck]
+Rishadan Port
+Forest x15
+
+[Bot2 Deck]
+Deserted Temple
+Island x20
+
+[Actions]
+Bot1.Hand.Rishadan Port.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Deserted Temple.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Rishadan Port.Activate(Ability: Tap target land.; Bot2.Battlefield.Deserted Temple)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Deserted Temple.Tapped = true
+? Bot1.Battlefield.Rishadan Port.Tapped = true
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Deserted Temple

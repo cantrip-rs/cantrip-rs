@@ -1,0 +1,42 @@
+# Rishadan Port's "{1}, {T}: Tap target land." is refused with nothing to pay the {1}: the Port's own mana needs the same {T}
+# (CR 118.3). In Bot2's upkeep Mox Pearl pays; Bot2's Mox Jet is no land and is refused (CR 115.1); Bot2's basic Island is
+# tapped before Bot2 can use it in the main phase, and Bot2's other Island stays untapped.
+
+[Bot1 Deck]
+Rishadan Port
+Mox Pearl
+Forest x15
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Rishadan Port.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Rishadan Port.Activate(Ability: Tap target land.; Bot2.Battlefield.Island; Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Rishadan Port.Activate(Ability: Tap target land.; Bot2.Battlefield.Mox Jet)
+Bot1.Battlefield.Rishadan Port.Activate(Ability: Tap target land.; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Battlefield.Island#1.Tapped = true
+! Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+? Bot2.Mana = {U}
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Rishadan Port.Tapped = true
