@@ -1,0 +1,47 @@
+# Artificer's Intuition, with no artifact card in hand: its ability costs "Discard an artifact card" (CR 602.2, 118.3), so it cannot be activated, and
+# nothing is searched for or shuffled. The library is in the order listed (unshuffled): Sol Ring is the thirteenth card, below the two draws of turns 3
+# and 5, so Bot1 never holds an artifact card. Bot1 casts Artificer's Intuition on turn 3 with two Islands and does not activate it on turn 5.
+
+[Bot1 Deck]
+Island x2
+Artificer's Intuition
+Mountain x3
+Island x2
+Mountain x3
+Sol Ring
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Artificer's Intuition.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Artificer's Intuition.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 23
+Bot1.Shuffles = 0
+Bot2.Shuffles = 0
