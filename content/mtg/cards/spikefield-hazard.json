@@ -1,0 +1,12 @@
+{
+  "name": "Spikefield Hazard",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Spikefield Hazard deals 1 damage to any target. If a permanent dealt damage this way would die this turn, exile it instead.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Spikefield Cave",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {R}."
+  }
+}
