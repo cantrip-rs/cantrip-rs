@@ -1,0 +1,30 @@
+# "If that artifact is put into a graveyard this way": Darksteel Relic is indestructible, so destroying it does nothing and its
+# controller is dealt no damage (CR 702.12b).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Afflicted Deserter
+Mountain x20
+
+[Bot2 Deck]
+Darksteel Relic
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Afflicted Deserter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Relic.Cast
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2.Battlefield.Darksteel Relic)
+Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Darksteel Relic
+Bot2.Life = 20
+Bot1.Battlefield.Werewolf Ransacker.Transformed = true

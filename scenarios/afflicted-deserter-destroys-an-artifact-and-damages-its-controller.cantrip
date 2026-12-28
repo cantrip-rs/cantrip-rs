@@ -1,0 +1,33 @@
+# Werewolf Ransacker's target is chosen as the ability is put on the stack, the "may" asked as it resolves (CR 603.3d, 608.2d). The
+# artifact is put into its owner's graveyard, so its controller is dealt 3 damage.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Afflicted Deserter
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Afflicted Deserter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Accept
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Werewolf Ransacker.Power = 5
+? Bot1.Battlefield.Werewolf Ransacker.Toughness = 4
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Battlefield = Mox Ruby; Werewolf Ransacker

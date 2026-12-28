@@ -1,0 +1,41 @@
+# Bot2 has taken Bot1's Sol Ring with Steal Artifact. Werewolf Ransacker destroys it: it is put into its owner's graveyard, and the 3
+# damage is dealt to Bot2, who controlled it (CR 608.2h).
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Afflicted Deserter
+Sol Ring
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Steal Artifact
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Afflicted Deserter.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Steal Artifact.Cast(Sol Ring)
+[T4 Bot2.Upkeep]
+? Bot2.Battlefield = Mox Sapphire; Sol Ring; Steal Artifact
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Sol Ring; Black Lotus
+Bot2.Life = 17
+Bot1.Life = 20

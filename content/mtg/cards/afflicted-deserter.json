@@ -1,0 +1,18 @@
+{
+  "name": "Afflicted Deserter",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Werewolf",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "At the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "backFace": {
+    "name": "Werewolf Ransacker",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 5,
+    "toughness": 4,
+    "oracleText": "Whenever this creature transforms into Werewolf Ransacker, you may destroy target artifact. If that artifact is put into a graveyard this way, this creature deals 3 damage to that artifact's controller.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+  }
+}
