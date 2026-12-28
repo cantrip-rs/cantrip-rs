@@ -1,0 +1,30 @@
+# With an empty stack Countermand has no legal target, so it can't be cast even with the mana for it (CR 601.2c). Bot1 then
+# casts Ornithopter and counters it. "Its controller" is the countered spell's controller, here Bot1, who mills four.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Ornithopter
+Countermand
+Island x3
+Swamp
+Plains
+Forest
+Mountain
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Countermand.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Countermand.Cast(Ornithopter)
+
+[Expect]
+Bot1.Graveyard = Countermand; Mountain; Forest; Plains; Swamp; Ornithopter; Black Lotus
+Bot2.Library.Count = 13

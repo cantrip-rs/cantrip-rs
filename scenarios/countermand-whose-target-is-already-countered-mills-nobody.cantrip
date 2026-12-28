@@ -1,0 +1,28 @@
+# Bot1 answers Bot2's Ornithopter with Countermand, then counters the same spell with Counterspell. Countermand's only target is
+# gone, so it doesn't resolve and nobody mills (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus x2
+Countermand
+Counterspell
+Island x16
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Countermand.Cast(Ornithopter)
+Bot1.Hand.Counterspell.Cast(Ornithopter)
+? Stack = Counterspell; Countermand; Ornithopter
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot2.Library.Count = 12
+Bot1.Library.Count = 13
