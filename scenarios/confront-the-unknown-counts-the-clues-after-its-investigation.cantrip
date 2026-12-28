@@ -1,0 +1,43 @@
+# Confront the Unknown, twice in one turn: the first makes a Clue and gives the Bears +1/+1 (one Clue). The second investigates again
+# first, so two Clues are counted and the Bears get +2/+2 more: 2/2 -> 5/5. Bot1 has 6 permanents: two Moxen, a Forest, the Bears, two Clues.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Confront the Unknown
+Confront the Unknown
+Forest
+Forest
+Forest x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Confront the Unknown.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Confront the Unknown.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Battlefield.Grizzly Bears.Toughness = 5
+Bot1.Battlefield.Count = 6
