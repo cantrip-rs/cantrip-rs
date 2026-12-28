@@ -1,0 +1,50 @@
+# Super State on Bot1's Prodigal Sorcerer (haste lets it tap at once): its ping is not combat damage, so nothing is dealt to
+# Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Prodigal Sorcerer
+Super State
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x22
+
+[Bot3 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prodigal Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Super State.Cast(Prodigal Sorcerer)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 19
+Bot3.Life = 20

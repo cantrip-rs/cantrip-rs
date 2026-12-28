@@ -1,0 +1,65 @@
+# Super State makes Bot1's Grizzly Bears (with Lifelink) a 9/9 with flying, first strike, trample and haste, so they attack
+# Bot2 the turn they are enchanted. Bot2's Ornithopter blocks, so 7 of the 9 tramples over to Bot2: "that much" is those 7, which the
+# Bears then deal to Bot3 - the other opponent, not Bot2 again. Since the damage is the creature's, its lifelink gains Bot1 9 and
+# then 7 (CR 702.15b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Super State
+Lifelink
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x22
+
+[Bot3 Deck]
+Forest x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Super State.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lifelink.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 9
+? Bot1.Battlefield.Grizzly Bears.Toughness = 9
+? Bot1.Battlefield.Grizzly Bears.Keywords = FirstStrike; Flying; Haste; Lifelink; Trample
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ornithopter > Grizzly Bears)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot3.Life = 13
+Bot1.Life = 36
