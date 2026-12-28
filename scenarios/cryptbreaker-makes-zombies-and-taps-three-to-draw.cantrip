@@ -1,0 +1,64 @@
+# Cryptbreaker: "{1}{B}, {T}, Discard a card: Create a 2/2 black Zombie creature token. Tap three untapped Zombies you control:
+# You draw a card and lose 1 life." (CR 302.6, 602.2b). Two Walking Corpses and Cryptbreaker, all cast this turn, are tapped by the
+# cost, the summoning-sick among them. With two Zombies it can't be paid. Next turn Cryptbreaker's {T} ability discards and makes
+# a token.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Cryptbreaker
+Walking Corpse
+Walking Corpse
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Cryptbreaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Cryptbreaker.Activate(Ability: Tap three; Cost: short)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cryptbreaker.Activate(Ability: Tap three)
+Bot1.Choose(Cryptbreaker; Walking Corpse; Walking Corpse)
+? Bot1.Battlefield.Cryptbreaker.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+? Bot1.Hand = Mox Jet; Mox Jet; Memnite
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Cryptbreaker.Activate(Ability: discard)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Power = 2
+? Bot1.Graveyard = Memnite; Black Lotus; Black Lotus
+
+[Expect]
+Bot1.Battlefield.Zombie Token.Tapped = false
+Bot1.Life = 19

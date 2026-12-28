@@ -1,0 +1,8 @@
+{
+  "name": "Cryptbreaker",
+  "manaCost": "{B}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{B}, {T}, Discard a card: Create a 2/2 black Zombie creature token.\nTap three untapped Zombies you control: You draw a card and lose 1 life."
+}
