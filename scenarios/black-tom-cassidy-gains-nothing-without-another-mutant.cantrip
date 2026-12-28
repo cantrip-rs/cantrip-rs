@@ -1,0 +1,30 @@
+# Black Tom Cassidy alone: its tap on T5 adds {G} but Bot1 has no other Mutant, so Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Tom Cassidy
+Mox Emerald
+Mox Jet
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Tom Cassidy.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Tom Cassidy.Activate
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20

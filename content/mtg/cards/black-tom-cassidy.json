@@ -1,0 +1,8 @@
+{
+  "name": "Black Tom Cassidy",
+  "manaCost": "{1}{G}",
+  "type": "Legendary Creature — Mutant Villain",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Add {G}. If you control another Mutant, you gain 1 life."
+}

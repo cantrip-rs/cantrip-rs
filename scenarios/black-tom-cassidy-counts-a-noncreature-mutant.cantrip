@@ -1,0 +1,39 @@
+# "Another Mutant" is any other permanent with the type (CR 109.2). Firdoch Core is an artifact with changeling and no creature,
+# so it is a Mutant (CR 702.73a): Black Tom Cassidy's mana ability gains Bot1 1 life.
+
+[Bot1 Deck]
+Black Tom Cassidy
+Black Lotus
+Firdoch Core
+Mox Emerald
+Mox Pearl
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Tom Cassidy.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Tom Cassidy.Activate
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20

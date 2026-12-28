@@ -1,0 +1,43 @@
+# Black Tom Cassidy: "{T}: Add {G}. If you control another Mutant, you gain 1 life." Mutant Town Musicians (a Mutant, cast T3)
+# is another Mutant Bot1 controls, so Black Tom's tap on T7 gains Bot1 one life. Black Tom does not count itself.
+
+[Bot1 Deck]
+Black Tom Cassidy
+Mutant Town Musicians
+Mox Emerald
+Mox Ruby
+Mox Jet
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mutant Town Musicians.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Tom Cassidy.Cast
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Tom Cassidy.Activate
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
