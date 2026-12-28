@@ -1,0 +1,44 @@
+# Pyromatics replicated twice (CR 702.56a): Bot1 pays {1}{R} for the spell and {1}{R} twice more, six mana in all with three
+# red sources (CR 707.10c). The original and the first copy hit Bot2 (20 to 18); the second copy hits Bot1 (20 to 19).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Island
+Pyromatics
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pyromatics.Cast(Bot2; Kicked: 2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 19
+Bot1.Graveyard = Pyromatics
+Stack.Count = 0
