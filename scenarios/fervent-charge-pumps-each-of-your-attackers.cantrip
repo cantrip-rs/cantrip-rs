@@ -1,0 +1,51 @@
+# Fervent Charge (CR 508.3a, 603.2c): each creature of its controller's that attacks gets +2/+2 until end of turn, one trigger
+# each. Bot2's Memnite attacking on turn 4 gets nothing, and Bot1's are 1/1 again by then.
+
+[Bot1 Deck]
+Fervent Charge
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fervent Charge.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1; Memnite#2 > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Power = 3
+? Bot1.Battlefield.Memnite#1.Toughness = 3
+? Bot1.Battlefield.Memnite#2.Power = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite#1.Power = 1
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 19

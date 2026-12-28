@@ -1,0 +1,6 @@
+{
+  "name": "Fervent Charge",
+  "manaCost": "{1}{R}{W}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature you control attacks, it gets +2/+2 until end of turn."
+}
