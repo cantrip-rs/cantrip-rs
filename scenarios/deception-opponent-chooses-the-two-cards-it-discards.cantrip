@@ -1,0 +1,36 @@
+# "Target opponent discards two cards" (CR 701.9a): Bot2 chooses Forest and Mountain of its seven cards, and they are discarded together.
+# Deception ({2}{B}) is paid by three Moxen, Mox Jet supplying the black, and the pool is left empty.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Deception
+Swamp x20
+
+[Bot2 Deck]
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Deception.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest; Mountain)
+
+[Expect]
+Bot2.Hand = Island; Plains; Swamp; Island; Island
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Deception

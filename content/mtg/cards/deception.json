@@ -1,0 +1,6 @@
+{
+  "name": "Deception",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent discards two cards."
+}
