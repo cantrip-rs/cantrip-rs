@@ -1,0 +1,6 @@
+{
+  "name": "Desecrated Earth",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Its controller discards a card."
+}
