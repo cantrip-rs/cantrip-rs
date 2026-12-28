@@ -1,0 +1,42 @@
+# Olivia's ability costs {3} and sacrifices two Treasures. On turn 3 Olivia has dealt damage once, so only one Treasure exists and
+# the activation is refused: no Treasure is sacrificed and no counters are put on Olivia.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Olivia, Opulent Outlaw
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Olivia, Opulent Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Olivia, Opulent Outlaw > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Treasure Token.Token = true
+! Bot1.Battlefield.Olivia, Opulent Outlaw.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot1.Battlefield.Olivia, Opulent Outlaw.Power = 3

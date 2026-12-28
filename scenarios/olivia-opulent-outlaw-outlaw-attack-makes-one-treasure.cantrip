@@ -1,0 +1,42 @@
+# Olivia is an Assassin (an outlaw, CR 700.12a). Turn 1 she is cast with three Moxes and a Plains; turn 3 she attacks Bot2 in the air
+# and deals combat damage to a player, so one untapped Treasure appears (CR 603.2c). Bot2 takes 3 (17).
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Olivia, Opulent Outlaw
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Olivia, Opulent Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Olivia, Opulent Outlaw > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot1.Battlefield.Olivia, Opulent Outlaw.Keywords = Flying; Lifelink

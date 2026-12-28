@@ -1,0 +1,40 @@
+# "Whenever one or more outlaws you control deal combat damage to a player" is about each player: Olivia hits Bot2 and Goblin
+# Tomb Raider hits Bot3 at the same time, which is two triggers and two Treasures.
+
+[Bot1 Deck]
+Gleemox x4
+Olivia, Opulent Outlaw
+Goblin Tomb Raider
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Bot3 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Olivia, Opulent Outlaw.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goblin Tomb Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Attackers]
+Bot1.Attack(Olivia, Opulent Outlaw > Bot2; Goblin Tomb Raider > Bot3)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot3.Life = 18
+Bot1.Battlefield.Treasure Token#2.Token = true
+Bot1.Battlefield.Treasure Token#3 = (absent)
