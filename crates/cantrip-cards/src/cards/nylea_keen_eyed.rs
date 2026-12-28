@@ -10,17 +10,6 @@ const BIN: Question = Question::new(
     "Leave it on top",
 );
 
-/// "Creature spells you cast cost {1} less to cast." (CR 601.2f).
-fn creature_spells_cost_1_less(
-    q: &dyn Query,
-    source: ObjectId,
-    player: PlayerId,
-    costed: Costed,
-    _: &[Target],
-) -> CostDelta {
-    cost_reduction::spells_you_cast(q, source, player, costed, CardType::Creature, 1)
-}
-
 /// "Reveal the top card of your library. If it's a creature card, put it into your hand. Otherwise, you may put it into your
 /// graveyard." (CR 701.20a, 400.3.) A creature card goes to the hand as it is revealed, with no question; any other card stays
 /// on top unless the player chooses the graveyard. An empty library reveals nothing.
@@ -45,6 +34,6 @@ pub static CARD: CardDef = CardDef {
         "As long as your devotion to green is less than five, Nylea isn't a creature.",
     )],
     abilities: &[ability(cost("{2}{G}"), reveal_the_top_card, "{2}{G}: Reveal the top card of your library. If it's a creature card, put it into your hand. Otherwise, you may put it into your graveyard.")],
-    cost_changes: &[creature_spells_cost_1_less],
+    cost_changes: &[cost_reduction::creature_spells_you_cast_cost_less::<1>],
     ..oracle::NYLEA_KEEN_EYED
 };

@@ -99,6 +99,13 @@ pub fn spells_you_cast(q: &dyn Query, source: ObjectId, player: PlayerId, costed
     if player == q.controller(source) && q.chars(spell).is(card_type) { CostDelta::less(amount) } else { CostDelta::NONE }
 }
 
+/// "Creature spells you cast cost {N} less to cast" (CR 601.2f, 118.7a). The source's own spell is not reduced: the ability works
+/// only on the battlefield (CR 113.6). Honest Rutstein, Marauding Raptor and Krallenhorde Howler (Duskwatch Recruiter) print it with
+/// {1}, Planar Gate and The Sibsig Ceremony with {2}.
+pub fn creature_spells_you_cast_cost_less<const N: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    spells_you_cast(q, source, player, costed, CardType::Creature, N as u32)
+}
+
 /// The face-down spell a cost change is asked about (CR 708.4, 702.37c, 702.168b): a spell cast face down is face down as its
 /// total cost is determined (CR 601.2f). None for a face-up spell or an ability. Goblin Maskmaker and Obscuring Aether ask it.
 pub fn face_down_spell(q: &dyn Query, costed: Costed) -> Option<ObjectId> {

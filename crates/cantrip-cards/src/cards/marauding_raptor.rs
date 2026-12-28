@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{cost_reduction, effects, history, triggers::ANOTHER_CREATURE_YOU_CONTROL_ENTERS};
 use cantrip_oracle as oracle;
 
-/// "Creature spells you cast cost {1} less to cast." (CR 601.2f). It reduces only generic mana, and not the cost of this
-/// creature's own spell, which is not on the battlefield to apply it (CR 113.6).
-fn creature_spells_cost_1_less(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
-    cost_reduction::spells_you_cast(q, source, player, costed, CardType::Creature, 1)
-}
-
 /// "This creature deals 2 damage to it. If a Dinosaur is dealt damage this way, this creature gets +2/+0 until end of turn."
 /// (CR 120.3, 608.2c): "it" is the creature that entered, the trigger's subject; one that has left the battlefield by now is a
 /// new object (CR 400.7) and takes nothing. The creatures dealt damage this way are read from the damage events the
@@ -27,7 +21,7 @@ fn damage_it_then_pump_if_dinosaur(g: &mut dyn Game, item: &StackItem) -> Result
 }
 
 pub static CARD: CardDef = CardDef {
-    cost_changes: &[creature_spells_cost_1_less],
+    cost_changes: &[cost_reduction::creature_spells_you_cast_cost_less::<1>],
     abilities: &[triggered(
         ANOTHER_CREATURE_YOU_CONTROL_ENTERS,
         damage_it_then_pump_if_dinosaur,
