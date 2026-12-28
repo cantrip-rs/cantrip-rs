@@ -1,0 +1,22 @@
+# Chaplain's Blessing: {W}, sorcery: "You gain 5 life." One Plains pays the cost and Bot1 goes from 20 to 25.
+
+[Bot1 Deck]
+Plains
+Chaplain's Blessing
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Chaplain's Blessing.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 25
+Bot2.Life = 20
+Bot1.Graveyard = Chaplain's Blessing
