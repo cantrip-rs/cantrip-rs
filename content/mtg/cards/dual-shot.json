@@ -1,0 +1,6 @@
+{
+  "name": "Dual Shot",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Dual Shot deals 1 damage to each of up to two target creatures."
+}

@@ -1,0 +1,43 @@
+# Dual Shot ({R}): 1 damage to each of up to two target creatures. Three creatures are on the battlefield; all three at once are refused,
+# and the two-creature choice is then made. Turn 2: Bot2 has an Ornithopter (0/2), a Monastery Swiftspear (1/2) and a Phyrexian Walker (0/3).
+# Turn 3: Mox Ruby pays {R}. The Walker is not chosen and takes nothing.
+
+[Bot1 Deck]
+Dual Shot
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dual Shot.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Monastery Swiftspear; Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Monastery Swiftspear)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield.Monastery Swiftspear.Damage = 1
+Bot2.Battlefield.Phyrexian Walker.Damage = 0
+Bot1.Graveyard = Dual Shot
