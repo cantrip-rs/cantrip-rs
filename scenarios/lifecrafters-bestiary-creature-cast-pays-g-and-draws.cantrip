@@ -1,0 +1,42 @@
+# Lifecrafter's Bestiary: casting Memnite (a creature spell) triggers "you may pay {G}. If you do, draw a card." Bot1 accepts and
+# pays {G} with the second Black Lotus; the draw is the Forest on top of the library. Black Lotus #1 paid the Bestiary's {3}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lifecrafter's Bestiary
+Memnite
+Plains
+Plains
+Plains
+Forest
+Island
+Mountain
+Swamp
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lifecrafter's Bestiary.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield = Lifecrafter's Bestiary; Memnite
+Bot1.Graveyard = Black Lotus; Black Lotus
+Bot1.Hand = Forest; Plains; Plains; Plains
+Bot1.Library.Count = 18
