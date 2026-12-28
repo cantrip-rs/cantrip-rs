@@ -1,0 +1,32 @@
+# Simian Brawler with no land card in hand: the discard cost needs a land card, so the ability is refused (CR 602.2b, 118.3). The Forest and
+# Black Lotus pay {3}{G} on turn 1, and the rest of the hand is nonland. The Brawler stays a 3/3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Simian Brawler
+Llanowar Elves
+Ornithopter
+Ancestors' Aid
+Captive Flame
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Simian Brawler.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Simian Brawler.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Simian Brawler.Power = 3
+Bot1.Battlefield.Simian Brawler.Toughness = 3
