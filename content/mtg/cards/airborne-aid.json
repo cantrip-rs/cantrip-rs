@@ -1,0 +1,6 @@
+{
+  "name": "Airborne Aid",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card for each Bird on the battlefield."
+}
