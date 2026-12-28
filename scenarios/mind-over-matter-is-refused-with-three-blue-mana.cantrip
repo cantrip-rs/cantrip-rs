@@ -1,0 +1,30 @@
+# Mind Over Matter costs {2}{U}{U}{U}{U}. Black Lotus for blue, Mox Jet, Mox Pearl and Mox Ruby make six mana, enough in
+# number, but only three are blue: the cast can't be paid.
+
+[Bot1 Deck]
+Mind Over Matter
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Mind Over Matter.Cast(Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3

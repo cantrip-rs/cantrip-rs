@@ -1,0 +1,48 @@
+# Mind Over Matter: "Discard a card: You may tap or untap target artifact, creature, or land" (CR 608.2d). Bot1 discards
+# the Plains and untaps the Mox Jet that helped pay for the enchantment, then discards the Swamp for the tapped Mox Pearl
+# and declines: it stays tapped.
+
+[Bot1 Deck]
+Mind Over Matter
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mind Over Matter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mind Over Matter.Activate(Bot1.Battlefield.Mox Jet)
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mind Over Matter.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Mox Jet.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Graveyard = Swamp; Plains; Black Lotus
