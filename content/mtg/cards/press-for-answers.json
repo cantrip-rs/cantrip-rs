@@ -1,0 +1,6 @@
+{
+  "name": "Press for Answers",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Tap target creature. It doesn't untap during its controller's next untap step.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}
