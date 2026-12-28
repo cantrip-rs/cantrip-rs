@@ -1,0 +1,50 @@
+# Eight-and-a-Half-Tails: on turn 4 Bot2 casts a red Lightning Bolt at it. Bot1 answers with both abilities: {1}{W} gives it protection from white and
+# {1} makes the Bolt on the stack white. The Bolt's target is illegal as it would resolve (CR 702.16b, 608.2b), so it does nothing. Without the second
+# ability the red Bolt kills it (see the scenario of the red Bolt).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Eight-and-a-Half-Tails
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Eight-and-a-Half-Tails.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Eight-and-a-Half-Tails)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Eight-and-a-Half-Tails.Activate(Ability: #1; Bot1.Battlefield.Eight-and-a-Half-Tails)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Eight-and-a-Half-Tails.Activate(Ability: #2; Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Eight-and-a-Half-Tails.Damage = 0
+Bot2.Graveyard = Lightning Bolt; Island

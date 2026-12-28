@@ -1,0 +1,53 @@
+# Eight-and-a-Half-Tails's {1} ability makes Bot2's colourless Ornithopter white on turn 5; on turn 6 it is colourless again.
+# The ability can't target a player, who is neither a spell nor a permanent.
+
+[Bot1 Deck]
+Plains
+Plains
+Eight-and-a-Half-Tails
+Island
+Plains
+Island x20
+[Bot2 Deck]
+Plains
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Eight-and-a-Half-Tails.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Battlefield.Eight-and-a-Half-Tails.Activate(Ability: #2; Bot2)
+Bot1.Battlefield.Eight-and-a-Half-Tails.Activate(Ability: #2; Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Colors = White
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Colors = (absent)
