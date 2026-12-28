@@ -1,0 +1,6 @@
+{
+  "name": "Refocus",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Untap target creature.\nDraw a card."
+}
