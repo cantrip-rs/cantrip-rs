@@ -3003,6 +3003,9 @@ pub(crate) struct WouldExist {
     /// acquired it: so each stays itself (CR 614.5) as the entry is judged again with others gone, and is asked in the words of
     /// the text that gives it (CR 612.3). Empty, so unallocated, for nearly every permanent.
     pub replacements: Box<[layers::GivenReplacement]>,
+    /// The words each enchant ability it would have there is read in (`layers::enchant_words`): what an Aura about to enter is
+    /// judged by (`attach::Judged`). None, so unallocated, until a text has been changed.
+    pub enchants: Option<Box<layers::EnchantWords>>,
 }
 
 /// The permanent `entering` would be on the battlefield (CR 614.12): "check the characteristics of the permanent as it
@@ -3042,9 +3045,10 @@ pub(crate) fn as_it_would_exist(cx: &mut Cx, entering: &Entering) -> WouldExist 
     let mana_value = cantrip_api::mana_value_as_permanent(&|c| cx.card(c), cx.s(), id, &chars);
     let lost = layers::lost_all_abilities(cx.cards(), cx.s(), &cx.g.log, id);
     let replacements = if cx.cards().any_granted_replacements == 0 { Vec::new() } else { layers::given_replacements(cx.cards(), cx.s(), &cx.g.log, id, &chars) };
+    let enchants = layers::enchant_words(cx.cards(), cx.s(), &cx.g.log, id, &chars);
     cx.s().judged_entering.set(judged);
     cx.st().revert(mark);
-    WouldExist { object: id, entering: *entering, given: [0; CounterKind::COUNT], chars, mana_value, lost, replacements: replacements.into() }
+    WouldExist { object: id, entering: *entering, given: [0; CounterKind::COUNT], chars, mana_value, lost, replacements: replacements.into(), enchants }
 }
 
 /// Makes the spell `o` the face it is cast as, `face`, which is not its card's own: a double-faced card's back face is the face
@@ -3686,8 +3690,8 @@ fn enter_as(cx: &mut Cx, id: ObjectId, b: Becomes) {
     }
     let timestamp = cx.st().timestamp();
     for kind in kinds {
-        // An ability it gains is the text's that puts it onto the battlefield so (CR 611.2c, 612.1).
-        let words = if matches!(kind, EffectKind::AddAbility(_)) { b.words } else { Words::NONE };
+        // An ability it gains, an enchant ability too, is the text's that puts it onto the battlefield so (CR 611.2c, 612.1).
+        let words = if matches!(kind, EffectKind::AddAbility(_) | EffectKind::Enchant(_)) { b.words } else { Words::NONE };
         cx.st().effect_push(cantrip_state::ContinuousEffect {
             source: id,
             controller,
@@ -3869,13 +3873,12 @@ pub(crate) fn attached_entry(cx: &mut Cx, entering: &Entering, entering_ids: &[O
         return AttachedEntry::Unattached;
     }
     let prospective = as_it_would_exist(cx, entering);
-    let it = prospective.chars;
     let attachable = match (entering.attach, entering.attach_player) {
-        (Some(host), _) => crate::attach::enters_attachable(cx, entering.object, &it, entering.controller, prospective.mana_value, host, entering_ids),
-        (None, Some(player)) => crate::attach::enters_attachable_to_player(cx, entering.object, &it, entering.controller, prospective.mana_value, player),
+        (Some(host), _) => crate::attach::enters_attachable(cx, entering.object, &prospective, entering.controller, prospective.mana_value, host, entering_ids),
+        (None, Some(player)) => crate::attach::enters_attachable_to_player(cx, entering.object, &prospective, entering.controller, prospective.mana_value, player),
         (None, None) => false,
     };
-    match (attachable, it.has_subtype(Subtype::Aura)) {
+    match (attachable, prospective.chars.has_subtype(Subtype::Aura)) {
         (true, _) => AttachedEntry::Attached,
         (false, true) => AttachedEntry::Stays,
         (false, false) => AttachedEntry::Unattached,
@@ -3910,7 +3913,7 @@ pub fn could_enter(cx: &mut Cx, object: ObjectId, controller: PlayerId) -> bool 
         return true;
     }
     let would = as_it_would_exist(cx, &entering);
-    !would.chars.has_subtype(Subtype::Aura) || !crate::attach::aura_hosts(cx, object, &would.chars, controller, would.mana_value, &[object]).is_empty()
+    !would.chars.has_subtype(Subtype::Aura) || !crate::attach::aura_hosts(cx, object, &would, controller, would.mana_value, &[object]).is_empty()
 }
 
 /// Transforms a permanent (CR 701.27a): its other face is up. The same object, so nothing about it is new (CR 712.15)
@@ -4936,7 +4939,7 @@ fn each_token_entry(
             let prospective = as_it_would_exist(cx, &entering);
             let chars = prospective.chars;
             let allowed = cx.s().obj(host).zone.is(ZoneKind::Battlefield)
-                && crate::attach::host_allows_as(&*cx, id, &chars, entering.controller, || prospective.mana_value, host, true);
+                && crate::attach::host_allows_as(&*cx, id, (&prospective).into(), entering.controller, || prospective.mana_value, host, true);
             if chars.has_subtype(Subtype::Aura) {
                 if !allowed {
                     continue;
@@ -4952,7 +4955,7 @@ fn each_token_entry(
             // has the spell's target (above).
             let prospective = as_it_would_exist(cx, &entering);
             if prospective.chars.has_subtype(Subtype::Aura) {
-                let hosts = crate::attach::aura_hosts(cx, id, &prospective.chars, entering.controller, prospective.mana_value, &[id]);
+                let hosts = crate::attach::aura_hosts(cx, id, &prospective, entering.controller, prospective.mana_value, &[id]);
                 match crate::attach::choose_among_hosts(cx, id, entering.controller, hosts)? {
                     crate::attach::HostChoice::None => continue,
                     crate::attach::HostChoice::Unanswered => {}

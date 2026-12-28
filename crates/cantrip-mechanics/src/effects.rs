@@ -7077,9 +7077,13 @@ pub fn they_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item:
 
 /// "`target` gains [a keyword] until end of turn" (CR 611.2a): a layer 6 keyword for the rest of the turn, from the effect's
 /// source. Creeping Tar Pit, Immolation Shaman and Kappa Cannoneer print it inside a longer instruction ("can't be blocked
-/// this turn", "gains menace"); the `this_gains_*` below are the abilities that only give it.
+/// this turn", "gains menace"); the `this_gains_*` below are the abilities that only give it. A landwalk names a land type, a word of
+/// the source's text (CR 612.2): Tattermunge Duo's "gains forestwalk".
 pub fn gain_until_end_of_turn(g: &mut dyn Game, source: ObjectId, target: ObjectId, keyword: Keyword) {
-    g.add_effect(source, target, EffectKind::AddKeywords(Keywords::of(&[keyword])), Duration::EndOfTurn);
+    let gains = EffectKind::AddKeywords(Keywords::of(&[keyword]));
+    // No text reads anything but its printed words until one has been changed (`GameState::text_changed`).
+    let gains = if g.state().text_changed { gains.worded(g.words(source)) } else { gains };
+    g.add_effect(source, target, gains, Duration::EndOfTurn);
 }
 
 /// "Target creature you control gains vigilance and gets +X/+X until end of turn, where X is the number of creatures you control"

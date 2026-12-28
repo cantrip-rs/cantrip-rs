@@ -519,7 +519,8 @@ searches only the values those players have. An activated ability's defined X is
   follow-up instructions. The objects it examines keep their current qualities; other abilities asked during its
   instructions read their own text. An ability a resolved effect
   grants, and a delayed triggered ability, is the creating text's (611.2c, 603.7): the effect keeps that text's words
-  (`ContinuousEffect::words`, for `EffectKind::AddAbility`; `Delayed::words`), and the ability is asked whether it triggers,
+  (`ContinuousEffect::words`, for `EffectKind::AddAbility` and `EffectKind::Enchant`, the enchant ability of an Aura an effect makes
+  of a card: Old-Growth Troll; `Delayed::words`), and the ability is asked whether it triggers,
   and goes on the stack, with them (`PendingTrigger::words`, `layers::granted_words`, by the effect the layers say put each
   instance there, `Giver::by`). One another object's static ability grants is that static ability's text, its source's
   words now (612.3), and one a donor lends (Koh, the Face Stealer; Marvin, Murderous Mimic) is in the words the donor has it
@@ -538,6 +539,8 @@ searches only the values those players have. An activated ability's defined X is
   text gave it back as each frame ends, so a copy or a search between frames carries none. An effect that gives an object
   another object's abilities as it resolves (Quicksilver Elemental, Havengul Lich; no card built does) has no verb yet:
   `Game::add_effect` keeps the words of the effect's source, so theirs has to take the lender's (`ContinuousEffect::words`).
+  An Aura's enchant abilities are judged each in the words of its own text (`layers::enchant_words`, `attach::enchants_allow`), on the
+  battlefield and, for one about to enter, as it would exist there (614.12, `ops::WouldExist::enchants`).
   A copy of the game made in the middle of it, to
   judge its cost on another board, is asked in the middle of it too (`Game::hypothetical`). `Query::words` has no default,
   so a view over another `Query` can't lose the scope. Nothing of this is worked out until a text has been changed

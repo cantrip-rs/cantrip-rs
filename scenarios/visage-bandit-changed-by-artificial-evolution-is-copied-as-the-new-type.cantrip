@@ -1,0 +1,49 @@
+# Artificial Evolution changes "Rogue" to "Goblin" in Visage Bandit's text while it is a spell (CR 612.1, 400.7a). It enters as a copy
+# of Ornithopter "except it's a Shapeshifter Goblin in addition", which is part of its copiable values (CR 707.9b): Bot2's Clone of
+# it is a Goblin, no Rogue.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Island
+Visage Bandit
+Mox Sapphire
+Artificial Evolution
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Clone
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Visage Bandit.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Visage Bandit)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Rogue)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+Bot2.Target(Bot1.Battlefield.Ornithopter#2)
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Subtypes = Goblin; Shapeshifter; Thopter

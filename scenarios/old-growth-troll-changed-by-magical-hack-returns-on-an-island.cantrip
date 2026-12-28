@@ -1,0 +1,53 @@
+# Magical Hack changes "Forest" to "Island" in Old-Growth Troll's text (CR 612.1); its dies ability returns it with enchant Island you
+# control, so it comes back on Bot1's Island and not on the Forest beside it (CR 303.4f), and stays there. The Island is the
+# enchanted land and has "{T}: Add {G}{G}".
+
+[Bot1 Deck]
+Black Lotus
+Old-Growth Troll
+Mox Sapphire
+Magical Hack
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Black Lotus
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Old-Growth Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Bot1.Battlefield.Old-Growth Troll)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island#1.Play
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Old-Growth Troll)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Old-Growth Troll)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Old-Growth Troll.AttachedTo = Island
+Bot1.Battlefield.Island.Activate(Ability: {T}: Add {G}{G})
+? Bot1.Mana = {G}{G}
+
+[Expect]
+Bot1.Battlefield.Old-Growth Troll.AttachedTo = Island

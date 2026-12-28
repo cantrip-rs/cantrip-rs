@@ -273,7 +273,7 @@ fn instance_by(cards: &CardTable, state: &GameState, id: ObjectId, chars: &Chars
 }
 
 /// The words of the text `ability`, an ability `id` has that `giver` put there (`ability_givers`), is printed in, where that
-/// is not `id`'s own text (CR 612.1, 612.3): for one a resolved effect granted (`EffectKind::AddAbility`), the words the
+/// is not `id`'s own text (CR 612.1, 612.3): for one a resolved effect granted (`EffectKind::AddAbility`, `EffectKind::Enchant`), the words the
 /// granting text had as it did (`ContinuousEffect::words`, CR 611.2c), whatever has changed `id`'s text or the effect's
 /// source's since; for one a donor lends, whichever object's effect lends it, the words the donor has it in (`Giver::words`:
 /// Koh, the Face Stealer's, of the card exiled with Koh, and Marvin, Murderous Mimic's, of the creatures you control: a text
@@ -286,7 +286,8 @@ pub fn granted_words(cards: &CardTable, state: &GameState, id: ObjectId, ability
     if giver.by.by != AcquiredBy::Grant {
         return None;
     }
-    if let Some(e) = state.effects.iter().find(|e| e.timestamp == giver.by.stamp && e.affected == id && e.kind == EffectKind::AddAbility(ability)) {
+    let gives = if ability.index == AbilityRef::ENCHANT_GIVEN { EffectKind::Enchant(ability.card) } else { EffectKind::AddAbility(ability) };
+    if let Some(e) = state.effects.iter().find(|e| e.timestamp == giver.by.stamp && e.affected == id && e.kind == gives) {
         return Some(e.words);
     }
     if giver.worded {
@@ -312,14 +313,31 @@ fn given_text(cards: &CardTable, state: &GameState, holder: ObjectId, ability: A
 }
 
 /// `granted_words` of the ability in `slot` of `chars`, `id`'s characteristics now, working out its giver only where it may
-/// have one (`acquired`).
+/// have one (`acquired`): an enchant ability an effect gave always has (`AbilityRef::ENCHANT_GIVEN`), though it is of the text of
+/// the card its object is.
 pub fn granted_words_at(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars, slot: usize) -> Option<Words> {
     let ability = chars.abilities.get(slot).copied().flatten()?;
-    if !acquisition_possible(cards, state) || surely_its_text(cards, chars, slot) {
+    if ability.index != AbilityRef::ENCHANT_GIVEN && (!acquisition_possible(cards, state) || surely_its_text(cards, chars, slot)) {
         return None;
     }
     granted_words(cards, state, id, ability, ability_givers(cards, state, log, id)[slot])
 }
+
+/// The words each enchant ability of `chars`, `id`'s characteristics now, is read in (CR 612.1, 612.3), slot for slot: those of
+/// the text that gave it (`granted_words_at`), or `id`'s own. None where every text is as printed, or it has no enchant ability.
+pub(crate) fn enchant_words(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId, chars: &Chars) -> Option<Box<EnchantWords>> {
+    if !state.text_changed || !chars.abilities().any(|a| a.is_enchant()) {
+        return None;
+    }
+    let own = cantrip_api::words(cards, state, id);
+    Some(Box::new(std::array::from_fn(|slot| match chars.abilities[slot] {
+        Some(ability) if ability.is_enchant() => granted_words_at(cards, state, log, id, chars, slot).unwrap_or(own),
+        _ => own,
+    })))
+}
+
+/// `enchant_words`.
+pub(crate) type EnchantWords = [Words; cantrip_state::MAX_ABILITIES];
 
 /// `ability`, an ability `id` has, acquired `acquired` (`acquired`), as linked abilities know it (CR 607.1, 607.5), where that
 /// differs from an ability of the text it has (`CardTable::linked_to`): one an effect gave it. None for one of its text.

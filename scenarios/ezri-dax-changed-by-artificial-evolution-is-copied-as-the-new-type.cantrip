@@ -1,0 +1,57 @@
+# Artificial Evolution changes "Trill" to "Goblin" in Ezri Dax's text while she is a spell (CR 612.1, 400.7a). She enters as a copy of
+# Memnite "except she's a legendary Goblin", which is part of her copiable values (CR 707.9b): Bot2's Clone of her is a Goblin, no
+# Trill.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ezri Dax, Newly Joined
+Mox Sapphire
+Artificial Evolution
+Plains
+Plains x15
+
+[Bot2 Deck]
+Savannah Lions
+Plains
+Black Lotus
+Clone
+Island
+Plains x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Savannah Lions > Memnite)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ezri Dax, Newly Joined.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Ezri Dax, Newly Joined)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Trill)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Ezri Dax, Newly Joined.Subtypes = Construct; Goblin
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Clone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Bot2.Battlefield.Ezri Dax, Newly Joined.Subtypes = Construct; Goblin

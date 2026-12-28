@@ -4,6 +4,7 @@
 
 use cantrip_api::*;
 
+use crate::cast::as_cast::WithWords;
 use crate::layers::live;
 use crate::{Cx, R, ops};
 
@@ -18,13 +19,35 @@ use crate::{Cx, R, ops};
 /// enchanted" that "doesn't remove Auras already attached" only attaching.
 pub fn host_allows(q: &dyn Query, attachment: ObjectId, host: ObjectId, attaching: bool) -> bool {
     let ac = q.chars(attachment);
-    host_allows_as(q, attachment, &ac, q.controller(attachment), || q.mana_value(attachment), host, attaching)
+    host_allows_as(q, attachment, (&ac).into(), q.controller(attachment), || q.mana_value(attachment), host, attaching)
 }
 
-/// `host_allows` for `attachment` with the characteristics `ac` (and the mana value `mana_value` gives) under `controller`:
+/// What an attachment is judged as: its characteristics, and the words each of its enchant abilities is read in
+/// (`layers::enchant_words`) where it is judged as it would exist on the battlefield (CR 614.12, `ops::WouldExist`), which the
+/// game as it is can't say. `enchants` is None for one that is where it is judged, whose words are looked up as they are read.
+#[derive(Clone, Copy)]
+pub(crate) struct Judged<'a> {
+    chars: &'a Chars,
+    enchants: Option<&'a crate::layers::EnchantWords>,
+}
+
+impl<'a> From<&'a Chars> for Judged<'a> {
+    fn from(chars: &'a Chars) -> Judged<'a> {
+        Judged { chars, enchants: None }
+    }
+}
+
+impl<'a> From<&'a ops::WouldExist> for Judged<'a> {
+    fn from(would: &'a ops::WouldExist) -> Judged<'a> {
+        Judged { chars: &would.chars, enchants: would.enchants.as_deref() }
+    }
+}
+
+/// `host_allows` for `attachment` judged as `it` (and the mana value `mana_value` gives) under `controller`:
 /// as it is (`host_allows`), or as it would exist on the battlefield when it is about to enter (CR 614.12,
 /// `enters_attachable`).
-pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, ac: &Chars, controller: PlayerId, mana_value: impl FnOnce() -> u32, host: ObjectId, attaching: bool) -> bool {
+pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, it: Judged, controller: PlayerId, mana_value: impl FnOnce() -> u32, host: ObjectId, attaching: bool) -> bool {
+    let ac = it.chars;
     if attachment == host || !live(q.state(), host) {
         return false;
     }
@@ -43,12 +66,13 @@ pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, ac: &Chars, co
     if protected {
         return false;
     }
-    kinds_allow(q, ac, attachment, controller, Target::Object(host), attaching)
+    kinds_allow(q, it, attachment, controller, Target::Object(host), attaching)
 }
 
 /// Each subtype restricts attachment independently; Battles cannot be attached
 /// at all (CR 310.10). Used for current and prospective objects and player hosts.
-fn kinds_allow(q: &dyn Query, ac: &Chars, source: ObjectId, controller: PlayerId, host: Target, attaching: bool) -> bool {
+fn kinds_allow(q: &dyn Query, it: Judged, source: ObjectId, controller: PlayerId, host: Target, attaching: bool) -> bool {
+    let ac = it.chars;
     if ac.is(CardType::Battle) {
         return false;
     }
@@ -68,7 +92,7 @@ fn kinds_allow(q: &dyn Query, ac: &Chars, source: ObjectId, controller: PlayerId
     }
     if ac.has_subtype(Subtype::Aura) {
         return !ac.is(CardType::Creature)
-            && enchants_allow(q, ac, source, controller, host)
+            && enchants_allow(q, it, source, controller, host)
             && host.object().is_none_or(|h| !q.enchanting_forbidden(h, source, attaching));
     }
     equipment || fortification
@@ -80,12 +104,13 @@ fn kinds_allow(q: &dyn Query, ac: &Chars, source: ObjectId, controller: PlayerId
 /// it (CR 303.4i: otherwise it stays where it is), so not itself nor anything in `entering`, the objects entering with it; an
 /// Equipment must be able to equip it (CR 301.5e: otherwise it enters unattached). What the move
 /// (`ops::put_all_onto_battlefield_attached`) and the question before it (`ops::could_enter_attached`) both judge by.
-pub(crate) fn enters_attachable(cx: &Cx, id: ObjectId, it: &Chars, controller: PlayerId, mana_value: u32, host: ObjectId, entering: &[ObjectId]) -> bool {
+pub(crate) fn enters_attachable<'a>(cx: &Cx, id: ObjectId, it: impl Into<Judged<'a>>, controller: PlayerId, mana_value: u32, host: ObjectId, entering: &[ObjectId]) -> bool {
+    let it: Judged = it.into();
     if entering.contains(&host) { return false; }
-    if it.has_subtype(Subtype::Aura) {
+    if it.chars.has_subtype(Subtype::Aura) {
         aura_hosts(cx, id, it, controller, mana_value, entering).contains(&Target::Object(host))
     } else {
-        (it.has_subtype(Subtype::Equipment) || it.has_subtype(Subtype::Fortification))
+        (it.chars.has_subtype(Subtype::Equipment) || it.chars.has_subtype(Subtype::Fortification))
             && host_allows_as(cx, id, it, controller, || mana_value, host, true)
     }
 }
@@ -106,15 +131,23 @@ fn enchants<'a>(q: &'a dyn Query, chars: &'a Chars) -> impl Iterator<Item = (usi
 
 /// Whether an Aura with these characteristics may enchant `what` (CR 303.4a, 303.4c, 704.5m): each of its enchant
 /// abilities allows it, as each restricts what it can enchant (CR 702.5c). One that has lost its enchant abilities is
-/// restricted by none: what it is attached to is not illegal on that ground.
-fn enchants_allow(q: &dyn Query, chars: &Chars, source: ObjectId, controller: PlayerId, what: Target) -> bool {
+/// restricted by none: what it is attached to is not illegal on that ground. Each is read in the words of its own text (CR
+/// 612.1, 612.3, `layers::enchant_words`): one an effect gave the Aura in those of the text that gave it, whatever has changed
+/// the Aura's text (Old-Growth Troll returned by an ability whose "Forest" was changed to "Island" enchants an Island).
+fn enchants_allow(q: &dyn Query, it: Judged, source: ObjectId, controller: PlayerId, what: Target) -> bool {
     // An enchant ability reads its Aura's own text, not that of another ability of it being read.
     let _others = q.others_text();
+    let chars = it.chars;
+    let looked_up = if it.enchants.is_none() { crate::layers::enchant_words(q.card_table(), q.state(), q.events(), source, chars) } else { None };
+    let words = it.enchants.or(looked_up.as_deref());
     enchants(q, chars).all(|(slot, ability, spec)| {
         // Asked as that enchant ability, `source`'s under `controller` (CR 113.2c).
         let acquisition = crate::layers::instance(q.card_table(), q.state(), q.events(), source, chars, slot);
         let asker = Asker::ability(source, controller, AbilityInstance { ability, acquisition }, None);
-        (spec.filter)(q, &asker, what)
+        match words {
+            None => (spec.filter)(q, &asker, what),
+            Some(words) => (spec.filter)(&WithWords { q, source, words: words[slot], into: Target::None, value: 0, player: None }, &asker, what),
+        }
     })
 }
 
@@ -123,36 +156,38 @@ fn enchants_allow(q: &dyn Query, chars: &Chars, source: ObjectId, controller: Pl
 /// 702.16k), whom its enchant abilities allow. An Aura that is also a creature can enchant no one (CR 303.4d).
 pub fn player_allows(cx: &Cx, aura: ObjectId, player: PlayerId) -> bool {
     let q: &dyn Query = cx;
-    player_allows_as(cx, aura, &q.chars(aura), q.controller(aura), || q.mana_value(aura), player)
+    player_allows_as(cx, aura, (&q.chars(aura)).into(), q.controller(aura), || q.mana_value(aura), player)
 }
 
-/// `player_allows` for the Aura `aura` with the characteristics `ac` (and the mana value `mana_value` gives) under
+/// `player_allows` for the Aura `aura` judged as `it` (and the mana value `mana_value` gives) under
 /// `controller`: as it is (`player_allows`), or as it would exist on the battlefield when it is about to enter
 /// (`enters_attachable_to_player`, `aura_hosts`). Attached or attaching is one question: no Aura gives the player it
 /// enchants a protection that spares an Aura (CR 702.16n is about an enchanted creature).
-fn player_allows_as(cx: &Cx, aura: ObjectId, ac: &Chars, controller: PlayerId, mana_value: impl Fn() -> u32, player: PlayerId) -> bool {
+fn player_allows_as(cx: &Cx, aura: ObjectId, it: Judged, controller: PlayerId, mana_value: impl Fn() -> u32, player: PlayerId) -> bool {
     if cx.s().player(player).lost
-        || crate::layers::player_protection(cx.cards(), cx.s(), &cx.g.log, player, controller, || (*ac, mana_value())).is_some()
+        || crate::layers::player_protection(cx.cards(), cx.s(), &cx.g.log, player, controller, || (*it.chars, mana_value())).is_some()
     {
         return false;
     }
-    kinds_allow(cx, ac, aura, controller, Target::Player(player), false)
+    kinds_allow(cx, it, aura, controller, Target::Player(player), false)
 }
 
 /// Whether an Aura about to enter the battlefield attached to `player` - an Aura spell resolving, which names the player it
 /// targeted (CR 608.3c) - could enchant them: judged on it as it would exist there (`it`, CR 614.12) under `controller`
 /// (`player_allows`). Otherwise it doesn't enter (CR 303.4i).
-pub(crate) fn enters_attachable_to_player(cx: &Cx, id: ObjectId, it: &Chars, controller: PlayerId, mana_value: u32, player: PlayerId) -> bool {
-    it.has_subtype(Subtype::Aura) && player_allows_as(cx, id, it, controller, || mana_value, player)
+pub(crate) fn enters_attachable_to_player<'a>(cx: &Cx, id: ObjectId, it: impl Into<Judged<'a>>, controller: PlayerId, mana_value: u32, player: PlayerId) -> bool {
+    let it: Judged = it.into();
+    it.chars.has_subtype(Subtype::Aura) && player_allows_as(cx, id, it, controller, || mana_value, player)
 }
 
 /// What an Aura card about to enter would enchant (CR 303.4f: "a legal object or player"): the battlefield, then the
 /// graveyards, as the C# engine lists them, leaving out itself and everything entering with it; then the players, in turn
 /// order, still in the game and without protection from it (CR 702.16c). Judged on the Aura as it would exist there
-/// (`aura_chars`, CR 614.12) under `controller`: each of its enchant abilities allows it, and it has no protection from the
+/// (`it`, CR 614.12) under `controller`: each of its enchant abilities allows it, and it has no protection from the
 /// Aura. An Aura that would be a creature can enchant nothing (CR 303.4d).
-pub(crate) fn aura_hosts(cx: &Cx, aura: ObjectId, aura_chars: &Chars, controller: PlayerId, mana_value: u32, entering: &[ObjectId]) -> Vec<Target> {
-    if aura_chars.is(CardType::Creature) {
+pub(crate) fn aura_hosts<'a>(cx: &Cx, aura: ObjectId, it: impl Into<Judged<'a>>, controller: PlayerId, mana_value: u32, entering: &[ObjectId]) -> Vec<Target> {
+    let it: Judged = it.into();
+    if it.chars.is(CardType::Creature) {
         return Vec::new();
     }
     let state = cx.s();
@@ -162,14 +197,14 @@ pub(crate) fn aura_hosts(cx: &Cx, aura: ObjectId, aura_chars: &Chars, controller
     for zone in zones {
         for &id in state.zone(zone) {
             let target = Target::Object(id);
-            if entering.contains(&id) || !host_allows_as(cx, aura, aura_chars, controller, || mana_value, id, true) {
+            if entering.contains(&id) || !host_allows_as(cx, aura, it, controller, || mana_value, id, true) {
                 continue;
             }
             hosts.push(target);
         }
     }
     for p in state.apnap() {
-        if player_allows_as(cx, aura, aura_chars, controller, || mana_value, p) {
+        if player_allows_as(cx, aura, it, controller, || mana_value, p) {
             hosts.push(Target::Player(p));
         }
     }
@@ -208,7 +243,7 @@ pub fn choose_aura_hosts(cx: &mut Cx, moves: &mut Vec<ops::Moving>, entering: &[
         if ops::entry_forbidden(cx, &e) {
             continue;
         }
-        let hosts = aura_hosts(cx, moves[i].id, &prospective.chars, e.controller, prospective.mana_value, entering);
+        let hosts = aura_hosts(cx, moves[i].id, &prospective, e.controller, prospective.mana_value, entering);
         let chosen = match choose_among_hosts(cx, moves[i].id, e.controller, hosts)? {
             HostChoice::None => {
                 dropped.push(i);

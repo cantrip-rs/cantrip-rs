@@ -3539,7 +3539,7 @@ impl<'a> Cx<'a> {
 
     /// The creation text retained by a granted ability, replacement, prevention or lasting rule (CR 611.2c, 113.7a).
     pub(crate) fn granting_words(&self, source: ObjectId, kind: EffectKind) -> Words {
-        if matches!(kind, EffectKind::AddAbility(_) | EffectKind::Replacement { .. } | EffectKind::ReplacementRule { .. } | EffectKind::Prevention { .. } | EffectKind::LastingRule { .. }
+        if matches!(kind, EffectKind::AddAbility(_) | EffectKind::Enchant(_) | EffectKind::Replacement { .. } | EffectKind::ReplacementRule { .. } | EffectKind::Prevention { .. } | EffectKind::LastingRule { .. }
             | EffectKind::BlockRestriction { .. } | EffectKind::SpellCostChange { .. }) {
             Query::words(self, source)
         } else { Words::NONE }
