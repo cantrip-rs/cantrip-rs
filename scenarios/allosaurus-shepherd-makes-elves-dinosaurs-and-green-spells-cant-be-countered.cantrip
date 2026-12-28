@@ -1,0 +1,107 @@
+# Allosaurus Shepherd: "This spell can't be countered. Green spells you control can't be countered. {4}{G}{G}: Until end of
+# turn, each Elf creature you control has base power and toughness 5/5 and becomes a Dinosaur in addition to its other creature
+# types." Bot2's Counterspell resolves against Llanowar Elves and does nothing; the one on Memnite (not green)
+# counters it (CR 701.6). Bot2's own Elf stays 1/1 (not "you control"), and an Elf that arrives after the ability resolved is
+# not taken in (CR 611.2c). The effect ends at cleanup.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Llanowar Elves
+Allosaurus Shepherd
+Llanowar Elves
+Memnite
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Counterspell
+Counterspell
+Counterspell
+Llanowar Elves
+Mox Emerald
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Allosaurus Shepherd.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Allosaurus Shepherd.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Allosaurus Shepherd.Power = 5
+? Bot1.Battlefield.Allosaurus Shepherd.Toughness = 5
+? Bot1.Battlefield.Allosaurus Shepherd.Subtypes = Dinosaur; Elf; Shaman
+? Bot1.Battlefield.Llanowar Elves.Power = 5
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Dinosaur; Druid; Elf
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves#1.Power = 5
+? Bot1.Battlefield.Llanowar Elves#2.Power = 1
+? Bot1.Battlefield.Llanowar Elves#2.Subtypes = Druid; Elf
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves#1.Power = 1
+Bot1.Battlefield.Llanowar Elves#1.Subtypes = Druid; Elf

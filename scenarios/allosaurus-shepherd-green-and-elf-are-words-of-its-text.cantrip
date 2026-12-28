@@ -1,0 +1,82 @@
+# Allosaurus Shepherd: "green" and "Elf" are words of its text (CR 612.2). Bot2's Artificial Evolution makes its Elf a Goblin and
+# Sleight of Mind its green blue: Bot1's Giant Growth can be countered, and the ability takes in the Shepherd (a Goblin Shaman
+# now) and not Llanowar Elves.
+
+[Bot1 Deck]
+Mox Emerald
+Forest
+Llanowar Elves
+Allosaurus Shepherd
+Giant Growth
+Black Lotus
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Artificial Evolution
+Sleight of Mind
+Counterspell
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Allosaurus Shepherd.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Allosaurus Shepherd)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Elf)
+Bot2.Modes(Goblin)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Allosaurus Shepherd)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Green)
+Bot2.Colors(Blue)
+? Bot1.Battlefield.Allosaurus Shepherd.Subtypes = Goblin; Shaman
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Giant Growth)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Graveyard = Giant Growth
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Allosaurus Shepherd.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Allosaurus Shepherd.Power = 5
+? Bot1.Battlefield.Allosaurus Shepherd.Subtypes = Dinosaur; Goblin; Shaman
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Llanowar Elves.Subtypes = Druid; Elf

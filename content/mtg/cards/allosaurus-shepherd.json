@@ -1,0 +1,11 @@
+{
+  "name": "Allosaurus Shepherd",
+  "manaCost": "{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "This spell can't be countered.\nGreen spells you control can't be countered.\n{4}{G}{G}: Until end of turn, each Elf creature you control has base power and toughness 5/5 and becomes a Dinosaur in addition to its other creature types.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}
