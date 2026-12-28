@@ -4455,6 +4455,17 @@ pub fn a_nontoken_creature_dies(q: &dyn Query, me: &Asker, event: &Event) -> Opt
     }
 }
 
+/// "Whenever an attacking creature you control dies" (CR 506.4, 603.10a, 700.4): `creature_you_control_dies` of one that was
+/// attacking as it last was on the battlefield. The trigger is about that creature, whose card in the graveyard "that card" finds
+/// (CR 400.7e). Ares, God of War and Brazen Cannonade print it.
+pub fn attacking_creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    creature_you_control_dies(q, me, event)?;
+    match event {
+        Event::ZoneChange { old, .. } if q.was_attacking(*old) => Fired::about(Target::Object(*old)),
+        _ => None,
+    }
+}
+
 /// "Whenever a creature you control dies" (CR 700.4, 603.10a): `of_types_you_control_dies` for creatures, this one included only
 /// while it is a creature. Grave Venerations and Warhost's Frenzy print it.
 pub fn creature_you_control_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
