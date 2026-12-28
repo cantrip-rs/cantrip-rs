@@ -1,0 +1,11 @@
+{
+  "name": "Electrostatic Infantry",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Dwarf Wizard",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Trample\nWhenever you cast an instant or sorcery spell, put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}
