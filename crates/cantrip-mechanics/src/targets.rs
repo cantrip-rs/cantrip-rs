@@ -2924,6 +2924,12 @@ pub mod filters {
     pub fn clue(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
         q.chars(id).has_subtype(Subtype::Clue)
     }
+    /// A Zombie, in the word the asking object's text has now (CR 612.2): any permanent with the type, a kindred one that is no creature
+    /// too (CR 308.2), or a card in the hand it is discarded from. Deathmark Prelate and Deadapult sacrifice one, and Putrid Raptor's
+    /// morph cost discards one.
+    pub fn zombie(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
+        q.chars(id).has_subtype(q.words(asker.source).subtype(Subtype::Zombie))
+    }
     /// "A [subtype] attached to this permanent" (CR 701.21a, 301.5c, 303.4): a permanent of the subtype, in the word the source's text has
     /// now (CR 612), attached to the source of the cost. Ronin, Shadow Stalker sacrifices an Equipment and Faunsbane Troll an Aura.
     pub fn subtype_attached_to_this<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, id: ObjectId) -> bool {
