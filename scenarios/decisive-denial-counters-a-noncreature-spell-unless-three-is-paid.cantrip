@@ -1,0 +1,73 @@
+# Decisive Denial's counter mode (CR 701.6a, 118.12a). With only a creature spell on the stack neither mode has a target, so it
+# is not offered. The first Mind Stone's controller pays {3} with a Black Lotus and keeps it; the second can't pay and it is
+# countered.
+
+[Bot1 Deck]
+Decisive Denial
+Decisive Denial
+Mox Emerald
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Black Lotus
+Mind Stone
+Mind Stone
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+! Bot1.Hand.Decisive Denial.Cast
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Decisive Denial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Mind Stone.Types = Artifact
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Decisive Denial.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Mind Stone; Black Lotus
+Bot2.Battlefield.Mind Stone.Types = Artifact
+Bot1.Graveyard.Count = 2
