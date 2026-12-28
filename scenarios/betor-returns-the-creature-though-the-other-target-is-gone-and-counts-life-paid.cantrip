@@ -1,0 +1,92 @@
+# Betor, Ancestor's Voice: each of its two targets turns illegal alone (CR 608.2b), and life paid is life lost (CR 119.4). Turn 3: Bot1
+# pays 2 life for Overgrown Tomb, so Grizzly Bears (mana value 2) may be chosen; Bot2 Bolts the Memnite in response, and the Bears return
+# all the same. Turn 5: Healing Salve gains 3 and no life is lost: Walking Ballista may be chosen, its X being 0 in a graveyard (CR
+# 202.3e). Bot2 exiles it with Coffin Purge in response, and the Bears still get three counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Betor, Ancestor's Voice
+Faithless Looting
+Overgrown Tomb
+Memnite
+Grizzly Bears
+Walking Ballista
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Mountain
+Swamp
+Lightning Bolt
+Coffin Purge
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Betor, Ancestor's Voice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Walking Ballista)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Overgrown Tomb.Play
+Bot1.Accept
+? Bot1.Life = 18
+[T3 Bot1.End]
+Bot1.Target(Memnite)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Target(Grizzly Bears)
+Bot1.Target(Walking Ballista)
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Coffin Purge.Cast(Bot1.Graveyard.Walking Ballista)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Exile = Walking Ballista
+Bot1.Life = 21
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 3

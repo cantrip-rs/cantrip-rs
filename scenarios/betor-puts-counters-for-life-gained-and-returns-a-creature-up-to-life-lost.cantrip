@@ -1,0 +1,90 @@
+# Betor, Ancestor's Voice: at your end step, counters equal to the life gained this turn on up to one other creature you
+# control, then up to one creature card with mana value up to the life lost this turn returns from your graveyard. Turn 3: Night's
+# Whisper loses 2, Healing Salve gains 3 (life gained and lost are kept apart). The Gray Ogre (mana value 3) is over the 2 lost and
+# is refused, so are Betor itself ("other") and Bot2's Memnite ("you control"); Grizzly Bears (2) returns. On turn 5 nothing was
+# gained or lost: the earlier turn doesn't count, so no counter is put and no card of mana value 1 or more may be chosen.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Betor, Ancestor's Voice
+Faithless Looting
+Night's Whisper
+Grizzly Bears
+Gray Ogre
+Memnite
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Betor, Ancestor's Voice.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears; Gray Ogre)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Night's Whisper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T3 Bot1.End]
+! Bot1.Target(Betor, Ancestor's Voice)
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+! Bot1.Target(Gray Ogre)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.End]
+! Bot1.Target(Gray Ogre)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Betor, Ancestor's Voice.Keywords = Flying; Lifelink
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Gray Ogre = (absent)
