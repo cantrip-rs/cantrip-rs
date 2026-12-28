@@ -1,0 +1,38 @@
+# Scalding Cauldron deals 3 damage, not 4: Bot2's Steel Wall (0/4) survives with 3 damage. Turn 3 Mountain, Mox Ruby and an Island pay the {3}.
+# Bot2 casts Steel Wall on turn 2 with an Island.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Scalding Cauldron
+Island x20
+[Bot2 Deck]
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Scalding Cauldron.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Scalding Cauldron.Activate(Bot2.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Steel Wall.Damage = 3
+Bot1.Graveyard = Scalding Cauldron; Black Lotus

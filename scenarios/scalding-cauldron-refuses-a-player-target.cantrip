@@ -1,0 +1,43 @@
+# Scalding Cauldron targets a creature only (CR 115.1): Bot2 is refused. For the same cost Bot1's own Hill Giant is a legal target, for
+# "target creature" is any creature; the 3/3 is dealt 3 and dies.
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x8
+Scalding Cauldron
+Hill Giant
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Scalding Cauldron.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Red)
+! Bot1.Battlefield.Scalding Cauldron.Activate(Bot2)
+Bot1.Battlefield.Scalding Cauldron.Activate(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Hill Giant; Scalding Cauldron
+Turn = 1
