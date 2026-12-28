@@ -4,19 +4,19 @@
 
 use cantrip_api::*;
 
-/// Lethal damage for a creature with `marked` damage (CR 120.4a, 510.1c): what is left of its toughness, never less than none, and no
-/// more than 1 from a source with deathtouch (CR 702.2b).
-fn lethal_damage(toughness: i32, marked: u32, deathtouch: bool) -> u32 {
-    let left = (i64::from(toughness) - i64::from(marked)).clamp(0, i64::from(u32::MAX)) as u32;
+/// Lethal damage for a creature with `marked` damage (CR 120.4a, 510.1c): what is left of `lethal`, the damage lethal to it with
+/// none marked (`Game::lethal_damage`), never less than none, and no more than 1 from a source with deathtouch (CR 702.2b).
+fn lethal_damage(lethal: i32, marked: u32, deathtouch: bool) -> u32 {
+    let left = (i64::from(lethal) - i64::from(marked)).clamp(0, i64::from(u32::MAX)) as u32;
     if deathtouch { left.min(1) } else { left }
 }
 
-/// The most of `source`'s damage that would not be excess damage dealt to `permanent` (CR 120.4a): for a creature, its toughness less
-/// the damage marked on it, or 1 if that is more than 1 and `source` has deathtouch (CR 702.2b); for a planeswalker or a battle, its
+/// The most of `source`'s damage that would not be excess damage dealt to `permanent` (CR 120.4a): for a creature, its toughness (or
+/// what else determines lethal damage to it, `Game::lethal_damage`) less the damage marked on it, or 1 if that is more than 1 and `source` has deathtouch (CR 702.2b); for a planeswalker or a battle, its
 /// loyalty or defense. The least of those that apply, as the excess is the greatest of them.
-pub fn damage_without_excess(q: &dyn Query, source: ObjectId, permanent: ObjectId) -> u32 {
+pub fn damage_without_excess(q: &dyn Game, source: ObjectId, permanent: ObjectId) -> u32 {
     let (chars, obj) = (q.chars(permanent), q.obj(permanent));
-    let lethal = || lethal_damage(chars.toughness.unwrap_or(0), obj.damage, q.chars(source).has(Keyword::Deathtouch));
+    let lethal = || lethal_damage(q.lethal_damage(permanent), obj.damage, q.chars(source).has(Keyword::Deathtouch));
     let counters = |kind| obj.counters(kind).max(0) as u32;
     [
         chars.is(CardType::Creature).then(lethal),

@@ -1,0 +1,75 @@
+# Zilortha, Strength Incarnate: what is lethal to its controller's creatures is their power (CR 120.4a and its ruling, "damage from
+# Flame Spill"). Ravenous Tyrannosaurus's trigger deals 6 damage to Bot2's Steel Wall (0/4), for which 1 is lethal: the other 5
+# are dealt to Bot2 instead. With the 6 of the unblocked attack, 20 - 5 - 6 = 9.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Ravenous Tyrannosaurus
+Swamp x12
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Mox Emerald
+Mox Ruby
+Steel Wall
+Zilortha, Strength Incarnate
+Forest x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Zilortha, Strength Incarnate.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenous Tyrannosaurus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Ravenous Tyrannosaurus > Bot2)
+Bot1.Target(Bot2.Battlefield.Steel Wall)
+Bot2.Block()
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 9
+Bot1.Life = 20
+Bot2.Battlefield.Steel Wall = (absent)
+Bot2.Battlefield.Zilortha, Strength Incarnate.Damage = 0

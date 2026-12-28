@@ -5256,6 +5256,10 @@ impl cantrip_api::Game for Cx<'_> {
         static_rules::stations_by_toughness(self, creature)
     }
 
+    fn lethal_damage(&self, creature: ObjectId) -> i32 {
+        static_rules::lethal_damage_to(self, creature, &self.chars(creature))
+    }
+
     fn cascade_land_sources(&self, player: PlayerId) -> Vec<ObjectId> {
         static_rules::cascade_land_sources(self, player)
     }

@@ -2736,6 +2736,9 @@ pub trait Game: Query {
     /// Whether `creature` stations permanents using its toughness rather than its power (CR 702.184c), by a static ability
     /// on the battlefield now (`CardDef::stations_by_toughness`); asked of the creature as it last existed if it has left.
     fn stations_using_toughness(&self, creature: ObjectId) -> bool;
+    /// The damage that would be lethal to `creature` with none marked on it (CR 120.4a, 704.5g): its toughness, or what a static
+    /// ability on the battlefield determines it by instead (`CardDef::lethal_by_power`: Zilortha, Strength Incarnate).
+    fn lethal_damage(&self, creature: ObjectId) -> i32;
     /// The permanents whose static ability lets `player` put a land card from among the exiled cards onto the battlefield
     /// tapped as they cascade (CR 702.85a, `CardDef::cascade_lands`), as the battlefield is now: one entry for each such
     /// ability, so a permanent with two of them is named twice.
