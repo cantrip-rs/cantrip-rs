@@ -1,0 +1,59 @@
+# Demotion: "Enchanted creature can't block, and its activated abilities can't be activated." Bot1 enchants Bot2's Llanowar
+# Elves: its mana ability, an activated ability, can't be activated, and it can't block; it can still attack, and the
+# triggered ability Unquenchable Fury gives it then works (the 2018-10-05 ruling): 3 damage for Bot1's three cards, and 1.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Grizzly Bears
+Demotion
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Black Lotus
+Unquenchable Fury
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Demotion.Cast(Llanowar Elves)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+! Bot2.Block(Llanowar Elves > Grizzly Bears)
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Llanowar Elves.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Unquenchable Fury.Cast(Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 3
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 16
+Bot1.Battlefield.Demotion.AttachedTo = Llanowar Elves

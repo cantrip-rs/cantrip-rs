@@ -1,0 +1,6 @@
+{
+  "name": "Demotion",
+  "manaCost": "{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature can't block, and its activated abilities can't be activated."
+}
