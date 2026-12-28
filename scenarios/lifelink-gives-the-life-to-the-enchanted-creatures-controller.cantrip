@@ -1,0 +1,39 @@
+# Lifelink: "Enchanted creature has lifelink." Bot1 enchants Bot2's Grizzly Bears, so when the Bears attack it is Bot2, the
+# creature's controller, who gains 2 (CR 702.15b, the ruling of 2009-10-01). Bot1 loses the 2 damage.
+
+[Bot1 Deck]
+Mox Pearl
+Lifelink
+Plains x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lifelink.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = Lifelink
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Life = 22
+Bot1.Life = 18
