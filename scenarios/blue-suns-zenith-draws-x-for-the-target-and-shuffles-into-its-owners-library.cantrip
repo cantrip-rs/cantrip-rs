@@ -1,0 +1,47 @@
+# Blue Sun's Zenith with X 2 aimed at Bot2: Bot2 draws two, and the card goes into Bot1's library, its owner's, not a graveyard,
+# after the draw. A second one, countered by Bot2, goes to Bot1's graveyard: its instructions were never followed (the 2011-06-01
+# ruling).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Island
+Blue Sun's Zenith
+Blue Sun's Zenith
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blue Sun's Zenith.Cast(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 9
+? Bot1.Library.Count = 21
+? Bot1.Graveyard = Black Lotus
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Blue Sun's Zenith.Cast(Bot1; X: 1)
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Counterspell.Cast(Blue Sun's Zenith)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Blue Sun's Zenith; Black Lotus; Black Lotus
+Bot1.Library.Count = 20

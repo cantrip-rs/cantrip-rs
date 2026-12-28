@@ -1,0 +1,32 @@
+# Blue Sun's Zenith with X 1 aimed at its caster: the card is drawn first and the Zenith shuffled in after, so it can't be drawn (the
+# 2018-03-16 ruling). The shuffle leaves it where it was put, on top, and Bot1 has drawn the Island.
+
+[Shuffles]
+Keep
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Blue Sun's Zenith
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Blue Sun's Zenith.Cast(Bot1; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest; Forest; Island
+Bot1.Library.Top = Blue Sun's Zenith
+Bot1.Shuffles = 1

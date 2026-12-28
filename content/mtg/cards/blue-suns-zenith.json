@@ -1,0 +1,6 @@
+{
+  "name": "Blue Sun's Zenith",
+  "manaCost": "{X}{U}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Target player draws X cards. Shuffle Blue Sun's Zenith into its owner's library."
+}
