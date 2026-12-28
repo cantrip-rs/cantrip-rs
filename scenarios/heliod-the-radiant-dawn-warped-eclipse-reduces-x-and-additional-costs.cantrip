@@ -1,0 +1,72 @@
+# Bot2 has drawn three cards this turn, so spells cost {3} less. X is chosen first and the total cost reduced after it (CR 601.2b,
+# 601.2f): Blaze with X of 4 costs {1}{R}. Escalate's {2} is reduced too: Borrowed Malevolence with both modes costs {B}.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Heliod, the Radiant Dawn
+Mox Jet
+Mox Ruby
+Sol Ring
+Blaze
+Borrowed Malevolence
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Heliod, the Radiant Dawn.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Heliod, the Radiant Dawn.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Heliod, the Warped Eclipse.Toughness = 6
+Bot1.Hand.Swamp.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blaze.Cast(Bot2; X: 4)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot2.Life = 16
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Borrowed Malevolence.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Heliod, the Warped Eclipse)
+Bot1.Target(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite; Divination; Black Lotus
+Bot1.Battlefield.Heliod, the Warped Eclipse.Toughness = 7
