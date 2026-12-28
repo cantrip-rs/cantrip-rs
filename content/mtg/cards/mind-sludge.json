@@ -1,0 +1,6 @@
+{
+  "name": "Mind Sludge",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards a card for each Swamp you control."
+}

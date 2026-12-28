@@ -1,0 +1,44 @@
+# "Target player discards a card for each Swamp you control" (CR 701.9a): Bot1 controls one Swamp, played and tapped for {B} with four Moxen
+# (five mana for {4}{B}), so Bot2 discards one card, the one it chooses (Forest). Bot1 keeps its Island.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mind Sludge
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island
+Island
+Island x13
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mind Sludge.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest)
+
+[Expect]
+Bot2.Hand = Island; Mountain; Plains; Swamp; Island; Island
+Bot2.Graveyard.Count = 1
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Mind Sludge
