@@ -1,0 +1,53 @@
+# Gaze of Granite with X 2: Bot2's Grizzly Bears (mana value 2), Goblin tokens (0, the 2013-04-15 ruling) and Mox Ruby go, and so
+# does Bot1's own Mox Emerald. Leatherback Baloth (3) stays, and no land is destroyed.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Gaze of Granite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Forest
+Grizzly Bears
+Dragon Fodder
+Leatherback Baloth
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gaze of Granite.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Goblin Token = (absent)
+Bot2.Battlefield.Mox Ruby = (absent)
+Bot1.Battlefield.Mox Emerald = (absent)
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Forest.Tapped = true

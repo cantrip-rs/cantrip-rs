@@ -1,0 +1,6 @@
+{
+  "name": "Gaze of Granite",
+  "manaCost": "{X}{B}{B}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy each nonland permanent with mana value X or less."
+}
