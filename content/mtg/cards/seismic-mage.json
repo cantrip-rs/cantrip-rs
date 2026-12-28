@@ -1,0 +1,8 @@
+{
+  "name": "Seismic Mage",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{R}, {T}, Discard a card: Destroy target land."
+}

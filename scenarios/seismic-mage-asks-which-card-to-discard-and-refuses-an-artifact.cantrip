@@ -1,0 +1,57 @@
+# Seismic Mage: "{2}{R}, {T}, Discard a card: Destroy target land." Bot2's Gleemox is no land and is refused; its Swamp is
+# destroyed. With an Island and a Mountain in hand, Bot1 chooses the Island to discard and keeps the Mountain.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Seismic Mage
+Forest
+Island
+Mountain x20
+
+[Bot2 Deck]
+Gleemox x6
+Swamp
+Swamp x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Seismic Mage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+! Bot1.Battlefield.Seismic Mage.Activate(Ability: {2}{R}, {T}, Discard a card; Bot2.Battlefield.Gleemox#1)
+Bot1.Battlefield.Seismic Mage.Activate(Ability: {2}{R}, {T}, Discard a card; Bot2.Battlefield.Swamp)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Island
+Bot1.Hand = Mountain
+Bot2.Graveyard = Swamp
