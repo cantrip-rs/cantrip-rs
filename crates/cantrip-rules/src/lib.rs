@@ -4761,6 +4761,13 @@ impl cantrip_api::Game for Cx<'_> {
         self.instruction(|cx| ops::set_attack_target(cx, attacker, defender), |_| true);
     }
 
+    fn enter_combat_attacking(&mut self, creature: ObjectId, defender: Target) {
+        if self.s().attackers.iter().any(|a| a.id == creature) {
+            return;
+        }
+        self.instruction(|cx| ops::enter_attacking(cx, &[creature], defender), |_| true);
+    }
+
     fn create_token_copies_attacking_each(&mut self, copies: &[(Copiable, EntersAttacking)], controller: PlayerId, tapped: bool) -> Result<Vec<ObjectId>, Suspend> {
         ops::create_token_copies_attacking_each(self, copies, controller, tapped).map_err(|_| Suspend)
     }

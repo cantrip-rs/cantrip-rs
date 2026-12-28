@@ -1986,6 +1986,12 @@ pub trait Game: Query {
     /// not as it was, and in its band (a band attacks one player, planeswalker or battle, CR 702.22d, so its other members move with it). Nothing if it is
     /// no longer attacking, or if `defender` is not something its controller could attack. Tuvok, Chief Tactical Officer.
     fn set_attack_target(&mut self, attacker: ObjectId, defender: Target);
+    /// "[That creature] is attacking [that player]", of a creature already on the battlefield (CR 508.4): it becomes an attacking
+    /// creature without having been declared as one, so nothing triggers on its attacking, and no restriction, requirement or cost
+    /// to attack is asked (CR 508.4c). It is unblocked if the blockers have been declared (CR 508.4d). Nothing if it is attacking
+    /// already, or the rules keep it out of this combat: no attackers declared yet, no creature, not controlled by the
+    /// attacking player, or a defender that can't be attacked (CR 506.3, 508.4a). Midnight Crusader Shuttle.
+    fn enter_combat_attacking(&mut self, creature: ObjectId, defender: Target);
     /// Makes an attacking creature blocked (CR 509.1h, 509.3c), without adding a blocking creature.
     /// Dazzling Beauty and Curtain of Light print this operation. A creature already blocked causes no new trigger.
     fn become_blocked(&mut self, attacker: ObjectId);
