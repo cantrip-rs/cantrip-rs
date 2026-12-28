@@ -1,0 +1,52 @@
+# Sip of Hemlock on Bot2's Darksteel Myr: it has indestructible and is not destroyed (CR 702.12b), but its controller loses 2
+# life all the same (20 to 18). Bot1 loses none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Sip of Hemlock
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Memnite
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Battlefield.Mox Jet#6.Activate
+Bot1.Hand.Sip of Hemlock.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield = Darksteel Myr; Memnite
