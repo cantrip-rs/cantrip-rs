@@ -358,11 +358,15 @@ impl CountersIf {
 /// "It's an Aura enchantment with enchant Forest you control and '...'" (Old-Growth Troll; Harold and Bob, First Numens),
 /// "It's an Aura enchantment with enchant creature you control and '...', and it loses all other abilities" (Bronzehide
 /// Lion). Each part is a continuous effect on the permanent from the moment it enters, for as long as it is that object
-/// (CR 611.2a, 400.7), applied in its layer at the effect's timestamp, in this order: types and subtypes (layer 4), colors (layer 5),
-/// then the abilities it loses and gains (layer 6). Given by `Game::put_onto_battlefield_as`, which reads the lists below on the card of the
+/// (CR 611.2a, 400.7), applied in its layer at the effect's timestamp, in this order: the name (layer 3), types and subtypes (layer 4),
+/// colors (layer 5), then the abilities it loses and gains (layer 6). Given by `Game::put_onto_battlefield_as`, which reads the lists below on the card of the
 /// ability doing it (`StackItem::ability`), so a copy's ability gives what the card it copies prints.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct EntersAs {
+    /// "Return this card to the battlefield tapped": it enters tapped (CR 110.5b, 614.12), whatever else it is.
+    pub tapped: bool,
+    /// "She's a land named Moon": the one name it has (CR 612.8, `EffectKind::SetName`). Princess Yue.
+    pub name: Option<&'static str>,
     /// "It's an [types]": exactly these card types (CR 205.1a), keeping the subtypes of those it still has
     /// (`EffectKind::SetTypes`). Not read with `aura`.
     pub types: Option<TypeSet>,
@@ -397,6 +401,8 @@ pub struct EntersAs {
 impl EntersAs {
     /// It enters as itself: nothing changed.
     pub const NONE: EntersAs = EntersAs {
+        tapped: false,
+        name: None,
         types: None,
         adds_types: TypeSet::of(&[]),
         loses_subtypes_of: &[],

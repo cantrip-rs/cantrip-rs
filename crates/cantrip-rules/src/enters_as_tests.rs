@@ -531,3 +531,30 @@ fn an_artifact_creature_it_becomes_keeps_its_other_card_types() {
     assert!(chars.is(CardType::Land) && chars.is(CardType::Artifact) && chars.is(CardType::Creature));
     assert!(chars.has_subtype(Subtype::Robot) && chars.has_subtype(Subtype::Forest));
 }
+
+/// "Return this card to the battlefield tapped. She's a land named Moon": the permanent enters tapped with that one name (CR
+/// 612.8, 614.12), alone or with others, and a card that enters as something with neither has its own name and is untapped.
+#[test]
+fn a_card_enters_tapped_and_with_the_name_it_is_given() {
+    static AS_MOON: EntersAs =
+        EntersAs { tapped: true, name: Some("Moon"), types: Some(TypeSet::of(&[CardType::Land])), ..EntersAs::NONE };
+    static AS_LAND: EntersAs = EntersAs { types: Some(TypeSet::of(&[CardType::Land])), ..EntersAs::NONE };
+    let mut g = game();
+    let source = put(&mut g, &TWO_ENCHANTS, YOU, Zone::graveyard(YOU));
+    let alone = put(&mut g, &BEAR, YOU, Zone::graveyard(YOU));
+    let together = put(&mut g, &BEAR, THEM, Zone::graveyard(THEM));
+    let plain = put(&mut g, &BEAR, YOU, Zone::graveyard(YOU));
+    let ability = AbilityRef { card: g.cards.id_of(&TWO_ENCHANTS), index: 0 };
+    let item = crate::actions::stack_item(StackKind::Spell, source, ability, YOU, &[]);
+    let alone = cantrip_api::Game::put_onto_battlefield_as(&mut cx(&mut g), alone, YOU, &item, &AS_MOON).expect("nothing to ask").expect("it enters");
+    let together = cantrip_api::Game::put_all_onto_battlefield_becoming(&mut cx(&mut g), &[(together, YOU)], &item, &AS_MOON, &[]).expect("nothing to ask")[0];
+    let plain = cantrip_api::Game::put_onto_battlefield_as(&mut cx(&mut g), plain, YOU, &item, &AS_LAND).expect("nothing to ask").expect("it enters");
+    for moon in [alone, together] {
+        let chars = cx(&mut g).chars(moon);
+        assert_eq!(chars.name, "Moon");
+        assert!(chars.is(CardType::Land) && !chars.is(CardType::Creature));
+        assert!(g.state.obj(moon).tapped);
+    }
+    assert_eq!(cx(&mut g).chars(plain).name, BEAR.name);
+    assert!(!g.state.obj(plain).tapped);
+}

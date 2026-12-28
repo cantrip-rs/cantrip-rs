@@ -4565,7 +4565,7 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn put_all_onto_battlefield_becoming(&mut self, objects: &[(ObjectId, PlayerId)], item: &StackItem, what: &'static EntersAs, counters: &[(CounterKind, i32)]) -> Result<Vec<ObjectId>, Suspend> {
         let becomes = Becomes { what, card: item.ability.card, words: self.words(item.object) };
-        let all: Vec<(ObjectId, PlayerId, bool)> = objects.iter().map(|&(id, p)| (id, p, false)).collect();
+        let all: Vec<(ObjectId, PlayerId, bool)> = objects.iter().map(|&(id, p)| (id, p, what.tapped)).collect();
         ops::put_onto_battlefield_becoming_all(self, &all, counters, becomes).map_err(|_| Suspend)
     }
 
