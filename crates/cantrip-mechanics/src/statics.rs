@@ -1317,6 +1317,11 @@ pub fn have_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
     chars.keywords = chars.keywords.with(Keyword::Trample);
 }
 
+/// "... has fear" (CR 702.36, layer 6) as a static ability's `StaticDef::apply`. Fear and Mask of Riddles print it.
+pub fn have_fear(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {
+    chars.keywords = chars.keywords.with(Keyword::Fear);
+}
+
 /// "... has double strike and trample" (CR 702.4, 702.19, layer 6) as a static ability's `StaticDef::apply`. Embercleave and
 /// Leyline Axe print it.
 pub fn have_double_strike_and_trample(_: &dyn LayerQuery, _: ObjectId, chars: &mut Chars) {

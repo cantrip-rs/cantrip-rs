@@ -2012,6 +2012,16 @@ pub fn creature_you_control_attacks_alone(q: &dyn Query, me: &Asker, event: &Eve
     }
 }
 
+/// "Whenever a Samurai or Warrior you control attacks alone" (CR 506.5, 508.1m): `creature_you_control_attacks_alone`, the
+/// attacker having one of those two creature types as they are read through the words of the source's text (CR 612.2), a
+/// changeling having both. The ability is about that creature. Raiyuu, Storm's Edge and Ancestral Katana print it.
+pub fn samurai_or_warrior_you_control_attacks_alone(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = creature_you_control_attacks_alone(q, me, event)?;
+    let Target::Object(attacker) = fired.subject else { return None };
+    let (chars, words) = (q.chars(attacker), q.words(me.source));
+    (chars.has_subtype(words.subtype(Subtype::Samurai)) || chars.has_subtype(words.subtype(Subtype::Warrior))).then_some(fired)
+}
+
 /// "Whenever this creature attacks alone" (CR 506.5, 508.1m): its own attack, the only creature declared as an attacker. Luke
 /// Cage, Power Man and Bob, Reluctant HYDRA Agent print it.
 pub fn this_attacks_alone(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
@@ -5623,6 +5633,8 @@ pub const THIS_ATTACKS_SUBJECT: Trigger = when(EventMask::ATTACKS, this_attacks_
 pub const THIS_BLOCKS: Trigger = when(EventMask::BLOCKS, this_blocks);
 pub const THIS_ATTACKS_ALONE: Trigger = when(EventMask::ATTACKS, this_attacks_alone);
 pub const CREATURE_YOU_CONTROL_ATTACKS_ALONE: Trigger = when_asked(EventMask::ATTACKS, creature_you_control_attacks_alone);
+pub const SAMURAI_OR_WARRIOR_YOU_CONTROL_ATTACKS_ALONE: Trigger =
+    when_asked(EventMask::ATTACKS, samurai_or_warrior_you_control_attacks_alone);
 pub const EQUIPPED_CREATURE_ATTACKS_ALONE: Trigger = when(EventMask::ATTACKS, equipped_creature_attacks_alone);
 /// "Whenever this [permanent] becomes the target of a spell or ability an opponent controls" (CR 603.2): the event ward
 /// triggers on (CR 702.21a), once each time it becomes a target; its subject is what targeted it. Old Fat Spider and Ruric Thar,
