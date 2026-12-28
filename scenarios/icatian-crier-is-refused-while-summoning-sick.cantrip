@@ -1,0 +1,32 @@
+# Icatian Crier: "{1}{W}, {T}, Discard a card". The turn it comes in Bot1 has {W}{B} in its pool and cards to discard, but
+# the Crier is summoning sick, so its {T} can't be paid (CR 302.6).
+
+[Bot1 Deck]
+Icatian Crier
+Black Lotus
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Icatian Crier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Battlefield.Icatian Crier.SummoningSick = true
+! Bot1.Battlefield.Icatian Crier.Activate(Cost: short)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Icatian Crier.Tapped = false
+Bot1.Hand.Count = 3

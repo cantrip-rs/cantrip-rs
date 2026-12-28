@@ -1,0 +1,29 @@
+# Icatian Crier: "{1}{W}, {T}, Discard a card". On turn 3 the Crier may tap and Bot1 has cards to discard; Mox Jet and an
+# Island make two mana, enough in number, but none is white: the ability can't be paid.
+
+[Bot1 Deck]
+Icatian Crier
+Black Lotus
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Icatian Crier.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Icatian Crier.Activate(Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Icatian Crier.Tapped = false
+Bot1.Hand.Count = 4
