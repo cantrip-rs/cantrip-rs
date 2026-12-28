@@ -629,3 +629,28 @@ fn put_into_combat_is_not_an_exert_permission_or_a_paid_attack_cost() {
     assert!(!g.log.iter().any(|r| matches!(r.event, Event::PaidToAttack { .. } | Event::Exerted { .. })), "no declaration cost event");
     assert!(g.state.triggers.is_empty(), "no linked exert trigger");
 }
+
+/// "It's attacking that player", of a creature already there (CR 508.4): a tapped one enters the combat without being declared and
+/// exactly once; one the attacking player doesn't control (CR 506.3b), a permanent that is no creature (CR 506.3a), and any at all
+/// before attackers are declared stay out.
+#[test]
+fn a_creature_already_there_enters_the_combat_attacking_undeclared() {
+    use cantrip_api::Game as _;
+    let mut g = game();
+    let source = put(&mut g, &EXERTER, YOU);
+    let theirs = put(&mut g, &BEAR, THEM);
+    let land = put(&mut g, &FILLER, YOU);
+    g.state.update_turn(|t| t.set_step(Step::BeginCombat));
+    let mut cx = crate::Cx { g: &mut g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: Some(YOU), producing: None, reached: None };
+    cx.enter_combat_attacking(source, Target::Player(THEM));
+    assert!(cx.g.state.attackers.is_empty(), "no attackers declared yet");
+    cx.g.state.update_turn(|t| { t.set_step(Step::DeclareAttackers); t.attacked = true; });
+    cx.tap(source);
+    for creature in [source, source, theirs, land] {
+        cx.enter_combat_attacking(creature, Target::Player(THEM));
+    }
+    let attacking: Vec<_> = g.state.attackers.iter().map(|a| (a.id, a.target)).collect();
+    assert_eq!(attacking, [(source, Target::Player(THEM))], "once, and only the attacking player's creature");
+    assert!(g.state.obj(source).tapped, "a tapped creature can be attacking");
+    assert!(!g.log.iter().any(|r| matches!(r.event, Event::Attacks { .. } | Event::PaidToAttack { .. })), "it was not declared");
+}
