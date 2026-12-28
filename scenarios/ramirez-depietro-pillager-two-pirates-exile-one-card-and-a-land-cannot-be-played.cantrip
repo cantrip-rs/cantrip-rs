@@ -1,0 +1,37 @@
+# "Whenever one or more Pirates you control deal combat damage to a player, exile the top card": Ramirez and Goblin Tomb
+# Raider hit Bot2 together and exile one card. "You may cast that card" is no permission to play a land: Bot1 has played none
+# this turn, and the exiled Island is refused.
+
+[Bot1 Deck]
+Gleemox x4
+Ramirez DePietro, Pillager
+Goblin Tomb Raider
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ramirez DePietro, Pillager.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Goblin Tomb Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Attackers]
+Bot1.Attack(Ramirez DePietro, Pillager > Bot2; Goblin Tomb Raider > Bot2)
+[T3 Bot1.Main2]
+! Bot1.Exile.Island.Play
+Bot1.Hand.Island.Play
+
+[Expect]
+Bot2.Life = 14
+Exile = Island

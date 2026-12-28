@@ -1,0 +1,43 @@
+# Ramirez DePietro, Pillager is a Pirate. On turn 5 it attacks Bot2 unblocked and deals 4 combat damage (Bot2 from 20 to 16). That
+# trigger exiles the top card of Bot2's library, which is Memnite (Bot2 draws two Islands first), and Bot1 casts Memnite from exile
+# for its {0} cost. The exile is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Island
+Ramirez DePietro, Pillager
+Island x21
+
+[Bot2 Deck]
+Island x9
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ramirez DePietro, Pillager.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+[T5 Bot1.Attackers]
+Bot1.Attack(Ramirez DePietro, Pillager > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Exile.Count = 0
