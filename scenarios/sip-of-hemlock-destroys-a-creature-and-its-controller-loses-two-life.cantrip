@@ -1,0 +1,88 @@
+# Sip of Hemlock ({4}{B}{B}) is cast by Bot1 on T11 with two Swamps and four Forests. Bot2's Grizzly Bears is destroyed and Bot2 loses 2
+# life (20 -> 18). Bot2 has five Forests and no other creature; Bot2 plays a land on each of its turns T2 to T10.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Forest
+Forest
+Forest
+Forest
+Sip of Hemlock
+Forest x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+Bot1.Battlefield.Forest#4.Activate(Ability: {G})
+Bot1.Hand.Sip of Hemlock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Turn = 11
+Bot2.Life = 18
+Bot2.Battlefield = Forest; Forest; Forest; Forest; Forest
+Bot2.Graveyard = Grizzly Bears
+Bot1.Battlefield = Forest; Forest; Forest; Forest; Swamp; Swamp
+Bot1.Graveyard = Sip of Hemlock

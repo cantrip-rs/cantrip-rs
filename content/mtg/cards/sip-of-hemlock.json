@@ -1,0 +1,6 @@
+{
+  "name": "Sip of Hemlock",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. Its controller loses 2 life."
+}
