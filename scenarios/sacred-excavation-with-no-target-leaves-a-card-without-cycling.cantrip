@@ -1,0 +1,53 @@
+# Sacred Excavation, "up to two": the first is cast with no target and resolves doing nothing, so it stays in the graveyard. Later the
+# second is refused a target that is that Excavation (no cycling ability) beside a cycled Street Wraith, and it returns only the Wraith
+# (one target of two). Bot1 pays 2 life for the Wraith's cycling (20 to 18).
+
+[Bot1 Deck]
+Street Wraith
+Sacred Excavation
+Sacred Excavation
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sacred Excavation.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+? Bot1.Graveyard = Sacred Excavation
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sacred Excavation.Cast
+! Bot1.Target(Bot1.Graveyard.Sacred Excavation)
+Bot1.Target(Bot1.Graveyard.Street Wraith)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot1.Graveyard = Sacred Excavation; Sacred Excavation
+Bot1.Hand.Count = 3

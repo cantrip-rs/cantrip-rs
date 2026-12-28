@@ -1,0 +1,38 @@
+# "Cards with cycling" include those with a variant of it (the ruling, CR 702.29f): Sojourner's Companion, discarded to its
+# own artifact landcycling, comes back.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Sojourner's Companion
+Sacred Excavation
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sojourner's Companion.Activate(Ability: Artifact landcycling)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sacred Excavation.Cast
+Bot1.Target(Bot1.Graveyard.Sojourner's Companion)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Sacred Excavation
+Bot1.Hand.Sojourner's Companion.Power = 4
