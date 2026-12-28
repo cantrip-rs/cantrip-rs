@@ -1,0 +1,54 @@
+# Chain Stasis ({U}, instant): Bot1 casts it at Bot2's Ornithopter on turn 3 and chooses Tap. Bot2, the creature's controller, pays
+# {2}{U} with its Island, Mox Sapphire and Mox Pearl, and then chooses to copy the spell (CR 707.10); the copy's target is the same
+# Ornithopter. Tap or untap is chosen again for the copy as it resolves (the ruling): Bot2 untaps the Ornithopter and does not pay again.
+
+[Bot1 Deck]
+Island
+Island
+Chain Stasis
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Chain Stasis.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Tap)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+? Bot2.Battlefield.Ornithopter.Tapped = true
+Bot2.PayCost
+Bot2.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Untap)
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Tapped = false
+Bot1.Graveyard = Chain Stasis
