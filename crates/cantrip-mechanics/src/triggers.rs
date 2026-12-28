@@ -1864,6 +1864,20 @@ pub fn you_gain_life_for_the_first_time_each_turn(q: &dyn Query, me: &Asker, eve
 pub const YOU_GAIN_LIFE_FOR_THE_FIRST_TIME_EACH_TURN: Trigger =
     when_asked(EventMask::LIFE_CHANGE, you_gain_life_for_the_first_time_each_turn).for_the_first_time();
 
+/// "Whenever you lose life for the first time each turn" (CR 119.3, 603.2): `you_gain_life_for_the_first_time_each_turn` for a loss of
+/// life, which damage causes too (CR 120.3a) and a payment of life is (CR 119.4). Several losses at one time are one first time: the
+/// trigger condition is `YOU_LOSE_LIFE_FOR_THE_FIRST_TIME_EACH_TURN`.
+pub fn you_lose_life_for_the_first_time_each_turn(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::LifeChange { player, delta, .. } if *delta < 0 && *player == me.controller && q.history().life_lost(me.controller) == 0 => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// `you_lose_life_for_the_first_time_each_turn` as a trigger condition. Intermediate Chirography and Gonti's Machinations print it.
+pub const YOU_LOSE_LIFE_FOR_THE_FIRST_TIME_EACH_TURN: Trigger =
+    when_asked(EventMask::LIFE_CHANGE, you_lose_life_for_the_first_time_each_turn).for_the_first_time();
+
 /// "Whenever you attack with `N` or more creatures" (CR 508.1, 603.2): one trigger for the declaration of attackers, whose count
 /// is the creatures declared together, so a creature put onto the battlefield attacking afterwards (CR 508.4) is not in it.
 /// Military Intelligence (two) and Armasaur Guide (three) print it.
