@@ -1,0 +1,54 @@
+# Oji, the Exquisite Blade: Oji enters on turn 3 (20 to 22 life, scry 2 over an all-Plains library, no question). Bot1's second spell
+# that turn, Mox Jet, triggers flurry, which exiles Oji and returns it: the new Oji's ETB gains 2 more and scries 2 again (22 to 24).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Oji, the Exquisite Blade
+Island
+Mox Jet
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Oji, the Exquisite Blade.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Hand.Mox Jet.Cast
+Bot1.Target(Bot1.Battlefield.Oji, the Exquisite Blade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 24
+Bot1.Battlefield.Oji, the Exquisite Blade.Power = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Oji, the Exquisite Blade",
+  "manaCost": "{2}{W}{U}",
+  "type": "Legendary Creature — Human Monk",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "When Oji enters, you gain 2 life and scry 2.\nWhenever you cast your second spell each turn, exile up to one target creature you control, then return it to the battlefield under its owner's control."
+}
