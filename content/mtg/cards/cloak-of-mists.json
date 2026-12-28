@@ -1,0 +1,6 @@
+{
+  "name": "Cloak of Mists",
+  "manaCost": "{1}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nEnchanted creature can't be blocked."
+}
