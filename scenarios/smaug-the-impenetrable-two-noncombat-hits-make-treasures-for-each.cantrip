@@ -1,0 +1,61 @@
+# Two separate noncombat damage events, one turn apart: Lightning Bolt on turn 4 (three) and again on turn 6 (three), so six Treasures
+# in all. Each event makes its own Treasures; the first three are not counted again.
+
+[Bot1 Deck]
+Swamp
+Smaug the Impenetrable
+Black Lotus
+Mox Jet
+Mox Ruby
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smaug the Impenetrable.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Smaug the Impenetrable)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Smaug the Impenetrable)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot1.Battlefield.Treasure Token#6.Token = true
+Bot1.Battlefield.Treasure Token#7 = (absent)
