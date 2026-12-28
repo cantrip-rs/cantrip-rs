@@ -1,0 +1,44 @@
+# Elena, Turk Recruit (CR 612.2, 400.7a): "non-Assassin" is a word of the ability's text. Artificial Evolution turns Assassin into
+# Dog in the Elena spell, and the change stays with the permanent: the Dog Isamaru is now refused and the Elena card in the
+# graveyard, an Assassin, is a target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Buried Alive
+Elena, Turk Recruit
+Artificial Evolution
+Black Lotus
+Island x3
+Isamaru, Hound of Konda
+Elena, Turk Recruit
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Isamaru, Hound of Konda; Elena, Turk Recruit)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elena, Turk Recruit.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Elena, Turk Recruit)
+Bot1.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Dog)
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Isamaru, Hound of Konda)
+Bot1.Target(Bot1.Graveyard.Elena, Turk Recruit)
+
+[Expect]
+Bot1.Battlefield.Elena, Turk Recruit.Subtypes = Dog; Human
+Bot1.Graveyard = Artificial Evolution; Black Lotus; Buried Alive; Isamaru, Hound of Konda; Black Lotus

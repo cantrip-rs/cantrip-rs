@@ -1,0 +1,64 @@
+# Elena, Turk Recruit (CR 700.6, 603.2): "When Elena enters, return target non-Assassin historic card from your graveyard to your
+# hand. Whenever you cast a historic spell, put a +1/+1 counter on Elena." Buried Alive puts Isamaru, an Elena (historic, but an
+# Assassin) and Grizzly Bears (not historic) in the graveyard: Elena returns Isamaru, and refuses the other two. Isamaru cast
+# again and a Mox are historic spells; Savannah Lions, and Bot2's Memnite, aren't Bot1's historic spells.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Mox Pearl
+Elena, Turk Recruit
+Mox Jet
+Savannah Lions
+Isamaru, Hound of Konda
+Elena, Turk Recruit
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Isamaru, Hound of Konda; Elena, Turk Recruit; Grizzly Bears)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elena, Turk Recruit.Cast
+Bot1.Pass
+! Bot1.Target(Bot1.Graveyard.Elena, Turk Recruit)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elena, Turk Recruit.Power = 1
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elena, Turk Recruit.Power = 2
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elena, Turk Recruit.Power = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot1.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Elena, Turk Recruit.Power = 3
+Bot1.Battlefield.Elena, Turk Recruit.Toughness = 6
+Bot1.Battlefield.Elena, Turk Recruit.Counters.PlusOnePlusOne = 2
+Bot1.Graveyard = Black Lotus; Buried Alive; Grizzly Bears; Elena, Turk Recruit; Black Lotus
