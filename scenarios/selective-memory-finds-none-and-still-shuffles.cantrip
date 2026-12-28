@@ -1,0 +1,44 @@
+# Selective Memory: "any number" includes zero. Bot1 chooses nothing: nothing is exiled, and the library is still shuffled.
+
+[Bot1 Deck]
+Selective Memory
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Mox Jet
+Island
+Forest
+Mox Ruby
+Island
+Island
+Island
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Selective Memory.Cast
+Bot1.Search()
+
+[Expect]
+Exile.Count = 0
+Bot1.Graveyard = Selective Memory
+Bot1.Library.Count = 5
+Bot1.Shuffles = 1
