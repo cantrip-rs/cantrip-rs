@@ -1,0 +1,34 @@
+# Deserted Temple's "{1}, {T}: Untap target land." is refused with nothing to pay the {1}: the Temple's own mana needs the same
+# {T} (CR 118.3). With Mox Pearl's mana it is refused at the tapped Mox, which is no land (CR 115.1), and untaps Bot2's Island:
+# any player's land is a target.
+
+[Bot1 Deck]
+Deserted Temple
+Mox Pearl
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Deserted Temple.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Island.Tapped = true
+! Bot1.Battlefield.Deserted Temple.Activate(Ability: Untap target land.; Bot2.Battlefield.Island; Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Deserted Temple.Activate(Ability: Untap target land.; Bot1.Battlefield.Mox Pearl)
+Bot1.Battlefield.Deserted Temple.Activate(Ability: Untap target land.; Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Island.Tapped = false
+Bot1.Battlefield.Mox Pearl.Tapped = true
+Bot1.Battlefield.Deserted Temple.Tapped = true
