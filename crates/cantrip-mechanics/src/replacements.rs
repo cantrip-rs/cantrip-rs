@@ -413,6 +413,25 @@ pub fn exile_if_it_would_die(g: &mut dyn Game, item: &StackItem, index: u8, crea
     g.add_effect(item.object, creature, EffectKind::Replacement { card: item.ability.card, index, to: Target::None, into: Target::None, value: 0 }, Duration::EndOfTurn);
 }
 
+/// "[This] deals `amount` damage to [the target in `slot`]. If a permanent (or a creature) dealt damage this way would die
+/// this turn, exile it instead" (CR 120.3, 614.1a, 700.4, 611.2c): the permanents are read from the damage events, so damage
+/// that was prevented names none and a redirection (CR 614.9) names the permanent the damage was dealt to, not the one aimed
+/// at. A player dealt damage is none. It covers any way the permanent would die, not only lethal damage. Nothing happens to a
+/// target that is no longer legal (CR 608.2b). The card lists the replacement first among its `granted_replacements`:
+/// `EXILE_INSTEAD_OF_DYING` for "a permanent", `CREATURE_EXILED_INSTEAD_OF_DYING` for "a creature". Chandra, Awakened
+/// Inferno, Spikefield Hazard, Torch the Tower and Demonfire print it.
+pub fn damage_target_exiling_what_would_die(g: &mut dyn Game, item: &StackItem, slot: usize, amount: u32) {
+    let before = g.history().head() as usize;
+    crate::damage_target(g, item, slot, amount);
+    let dealt = crate::history::permanents_dealt_damage_by(g.history(), item.object, before);
+    g.end_sentence();
+    instruction(g, |g| {
+        for permanent in dealt {
+            exile_if_it_would_die(g, item, 0, permanent);
+        }
+    });
+}
+
 /// "Until end of turn, if [something would happen], ..." or "The next time [it] would happen this turn, ..." (CR 611.2a, 614.1a):
 /// makes the first of the card's `granted_replacements` for the ability's controller, about no one object, until end of turn. It
 /// outlasts its source, and each resolution makes one more. Aegis of Honor, Blood of the Martyr, Deep Water, Prairie Dog and Words

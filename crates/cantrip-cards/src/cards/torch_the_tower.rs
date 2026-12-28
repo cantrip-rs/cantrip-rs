@@ -1,6 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{EXILE_INSTEAD_OF_DYING, exile_if_it_would_die};
-use cantrip_mechanics::{bargain, history, scry, targets};
+use cantrip_mechanics::replacements::{EXILE_INSTEAD_OF_DYING, damage_target_exiling_what_would_die};
+use cantrip_mechanics::{bargain, scry, targets};
 use cantrip_oracle as oracle;
 
 /// "Torch the Tower deals 2 damage to target creature or planeswalker. If this spell was bargained, instead it deals 3
@@ -10,17 +10,8 @@ use cantrip_oracle as oracle;
 /// (CR 614.9) rather than the target. It covers any way the permanent would die, not only lethal damage (CR 700.4). With its
 /// one target illegal the spell does not resolve (CR 608.2b), so there is no scry either.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
     let bargained = bargain::bargained(item);
-    let before = g.history().head() as usize;
-    g.damage(item.object, Target::Object(permanent), if bargained { 3 } else { 2 });
-    let dealt = history::permanents_dealt_damage_by(g.history(), item.object, before);
-    g.end_sentence();
-    instruction(g, |g| {
-        for id in dealt {
-            exile_if_it_would_die(g, item, 0, id);
-        }
-    });
+    damage_target_exiling_what_would_die(g, item, 0, if bargained { 3 } else { 2 });
     if bargained {
         scry(g, item.controller, item.object, 1)?;
     }

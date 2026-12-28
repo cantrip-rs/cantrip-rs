@@ -1,6 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{CREATURE_EXILED_INSTEAD_OF_DYING, exile_if_it_would_die};
-use cantrip_mechanics::{damage_target, history, targets, you_have_no_cards_in_hand};
+use cantrip_mechanics::replacements::{CREATURE_EXILED_INSTEAD_OF_DYING, damage_target_exiling_what_would_die};
+use cantrip_mechanics::{targets, you_have_no_cards_in_hand};
 use cantrip_oracle as oracle;
 
 /// "Demonfire deals X damage to any target. If a creature dealt damage this way would die this turn, exile it instead." The
@@ -8,15 +8,7 @@ use cantrip_oracle as oracle;
 /// damage was prevented or X is 0, and the one a redirection sent it to (CR 614.9). The recipient must be a creature when it would
 /// die, even if it was a planeswalker when damaged.
 fn demonfire(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let before = g.history().head() as usize;
-    damage_target(g, item, 0, item.x);
-    let dealt = history::permanents_dealt_damage_by(g.history(), item.object, before);
-    g.end_sentence();
-    instruction(g, |g| {
-        for creature in dealt {
-            exile_if_it_would_die(g, item, 0, creature);
-        }
-    });
+    damage_target_exiling_what_would_die(g, item, 0, item.x);
     Ok(())
 }
 

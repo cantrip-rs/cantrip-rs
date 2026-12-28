@@ -1,6 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{EXILE_INSTEAD_OF_DYING, exile_if_it_would_die};
-use cantrip_mechanics::{effects, history, targets, tokens, triggers};
+use cantrip_mechanics::replacements::{EXILE_INSTEAD_OF_DYING, damage_target_exiling_what_would_die};
+use cantrip_mechanics::{effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "+2: Each opponent gets an emblem with ..." (CR 114.2): one emblem for each opponent still in the game, which that
@@ -25,15 +25,7 @@ fn sweep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// damage (CR 120.3): none if the damage was prevented or X is 0, and it covers any way the permanent would die this turn
 /// (CR 700.4).
 fn burn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let before = g.history().head() as usize;
-    cantrip_mechanics::damage_target(g, item, 0, u32::from(item.x));
-    let dealt = history::permanents_dealt_damage_by(g.history(), item.object, before);
-    g.end_sentence();
-    instruction(g, |g| {
-        for permanent in dealt {
-            exile_if_it_would_die(g, item, 0, permanent);
-        }
-    });
+    damage_target_exiling_what_would_die(g, item, 0, u32::from(item.x));
     Ok(())
 }
 
