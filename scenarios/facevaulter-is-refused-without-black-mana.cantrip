@@ -1,0 +1,41 @@
+# Facevaulter with no black source left: the {B} cannot be paid by the Mountain, so the ability is refused (CR 118.3, 602.2b). Black Lotus pays
+# for the Facevaulter on turn 1 and no Swamp is ever in play. Goblin Sledder stays and the Facevaulter stays a 1/1.
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Goblin Sledder
+Facevaulter
+Mountain
+Plains
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Sledder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Facevaulter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Facevaulter.Activate(Cost: short)
+? Bot1.Battlefield.Goblin Sledder.Power = 1
+
+[Expect]
+Bot1.Battlefield.Facevaulter.Power = 1
+Bot1.Battlefield.Facevaulter.Toughness = 1
+Bot1.Battlefield.Goblin Sledder.Power = 1
