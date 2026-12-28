@@ -1,0 +1,6 @@
+{
+  "name": "Sanctum of Tranquil Light",
+  "manaCost": "{W}",
+  "type": "Legendary Enchantment — Shrine",
+  "oracleText": "{5}{W}: Tap target creature. This ability costs {1} less to activate for each Shrine you control."
+}
