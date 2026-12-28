@@ -1,0 +1,40 @@
+# Declaration in Stone exiles only the target's controller's creatures with its name. Bot1 has its own Memnite, and Bot2 has one too;
+# Bot1 targets Bot2's on T3. Bot2's Memnite is exiled and Bot2 investigates once (one nontoken creature exiled). Bot1's Memnite stays.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Memnite
+Declaration in Stone
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Declaration in Stone.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Clue Token.Token = True
+Bot2.Battlefield.Count = 1

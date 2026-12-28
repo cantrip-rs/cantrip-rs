@@ -1,0 +1,44 @@
+# Declaration in Stone on a creature that is not an artifact: Bot2 casts two Spectral Sailors (non-artifact, same name) on T2 and T4.
+# On T5 Bot1 targets one: both are exiled, and Bot2 investigates twice (two nontoken creatures exiled), so Bot2 controls two Clues.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Declaration in Stone
+Island x20
+
+[Bot2 Deck]
+Spectral Sailor
+Spectral Sailor
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Declaration in Stone.Cast(Bot2.Battlefield.Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Spectral Sailor = (absent)
+Bot2.Battlefield.Clue Token#2.Token = True
+Bot2.Battlefield.Count = 4
