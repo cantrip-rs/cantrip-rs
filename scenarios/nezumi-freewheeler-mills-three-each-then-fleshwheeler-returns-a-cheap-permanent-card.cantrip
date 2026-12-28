@@ -1,0 +1,67 @@
+# Nezumi Freewheeler makes each player mill three as it enters. Transformed for {5}{W/P} with 2 life for {W/P} (CR 107.4f), and only
+# as a sorcery, Hideous Fleshwheeler takes a permanent card with mana value 2 or less from any graveyard: neither Shock nor Centaur
+# Courser, mana value 3, may be chosen. Its mana value stays its front face's (CR 202.3b).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Nezumi Freewheeler
+Sol Ring
+Mana Vault
+Swamp
+Swamp
+Elvish Visionary
+Grizzly Bears
+Shock
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Runeclaw Bear
+Centaur Courser
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Nezumi Freewheeler.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Nezumi Freewheeler.Keywords = Menace
+? Bot1.Graveyard = Shock; Grizzly Bears; Elvish Visionary; Black Lotus
+? Bot2.Graveyard = Forest; Centaur Courser; Runeclaw Bear
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mana Vault.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Nezumi Freewheeler.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nezumi Freewheeler.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mana Vault.Activate
+? Bot1.Life = 18
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Shock)
+! Bot1.Target(Bot2.Graveyard.Centaur Courser)
+Bot1.Target(Bot2.Graveyard.Runeclaw Bear)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hideous Fleshwheeler.Power = 4
+Bot1.Battlefield.Hideous Fleshwheeler.Toughness = 5
+Bot1.Battlefield.Hideous Fleshwheeler.Keywords = Menace
+Bot1.Battlefield.Hideous Fleshwheeler.ManaValue = 4
+Bot1.Battlefield.Runeclaw Bear.Power = 2
+Bot2.Graveyard = Forest; Forest; Centaur Courser
