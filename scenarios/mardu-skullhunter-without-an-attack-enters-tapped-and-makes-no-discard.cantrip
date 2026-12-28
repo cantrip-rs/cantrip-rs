@@ -1,0 +1,43 @@
+# Mardu Skullhunter cast on turn 3 with no attack: it still enters tapped, but raid is not met so Bot2 discards nothing extra.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Fanatical Firebrand
+Mardu Skullhunter
+Swamp
+Mountain
+Swamp
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Mardu Skullhunter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Island
+Bot1.Battlefield.Mardu Skullhunter.Tapped = true
