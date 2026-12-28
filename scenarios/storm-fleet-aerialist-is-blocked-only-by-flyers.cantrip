@@ -1,0 +1,33 @@
+# Storm Fleet Aerialist (1/2, no counter as Bot1 had not attacked) has flying: Memnite cannot block it, so it deals 1 (20 to 19).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Storm Fleet Aerialist
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Storm Fleet Aerialist.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Storm Fleet Aerialist > Bot2)
+! Bot2.Block(Memnite > Storm Fleet Aerialist)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Storm Fleet Aerialist.Toughness = 2
