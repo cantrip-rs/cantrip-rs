@@ -1,0 +1,50 @@
+# Storm's Wrath deals 4 to each creature and each planeswalker, whoever controls it: Bot1's and Bot2's Shield Sphere, and
+# Bot2's Jace Beleren, whose loyalty goes from 5 to 1 (CR 306.8). Players are dealt nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Shield Sphere
+Storm's Wrath
+Mountain x13
+
+[Bot2 Deck]
+Gleemox x3
+Jace Beleren
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Shield Sphere.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Jace Beleren.Activate(Ability: Each player draws)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 5
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Storm's Wrath.Cast
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Shield Sphere.Damage = 4
+Bot2.Battlefield.Shield Sphere.Damage = 4
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot1.Life = 20
+Bot2.Life = 20
