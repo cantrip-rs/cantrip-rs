@@ -1,0 +1,65 @@
+# Beseech the Queen paid with three Swamps on turn 7, with four lands on the battlefield: Hematite Golem (mana value 4) is
+# found, since its mana value equals the number of lands Bot1 controls (CR 701.23, 202.3). The fourth Swamp is untapped.
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Swamp
+Beseech the Queen
+Island
+Island
+Island
+Island
+Island
+Hematite Golem
+Island x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Beseech the Queen.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Hematite Golem; Island)
+Bot1.Search(Hematite Golem)
+
+[Expect]
+Bot1.Hand = Hematite Golem; Island; Island; Island; Island; Island
+Bot1.Hand.Count = 6
+Bot1.Battlefield = Swamp; Swamp; Swamp; Swamp
+Bot1.Graveyard = Beseech the Queen
+Bot1.Library.Count = 10
+Bot1.Revealed = Hematite Golem
+Bot1.Shuffles = 1
