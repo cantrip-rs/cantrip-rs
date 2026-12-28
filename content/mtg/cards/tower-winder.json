@@ -1,0 +1,12 @@
+{
+  "name": "Tower Winder",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Snake",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Reach, deathtouch\nWhen this creature enters, search your library and/or graveyard for a card named Command Tower, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "keywords": [
+    "Reach",
+    "Deathtouch"
+  ]
+}

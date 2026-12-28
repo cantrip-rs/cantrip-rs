@@ -1,0 +1,51 @@
+# Tower Winder: reach lets it block Bot2's attacking Ornithopter, which has flying (CR 702.17b), and its 1 damage destroys the 0/2 because
+# of deathtouch (CR 702.2b).
+
+[Bot1 Deck]
+Mox Pearl
+Forest
+Tower Winder
+Swamp
+Swamp
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tower Winder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Tower Winder > Ornithopter)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Tower Winder.Power = 1
+Bot1.Life = 20
