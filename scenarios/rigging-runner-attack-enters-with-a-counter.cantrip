@@ -1,0 +1,43 @@
+# Rigging Runner ({R}, 1/1 first strike): "First strike. Raid — This creature enters with a +1/+1 counter on it if you attacked this turn."
+# Fanatical Firebrand attacks on turn 3, then Rigging Runner is cast postcombat with Mox Ruby and enters as a 2/2 with one counter.
+# Bot2 takes 1 from Firebrand (20 -> 19).
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Rigging Runner
+Mountain
+Mountain
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Fanatical Firebrand > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rigging Runner.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Rigging Runner.Power = 2
+Bot1.Battlefield.Rigging Runner.Counters.PlusOnePlusOne = 1

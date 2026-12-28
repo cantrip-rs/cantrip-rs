@@ -1,0 +1,37 @@
+# Rigging Runner cast on turn 3 with no attack: no counter (CR 614.1c, 508.1), so it is a plain 1/1 with first strike. Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Rigging Runner
+Mountain
+Mountain
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rigging Runner.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Rigging Runner.Power = 1
+Bot1.Battlefield.Rigging Runner.Counters.PlusOnePlusOne = (absent)
