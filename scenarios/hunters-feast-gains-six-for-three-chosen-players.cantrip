@@ -1,0 +1,48 @@
+# Hunters' Feast has any number of target players. Bot1 chooses all three, and each gains 6 life.
+
+[Bot1 Deck]
+Hunters' Feast
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Bot3 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Hunters' Feast.Cast
+Bot1.Target(Bot1; Bot2; Bot3)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot2.Life = 26
+Bot3.Life = 26
