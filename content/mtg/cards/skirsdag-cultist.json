@@ -1,0 +1,8 @@
+{
+  "name": "Skirsdag Cultist",
+  "manaCost": "{2}{R}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{R}, {T}, Sacrifice a creature: This creature deals 2 damage to any target."
+}

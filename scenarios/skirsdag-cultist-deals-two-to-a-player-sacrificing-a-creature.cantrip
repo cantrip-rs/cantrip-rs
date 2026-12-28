@@ -1,0 +1,32 @@
+# Skirsdag Cultist ({2}{R}{R}): "{R}, {T}, Sacrifice a creature: This creature deals 2 damage to any target." Black Lotus and a
+# Mountain pay the cast on turn 1; Memnite is the creature to sacrifice. On turn 3 the Mountain pays {R}: Bot2 goes from 20 to 18.
+[Bot1 Deck]
+Black Lotus
+Mountain
+Skirsdag Cultist
+Memnite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Skirsdag Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Skirsdag Cultist.Activate(Bot2)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Memnite; Black Lotus
