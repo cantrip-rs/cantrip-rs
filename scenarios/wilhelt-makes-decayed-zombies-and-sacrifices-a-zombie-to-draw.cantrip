@@ -1,0 +1,64 @@
+# Wilhelt, the Rotcleaver: a Diregraf Ghoul without decayed dying makes a 2/2 black decayed Zombie token. At its controller's end
+# step they may sacrifice a Zombie (not Wilhelt's non-Zombie neighbour) to draw; the decayed token sacrificed so makes no other.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Wilhelt, the Rotcleaver
+Diregraf Ghoul
+Memnite
+Lightning Bolt
+Mox Ruby
+Island x12
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wilhelt, the Rotcleaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose()
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zombie Token.Keywords = Decayed
+? Bot1.Battlefield.Zombie Token.Colors = Black
+? Bot1.Battlefield.Zombie Token.Power = 2
+? Bot1.Library.Count = 11
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Zombie Token)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Memnite; Mox Jet; Mox Ruby; Wilhelt, the Rotcleaver
+Bot1.Library.Count = 10

@@ -1,0 +1,88 @@
+# Wilhelt, the Rotcleaver: a Diregraf Ghoul given a decayed counter had decayed as it last was (CR 122.1b, 603.10a), so its death
+# makes no token. An opponent's Zombie dying makes none either.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Wilhelt, the Rotcleaver
+Diregraf Ghoul
+Mox Ruby
+Entomb
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Island x10
+Rot-Curse Rakshasa
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Diregraf Ghoul
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Wilhelt, the Rotcleaver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Diregraf Ghoul
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Rot-Curse Rakshasa)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Rot-Curse Rakshasa.Activate(X: 1)
+Bot1.Target(Bot1.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Diregraf Ghoul.Keywords = Decayed
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Ruby; Wilhelt, the Rotcleaver
+Bot2.Battlefield = Mox Jet
