@@ -1785,6 +1785,9 @@ impl<'a> Projector<'a> {
         if grant.more > 0 && spell {
             text.push_str(&format!(", a spell costs {{{}}} more", grant.more));
         }
+        if grant.less > 0 && spell {
+            text.push_str(&format!(", a spell costs {{{}}} less", grant.less));
+        }
         if grant.life_for_mana_value && spell {
             text.push_str(", a spell for life equal to its mana value");
         }
@@ -3449,7 +3452,7 @@ mod tests {
         }
     }
 
-    /// What a permission has a spell cost more (CR 601.2f: Lightstall Inquisitor's) is said of every card something of which can
+    /// What a permission has a spell cost more or less (CR 601.2f: Lightstall Inquisitor's, Urianger Augurelt's) is said of every card something of which can
     /// be cast, a land cast face down (CR 702.168b) or as its Adventure (CR 716.3) among them, and of no other land.
     #[test]
     fn a_permissions_added_cost_is_said_of_a_land_that_can_be_cast() {
@@ -3459,12 +3462,13 @@ mod tests {
             let you = PlayerId(0);
             let card = game.state.push_obj(Obj::new(cards.find(name).expect("the card"), you, Zone::exile(you)));
             game.state.zone_push(Zone::exile(you), card);
-            let grant = PlayGrant { more: 1, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
+            let grant = PlayGrant { more: 1, less: 2, lands: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST };
             game.state.permission_push(PlayPermission { what: Playable::Card(card), player: you, grant, by: Grant::new(card, AbilityRef::default()), turn: 0, timestamp: 0 });
             let mut handles = HandleSpace::new();
             let view = player_view(&game, you, &mut handles, &["Alice".into(), "Bob".into()], &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
             let seen = view.objects.iter().find(|o| o.handle == handles.handle(card)).expect("the card");
             assert_eq!(seen.play_permissions[0].text.contains("a spell costs {1} more"), said, "{name}: {}", seen.play_permissions[0].text);
+            assert_eq!(seen.play_permissions[0].text.contains("a spell costs {2} less"), said, "{name}: {}", seen.play_permissions[0].text);
         }
     }
 

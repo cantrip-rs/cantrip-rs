@@ -994,6 +994,7 @@ impl Way {
             any_color: route.terms.any_color,
             colorless_as_any_color: route.terms.colorless_as_any_color,
             more: u32::from(route.terms.more),
+            reduced: u32::from(route.terms.less),
             // A flashback a permission gives (Snapcaster Mage, CR 702.34a).
             flashback: route.terms.flashback,
             // A harmonize a permission gives (Songcrafter Mage, CR 702.180a).

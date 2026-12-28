@@ -166,6 +166,9 @@ pub(crate) struct CastParts {
     /// additional cost and what the permission adds (`WayCosts::extra` is their totals, without the permanents they take).
     pub(crate) way: Cost,
     pub(crate) owed: [Cost; 2],
+    /// The generic mana the permission it is cast by takes off the total (`CastTerms::reduced`), a change of its cost
+    /// (`cast_change`).
+    pub(crate) reduced: u32,
     /// Cast for its flashback cost (CR 702.34a, `casts_for_flashback`).
     pub(crate) flashback: bool,
 }
@@ -212,6 +215,7 @@ pub(super) fn cast_parts_by(
         way: cost,
         // A waterbend cost among them is paid with the mana, which `base` has (`Cost::bends`), and no step of its own.
         owed: [def.additional_cost.unwrap_or(Cost::NONE).without_bends(), by.additional.without_bends()],
+        reduced: terms.reduced,
         flashback: casts_for_flashback(whole, option.index, &terms, &by),
     })
 }
@@ -710,12 +714,10 @@ fn deltas_each(
             } else { 0 }
         } else { 0 }
     } else { 0 };
-    // What the parts of its own cost take off it by type (offering, CR 702.48a), once they are chosen.
-    let offered = match costed {
-        Costed::Spell(spell) => cx.g.offered.get().filter(|&(of, _)| of == spell).map(|(_, less)| less),
-        _ => None,
-    };
-    if sources.is_empty() && own.is_empty() && of_way.is_none() && ability_own.is_none() && !lasting && commander_tax == 0 && offered.is_none() {
+    // What its cast changes itself: the permission it is cast by, the parts of its own cost (`Game::cast_changes`).
+    let of_cast: Vec<CostDelta> =
+        cx.g.cast_changes.borrow().iter().filter(|&&(of, _)| matches!(costed, Costed::Spell(spell) if spell == of)).map(|&(_, delta)| delta).collect();
+    if sources.is_empty() && own.is_empty() && of_way.is_none() && ability_own.is_none() && !lasting && commander_tax == 0 && of_cast.is_empty() {
         return Deltas::NONE;
     }
     let view;
@@ -791,8 +793,8 @@ fn deltas_each(
     if let Some(change) = of_way {
         add(change(q, id, player, costed, targets));
     }
-    if let Some(less) = offered {
-        add(CostDelta { less, ..CostDelta::NONE });
+    for delta in of_cast {
+        add(delta);
     }
     // Asked as the ability it is (CR 607.5).
     if let Some((change, ability, by)) = ability_own {
@@ -1509,7 +1511,7 @@ pub(crate) fn most_less(cx: &Cx, player: PlayerId, card: ObjectId, cost: &Cost) 
 
 /// What the parts of `cost` that take mana of each type off its total (`PayRule::less_mana`: offering's sacrifice, CR 702.48a) could
 /// take off casting `card`, each different mana cost with the objects that have it among those they may take now: what one
-/// permanent takes off leaves a total another's would not, so the advice judges each apart (`offered`). None where there is no
+/// permanent takes off leaves a total another's would not, so the advice judges each apart (`cast_change`). None where there is no
 /// such object.
 pub(crate) fn mana_less(cx: &Cx, player: PlayerId, card: ObjectId, cost: &Cost) -> Vec<(ManaCost, Vec<ObjectId>)> {
     let asker = Asker::spell(card, player);
@@ -1571,21 +1573,26 @@ pub(crate) fn as_reduction(cost: ManaCost) -> ManaCost {
     out
 }
 
-/// While the value lives, casting `card` is judged with `less` taken off its total by what a part of its cost takes
-/// (`Game::offered`, `mana_less`): the total the cast would come to if that were chosen (advice, CR 601.2b, 601.2f).
-pub(crate) struct Offered<'a> {
-    cell: &'a std::cell::Cell<Option<(ObjectId, ManaCost)>>,
-    was: Option<(ObjectId, ManaCost)>,
+/// While the value lives, casting `card` is judged with `delta` one more of the changes its cast makes itself
+/// (`Game::cast_changes`): the total the cast would come to by that permission (`CastParts::reduced`) or if that were chosen
+/// (`mana_less`; advice, CR 601.2b, 601.2f). One that lives inside another's adds to it, and ends first.
+pub(crate) struct CastChange<'a> {
+    changes: &'a std::cell::RefCell<Vec<(ObjectId, CostDelta)>>,
+    was: usize,
 }
 
-pub(crate) fn offered<'a>(cx: &'a Cx, card: ObjectId, less: ManaCost) -> Offered<'a> {
-    let cell = &cx.g.offered;
-    Offered { cell, was: cell.replace(Some((card, less))) }
+pub(crate) fn cast_change<'a>(cx: &'a Cx, card: ObjectId, delta: CostDelta) -> CastChange<'a> {
+    let changes = &cx.g.cast_changes;
+    let was = changes.borrow().len();
+    if delta != CostDelta::NONE {
+        changes.borrow_mut().push((card, delta));
+    }
+    CastChange { changes, was }
 }
 
-impl Drop for Offered<'_> {
+impl Drop for CastChange<'_> {
     fn drop(&mut self) {
-        self.cell.set(self.was);
+        self.changes.borrow_mut().truncate(self.was);
     }
 }
 

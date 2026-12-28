@@ -709,11 +709,12 @@ pub struct Game {
     /// goes no further once its caster or the spell leaves the game (`Cx::still_casting`). Cleared as each frame
     /// begins. Bookkeeping of a call.
     pub(crate) casting: Option<Casting>,
-    /// What the parts of a spell's cost take off its total in mana of each type (`PayRule::less_mana`: offering, CR 702.48a): the
-    /// spell being cast, once what they take is chosen (CR 601.2b), or the card the advice judges as cast so
-    /// (`cast::cost::offered`). One of the spell's cost changes from then on (`deltas_each`), so whatever works out a total has it
-    /// off. Cleared as each frame begins. Bookkeeping of a call.
-    pub(crate) offered: std::cell::Cell<Option<(ObjectId, ManaCost)>>,
+    /// The cost changes the cast of a spell makes itself (CR 601.2f), each effect's its own: what the permission it is cast by takes
+    /// off (`CastTerms::reduced`), and what the parts of its cost take off in mana of each type once what they take is chosen
+    /// (`PayRule::less_mana`: offering, CR 702.48a). Of the spell being cast, or of the card the advice judges as cast so
+    /// (`cast::cost::cast_change`). Each is one of the spell's cost changes from then on (`deltas_each`), so whatever works out a
+    /// total has it. Cleared as a cast begins. Bookkeeping of a call; empty, and nothing allocated, in nearly every cast.
+    pub(crate) cast_changes: std::cell::RefCell<Vec<(ObjectId, CostDelta)>>,
     /// What flashback has to do with the spell being cast (CR 702.34a, `FlashbackCast`), from when it is put on the stack, or with the
     /// card the advice judges as cast so (`cast::cost::judged_flashback`). Cleared as each frame begins. Bookkeeping of a call.
     pub(crate) flashback_cast: std::cell::Cell<Option<FlashbackCast>>,
@@ -867,7 +868,7 @@ impl Clone for Game {
             spells_as_cast: Default::default(),
             own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
-            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
+            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
     }
 }
@@ -891,7 +892,7 @@ impl Game {
             own_text: self.own_text.clone(), producible_path: Default::default(), hypothetical_chance: None,
             effect_words: self.effect_words.clone(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
-            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
+            effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
     }
 
@@ -920,7 +921,7 @@ impl Game {
         self.at_once = false;
         self.choices_waiting.clear();
         self.casting = None;
-        self.offered.set(None);
+        self.cast_changes.get_mut().clear();
         self.flashback_cast.set(None);
         self.asking_anew = None;
         self.one_event = OneEvent::NONE;
@@ -1112,7 +1113,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
+        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -1236,7 +1237,7 @@ impl Game {
             self.at_once = false;
             self.choices_waiting.clear();
             self.casting = None;
-            self.offered.set(None);
+            self.cast_changes.get_mut().clear();
             self.flashback_cast.set(None);
             // A declaration a run stopped in is declared again by that run (`turn::declare_attackers`); after `Game::goto` left it
             // for another position it is none.
@@ -1626,7 +1627,7 @@ impl Game {
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
         let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, offered: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
+        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll

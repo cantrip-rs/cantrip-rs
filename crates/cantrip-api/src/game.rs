@@ -166,6 +166,9 @@ pub struct CastTerms {
     pub colorless_as_any_color: bool,
     /// Generic mana added to its cost (CR 601.2f).
     pub more: u32,
+    /// Generic mana taken off its total cost (CR 601.2f, 118.7a), one of the reductions applied after every increase: what the
+    /// permission it is cast by takes off (`PlayGrant::less`, Urianger Augurelt's).
+    pub reduced: u32,
     /// Mana added to its cost beside `more`, its colors included (CR 118.8, 601.2f): "by paying {R}{R} in addition to its other
     /// costs" (Ogre Battlecaster). It is owed whatever the spell is cast for, and is no part of its mana cost.
     pub added: ManaCost,

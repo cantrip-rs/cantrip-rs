@@ -198,7 +198,7 @@ pub(crate) fn cast(
     by: CastBy,
     resolving: bool,
 ) -> R<()> {
-    let CastTerms { instead, any_type, any_color, colorless_as_any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
+    let CastTerms { instead, any_type, any_color, colorless_as_any_color, exile_instead, flashback, harmonize, life, discard: _, waterbend: bent, more, reduced, added, less, copy: _, way: _, caster: _, if_able: _, land_mana_only: _ } = terms;
     // An {X} the cost paid instead defines (`ManaCost::x_defined`, CR 107.3c: Hama, the Bloodbender's "where X is its mana
     // value"), or the alternative cost another object gives does (Kentaro, the Smiling Cat's), is announced by no one: the cast
     // pays the generic mana it comes to, and the total contains {X} (below).
@@ -315,7 +315,12 @@ pub(crate) fn cast(
         o.cast_from = Some(from);
     });
     cx.g.casting = Some(crate::Casting { player, spell, colorless_as_any_color });
-    cx.g.offered.set(None);
+    let changes = cx.g.cast_changes.get_mut();
+    changes.clear();
+    // What the permission it is cast by takes off the total (CR 601.2f): one of the spell's cost changes from here on.
+    if reduced > 0 {
+        changes.push((spell, CostDelta::less(reduced)));
+    }
     cx.g.flashback_cast.set(Some(crate::FlashbackCast { spell, for_its_cost: for_flashback, had: had_flashback }));
     // Its cost is owed where that permission is all that lets it be cast now (CR 601.2b, 118.8): the other permissions are
     // judged on the spell it is on the stack.
@@ -490,7 +495,9 @@ pub(crate) fn cast(
     // What they take off in mana of each type (offering, CR 702.48a-c) is one more of the spell's cost changes: applied with the
     // others wherever the total is worked out from here on, as it is announced and as it is determined (CR 601.2f).
     let off_mana = lessened.iter().fold(ManaCost::ZERO, |sum, l| sum.plus(&l.off_mana(cx, player, spell)));
-    cx.g.offered.set((!off_mana.is_zero()).then_some((spell, off_mana)));
+    if !off_mana.is_zero() {
+        cx.g.cast_changes.get_mut().push((spell, CostDelta::less_mana(off_mana)));
+    }
     // The permanent such a part taps for the cost (harmonize's creature), which makes no mana for it (CR 601.2h): one at most, as
     // harmonize taps up to one (CR 702.180a).
     let tapped_less = lessened.iter().filter(|l| l.part.rule.does.act == pay::Act::Tap).flat_map(|l| l.objects.iter().copied()).next();

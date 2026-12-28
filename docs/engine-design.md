@@ -2692,7 +2692,7 @@ every X and every other number a cost has. So:
   determines the total (CR 601.2f), and each is only sacrificed or tapped as the total is paid; and the cards exiled from a hand
   to cost less (March of Otherworldly Light's), whose number does. Each is a part that takes something off the total
   (`PayRule::less`, an amount of generic mana; `PayRule::less_mana`, mana of each type: offering's sacrificed permanent's mana
-  cost, one more of the spell's cost changes from then on, `Game::offered`), chosen as its cost is announced (`cast::announce::announce_less`, before X and the targets) and paid with the
+  cost, one more of the spell's cost changes from then on, `Game::cast_changes`), chosen as its cost is announced (`cast::announce::announce_less`, before X and the targets) and paid with the
   rest (the step's `objects`); one whose number alone was announced (`Less::fixed` false) is chosen again as it is paid where
   what may pay it changed meanwhile.
 - **Chosen as the cost is paid, after the mana abilities:** every other permanent, card or counter - an additional cost's
