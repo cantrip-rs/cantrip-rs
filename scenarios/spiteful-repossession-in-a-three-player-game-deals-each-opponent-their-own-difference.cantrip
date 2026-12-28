@@ -1,0 +1,43 @@
+# "Damage to each opponent who controls more lands than you equal to the difference. Then create a number of Treasure tokens equal to
+# the damage dealt this way." Bot1 has no land, Bot2 two and Bot3 one: 2 and 1 damage, and three Treasures.
+
+[Bot1 Deck]
+Gleemox x5
+Spiteful Repossession
+Memnite x25
+
+[Bot2 Deck]
+Island x25
+
+[Bot3 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Spiteful Repossession.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 19
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Battlefield.Treasure Token#4 = (absent)
