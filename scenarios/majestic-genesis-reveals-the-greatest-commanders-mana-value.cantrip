@@ -1,0 +1,67 @@
+# Halana (mana value 4) and Armix (3) are Bot1's commanders: four cards are revealed. Memnite, Pacifism and Island enter
+# together, the Aura on Bot2's Grizzly Bears (CR 303.4f); Shock is no permanent card, and Ornithopter is the fifth card.
+
+[Format]
+Commander
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Commander]
+Halana, Kessig Ranger
+Armix, Filigree Thrasher
+
+[Bot1 Deck]
+Gleemox x8
+Majestic Genesis
+Island x5
+Forest
+Memnite
+Pacifism
+Shock
+Island
+Ornithopter
+Island x20
+
+[Bot2 Commander]
+Juggernaut
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Majestic Genesis.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Revealed = Island; Memnite; Pacifism; Shock
+! Bot1.Choose(Shock)
+Bot1.Choose(Memnite; Pacifism; Island)
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Pacifism.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Island.ManaValue = 0
+Bot1.Graveyard = Majestic Genesis
