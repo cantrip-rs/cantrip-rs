@@ -1,0 +1,36 @@
+# Dual Shot ({R}) with one target (up to two): only the Ornithopter takes 1 damage; the Monastery Swiftspear is not targeted and takes nothing.
+# The Ornithopter chosen twice is refused first (CR 115.3).
+
+[Bot1 Deck]
+Dual Shot
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dual Shot.Cast
+! Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 1
+Bot2.Battlefield.Monastery Swiftspear.Damage = 0
+Bot2.Life = 20

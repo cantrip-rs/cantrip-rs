@@ -1,0 +1,26 @@
+# Dual Shot ({R}): "up to two target creatures" may be none (CR 601.2c). Bot1 casts it at instant speed with only its own Ornithopter on the
+# battlefield, chooses no target, and the Ornithopter is dealt nothing.
+
+[Bot1 Deck]
+Dual Shot
+Mox Ruby
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dual Shot.Cast
+Bot1.Target(Count: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Graveyard = Dual Shot

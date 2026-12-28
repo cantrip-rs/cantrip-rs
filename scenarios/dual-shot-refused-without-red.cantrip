@@ -1,0 +1,19 @@
+# Dual Shot ({R}) is refused with only an Island (blue) as a mana source. Bot2's Ornithopter takes no damage and Bot2 stays at 20.
+
+[Bot1 Deck]
+Dual Shot
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Dual Shot.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
