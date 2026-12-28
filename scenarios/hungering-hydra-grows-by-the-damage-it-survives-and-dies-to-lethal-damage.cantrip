@@ -1,0 +1,70 @@
+# Hungering Hydra cast with X = 3 enters as a 3/3 with three +1/+1 counters and can be blocked by one creature only (CR 509.1b).
+# Shock deals it 2: it survives and gets two more counters (5/5, 2 damage). Lightning Bolt deals it 3 more, lethal with the 2
+# already marked: it dies, and the counters its trigger would put go nowhere (it must survive the damage to get them).
+
+[Bot1 Deck]
+Hungering Hydra
+Black Lotus
+Mox Emerald
+Shock
+Lightning Bolt
+Mox Ruby
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hungering Hydra.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hungering Hydra.Power = 3
+[T5 Bot1.Main1]
+Bot1.Attack(Hungering Hydra > Bot2)
+! Bot2.Block(Memnite > Hungering Hydra; Ornithopter > Hungering Hydra)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main2]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Hungering Hydra)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hungering Hydra.Counters.PlusOnePlusOne = 5
+? Bot1.Battlefield.Hungering Hydra.Damage = 2
+
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Hungering Hydra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Hungering Hydra.Colors = Green
+Bot1.Battlefield.Hungering Hydra = (absent)
