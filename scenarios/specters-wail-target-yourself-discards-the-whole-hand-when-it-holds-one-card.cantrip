@@ -1,0 +1,33 @@
+# "Target player discards a card at random" aimed at its caster: Bot1 holds one card (Swamp) when Specter's Wail resolves. A hand with one
+# card is taken whole, with no random choice (CR 701.9b), so no die is needed. Mox Jet and Mox Pearl pay for the Wail.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Specter's Wail
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Specter's Wail.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Specter's Wail; Swamp
+Bot2.Hand.Count = 7

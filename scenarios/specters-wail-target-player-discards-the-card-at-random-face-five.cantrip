@@ -1,0 +1,37 @@
+# Specter's Wail: "Target player discards a card at random" (CR 701.9b). Bot2 holds seven cards, and face 5 of a die of
+# seven sides picks the fifth, Swamp. Bot2 chooses nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Specter's Wail
+Swamp x20
+
+[Bot2 Deck]
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island
+Island
+Island x13
+
+[Dice]
+5
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Specter's Wail.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand = Island; Forest; Mountain; Plains; Island; Island
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard = Specter's Wail
