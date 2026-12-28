@@ -1,0 +1,62 @@
+# Patriar's Seal: "{T}: Add one mana of any color." and "{1}, {T}: Untap target legendary creature you control." Its mana
+# ability adds exactly one mana of the chosen color; the untap targets neither a nonlegendary creature nor the opponent's
+# legendary one, and untaps your own attacker.
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Patriar's Seal
+Isamaru, Hound of Konda
+Grizzly Bears
+Plains
+Plains x20
+[Bot2 Deck]
+Isamaru, Hound of Konda
+Plains x20
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Patriar's Seal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Patriar's Seal.Activate(Color: U)
+? Bot1.Mana = {U}
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Patriar's Seal.Activate(Bot1.Battlefield.Grizzly Bears)
+! Bot1.Battlefield.Patriar's Seal.Activate(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = true
+Bot1.Battlefield.Patriar's Seal.Activate(Bot1.Battlefield.Isamaru, Hound of Konda; Ability: Untap)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = false
+Bot1.Battlefield.Patriar's Seal.Tapped = true
+Bot1.Mana =

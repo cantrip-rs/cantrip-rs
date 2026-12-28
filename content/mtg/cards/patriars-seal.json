@@ -1,0 +1,6 @@
+{
+  "name": "Patriar's Seal",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add one mana of any color.\n{1}, {T}: Untap target legendary creature you control."
+}
