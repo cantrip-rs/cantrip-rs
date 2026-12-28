@@ -1,0 +1,85 @@
+# Vorel of the Hull Clade: a Walking Ballista (an artifact creature) with two +1/+1 counters and one charge counter has four and
+# two after "Double the number of each kind of counter" (CR 701.10e, the ruling). A Gemstone Mine (a land) goes from three
+# to six and a Mox Pearl (an artifact) from three to six; Luminarch Ascension, an enchantment, can't be the target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Vorel of the Hull Clade
+Walking Ballista
+Coretapper
+Gemstone Mine
+Luminarch Ascension
+Forest x20
+
+[Bot2 Deck]
+Forest x7
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vorel of the Hull Clade.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Choose(Confirm X)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Coretapper.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Gemstone Mine.Play
+Bot1.Battlefield.Coretapper.Activate(Walking Ballista; Ability: {T})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Vorel of the Hull Clade.Activate(Walking Ballista)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Luminarch Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Vorel of the Hull Clade.Activate(Luminarch Ascension)
+Bot1.Battlefield.Vorel of the Hull Clade.Activate(Gemstone Mine)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Coretapper.Activate(Mox Pearl; Ability: {T})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Coretapper.Activate(Mox Pearl; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Vorel of the Hull Clade.Activate(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 11
+Bot1.Battlefield.Gemstone Mine.Counters.Mining = 6
+Bot1.Battlefield.Mox Pearl.Counters.Charge = 6
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Walking Ballista.Counters.Charge = 2
