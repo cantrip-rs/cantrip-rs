@@ -1,0 +1,27 @@
+# Prismari Campus taps for {R} on turn three (the other colour it adds); the mana pool then holds {R}.
+[Bot1 Deck]
+Prismari Campus
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Plains
+Mountain
+Forest
+Swamp
+Island x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Prismari Campus.Play
+? Bot1.Battlefield.Prismari Campus.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prismari Campus.Activate(Ability: Add; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Battlefield.Mox Ruby.Activate
+[Expect]
+Bot1.Battlefield.Prismari Campus.Tapped = true
