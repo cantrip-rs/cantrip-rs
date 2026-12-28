@@ -1,0 +1,49 @@
+# Charisma's trigger takes any creature the enchanted creature damages, artifact or not (CR 603.1). The Phyrexian Walker scenario only
+# shows an artifact creature being taken, so this one uses Wall of Roots (a 0/5 green Plant Wall, not an artifact). Bot2 blocks Bot1's
+# enchanted Memnite (1/1) with the Wall: the Memnite deals 1 damage to the Wall and the Wall deals no damage back, so the Memnite
+# survives. Bot1 gains control of the Wall for as long as the Aura remains on the battlefield (CR 611.2b). The Wall keeps the 1 damage.
+
+[Bot1 Deck]
+Memnite
+Charisma
+Island x17
+
+[Bot2 Deck]
+Wall of Roots
+Forest x17
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Roots.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Charisma.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Wall of Roots > Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wall of Roots.Damage = 1
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Island; Island; Island; Memnite; Charisma; Wall of Roots
