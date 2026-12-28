@@ -1,0 +1,38 @@
+# Abrupt Decay can't be countered: Dream Fracture still has Bot2 draw, then Bot1, and the Decay resolves, destroying the
+# Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Dream Fracture
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Abrupt Decay
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Abrupt Decay.Cast(Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Dream Fracture.Cast(Stack.Abrupt Decay)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Hand.Count = 6
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 6

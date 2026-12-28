@@ -1,0 +1,6 @@
+{
+  "name": "Dream Fracture",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Its controller draws a card.\nDraw a card."
+}
