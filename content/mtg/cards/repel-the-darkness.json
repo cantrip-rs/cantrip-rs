@@ -1,0 +1,6 @@
+{
+  "name": "Repel the Darkness",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Tap up to two target creatures.\nDraw a card."
+}
