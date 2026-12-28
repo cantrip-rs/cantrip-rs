@@ -1,0 +1,41 @@
+# Sonic the Hedgehog ({1}{U}{R}{W}, 2/4 haste): "Whenever a creature you control with flash or haste is dealt damage, create a tapped
+# Treasure token." (CR 120.2, 111.10a, 702.10). Bot1 casts Sonic on turn 1. On turn 2 Bot2 casts Lightning Bolt at Sonic: 3 damage is
+# noncombat damage and Sonic has haste, so the trigger makes one Treasure, which enters tapped. Sonic survives with 3 damage (2/4).
+
+[Bot1 Deck]
+Gleemox x5
+Sonic the Hedgehog
+Island x20
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Sonic the Hedgehog.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Target: Sonic the Hedgehog)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Treasure Token.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Sonic the Hedgehog.Power = 2
+Bot1.Battlefield.Sonic the Hedgehog.Toughness = 4
+Bot1.Battlefield.Treasure Token.Tapped = true
