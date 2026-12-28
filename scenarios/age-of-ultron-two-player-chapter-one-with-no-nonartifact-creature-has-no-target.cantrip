@@ -1,0 +1,68 @@
+# Age of Ultron, chapter I: "for each opponent, destroy up to one target nonartifact creature that player controls". Bot2's only
+# creature is an Ornithopter, an artifact creature, so there is no legal target and the "up to one" is zero: nothing is asked and
+# nothing is destroyed. Chapter II makes one Robot Villain (one opponent); chapter III gives it deathtouch and a +1/+1 counter, and
+# Bot2's Ornithopter gets nothing from it. The Saga is sacrificed after III. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Ornithopter
+Age of Ultron
+Swamp
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Ornithopter
+Forest x19
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Age of Ultron.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 0
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Age of Ultron.Counters.Lore = 2
+? Bot1.Battlefield.Robot Villain Token.Power = 2
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Age of Ultron.Counters.Lore = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Robot Villain Token.Power = 3
+? Bot1.Battlefield.Robot Villain Token.Keywords = Deathtouch
+? Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Age of Ultron = (absent)
+Bot1.Graveyard = Age of Ultron; Black Lotus
+Bot1.Battlefield.Robot Villain Token.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield = Ornithopter
+Stack.Count = 0
