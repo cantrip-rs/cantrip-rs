@@ -4264,6 +4264,14 @@ pub fn this_or_another_creature_you_control_with_flying_enters(q: &dyn Query, me
     Fired::about(Target::Object(*new))
 }
 
+/// "Whenever another [color] creature you control enters" (CR 603.6a, 105.2): `another_creature_you_control_enters`, the creature
+/// being of the color as it enters (the layers give it). `COLOR` is a `Color` as `u8`, a word of this permanent's own text
+/// (CR 612.2). Foundry Street Denizen (red), Sage's Row Denizen (blue) and Shadow Alley Denizen (black) print it.
+pub fn another_creature_of_color_you_control_enters<const COLOR: u8>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    another_creature_you_control_enters(q, me, event)
+        .filter(|fired| fired.subject.object().is_some_and(|c| q.chars(c).colors.has(q.words(me.source).color(Color::ALL[COLOR as usize]))))
+}
+
 /// Card-type sets for the `TYPES` parameter of the "[types] dies" and "[types] enters" matchers: `TypeSet(..).0`, an object
 /// qualifying if it has any one of them. Card types are no words a text-changing effect can change (CR 612.2), so the set is
 /// fixed.

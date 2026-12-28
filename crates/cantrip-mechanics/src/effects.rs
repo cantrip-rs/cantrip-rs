@@ -69,7 +69,7 @@ pub fn counter_first_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
 /// "Counter target spell. Its controller mills N cards." (CR 701.6, 701.17a, 608.2h): "its controller" is the player who controlled
 /// the spell on the stack, read before it is countered, so a stolen spell's controller mills and not its owner; a spell that
 /// can't be countered is still a legal target and its controller still mills (the rulings); a target that is no longer legal
-/// does nothing at all (CR 608.2b). Didn't Say Please and Thought Collapse (three) and Psychic Strike (two) print it.
+/// does nothing at all (CR 608.2b). Didn't Say Please and Thought Collapse (three), Countermand (four) and Psychic Strike (two) print it.
 pub fn counter_first_target_then_its_controller_mills<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
     let its_controller = g.controller(spell);
@@ -4249,12 +4249,61 @@ pub fn that_player_mills_that_many(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "That player mills N cards" (CR 701.17a): the player the trigger is about, whoever controls the source. Memory Erosion,
+/// Curse of the Bloody Tome and Shriekgeist (two), Worry Beads, Sewer Nemesis and Reef Pirates (one) print it.
+pub fn that_player_mills<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = item.subject.player() {
+        g.mill(player, N);
+    }
+    Ok(())
+}
+
+/// "Defending player mills N cards" (CR 701.17a, 508.5): the player this creature attacks, or the controller of the planeswalker
+/// or the protector of the battle it attacks, still so once it has left combat. Nemesis of Reason (ten), Specimen Freighter (four)
+/// and Flint Golem (three) print it.
+pub fn defending_player_mills<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = g.defending_player(item.object) {
+        g.mill(player, N);
+    }
+    Ok(())
+}
+
 /// "Target player mills N cards" (CR 701.17a): the player the item targeted first, if it is still a legal target as it resolves
 /// (CR 608.2b). Breaking // Entering (eight), Ipnu Rivulet and Restless Reef (four), Masters & Councillors (three) and
 /// Scavenger's Talent (two) print it.
 pub fn target_player_mills<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(player) = crate::targets::player(g, item, 0) {
         g.mill(player, N);
+    }
+    Ok(())
+}
+
+/// "Target player mills X cards" (CR 701.17a, 107.3a): X is the value the item carries, zero included - the one announced for its
+/// cost, or the one a reflexive trigger was counted with. Sands of Delirium ({X} in its cost) and The Ancient One (the discarded
+/// card's mana value) print it.
+pub fn target_player_mills_x(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.mill(player, item.x);
+    }
+    Ok(())
+}
+
+/// "Target player mills that many cards" (CR 701.17a): the amount the trigger carries. Screaming Swarm (the creatures you attacked
+/// with) and Towering-Wave Mystic (the damage it dealt) print it.
+pub fn target_player_mills_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        g.mill(player, item.data[0]);
+    }
+    Ok(())
+}
+
+/// "Target player mills half their library, rounded up" (CR 701.17a, 107.1a): half the library as the item resolves, so cards
+/// drawn or added in response count: the only card of a library of one, none of an empty one. Kitsune's Technique and Fleet
+/// Swallower print it.
+pub fn target_player_mills_half_rounded_up(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        let half = crate::half_of_library_rounded_up(g, player);
+        g.mill(player, half);
     }
     Ok(())
 }
@@ -4315,6 +4364,14 @@ pub fn target_player_mills_then_draw<const N: u32>(g: &mut dyn Game, item: &Stac
     target_player_mills::<N>(g, item)?;
     g.end_sentence();
     draw_a_card(g, item)
+}
+
+/// "Draw D cards. Target player mills M cards" (CR 608.2c, 121.1, 701.17a): in that order, so a controller who targets themself
+/// draws the top cards and mills the ones below them. Thassa's Bounty and Weight of Memory (three, three) and Jace, Memory Adept
+/// (one, one) print it.
+pub fn you_draw_then_target_player_mills<const DRAW: u32, const MILL: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    draw(g, item, DRAW)?;
+    target_player_mills::<MILL>(g, item)
 }
 
 /// "Discard any number of cards, then draw that many cards plus one" (CR 701.9, 121.1): the controller chooses how many as it

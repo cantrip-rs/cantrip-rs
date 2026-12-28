@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::choose;
+use cantrip_mechanics::{choose, effects};
 use cantrip_oracle as oracle;
 
 /// "As this creature enters, choose a player." (CR 614.12a)
@@ -23,13 +23,6 @@ fn the_chosen_player_casts_a_spell(q: &dyn Query, me: &Asker, event: &Event) -> 
     }
 }
 
-fn that_player_mills_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(player) = item.subject.player() {
-        g.mill(player, 1);
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     enters: Some(choose_a_player),
     statics: &[characteristic_defining(
@@ -40,7 +33,7 @@ pub static CARD: CardDef = CardDef {
     .lost_pt(0, 0)],
     abilities: &[triggered(
         when_asked(EventMask::SPELL_CAST, the_chosen_player_casts_a_spell),
-        that_player_mills_a_card,
+        effects::that_player_mills::<1>,
         "Whenever the chosen player casts a spell, that player mills a card.",
     )],
     ..oracle::SEWER_NEMESIS

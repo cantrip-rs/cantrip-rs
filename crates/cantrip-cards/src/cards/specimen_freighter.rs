@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{statics, station, targets, triggers};
+use cantrip_mechanics::{effects, statics, station, targets, triggers};
 use cantrip_mechanics::triggers::THIS_ENTERS;
 use cantrip_oracle as oracle;
 
@@ -15,15 +15,6 @@ fn non_spacecraft_creature(q: &dyn Query, asker: &Asker, t: Target) -> bool {
 /// (CR 608.2b, 400.7); none chosen or still legal, nothing happens.
 fn return_them(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.return_to_hand(&targets::legal_objects(g, item));
-    Ok(())
-}
-
-/// "Defending player mills four cards" (CR 701.17a, 508.5): the player this Spacecraft attacked, from the attack it made
-/// (`Query::defending_player`), also after it has left combat.
-fn defending_player_mills(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(player) = g.defending_player(item.object) {
-        g.mill(player, 4);
-    }
     Ok(())
 }
 
@@ -52,7 +43,7 @@ pub static CARD: CardDef = CardDef {
     // The 9+ striation's attack trigger (CR 722.2a).
     delayed: &[triggered(
         triggers::THIS_ATTACKS,
-        defending_player_mills,
+        effects::defending_player_mills::<4>,
         "Whenever this Spacecraft attacks, defending player mills four cards.",
     )],
     ..oracle::SPECIMEN_FREIGHTER

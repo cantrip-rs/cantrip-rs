@@ -8,8 +8,7 @@ fn this_or_another_black_creature_you_control_enters(q: &dyn Query, me: &Asker, 
     if triggers::this_enters(q, me.source, event).is_some() {
         return Fired::PLAIN;
     }
-    triggers::another_creature_you_control_enters(q, me, event)
-        .filter(|fired| fired.subject.object().is_some_and(|c| q.chars(c).colors.has(q.words(me.source).color(Color::Black))))
+    triggers::another_creature_of_color_you_control_enters::<{ Color::Black as u8 }>(q, me, event)
 }
 
 /// "Sacrifice another black creature" (CR 602.2b, 701.21a).

@@ -26,22 +26,13 @@ fn loot_then_mill_for_it(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     Ok(())
 }
 
-/// "Target player mills cards equal to its mana value" (CR 701.17a, 202.3e): the count the reflexive ability carries, the discarded
-/// card's mana value where it went ({X} counts as 0); the player is milled only if still a legal target as this resolves (CR 608.2b).
-fn target_player_mills_its_mana_value(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if let Some(player) = targets::player(g, item, 0) {
-        g.mill(player, item.x as u32);
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
         cost("{2}{U}{B}"),
         loot_then_mill_for_it,
         "{2}{U}{B}: Draw a card, then discard a card. When you discard a card this way, target player mills cards equal to its mana value.",
     )],
-    delayed: &[delayed_trigger(target_player_mills_its_mana_value, "When you discard a card this way, target player mills cards equal to its mana value.")
+    delayed: &[delayed_trigger(effects::target_player_mills_x, "When you discard a card this way, target player mills cards equal to its mana value.")
         .targets(&[targets::PLAYER])],
     attack_rules: &[attacks_only_with_descend_8],
     block_rules: &[blocks_only_with_descend_8],

@@ -2,18 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Target player mills that many cards" (CR 701.17a, 608.2b): as many as the creatures declared.
-fn target_player_mills_that_many(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    g.mill(player, item.data[0]);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::ATTACKERS_DECLARED, triggers::you_attack_counting_attackers),
-            target_player_mills_that_many,
+            effects::target_player_mills_that_many,
             "Whenever you attack with one or more creatures, target player mills that many cards.",
         )
         .targets(&[targets::PLAYER]),
