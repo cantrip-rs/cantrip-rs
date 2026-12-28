@@ -1,0 +1,70 @@
+# Night Shift of the Living Dead makes a 1 into 0. Bot1 chooses the 0: Ornithopter, of power 0, is destroyed; Phyrexian Walker, -2/1 with
+# Attempted Murder's two counters, has less than 0 and stays. The 5 makes five Knights. On turn 3 Bot1 makes a 1 into 0 again and
+# chooses the 6 beside it: no Knight more, and the 2/2s stay.
+
+[Variant]
+Bot1: hand 15; maximum 30
+
+[Bot1 Deck]
+Black Lotus x7
+Swamp
+Phyrexian Walker
+Ornithopter
+Night Shift of the Living Dead
+Attempted Murder
+Valiant Endeavor x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+2; 1; 5; 6; 1
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Attempted Murder.Cast(Phyrexian Walker; X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Valiant Endeavor.Cast
+Bot1.Modes(to make it 0)
+Bot1.Modes(result 0)
+[Bot1.Main2]
+? Bot1.Battlefield.Ornithopter = (absent)
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+? Bot1.Battlefield.Knight Token#5.Power = 2
+? Bot1.Battlefield.Knight Token#6 = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Valiant Endeavor.Cast
+Bot1.Modes(Keep the result 6)
+Bot1.Modes(to make it 0)
+Bot1.Modes(result 6)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Knight Token#5.Power = 2
+Bot1.Battlefield.Knight Token#6 = (absent)
+Bot1.Battlefield.Phyrexian Walker.Toughness = 1

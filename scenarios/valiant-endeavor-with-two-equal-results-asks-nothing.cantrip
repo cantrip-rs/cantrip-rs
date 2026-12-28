@@ -1,0 +1,56 @@
+# Two 3s: there is one result to choose, so nothing is asked. Bot2's Juggernaut goes, Grizzly Bears of power 2 stays, and there are three
+# Knights, blue ones: Sleight of Mind made "white" blue on the stack (CR 612.2a).
+
+[Variant]
+Bot2: hand 8; maximum 30
+
+[Bot1 Deck]
+Black Lotus x2
+Island
+Valiant Endeavor
+Sleight of Mind
+Island x12
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Jet
+Grizzly Bears
+Juggernaut
+Island x20
+
+[Dice]
+3; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Juggernaut.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Valiant Endeavor.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Valiant Endeavor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes
+
+[Expect]
+Bot2.Battlefield = Mox Jet; Grizzly Bears
+Bot1.Battlefield = Island; Knight Token; Knight Token; Knight Token
+Bot1.Battlefield.Knight Token#3.Colors = Blue
