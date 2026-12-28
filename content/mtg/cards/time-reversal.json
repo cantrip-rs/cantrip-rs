@@ -1,0 +1,6 @@
+{
+  "name": "Time Reversal",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Each player shuffles their hand and graveyard into their library, then draws seven cards. Exile Time Reversal."
+}

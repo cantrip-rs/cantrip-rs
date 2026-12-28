@@ -1,0 +1,35 @@
+# Time Reversal: each player's hand and graveyard go into their library and each draws seven; Bot2, with an empty graveyard,
+# too. Time Reversal is exiled, not shuffled in.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Island
+Time Reversal
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Time Reversal.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 7
+Bot2.Hand.Count = 7
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 18
+Bot2.Library.Count = 23
+Exile = Time Reversal
