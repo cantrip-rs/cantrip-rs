@@ -4284,9 +4284,13 @@ every symbol any unit pays being generic there. Generic mana, X's part and {S} (
 (`spending::GENERIC`), and a unit that can't pay generic costs (`ManaRestriction::pays_generic`, CR 106.6) doesn't pay what is
 marked: a view keeps count of the symbols it made generic (`ManaCost::as_generic`, `Symbol::Any`), which it does pay (CR 609.4b), and a
 {2/W} is announced before mana pays it, so that only its colored half is (CR 107.4e). Only a player who has such mana has their
-pool and what they could make matched as a flow for it (`Spending::telling_apart`, `Available::tells_apart`); a unit
-that could pay a symbol or generic mana then pays whichever leaves less of the rest unpaid, and a creature tapped for convoke {1} rather
-than its color where that does. Whichever symbols the creatures tapped for convoke pay is the payer's choice (CR 702.51a): the payment
+pool and what they could make matched as a flow for it (`Spending::telling_apart`, `Available::tells_apart`).
+
+The mana a player spends by hand is judged as a set, never bound unit by unit to symbols: the payment keeps every way the units spent
+so far may have paid (`Way`: what is still owed, of the whole and of the mana cost's share, and what of each type went on X; `unit_pays`
+gives what one more unit may leave, `spend_unit` the ways after it), and offers what pays something in any of them that the pool can
+complete. So {R}, {R}, {B} pay {B/R}{R/G} and a generic in that order as in any other. A cost with no hybrid symbol, paid with ordinary
+mana, has one way, and costs what it did. Whichever symbols the creatures tapped for convoke pay is the payer's choice (CR 702.51a): the payment
 offers the mana each way leaves asked for (`convoked_ways`) and pays by itself only where every way the pool can pay spends the same. Plain mana keeps the search's count by color (`Available::fixed`, `flex`),
 built once a board; restricted mana joins it where `Spending::admits` lets it.
 
@@ -4303,7 +4307,7 @@ its color, a hybrid one announced as a half). What reduces the total takes the o
 an additional cost (Morophon's and Edgewalker's rulings) and the player determines the total and applies its reductions in
 any order (CR 601.2f), so the share is the mana cost's symbols the total still has (`ManaCost::paid_with_any_on`). The
 payment's view pays them as the rule says (`as_paid_on`), and a unit of mana pays a symbol outside the share before one in
-it (`spend_on`), never worse for the payer. Which symbol a unit paid is no part of the payment (CR 609.4b), so a rule for
+it (`unit_pays`), never worse for the payer. Which symbol a unit paid is no part of the payment (CR 609.4b), so a rule for
 one spell is used up only by a spell whose mana spent could not have paid without it (`use_up_mana_cost_spend_rule`:
 `paid_with`, a flow from the mana, by type and snow, and the creatures that convoked it to the symbols). The advice judges
 a cast for its mana cost with the share (`Share`, `mana_cost_share_judged`: `Offer::offer`, `covers_total`, `spell_covers`,

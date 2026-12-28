@@ -193,6 +193,8 @@ fn allocation_choices_validate_cancel_undo_and_goto_without_losing_quality() {
     assert!(g.answer(request.id, request.player, Answer::Act(forged)).is_err());
     let node = g.at;
     choose(&mut g, |o| o.kind == ActionKind::AssignMana && o.pay_snow);
+    // The {U} spent so far may have paid the {U} as well as the {S} (CR 601.2h): the {R} is still offered beside the other {U}.
+    choose(&mut g, |o| o.kind == ActionKind::AssignMana && o.mana == Some(Mana::U));
     assert!(g.state.stack.iter().any(|i| g.state.obj(i.object).card == g.cards.id_of(&MIXED)));
     let paid = g.at;
     g.goto(node);
