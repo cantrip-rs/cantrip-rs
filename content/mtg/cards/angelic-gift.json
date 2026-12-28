@@ -1,0 +1,6 @@
+{
+  "name": "Angelic Gift",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature has flying."
+}
