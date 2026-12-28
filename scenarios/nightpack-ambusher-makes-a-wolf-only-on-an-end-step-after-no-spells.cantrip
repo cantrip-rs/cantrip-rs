@@ -1,0 +1,58 @@
+# Nightpack Ambusher: the turn it is cast gives no Wolf: every spell of it was cast before Ambusher was there. A later turn with none does, the Wolf
+# a 3/3; Woodland Changeling, both a Wolf and a Werewolf, gets +1/+1 once (the rulings, 2019-07-12). On the turn after, an
+# instant cast while the trigger is on the stack removes it (CR 603.4).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nightpack Ambusher
+Woodland Changeling
+Lightning Bolt
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Woodland Changeling
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Nightpack Ambusher.Cast
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Woodland Changeling.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wolf Token.Power = 3
+? Bot1.Battlefield.Woodland Changeling.Power = 3
+? Bot1.Battlefield.Woodland Changeling.Toughness = 3
+? Bot1.Battlefield.Nightpack Ambusher.Power = 4
+? Bot2.Battlefield.Woodland Changeling.Power = 2
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 4
+Bot2.Life = 17
