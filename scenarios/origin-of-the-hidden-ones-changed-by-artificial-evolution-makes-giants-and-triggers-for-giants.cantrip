@@ -1,0 +1,54 @@
+# "Assassin" is a word of the text of chapters II and III (CR 612.2). Bot1 changes it to Giant while the Saga is a spell: chapter II (T3)
+# makes two 1/1 black Giants with menace, and in chapter III (T5) attacking with Hill Giant makes a third.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Artificial Evolution
+Origin of the Hidden Ones
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Origin of the Hidden Ones.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Origin of the Hidden Ones; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Assassin)
+Bot1.Modes(Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giant Token#2.Subtypes = Giant
+? Bot1.Battlefield.Giant Token#2.Keywords = Menace
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Hill Giant > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Giant Token#3.Tapped = true
+? Bot1.Battlefield.Assassin Token = (absent)
