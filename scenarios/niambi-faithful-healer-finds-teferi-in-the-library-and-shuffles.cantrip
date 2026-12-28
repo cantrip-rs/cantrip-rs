@@ -1,0 +1,52 @@
+# Niambi, Faithful Healer: Bot1 casts Mox Pearl and Mox Sapphire, plays an Island and casts Niambi ({1}{W}{U}) from Pearl, Sapphire and the Island.
+# Bot1 accepts the may and answers "Search both": Teferi, Timebender is found on the library and put into the hand, and the library is shuffled
+# (CR 701.23, 701.24). Reverse puts the last-listed card, the Mountain, on top. Island is refused: only a card named Teferi may be taken.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Niambi, Faithful Healer
+Island
+Plains
+Forest
+Swamp
+Teferi, Timebender
+Island x4
+Plains
+Mountain
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Niambi, Faithful Healer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Teferi, Timebender)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Plains; Swamp; Teferi, Timebender
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 6
+Bot1.Library.Top = Mountain
+Bot1.Revealed = Teferi, Timebender
+Bot1.Shuffles = 1
