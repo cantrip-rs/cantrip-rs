@@ -1,0 +1,44 @@
+# Lembas: Bot2 answers "its owner shuffles it into their library" with Tormod's Crypt, which exiles Lembas from the graveyard. Lembas
+# stays in exile, and Bot1's library is shuffled all the same (CR 701.24c).
+
+[Bot1 Deck]
+Lembas
+Mox Pearl
+Mox Jet
+Island
+Island
+Plains
+Plains
+Swamp
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Tormod's Crypt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lembas.Cast
+Bot1.Arrange(Swamp | )
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Lembas.Activate
+? Bot1.Graveyard = Lembas
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Lembas
+Bot1.Graveyard.Count = 0
+Bot1.Life = 23
+Bot1.Shuffles = 1

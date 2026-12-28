@@ -1,0 +1,41 @@
+# Lembas, cast on turn 3 with two Islands, scries 1 (the Forest goes to the bottom) and draws the Mountain; sacrificed on turn 5 it gains 3 life and is shuffled back, so the graveyard is empty and the library holds 11 cards.
+[Bot1 Deck]
+Lembas
+Island
+Island
+Plains
+Plains
+Plains
+Plains
+Swamp
+Forest
+Mountain
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Lembas.Cast
+Bot1.Arrange( | Forest)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Lembas.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard =
+Bot1.Library.Count = 11
+Bot1.Shuffles = 1
