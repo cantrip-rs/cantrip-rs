@@ -1,0 +1,24 @@
+# It enters tapped and chooses a color other than red; it then adds red or that color (CR 106.5, 607.2d).
+
+[Bot1 Deck]
+Thriving Bluff
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thriving Bluff.Play
+! Bot1.Colors(Red)
+Bot1.Colors(Green)
+? Bot1.Battlefield.Thriving Bluff.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thriving Bluff.Activate(Color: Green)
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Thriving Bluff.Activate(Color: Blue)
+Bot1.Battlefield.Thriving Bluff.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Thriving Bluff.Types = Land
