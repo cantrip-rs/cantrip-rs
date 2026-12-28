@@ -1,0 +1,61 @@
+# Tarmogoyf in the graveyard is 3 (artifact, creature, sorcery), so Serra Angel 4 + Hill Giant 3 + Tarmogoyf 3 is exactly 10.
+# Bot2's Entomb in response adds instant and land to the card types: the total passes 10, every target is illegal (CR
+# 608.2b, the ruling), the spell does not resolve and goes to the graveyard, not exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Reunion of the House
+Mox Pearl
+Black Lotus
+Serra Angel
+Hill Giant
+Tarmogoyf
+Swamp x25
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Serra Angel; Hill Giant; Tarmogoyf)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reunion of the House.Cast
+Bot1.Target(Serra Angel; Hill Giant; Tarmogoyf)
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Island)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile =
+Bot1.Battlefield = Mox Pearl
+Bot1.Graveyard.Count = 8

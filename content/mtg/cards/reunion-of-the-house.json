@@ -1,0 +1,6 @@
+{
+  "name": "Reunion of the House",
+  "manaCost": "{5}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Return any number of target creature cards with total power 10 or less from your graveyard to the battlefield. Exile Reunion of the House."
+}

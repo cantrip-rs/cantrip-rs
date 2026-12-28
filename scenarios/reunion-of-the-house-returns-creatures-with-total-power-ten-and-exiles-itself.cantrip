@@ -1,0 +1,62 @@
+# A sorcery: refused in the upkeep with seven mana there (CR 307.1). Serra Angel 4 and two Hill Giants at 3 each total 10, with
+# Ornithopter at power 0 beside them; one more power, Llanowar Elves, is refused (CR 601.2c). All return at once and the spell
+# exiles itself.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Buried Alive
+Reunion of the House
+Mox Pearl
+Black Lotus
+Serra Angel
+Hill Giant
+Hill Giant
+Ornithopter
+Llanowar Elves
+Swamp x25
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Serra Angel; Hill Giant; Hill Giant)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Ornithopter; Llanowar Elves)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T5 Bot1.Upkeep]
+! Bot1.Hand.Reunion of the House.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Reunion of the House.Cast
+! Bot1.Target(Serra Angel; Hill Giant#1; Hill Giant#2; Llanowar Elves)
+Bot1.Target(Serra Angel; Hill Giant#1; Hill Giant#2; Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+
+[Expect]
+Exile = Reunion of the House
+Bot1.Battlefield = Hill Giant; Hill Giant; Mox Pearl; Ornithopter; Serra Angel
