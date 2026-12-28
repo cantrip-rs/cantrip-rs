@@ -3224,6 +3224,20 @@ pub fn damage_each_opponent(g: &mut dyn Game, item: &StackItem, n: u32) {
     g.damage_together(&hits);
 }
 
+/// "[This source] deals `n` damage to each player" (CR 120.3): one damage event for each player still in the game, dealt
+/// together (CR 120.2), by the resolving object as it last was if it has left (CR 113.7a). Flame Rift prints it.
+pub fn damage_each_player(g: &mut dyn Game, item: &StackItem, n: u32) {
+    let hits: Vec<(ObjectId, Target, u32)> = g.state().apnap().map(|p| (item.object, Target::Player(p), n)).collect();
+    g.damage_together(&hits);
+}
+
+/// "[This source] deals `N` damage to each player" as the whole effect of a spell or ability (CR 120.3): `damage_each_player` with
+/// the amount printed. Flame Rift prints it.
+pub fn damage_each_player_n<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    damage_each_player(g, item, N);
+    Ok(())
+}
+
 /// "[The triggering creature] deals damage equal to its power to each opponent" (CR 120.3, 102.2, 603.6a): the creature the trigger is
 /// about (`StackItem::subject`) is the source, at the power it last had on the battlefield if it has left (CR 608.2h, 113.7a); one with
 /// no power (it is no longer a creature) or a negative one deals none. The damage is dealt to every opponent together (CR 120.2).
