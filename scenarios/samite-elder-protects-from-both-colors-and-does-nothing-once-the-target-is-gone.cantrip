@@ -1,0 +1,63 @@
+# Samite Elder: "each of that permanent's colors": on turn 3 the red and white Goblin Legionnaire gives Bot1's creatures protection from red and from white
+# (CR 702.16a), and neither Bot2's Memnite nor Bot1's Mox Pearl any. On turn 5 Bot1 sacrifices the Legionnaire in response: with its target gone the
+# ability doesn't resolve (CR 608.2b), so no creature gains anything.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Mox Pearl
+Mox Ruby
+Samite Elder
+Goblin Legionnaire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Samite Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Goblin Legionnaire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Samite Elder.Activate(Bot1.Battlefield.Goblin Legionnaire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Samite Elder.ProtectionFrom = Red; White
+? Bot1.Battlefield.Goblin Legionnaire.ProtectionFrom = Red; White
+? Bot1.Battlefield.Mox Pearl#1.ProtectionFrom = (absent)
+? Bot2.Battlefield.Memnite.ProtectionFrom = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Samite Elder.Activate(Bot1.Battlefield.Goblin Legionnaire)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Goblin Legionnaire.Activate(Bot2; Ability: It deals)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Samite Elder.ProtectionFrom = (absent)
+Bot1.Graveyard = Goblin Legionnaire

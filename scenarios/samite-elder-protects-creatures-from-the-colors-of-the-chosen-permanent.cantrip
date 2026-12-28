@@ -1,0 +1,67 @@
+# Samite Elder ({T}): "Choose target permanent you control. Creatures you control gain protection from each of that permanent's colors until end of turn."
+# On Bot2's turn 4 the Elder targets Dwarven Trader (red). Creatures Bot1 controls gain protection from red until end of turn, so
+# Bot2's red Lightning Bolt cannot target the Trader or the Elder, but can still target Bot1 (a player). On turn 6 the protection
+# has ended and the Bolt kills the Elder.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Samite Elder
+Dwarven Trader
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Samite Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Samite Elder.Activate(Bot2.Battlefield.Mox Ruby#1)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Dwarven Trader.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Pass
+Bot1.Battlefield.Samite Elder.Activate(Bot1.Battlefield.Dwarven Trader)
+! Bot1.Battlefield.Samite Elder.Activate(Bot1.Battlefield.Dwarven Trader; Cost: short)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dwarven Trader)
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Samite Elder)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Samite Elder)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard = Samite Elder
