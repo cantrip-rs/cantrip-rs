@@ -1,0 +1,52 @@
+# Visage of Bolas: Bot1's search covers only Bot1's own library and graveyard. Bot2's library holds Nicol Bolas, the Deceiver on top, which
+# Bot1 never searches, so Bot1 finds nothing and shuffles its own library, because it was searched (CR 701.23, 701.24). Bot2's library is
+# untouched.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Visage of Bolas
+Island
+Plains
+Forest
+Swamp
+Island x4
+Mountain
+Plains
+
+[Bot2 Deck]
+Plains x7
+Nicol Bolas, the Deceiver
+Plains x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Visage of Bolas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Plains; Swamp
+Bot1.Library.Count = 6
+Bot1.Library.Top = Plains
+Bot2.Library.Top = Nicol Bolas, the Deceiver
+Bot2.Library.Count = 13
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

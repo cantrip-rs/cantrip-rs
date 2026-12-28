@@ -1,0 +1,49 @@
+# Visage of Bolas: "{T}: Add {U}, {B}, or {R}." White and green are refused. It makes blue mana on turn 1, untaps, and makes red mana on
+# turn 3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Visage of Bolas
+Swamp
+Swamp
+Swamp
+Swamp
+Island x10
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Visage of Bolas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Battlefield.Visage of Bolas.Activate(Color: White)
+! Bot1.Battlefield.Visage of Bolas.Activate(Color: Green)
+Bot1.Battlefield.Visage of Bolas.Activate(Color: Blue)
+? Bot1.Mana = {U}
+[T3 Bot1.Main1]
+Bot1.Battlefield.Visage of Bolas.Activate(Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Visage of Bolas.Tapped = true

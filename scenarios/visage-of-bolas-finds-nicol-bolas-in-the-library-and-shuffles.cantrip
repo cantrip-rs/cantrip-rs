@@ -1,0 +1,50 @@
+# Visage of Bolas: Bot1 casts Black Lotus and Mox Pearl, then Visage of Bolas ({4}) from Lotus (blue) and Pearl. Bot1 accepts the may and answers
+# "Search both": Nicol Bolas, the Deceiver is found on the library and put into the hand, and the library is shuffled (CR 701.23, 701.24). Reverse puts
+# the last-listed card, the Plains, on top. Island is refused: only a card named Nicol Bolas may be taken.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Visage of Bolas
+Island
+Plains
+Forest
+Swamp
+Nicol Bolas, the Deceiver
+Island x4
+Mountain
+Plains
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Visage of Bolas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Nicol Bolas, the Deceiver)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Nicol Bolas, the Deceiver; Plains; Swamp
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 6
+Bot1.Library.Top = Plains
+Bot1.Revealed = Nicol Bolas, the Deceiver
+Bot1.Shuffles = 1
