@@ -1,0 +1,6 @@
+{
+  "name": "Mass Appeal",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card for each Human you control."
+}
