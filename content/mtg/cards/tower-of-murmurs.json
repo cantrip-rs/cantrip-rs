@@ -1,0 +1,6 @@
+{
+  "name": "Tower of Murmurs",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{8}, {T}: Target player mills eight cards."
+}
