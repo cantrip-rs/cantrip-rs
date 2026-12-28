@@ -1,0 +1,38 @@
+# "Counter target spell. Create X Treasure tokens, where X is that spell's mana value" with X = 1: Bot2's Savannah Lions ({W}) is
+# countered on Bot2's turn 2, and Bot1 pays {3}{U}{U} from Black Lotus (three blue), Island and Mox Sapphire. One untapped Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Spell Swindle
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spell Swindle.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Treasure Token#2 = (absent)

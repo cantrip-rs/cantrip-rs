@@ -1,0 +1,42 @@
+# "Counter target spell. Create X Treasure tokens, where X is that spell's mana value." Vexing Shusher can't be countered: it stays on
+# the stack and resolves, but Bot1 still creates two Treasures for its mana value 2.
+
+[Bot1 Deck]
+Gleemox x5
+Spell Swindle
+Island x25
+
+[Bot2 Deck]
+Gleemox x2
+Vexing Shusher
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Vexing Shusher.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Spell Swindle.Cast(Vexing Shusher)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Vexing Shusher.Power = 2
+Bot1.Battlefield.Treasure Token#3 = (absent)
