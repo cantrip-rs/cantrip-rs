@@ -1,0 +1,34 @@
+# Spireside Infiltrator attacks on turn 3 and Bot2 blocks with its Memnite (1/1). Its trigger for becoming tapped still deals 1 damage to Bot2
+# (20 - 1 = 19); the 3 combat damage goes to the Memnite, which dies, and Bot2's life is untouched by combat. Bot1 stays at 20.
+[Bot1 Deck]
+Black Lotus
+Spireside Infiltrator
+Mountain x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Spireside Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Spireside Infiltrator > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Memnite > Spireside Infiltrator)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
