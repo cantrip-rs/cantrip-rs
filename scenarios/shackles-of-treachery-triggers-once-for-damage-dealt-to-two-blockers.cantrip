@@ -1,0 +1,58 @@
+# Memnite, taken with Bonesplitter and Leonin Scimitar attached, is blocked by two Ornithopters and deals each 2 damage at the
+# same time: the granted ability triggers once (CR 603.2c), and one Equipment is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Shackles of Treachery
+Island x23
+
+[Bot2 Deck]
+Omniscience
+Memnite
+Bonesplitter
+Leonin Scimitar
+Ornithopter
+Ornithopter
+Island x21
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Bonesplitter.Cast(Ability: Without paying)
+Bot2.Hand.Leonin Scimitar.Cast(Ability: Without paying)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Memnite; Ability: Equip)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Leonin Scimitar.Activate(Bot2.Battlefield.Memnite; Ability: Equip)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Shackles of Treachery.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter#1 > Memnite; Ornithopter#2 > Memnite)
+Bot1.AssignDamage(Memnite > Ornithopter#1: 2; Memnite > Ornithopter#2: 2)
+[T5 Bot1.CombatDamage]
+Bot1.Target(Bot2.Battlefield.Bonesplitter)
+? Stack.Count = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Bonesplitter; Ornithopter; Ornithopter
+Bot2.Battlefield = Omniscience; Island; Leonin Scimitar
