@@ -4417,6 +4417,18 @@ pub fn creature_an_opponent_controls_dies(q: &dyn Query, me: &Asker, event: &Eve
     }
 }
 
+/// "Whenever a nontoken creature an opponent controls dies" (CR 700.4, 603.10a, 111.7): a creature an opponent controlled as it
+/// died that was not a token, looked back on as it last was on the battlefield. The ability is about that creature, from which
+/// "that card" and "it" find what it became (CR 400.7e). Vraska, the Silencer and Shelob, Dread Weaver print it.
+pub fn nontoken_creature_an_opponent_controls_dies(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::ZoneChange { old, .. } = event else { return None };
+    if q.obj(*old).token {
+        return None;
+    }
+    creature_an_opponent_controls_dies(q, me, event)?;
+    Fired::about(Target::Object(*old))
+}
+
 /// "Whenever another creature dies" (CR 700.4, 603.10a): a creature other than the source, using its last-known
 /// characteristics. Battle-Scarred Survivalist and Sephiroth, Fabled SOLDIER print it.
 pub fn another_creature_dies(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {

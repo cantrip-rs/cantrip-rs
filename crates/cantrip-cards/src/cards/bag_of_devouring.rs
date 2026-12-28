@@ -14,15 +14,6 @@ fn you_sacrifice_another_nontoken_artifact_or_creature(q: &dyn Query, me: &Asker
     }
 }
 
-/// "Exile it" (CR 400.7e, 607.2a): the sacrificed card, found in its owner's graveyard, is exiled with this artifact. A card that
-/// is anywhere else - exiled instead by Rest in Peace, say - is not exiled with it (ruling 2021-07-23).
-fn exile_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(card) = item.subject else { return Ok(()) };
-    let cards: Vec<ObjectId> = g.found_all_after_move(card).into_iter().filter(|&c| g.obj(c).zone.is(ZoneKind::Graveyard)).collect();
-    g.exile_with(&cards, g.linked(item), false);
-    Ok(())
-}
-
 /// "Roll a d10. Return up to X cards from among cards exiled with this artifact to their owners' hands, where X is the result"
 /// (CR 608.2c): the controller chooses up to X of the cards exiled with the artifact, which was sacrificed to pay for it.
 /// With nothing exiled the roll is made and nothing returns; a result below zero is zero (CR 107.1b).
@@ -38,7 +29,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
             when_asked(EventMask::ZONE_CHANGE, you_sacrifice_another_nontoken_artifact_or_creature),
-            exile_that_card,
+            effects::exile_what_it_became_with_this,
             "Whenever you sacrifice another nontoken artifact or creature, exile it.",
         ),
         ability(
