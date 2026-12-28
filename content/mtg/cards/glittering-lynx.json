@@ -1,0 +1,8 @@
+{
+  "name": "Glittering Lynx",
+  "manaCost": "{W}",
+  "type": "Creature — Cat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Prevent all damage that would be dealt to this creature.\n{2}: Until end of turn, this creature loses \"Prevent all damage that would be dealt to this creature.\" Any player may activate this ability."
+}

@@ -1,0 +1,57 @@
+# Glittering Lynx: on turn 3 both Lynxes attack and a Memnite (1/1) blocks each. After blocks Bot2 pays {2} once: only the Lynx whose ability it
+# activated loses its prevention ("this creature"), so that one and both Memnites die and the other Lynx takes nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Glittering Lynx
+Glittering Lynx
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Glittering Lynx.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Glittering Lynx.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Glittering Lynx#1; Glittering Lynx#2 > Bot2)
+[T3 Bot1.DeclareBlockers]
+Bot2.Block(Memnite#1 > Glittering Lynx#1; Memnite#2 > Glittering Lynx#2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Glittering Lynx#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Glittering Lynx
+Bot1.Battlefield.Glittering Lynx.Damage = 0
+Bot2.Graveyard = Memnite; Memnite
