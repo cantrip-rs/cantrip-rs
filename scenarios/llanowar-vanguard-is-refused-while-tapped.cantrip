@@ -1,0 +1,39 @@
+# Llanowar Vanguard's {T} ability is refused while it is already tapped (CR 602.2b, 118.3): on turn 3 it taps for +0/+4, the ability resolves, and a
+# second activation is refused. Its power stays 1 and toughness 5 until the end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Llanowar Vanguard
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Llanowar Vanguard.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Vanguard.Toughness = 5
+! Bot1.Battlefield.Llanowar Vanguard.Activate(Cost: short)
+? Bot1.Battlefield.Llanowar Vanguard.Power = 1
+
+[Expect]
+Bot1.Battlefield.Llanowar Vanguard.Power = 1
+Bot1.Battlefield.Llanowar Vanguard.Toughness = 5
