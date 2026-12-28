@@ -1,0 +1,44 @@
+# Enthralling Victor's trigger needs a creature an opponent controls with power 2 or less. Bot2's Accorder Paladin has power 3, so it is not
+# a legal target: the trigger has no target and does nothing, and the Paladin stays Bot2's and untapped (CR 603.3d, 115.1, 208.1).
+
+[Bot1 Deck]
+Mountain x4
+Enthralling Victor
+Mountain x15
+
+[Bot2 Deck]
+Plains
+Accorder Paladin
+Plains x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Accorder Paladin.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Enthralling Victor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Accorder Paladin = (absent)
+? Bot2.Battlefield.Accorder Paladin.Tapped = false
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield = Plains; Plains; Accorder Paladin
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Enthralling Victor
