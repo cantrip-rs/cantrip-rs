@@ -46,7 +46,7 @@ pub fn activation_costs(advice: &Advice, player: PlayerId, source: ObjectId, ind
     let AbilityDef::Activated(def) = game.cards.ability(ability) else { return Vec::new() };
     // What the total is made from: the ability's mana cost, or the alternative paid rather than its whole cost.
     let Some((base, _)) = activation_cost(game, player, source, def, paid_by) else { return Vec::new() };
-    if def.special_action || activation_total_waits(def, base, paid_by) || !(advice.changers() || def.cost_change.is_some() || def.x_defined.is_some()) {
+    if def.special_action || activation_total_waits(def, base, paid_by) || !changes_total(advice, def) {
         return Vec::new();
     }
     advice.with(|cx| {
@@ -54,6 +54,12 @@ pub fn activation_costs(advice: &Advice, player: PlayerId, source: ObjectId, ind
         let row = ActivationRow::of(cx, advice, player, source, index, ability, def, base);
         if candidates.is_empty() { vec![row.total(&[])] } else { candidates.iter().map(|&t| row.total(&[t])).collect() }
     })
+}
+
+/// Whether the total cost of activating `def` may be other than its base: something changes costs, its own text does, or says what
+/// may pay it.
+fn changes_total(advice: &Advice, def: &ActivatedDef) -> bool {
+    advice.changers() || def.cost_change.is_some() || def.x_defined.is_some() || def.spend_only.is_some()
 }
 
 /// An activation's row asked of the advice copy: the ability as it is asked (CR 607.5, its own change reading its own
@@ -82,7 +88,9 @@ impl<'a> ActivationRow<'a> {
     /// The total with `targets` announced (CR 601.2f by way of 602.2b), and the life the changes add (CR 118.8).
     fn total(&self, targets: &[Target]) -> (ManaCost, u32) {
         let printed = with_defined_x(self.cx, &self.asker, self.def, self.x_mana, self.base, targets);
-        change_total(self.cx, self.sources, self.player, self.costed, printed, None, targets)
+        let (total, life) = change_total(self.cx, self.sources, self.player, self.costed, printed, None, targets);
+        // "Spend only mana of the chosen color to activate this ability": all of it, as `activate` has it.
+        (self.def.spend_only.map_or(total, |colors| total.paid_only_with(colors(self.cx, &self.asker))), life)
     }
 
     /// The life alone the changes add with `targets` announced, for a total that waits on what is announced.
@@ -464,7 +472,7 @@ fn activation_option_costs(advice: &Advice, player: PlayerId, option: &ActionOpt
     // An alternative to a cycling cost leaves the card's discard to be paid (CR 702.29a), which the row says.
     let paid = (option.paid_by.is_some() && def.cycling).then_some(whole);
     let mut costs = OptionCosts { life: own, own_life: own, base, paid, ..OptionCosts::default() };
-    if !(advice.changers() || def.cost_change.is_some() || def.x_defined.is_some()) {
+    if !changes_total(advice, def) {
         return costs;
     }
     let waits = activation_total_waits(def, base, option.paid_by);

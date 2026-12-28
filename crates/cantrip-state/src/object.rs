@@ -4179,6 +4179,12 @@ pub enum ManaRestriction {
     /// (CR 105.4, 612.2), so no text-changing effect changes it. Shrine of the Forsaken Gods; as a part of a union, Sage of
     /// the Unknowable's "a colorless spell or ... an ability" and Cultivator Drone's.
     ColorlessSpells,
+    /// "Spend this mana only to cast monocolored spells of that color" (CR 106.6, 105.2a; Throne of Eldraine): only on casting
+    /// a spell that is exactly one color, that one, as it is on the stack (CR 601.2a, 601.2g) - its colors the layers' (CR
+    /// 105.3, 613.1e) - so never a colorless spell nor one of that color and another; never an ability, even of a source of
+    /// that color. The color is the one the mana was made with, kept with it: a printed ability says none (`None`, "the chosen
+    /// color"), read as the mana is added (`restriction_from`), and with none chosen the mana may be spent on nothing.
+    MonocoloredSpells(Option<Color>),
     /// "Spend this mana only to turn [permanents | creatures] face up" (CR 106.6, 116.2b, 702.37e, 702.168d, 701.40b, 701.58b): only on the
     /// special action of turning a face-down permanent face up (CR 116.2) - the mana of its morph or disguise cost or of the
     /// mana cost of a manifested or cloaked creature card (the rulings of Creeping Peeper and Overgrown Zealot) - never on a
@@ -4529,6 +4535,8 @@ impl ManaRestriction {
     pub const CLASS_LEVELS: ManaRestriction = ManaRestriction::ClassLevels;
     pub const FACE_DOWN_SPELLS: ManaRestriction = ManaRestriction::FaceDownSpells;
     pub const COLORLESS_SPELLS: ManaRestriction = ManaRestriction::ColorlessSpells;
+    /// Monocolored spells of the color chosen for the source (Throne of Eldraine).
+    pub const MONOCOLORED_SPELLS_OF_THE_CHOSEN_COLOR: ManaRestriction = ManaRestriction::MonocoloredSpells(None);
     pub const TURN_FACE_UP: ManaRestriction = ManaRestriction::TurnFaceUp { creature: false };
     pub const TURN_CREATURES_FACE_UP: ManaRestriction = ManaRestriction::TurnFaceUp { creature: true };
     pub const CREATURE_ABILITIES: ManaRestriction = ManaRestriction::Abilities(TypeSet::of(&[CardType::Creature]), AbilitiesOf::Sources);
@@ -4601,7 +4609,7 @@ impl ManaRestriction {
     /// of `Subtypes` are named for their subtypes and those of `ManaValue` for their number (`name`). A card naming a
     /// restriction of card types not here fails the build (`Adds::only_for` is checked at compile time), since the host
     /// has no word for it on the wire.
-    pub const NAMED: [(ManaRestriction, &'static str); 44] = [
+    pub const NAMED: [(ManaRestriction, &'static str); 49] = [
         (ManaRestriction::CumulativeUpkeep, "CumulativeUpkeep"),
         (ManaRestriction::XCosts, "XCosts"),
         (ManaRestriction::NotNonartifactSpells, "NotNonartifactSpells"),
@@ -4623,6 +4631,11 @@ impl ManaRestriction {
         (ManaRestriction::UNLOCK_DOORS, "UnlockDoors"),
         (ManaRestriction::FACE_DOWN_SPELLS, "FaceDownSpells"),
         (ManaRestriction::COLORLESS_SPELLS, "ColorlessSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::White)), "MonocoloredWhiteSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::Blue)), "MonocoloredBlueSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::Black)), "MonocoloredBlackSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::Red)), "MonocoloredRedSpells"),
+        (ManaRestriction::MonocoloredSpells(Some(Color::Green)), "MonocoloredGreenSpells"),
         (ManaRestriction::TURN_FACE_UP, "TurnFaceUp"),
         (ManaRestriction::TURN_CREATURES_FACE_UP, "TurnCreaturesFaceUp"),
         (ManaRestriction::CREATURE_ABILITIES, "CreatureAbilities"),
@@ -4691,6 +4704,7 @@ impl ManaRestriction {
             | ManaRestriction::Spells(_)
             | ManaRestriction::FaceDownSpells
             | ManaRestriction::ColorlessSpells
+            | ManaRestriction::MonocoloredSpells(_)
             | ManaRestriction::NonSpells(_)
             | ManaRestriction::ManaValue(_)
             | ManaRestriction::SpellsFrom(_)
@@ -4776,6 +4790,7 @@ impl ManaRestriction {
         | ManaRestriction::SubtypeGainsHaste(_)
         | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
         | ManaRestriction::ManaValue(_)
+        | ManaRestriction::MonocoloredSpells(_)
         | ManaRestriction::Card(_) = self
         {
             return true;
@@ -4808,19 +4823,21 @@ impl ManaRestriction {
             ManaRestriction::Subtypes(_)
             | ManaRestriction::SubtypeGainsHaste(_)
             | ManaRestriction::OnlySpellsSubtypeGainsHaste(_)
-            | ManaRestriction::ColorlessSpells => true,
+            | ManaRestriction::ColorlessSpells
+            | ManaRestriction::MonocoloredSpells(_) => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_subtypes_or_colors()),
             _ => false,
         }
     }
 
     /// Whether it limits mana by the colors of the spell it pays for (CR 105.2c): "colorless [subtype] spells"
-    /// (`SubtypeSpells::colorless`) or "colorless spells" (`ColorlessSpells`), as itself or as a part of a union. Only then
+    /// (`SubtypeSpells::colorless`), "colorless spells" (`ColorlessSpells`) or monocolored ones of a color
+    /// (`MonocoloredSpells`), as itself or as a part of a union. Only then
     /// does a spell's color need working out.
     pub fn reads_colors(self) -> bool {
         match self {
             ManaRestriction::Subtypes(s) => s.colorless,
-            ManaRestriction::ColorlessSpells => true,
+            ManaRestriction::ColorlessSpells | ManaRestriction::MonocoloredSpells(_) => true,
             ManaRestriction::AnyOf(parts) => parts.iter().any(|r| r.reads_colors()),
             _ => false,
         }
@@ -4917,6 +4934,7 @@ impl ManaRestriction {
             (ManaRestriction::ClassLevels, ManaPayment::Ability { class_level, .. }) => class_level,
             (ManaRestriction::FaceDownSpells, ManaPayment::Spell { face_down, .. }) => face_down,
             (ManaRestriction::ColorlessSpells, ManaPayment::Spell { colors, .. }) => colors.is_empty(),
+            (ManaRestriction::MonocoloredSpells(color), ManaPayment::Spell { colors, .. }) => color.is_some_and(|c| colors == ColorSet::of(c)),
             (ManaRestriction::TurnFaceUp { creature }, ManaPayment::TurnFaceUp { creature: is, .. }) => is || !creature,
             (ManaRestriction::MorphOrManifested, ManaPayment::TurnFaceUp { morph_or_manifested, .. }) => morph_or_manifested,
             _ => false,
@@ -4981,6 +4999,9 @@ impl ManaRestriction {
         }
         if let ManaRestriction::ManaValue(m) = self {
             return format!("ManaValue{}OrGreater{}{}Spells", m.at_least, if m.or_x { "OrX" } else { "" }, if m.creature { "Creature" } else { "" });
+        }
+        if let ManaRestriction::MonocoloredSpells(None) = self {
+            return "MonocoloredChosenColorSpells".to_string();
         }
         // The card is named by whoever can see it (the state dump: "Card Lightning Bolt").
         if let ManaRestriction::Card(_) = self {
@@ -6156,6 +6177,27 @@ mod tests {
         assert!(ManaRestriction::AnyOf(&[ManaRestriction::COLORLESS_SPELLS, ManaRestriction::ABILITIES]).reads_colors());
         assert!(!ManaRestriction::ARTIFACT_SPELLS_OR_ANY_ABILITY.reads_subtypes_or_colors() && !ManaRestriction::FACE_DOWN_SPELLS.reads_subtypes_or_colors());
         assert!(!ManaRestriction::ARTIFACT_SPELLS_OR_ANY_ABILITY.reads_colors() && !ManaRestriction::XCosts.reads_colors());
+    }
+
+    /// "Spend this mana only to cast monocolored spells of that color" (CR 106.6, 105.2a; Throne of Eldraine): a spell that is
+    /// exactly that color, whatever its card types; none that is colorless, another color or that color and another; no ability
+    /// of a source of the color; and with no color chosen, nothing.
+    #[test]
+    fn monocolored_spells_of_a_color() {
+        let green = ManaRestriction::MonocoloredSpells(Some(Color::Green));
+        let spell = |card, colors| ManaPayment::Spell { types: TypeSet::of(&[card]), subtypes: SubtypeSet::NONE, colors, legendary: false, mana_value: 4, x: false, from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, x_cost: false };
+        let only = ColorSet::of(Color::Green);
+        assert!(green.may_pay(&spell(CardType::Creature, only)) && green.may_pay(&spell(CardType::Artifact, only)));
+        for colors in [ColorSet::NONE, ColorSet::of(Color::White), only.with(Color::White)] {
+            assert!(!green.may_pay(&spell(CardType::Creature, colors)), "{colors:?}");
+        }
+        assert!(!green.may_pay(&ManaPayment::Ability { source: TypeSet::of(&[CardType::Creature]), subtypes: SubtypeSet::NONE, colors: only, on_battlefield: true, equip: false, class_level: false, x_cost: false }));
+        assert!(!green.may_pay(&ManaPayment::OTHER));
+        assert!(!ManaRestriction::MONOCOLORED_SPELLS_OF_THE_CHOSEN_COLOR.may_pay(&spell(CardType::Creature, only)), "no color chosen");
+        assert_eq!(green.name(), "MonocoloredGreenSpells");
+        assert_eq!(ManaRestriction::parse(["MonocoloredGreenSpells"].into_iter()), Some(green));
+        assert!(green.is_known() && green.limits() && green.pays_generic() && green.effects() == 0 && green.reads_subtypes_or_colors() && green.reads_colors());
+        assert_eq!(green.only_to_cast_spells(), green);
     }
 
     /// "Spend this mana only to cast spells" (CR 106.6, 601.2g-h; Klauth, Unrivaled Ancient, Leyline Immersion, Piracy): the

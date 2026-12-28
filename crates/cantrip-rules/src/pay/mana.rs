@@ -892,7 +892,8 @@ fn cast_card(cx: &Cx, payer: PlayerId, spell: ObjectId) -> ObjectId {
 
 /// The restriction a mana ability of `source` puts on the mana it adds (CR 106.6), asked while the ability's text is read
 /// (`ability_text`): a subtype its text names is read through its words (CR 612: Artificial Evolution makes Maelstrom of the Spirit Dragon's mana for Elf spells),
-/// and "the chosen type" is the creature type chosen for it as it entered (CR 607.2a, 614.12a), or none if none was.
+/// and "the chosen type" is the creature type chosen for it as it entered (CR 607.2a, 614.12a), or none if none was. "That
+/// color", the chosen one, is read the same way (Throne of Eldraine): with none chosen the mana may be spent on nothing.
 pub fn restriction_from(cx: &Cx, source: ObjectId, restriction: ManaRestriction, by: Option<Linked>) -> ManaRestriction {
     let read = |subtypes: SubtypeSet| {
         let words = Query::words(cx, source);
@@ -904,6 +905,10 @@ pub fn restriction_from(cx: &Cx, source: ObjectId, restriction: ManaRestriction,
     }
     if let ManaRestriction::OnlySpellsSubtypeGainsHaste(subtypes) = restriction {
         return ManaRestriction::OnlySpellsSubtypeGainsHaste(read(subtypes));
+    }
+    if let ManaRestriction::MonocoloredSpells(None) = restriction {
+        let chosen = cx.s().chosen_color(by.unwrap_or_else(|| cx.text_linked(source)));
+        return chosen.map_or(ManaRestriction::Nothing, |c| ManaRestriction::MonocoloredSpells(Some(c)));
     }
     let ManaRestriction::Subtypes(mut s) = restriction else { return restriction };
     if s.chosen {

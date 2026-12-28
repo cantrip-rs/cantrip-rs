@@ -3074,6 +3074,13 @@ public sealed class PayCostsPromptMessage : PromptPayload
     /// </summary>
     [Key(38)]
     public int LoyaltyAdded { get; set; }
+
+    /// <summary>
+    /// <see cref="XMana"/> limits the whole of the mana cost, which has no X: "spend only mana of the chosen color to activate
+    /// this ability" (CR 601.2h; Throne of Eldraine), <see cref="RemainingX"/> being all that is left of it.
+    /// </summary>
+    [Key(39)]
+    public bool XManaWholeCost { get; set; }
 }
 
 /// <summary>What a payment is for, as <see cref="PayCostsPromptMessage.PaysFor"/> names it.</summary>

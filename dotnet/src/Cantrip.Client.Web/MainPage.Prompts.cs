@@ -571,7 +571,7 @@ public sealed partial class MainPage
                         : "  ·  the player helping paid none";
                 // X's part that only some mana may pay (CR 107.3, 601.2h: "Spend only black mana on X"), while some is owed.
                 string xPart = prompt.RemainingX > 0 && Announcement.XManaNote(prompt) is { Length: > 0 } note
-                    ? $"  ·  {prompt.RemainingX} of it for {note}"
+                    ? (prompt.XManaWholeCost ? $"  ·  {note}" : $"  ·  {prompt.RemainingX} of it for {note}")
                     : string.Empty;
                 Prompt(
                     _actions.Assignable.Count > 0 ? $"Choose mana for {name}" : $"Pay for {name}",

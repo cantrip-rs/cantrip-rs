@@ -65,6 +65,10 @@ fn x_mana_is_declared_exactly_where_the_oracle_text_says_it() {
                 Some(x) if x != a.x_mana => wrong.push(format!("{}: the ability \"{}\" has x_mana {:?}, its text says {x:?}", card.name, a.text, a.x_mana)),
                 Some(_) => {}
             }
+            // The same of a whole cost, in the words the one card that prints it has (`ActivatedDef::spend_only`).
+            if text.contains("spend only mana") != a.spend_only.is_some() || a.spend_only.is_some() && !text.contains("spend only mana of the chosen color to activate this ability") {
+                wrong.push(format!("{}: the ability \"{}\" and its spend_only don't say the same", card.name, a.text));
+            }
             if says && a.cost.mana.x == 0 {
                 wrong.push(format!("{}: the ability \"{}\" restricts an X its cost has no {{X}} for", card.name, a.text));
             }

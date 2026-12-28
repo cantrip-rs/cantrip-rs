@@ -209,6 +209,15 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
         r if r == ManaRestriction::CLASS_LEVELS => ManaSpendFilterView::GainingClassLevels,
         r if r == ManaRestriction::FACE_DOWN_SPELLS => ManaSpendFilterView::FaceDownSpells,
         r if r == ManaRestriction::COLORLESS_SPELLS => ManaSpendFilterView::ColorlessSpells,
+        // With no color chosen it may be spent on nothing (`restriction_from`).
+        ManaRestriction::MonocoloredSpells(color) => match color {
+            None => ManaSpendFilterView::Nothing,
+            Some(Color::White) => ManaSpendFilterView::MonocoloredWhiteSpells,
+            Some(Color::Blue) => ManaSpendFilterView::MonocoloredBlueSpells,
+            Some(Color::Black) => ManaSpendFilterView::MonocoloredBlackSpells,
+            Some(Color::Red) => ManaSpendFilterView::MonocoloredRedSpells,
+            Some(Color::Green) => ManaSpendFilterView::MonocoloredGreenSpells,
+        },
         r if r == ManaRestriction::TURN_FACE_UP => ManaSpendFilterView::TurningFaceUp,
         r if r == ManaRestriction::TURN_CREATURES_FACE_UP => ManaSpendFilterView::TurningCreaturesFaceUp,
         r if r == ManaRestriction::INSTANT_OR_SORCERY_SPELLS => ManaSpendFilterView::InstantOrSorcerySpells,
@@ -3257,6 +3266,10 @@ mod tests {
             assert_eq!((f, e), (filter, effect), "{}", both.name());
             assert_eq!(restriction_of(f, e, &subtypes, mana_value, ObjectId::NONE), Some(both), "{}", both.name());
         }
+        // Throne of Eldraine's: monocolored spells of the color its mana was made with.
+        let (filter, effect, subtypes, mana_value) = restriction_view(ManaRestriction::MonocoloredSpells(Some(Color::Black)));
+        assert_eq!((filter, effect), (ManaSpendFilterView::MonocoloredBlackSpells, ManaSpendEffectView::None));
+        assert_eq!(restriction_of(filter, effect, &subtypes, mana_value, ObjectId::NONE), Some(ManaRestriction::MonocoloredSpells(Some(Color::Black))));
         // Smoky Lounge's: Room spells and unlocking doors.
         let lounge = ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Room).or_unlocking_doors());
         let (filter, effect, subtypes, mana_value) = restriction_view(lounge);

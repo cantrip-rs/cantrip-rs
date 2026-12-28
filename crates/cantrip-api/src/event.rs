@@ -404,7 +404,7 @@ pub enum Event {
     /// some mana may be spent on X ("Spend only black and/or red mana on X", CR 107.3, 601.2h): which mana pays which part
     /// of a cost is the payer's choice as it is paid, and the mana's own type, not one it was spent as though it were (CR
     /// 609.4b). One record for each type, after the payment's `ManaSpent`: "the amount of {B} spent on X" (Soul Burn).
-    /// Only recorded.
+    /// An ability's cost that only some mana may pay with no X in it (`ManaCost::paid_only_with`) is recorded the same way. Only recorded.
     SpentOnX { player: PlayerId, on: ObjectId, cast: bool, mana: Mana, n: u32 },
     /// `creature` convoked `spell` (CR 702.51c): it was tapped to pay for mana in the spell's total cost (CR 702.51a,
     /// 601.2h) as the spell was cast. Recorded as it is tapped, right after its `Tapped`, so a spell's come before its

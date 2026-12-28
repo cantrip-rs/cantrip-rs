@@ -565,6 +565,19 @@ public enum ManaSpendFilterView
     NotGenericCosts = 54,
     /// <summary><see cref="NotGenericCosts"/> mana that may be spent only to cast spells too (Piracy).</summary>
     SpellsNotGenericCosts = 55,
+    /// <summary>
+    /// Only to cast monocolored white spells (CR 106.6, 105.2a): exactly that color, neither colorless nor of another color besides
+    /// (Throne of Eldraine's mana of the color chosen for it); each other color below.
+    /// </summary>
+    MonocoloredWhiteSpells = 56,
+    /// <summary>Only to cast monocolored blue spells: see <see cref="MonocoloredWhiteSpells"/>.</summary>
+    MonocoloredBlueSpells = 57,
+    /// <summary>Only to cast monocolored black spells: see <see cref="MonocoloredWhiteSpells"/>.</summary>
+    MonocoloredBlackSpells = 58,
+    /// <summary>Only to cast monocolored red spells: see <see cref="MonocoloredWhiteSpells"/>.</summary>
+    MonocoloredRedSpells = 59,
+    /// <summary>Only to cast monocolored green spells: see <see cref="MonocoloredWhiteSpells"/>.</summary>
+    MonocoloredGreenSpells = 60,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

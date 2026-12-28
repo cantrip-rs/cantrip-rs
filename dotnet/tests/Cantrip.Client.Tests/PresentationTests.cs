@@ -726,6 +726,8 @@ public sealed class PromptPresentationTests
         Assert.Equal("elemental spells & battlefield elemental abilities", Caption(ManaSpendFilterView.SubtypeSpellsOrAbilitiesOfPermanents, "Elemental"));
         Assert.Equal("creatures & battlefield creature abilities", Caption(ManaSpendFilterView.CreatureSpellsOrAbilitiesOfCreatures));
         Assert.Equal("colorless spells", Caption(ManaSpendFilterView.ColorlessSpells));
+        // Throne of Eldraine's: exactly one color, the one chosen.
+        Assert.Equal("monocolored green spells", Caption(ManaSpendFilterView.MonocoloredGreenSpells));
         // Klauth, Unrivaled Ancient's mana: any spell, and nothing else.
         Assert.Equal("spells", Caption(ManaSpendFilterView.Spells));
         // Sorcerer Class's: an instant or sorcery spell, or gaining a Class level (CR 717.2c).

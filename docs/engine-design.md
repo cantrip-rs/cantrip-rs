@@ -3984,7 +3984,9 @@ Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Caver
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset
 of the Ancient Way's "a noncreature spell": an artifact creature spell is a creature spell), `ColorlessSpells` only for
 casting a spell colorless as it is on the stack (CR 105.2c: Shrine of the Forsaken Gods; the advice works the card's colors
-out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`), `ManaValue(ManaValueSpells)`
+out whenever such mana is at hand, `ManaRestriction::reads_subtypes_or_colors`), `MonocoloredSpells(color)` only for one that is
+exactly that color (CR 105.2a: Throne of Eldraine; printed with no color, "that color" being the chosen one, read as the mana is added),
+`ManaValue(ManaValueSpells)`
 only for casting a spell whose mana value on the stack is N or greater, X counted as announced and a split card's cast
 half alone, or, where it says so, whose mana cost has {X} (Ashling, Rimebound's 4; Troyan, Gutsy Explorer's 5 or {X}),
 `LegendarySpells` only for casting a legendary spell (Plaza of Heroes), `CumulativeUpkeep` only for the keyword cost (Adarkar Unicorn and Snowfall; CR 702.24a), `XCosts` only on a cost that
@@ -4162,6 +4164,11 @@ mana ability changes the text of the spell being paid for while it is on the bat
 (Swirl the Mists) owes the scenarios of Drain Life and Soul Burn cast under it - one with Swirl the Mists sacrificed for
 mana during the payment, and one with a step that can't be undone (a die roll) before it - and Crypt Rats or Crimson
 Hellkite the one of its ability under Sleight of Mind.
+
+"Spend only mana of the chosen color to activate this ability" (Throne of Eldraine; CR 601.2h by way of 602.2b) is the same
+restriction on a whole cost, with no X in it: `ActivatedDef::spend_only` (`.spend_only(..)`) answers the colors, read as the total cost is
+determined, and `ManaCost::paid_only_with` makes all of the total's generic mana, a cost increase's too, the part only they pay; with
+no color chosen the choice is undefined and the sentence does nothing (CR 607.5a), so any mana pays. The payment, what looks payable and the client's payment go through the X part's code.
 
 The cost carries it once X is announced (`ManaCost::with_x_mana`, then `plus_x`): `generic` is still all the generic mana,
 `not_x` how much of it is not X's, and `x_part` the rest. A cost increase is not X's (Atalya's ruling; `add_generic`, which

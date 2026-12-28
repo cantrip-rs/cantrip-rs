@@ -202,7 +202,8 @@ X up to `MostAnnounced`), with the cost increases and reductions applied as the 
 choice of the targets still to come - never more than could be paid - and -1 where the engine can't say. `XMana` is what mana may be spent on X ("Spend only black mana on
 X", CR 107.3, 601.2h), empty where any may; `XManaOneEach` is Emblazoned Golem's "no more than one mana of each color", and
 `RemainingX` how much of `RemainingGeneric` is X's, which only `XMana` pays. Set for the announcement and the payment alike.
-Version 230. `PaysFor` says what the payment - the announcement of X or the cost - is for (`PaysForKinds`): `Cast`, a spell
+Version 230. `XManaWholeCost` says that a cost with no X is limited so as a whole: "spend only mana of the chosen color to activate
+this ability" (Throne of Eldraine). Version 276. `PaysFor` says what the payment - the announcement of X or the cost - is for (`PaysForKinds`): `Cast`, a spell
 being cast (CR 601.2) - by the action under way or an effect resolving, never a payment a resolving spell asks of its own;
 `Activation`, an activated ability being activated (CR 602.2), `Spell` then its source;
 `TurnFaceUp`, a face-down permanent being turned face up (CR 116.2b), `Spell` then the permanent; `SpecialAction`, another
@@ -458,6 +459,11 @@ Jegantha, the Wellspring): it limits which symbols of a cost it pays, not what i
 symbols, never a number, {X} or {S}. `SpellsNotGenericCosts` (55) is the same mana when it may be spent only to cast spells too (Piracy). A
 mana ability that would add it while nothing but generic mana is owed is marked `PaysNothing`. The pool chips read "not generic costs"
 and "spells, not generic costs". Version 275.
+
+**Mana for monocolored spells of a color.** `MonocoloredWhiteSpells` (56), `MonocoloredBlueSpells` (57), `MonocoloredBlackSpells` (58),
+`MonocoloredRedSpells` (59) and `MonocoloredGreenSpells` (60) are mana only for casting a spell that is exactly that color as it is on
+the stack (CR 106.6, 105.2a: Throne of Eldraine's "spend this mana only to cast monocolored spells of that color"), the color the one
+chosen for its source as the mana was made. The pool chip reads "monocolored green spells". Version 276.
 
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
@@ -763,6 +769,9 @@ for Carth the Lion.
 
 Protocol 275 adds the mana spend filters `NotGenericCosts` (54) and `SpellsNotGenericCosts` (55; CR 106.6, 107.4b), for Jegantha, the
 Wellspring. Prior filter values are unchanged.
+
+Protocol 276 adds the mana spend filters `MonocoloredWhiteSpells` (56) to `MonocoloredGreenSpells` (60; CR 106.6, 105.2a) and
+`XManaWholeCost` (key 39) of a decision, for Throne of Eldraine. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

@@ -1712,6 +1712,10 @@ pub struct ActivatedDef {
     /// (Crypt Rats, Crimson Hellkite, Atalya, Samite Master's modes), `XMana::ANY` for most. Written `.x_mana(..)`; held to
     /// the Oracle text by `cantrip-cards/tests/x_mana_matches_oracle.rs`.
     pub x_mana: XMana,
+    /// "Spend only mana of the chosen color to activate this ability" (CR 601.2h by way of 602.2b): the colors of mana that
+    /// may pay its mana cost, all of it, with what increases it (`ManaCost::paid_only_with`), read as the total cost is
+    /// determined; with none, no color was chosen and any mana may (CR 607.5a). Written `.spend_only(..)`: Throne of Eldraine. None for most.
+    pub spend_only: Option<fn(&dyn Query, &Asker) -> ColorSet>,
     /// "This ability can't be copied" (CR 101.2, 707.10): no effect copies it while it is on the stack, and an effect that
     /// would does nothing (Gogo, Master of Mimicry).
     pub cant_be_copied: bool,
@@ -1804,6 +1808,7 @@ impl ActivatedDef {
         x_cant_be_zero: false,
         x_defined: None,
         x_mana: XMana::ANY,
+        spend_only: None,
         cant_be_copied: false,
         divide: None,
         special_action: false,

@@ -1382,6 +1382,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 x_mana: if remaining.x_mana.is_any() { Vec::new() } else { x_mana_view(remaining.x_mana) },
                 x_mana_one_each: remaining.x_mana.one_each,
                 remaining_x: wire(remaining.x_part()),
+                // An activation cost with no {X} that only some mana may pay (`ManaCost::paid_only_with`).
+                x_mana_whole_cost: !*announcing && !remaining.x_mana.is_any() && remaining.x == 0 && !game.state.obj(*source).zone.is(ZoneKind::Stack),
                 sacrifice_reduces: sacrifices.map_or(0, |(each, _)| i32::from(each)),
                 most_announced: wire(*most),
                 least_announced: wire(*least),

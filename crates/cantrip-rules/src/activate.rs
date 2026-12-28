@@ -750,6 +750,10 @@ fn activate_worded(
         let (cost, life, least) = change_parts_announced(cx, &changers, player, Costed::Ability(source, ability, by), mana, None, &targets, &split, &own_ways, 0);
         (at_least(cost, least), life)
     };
+    // "Spend only mana of the chosen color to activate this ability" (CR 601.2h): the whole total, as the color is now.
+    if let Some(colors) = def.spend_only {
+        mana = mana.paid_only_with(colors(&*cx, &Asker::ability(source, player, instance, by)));
+    }
     // CR 606.5, 601.2f: the loyalty the changes add and the ability's own loyalty cost are one cost, determined here, before any
     // counter moves.
     let base = if base.is_loyalty() {
