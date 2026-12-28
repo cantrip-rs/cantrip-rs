@@ -1,0 +1,15 @@
+{
+  "name": "Curious Homunculus",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Homunculus",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {C}. Spend this mana only to cast an instant or sorcery spell.\nAt the beginning of your upkeep, if there are three or more instant and/or sorcery cards in your graveyard, transform this creature.",
+  "backFace": {
+    "name": "Voracious Reader",
+    "type": "Creature — Eldrazi Homunculus",
+    "power": 3,
+    "toughness": 4,
+    "oracleText": "Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)\nInstant and sorcery spells you cast cost {1} less to cast."
+  }
+}

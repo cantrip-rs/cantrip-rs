@@ -1,0 +1,43 @@
+# Three instant cards are in the graveyard as the upkeep begins, and the ability is on the stack. Tormod's Crypt exiles them in
+# response: the ability has no effect (CR 603.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Curious Homunculus
+Opt
+Opt
+Opt
+Island
+Island x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curious Homunculus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+[T3 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Curious Homunculus.Power = 1
+Bot1.Graveyard.Count = 0

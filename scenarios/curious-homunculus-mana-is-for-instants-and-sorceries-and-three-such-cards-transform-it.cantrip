@@ -1,0 +1,64 @@
+# Its {C} doesn't cast Sol Ring, but does cast Dismember, with 4 life for {B/P}{B/P}. With two instant cards in the graveyard it
+# stays; with a sorcery card as the third, in the next upkeep, it becomes Voracious Reader, for whom Divination costs {1}{U} and is
+# a noncreature spell (CR 702.108a).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Curious Homunculus
+Silver Myr
+Sol Ring
+Dismember
+Opt
+Sleight of Hand
+Divination
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curious Homunculus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silver Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Curious Homunculus.Activate
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+Bot1.Hand.Dismember.Cast(Memnite)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16
+? Bot2.Graveyard = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Curious Homunculus.Power = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Hand.Cast
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Voracious Reader.Power = 3
+? Bot1.Battlefield.Voracious Reader.Toughness = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Silver Myr.Activate
+Bot1.Hand.Divination.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voracious Reader.Power = 4
+
+[Expect]
+Bot1.Battlefield.Voracious Reader.Toughness = 5

@@ -1,0 +1,60 @@
+# Borrowed Malevolence with both modes costs {2}{B}, less {1} for Voracious Reader: {1}{B} (the ruling). X is chosen first and the total
+# cost reduced after it (CR 601.2b, 601.2f): Blaze with X of 2 costs {1}{R} and deals 2 damage.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Curious Homunculus
+Mox Jet
+One with Nothing
+Opt
+Opt
+Borrowed Malevolence
+Mox Ruby
+Blaze
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Curious Homunculus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Borrowed Malevolence.Cast
+Bot1.Modes(1; 2)
+Bot1.Target(Voracious Reader)
+Bot1.Target(Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+? Bot1.Battlefield.Voracious Reader.Power = 5
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Blaze.Cast(Bot2; X: 2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
