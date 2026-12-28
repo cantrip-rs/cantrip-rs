@@ -1,0 +1,42 @@
+# Bot2 takes Oboro with Annex, "You control enchanted land.", so Bot2 activates its return: Oboro goes to the hand of Bot1, who
+# owns it and does not control it (CR 108.3, 400.3), and Annex, attached to nothing, is put into Bot2's graveyard (CR 704.5m).
+
+[Bot1 Deck]
+Oboro, Palace in the Clouds
+Forest x15
+
+[Bot2 Deck]
+Annex
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Oboro, Palace in the Clouds.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Annex.Cast(Bot1.Battlefield.Oboro, Palace in the Clouds)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Oboro, Palace in the Clouds.Types = Land
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Oboro, Palace in the Clouds.Activate(Ability: Return Oboro to its owner's hand.)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot1.Hand.Oboro, Palace in the Clouds.Colors =
+Bot2.Battlefield.Oboro, Palace in the Clouds = (absent)
+Bot2.Graveyard = Annex; Black Lotus

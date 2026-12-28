@@ -1,0 +1,15 @@
+# Oboro, Palace in the Clouds taps for {U} as its first ability.
+[Bot1 Deck]
+Oboro, Palace in the Clouds
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Oboro, Palace in the Clouds.Play
+Bot1.Battlefield.Oboro, Palace in the Clouds.Activate(Ability: {T})
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield = Oboro, Palace in the Clouds
