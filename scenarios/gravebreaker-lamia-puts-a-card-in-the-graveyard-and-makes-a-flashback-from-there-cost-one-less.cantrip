@@ -1,0 +1,49 @@
+# Gravebreaker Lamia's enters ability searches for Think Twice and puts it into the graveyard. Its flashback {2}{U} then
+# costs {1}{U} (CR 601.2f); Gray Ogre, cast from the hand, gets no reduction: with the same {R}{U} it can't be cast.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Gravebreaker Lamia
+Gray Ogre
+Island
+Island
+Think Twice
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gravebreaker Lamia.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Think Twice)
+? Bot1.Graveyard = Think Twice; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Gray Ogre.Cast(Mana: short)
+Bot1.Graveyard.Think Twice.Cast(Ability: Flashback)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gravebreaker Lamia.Keywords = Lifelink
+Bot1.Battlefield.Gravebreaker Lamia.Power = 4
+Exile = Think Twice
+Bot1.Battlefield.Gray Ogre = (absent)

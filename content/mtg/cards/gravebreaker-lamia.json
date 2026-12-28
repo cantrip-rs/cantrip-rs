@@ -1,0 +1,11 @@
+{
+  "name": "Gravebreaker Lamia",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment Creature — Snake Lamia",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Lifelink\nWhen this creature enters, search your library for a card, put it into your graveyard, then shuffle.\nSpells you cast from your graveyard cost {1} less to cast.",
+  "keywords": [
+    "Lifelink"
+  ]
+}
