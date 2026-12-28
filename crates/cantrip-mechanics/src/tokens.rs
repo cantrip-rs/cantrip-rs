@@ -1473,6 +1473,17 @@ pub static GOBLIN: CardDef = CardDef {
     ..token!(Goblin)
 };
 
+/// The 1/1 red Goblin creature token with haste (CR 111.1, 111.4, 702.10). Goblin Rabblemaster makes it.
+pub static GOBLIN_HASTE: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Red)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Haste]),
+    text: "Haste",
+    ..token!(Goblin)
+};
+
 /// The 1/1 black and red Goblin creature token (CR 111.4). Elder Auntie and Sourbread Auntie make it.
 pub static BLACK_RED_GOBLIN: CardDef = CardDef {
     // Black (bit 2) and red (bit 3).

@@ -5889,6 +5889,33 @@ pub fn commander_you_control_enters_or_attacks(q: &dyn Query, me: &Asker, event:
 
 pub const COMMANDER_YOU_CONTROL_ENTERS_OR_ATTACKS: Trigger =
     when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::ATTACKS.0), commander_you_control_enters_or_attacks);
+
+/// "Whenever your commander enters or attacks" (CR 603.2, 903.3): a commander this ability's controller owns (`Obj::commander`),
+/// whoever controls it, entering the battlefield or attacking. Another player's commander under your control does not count, and
+/// yours under another's control does (the Tome of Legends ruling). Tome of Legends and Vivi's Persistence print it.
+pub fn your_commander_enters_or_attacks(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let yours = |id: ObjectId| q.obj(id).commander && q.obj(id).owner == me.controller;
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && yours(*new) => Fired::about(Target::Object(*new)),
+        Event::Attacks { attacker, .. } if yours(*attacker) => Fired::about(Target::Object(*attacker)),
+        _ => None,
+    }
+}
+
+pub const YOUR_COMMANDER_ENTERS_OR_ATTACKS: Trigger =
+    when_asked(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::ATTACKS.0), your_commander_enters_or_attacks);
+
+/// "Whenever two or more creatures you control attack a player" (CR 508.1b, 508.3, 603.2c): as `you_attack_a_player`, once
+/// for each player attacked, but only for one that two or more of this controller's creatures were declared attacking. A creature
+/// attacking a planeswalker or battle is not attacking a player, and one put onto the battlefield attacking was never declared
+/// (CR 508.4). Landroval, Horizon Witness and Horn of the Mark print it.
+pub fn two_or_more_creatures_you_control_attack_a_player(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = you_attack_a_player(q, me, event)?;
+    (q.state().attackers.iter().filter(|a| a.target == fired.subject).count() >= 2).then_some(fired)
+}
+
+pub const TWO_OR_MORE_CREATURES_YOU_CONTROL_ATTACK_A_PLAYER: Trigger =
+    when_asked(EventMask::ATTACKS, two_or_more_creatures_you_control_attack_a_player);
 /// "Whenever a Dragon you control enters" (CR 603.6a). Sarkhan, Dragon Ascendant and Roiling Dragonstorm print it.
 pub const DRAGON_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, of_subtype_you_control_enters::<{ crate::lands::sub(Subtype::Dragon) }>);
 /// "When a Cartouche you control enters" (CR 603.6a). The five Trials (Trial of Ambition, Knowledge, Solidarity, Strength and Zeal) print it.

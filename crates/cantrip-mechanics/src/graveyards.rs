@@ -13,7 +13,7 @@ pub fn cards_in_graveyards(s: &GameState) -> impl Iterator<Item = ObjectId> + '_
 /// "Exile a card from a graveyard" (CR 608.2d, 406.2) as an ability's whole effect, for a card whose other ability reads
 /// "the exiled card": the controller chooses it from any graveyard, not targeted, and it is exiled with the source, linked
 /// to this ability (CR 607.2a, `Game::linked`), so the linked ability finds this object's card and no other's. With no card
-/// in any graveyard nothing is chosen. Cemetery Illuminator and Cemetery Gatekeeper print it.
+/// in any graveyard nothing is chosen. Cemetery Illuminator, Cemetery Gatekeeper and Cemetery Prowler print it.
 pub fn exile_a_card_from_a_graveyard_with_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let cards: Vec<ObjectId> = cards_in_graveyards(g.state()).collect();
     let rule = crate::select::cards(crate::select::exactly(1));
