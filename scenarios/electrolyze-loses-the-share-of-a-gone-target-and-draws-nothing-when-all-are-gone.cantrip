@@ -1,0 +1,70 @@
+# A target that leaves takes its share with it (CR 608.2b, 601.2d): Unsummon returns Ornithopter and the Hill Giant is dealt
+# 1, not 2, and Bot1 still draws. With its one target gone the next Electrolyze doesn't resolve: no card (the rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Ruby
+Electrolyze
+Electrolyze
+Unsummon
+Unsummon
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Hill Giant
+Ornithopter
+Island x15
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Electrolyze.Cast
+Bot1.Divide(Ornithopter: 1; Hill Giant: 1)
+Bot1.Hand.Unsummon.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 1
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Electrolyze.Cast
+Bot1.Divide(Ornithopter: 2)
+Bot1.Hand.Unsummon.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Count = 1
