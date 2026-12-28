@@ -1972,6 +1972,15 @@ pub static MUTANT: CardDef = CardDef {
     ..token!(Mutant)
 };
 
+/// The 2/2 black Zombie Mutant creature token (CR 111.4). Screeching Scorchbeast and Vault 12: The Necropolis make it.
+pub static ZOMBIE_MUTANT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(2),
+    toughness: Some(2),
+    ..token!(Zombie Mutant)
+};
+
 /// The 1/1 black Ninja creature token. Dark Leo & Shredder, Endless Foot Assault, Foot Chopper, Foot Mystic and Uneasy Alliance make it.
 pub static NINJA: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Black)),

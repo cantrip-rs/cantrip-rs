@@ -6,6 +6,7 @@
 //! | --- | --- |
 //! | "Support X." of a spell | `support::X_TARGETS` among its targets, and `support::support(g, item)?` where the text says it |
 //! | "When this [permanent] enters, support X." | `support::enters_support_x(text)` among its abilities |
+//! | "When this [permanent] enters, support N." | `support::enters_support::<N>(text)` among its abilities (Together Forever) |
 
 use cantrip_api::*;
 
@@ -26,6 +27,19 @@ pub fn support(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// X as the permanent was cast (CR 107.3m): the permanent keeps the value, 0 for one that was not cast.
 fn x_it_was_cast_with(q: &dyn Query, asker: &Asker) -> u32 {
     q.obj(asker.source).x
+}
+
+/// The targets of "support N" on a permanent (CR 701.41a, 115.1): up to `N` target creatures other than that permanent.
+struct OtherTargets<const N: u32>;
+
+impl<const N: u32> OtherTargets<N> {
+    const UP_TO: &'static [TargetSpec] = &[targets::OTHER_CREATURE.between(0, N)];
+}
+
+/// "When this [permanent] enters, support N" (CR 701.41a, 603.3d): the targets, whoever controls them, chosen as the ability goes
+/// on the stack. Together Forever prints it.
+pub const fn enters_support<const N: u32>(text: &'static str) -> AbilityDef {
+    triggered(triggers::THIS_ENTERS, support, text).targets(OtherTargets::<N>::UP_TO)
 }
 
 /// "When this [permanent] enters, support X" (CR 701.41a, 107.3m, 603.3d): the targets are chosen as the ability goes on the stack,

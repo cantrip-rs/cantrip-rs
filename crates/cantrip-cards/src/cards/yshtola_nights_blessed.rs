@@ -1,14 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::effects;
+use cantrip_mechanics::history::a_player_lost_four_or_more_life;
 use cantrip_mechanics::triggers::{noncreature_spell_you_cast, EACH_END_STEP};
 use cantrip_oracle as oracle;
-
-/// The intervening "if a player lost 4 or more life this turn" (CR 603.4, 119.3): one player's total loss of the whole turn
-/// (any player's, the controller's own included), whatever they gained since; two players losing 2 each are not enough.
-/// Checked as the end step begins and again as the ability resolves.
-fn a_player_lost_four_or_more_life(q: &dyn Query, _: &Asker) -> bool {
-    q.state().seats().any(|player| q.history().life_lost(player) >= 4)
-}
 
 /// "Whenever you cast a noncreature spell with mana value 3 or greater" (CR 603.2, 601.2i): the mana value it has on the stack,
 /// so the X chosen for it counts (CR 202.3e).

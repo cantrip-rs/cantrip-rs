@@ -3702,6 +3702,16 @@ pub fn creature_you_control_enters(q: &dyn Query, me: &Asker, event: &Event) -> 
     }
 }
 
+/// "... a creature you control [enters], if [it] entered from a graveyard or was cast from a graveyard" (CR 603.6a, 601.2a, 400.7):
+/// `creature_you_control_enters` of one that moved to the battlefield from a graveyard, or that was the spell cast from one - a
+/// permanent spell enters from the stack, and the history's cast record of that spell says where it was cast from. With
+/// `.once_per_batch()` it is "one or more creatures ... if one or more of them". Celes, Rune Knight and Kotis, Sibsig Champion print it.
+pub fn creature_you_control_enters_from_or_cast_from_a_graveyard(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let Event::ZoneChange { old, from, .. } = event else { return None };
+    let fired = creature_you_control_enters(q, me, event)?;
+    (from.is(ZoneKind::Graveyard) || crate::history::cast_from_graveyard(q.history(), *old).is_some()).then_some(fired)
+}
+
 /// "Whenever a face-down creature you control enters" (CR 603.6a, 708.3, 708.4): a creature that entered face down under your control -
 /// cast face down, manifested, cloaked, or put there by an effect - read from the event recorded with its move; one put there face down as
 /// something else (Yedora's Forest land) is no creature. The trigger is about it (`when_asked` with `EventMask::ENTERED_FACE_DOWN`).

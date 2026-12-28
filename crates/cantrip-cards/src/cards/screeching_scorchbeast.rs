@@ -1,16 +1,8 @@
 use cantrip_api::*;
 use cantrip_mechanics::history::done_this_turn;
+use cantrip_mechanics::tokens::ZOMBIE_MUTANT;
 use cantrip_mechanics::{effects, rad, tokens, triggers};
 use cantrip_oracle as oracle;
-
-/// The 2/2 black Zombie Mutant creature token (CR 111.4). No other card makes it yet.
-pub static ZOMBIE_MUTANT: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::Black)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    ..token!(Zombie Mutant)
-};
 
 const CREATE_ONCE: Question = Question::new("CreateTokens", "create that many 2/2 black Zombie Mutant tokens?", "One for each nonland card milled  \u{b7}  only once each turn", "Create", "Don't create");
 

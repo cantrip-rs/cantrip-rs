@@ -618,6 +618,13 @@ pub fn descended_this_turn(q: &dyn Query, asker: &Asker) -> bool {
     times_descended_this_turn(q, asker.controller) > 0
 }
 
+/// "If a player lost 4 or more life this turn" (CR 119.3, 120.3a, 603.4): any one player's loss over the whole turn - the
+/// asker's controller's included, however many times and whatever they gained since; two players losing 2 each are not enough.
+/// Y'shtola, Night's Blessed and Knight of the Ebon Legion print it.
+pub fn a_player_lost_four_or_more_life(q: &dyn Query, _: &Asker) -> bool {
+    q.state().seats().any(|player| q.history().life_lost(player) >= 4)
+}
+
 /// Cards (not tokens) that left `player`'s graveyard this turn (Gau, Feral Youth; Wilt in the Heat).
 pub fn cards_left_graveyard_this_turn(q: &dyn Query, player: PlayerId) -> usize {
     q.history()
