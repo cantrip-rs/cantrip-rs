@@ -1,0 +1,11 @@
+{
+  "name": "Aragorn and Arwen, Wed",
+  "manaCost": "{4}{G}{W}",
+  "type": "Legendary Creature — Human Elf Noble",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Vigilance\nWhenever Aragorn and Arwen enters or attacks, put a +1/+1 counter on each other creature you control. You gain 1 life for each other creature you control.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
