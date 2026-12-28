@@ -1,0 +1,46 @@
+# Mogg Raider's target is any creature (CR 115.1): on turn 3 Bot1 sacrifices Goblin Sledder to give Bot2's Ornithopter (0/2) +1/+1, making it 1/3
+# until end of turn. The Raider, not the sacrificed Sledder, stays on the battlefield (CR 611.2a).
+
+[Bot1 Deck]
+Mountain
+Mogg Raider
+Goblin Sledder
+Black Lotus
+Mountain
+Mountain
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Mogg Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Sledder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mogg Raider.Activate(Sacrifice: Goblin Sledder; Target: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 3
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
+Bot1.Graveyard = Goblin Sledder; Black Lotus
