@@ -1,0 +1,6 @@
+{
+  "name": "Swift Response",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target tapped creature."
+}
