@@ -1,0 +1,36 @@
+# Deem Worthy's cycle trigger says "you may" (CR 603.5): on turn 3 Bot1 taps Black Lotus (RRR) and one Mountain, cycles Deem
+# Worthy and declines, so Bot2's Phyrexian Walker (0/3) is dealt no damage.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Deem Worthy
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Deem Worthy.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Phyrexian Walker.Damage = 0
+Bot1.Graveyard.Count = 2
