@@ -1,0 +1,6 @@
+{
+  "name": "Memory Erosion",
+  "manaCost": "{1}{U}{U}",
+  "type": "Enchantment",
+  "oracleText": "Whenever an opponent casts a spell, that player mills two cards."
+}
