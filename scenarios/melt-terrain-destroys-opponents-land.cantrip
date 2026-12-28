@@ -1,0 +1,25 @@
+# Melt Terrain destroys Bot2's Forest and deals 2 damage to Bot2, its controller (CR 701.8a, 608.2h).
+[Bot1 Deck]
+Melt Terrain
+Black Lotus
+Mountain
+Mountain x20
+[Bot2 Deck]
+Forest
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Melt Terrain.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Graveyard = Forest

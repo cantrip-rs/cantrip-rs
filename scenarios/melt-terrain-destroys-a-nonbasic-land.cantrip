@@ -1,0 +1,25 @@
+# Melt Terrain destroys Bot2's Mishra's Factory, a nonbasic land: it is a legal target, so the land is destroyed and 2 damage goes to Bot2
+# (CR 115.1, 701.8a, 608.2h). Bot2 goes from 20 to 18.
+[Bot1 Deck]
+Melt Terrain
+Black Lotus
+Mountain
+Mountain x20
+[Bot2 Deck]
+Mishra's Factory
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot2.Hand.Mishra's Factory.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Melt Terrain.Cast(Bot2.Battlefield.Mishra's Factory)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Mishra's Factory

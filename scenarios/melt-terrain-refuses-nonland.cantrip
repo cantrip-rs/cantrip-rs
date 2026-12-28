@@ -1,0 +1,29 @@
+# Melt Terrain cannot target a nonland permanent, even with the mana to cast it; the land target beside it is the legal one (CR 115.1).
+[Bot1 Deck]
+Melt Terrain
+Black Lotus
+Black Lotus
+Mountain
+Mountain x20
+[Bot2 Deck]
+Forest
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Melt Terrain.Cast(Bot1.Battlefield.Black Lotus)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Melt Terrain.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Forest
