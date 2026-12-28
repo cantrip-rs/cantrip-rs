@@ -42,6 +42,17 @@ pub fn search(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Obj
     search_with(g, searcher, owner, source, destination, rule, &[])
 }
 
+/// "Search your library for [rule], exile them, then shuffle" (CR 701.23a, 701.13a, 701.24a): the cards found are exiled together,
+/// and the library is shuffled even when none is found. Mana Severance (any number of land cards), Manipulate Fate (three cards) and
+/// Selective Memory (any number of nonland cards) print it.
+pub fn search_exile_and_shuffle(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    let you = item.controller;
+    let found = search(g, you, you, item.object, SearchDestination::Exile, rule)?;
+    g.exile_all(&found);
+    g.shuffle(you);
+    Ok(())
+}
+
 /// `search`, the cards of the zones `also` (`owner`'s, CR 701.23a: one instruction searches one player's zones) shown with
 /// the library's and chosen from with them: a search of other zones in the same instruction, such as the searcher's own
 /// hand (`search_zone_and_or_library`) or another player's graveyard and hand
@@ -150,6 +161,14 @@ pub fn search_for_a_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(
 pub fn search_for_a_card_to_hand_then_lose_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     search_for_a_card_to_hand(g, item)?;
     g.lose_life(item.controller, N);
+    Ok(())
+}
+
+/// "Search your library for a creature card, reveal it, put it into your hand, then shuffle" (CR 701.23, 701.20): the search may find
+/// nothing (CR 701.23b), and the library is shuffled either way. Altar of Bone, Eladamri's Call, Fauna Shaman, Survival of the
+/// Fittest and Primal Command print it.
+pub fn search_for_a_creature_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    find_to_hand(g, item.controller, item.object, crate::select::CREATURE_CARD, true)?;
     Ok(())
 }
 
@@ -354,6 +373,21 @@ pub fn may_search_to_hand(g: &mut dyn Game, item: &StackItem, ask: &'static Ques
         find_to_hand(g, item.controller, item.object, rule, true)?;
     }
     Ok(())
+}
+
+/// "You may search your library for a Dragon card, reveal it, put it into your hand, then shuffle" (CR 701.23):
+/// `may_search_to_hand` for a card with the subtype Dragon, read through the words of the ability's source (CR 612.2). Draconic
+/// Muralists and Imperial Hellkite print it.
+pub fn may_search_for_a_dragon_card_to_hand(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    const ASK: Question = Question::new(
+        "SearchLibrary",
+        "search your library for a Dragon card?",
+        "Reveal it, put it into your hand, then shuffle",
+        "Search",
+        "Don't search",
+    );
+    const DRAGON_CARD: Selection = Selection::of(crate::select::up_to(1), &[crate::select::subtype_card(Subtype::Dragon)]).called("Dragon");
+    may_search_to_hand(g, item, &ASK, DRAGON_CARD)
 }
 
 /// "You may search your library for a Merfolk card, reveal it, then shuffle and put that card on top" (CR 701.23):
@@ -2565,12 +2599,22 @@ pub fn shuffle_creature_cards_from_graveyard_into_library(g: &mut dyn Game, play
 }
 
 /// "[Player] shuffles their graveyard into their library" (CR 701.24c): every card in the graveyard goes into the library
-/// at once and the library is shuffled, which it is even when no card arrives. Emrakul, the Aeons Torn, Spirit Water
-/// Revival and Quest for Ancient Secrets print it.
+/// at once and the library is shuffled, which it is even when no card arrives. Emrakul, the Aeons Torn and Spirit Water
+/// Revival print it.
 pub fn shuffle_graveyard_into_library(g: &mut dyn Game, player: PlayerId) {
     let graveyard: Vec<ObjectId> = g.state().graveyard_cards(player).collect();
     g.put_into_library(&graveyard, LibraryPlace::Top);
     g.shuffle(player);
+}
+
+/// "Target player shuffles their graveyard into their library" (CR 701.24c): `shuffle_graveyard_into_library` for the first
+/// target, and nothing for a player who is no longer a legal target (CR 608.2b). Quest for Ancient Secrets, Cranial
+/// Archive, Reminisce and Primal Command print it.
+pub fn target_player_shuffles_graveyard_into_library(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        shuffle_graveyard_into_library(g, player);
+    }
+    Ok(())
 }
 
 const SHUFFLE_TARGETS_IN: Question = Question::new(
