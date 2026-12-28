@@ -3963,7 +3963,7 @@ impl Cx<'_> {
                 Foretell::ManaCostLess(_) => Grant { ability: AbilityRef::foretold_for_less(by.ability.card), ..by },
             },
         };
-        let timestamp = if grant.flashback || grant.harmonize { self.g.state.timestamp() } else { 0 };
+        let timestamp = if grant.is_an_ability() { self.g.state.timestamp() } else { 0 };
         let permission = PlayPermission { what, player, grant, by, turn, timestamp };
         // "Until you exile another card with [this]": this card is that other card, so the holder's last one from the same
         // object ends (CR 611.2a).

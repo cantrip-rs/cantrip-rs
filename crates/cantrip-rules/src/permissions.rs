@@ -66,10 +66,10 @@ pub(crate) fn permission_stands(cx: &Cx, p: &PlayPermission, player: PlayerId) -
         && !permission_taken(cx.cards(), cx.s(), &cx.g.log, p)
 }
 
-/// Whether `p` is an ability its card was given, flashback or harmonize (CR 702.34a, 702.180a), that a newer "loses all abilities"
-/// effect has taken from the card (CR 613.7: Yixlid Jailer after Past in Flames). A permission that is no ability of the card stays.
+/// Whether `p` is an ability its card was given (`PlayGrant::is_an_ability`) that a newer "loses all abilities" effect has taken
+/// from the card (CR 613.7: Yixlid Jailer after Past in Flames, or after Kethis, the Hidden Hand's ability). A permission that is no ability of the card stays.
 pub fn permission_taken(cards: &CardTable, s: &GameState, log: &[Record], p: &PlayPermission) -> bool {
-    (p.grant.flashback || p.grant.harmonize) && p.what.card().is_some_and(|card| layers::given_ability_lost(cards, s, log, card, p.timestamp))
+    p.grant.is_an_ability() && p.what.card().is_some_and(|card| layers::given_ability_lost(cards, s, log, card, p.timestamp))
 }
 
 /// Whether the condition on a permission to play holds now (CR 611.2): asked of the history of this turn, which no later

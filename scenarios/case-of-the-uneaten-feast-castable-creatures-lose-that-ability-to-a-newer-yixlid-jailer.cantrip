@@ -1,0 +1,61 @@
+# The solved Case of the Uneaten Feast gives creature cards in the graveyard an ability ("gain 'You may cast this card from your
+# graveyard'"), so Yixlid Jailer, newer, takes it away (CR 613.7): Ornithopter can't be cast from there. Once Lightning Bolt has
+# killed the Jailer, Ornithopter has it again until end of turn.
+
+[Variant]
+Bot1: hand 13; maximum 20
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Black Lotus
+Case of the Uneaten Feast
+Ornithopter x5
+Lightning Bolt
+Lightning Bolt
+Yixlid Jailer
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Case of the Uneaten Feast.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Case of the Uneaten Feast.Solved = true
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Case of the Uneaten Feast.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Yixlid Jailer.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Yixlid Jailer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Count = 8
+Bot1.Graveyard.Count = 5

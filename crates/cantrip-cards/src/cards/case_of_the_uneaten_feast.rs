@@ -4,13 +4,13 @@ use cantrip_oracle as oracle;
 
 /// "Creature cards in your graveyard gain 'You may cast this card from your graveyard' until end of turn": the creature cards
 /// there as the ability resolves (CR 611.2c), each castable from there by its owner, you, for its mana cost and at the
-/// time its type allows (CR 601.3). A card that leaves the graveyard is a new object without it (CR 400.7).
+/// time its type allows (CR 601.3), by an ability the card has (`PlayGrant::gained`). A card that leaves the graveyard is a new object without it (CR 400.7).
 fn creatures_castable(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let creatures: Vec<ObjectId> =
         g.state().zone(Zone::graveyard(you)).iter().copied().filter(|&card| g.chars(card).is(CardType::Creature)).collect();
     for card in creatures {
-        g.allow_play(card, you, PlayGrant { expiry: Expiry::EndOfTurn, ..PlayGrant::CAST });
+        g.allow_play(card, you, PlayGrant { gained: true, expiry: Expiry::EndOfTurn, ..PlayGrant::CAST });
     }
     Ok(())
 }

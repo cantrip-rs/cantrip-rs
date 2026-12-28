@@ -3188,6 +3188,9 @@ pub struct PlayGrant {
     /// this way is exiled instead of put anywhere else any time it would leave the stack (CR 702.180a). Songcrafter Mage's
     /// "target instant or sorcery card in your graveyard gains harmonize until end of turn".
     pub harmonize: bool,
+    /// It is an ability the card gains, "[this card] gains 'You may play this card from your graveyard'" (Kethis, the Hidden Hand;
+    /// Case of the Uneaten Feast), not a permission about the card: a newer "loses all abilities" takes it away (CR 613.7).
+    pub gained: bool,
     /// "If that spell would be put into your graveyard, exile it instead" (CR 614.1a): no alternative cost, and only a move
     /// to the graveyard is replaced (`ExileInstead`). Jace, Telepath Unbound's "you may cast target instant or sorcery card
     /// from your graveyard this turn".
@@ -3372,7 +3375,12 @@ impl PlayGrant {
     /// "It becomes plotted" (CR 702.170a, 702.170d): its owner may cast it without paying its mana cost, as a sorcery, on a later turn.
     pub const PLOT: PlayGrant = PlayGrant { instead: Some(ManaCost::ZERO), later_turns: true, sorcery_speed: true, ..PlayGrant::CAST };
     /// "You may cast it": for as long as it stays where it is, for its mana cost.
-    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, more: 0, later_turns: false, flashback: false, harmonize: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, one_of: None, spells: SpellsAllowed::Any };
+    pub const CAST: PlayGrant = PlayGrant { instead: None, x_is_mana_value: false, lands: false, expiry: Expiry::Never, any_type: false, any_color: false, more: 0, later_turns: false, flashback: false, harmonize: false, gained: false, exile_instead: ExileInstead::Never, when: None, sorcery_speed: false, enters_tapped: false, adventure_only: false, life_for_mana_value: false, waterbend: false, foretell: Foretell::No, one_of: None, spells: SpellsAllowed::Any };
+
+    /// Whether it is an ability its card was given: flashback or harmonize (CR 702.34a, 702.180a), or one its text says it gains.
+    pub fn is_an_ability(&self) -> bool {
+        self.flashback || self.harmonize || self.gained
+    }
 
     /// The cost it names instead of the mana cost (CR 118.9) for a spell whose mana value is `mana_value` - the face cast
     /// (`x_is_mana_value`) - its {X} defined as that much generic mana (`ManaCost::defined_x`): no one announces it, and it
@@ -3400,7 +3408,7 @@ pub struct PlayPermission {
     pub by: Grant,
     /// The turn it was granted on, for `Expiry::EndOfYourNextTurn`.
     pub turn: u32,
-    /// The timestamp of the effect that gave the card an ability by it, flashback or harmonize (CR 613.7b), which a newer "loses all
+    /// The timestamp of the effect that gave the card an ability by it (`PlayGrant::is_an_ability`, CR 613.7b), which a newer "loses all
     /// abilities" takes away. 0 for a permission that is no ability of the card.
     pub timestamp: u32,
 }
