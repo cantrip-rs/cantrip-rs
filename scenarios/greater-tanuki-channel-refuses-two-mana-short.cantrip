@@ -1,0 +1,29 @@
+# Greater Tanuki's channel costs three mana: with only two (Mox Emerald and Mox Pearl) the ability is refused and the Tanuki stays in hand.
+
+[Bot1 Deck]
+Greater Tanuki
+Mox Emerald
+Mox Pearl
+Island
+Plains
+Swamp
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Greater Tanuki.Activate(Ability: Channel; Cost: short)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Pearl
+Bot1.Hand = Greater Tanuki; Island; Mountain; Plains; Swamp
+Bot1.Library.Count = 20
+Stack.Count = 0

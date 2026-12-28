@@ -1,0 +1,33 @@
+# Greater Tanuki's channel cost {2}{G} needs a green source: Bot1 has three mana (Mox Pearl, Mox Sapphire, Island) but no green, so the
+# channel ability is refused and the Tanuki stays in hand.
+
+[Bot1 Deck]
+Greater Tanuki
+Mox Pearl
+Mox Sapphire
+Island
+Plains
+Swamp
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Greater Tanuki.Activate(Ability: Channel; Cost: short)
+
+[Expect]
+Bot1.Battlefield = Island; Mox Pearl; Mox Sapphire
+Bot1.Hand = Greater Tanuki; Mountain; Plains; Swamp
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 20
+Stack.Count = 0
