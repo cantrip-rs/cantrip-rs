@@ -1,0 +1,64 @@
+# Nurgle's Rot: Bot2's Tormod's Crypt exiles it from Bot1's graveyard with the trigger on the stack. The card is not
+# returned from exile, but Bot1 still creates the Plaguebearer ("return this card ... and you create"). Artificial
+# Evolution had changed Demon to Goblin in the Rot's text, so the token is a Goblin, its given name unchanged (CR 612.2, 111.4).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Artificial Evolution
+Nurgle's Rot
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Tormod's Crypt
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nurgle's Rot.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Nurgle's Rot)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Demon)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Nurgle's Rot = (absent)
+Bot1.Battlefield.Plaguebearer of Nurgle.Toughness = 3
+Bot1.Battlefield.Plaguebearer of Nurgle.Subtypes = Goblin

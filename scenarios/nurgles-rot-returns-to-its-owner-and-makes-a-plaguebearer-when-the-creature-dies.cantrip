@@ -1,0 +1,51 @@
+# Nurgle's Rot enchants only a creature an opponent controls. When Bot2's Grizzly Bears die, the Rot returns to Bot1's hand and
+# Bot1 creates a 1/3 black Demon token named Plaguebearer of Nurgle.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Memnite
+Nurgle's Rot
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Pearl
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Nurgle's Rot.Cast(Memnite)
+Bot1.Hand.Nurgle's Rot.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Nurgle's Rot.Colors = Black
+Bot1.Battlefield.Plaguebearer of Nurgle.Power = 1
+Bot1.Battlefield.Plaguebearer of Nurgle.Toughness = 3
+Bot1.Battlefield.Plaguebearer of Nurgle.Colors = Black
+Bot1.Battlefield.Plaguebearer of Nurgle.Subtypes = Demon
+Bot2.Battlefield.Grizzly Bears = (absent)
