@@ -1,0 +1,48 @@
+# Play with Fire: "If a player is dealt damage this way, scry 1." Bot2 answers with Healing Salve, which prevents the 2 damage, so no
+# player was dealt damage (CR 615.6) and Bot1 is asked for no scry though it targeted a player.
+
+[Bot1 Deck]
+Play with Fire
+Mox Ruby
+Plains
+Plains
+Plains
+Plains
+Plains
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Play with Fire.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Arrange
+? Stack.Count = 0
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Play with Fire
+Bot1.Library.Top = Savannah Lions

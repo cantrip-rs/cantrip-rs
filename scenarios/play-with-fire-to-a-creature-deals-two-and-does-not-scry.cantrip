@@ -1,0 +1,41 @@
+# Play with Fire {R} deals 2 damage to Bot2's Agate-Blade Assassin (a 1/3), which survives with 2 damage. No player was dealt damage
+# this way, so the scry does not happen (CR 608.2c): Bot1 is asked nothing and Savannah Lions stays on top.
+
+[Bot1 Deck]
+Play with Fire
+Mox Ruby
+Mox Pearl
+Mountain x4
+Lightning Bolt
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Agate-Blade Assassin
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Agate-Blade Assassin.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Play with Fire.Cast(Bot2.Battlefield.Agate-Blade Assassin)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot2.Battlefield.Agate-Blade Assassin.Power = 1
+Bot1.Library.Top = Savannah Lions
+? Stack.Count = 0
