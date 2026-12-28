@@ -1,0 +1,6 @@
+{
+  "name": "Envelop",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Counter target sorcery spell."
+}
