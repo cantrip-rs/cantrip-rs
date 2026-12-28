@@ -1,0 +1,33 @@
+# Needle Storm ({2}{G}) is three mana. Bot1 has Mox Emerald and Mox Sapphire only, and no land in hand or drawn by turn 3, so the cast is
+# refused with the mana short. Bot2's Ornithopter is not hit and keeps no damage.
+
+[Bot1 Deck]
+Needle Storm
+Mox Emerald
+Mox Sapphire
+Ornithopter x5
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Needle Storm.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Damage = 0
