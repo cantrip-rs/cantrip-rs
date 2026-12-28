@@ -1,0 +1,67 @@
+# Geistblast {2}{R}: 2 damage to any target. Bot1 casts it on turn 1 at Bot2 and it goes to the graveyard. On turn 5, with Lightning
+# Bolt cast at Bot2, Bot1 activates the graveyard ability {2}{U} and exiles Geistblast: it copies the Bolt (CR 707.10c) and Bot1 aims the
+# copy at Bot2's Ornithopter. The copy kills the Ornithopter and the original Bolt deals 3 to Bot2: 18 - 3 = 15.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Island
+Geistblast
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Ornithopter
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Geistblast.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+? Bot1.Graveyard = Geistblast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Graveyard.Geistblast.Activate(Stack.Lightning Bolt)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Ornithopter)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter; Island
+? Bot2.Life = 18
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 15
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot2.Graveyard = Ornithopter; Island
+Bot1.Graveyard = Lightning Bolt
+Exile = Geistblast
