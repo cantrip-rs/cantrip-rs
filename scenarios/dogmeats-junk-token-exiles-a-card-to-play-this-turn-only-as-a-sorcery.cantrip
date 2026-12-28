@@ -1,0 +1,62 @@
+# Dogmeat mills five lands and returns the Bonesplitter that was in the graveyard before (the ruling). The Junk token (CR 111.10t): sacrificed only as a sorcery, it exiles the top card, which may be played that turn.
+
+[Bot1 Deck]
+Dogmeat, Ever Loyal
+Bonesplitter
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Black Lotus
+Shatter
+Island x5
+Island x2
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot1.Hand.Shatter.Cast(Bot1.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dogmeat, Ever Loyal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonesplitter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Dogmeat, Ever Loyal)
+Bot1.Pass
+Bot1.Attack(Dogmeat, Ever Loyal > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Junk Token.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Junk Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Forest.Play
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Battlefield.Junk Token = (absent)
