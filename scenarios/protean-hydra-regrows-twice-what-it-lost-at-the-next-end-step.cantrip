@@ -1,0 +1,54 @@
+# Protean Hydra ({X}{G}) with X = 3. Shock's 2 is prevented and two counters are removed; for each of them two +1/+1 counters come
+# "at the beginning of the next end step": 1 + 4 = 5 counters.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Protean Hydra
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Protean Hydra.Cast(X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Protean Hydra.Power = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Protean Hydra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Protean Hydra; Protean Hydra)
+? Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Protean Hydra.Damage = 0
+? Stack.Count = 2
+[T1 Bot1.End]
+Bot1.Triggers(Protean Hydra; Protean Hydra)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 5
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 5

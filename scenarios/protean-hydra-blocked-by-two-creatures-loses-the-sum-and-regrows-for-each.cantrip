@@ -1,0 +1,49 @@
+# Two blocking Memnites deal the Hydra (X = 3) their combat damage at the same time: all 2 is prevented and two counters are removed. Each
+# counter removed triggers it once (the ruling), and at the end step two +1/+1 counters come for each: 1 + 4 = 5.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Protean Hydra
+Island x30
+
+[Bot2 Deck]
+Memnite x2
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Protean Hydra.Cast(X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Protean Hydra > Bot2)
+Bot2.Block(Memnite#1 > Protean Hydra; Memnite#2 > Protean Hydra)
+Bot1.AssignDamage(Protean Hydra > Memnite#1: 2; Protean Hydra > Memnite#2: 1)
+Bot1.Triggers(Protean Hydra; Protean Hydra)
+? Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Protean Hydra.Damage = 0
+? Stack.Count = 2
+[T3 Bot1.End]
+Bot1.Triggers(Protean Hydra; Protean Hydra)
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Memnite; Memnite
+Bot1.Battlefield.Protean Hydra.Counters.PlusOnePlusOne = 5
