@@ -1,0 +1,59 @@
+# Wild Ricochet on Bot2's Lightning Bolt (aimed at Bot1). The spell is retargeted first (CR 115.7d): Bot1 aims the original at
+# Bot2. Only then is the copy made, so it has Bot2 as its target, and Bot1 keeps it there. The copy resolves first (Bot2 to 17),
+# then the original (Bot2 to 14). Bot1 is not hurt. If the copy were made first, it would aim at Bot1 and the totals would differ.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain
+Wild Ricochet
+Mountain
+Mountain
+Mountain x13
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Wild Ricochet.Cast(Stack.Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 14
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 14
+Bot1.Graveyard = Wild Ricochet
+Bot2.Graveyard = Lightning Bolt
