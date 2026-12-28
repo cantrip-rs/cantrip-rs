@@ -1,0 +1,55 @@
+# Oji, the Exquisite Blade: when Oji enters, Bot1 gains 2 life and scries 2. The turn-3 draw takes the Plains on top; the
+# two cards scry looks at are Mountain then Island, so the scry question is real. Bot1 keeps Island on top and bottoms Mountain:
+# the top card is Island, and life goes 20 -> 22.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Plains
+Oji, the Exquisite Blade
+Island
+Mox Jet
+Plains
+Plains
+Mountain
+Island
+Plains x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Oji, the Exquisite Blade.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Arrange(Island | Mountain)
+? Stack.Count = 0
+? Bot1.Library.Top = Island
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 22
+Bot1.Library.Top = Island
+Bot1.Battlefield.Oji, the Exquisite Blade.Power = 2
