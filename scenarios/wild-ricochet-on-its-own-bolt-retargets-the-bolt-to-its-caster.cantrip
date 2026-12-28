@@ -1,0 +1,62 @@
+# Wild Ricochet may target a spell its controller cast (CR 115.1). Bot1 casts Lightning Bolt at Bot2 on turn 3 and responds with
+# Wild Ricochet on its own Bolt. It retargets the Bolt to itself (CR 115.7d), and the copy, made of the Bolt as it then stands,
+# keeps Bot2 as its target after Bot1 changes it (CR 707.10c). The copy hits Bot2 first, then the Bolt hits Bot1. Both are at 17.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain
+Mountain
+Wild Ricochet
+Lightning Bolt
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Hand.Wild Ricochet.Cast(Stack.Lightning Bolt)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 17
+? Bot1.Life = 20
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Wild Ricochet
