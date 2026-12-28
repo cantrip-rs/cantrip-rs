@@ -1,0 +1,6 @@
+{
+  "name": "Demolish",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact or land."
+}
