@@ -455,7 +455,7 @@ fn deflect(_: &mut dyn Rules, a: &Asker, _: ObjectId, parts: &[Prevented]) -> Ve
 static DEFLECTION: CardDef = CardDef {
     name: "Damage expansion Divine Deflection",
     granted_preventions: &[GrantedPreventionDef {
-        then: Some(deflect),
+        then: Some(PreventionThen::IfPrevented(deflect)),
         ..cantrip_mechanics::prevention::ANY_DAMAGE
     }],
     ..SOURCE

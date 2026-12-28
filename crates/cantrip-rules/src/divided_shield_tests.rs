@@ -55,7 +55,7 @@ static TRAP: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Instant]),
     granted_preventions: &[
         GrantedPreventionDef { applies: yours_from_chosen, ..prevention::FROM_CHOSEN_SOURCE },
-        GrantedPreventionDef { applies: yours_from_chosen, then: Some(count), ..prevention::FROM_CHOSEN_SOURCE },
+        GrantedPreventionDef { applies: yours_from_chosen, then: Some(PreventionThen::IfPrevented(count)), ..prevention::FROM_CHOSEN_SOURCE },
         prevention::ANY_DAMAGE,
     ],
     ..CardDef::BLANK

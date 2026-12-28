@@ -28,7 +28,7 @@ pub static CARD: CardDef = CardDef {
         Ok(())
     }),
     granted_preventions: &[GrantedPreventionDef {
-        then: Some(when_prevented),
+        then: Some(PreventionThen::IfPrevented(when_prevented)),
         text: "The next time a source of your choice would deal damage to you this turn, prevent that damage. When damage is prevented this way, New Way Forward deals that much damage to that source's controller and you draw that many cards.",
         ..prevention::FROM_CHOSEN_SOURCE
     }],

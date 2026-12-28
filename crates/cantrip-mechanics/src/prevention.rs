@@ -372,7 +372,7 @@ fn from_chosen_source(q: &dyn Query, _: &Asker, chosen: ObjectId, d: &DamageEven
 /// Damage from the source the effect is about (`by_chosen_source`), to whom the effect names: "the next time a source of your
 /// choice would deal damage to you this turn, prevent that damage" (Haazda Shield Mate, Invulnerability, Pentagram of the
 /// Ages, Righteous Aura). A card whose effect does more (CR 615.5) gives it its `then`: Deflecting Palm's
-/// `GrantedPreventionDef { then: Some(..), ..FROM_CHOSEN_SOURCE }`; one that gains the life it prevented as part of the damage
+/// `GrantedPreventionDef { then: Some(PreventionThen::IfPrevented(..)), ..FROM_CHOSEN_SOURCE }`; one that gains the life it prevented as part of the damage
 /// event (CR 120.4) sets `gain_prevented` (Reverse Damage). Each card gives its own words (`text`).
 pub const FROM_CHOSEN_SOURCE: GrantedPreventionDef = GrantedPreventionDef {
     hint: "prevents the damage from the chosen source",

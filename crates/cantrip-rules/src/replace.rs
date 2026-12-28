@@ -7,8 +7,8 @@
 //!
 //! Prevention effects (CR 615) are ordered with them (CR 616.1): a static ability's (`CardDef::preventions`), one a
 //! resolved spell or ability made (`EffectKind::Prevention`), protection's (CR 702.16e) and the damaged creature's absorb
-//! (CR 702.64a). Each that prevents damage records it (`Event::DamagePrevented`, CR 615.6), and none applies to damage that can't be prevented (CR 615.12): such
-//! a prevention effect would prevent nothing, and a shield is not reduced by it.
+//! (CR 702.64a). Each that prevents damage records it (`Event::DamagePrevented`, CR 615.6), and none prevents damage that can't be prevented or is reduced by it
+//! (CR 615.12): one applies to such damage only where it has more to do that doesn't depend on the prevention.
 
 use cantrip_api::*;
 
@@ -961,7 +961,7 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     let cards = cx.cards();
     let kind = proposal.kind();
     let subject = subject_of(proposal);
-    // Damage a prevention effect may prevent (CR 615.12): where it can't be, none of them applies.
+    // Damage a prevention effect may prevent (CR 615.12): where it can't be, only those with more to do all the same apply.
     let preventable = match proposal {
         Proposal::Damage(d) => crate::ops::damage_can_be_prevented(cx, d.source, d.target, d.combat),
         _ => false,
@@ -1102,8 +1102,9 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
             // A prevention effect a spell or ability made (CR 615.3): of damage to whom it names, if it names anyone, and of
             // the damage its definition describes. One about an object ends with it (CR 400.7).
             EffectKind::Prevention { card, index, to, .. } => {
+                // Damage that can't be prevented it applies to only for the rest of what it does (CR 615.12).
                 if let Proposal::Damage(d) = proposal
-                    && preventable
+                    && (preventable || cards.get(card).granted_preventions[index as usize].applies_unprevented())
                     && (to == Target::None || to == d.target)
                     && (e.kind.outlives(e.affected) || live(cx.s(), e.affected))
                     && !applied.contains(&(e.source, index, Origin::GrantedPrevention(e.timestamp)))
@@ -2356,14 +2357,18 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                         }
                     };
                     let part = Prevented { source: d.source, target: d.target, amount: prevented, combat: d.combat };
-                    prevent(cx, d, prevented, source);
-                    match shield {
-                        // CR 615.8: "the next time" prevents all of the one event, and is used up once the event has been
-                        // dealt (`Afterward::Prevented`): the event's other parts it applies to are prevented too.
-                        Shield::All | Shield::NextTime => {}
-                        // CR 615.7: each 1 damage prevented reduces the shield by 1; once it is 0 the rest is dealt, and
-                        // the effect is used up.
-                        Shield::Next(_) => spend(cx, timestamp, prevented),
+                    // Of damage that can't be prevented the effect prevents none and no shield is reduced; it applies for the
+                    // rest of what it does alone (CR 615.12, `PreventionThen::Regardless`).
+                    if damage_can_be_prevented(cx, d) {
+                        prevent(cx, d, prevented, source);
+                        match shield {
+                            // CR 615.8: "the next time" prevents all of the one event, and is used up once the event has been
+                            // dealt (`Afterward::Prevented`): the event's other parts it applies to are prevented too.
+                            Shield::All | Shield::NextTime => {}
+                            // CR 615.7: each 1 damage prevented reduces the shield by 1; once it is 0 the rest is dealt, and
+                            // the effect is used up.
+                            Shield::Next(_) => spend(cx, timestamp, prevented),
+                        }
                     }
                     // CR 615.5: the rest of the effect, once the event has been dealt; the use of a "next time" (CR 615.8); and
                     // the life it gains as part of the event (CR 120.4, `prevention_gains`).
@@ -3027,7 +3032,7 @@ fn run_thens(cx: &mut Cx, mut rest: Vec<Afterward>) -> Vec<(Option<Doing>, Vec<T
                 let asker = granted_prevention_asker(&*cx, &effect, card, index);
                 let applied = cx.lineage.clone();
                 let with = cx.effect_text(&effect, |cx| {
-                    run_then(cx, &applied, effect.source, effect.controller, |cx| then(cx, &asker, effect.affected, &parts))
+                    run_then(cx, &applied, effect.source, effect.controller, |cx| then.run()(cx, &asker, effect.affected, &parts))
                 });
                 (Some(Doing { source: effect.source, controller: effect.controller, words: effect.words, applied }), with)
             }

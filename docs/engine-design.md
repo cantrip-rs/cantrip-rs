@@ -1992,8 +1992,10 @@ left it (CR 616.1f). There are three kinds besides protection's (CR 702.16e, `re
   (`source` is that permanent) takes what the others can't make up for up to all it could prevent there. Nothing is asked where
   the shield covers it all, or only one recipient is hit.
 
-None applies to damage that can't be prevented (CR 615.12): it would prevent nothing, and a shield is not reduced by it; nor
-is the rest of an effect run (every printed one says "if damage is prevented this way" or counts the damage prevented). A
+None prevents damage that can't be prevented, and a shield is not reduced by it (CR 615.12), but what an effect does besides
+follows unless it depends on the prevention: a static ability's `then` runs, and a resolved effect's says by its kind
+(`PreventionThen::IfPrevented`: "if damage is prevented this way", "the damage prevented this way"; `Regardless`: Gatta and
+Luzzu's "prevent that damage and put that many +1/+1 counters on it"). Only those with a rest to run apply to such damage at all. A
 player is not asked to order prevention effects that each prevent all the damage, use nothing up and do nothing else, since the
 order changes nothing (`replace::prevents_all`) - one with a `then`, a static ability's or a resolved effect's, does something only
 if it is the one to prevent the damage, so it is ordered (Fog or The Mindskinner, protection or Anti-Venom's own). Each prevention that prevents something records `Event::DamagePrevented { source, target, amount, combat,
