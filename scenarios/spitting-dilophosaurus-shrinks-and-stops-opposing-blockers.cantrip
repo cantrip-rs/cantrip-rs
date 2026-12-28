@@ -1,0 +1,62 @@
+# Spitting Dilophosaurus (3/2): "Whenever this creature enters or attacks, put a -1/-1 counter on up to one target creature.
+# Creatures your opponents control with -1/-1 counters on them can't block." Entering on turn 3 it puts one on Grizzly Bears#1; a
+# second Dilophosaurus, entering on turn 5, puts one on itself. The attack on turn 5 takes no target: Bears#1 may
+# not block, Bears#2 may. On turn 6 Bot1's own Dilophosaurus with a -1/-1 counter blocks.
+
+[Bot1 Deck]
+Black Lotus x2
+Spitting Dilophosaurus
+Spitting Dilophosaurus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spitting Dilophosaurus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Grizzly Bears#1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Spitting Dilophosaurus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Spitting Dilophosaurus#2)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Spitting Dilophosaurus#1 > Bot2)
+Bot1.Target()
+! Bot2.Block(Grizzly Bears#1 > Spitting Dilophosaurus)
+Bot2.Block(Grizzly Bears#2 > Spitting Dilophosaurus)
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Block(Spitting Dilophosaurus > Grizzly Bears)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 4
+Bot2.Life = 20
