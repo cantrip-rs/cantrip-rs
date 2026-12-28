@@ -1,0 +1,59 @@
+# Eight-and-a-Half-Tails's protection from white is granted on turn 5: Bot2's white Swords to Plowshares is refused on turn 5,
+# and on turn 6, when the protection has ended, it is legal: it exiles Eight-and-a-Half-Tails and Bot1 gains 2 life from its power.
+
+[Bot1 Deck]
+Plains
+Plains
+Eight-and-a-Half-Tails
+Island
+Plains
+Island x20
+[Bot2 Deck]
+Plains
+Swords to Plowshares
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Eight-and-a-Half-Tails.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.Eight-and-a-Half-Tails.Activate(Ability: #1; Bot2.Battlefield.Plains)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Eight-and-a-Half-Tails.Activate(Ability: #1; Bot1.Battlefield.Eight-and-a-Half-Tails)
+? Bot1.Mana =
+! Bot1.Battlefield.Eight-and-a-Half-Tails.Activate(Ability: #1; Bot1.Battlefield.Eight-and-a-Half-Tails; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Eight-and-a-Half-Tails)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Eight-and-a-Half-Tails)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Exile = Eight-and-a-Half-Tails
+Bot2.Graveyard.Swords to Plowshares.Colors = White
