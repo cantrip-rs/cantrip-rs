@@ -1,0 +1,37 @@
+# Last Caress ({2}{B}): Target player loses 1 life and you gain 1 life, then draw a card. Bot1 has three Swamps on turn five and
+# casts it at Bot2 (20 -> 19); Bot1 goes to 21 and draws the top card of the library, so the hand is six cards.
+
+[Bot1 Deck]
+Swamp
+Last Caress
+Swamp
+Swamp
+Plains
+Swamp
+Swamp
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Last Caress.Cast(Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Hand.Count = 6

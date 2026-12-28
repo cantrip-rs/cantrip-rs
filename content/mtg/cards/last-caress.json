@@ -1,0 +1,6 @@
+{
+  "name": "Last Caress",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player loses 1 life and you gain 1 life.\nDraw a card."
+}
