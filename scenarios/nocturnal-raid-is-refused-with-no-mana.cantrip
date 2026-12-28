@@ -1,0 +1,31 @@
+# Nocturnal Raid is refused with no mana: Forest pays for Llanowar Elves and Elves is summoning sick, so no source remains for {2}{B}{B} (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Llanowar Elves
+Carrion Feeder
+Nocturnal Raid
+Forest
+Swamp
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Nocturnal Raid.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1

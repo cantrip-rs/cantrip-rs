@@ -1,0 +1,40 @@
+# Nocturnal Raid pumps the creatures that are black as it resolves, whoever controls them (CR 611.2c): Bot2's Carrion Feeder is 3/1 on turn 3. The Carrion
+# Feeder Bot1 casts later that turn stays 1/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Nocturnal Raid
+Carrion Feeder
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Carrion Feeder
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Carrion Feeder.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Nocturnal Raid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Carrion Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Carrion Feeder.Power = 3
+Bot2.Battlefield.Carrion Feeder.Toughness = 1
+Bot1.Battlefield.Carrion Feeder.Power = 1
+Bot1.Battlefield.Carrion Feeder.Toughness = 1
