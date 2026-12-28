@@ -1,0 +1,6 @@
+{
+  "name": "Spiteful Blow",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature and target land."
+}
