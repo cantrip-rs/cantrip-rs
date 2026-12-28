@@ -1,0 +1,42 @@
+# Joyous Respite ({3}{G}): gain 1 life for each land you control. Bot1 has four lands on turn seven and casts it with all
+# four; Bot1 gains 4 and goes to 24. Bot2's Island is not
+# counted.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Joyous Respite
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x13
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Joyous Respite.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard = Joyous Respite
+Bot1.Life = 24
