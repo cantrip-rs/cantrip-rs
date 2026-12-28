@@ -1,0 +1,6 @@
+{
+  "name": "Revel in Riches",
+  "manaCost": "{4}{B}",
+  "type": "Enchantment",
+  "oracleText": "Whenever a creature an opponent controls dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nAt the beginning of your upkeep, if you control ten or more Treasures, you win the game."
+}
