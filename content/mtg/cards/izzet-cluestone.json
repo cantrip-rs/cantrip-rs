@@ -1,0 +1,6 @@
+{
+  "name": "Izzet Cluestone",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U} or {R}.\n{U}{R}, {T}, Sacrifice this artifact: Draw a card."
+}
