@@ -236,8 +236,9 @@ fn pay_during_resolution_inner(
         // With it, what each type may be spent as though it were (CR 609.4b, `static_rules::spend_as_though`): then the pool
         // pays as a flow, as it does snow mana.
         let spenders = static_rules::any_mana_spenders(cx);
-        let any = static_rules::lets_spend_any_mana(cx, &spenders, &SpendingAsked { player: payer, source: Some(source), purpose: SpendingFor::Other });
-        let as_though = if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, payer, [0; 6]) };
+        let asked = SpendingAsked { player: payer, source: Some(source), purpose: SpendingFor::Other };
+        let any = static_rules::lets_spend_any_mana(cx, &spenders, &asked);
+        let as_though = if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, &asked, [0; 6]) };
         let how = spending(cx, payer, source, purpose, any, as_though);
         let viewed = how.viewed();
         let pool = spendable(cx, payer, &how);

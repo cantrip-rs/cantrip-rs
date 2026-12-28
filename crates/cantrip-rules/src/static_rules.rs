@@ -1086,19 +1086,19 @@ pub fn any_mana_spenders(cx: &Cx) -> Vec<RuleText> {
     sources(cx, &[RuleList::SpendAnyMana, RuleList::SpendAsThough]).collect()
 }
 
-/// For each type of mana (as `Mana` orders them), the other types the `spenders` (from `any_mana_spenders`) let `player`
-/// spend a unit of it as though it were, for every payment (CR 609.4b, `CardDef::spend_as_though`: Sunglasses of Urza's white
-/// as though red), a bit for each `Mana`. One that satisfies another applies with it (CR 609.4a): white as though red, and
+/// For each type of mana (as `Mana` orders them), the other types the `spenders` (from `any_mana_spenders`) let a unit of
+/// it be spent on the payment `spending` as though it were (CR 609.4b, `CardDef::spend_as_though`: Sunglasses of Urza's white as
+/// though red, Quicksilver Elemental's blue as though each color for its own abilities), a bit for each `Mana`. One that satisfies another applies with it (CR 609.4a): white as though red, and
 /// red as though green, let white be spent as though green. `own` is what a resolved effect lets be spent for this payment
 /// (`activating_as_though`), and applies with them. All zero where no such rule applies - and never asked then.
-pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], player: PlayerId, own: [u8; 6]) -> [u8; 6] {
+pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], spending: &SpendingAsked, own: [u8; 6]) -> [u8; 6] {
     let mut extra = own;
     for t in spenders {
         for (k, rule) in t.def.spend_as_though.iter().enumerate() {
             let asker = t.asker(q, RuleList::SpendAsThough, k);
             for mana in Mana::ALL {
                 for other in Mana::ALL.into_iter().filter(|&t| t != mana) {
-                    if rule(q, &asker, player, mana, other) {
+                    if rule(q, &asker, spending, mana, other) {
                         extra[mana as usize] |= 1 << other as u8;
                     }
                 }

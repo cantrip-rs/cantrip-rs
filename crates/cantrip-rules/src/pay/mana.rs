@@ -1422,7 +1422,8 @@ fn checkpoint_mana(cx: &mut Cx, player: PlayerId, source: ObjectId, purpose: Pay
 /// while one spent before was paid as it was (CR 609.4b: it doesn't change what was spent).
 ///
 /// With it, for each type of mana the other types the payer may spend it as though it were (`static_rules::spend_as_though`:
-/// Sunglasses of Urza), read with it from the same permanents: all zero, and not asked, while no permanent has such a rule.
+/// Sunglasses of Urza, and for its own abilities Quicksilver Elemental), read with it from the same permanents: all zero, and not
+/// asked, while no permanent has such a rule.
 /// Both are the payment's `Spending` (`mana::spending`), with what it pays for as it is now (`payment_now`).
 pub(crate) fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers: &Helpers) -> Spending {
     let given = match helpers.any_by {
@@ -1431,13 +1432,14 @@ pub(crate) fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers
         _ => helpers.any,
     };
     let spenders = static_rules::any_mana_spenders(cx);
-    let any = given.max(static_rules::lets_spend_any_mana(cx, &spenders, &SpendingAsked { player, source: Some(source), purpose: spending_for(cx, source, helpers.purpose) }));
+    let asked = SpendingAsked { player, source: Some(source), purpose: spending_for(cx, source, helpers.purpose) };
+    let any = given.max(static_rules::lets_spend_any_mana(cx, &spenders, &asked));
     // What a resolved effect lets be spent on the ability being activated ("spend blue mana as though ... to activate those abilities").
     let own = match helpers.purpose {
         Paying::Activating(_, instance) => static_rules::activating_as_though(cx, player, source, instance),
         _ => [0; 6],
     };
-    let as_though = if spenders.is_empty() && own == [0; 6] { own } else { static_rules::spend_as_though(cx, &spenders, player, own) };
+    let as_though = if spenders.is_empty() && own == [0; 6] { own } else { static_rules::spend_as_though(cx, &spenders, &asked, own) };
     spending(cx, player, source, helpers.purpose, any, as_though)
 }
 

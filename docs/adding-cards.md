@@ -599,7 +599,9 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   card says). A static ability that says so is `CardDef.spend_any_mana`, a function of the payment (`SpendingAsked`): "to cast
   planeswalker spells" (Oath of Nissa) reads `SpendingFor::Casting`, "to activate abilities of creatures you control" (Agatha's
   Soul Cauldron) the `ManaPayment` of `SpendingFor::Activating(payment, ability)`, and "to activate those abilities", the ones
-  this permanent's own static ability lends it, `ability.acquisition.lent_by(asker.source)`. Mana with a restriction on
+  this permanent's own static ability lends it, `ability.acquisition.lent_by(asker.source)`. "[One color of] mana as though it
+  were" another is `CardDef.spend_as_though`, a function of the same payment and the two types (Sunglasses of Urza for every payment,
+  Quicksilver Elemental for "the activation costs of this creature's abilities"). Mana with a restriction on
   what it may be spent on (CR 106.6) is added by a mana ability with `.only_for(restriction)` (or `g.add_restricted_mana(..)`
   from an effect): `ManaRestriction::Spells(types)` is "spend this mana only to cast [type] spells" (`ARTIFACT_SPELLS`,
   `INSTANT_OR_SORCERY_SPELLS`, `PLANESWALKER_SPELLS`, `CREATURE_SPELLS`, `ARTIFACT_OR_CREATURE_SPELLS`), `ManaRestriction::Abilities(types, of)` "spend this mana only to

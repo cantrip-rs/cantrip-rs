@@ -4564,12 +4564,14 @@ pub enum SpendingFor {
 /// (`AnyMana::view`).
 pub type SpendAnyManaRule = fn(&dyn Query, &Asker, &SpendingAsked) -> AnyMana;
 
-/// Whether a static ability lets `player` spend a unit of the first type of mana as though it were the second, for every
-/// payment they make (CR 609.4b), given the rule's own asker: "You may spend white mana as though it were red mana" (Sunglasses
-/// of Urza) answers for its controller, white and red. It changes only how a cost may be paid: the cost is not changed, nor
+/// Whether a static ability lets the player who makes this payment spend a unit of the first type of mana on it as though it were
+/// the second (CR 609.4b), given the rule's own asker: "You may spend white mana as though it were red mana" (Sunglasses of Urza)
+/// answers for its controller's every payment, white and red; "You may spend blue mana as though it were mana of any color to pay the
+/// activation costs of this creature's abilities" (Quicksilver Elemental) for those of its source's abilities alone, blue and each
+/// color. It changes only how a cost may be paid: the cost is not changed, nor
 /// what mana was spent (the unit stays white for converge, "if {R} was spent" and the history). The payer chooses, unit by
 /// unit, to spend such mana as though it were the other type (`ActionOption::spend_as`).
-pub type SpendAsThoughRule = fn(&dyn Query, &Asker, PlayerId, Mana, Mana) -> bool;
+pub type SpendAsThoughRule = fn(&dyn Query, &Asker, &SpendingAsked, Mana, Mana) -> bool;
 
 /// A rule a resolved spell or ability gives a player for paying one spell's mana cost this turn (CR 609.4b, 611.2a,
 /// `Game::mana_cost_rule_for_one_spell_this_turn`): "for one spell this turn, you may spend mana as though it were mana of

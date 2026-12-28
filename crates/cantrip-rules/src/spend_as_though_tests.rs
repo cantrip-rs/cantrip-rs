@@ -33,14 +33,14 @@ static GREEN: CardDef = CardDef {
 };
 
 /// "You may spend white mana as though it were red mana."
-fn white_as_red(_: &dyn Query, asker: &Asker, player: PlayerId, mana: Mana, other: Mana) -> bool {
-    player == asker.controller && mana == Mana::W && other == Mana::R
+fn white_as_red(_: &dyn Query, asker: &Asker, spending: &SpendingAsked, mana: Mana, other: Mana) -> bool {
+    spending.player == asker.controller && mana == Mana::W && other == Mana::R
 }
 static SUNGLASSES: CardDef = CardDef { name: "As Though Test Sunglasses", types: TypeSet::of(&[CardType::Artifact]), spend_as_though: &[white_as_red], ..CardDef::BLANK };
 
 /// "You may spend red mana as though it were green mana."
-fn red_as_green(_: &dyn Query, asker: &Asker, player: PlayerId, mana: Mana, other: Mana) -> bool {
-    player == asker.controller && mana == Mana::R && other == Mana::G
+fn red_as_green(_: &dyn Query, asker: &Asker, spending: &SpendingAsked, mana: Mana, other: Mana) -> bool {
+    spending.player == asker.controller && mana == Mana::R && other == Mana::G
 }
 static GOGGLES: CardDef = CardDef { name: "As Though Test Goggles", types: TypeSet::of(&[CardType::Artifact]), spend_as_though: &[red_as_green], ..CardDef::BLANK };
 
@@ -172,4 +172,38 @@ fn blue_mana_pays_for_a_given_ability_used_lost_and_had_again() {
     crate::ops::settle_lasting_and_control(&mut cx);
     assert_ne!(given(&cx).acquisition, first.acquisition, "another, for a limit or a link");
     assert_eq!(blue(&cx), 0b1_1101);
+}
+
+/// "You may spend blue mana as though it were mana of any color to pay the activation costs of this creature's abilities."
+fn blue_for_its_own(_: &dyn Query, asker: &Asker, spending: &SpendingAsked, mana: Mana, other: Mana) -> bool {
+    spending.player == asker.controller && spending.source == Some(asker.source) && matches!(spending.purpose, SpendingFor::Activating(..)) && mana == Mana::U && other.color().is_some()
+}
+/// "{R}{G}: Nothing", and the permission above for it.
+static ELEMENTAL: CardDef = CardDef { name: "As Though Test Elemental", types: TypeSet::of(&[CardType::Creature]), power: Some(1), toughness: Some(1), spend_as_though: &[blue_for_its_own], ..DEVICE };
+
+/// CR 609.4b: a permanent's rule for the activation costs of its own abilities reaches those alone - not another permanent's, nor a
+/// spell -, for its controller, with blue mana.
+#[test]
+fn a_rule_for_a_permanents_own_abilities_reaches_no_other_payment() {
+    let looks = |player: PlayerId, pool: [u32; 6]| {
+        let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&ELEMENTAL, &DEVICE, &RED])));
+        let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        let [elemental, device, spell] = [(&ELEMENTAL, player, Zone::BATTLEFIELD), (&DEVICE, YOU, Zone::BATTLEFIELD), (&RED, YOU, Zone::hand(YOU))].map(|(def, player, zone)| {
+            let id = game.state.push_obj(Obj::new(table.id_of(def), player, zone));
+            game.state.zone_push(zone, id);
+            id
+        });
+        game.state.update_player(YOU, |p| p.pool = ManaPool(pool));
+        game.state.update_turn(|t| {
+            t.active = YOU;
+            t.priority = YOU;
+            t.set_step(Step::PrecombatMain);
+        });
+        let options = payable_options(&mut cx(&mut game), YOU);
+        [elemental, device, spell].map(|id| options.iter().any(|o| o.source == Some(id)))
+    };
+    assert_eq!(looks(YOU, [0, 2, 0, 0, 0, 0]), [true, false, false], "two blue mana pay its own {{R}}{{G}} alone");
+    assert_eq!(looks(YOU, U), [false, false, false], "one unit pays one symbol");
+    assert_eq!(looks(YOU, WW), [false, false, false], "white mana is no blue");
+    assert_eq!(looks(THEY, [0, 2, 0, 0, 0, 0]), [false, false, false]);
 }

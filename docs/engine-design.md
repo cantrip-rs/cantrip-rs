@@ -4252,8 +4252,9 @@ pays instead of mana still pays only its own share: delve and improvise the gene
 creature's color.
 
 One type of mana as though it were another ("You may spend white mana as though it were red mana": Sunglasses of Urza) is a
-`CardDef::spend_as_though` rule (`SpendAsThoughRule`: whether a player may spend a unit of one type as though it were
-another, for every payment), kept apart from `AnyMana` and the costs: a permanent with one is found with the other spenders
+`CardDef::spend_as_though` rule (`SpendAsThoughRule`: whether a unit of one type may be spent on a payment as though it were
+another; the rule reads the payment, so Quicksilver Elemental's "blue mana as though it were mana of any color to pay the activation
+costs of this creature's abilities" is one too), kept apart from `AnyMana` and the costs: a permanent with one is found with the other spenders
 (`static_rules::any_mana_spenders`), and only then is it asked (`static_rules::spend_as_though`: for each type, the others it
 may be spent as, chained by CR 609.4a), so a game without one runs as before. While one is in force for the payer, the
 advice matches each unit of mana it judges to the symbols the types it may be spent as pay (`Available::as_though`, asked

@@ -321,11 +321,11 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         let instance = AbilityInstance { ability, acquisition: instance_nth(cx, source, &chars, index) };
         let own = activation_available(cx, player, source, instance, def, bend, || &plain);
         let a = own.as_ref().unwrap_or(&plain);
-        // Mana a resolved effect lets be spent on this ability alone as though it were of any color (`activating_as_though`).
-        let widened = a.for_activation(cx, player, source, instance);
-        let a = widened.as_ref().unwrap_or(a);
         let x_cost = def.cost.mana.x > 0;
         let payment = activation_payment(cx, source, &chars, def, x_cost);
+        // Mana that may be spent on this ability alone as though it were of any color (`Available::for_activation`).
+        let widened = a.for_activation(cx, player, source, instance, payment);
+        let a = widened.as_ref().unwrap_or(a);
         let any = activation_any_of(cx, player, source, def, x_cost, instance);
         // What the cost takes may add its mana cost to it (`PayRule::more_mana`): one of them is chosen, and what changes the total
         // meets it all (CR 601.2f).
@@ -710,12 +710,13 @@ pub fn looks_payable_with_mana_to_spare(game: &crate::Game, player: PlayerId, op
 /// the scenario harness to tell whether a unit a payment spent without asking may have been spent as another type. Mana
 /// spent as though it were mana of any color or any type (`AnyMana`: Mycosynth Lattice's, a permission's to cast one
 /// spell) is not among them: such a payment views the cost's colored symbols as generic (`AnyMana::view`), and each unit is
-/// spent as its own type. All zero, and nothing asked, while no permanent has such a rule. A copy of the game is read.
+/// spent as its own type; nor what is let for one ability's activation cost alone (Quicksilver Elemental, Grell Philosopher), where the
+/// payment itself asks. All zero, and nothing asked, while no permanent has such a rule. A copy of the game is read.
 pub fn spend_as_though_now(game: &crate::Game, player: PlayerId) -> [u8; 6] {
     let mut copy = advice_game(game);
     let cx = Cx { g: &mut copy, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let spenders = static_rules::any_mana_spenders(&cx);
-    if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(&cx, &spenders, player, [0; 6]) }
+    if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(&cx, &spenders, &SpendingAsked { player, source: None, purpose: SpendingFor::Other }, [0; 6]) }
 }
 
 /// `options_with_mana_to_spare` for a payment: the mana abilities `player` could activate while paying a cost (CR 601.2g,

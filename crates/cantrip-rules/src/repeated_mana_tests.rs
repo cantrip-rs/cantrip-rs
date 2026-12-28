@@ -88,7 +88,7 @@ static FOR_BLACK: CardDef = mox("Repeated Mana For Black", &[mana_ability(TAP, a
 static SUNGLASSES: CardDef = CardDef {
     name: "Repeated Mana Sunglasses",
     types: ARTIFACT,
-    spend_as_though: &[|_, asker, player, mana, other| player == asker.controller && mana == Mana::W && other == Mana::R],
+    spend_as_though: &[|_, asker, spending, mana, other| spending.player == asker.controller && mana == Mana::W && other == Mana::R],
     ..CardDef::BLANK
 };
 static CAULDRON: CardDef = CardDef {
