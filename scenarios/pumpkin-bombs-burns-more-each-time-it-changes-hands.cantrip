@@ -1,0 +1,57 @@
+# Pumpkin Bombs: Bot1 taps it and discards two cards, draws three, puts the first fuse counter on it, and it deals 1 to Bot2,
+# who gains control of it. Bot2 does the same on turn 2 with two fuse counters: 2 damage to Bot1, whose it is again and stays
+# (CR 611.2a). The cost is two cards: with one card in hand on turn 3 Bot1 can't activate it.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Pumpkin Bombs
+Memnite
+Ornithopter
+Plains
+Phyrexian Walker x3
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Island x26
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Pumpkin Bombs.Cast(Ability: Without paying)
+Bot1.Battlefield.Pumpkin Bombs.Activate(Bot2)
+Bot1.Choose(Memnite; Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Hand = Plains; Phyrexian Walker; Phyrexian Walker; Phyrexian Walker
+? Bot2.Battlefield.Pumpkin Bombs.Counters.Fuse = 1
+? Bot2.Battlefield.Pumpkin Bombs.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Battlefield.Pumpkin Bombs.Activate(Bot1)
+Bot2.Choose(Island; Island)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+? Bot1.Battlefield.Pumpkin Bombs.Counters.Fuse = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Plains.Play
+? Bot1.Hand.Count = 1
+? Bot1.Battlefield.Pumpkin Bombs.Tapped = false
+! Bot1.Battlefield.Pumpkin Bombs.Activate(Bot2; Cost: short)
+
+[Expect]
+Turn = 3
+Bot1.Life = 18
+Bot2.Life = 19
