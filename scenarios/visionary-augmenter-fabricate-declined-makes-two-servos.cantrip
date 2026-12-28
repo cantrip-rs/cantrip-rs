@@ -1,0 +1,40 @@
+# Fabricate 2 (CR 702.123a): declined, so two 1/1 colorless Servo artifact creature tokens are created and the Augmenter gets no counters.
+
+[Bot1 Deck]
+Visionary Augmenter
+Mox Pearl
+Plains
+Mox Jet
+Mox Sapphire
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Visionary Augmenter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Visionary Augmenter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Servo Token#1.Power = 1
+Bot1.Battlefield.Servo Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token#2.Power = 1
+Bot1.Battlefield.Servo Token#2.Types = Artifact; Creature
+Bot1.Battlefield.Servo Token#3 = (absent)
+Bot1.Battlefield.Count = 7
