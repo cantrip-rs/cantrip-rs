@@ -1,0 +1,6 @@
+{
+  "name": "Fracture",
+  "manaCost": "{W}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact, enchantment, or planeswalker."
+}
