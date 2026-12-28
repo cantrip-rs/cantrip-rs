@@ -1,0 +1,61 @@
+# Eastern Paladin: "{B}{B}, {T}: Destroy target green creature." Bot2's Wild Growth is green but no creature, and is refused;
+# its Llanowar Elves, a green creature, is destroyed.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Eastern Paladin
+Swamp x20
+
+[Bot2 Deck]
+Gleemox x6
+Llanowar Elves
+Wild Growth
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.Eastern Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+! Bot1.Battlefield.Eastern Paladin.Activate(Bot2.Battlefield.Wild Growth)
+Bot1.Battlefield.Eastern Paladin.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot1.Battlefield.Eastern Paladin.Tapped = true
