@@ -758,18 +758,22 @@ public sealed partial class MainPage
         Action? lower = x > prompt.LeastAnnounced ? () => StepAnnounced(prompt, x - 1) : null;
         Action? raise = x < prompt.MostAnnounced ? () => StepAnnounced(prompt, x + 1) : null;
 
-        // A "−X" loyalty cost (CR 606.4, 107.3): X loyalty counters come off the permanent, up to its loyalty; no mana.
+        // A "−X" loyalty cost (CR 606.4, 107.3): X loyalty counters come off the permanent, up to its loyalty; no mana. What
+        // another ability adds to the cost (CR 606.5) is one total with it.
         if (prompt.XRemovesLoyalty)
         {
+            string cost = prompt.LoyaltyAdded == 0
+                ? "−X removes X loyalty counters"
+                : $"−X costs an additional {prompt.LoyaltyAdded:+0;−0}: {Announcement.LoyaltyAt(prompt, x)}";
             Prompt(
                 $"Choose X for {name}",
-                $"−X removes X loyalty counters  ·  {name} has {prompt.MostAffordable}  ·  targets come next");
+                $"{cost}  ·  {name} has {prompt.MostAffordable - prompt.LoyaltyAdded}  ·  targets come next");
 
             if (announce is not null)
             {
                 _pass = announce;
                 AddButton("Okay", announce, primary: true).Tooltip =
-                    $"Activate with X = {x}, removing {x} loyalty" + Suffix(PassKey);
+                    $"Activate with X = {x}, {Announcement.LoyaltyAt(prompt, x)}" + Suffix(PassKey);
             }
 
             AddXStepper(prompt, x, kickerPaid, lower, raise);

@@ -10,7 +10,7 @@ use crate::cast::announce::{
     choose_cost_way, choose_modes, least_x, Lessened, most_x, untargeted_x, x_mana, x_only_zero, x_target_cap,
 };
 use crate::cast::as_cast::as_though_flash;
-use crate::cast::cost::{add_extra_totals, at_least, change_parts_announced, cost_additions, cost_change_sources, x_total};
+use crate::cast::cost::{add_extra_totals, at_least, change_parts_announced, cost_additions, cost_change_sources, loyalty_change, x_total};
 use crate::layers;
 use crate::mana::available::{Available, available_judged, available_without, claims_of, has_mana_source, TapFor, Untold};
 use crate::pay::executor::{Bill, commit, Deferred, Later, Paid, pay_scheduled_costs, PaymentScope};
@@ -674,9 +674,11 @@ fn activate_worded(
         mana = x_total(&paid, n);
         item.x = n;
     }
-    // CR 606.4, 107.3, 601.2b by way of 602.2b: "−X" announces X, up to the loyalty counters there are to remove (CR 118.3).
+    // CR 606.4, 107.3, 601.2b by way of 602.2b: "−X" announces X, up to the loyalty counters there are to remove (CR 118.3) and
+    // what the cost changes add to the cost, one total with it (CR 606.5).
     if whole.loyalty() == Some(LOYALTY_MINUS_X) {
-        let cap = cx.s().obj(source).counters(CounterKind::Loyalty).max(0) as u32;
+        let change = loyalty_change(cx, &cost_change_sources(cx), player, Costed::Ability(source, ability, by), targets);
+        let cap = (cx.s().obj(source).counters(CounterKind::Loyalty) as i32 + change).max(0) as u32;
         item.x = announce_x(cx, player, source, mana, None, None, least_x(def.x_cant_be_zero), cap, true, 0, "")?;
     }
     // CR 107.3a, 601.2b by way of 602.2b: a measured cost ("Sacrifice X Squirrels", "Sacrifice one or more artifacts", "Tap X
@@ -764,6 +766,13 @@ fn activate_worded(
         // The own change's symbols are in `mana` as announced above, so they are not added again (`change_parts_announced`).
         let (cost, life, least) = change_parts_announced(cx, &changers, player, Costed::Ability(source, ability, by), mana, None, &targets, &split, &own_ways, 0);
         (at_least(cost, least), life)
+    };
+    // CR 606.5, 601.2f: the loyalty the changes add and the ability's own loyalty cost are one cost, determined here, before any
+    // counter moves.
+    let base = if base.is_loyalty() {
+        base.with_loyalty_change(loyalty_change(cx, &changers, player, Costed::Ability(source, ability, by), &targets), item.x)
+    } else {
+        base
     };
     // What may take a permanent first: its cost and the way chosen with it, each read on its own (their total keeps no
     // permanents, `add_extra_totals`), and the additional costs static abilities apply.

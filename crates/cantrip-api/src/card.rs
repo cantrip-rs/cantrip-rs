@@ -697,11 +697,16 @@ pub struct CostDelta {
     /// Gadgeteer, Zirda, the Dawnwaker). Applied to the cost every other increase and reduction has left, together, and
     /// leaving at least one mana where there was any; 0 for none.
     pub less_to_one: u32,
+    /// Loyalty added to a loyalty ability's cost (CR 606.4, 606.5): "planeswalkers' loyalty abilities you activate cost an
+    /// additional [+1] to activate" (Carth the Lion) is 1. Every such change and the ability's own cost are one cost
+    /// (CR 606.5), `Cost::with_loyalty_change`: [−3] is [−2], paid with two counters, [0] is [+1]. Read for a loyalty ability
+    /// alone.
+    pub loyalty: i32,
 }
 
 impl CostDelta {
     /// No change.
-    pub const NONE: CostDelta = CostDelta { more: ManaCost::ZERO, less: ManaCost::ZERO, less_colored: [0; 5], life: 0, at_least: 0, less_to_one: 0 };
+    pub const NONE: CostDelta = CostDelta { more: ManaCost::ZERO, less: ManaCost::ZERO, less_colored: [0; 5], life: 0, at_least: 0, less_to_one: 0, loyalty: 0 };
 
     /// "Costs {n} more": `n` generic mana added.
     pub const fn more(n: u32) -> CostDelta {
@@ -743,6 +748,11 @@ impl CostDelta {
     /// "Costs [n] mana to cast" where it would cost less: the total cost's least mana (CR 601.2f, `at_least`).
     pub const fn at_least(n: u8) -> CostDelta {
         CostDelta { at_least: n, ..CostDelta::NONE }
+    }
+
+    /// "Cost an additional [+n] to activate", of loyalty abilities (CR 606.5, `loyalty`).
+    pub const fn loyalty(n: i32) -> CostDelta {
+        CostDelta { loyalty: n, ..CostDelta::NONE }
     }
 }
 
@@ -1289,6 +1299,13 @@ impl Cost {
             Some(part) if part.rule.does.act as u8 == crate::pay::Act::RemoveCounters as u8 => Some(-(part.n as i8)),
             Some(part) => Some(part.n as i8),
         }
+    }
+
+    /// The cost with its loyalty cost and `change` made one (CR 606.5): of −X, with `x` as X (CR 107.3a). A total of none or
+    /// more puts that many loyalty counters on the source, a negative one removes that many (CR 606.4, 606.6). The cost as it
+    /// is where nothing changes it.
+    pub fn with_loyalty_change(self, change: i32, x: u32) -> Cost {
+        Cost { parts: self.parts.with_loyalty_change(change, x), ..self }
     }
 
     /// Whether a part of the cost names the permanent that gave the ability (CR 201.5a): sacrificing, exiling or tapping it.

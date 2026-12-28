@@ -2916,6 +2916,15 @@ whole of the life the total cost asks - an additional "pay X life", Phyrexian sy
 (CR 119.4, 118.3): a cast or activation that cannot is taken back (CR 734). The advice counts it too: a single-target cast
 announced with its action looks unpayable where its caster could pay the tax of no target (`added_life_payable`).
 
+A cost change may add loyalty to the cost of a loyalty ability (`CostDelta::loyalty`, CR 606.5: Carth the Lion's "planeswalkers'
+loyalty abilities you activate cost an additional [+1] to activate"). The changes and the ability's own loyalty cost are one
+cost: as the total is determined (`activate`, CR 601.2f by way of 602.2b), `Cost::with_loyalty_change` puts one part of the sum
+in the place of the printed one, `LOYALTY_UP` or `LOYALTY_DOWN`, so [-3] is paid with two counters, [0] puts one on, and a
+replacement of counters applies once. A "-X" is announced up to the loyalty there is and what is added. The advice judges the
+same total, the row says it ("(costs [-2])", `OptionCosts::loyalty`), and the question of an X says what is added
+(`PayCostsPrompt::loyalty_added`). What a loyalty ability's payment removed is asked of the history, never of its printed cost
+(Way of the Mind Sculptor). It is found where the other changes are: with nothing in play that changes costs, nothing is asked.
+
 A static ability may apply an additional cost of permanents (CR 118.8, `CardDef::cost_additions`, a `CostAddition`):
 Drought's "spells cost an additional 'Sacrifice a Swamp' to cast for each black mana symbol in their mana costs", Brutal
 Suppression's "activated abilities of nontoken Rebels cost an additional 'Sacrifice a land'". It is asked of every spell

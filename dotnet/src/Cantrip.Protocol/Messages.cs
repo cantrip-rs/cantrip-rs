@@ -2915,7 +2915,7 @@ public sealed class PayCostsPromptMessage : PromptPayload
 
     /// <summary>
     /// Announcing the X of a "−X" loyalty cost (CR 606.4, 107.3): X loyalty counters come off <see cref="Spell"/>, the
-    /// permanent, and no mana is paid. <see cref="MostAffordable"/> is its loyalty.
+    /// permanent, and no mana is paid. <see cref="MostAffordable"/> is its loyalty and <see cref="LoyaltyAdded"/>.
     /// </summary>
     [Key(22)]
     public bool XRemovesLoyalty { get; set; }
@@ -3066,6 +3066,14 @@ public sealed class PayCostsPromptMessage : PromptPayload
     /// </summary>
     [Key(37)]
     public string PaysFor { get; set; } = string.Empty;
+
+    /// <summary>
+    /// For a "−X" loyalty cost (<see cref="XRemovesLoyalty"/>), the loyalty another ability adds to it ("cost an additional
+    /// [+1] to activate", Carth the Lion; CR 606.5): one cost with it, so X less this many counters come off, or what is over
+    /// goes on. Zero where nothing does.
+    /// </summary>
+    [Key(38)]
+    public int LoyaltyAdded { get; set; }
 }
 
 /// <summary>What a payment is for, as <see cref="PayCostsPromptMessage.PaysFor"/> names it.</summary>

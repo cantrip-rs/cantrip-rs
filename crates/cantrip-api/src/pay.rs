@@ -897,6 +897,20 @@ impl PayParts {
         None
     }
 
+    /// The parts with the loyalty cost among them and `change` made one part in its place (`Cost::with_loyalty_change`).
+    pub(crate) fn with_loyalty_change(mut self, change: i32, x: u32) -> PayParts {
+        if change == 0 {
+            return self;
+        }
+        for part in self.parts.iter_mut().flatten().filter(|part| part.rule.does.loyalty) {
+            let n = if part.x { x } else { part.n } as i32;
+            let total = change + if part.rule.does.act == Act::RemoveCounters { -n } else { n };
+            let rule = if total < 0 { &source::LOYALTY_DOWN } else { &source::LOYALTY_UP };
+            *part = PayPart { rule, n: total.unsigned_abs(), x: false, ..*part };
+        }
+        self
+    }
+
     /// The first of them that takes permanents chosen from the battlefield and taps them or takes them away
     /// (`Does::chooses_permanents`): "Sacrifice a creature", "Tap an untapped creature you control".
     pub const fn chosen_permanents(&self) -> Option<PayPart> {

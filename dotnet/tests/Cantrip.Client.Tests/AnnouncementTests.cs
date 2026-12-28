@@ -125,4 +125,13 @@ public sealed class AnnouncementTests
         kicker.Kicker = "{1}{G}";
         Assert.Equal("Kick Spell?", Announcement.Title(kicker, "Spell"));
     }
+
+    /// <summary>A "−X" loyalty cost with an additional [+1] is one cost (CR 606.5): X less one counters come off, or one goes on.</summary>
+    [Theory]
+    [InlineData(0, 2, "removing 2 loyalty")]
+    [InlineData(1, 2, "removing 1 loyalty")]
+    [InlineData(1, 1, "removing 0 loyalty")]
+    [InlineData(1, 0, "adding 1 loyalty")]
+    public void A_loyalty_x_says_what_it_does_with_what_is_added(int added, int x, string words) =>
+        Assert.Equal(words, Announcement.LoyaltyAt(new PayCostsPromptMessage { XRemovesLoyalty = true, LoyaltyAdded = added }, x));
 }

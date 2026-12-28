@@ -176,6 +176,29 @@ fn cost_view(mana: &ManaCost, parts: &[Cost]) -> OptionCostView {
     v
 }
 
+/// What a loyalty ability costs where something changes its loyalty cost (CR 606.5): the one total, "[−2]", "[0]", "[+1]", of an X
+/// not yet announced "[−X+1]" - with the mana and life its changes add, where they add any.
+fn loyalty_words(cost: &Cost, costs: &OptionCosts) -> String {
+    let signed = |n: i32| match n {
+        0 => "0".to_string(),
+        n if n < 0 => format!("\u{2212}{}", n.unsigned_abs()),
+        n => format!("+{n}"),
+    };
+    let mut words = match cost.loyalty() {
+        Some(LOYALTY_MINUS_X) => format!("[\u{2212}X{}]", signed(costs.loyalty)),
+        printed => format!("[{}]", signed(i32::from(printed.unwrap_or(0)) + costs.loyalty)),
+    };
+    if let Some((mana, life)) = costs.total {
+        if mana != ManaCost::ZERO {
+            words = format!("{mana} and {words}");
+        }
+        if life > 0 {
+            words = format!("{words} and {life} life");
+        }
+    }
+    words
+}
+
 /// Of the totals an action comes to with each candidate of its one target (`OptionCosts::each`), the least by mana value.
 fn least_total(each: &[(ManaCost, u32)]) -> Option<ManaCost> {
     each.iter().map(|&(mana, _)| mana).min_by_key(ManaCost::mana_value)
@@ -439,7 +462,8 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
                 // and a door's unlocking said theirs above.
                 if m.kind == ActionKindView::ActivateAbility {
                     let least = least_total(&costs.each).or(costs.total.map(|(total, _)| total)).unwrap_or(costs.base);
-                    let parts = if o.paid_by.is_some() { costs.paid } else { Some(d.cost) };
+                    // A loyalty cost as what changes it makes it (CR 606.5), an X at none.
+                    let parts = if o.paid_by.is_some() { costs.paid } else { Some(d.cost.with_loyalty_change(costs.loyalty, 0)) };
                     m.cost = cost_view(&least, parts.as_slice());
                 }
                 // A cost that returns tapped permanents, chosen once the mana is paid (CR 602.2b, 601.2g-h: Urban Retreat).
@@ -459,7 +483,9 @@ fn option_message(advice: &Advice, handles: &mut HandleSpace, o: &ActionOption) 
                 // gives (`paid_by`), that cost, paid rather than its whole cost (CR 118.9, 602.2b). Mana abilities below also
                 // expose the payable cost and any life it adds, and annotate their row once.
                 if !d.special_action && !d.is_mana_ability() {
-                    if let Some((total, life)) = costs.total
+                    if costs.loyalty != 0 {
+                        m.description = format!("{} (costs {})", m.description, loyalty_words(&d.cost, &costs));
+                    } else if let Some((total, life)) = costs.total
                         && (total != costs.base || life > costs.own_life)
                     {
                         let total = if life > 0 { format!("{total} and {life} life") } else { total.to_string() };
@@ -1335,9 +1361,10 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 squad: kicker.is_some_and(|k| k.extra.is_some()),
                 kicker_paid: kicker.is_some() && *x > 0,
                 announces_x_or_kicks: *announcing,
-                // A "−X" loyalty cost reaches as far as the loyalty there is (CR 606.4, 118.3); mana is not asked.
+                // A "−X" loyalty cost reaches as far as the loyalty there is, and what is added to its cost (CR 606.4, 606.5,
+                // 118.3), which is the most it may be announced as; mana is not asked.
                 most_affordable: if *loyalty {
-                    i32::from(game.state.obj(*source).counters(CounterKind::Loyalty).max(0))
+                    wire(*most)
                 } else if let Some((_, could)) = sacrifices {
                     could.min(i32::MAX as usize) as i32
                 } else if x_life {
@@ -1359,6 +1386,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 most_announced: wire(*most),
                 least_announced: wire(*least),
                 x_removes_loyalty: *loyalty,
+                loyalty_added: if *loyalty { wire(*most) - i32::from(game.state.obj(*source).counters(CounterKind::Loyalty).max(0)) } else { 0 },
                 x_paid_in_life: x_life,
                 x_governs: (*governs).into(),
                 spends_no_mana,
@@ -2363,6 +2391,46 @@ mod tests {
         assert_eq!(message.cost_text, "{2}, {T}");
         assert_eq!(message.life_cost, 0);
         assert!(!message.description.contains("(costs"));
+    }
+
+    /// What another ability adds to a loyalty ability's cost is one cost with it (CR 606.5): the row says the total, the data has
+    /// the counters it removes, and an X's question how much was added. A row nothing changes says what is printed.
+    #[test]
+    fn a_loyalty_ability_row_shows_its_one_total_cost() {
+        fn nothing(_: &mut dyn cantrip_api::Game, _: &StackItem) -> Result<(), Suspend> { Ok(()) }
+        static WALKER: CardDef = CardDef {
+            name: "Loyalty row walker", types: TypeSet::of(&[CardType::Planeswalker]),
+            abilities: &[
+                ability(loyalty(1), nothing, "+1: Nothing."),
+                ability(loyalty(-1), nothing, "\u{2212}1: Nothing."),
+                ability(loyalty(-3), nothing, "\u{2212}3: Nothing."),
+                ability(loyalty_minus_x(), nothing, "\u{2212}X: Nothing."),
+            ],
+            ..CardDef::BLANK
+        };
+        static MODIFIER: CardDef = CardDef { name: "Loyalty row modifier", cost_changes: &[|_, _, _, _, _| CostDelta::loyalty(1)], ..CardDef::BLANK };
+        let cards = Box::leak(Box::new(CardTable::new([&WALKER, &MODIFIER])));
+        let mut game = Game::new(cards, &Setup { decks: vec![Vec::new(), Vec::new()], ..Setup::default() });
+        let me = game.state.seats().next().unwrap();
+        let put = |game: &mut Game, def| {
+            let id = game.state.push_obj(Obj::new(cards.id_of(def), me, Zone::BATTLEFIELD));
+            game.state.zone_push(Zone::BATTLEFIELD, id); game.state.see_statics(); id
+        };
+        let walker = put(&mut game, &WALKER);
+        let rows = |game: &Game| -> Vec<(String, i32)> {
+            (0..4).map(|i| option_message(&Advice::new(game), &mut HandleSpace::new(), &ActionOption::on(ActionKind::ActivateAbility, walker, i)))
+                .map(|m| (m.description, m.cost.counters))
+                .collect()
+        };
+        let row = |text: &str, counters| (text.to_string(), counters);
+        assert_eq!(rows(&game), [row("+1: Nothing.", 0), row("\u{2212}1: Nothing.", 1), row("\u{2212}3: Nothing.", 3), row("\u{2212}X: Nothing.", 0)]);
+        put(&mut game, &MODIFIER);
+        assert_eq!(rows(&game), [
+            row("+1: Nothing. (costs [+2])", 0),
+            row("\u{2212}1: Nothing. (costs [0])", 0),
+            row("\u{2212}3: Nothing. (costs [\u{2212}2])", 2),
+            row("\u{2212}X: Nothing. (costs [\u{2212}X+1])", 0),
+        ]);
     }
 
     /// An activation for an alternative cost another permanent gives (`paid_by`, CR 118.9, 602.2b) says what that costs once

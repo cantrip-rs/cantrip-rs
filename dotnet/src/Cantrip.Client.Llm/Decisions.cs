@@ -457,7 +457,10 @@ public sealed class Decisions
             Note = prompt.XGoverns.Length > 0
                 ? "X is " + prompt.XGoverns + "; no mana is spent on it."
                 : prompt.XRemovesLoyalty
-                ? "X loyalty counters come off it. It has " + reach.ToString(CultureInfo.InvariantCulture)
+                ? (prompt.LoyaltyAdded == 0
+                        ? "X loyalty counters come off it."
+                        : string.Create(CultureInfo.InvariantCulture, $"X loyalty counters come off it, less {prompt.LoyaltyAdded}: its cost has an additional {prompt.LoyaltyAdded:+0;−0}."))
+                    + " It has " + (prompt.MostAffordable - prompt.LoyaltyAdded).ToString(CultureInfo.InvariantCulture)
                     + "; at 0 loyalty it is put into the graveyard."
                 : prompt.XPaidInLife
                 ? "X is paid in life. You can pay up to X = " + reach.ToString(CultureInfo.InvariantCulture)

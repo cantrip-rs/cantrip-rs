@@ -80,6 +80,17 @@ public static class Announcement
     public static int XSymbols(string cost) => Symbols(cost).Count(symbol => symbol == "X");
 
     /// <summary>
+    /// What a "−X" loyalty cost does to its permanent at <paramref name="value"/> as X (CR 606.4-606.5), with what another
+    /// ability adds to it (<see cref="PayCostsPromptMessage.LoyaltyAdded"/>): "removing 2 loyalty", "adding 1 loyalty".
+    /// </summary>
+    public static string LoyaltyAt(PayCostsPromptMessage prompt, int value)
+    {
+        ArgumentNullException.ThrowIfNull(prompt);
+        int removed = value - prompt.LoyaltyAdded;
+        return removed >= 0 ? $"removing {removed} loyalty" : $"adding {-removed} loyalty";
+    }
+
+    /// <summary>
     /// The total cost with <paramref name="value"/> announced: the prompt's total at its own X, with X's generic mana, the
     /// kicker's cost, or a sacrifice's reduction added or taken off for each step between them.
     /// </summary>

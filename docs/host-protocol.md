@@ -159,7 +159,9 @@ cost changes in play applied, the least of its target candidates' where one deci
 color - as `Generic`, `Colored`, `Hybrid` (a Phyrexian symbol with its `LifeCost`), `Colorless` and `Snow`; whether it taps
 its source (`Tap`); and how many permanents it sacrifices, returns or exiles (`Permanents`), untapped ones it taps
 (`TapPermanents`), cards it discards (`Discards`), other cards it exiles from a graveyard (`ExileFromGraveyard`) or the hand
-(`ExileFromHand`), energy (`Energy`) and counters of its source (`Counter`, `Counters`; a loyalty cost's too). Facts the
+(`ExileFromHand`), energy (`Energy`) and counters of its source (`Counter`, `Counters`; a loyalty
+cost's too, as what an ability adds to it makes it, CR 606.5: the row's `Description` then says the total, "(costs [−2])", and the
+question of a "−X" how much is added, `LoyaltyAdded`). Facts the
 host already has for the row, no verdict: what a part's filter asks of the permanents or cards is not in it. `LifeCost`, on a cast or an activation (a player's own special action and turning a permanent
 face up included), is the life the action pays whatever is announced, as the engine reckons it from the parts the payment
 pays (`cantrip_rules::option_costs`, #3859): the cost's own life - an activation's (none for an alternative cost paid rather
@@ -749,6 +751,9 @@ unchanged.
 
 Protocol 273 adds the mana spend filters `SpellsFromYourGraveyard` (52) and `FlashbackSpellsFromGraveyards` (53; CR 106.6), for
 Rootcoil Creeper and Altar of the Lost. Prior filter values are unchanged.
+
+Protocol 274 adds `LoyaltyAdded` (key 38) to a decision: what static abilities add to the loyalty cost whose X is chosen (CR 606.5, 601.2f),
+for Carth the Lion.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

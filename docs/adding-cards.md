@@ -533,8 +533,9 @@ shapes have an example:
   ("this ability costs ... less", channel, power-up). Each
   returns a `CostDelta`: `more(n)` generic, `less(n)` generic, `less_mana(cost)` for an amount that may be colored,
   whose colored part comes off that color and any excess off generic (CR 118.7), `less_colored_only(cost)` for one that
-  "reduces only the amount of colored mana you pay" (never generic), or `at_least(n)` for the least the total
-  comes to once every increase and reduction is applied (Trinisphere, CR 601.2f). Each is also handed the targets announced for the
+  "reduces only the amount of colored mana you pay" (never generic), `at_least(n)` for the least the total
+  comes to once every increase and reduction is applied (Trinisphere, CR 601.2f), or `loyalty(n)` for an additional [+n] of
+  a loyalty ability, one cost with its own (Carth the Lion, CR 606.5). Each is also handed the targets announced for the
   spell or ability (CR 601.2c): the total cost is determined after them (CR 601.2f), so "equip abilities you activate
   that target this creature cost {2} less" (`attach::equip_targeting_this_costs_less::<2>`, Dwarven Mauler) and "costs
   {1} less for each color of the creature it targets" (Dragonfire Blade) read them; an action whose target is announced

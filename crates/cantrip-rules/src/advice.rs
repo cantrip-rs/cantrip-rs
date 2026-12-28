@@ -10,7 +10,7 @@ use crate::activate::{activation_available, granted_by, ability_text, ability_wo
 use crate::cast::announce::{at_least_x, most_x, x_only_zero};
 use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
-use crate::cast::cost::{cast_changes, cost_addition_sources, mana_more, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value};
+use crate::cast::cost::{cast_changes, cost_addition_sources, mana_more, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value, loyalty_change};
 use crate::cast::payable::{cast_looks_covered, LooksCast, raised_x, spell_may_tap, x_available, x_payable};
 use crate::cast::as_cast::as_though_flash;
 use crate::permissions::{flash_cost_needed, judging_cast};
@@ -267,6 +267,8 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
     }
     let Some((_, whole)) = activation_cost(game, player, source, def, option.paid_by) else { return false };
     let costs = option_costs(advice, player, option);
+    // A loyalty cost is judged as what changes it makes it (CR 606.5), −X at the least X may be.
+    let whole = whole.with_loyalty_change(costs.loyalty, u32::from(def.x_cant_be_zero));
     advice.with(|cx| {
         let index = usize::from(option.index);
         // Its cost read in its own text (CR 612: a type it names, changed).
@@ -371,6 +373,9 @@ pub struct OptionCosts {
     /// something could change it - or for a cast by a cost another object gives, always; None otherwise, and where the total
     /// waits on what is announced (an {X} its caster announces, a way of paying chosen) or is paid in life.
     pub total: Option<(ManaCost, u32)>,
+    /// For a loyalty ability, the loyalty the cost changes add to its cost, one total with it (CR 606.5,
+    /// `Cost::with_loyalty_change`), as read before its targets are announced. 0 for none.
+    pub loyalty: i32,
 }
 
 /// One copy of the position for the advice a prompt's menu rows ask (`advice_game`): made the first time a row asks what only
@@ -469,6 +474,9 @@ fn activation_option_costs(advice: &Advice, player: PlayerId, option: &ActionOpt
     costs.life = advice.with(|cx| {
         let _text = ability_text(cx, source, usize::from(option.index));
         let row = ActivationRow::of(cx, advice, player, source, option.index, ability, def, base);
+        if def.is_loyalty_ability() {
+            costs.loyalty = loyalty_change(cx, row.sources, player, row.costed, &[]);
+        }
         if announced {
             let each: Vec<(ManaCost, u32)> = option
                 .target_candidates

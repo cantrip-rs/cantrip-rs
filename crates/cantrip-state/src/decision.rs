@@ -633,7 +633,8 @@ pub enum RequestKind {
         /// 0. Zero while paying.
         least: u32,
         /// The X being announced is a "−X" loyalty cost's (CR 606.4, 107.3): it removes that many loyalty counters from
-        /// `source`, up to the loyalty it has, and costs no mana.
+        /// `source`, up to the loyalty it has, and costs no mana. What an ability adds to the cost (CR 606.5: "an additional
+        /// [+1]") is one total with it, so X may be that much more (`most`).
         loyalty: bool,
         /// The creatures whose cost to attack this pays (CR 508.1h-j), when it is one: `source` is then the permanent
         /// whose static ability makes attacking cost something (the first, when several do). Empty for anything else.

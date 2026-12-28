@@ -1460,8 +1460,11 @@ pub struct PayCostsPrompt {
     /// attacking cost something. Empty for any other payment.
     pub attackers: Vec<ViewHandle>,
     /// Announcing the X of a "−X" loyalty cost (CR 606.4, 107.3): X loyalty counters come off `spell`, the permanent, and
-    /// no mana is paid; `most_affordable` is its loyalty.
+    /// no mana is paid; `most_affordable` is its loyalty and `loyalty_added`.
     pub x_removes_loyalty: bool,
+    /// The loyalty another ability adds to that "−X" ("cost an additional [+1] to activate", CR 606.5): one cost with it, so
+    /// X less this many counters come off. Zero where nothing does.
+    pub loyalty_added: i32,
     /// The life the total cost asks besides its mana (CR 119.4, 601.2h: "an additional 3 life", "pay X life"), paid with it
     /// once the mana is. Zero while X is announced.
     pub life: i32,

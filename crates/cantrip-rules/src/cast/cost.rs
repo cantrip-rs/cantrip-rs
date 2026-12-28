@@ -457,6 +457,12 @@ pub(crate) fn change_parts_announced(
     (apply_deltas(&d, cost, split, announced, lost), d.life, d.least)
 }
 
+/// The loyalty the cost changes `sources` have add to the loyalty ability `costed` (CR 606.5, `CostDelta::loyalty`), its targets
+/// `targets`: one total with the ability's own (`Cost::with_loyalty_change`), before any counter moves (CR 601.2f, 602.2b).
+pub(crate) fn loyalty_change(cx: &Cx, sources: &[ObjectId], player: PlayerId, costed: Costed, targets: &[Target]) -> i32 {
+    deltas(cx, sources, player, costed, None, targets).loyalty
+}
+
 /// `cost` with what the cost changes come to applied (`change_parts_announced`), but for the least it may come to.
 pub(super) fn apply_deltas(d: &Deltas, cost: ManaCost, split: &[bool], announced: &ManaCost, lost: u32) -> ManaCost {
     let more = without_announced(d.more, announced);
@@ -761,6 +767,7 @@ fn deltas_each(
     let mut life = if tax_in_life { commander_tax } else { 0 };
     let mut least = 0u8;
     let mut discount = 0u32;
+    let mut loyalty = 0i32;
     let (mut only, mut spilling) = (false, false);
     let mut add = |delta: CostDelta| {
         more = more.plus(&delta.more);
@@ -773,6 +780,7 @@ fn deltas_each(
         life += delta.life;
         least = least.max(delta.at_least);
         discount += delta.less_to_one;
+        loyalty += delta.loyalty;
         if let Some(each) = each.as_deref_mut() {
             each.push(delta);
         }
@@ -827,7 +835,7 @@ fn deltas_each(
     // Increases, then reductions (CR 601.2f), applied by the caller. Reductions of generic and colored mana commute, so the
     // order the player could apply them in changes nothing - but for a reduction of colored mana only beside a colored one
     // that takes generic mana where the color is missing (`ordered`, `order_losses`).
-    Deltas { more, less, colored, life, least, discount, ordered: only && spilling }
+    Deltas { more, less, colored, life, least, discount, ordered: only && spilling, loyalty }
 }
 
 /// Whether a reduction `less` takes colored mana that, where the cost lacks it, comes off generic mana instead (CR 118.7c,
@@ -851,10 +859,12 @@ pub(crate) struct Deltas {
     pub(super) least: u8,
     pub(super) discount: u32,
     pub(super) ordered: bool,
+    /// The loyalty they add to a loyalty ability's cost (CR 606.5, `CostDelta::loyalty`).
+    loyalty: i32,
 }
 
 impl Deltas {
-    const NONE: Deltas = Deltas { more: ManaCost::ZERO, less: ManaCost::ZERO, colored: [0; 5], life: 0, least: 0, discount: 0, ordered: false };
+    const NONE: Deltas = Deltas { more: ManaCost::ZERO, less: ManaCost::ZERO, colored: [0; 5], life: 0, least: 0, discount: 0, ordered: false, loyalty: 0 };
 }
 
 /// The generic mana each order the player could apply the cost reductions in (CR 601.2f: "If multiple cost reductions apply,
