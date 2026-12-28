@@ -4173,6 +4173,17 @@ pub fn creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fire
     }
 }
 
+/// `creature_enters` for an ability whose effect goes on to speak of that creature ("deals 2 damage to it", "shares a creature type
+/// with it"): the creature is the trigger's subject (`StackItem::subject`). Aether Flash and Mana Echoes print it.
+pub fn creature_enters_about_it(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) => {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever a [subtype] creature enters" (CR 603.6a), `SUBTYPE` a `Subtype` as `u16` (`lands::sub`): a creature with that subtype
 /// as it entered, under any player's control, the type read through the words of the source's text (CR 612.2). The creature is the
 /// trigger's subject. Cloak and Dagger prints it for Rogues, Diviner's Wand for Wizards and Thornbite Staff for
@@ -6004,6 +6015,7 @@ pub const LAND_PUT_INTO_A_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
 pub const ARTIFACT_PUT_INTO_A_GRAVEYARD_FROM_THE_BATTLEFIELD: Trigger =
     when(EventMask::ZONE_CHANGE, artifact_put_into_a_graveyard_from_the_battlefield);
 pub const CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, creature_enters);
+pub const CREATURE_ENTERS_ABOUT_IT: Trigger = when(EventMask::ZONE_CHANGE, creature_enters_about_it);
 pub const ANOTHER_CREATURE_ENTERS: Trigger = when(EventMask::ZONE_CHANGE, another_creature_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_ENTERS: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_enters);
 pub const ANOTHER_CREATURE_YOU_CONTROL_LEAVES: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_leaves);

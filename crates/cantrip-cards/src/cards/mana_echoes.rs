@@ -1,18 +1,8 @@
 use cantrip_api::*;
-use cantrip_mechanics::statics;
+use cantrip_mechanics::{statics, triggers};
 use cantrip_oracle as oracle;
 
 static ADD: Question = Question::new("Mana", "add {C} for each creature you control that shares a creature type with it?", "", "Add", "Don't add");
-
-/// "Whenever a creature enters" (CR 603.6a): any player's, the entering object the subject.
-fn a_creature_enters(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { new, to, .. } if to.is(ZoneKind::Battlefield) && q.chars(*new).is(CardType::Creature) => {
-            Fired::about(Target::Object(*new))
-        }
-        _ => None,
-    }
-}
 
 /// "You may add an amount of {C} equal to the number of creatures you control that share a creature type with it." (CR
 /// 608.2h, 205.3m): counted as the ability resolves, the entering creature among them while it is one of yours; if it has
@@ -35,7 +25,7 @@ fn add_colorless_for_the_sharing_creatures(g: &mut dyn Game, item: &StackItem) -
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
-        when(EventMask::ZONE_CHANGE, a_creature_enters),
+        triggers::CREATURE_ENTERS_ABOUT_IT,
         add_colorless_for_the_sharing_creatures,
         "Whenever a creature enters, you may add an amount of {C} equal to the number of creatures you control that share a creature type with it.",
     )
