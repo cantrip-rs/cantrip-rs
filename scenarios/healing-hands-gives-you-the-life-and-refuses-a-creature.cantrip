@@ -1,0 +1,36 @@
+# Omniscience makes every spell free. "Target player": Bot1 names itself and gains 4 life. A creature is refused. Bot1 draws the
+# card.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Healing Hands
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+! Bot1.Hand.Healing Hands.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Hand.Healing Hands.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Library.Count = 19
