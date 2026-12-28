@@ -2718,6 +2718,11 @@ pub struct ModalDef {
     /// ability's: a modal triggered ability does not read it. Whether a mode may be chosen is judged before the opponent is
     /// decided on (CR 700.2a), so a slot that asks about them is an optional one ("up to two").
     pub opponent_chooses: bool,
+    /// "You may choose two" (CR 603.3c, 700.2b): all of the modes it chooses or none of them, never some (Shadrix
+    /// Silverquill's ruling). Its controller is asked this question first, as the ability is put on the stack, and with a no
+    /// it chooses no mode and is removed (`ModalDef::may`). Not asked where that many modes can't be chosen. A triggered
+    /// ability's alone: a spell or an activated ability does not read it.
+    pub may: Option<&'static Question>,
 }
 
 impl ModalDef {

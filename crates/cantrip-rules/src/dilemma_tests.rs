@@ -80,8 +80,30 @@ static TARGETING_ETB: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+static CHOOSE_BOTH: Question = Question::new("ChooseModes", "choose both?", "", "Choose both", "Choose none");
+
+/// Both modes could be chosen: each needs a player of its own (CR 700.2a).
+fn two_players(q: &dyn Query, asker: &Asker, _: u8) -> bool {
+    q.state().seats().filter(|&player| q.can_target(asker, Target::Player(player))).count() >= 2
+}
+
+static BOTH_OR_NEITHER: ModalDef = EACH_A_DIFFERENT_PLAYER.choose(2, 2).may(&CHOOSE_BOTH).allowed(two_players);
+
+static MAY_ETB: CardDef = CardDef {
+    name: "Dilemma May",
+    abilities: &[modal_triggered(THIS_ENTERS, &BOTH_OR_NEITHER, "When this creature enters, you may choose two. Each mode must target a different player.")],
+    ..TARGETING_ETB
+};
+
+static HEXPROOF: CardDef = CardDef {
+    name: "Dilemma Leyline",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    player_keywords: &[cantrip_mechanics::statics::YOU_HAVE_HEXPROOF],
+    ..CardDef::BLANK
+};
+
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &WATCHER, &MODAL_SPELL, &UP_TO_SPELL, &MODAL_ETB, &TARGETING_ETB])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &WATCHER, &MODAL_SPELL, &UP_TO_SPELL, &MODAL_ETB, &TARGETING_ETB, &MAY_ETB, &HEXPROOF])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -235,4 +257,53 @@ fn a_triggered_abilitys_later_mode_reads_the_targets_of_the_modes_before_it() {
     until_priority(&mut g);
     let item = g.state.stack.last().expect("the ability is on the stack");
     assert_eq!(g.state.targets(item), &[Target::Player(THEM), Target::Player(YOU)]);
+}
+
+/// Casts `MAY_ETB` and resolves it: the next question.
+fn may_etb(g: &mut Game) -> (ObjectId, Request) {
+    let creature = put(g, &MAY_ETB, YOU, Zone::hand(YOU));
+    cast(g, creature, vec![]);
+    for _ in 0..2 {
+        let r = next(g);
+        answer(g, &r, Answer::Pass);
+    }
+    let r = next(g);
+    (creature, r)
+}
+
+/// "You may choose two" (CR 603.3c, 700.2b, Shadrix Silverquill's ruling): two modes, never one.
+#[test]
+fn a_triggered_ability_that_may_choose_two_chooses_two_and_never_one() {
+    let mut g = game();
+    let mine = put(&mut g, &WATCHER, YOU, Zone::BATTLEFIELD);
+    let (_, r) = may_etb(&mut g);
+    assert!(matches!(r.kind, RequestKind::May { purpose: Purpose::Ask(q), .. } if *q == CHOOSE_BOTH), "whether it chooses, got {:?}", r.kind);
+    answer(&mut g, &r, Answer::Yes);
+    // As many modes as it chooses is no choice: the targets are next.
+    let r = next(&mut g);
+    assert!(matches!(&r.kind, RequestKind::ChooseTarget { candidates, .. } if candidates.len() == 2), "the first mode's target, got {:?}", r.kind);
+    answer(&mut g, &r, Answer::Targets(vec![Target::Player(YOU)]));
+    until_priority(&mut g);
+    assert_eq!((fired(&g, mine), dilemmas(&g, YOU)), (1, 1));
+}
+
+/// With none chosen it is removed from the stack (CR 603.3c), and no dilemma was faced.
+#[test]
+fn a_triggered_ability_that_may_choose_two_and_chooses_none_is_removed() {
+    let mut g = game();
+    let mine = put(&mut g, &WATCHER, YOU, Zone::BATTLEFIELD);
+    let (creature, r) = may_etb(&mut g);
+    answer(&mut g, &r, Answer::No);
+    until_priority(&mut g);
+    assert_eq!((fired(&g, creature), fired(&g, mine), dilemmas(&g, YOU)), (0, 0, 0));
+}
+
+/// Two modes with a different player each can't be chosen with one player to target (CR 700.2a): nothing is asked.
+#[test]
+fn a_triggered_ability_that_may_choose_two_is_removed_unasked_with_one_player_to_target() {
+    let mut g = game();
+    put(&mut g, &HEXPROOF, THEM, Zone::BATTLEFIELD);
+    let (creature, r) = may_etb(&mut g);
+    assert!(matches!(r.kind, RequestKind::Priority { .. }), "expected priority, got {:?}", r.kind);
+    assert_eq!((fired(&g, creature), dilemmas(&g, YOU)), (0, 0));
 }

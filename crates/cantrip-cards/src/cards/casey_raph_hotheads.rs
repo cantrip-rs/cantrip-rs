@@ -17,22 +17,12 @@ fn create_two_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     tokens::target_player_creates_treasures(g, item, 0, 2)
 }
 
-/// "Each mode must target a different player" (CR 700.2, 601.2c): the later mode's target is none of those chosen before it.
-fn a_different_player(q: &dyn Query, asker: &Asker, target: Target) -> bool {
-    (targets::PLAYER.filter)(q, asker, target) && !q.chosen_targets().contains(&target)
-}
-
-/// Whether both modes could be chosen (CR 700.2a): two players this ability could target.
-fn two_players_can_be_targeted(q: &dyn Query, asker: &Asker) -> bool {
-    q.state().seats().filter(|&player| q.can_target(asker, Target::Player(player))).count() >= 2
-}
-
 static MODAL: ModalDef = modes(&[
     mode(exile_and_play_for_free, "Target player exiles the top card of their library. Until that player's next end step, they may play that card without paying its mana cost.")
         .targets(&[targets::PLAYER]),
-    mode(create_two_treasures, "Target player creates two Treasure tokens.").targets(&[target(a_different_player)]),
+    mode(create_two_treasures, "Target player creates two Treasure tokens.").targets(&[targets::PLAYER_OTHER_THAN_THOSE_CHOSEN]),
 ])
-.up_to_if(two_players_can_be_targeted, 2);
+.up_to_if(targets::two_players_can_be_targeted, 2);
 
 pub static CARD: CardDef = CardDef {
     abilities: &[modal_triggered(

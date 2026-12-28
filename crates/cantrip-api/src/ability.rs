@@ -1413,10 +1413,15 @@ impl ModeDef {
 
 /// "Choose one —" (CR 700.2): the modes, in printed order.
 pub const fn modes(modes: &'static [ModeDef]) -> ModalDef {
-    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false, at_random_unless: None, opponent_chooses: false }
+    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false, at_random_unless: None, opponent_chooses: false, may: None }
 }
 
 impl ModalDef {
+    /// "You may choose [that many]" (CR 700.2b): a triggered ability's `ModalDef::may`, exactly that many modes or none.
+    pub const fn may(self, question: &'static Question) -> ModalDef {
+        ModalDef { may: Some(question), ..self }
+    }
+
     /// "An opponent chooses one -" (CR 700.2e): `ModalDef::opponent_chooses`. Fatal Lore, Library of Lat-Nam, Misfortune.
     pub const fn an_opponent_chooses(self) -> ModalDef {
         ModalDef { opponent_chooses: true, ..self }

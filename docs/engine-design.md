@@ -1900,7 +1900,9 @@ number raised and lowered from 1 to the most (`ANY_NUMBER_OF_TIMES`: what the ma
 the mana that many times over paid at once, its number returned. "When you pay this cost one or more times" triggers once
 for any number above 0 (CR 603.12a), given that number (`reflexive_trigger_counted`), and a modal reflexive ability's "choose up
 to that many" is `ModalDef::up_to_that_many` (`max` `ModalDef::COUNTED`), its most modes read from that count as it is put on
-the stack (`settle::put_trigger`, CR 603.3c, 700.2b) - Tranquil Frillback, Hawkeye, Master Marksman. Not built, because no card in content has one: exchanges of life totals, costs
+the stack (`settle::put_trigger`, CR 603.3c, 700.2b) - Tranquil Frillback, Hawkeye, Master Marksman. "You may choose two" of a
+triggered ability is `ModalDef::may`: a yes or no first (`RequestKind::May`), then exactly that many modes; with a no, or where that
+many can't be chosen (then unasked), it is removed from the stack - Shadrix Silverquill. Not built, because no card in content has one: exchanges of life totals, costs
 that gain life, and an effect a spell or ability makes that a player can't lose life (CR 119.8: "can't lose life this turn").
 
 "Damage can't be prevented" (CR 615.12) is asked by `ops::damage_can_be_prevented` before any prevention: a turn an effect said

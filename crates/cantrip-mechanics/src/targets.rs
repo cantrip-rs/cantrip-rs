@@ -722,6 +722,23 @@ pub const PLAYER_OR_PLANESWALKER: TargetSpec = target(player_or_planeswalker_fil
 /// "Target creature or planeswalker" (CR 115.1). Unholy Heat and Baleful Mastery print it.
 pub const CREATURE_OR_PLANESWALKER: TargetSpec = target(creature_or_planeswalker_filter);
 pub const PLAYER: TargetSpec = target(player_filter);
+
+fn player_other_than_those_chosen_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    player_filter(q, asker, t) && !q.chosen_targets().contains(&t)
+}
+
+/// "Target player" of a mode after the first, where "each mode must target a different player" (CR 601.2c, 700.2): none of the
+/// players the modes before it target. `two_players_can_be_targeted` says whether two such modes can be chosen at all (CR
+/// 700.2a). Casey & Raph, Hotheads and Shadrix Silverquill print it.
+pub const PLAYER_OTHER_THAN_THOSE_CHOSEN: TargetSpec = target(player_other_than_those_chosen_filter);
+
+/// Whether two modes that "must target a different player" each could both be chosen (CR 700.2a): two players the asker can target.
+/// The modes are chosen before any target, so without this the choice would be offered where only one player can be.
+/// Casey & Raph, Hotheads and Shadrix Silverquill ask it.
+pub fn two_players_can_be_targeted(q: &dyn Query, asker: &Asker) -> bool {
+    q.state().seats().filter(|&player| q.can_target(asker, Target::Player(player))).count() >= 2
+}
+
 pub const OPPONENT: TargetSpec = target(opponent_filter);
 
 fn opponent_whose_turn_it_is_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {

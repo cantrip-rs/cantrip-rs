@@ -667,7 +667,10 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
 - **Modal abilities** are `.modal(..)`. A modal spell whose number of modes is decided by its optional additional cost
   or its kicker ("If this spell's additional cost was paid, choose both instead", Pyrrhic Strike) says so with
   `ModalDef::when_paid(min, max)`: the core then announces the cost before the modes (CR 601.2b) and offers paying an
-  optional additional cost only when that many modes could be chosen (CR 700.2a); a kicker is not gated yet. **Playing from the top of a library for life** is
+  optional additional cost only when that many modes could be chosen (CR 700.2a); a kicker is not gated yet. A triggered ability's "you may choose two" is
+  `modes(..).choose(2, 2).may(&QUESTION)`: the question first, then exactly two, or none and the ability is removed (CR
+  603.3c; Shadrix Silverquill). "Each mode must target a different player" is `targets::PLAYER_OTHER_THAN_THOSE_CHOSEN` with
+  `targets::two_players_can_be_targeted`. **Playing from the top of a library for life** is
   `PlayRule::LibraryTop` (Bolas's Citadel).
 
 ## Rules bricks added with the second wave of cards

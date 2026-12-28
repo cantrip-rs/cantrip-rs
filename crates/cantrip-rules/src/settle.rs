@@ -871,6 +871,16 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         if eligible.len() < modal.min.max(1) as usize || most == 0 {
             return Ok(None);
         }
+        // "You may choose two": all of them or none, asked first. With none it is removed (CR 603.3c), nothing chosen.
+        if let Some(question) = modal.may {
+            if left_the_game(cx, trigger.controller) {
+                return Ok(None);
+            }
+            let ask = RequestKind::May { source: trigger.source, purpose: Purpose::Ask(question) };
+            if cx.ask_core_in(trigger.controller, ask, false, Some(words))? != Answer::Yes {
+                return Ok(None);
+            }
+        }
         let chosen = if most == modal.min && eligible.len() == modal.min as usize {
             eligible
         } else if modal.at_random && !modal.at_random_unless.is_some_and(|chooses| chooses(cx, &asker)) {
