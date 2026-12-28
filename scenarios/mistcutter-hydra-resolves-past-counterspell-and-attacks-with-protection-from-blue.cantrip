@@ -1,0 +1,64 @@
+# Mistcutter Hydra: can't be countered, haste, protection from blue, and X +1/+1 counters. Bot2's Counterspell resolves and
+# counters nothing; Bot2's Unsummon can't target it (CR 702.16b) but returns one of Bot2's Memnites; the Hydra (X = 2) attacks the
+# turn it enters, and Bot2's blue Merfolk can't block it (CR 702.16f) though the other Memnite can.
+
+[Bot1 Deck]
+Mistcutter Hydra
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Merfolk of the Pearl Trident
+Memnite
+Memnite
+Counterspell
+Unsummon
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Merfolk of the Pearl Trident.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mistcutter Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Mistcutter Hydra)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Mistcutter Hydra)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite#1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Attack(Mistcutter Hydra > Bot2)
+! Bot2.Block(Merfolk of the Pearl Trident > Mistcutter Hydra)
+Bot2.Block(Memnite > Mistcutter Hydra)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mistcutter Hydra.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mistcutter Hydra.Keywords = CantBeCountered; Haste
+Bot1.Battlefield.Mistcutter Hydra.ProtectionFrom = Blue
+Bot2.Graveyard.Counterspell.Colors = Blue
