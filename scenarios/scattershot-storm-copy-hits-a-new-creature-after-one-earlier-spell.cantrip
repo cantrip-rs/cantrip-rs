@@ -1,0 +1,41 @@
+# Scattershot {2}{R}: 1 damage to target creature (CR 120.3); storm (CR 702.40a). Bot1 casts Mox Ruby first this turn, one
+# earlier spell, so one copy is made, aimed at Bot2's second Ornithopter. Both 0/2 Ornithopters take 1 damage and survive.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Scattershot
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Scattershot.Cast(Bot2.Battlefield.Ornithopter#1)
+Bot1.Target(Bot2.Battlefield.Ornithopter#2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 2
+Bot2.Battlefield.Ornithopter#1.Damage = 1
+Bot2.Battlefield.Ornithopter#2.Damage = 1
+Bot1.Graveyard = Scattershot
+Stack.Count = 0
