@@ -1,0 +1,64 @@
+# Bot2 kills its own Memnite, one of the two targets of Basri's Aegis, with Lightning Bolt in response. The other is still legal, so the
+# spell resolves (CR 608.2b): Bot1's Ornithopter gets a +1/+1 counter, and Bot1 may search (Scryfall ruling). Basri, Devoted Paladin is
+# taken from the library, which is shuffled.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Plains
+Basri's Aegis
+Plains
+Plains
+Plains
+Island
+Basri, Devoted Paladin
+Forest
+
+[Bot2 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Basri's Aegis.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter; Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search(Basri, Devoted Paladin)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Revealed = Basri, Devoted Paladin
+Bot1.Shuffles = 1
