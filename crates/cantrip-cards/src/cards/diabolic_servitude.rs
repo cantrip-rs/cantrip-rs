@@ -1,40 +1,13 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, triggers};
+use cantrip_mechanics::{effects, history, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Return target creature card from your graveyard to the battlefield." The history says which it was
-/// (`put_onto_battlefield_with`).
+/// (`history::put_onto_battlefield_with`).
 fn return_target_creature_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
     g.put_onto_battlefield(card, item.controller, false)?;
     Ok(())
-}
-
-/// "The creature put onto the battlefield with this enchantment" (CR 607.2c), asked by an ability linked to `by`: what each resolution
-/// of the enters ability linked to it (of the same text, acquired the same way, CR 607.5) put there, as the objects they became. Each of
-/// them is the creature, where the ability triggered twice or was copied (CR 607.3).
-fn put_onto_battlefield_with(q: &dyn Query, by: Linked) -> Vec<ObjectId> {
-    let enters = |ability: AbilityRef| ability.index == 0 && q.linked_card(ability.card) == by.text;
-    let history = q.history();
-    let (mut put, mut resolving) = (Vec::new(), Vec::new());
-    for r in history.all() {
-        match (r.cause, r.event) {
-            (Cause::Ability { source, ability, .. }, Event::ZoneChange { new, to, .. })
-                if source == by.object && enters(ability) && to.is(ZoneKind::Battlefield) =>
-            {
-                resolving.push(new);
-            }
-            (_, Event::Resolved { source, ability, .. }) if source == by.object && enters(ability) => {
-                // The end of that resolution, which says which instance of the ability it was.
-                if history.instance_of(r).acquired == by.acquired {
-                    put.append(&mut resolving);
-                }
-                resolving.clear();
-            }
-            _ => {}
-        }
-    }
-    put
 }
 
 /// "When the creature put onto the battlefield with this enchantment dies" (CR 603.10a, 700.4): a creature the linked ability
@@ -42,7 +15,7 @@ fn put_onto_battlefield_with(q: &dyn Query, by: Linked) -> Vec<ObjectId> {
 fn the_returned_creature_dies(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::ZoneChange { old, from, to, .. }
-            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && put_onto_battlefield_with(q, q.linked_to(asker)).contains(old) =>
+            if from.is(ZoneKind::Battlefield) && to.is(ZoneKind::Graveyard) && history::put_onto_battlefield_with(q, q.linked_to(asker), 0).contains(old) =>
         {
             Fired::about(Target::Object(*old))
         }
@@ -63,7 +36,7 @@ fn exile_it_and_return_this(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
 /// "Exile the creature put onto the battlefield with this enchantment" (CR 607.2c, 607.3): each of them that is still on the
 /// battlefield.
 fn exile_the_returned_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let mut creatures = put_onto_battlefield_with(g, g.linked(item));
+    let mut creatures = history::put_onto_battlefield_with(g, g.linked(item), 0);
     creatures.retain(|&id| targets::permanent(g, id));
     g.exile_all(&creatures);
     Ok(())
