@@ -1,0 +1,6 @@
+{
+  "name": "Turf Wound",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Target player can't play lands this turn.\nDraw a card."
+}

@@ -1,0 +1,46 @@
+# Turf Wound: "Target player can't play lands this turn. Draw a card." Bot1 casts it on turn 7 (before its land drop) targeting itself with three Mountains: Bot1 draws (library 16), and its own land play that turn is refused (CR 305.1).
+
+[Bot1 Deck]
+Turf Wound
+Mountain x6
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Turf Wound.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Turf Wound
+Bot1.Library.Count = 16
