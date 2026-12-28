@@ -1,0 +1,38 @@
+# Firemind Vessel's "{T}: Add two mana of different colors." on turn 3: the pair black and red is chosen as one, and the pool
+# holds exactly {B}{R} (CR 106.1). The Vessel entered tapped on turn 1 and untaps on turn 3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Firemind Vessel
+Forest
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Firemind Vessel.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Firemind Vessel.Activate
+Bot1.Modes(Add {B}{R})
+? Bot1.Mana = {B}{R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Firemind Vessel.Tapped = true
