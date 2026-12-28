@@ -1,0 +1,88 @@
+# Winds of Rath (CR 303.4b, 701.19c): a creature with any Aura attached stays, whoever controls the Aura - Bot1's Pacifism on
+# Bot2's Hill Giant and Holy Strength on Bot1's Grizzly Bears. Bot2's Drudge Skeletons is destroyed though Bot2 activates its
+# regeneration in response, and Bot1's Memnite is destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Grizzly Bears
+Memnite
+Holy Strength
+Pacifism
+Winds of Rath
+Plains x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Hill Giant
+Drudge Skeletons
+Swamp x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Drudge Skeletons.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Holy Strength.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Pacifism.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Winds of Rath.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Drudge Skeletons.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Drudge Skeletons = (absent)
