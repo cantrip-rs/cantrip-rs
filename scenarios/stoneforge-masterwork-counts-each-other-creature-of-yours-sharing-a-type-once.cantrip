@@ -1,0 +1,76 @@
+# Stoneforge Masterwork ({1}, equip {2}) on a Human Wizard. A second Human Wizard (two shared types, counted once), a Human
+# Samurai and a changeling make +3/+3; Grizzly Bears, the equipped creature itself and Bot2's Human Wizard don't count.
+# Killing the changeling takes the bonus to +2/+2.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Fugitive Wizard
+Stoneforge Masterwork
+Fugitive Wizard
+Devoted Retainer
+Universal Automaton
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Fugitive Wizard
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stoneforge Masterwork.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Stoneforge Masterwork.Activate(Fugitive Wizard)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fugitive Wizard.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Retainer.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fugitive Wizard#1.Power = 4
+? Bot1.Battlefield.Fugitive Wizard#1.Toughness = 4
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Fugitive Wizard#1.Power = 3
+Bot1.Battlefield.Fugitive Wizard#1.Toughness = 3
