@@ -1,0 +1,8 @@
+{
+  "name": "Sea Gate Loremaster",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Merfolk Wizard Ally",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Draw a card for each Ally you control."
+}

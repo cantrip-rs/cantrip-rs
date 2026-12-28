@@ -1,0 +1,45 @@
+# Omniscience makes every spell free. Bot1 activates the Loremaster and returns it to hand in response. The Allies are counted
+# as the ability resolves (CR 608.2h): Bot1's Affa Protector is the only one left. Bot2's Affa Protector is never counted. One
+# card.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sea Gate Loremaster
+Affa Protector
+Unsummon
+Island
+Island x20
+
+[Bot2 Deck]
+Affa Protector
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Affa Protector)
+Bot1.Hand.Sea Gate Loremaster.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Affa Protector.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sea Gate Loremaster.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Sea Gate Loremaster; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 19
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 18
