@@ -111,6 +111,14 @@ pub fn plus_a_treasure(q: &dyn Query, me: &Asker, _: &TokenCreation) -> Vec<Plus
     vec![plus_one(q, me, &crate::tokens::TREASURE)]
 }
 
+/// "... instead create those tokens plus an additional Food token" (CR 614.1a): one Food (CR 111.10b) more in the same event
+/// (`plus_one`), however many tokens, of however many kinds, it makes. Peregrin Took and Tippy-Toe, Terrific Partner print it;
+/// each lists `tokens::FOOD` in its `EXTRA`. The Food is created as the others are, with none of their abilities (ruling
+/// 2023-06-16), and it does not apply the replacement again (CR 614.5).
+pub fn plus_a_food(q: &dyn Query, me: &Asker, _: &TokenCreation) -> Vec<Plus> {
+    vec![plus_one(q, me, &crate::tokens::FOOD)]
+}
+
 /// "... those tokens plus a [token] are created instead" (CR 614.1a): one `token` for the event (`Plus::one`), the token
 /// the text of the replacement's source names now. "A token's subtypes and rules text are defined by the spell or ability
 /// that created the token. A text-changing effect that affects a token can change these characteristics" (CR 612.4), and
