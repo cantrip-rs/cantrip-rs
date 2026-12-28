@@ -1,0 +1,6 @@
+{
+  "name": "Cursebreak",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment. You gain 2 life."
+}
