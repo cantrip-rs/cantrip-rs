@@ -1,0 +1,12 @@
+{
+  "name": "Ondu Inversion",
+  "manaCost": "{6}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all nonland permanents.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Ondu Skyruins",
+    "type": "Land",
+    "oracleText": "This land enters tapped.\n{T}: Add {W}."
+  }
+}

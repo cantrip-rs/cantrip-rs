@@ -1,0 +1,66 @@
+# Ondu Inversion // Ondu Skyruins: one is played as the land face, which enters tapped and later adds {W}. The other, cast
+# on turn 3 for {6}{W}{W}, destroys every nonland permanent of both players (creature, artifact, enchantment), and the lands
+# stay.
+
+[Bot1 Deck]
+Ondu Inversion
+Ondu Inversion
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mind Stone
+Flood
+Forest x20
+
+[Actions]
+Bot1.Hand.Ondu Inversion#1.Play
+? Bot1.Battlefield.Ondu Skyruins.Tapped = true
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Flood.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Ondu Skyruins.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ondu Inversion.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Ondu Skyruins
+Bot2.Battlefield = Forest
+Bot2.Graveyard.Count = 7
