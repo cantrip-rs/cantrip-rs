@@ -1,0 +1,52 @@
+# Conclave Tribunal's {3}{W} with a white creature and an Ornithopter tapped for it, Jegantha, the Wellspring's {W}, which can't pay generic mana
+# costs (CR 106.6), and two {R} of other mana: the white creature pays {1} or {W} (CR 702.51a), so which mana is spent is Bot1's choice (CR 601.2h),
+# and it is asked: Bot1 spends the {W} and one {R} of its two, and keeps the other.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Jegantha, the Wellspring
+Ornithopter
+Savannah Lions
+Conclave Tribunal
+Mountain x18
+
+[Bot2 Deck]
+Mox Jet
+Island x26
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Jegantha, the Wellspring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jegantha, the Wellspring.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Conclave Tribunal.Cast(Convoke: Savannah Lions, Ornithopter; Spend: W NotGenericCosts, R)
+Bot1.Pass
+? Stack = Conclave Tribunal
+? Bot1.Mana = {R} {U} (NotGenericCosts) {B} (NotGenericCosts) {R} (NotGenericCosts) {G} (NotGenericCosts)
+Bot2.Pass
+
+[Expect]
+Exile = Mox Jet

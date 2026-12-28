@@ -1,0 +1,44 @@
+# Jegantha, the Wellspring: "Companion - No card in your starting deck has more than one of the same mana symbol in its mana cost"
+# (CR 702.139a). Bot1's deck has {R/G}, {2/W}{2/B}{2/G}, {2}{U}{R} and {X}{R}: each symbol once in each cost, so Jegantha is revealed, and
+# {3} puts it into Bot1's hand (CR 116.2g). Bot2's has Fire // Ice, whose mana cost is {2}{U}{R} as Steam Augury's is but contains the
+# mana symbol {1} twice (CR 709.4b), so Bot2 has no companion.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Kin-Tree Severance
+Steam Augury
+Fireball
+Jegantha, the Wellspring
+Mountain x20
+
+[Bot1 Companion]
+Jegantha, the Wellspring
+
+[Bot2 Deck]
+Fire // Ice
+Island x26
+
+[Bot2 Companion]
+Jegantha, the Wellspring
+
+[Actions]
+? Bot1.Companion = Jegantha, the Wellspring
+? Bot2.Companion =
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Sideboard.Jegantha, the Wellspring.TakeCompanion
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+
+[Expect]
+Bot1.Hand = Kin-Tree Severance; Steam Augury; Fireball; Jegantha, the Wellspring; Jegantha, the Wellspring
+Bot1.Sideboard =
+Bot2.Sideboard = Jegantha, the Wellspring

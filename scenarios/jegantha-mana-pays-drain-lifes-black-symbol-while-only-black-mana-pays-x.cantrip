@@ -1,0 +1,48 @@
+# Drain Life, {X}{1}{B}: "Spend only black mana on X" (CR 107.3, 601.2h). With Jegantha, the Wellspring's mana, which can't pay generic mana
+# costs (CR 106.6), and a Mox's {R} in the pool, X = 1 isn't paid yet: Jegantha's {B} pays {B} and the {R} pays {1}, but X takes a
+# Swamp's {B}, which Bot1 is still asked for.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Jegantha, the Wellspring
+Swamp
+Mox Ruby
+Drain Life
+Swamp x18
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Hand.Jegantha, the Wellspring.Cast
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Jegantha, the Wellspring.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Drain Life.Cast(X: 1; Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+? Stack = Drain Life
+? Bot1.Mana = {W} (NotGenericCosts) {U} (NotGenericCosts) {R} (NotGenericCosts) {G} (NotGenericCosts)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 21

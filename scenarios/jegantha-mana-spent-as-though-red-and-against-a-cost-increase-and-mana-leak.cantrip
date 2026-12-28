@@ -1,0 +1,78 @@
+# Jegantha, the Wellspring's mana "can't be spent to pay generic mana costs" (CR 106.6) whatever else is so of it. With Sunglasses of Urza
+# its {W} is spent as though it were red on Lightning Bolt's {R} (CR 609.4b), but Bot2's Sphere of Resistance makes the Bolt cost {1}{R}
+# (CR 601.2f), and that {1} takes a Mox's mana. Bot2's Mana Leak asks {3} as it resolves: Bot1 has four of Jegantha's mana floating and
+# an untapped Mountain and Mox, only two of them mana that pays it, so the Bolt is countered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mountain
+Jegantha, the Wellspring
+Sunglasses of Urza
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Sphere of Resistance
+Island
+Mana Leak
+Mox Pearl
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jegantha, the Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sunglasses of Urza.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Sphere of Resistance.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Jegantha, the Wellspring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2; Spend: W NotGenericCosts as R)
+Bot1.Pass
+? Bot1.Mana = {U} (NotGenericCosts) {B} (NotGenericCosts) {R} (NotGenericCosts) {G} (NotGenericCosts)
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Mana Leak.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+! Bot1.PayCost
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Bot2.Graveyard = Mana Leak

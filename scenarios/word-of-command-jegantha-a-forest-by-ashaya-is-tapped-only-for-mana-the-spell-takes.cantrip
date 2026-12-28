@@ -1,0 +1,88 @@
+# Word of Command (CR 106.6; the player may activate mana abilities only of lands, and only if the mana is spent on the card): Ashaya makes
+# Jegantha, the Wellspring a Forest land. For Gray Ogre's {2}{R} Bot2's only red is Jegantha's own mana, which can't pay generic mana costs:
+# it pays the {R}. For Darksteel Ingot's {3} that ability can't be activated, since no mana of it could be spent; the {G} of the Forest
+# Jegantha is can.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Word of Command
+Word of Command
+Swamp x22
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Ashaya, Soul of the Wild
+Jegantha, the Wellspring
+Gray Ogre
+Darksteel Ingot
+Island
+Swamp x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Hand.Ashaya, Soul of the Wild.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot2.Hand.Jegantha, the Wellspring.Cast
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Word of Command.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Gray Ogre)
+Bot2.Battlefield.Jegantha, the Wellspring.Activate(Ability: {W}{U}{B}{R}{G})
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Ashaya, Soul of the Wild.Activate
+? Stack = Gray Ogre
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Word of Command.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Darksteel Ingot)
+! Bot2.Battlefield.Jegantha, the Wellspring.Activate(Ability: {W}{U}{B}{R}{G}; Mana: short)
+Bot2.Battlefield.Jegantha, the Wellspring.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Ashaya, Soul of the Wild.Activate
+? Stack = Darksteel Ingot
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Gray Ogre.Types = Creature; Land
+Bot2.Battlefield.Darksteel Ingot.Tapped = false

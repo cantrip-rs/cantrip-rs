@@ -1,0 +1,58 @@
+# Jegantha, the Wellspring: "{T}: Add {W}{U}{B}{R}{G}. This mana can't be spent to pay generic mana costs" (CR 106.6, 107.4b). Bot1 taps it
+# for the five. The {W}{B}{G} pay Kin-Tree Severance's {2/W}{2/B}{2/G}, each by its colored half (CR 107.4e, the ruling of
+# 2023-04-14), which exiles Jegantha itself. Of what is left with a Mountain's {R} and a Mox's {B}, only Jegantha's {R} pays Fireball's
+# {R}, since {X} is generic too (the ruling of 2020-04-17): Bot1 spends the Mountain's {R} first and it goes to X, which is 2 at most.
+# The {U} then left can't pay Sol Ring's {1}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mountain
+Jegantha, the Wellspring
+Kin-Tree Severance
+Sol Ring
+Fireball
+Mountain x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Jegantha, the Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Jegantha, the Wellspring.Activate
+? Bot1.Mana = {W} (NotGenericCosts) {U} (NotGenericCosts) {B} (NotGenericCosts) {R} (NotGenericCosts) {G} (NotGenericCosts)
+Bot1.Hand.Kin-Tree Severance.Cast(Bot1.Battlefield.Jegantha, the Wellspring)
+Bot1.Pass
+? Bot1.Mana = {U} (NotGenericCosts) {R} (NotGenericCosts)
+Bot2.Pass
+? Exile = Jegantha, the Wellspring
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fireball.Cast(X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot2)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Fireball.Cast(X: 2; Spend: R)
+Bot1.Target(Bot2)
+Bot1.Pass
+? Bot1.Mana = {U} (NotGenericCosts)
+Bot2.Pass
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Hand = Sol Ring; Mountain

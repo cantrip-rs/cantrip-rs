@@ -1,0 +1,60 @@
+# Jegantha, the Wellspring's {W} can't pay generic mana (CR 106.6), so for Conclave Tribunal's {3}{W} the creatures tapped for convoke must
+# pay the {3}: two white creatures could each pay the {W} instead, but each may pay {1} (CR 702.51a), and with Ornithopter they do.
+# A mana Bot1 has besides is not needed, and no other mana than the {W} is spent.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Jegantha, the Wellspring
+Savannah Lions
+Conclave Tribunal
+Ornithopter
+Elite Vanguard
+Mountain x20
+
+[Bot2 Deck]
+Mox Jet
+Island x26
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Jegantha, the Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jegantha, the Wellspring.Activate
+Bot1.Hand.Conclave Tribunal.Cast(Convoke: Savannah Lions, Elite Vanguard, Ornithopter)
+Bot1.Pass
+? Bot1.Mana = {U} (NotGenericCosts) {B} (NotGenericCosts) {R} (NotGenericCosts) {G} (NotGenericCosts)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Mox Jet

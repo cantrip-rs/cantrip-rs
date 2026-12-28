@@ -1,0 +1,55 @@
+# Assist (CR 702.132a): the player chosen pays any amount of the generic mana in the total cost, which Jegantha, the Wellspring's
+# mana can't pay (CR 106.6). Bot2, asked to help with Huddle Up's {2}{U}, has Jegantha's five and a Mox's {R}: they may pay {1}, never
+# {2}, and it is the {R} that pays it. Bot1 pays the rest.
+
+[Bot1 Deck]
+Island
+Island
+Huddle Up
+Island x24
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Mox Ruby
+Jegantha, the Wellspring
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot2.Hand.Jegantha, the Wellspring.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Huddle Up.Cast
+Bot1.Accept
+Bot2.Battlefield.Jegantha, the Wellspring.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot2.PayCost(X: 1)
+? Stack = Huddle Up
+? Bot1.Mana =
+? Bot2.Mana = {W} (NotGenericCosts) {U} (NotGenericCosts) {B} (NotGenericCosts) {R} (NotGenericCosts) {G} (NotGenericCosts)
+
+[Expect]
+Bot1.Graveyard = Huddle Up
