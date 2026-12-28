@@ -1,0 +1,43 @@
+# "You may have it fight": declined, nothing is dealt damage. Two spells by one player in a turn transform Ulrich back, and his +4/+4
+# is for transforming too, until the end of that turn (CR 611.2a): he transforms again on
+# turn 6 as a 6/6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Ulrich of the Krallenhorde
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mox Jet
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ulrich of the Krallenhorde.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Upkeep]
+Bot1.Decline
+[T4 Bot2.Main1]
+? Bot2.Battlefield = Memnite
+? Bot1.Battlefield.Ulrich, Uncontested Alpha.Damage = 0
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Ulrich of the Krallenhorde)
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ulrich of the Krallenhorde.Power = 8
+? Bot1.Battlefield.Ulrich of the Krallenhorde.Toughness = 8
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Ulrich, Uncontested Alpha.Power = 6
