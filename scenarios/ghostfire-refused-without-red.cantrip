@@ -1,0 +1,23 @@
+# Ghostfire ({2}{R}) is refused with two blue and black sources (no red). Bot2 stays at 20.
+
+[Bot1 Deck]
+Ghostfire
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Ghostfire.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20

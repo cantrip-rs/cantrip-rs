@@ -1,0 +1,6 @@
+{
+  "name": "Ghostfire",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Ghostfire is colorless.\nGhostfire deals 3 damage to any target."
+}
