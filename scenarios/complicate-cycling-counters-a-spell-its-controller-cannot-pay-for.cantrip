@@ -1,0 +1,52 @@
+# Complicate's cycle trigger: "you may counter target spell unless its controller pays {1}". On turn 6 Bot2 taps its two Forests for
+# Grizzly Bears and has no mana left. Bot1 cycles Complicate with three Islands while the Bears is on the stack, targets it, and
+# accepts. Bot2 cannot pay {1}, so the Bears is countered.
+
+[Bot1 Deck]
+Complicate
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Complicate.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Complicate
+Bot2.Battlefield.Count = 2
