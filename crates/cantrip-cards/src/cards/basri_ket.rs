@@ -11,12 +11,6 @@ fn a_nontoken_creature_attacks(q: &dyn Query, _: &Asker, event: &Event) -> Optio
     }
 }
 
-/// "Whenever one or more nontoken creatures attack this turn, ..." (CR 603.7b).
-fn soldiers_join_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 /// "... create that many 1/1 white Soldier creature tokens that are tapped and attacking." (CR 508.4): as many as nontoken creatures
 /// attacked, whether or not they still do, each attacking what its controller chooses.
 fn create_that_many_attacking(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -62,7 +56,7 @@ pub static CARD: CardDef = CardDef {
         .targets(&[targets::CREATURE.optional()]),
         ability(
             loyalty(-2),
-            soldiers_join_this_turn,
+            delayed::this_turn_0,
             "\u{2212}2: Whenever one or more nontoken creatures attack this turn, create that many 1/1 white Soldier creature tokens that are tapped and attacking.",
         ),
         ability(

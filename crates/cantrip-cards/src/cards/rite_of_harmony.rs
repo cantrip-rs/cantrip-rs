@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::effects;
+use cantrip_mechanics::{delayed, effects};
 use cantrip_mechanics::flashback;
 use cantrip_oracle as oracle;
 
@@ -19,13 +19,8 @@ fn creature_or_enchantment_you_control_enters(q: &dyn Query, me: &Asker, event: 
     }
 }
 
-fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    cantrip_mechanics::delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[], effect),
+    spell: spell(&[], delayed::this_turn_0),
     ways: &[flashback::way(cost("{2}{W}{G}"), "Flashback {2}{G}{W}")],
     delayed: &[triggered(when_asked(EventMask::ZONE_CHANGE, creature_or_enchantment_you_control_enters), |g, item| effects::draw(g, item, 1), "Whenever a creature or enchantment you control enters this turn, draw a card.")],
     ..oracle::RITE_OF_HARMONY

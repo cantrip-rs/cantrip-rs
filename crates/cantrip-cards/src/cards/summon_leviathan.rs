@@ -43,13 +43,6 @@ fn draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "II, III — Until end of turn, whenever a Kraken, Leviathan, Merfolk, Octopus, or Serpent attacks, draw a card." The
-/// delayed triggered ability lasts the turn (CR 603.7b), controlled by the chapter's controller (CR 603.7d-e).
-fn until_end_of_turn_draw_when_they_attack(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(
@@ -59,12 +52,12 @@ pub static CARD: CardDef = CardDef {
         ),
         chapter(
             2,
-            until_end_of_turn_draw_when_they_attack,
+            delayed::this_turn_0,
             "II, III — Until end of turn, whenever a Kraken, Leviathan, Merfolk, Octopus, or Serpent attacks, draw a card.",
         ),
         chapter(
             3,
-            until_end_of_turn_draw_when_they_attack,
+            delayed::this_turn_0,
             "II, III — Until end of turn, whenever a Kraken, Leviathan, Merfolk, Octopus, or Serpent attacks, draw a card.",
         ),
         triggers::ward::<2>("Ward {2}"),

@@ -28,12 +28,6 @@ fn draw_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// The resolving activation creates a delayed trigger lasting this turn (CR 603.7b),
-/// independent of Lyra retaining her abilities or controller.
-fn grant_draw_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
@@ -44,7 +38,7 @@ pub static CARD: CardDef = CardDef {
         .condition(drew_three_or_more),
         ability(
             cost("{3}{U}{U}"),
-            grant_draw_two,
+            delayed::this_turn_0,
             "{3}{U}{U}: Until end of turn, whenever Lyra deals combat damage to a player, draw two cards.",
         ),
     ],

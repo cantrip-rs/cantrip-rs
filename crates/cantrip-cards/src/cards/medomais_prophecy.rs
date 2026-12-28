@@ -26,14 +26,6 @@ fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// III: "When you cast a spell with the chosen name for the first time this turn, draw two cards." A delayed triggered
-/// ability for the rest of the turn (CR 603.7), controlled by the chapter's controller (CR 603.7e). Set up even with no name chosen,
-/// it then can't trigger (the card's ruling).
-fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 /// "When you cast a spell with the chosen name for the first time this turn": the name is the one chosen for this Saga
 /// (CR 607.2d), read from it even once it has left (its last-known row); "you" is the delayed ability's controller
 /// (CR 603.7e). The history this sees is the one before the cast (`docs/adding-cards.md`), so an earlier spell of that
@@ -57,7 +49,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, chapter_one, "I \u{2014} Scry 2."),
         chapter(2, chapter_two, "II \u{2014} Choose a card name."),
-        chapter(3, chapter_three, "III \u{2014} When you cast a spell with the chosen name for the first time this turn, draw two cards."),
+        chapter(3, delayed::this_turn_0, "III \u{2014} When you cast a spell with the chosen name for the first time this turn, draw two cards."),
         chapter(4, chapter_four, "IV \u{2014} Look at the top card of each player's library."),
     ],
     delayed: &[triggered(

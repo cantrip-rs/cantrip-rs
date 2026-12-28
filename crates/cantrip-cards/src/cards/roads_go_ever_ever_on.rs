@@ -47,19 +47,12 @@ fn grow_for_each_plains(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     Ok(())
 }
 
-/// IV: "Whenever you attack this turn, target creature you control gets +1/+1 until end of turn for each Plains you control."
-/// A delayed triggered ability (CR 603.7b) for the rest of the turn, controlled by the player whose chapter this is.
-fn chapter_four(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, chapter_one, "I \u{2014} Search your library for up to two basic Plains cards, exile them, then shuffle. You gain 2 life."),
         chapter(2, put_an_exiled_card_into_hand, "II \u{2014} Put a card exiled with this Saga into its owner's hand."),
         chapter(3, put_an_exiled_card_into_hand, "III \u{2014} Put a card exiled with this Saga into its owner's hand."),
-        chapter(4, chapter_four, "IV \u{2014} Whenever you attack this turn, target creature you control gets +1/+1 until end of turn for each Plains you control."),
+        chapter(4, delayed::this_turn_0, "IV \u{2014} Whenever you attack this turn, target creature you control gets +1/+1 until end of turn for each Plains you control."),
     ],
     delayed: &[triggered(triggers::YOU_ATTACK, grow_for_each_plains, "Whenever you attack this turn, target creature you control gets +1/+1 until end of turn for each Plains you control.")
         .targets(&[targets::CREATURE_YOU_CONTROL])],

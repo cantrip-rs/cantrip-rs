@@ -3,12 +3,6 @@ use cantrip_mechanics::combat::create_attacking_of_your_choice;
 use cantrip_mechanics::{delayed, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever a creature you control attacks this turn, ..." The spell sets up its delayed ability for the turn (CR 603.7b).
-fn indulge(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 /// "Create a 1/1 green and white Citizen creature token that's tapped and attacking." (CR 508.4): its controller chooses what
 /// it attacks, and it was never declared as an attacker, so it does not trigger the ability again.
 fn citizen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -18,7 +12,7 @@ fn citizen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 pub static INDULGE: CardDef = CardDef {
-    spell: spell(&[], indulge),
+    spell: spell(&[], delayed::this_turn_0),
     delayed: &[triggered(
         triggers::CREATURE_YOU_CONTROL_ATTACKS,
         citizen,

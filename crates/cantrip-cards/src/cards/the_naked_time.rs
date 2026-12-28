@@ -10,13 +10,6 @@ fn chapter_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// II: "Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn."
-/// (CR 603.7b): one delayed ability for the rest of the turn, the card's number 0.
-fn chapter_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 /// III: "Sacrifice a land." (CR 701.21a): chosen and sacrificed as the chapter resolves; a player with no land sacrifices
 /// nothing.
 fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -27,7 +20,7 @@ fn chapter_three(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, chapter_one, "I \u{2014} Search your library for a basic Mountain card, put it onto the battlefield tapped, then shuffle."),
-        chapter(2, chapter_two, "II \u{2014} Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn."),
+        chapter(2, delayed::this_turn_0, "II \u{2014} Whenever a creature you control enters this turn, put a +1/+1 counter on it and it gains haste until end of turn."),
         chapter(3, chapter_three, "III \u{2014} Sacrifice a land."),
     ],
     delayed: &[triggered(

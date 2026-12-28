@@ -31,14 +31,8 @@ fn watch_2(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Until end of turn, whenever a creature you control attacks and isn't blocked, you may choose to have it deal damage equal to its power to a target creature. If you do, it assigns no combat damage this turn." (CR 603.7, 608.2).
-fn whenever_creature_control_attacks_isnt(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[], whenever_creature_control_attacks_isnt),
+    spell: spell(&[], delayed::this_turn_0),
     delayed: &[
         triggered(
                 when_asked(EventMask::UNBLOCKED, watch_2_event),

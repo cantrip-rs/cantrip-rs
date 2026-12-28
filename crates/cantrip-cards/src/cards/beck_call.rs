@@ -2,15 +2,8 @@ use cantrip_api::*;
 use cantrip_mechanics::{delayed, effects, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever a creature enters this turn, you may draw a card." The spell sets up its delayed ability for the turn (CR 603.7b).
-/// Fused, that is done before Call makes its Birds (CR 702.102d), so each Bird triggers it (the ruling).
-fn beck(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 pub static BECK: CardDef = CardDef {
-    spell: spell(&[], beck),
+    spell: spell(&[], delayed::this_turn_0),
     delayed: &[triggered(triggers::CREATURE_ENTERS, effects::may_draw_a_card, "Whenever a creature enters this turn, you may draw a card.")],
     ..oracle::BECK
 };

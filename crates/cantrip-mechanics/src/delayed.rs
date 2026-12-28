@@ -166,6 +166,14 @@ pub fn this_turn(g: &mut dyn Game, item: &StackItem, watched: ObjectId) {
     g.delayed_trigger(DelayedWhen::ThisTurn, item.object, item.controller, AbilityRef::delayed(this, 0), Target::None);
 }
 
+/// "Whenever [event] this turn, ..." (CR 603.7b) as a spell's or ability's whole effect: `this_turn` of the card's own delayed
+/// ability 0, asked of the resolving object. Battle of Frost and Fire, Harald Unites the Elves, Origin of the Hidden Ones,
+/// Origin of Thor and Glimpse of Nature are among the cards that print it.
+pub fn this_turn_0(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    this_turn(g, item, item.object);
+    Ok(())
+}
+
 /// Sets up the card's delayed ability number `ability` to trigger "until the end of your next turn, whenever [event]"
 /// (CR 603.7b, 611.2a): each time its `listens`/`matches` accept an event, for the rest of this turn and all of its
 /// controller's next turn (`DelayedWhen::ThroughNextTurnOf`), controlled by the resolving ability's controller. `source` is the

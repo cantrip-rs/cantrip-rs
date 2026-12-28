@@ -10,20 +10,13 @@ fn each_opponent_loses_that_much(g: &mut dyn Game, item: &StackItem) -> Result<(
     Ok(())
 }
 
-/// "{1}{W}{B}: Whenever you gain life this turn, each opponent loses that much life." (CR 603.7, 603.7a): the ability
-/// creates the delayed triggered ability that the card's `delayed` list describes.
-fn whenever_you_gain_life_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(cost("{1}{W}{B}"), effects::first_target_gains_until_end_of_turn::<{ Keywords::of(&[Keyword::Lifelink]).0 }>, "{1}{W}{B}: Target creature gains lifelink until end of turn.")
             .targets(&[targets::CREATURE]),
         ability(
             cost("{1}{W}{B}"),
-            whenever_you_gain_life_this_turn,
+            delayed::this_turn_0,
             "{1}{W}{B}: Whenever you gain life this turn, each opponent loses that much life.",
         ),
     ],

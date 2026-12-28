@@ -17,13 +17,6 @@ static ILLUSION: CardDef = CardDef {
     ..token!(Illusion)
 };
 
-/// "Whenever one or more creatures you control deal combat damage to a player this turn, ..." (CR 603.7): a delayed triggered
-/// ability for the rest of the turn, which goes on though Jace has left the battlefield (CR 603.7e).
-fn watch_your_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 fn create_an_illusion(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     tokens::create(g, item.controller, &ILLUSION, 1)?;
     Ok(())
@@ -39,7 +32,7 @@ pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
             loyalty(1),
-            watch_your_creatures,
+            delayed::this_turn_0,
             "+1: Whenever one or more creatures you control deal combat damage to a player this turn, draw a card, then discard a card.",
         ),
         ability(

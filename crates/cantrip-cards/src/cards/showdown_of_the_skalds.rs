@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{library::exile_top_play_until_end_of_next_turn, targets};
+use cantrip_mechanics::{delayed, library::exile_top_play_until_end_of_next_turn, targets};
 use cantrip_oracle as oracle;
 
 /// Chapter I: "Exile the top four cards of your library. Until the end of your next turn, you may play those cards."
@@ -10,13 +10,6 @@ fn exile_four(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// Chapters II and III: each makes its own delayed ability for the turn (CR 603.7b), so two chapters in one turn
-/// trigger twice for each spell.
-fn rally(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    cantrip_mechanics::delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 fn counter_on_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     cantrip_mechanics::effects::plus_one_counter_on_target(g, item)
 }
@@ -24,8 +17,8 @@ fn counter_on_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(1, exile_four, "I \u{2014} Exile the top four cards of your library. Until the end of your next turn, you may play those cards."),
-        chapter(2, rally, "II \u{2014} Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control."),
-        chapter(3, rally, "III \u{2014} Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control."),
+        chapter(2, delayed::this_turn_0, "II \u{2014} Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control."),
+        chapter(3, delayed::this_turn_0, "III \u{2014} Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control."),
     ],
     delayed: &[triggered(cantrip_mechanics::triggers::YOU_CAST_A_SPELL, counter_on_creature, "Whenever you cast a spell this turn, put a +1/+1 counter on target creature you control.")
         .targets(&[targets::CREATURE_YOU_CONTROL])],

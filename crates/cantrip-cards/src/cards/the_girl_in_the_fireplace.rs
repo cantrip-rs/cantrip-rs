@@ -49,13 +49,6 @@ fn create_a_horse(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "III \u{2014} Whenever a creature you control deals combat damage to a player this turn, time travel." (CR 603.7b): once for each
-/// such creature, for as long as the turn lasts, though the Saga itself is sacrificed by then.
-fn time_travel_on_combat_damage_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    delayed::this_turn(g, item, item.object);
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         chapter(
@@ -66,7 +59,7 @@ pub static CARD: CardDef = CardDef {
         chapter(2, create_a_horse, "II \u{2014} Create a 2/2 white Horse creature token with \"Doctors you control have horsemanship.\""),
         chapter(
             3,
-            time_travel_on_combat_damage_this_turn,
+            delayed::this_turn_0,
             "III \u{2014} Whenever a creature you control deals combat damage to a player this turn, time travel.",
         ),
     ],
