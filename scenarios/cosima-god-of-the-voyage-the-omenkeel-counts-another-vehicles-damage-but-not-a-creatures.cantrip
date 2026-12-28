@@ -1,0 +1,43 @@
+# The Omenkeel, the back face of Cosima, stays home on turn 3 while Sky Skiff, a 2/3 Vehicle crewed by a Memnite, and another Memnite attack. "Whenever a
+# Vehicle you control deals combat damage to a player": the Skiff's 2 damage exiles two cards from the top of Bot2's library, the Memnite's 1 none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Memnite
+Memnite
+Cosima, God of the Voyage
+Sky Skiff
+Island x20
+
+[Bot2 Deck]
+Island x8
+Mountain
+Forest
+Swamp
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cosima, God of the Voyage.Cast(Ability: back face)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sky Skiff.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sky Skiff.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Sky Skiff > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Exile = Forest; Mountain

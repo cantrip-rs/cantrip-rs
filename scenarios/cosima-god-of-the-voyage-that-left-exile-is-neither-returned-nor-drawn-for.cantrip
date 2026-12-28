@@ -1,0 +1,44 @@
+# Cosima, God of the Voyage: on turn 1 it is cast and at the upkeep of turn 3 Bot1 keeps it, on turn 5 exiles it. With the ability of the land of turn 5
+# on the stack, Pull from Eternity puts Cosima into the graveyard: it is no longer the object that triggered (CR 400.7), so nobody is asked, nothing returns
+# and nothing is drawn (the ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Cosima, God of the Voyage
+Pull from Eternity
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cosima, God of the Voyage.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Exile.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pull from Eternity.Cast(Bot1.Exile.Cosima, God of the Voyage)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Pull from Eternity; Cosima, God of the Voyage; Black Lotus
+Bot1.Hand.Count = 4
