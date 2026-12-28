@@ -1,0 +1,124 @@
+# Two players. Bot1 plays Forest T1, then Mountain T3 (casts Llanowar Elves with Forest), Mountain T5, Swamp T7 and casts Ral and the
+# Implicit Maze ({3}{R}{R}) on T7 with Mountain, Mountain, Forest, Swamp and Llanowar Elves. Bot2 casts its own Llanowar Elves on T2.
+# Chapter I (T7) deals 2 damage to each creature and planeswalker Bot2 controls: Bot2's Llanowar Elves dies, Bot1's own stays.
+# Chapter II (T9) lets Bot1 discard an Island; Bot1 exiles Lightning Bolt and Mountain, plays the Mountain from exile as its land drop and
+# casts the Bolt from exile at Bot2 (17). Chapter III (T11) creates a Spellgorger Weird (2/2 red) and Ral is sacrificed; Bot1 then casts a second
+# Lightning Bolt from hand at Bot2 (14), which puts a +1/+1 counter on the token (3/3). Bot1's graveyard: Bolt, Ral, Bolt, Island.
+# Bot1 opening hand: Forest, Llanowar Elves, Mountain, Mountain, Swamp, Ral and the Implicit Maze, Island.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Mountain
+Mountain
+Swamp
+Ral and the Implicit Maze
+Island
+Plains
+Plains
+Plains
+Plains
+Lightning Bolt
+Mountain
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Hand.Ral and the Implicit Maze.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ral and the Implicit Maze.Counters.Lore = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves = (absent)
+? Bot2.Graveyard = Llanowar Elves
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Choose(Island)
+? Exile = Lightning Bolt; Mountain
+Bot1.Exile.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+? Bot1.Battlefield.Ral and the Implicit Maze.Counters.Lore = 2
+? Exile.Count = 0
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ral and the Implicit Maze = (absent)
+? Bot1.Battlefield.Spellgorger Weird.Power = 2
+? Bot1.Battlefield.Spellgorger Weird.Tapped = false
+? Bot1.Battlefield.Spellgorger Weird.Types = Creature
+? Bot1.Battlefield.Spellgorger Weird.ManaValue = 3
+? Bot1.Battlefield.Spellgorger Weird.Colors = Red
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 14
+? Bot1.Battlefield.Spellgorger Weird.Power = 3
+? Bot1.Graveyard.Count = 4
