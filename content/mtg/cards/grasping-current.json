@@ -1,0 +1,6 @@
+{
+  "name": "Grasping Current",
+  "manaCost": "{4}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return up to two target creatures to their owner's hand.\nSearch your library and/or graveyard for a card named Jace, Ingenious Mind-Mage, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
