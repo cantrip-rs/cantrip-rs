@@ -1,0 +1,53 @@
+# Teferi's Wavecaster: Bot1 casts Black Lotus and Mox Sapphire, plays an Island and casts Teferi's Wavecaster ({3}{U}{U}) from Lotus (blue), Sapphire
+# and the Island. Bot1 accepts the may and answers "Search both": Teferi, Timeless Voyager is found on the library and put into the hand, and the
+# library is shuffled (CR 701.23, 701.24). Reverse puts the last-listed card, the Forest, on top. Island is refused: only Teferi may be taken.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Teferi's Wavecaster
+Island
+Plains
+Forest
+Swamp
+Teferi, Timeless Voyager
+Island x3
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Teferi's Wavecaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Teferi, Timeless Voyager)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Plains; Swamp; Teferi, Timeless Voyager
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 6
+Bot1.Library.Top = Forest
+Bot1.Revealed = Teferi, Timeless Voyager
+Bot1.Shuffles = 1

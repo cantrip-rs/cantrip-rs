@@ -1,0 +1,68 @@
+# Teferi's Wavecaster: Wheel of Fortune ({2}{R}, paid with Mox Jet, Mox Sapphire and Mox Ruby) makes Bot1 discard Teferi, Timeless Voyager into its
+# graveyard and draw seven. Bot1 plays an Island and casts Teferi's Wavecaster ({3}{U}{U}) from Black Lotus (blue), Mox Pearl and the Island, and answers
+# "Graveyard only", so the library is not searched and not shuffled (CR 701.23, 701.24): Teferi is found in the graveyard and put into the hand.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Wheel of Fortune
+Teferi, Timeless Voyager
+Teferi's Wavecaster
+Island
+Forest
+Swamp
+Island
+Mountain
+Plains
+Island
+Island
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Teferi's Wavecaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Choose(Teferi, Timeless Voyager)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Mountain; Plains; Swamp; Teferi, Timeless Voyager
+Bot1.Hand.Count = 6
+Bot1.Graveyard = Black Lotus; Wheel of Fortune
+Bot1.Library = Island; Island
+Bot1.Revealed = Teferi, Timeless Voyager
+Bot1.Shuffles = 0

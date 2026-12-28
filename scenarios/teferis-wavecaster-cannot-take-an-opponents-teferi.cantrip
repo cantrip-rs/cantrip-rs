@@ -1,0 +1,55 @@
+# Teferi's Wavecaster: Bot1's search covers only Bot1's own library and graveyard. Bot2's library holds Teferi, Timeless Voyager on top,
+# which Bot1 never searches, so Bot1 finds nothing and shuffles its own library, because it was searched (CR 701.23, 701.24). Bot2's library
+# is untouched.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Teferi's Wavecaster
+Island
+Plains
+Forest
+Swamp
+Island x3
+Mountain
+Plains
+Forest
+
+[Bot2 Deck]
+Plains x7
+Teferi, Timeless Voyager
+Plains x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Teferi's Wavecaster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Plains; Swamp
+Bot1.Library.Count = 6
+Bot1.Library.Top = Forest
+Bot2.Library.Top = Teferi, Timeless Voyager
+Bot2.Library.Count = 13
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
