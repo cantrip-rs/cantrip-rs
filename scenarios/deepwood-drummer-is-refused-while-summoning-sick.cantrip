@@ -1,0 +1,31 @@
+# Deepwood Drummer: "{G}, {T}, Discard a card". The turn it comes in Bot1 has {G} in its pool and cards to discard, but
+# the Drummer is summoning sick, so its {T} can't be paid (CR 302.6).
+
+[Bot1 Deck]
+Deepwood Drummer
+Black Lotus
+Mox Emerald
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Deepwood Drummer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Battlefield.Deepwood Drummer.SummoningSick = true
+! Bot1.Battlefield.Deepwood Drummer.Activate(Bot1.Battlefield.Deepwood Drummer; Cost: short)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Deepwood Drummer.Tapped = false
+Bot1.Battlefield.Deepwood Drummer.Power = 1
+Bot1.Hand.Count = 4
