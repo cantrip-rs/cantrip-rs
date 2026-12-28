@@ -1863,6 +1863,15 @@ pub fn destroy_all_creatures(g: &mut dyn Game, _: &StackItem) -> Result<(), Susp
     Ok(())
 }
 
+/// "Destroy all tapped creatures" (CR 701.8a, 608.2c): every creature on the battlefield that is tapped as the spell or ability
+/// resolves, whoever controls it, destroyed at once. Sunblast Angel, U.S.S. Enterprise-E, Split Up, Cloud's Limit Break and Guan
+/// Yu's 1,000-Li March print it.
+pub fn destroy_all_tapped_creatures(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let doomed: Vec<ObjectId> = creatures_on_the_battlefield(g).into_iter().filter(|&id| g.obj(id).tapped).collect();
+    g.destroy_all(&doomed);
+    Ok(())
+}
+
 /// "Destroy [these permanents]. You gain 1 life for each [permanent] destroyed this way": one destroy event (CR 701.8a, 101.4) and one life
 /// gain for the number of permanents that really left the battlefield (CR 119.3, 608.2c): an indestructible permanent or a regeneration
 /// shield saves its own and buys no life, and nothing destroyed gains nothing. Fumigate and Ob Nixilis, the Ascended print it.
