@@ -1,0 +1,8 @@
+{
+  "name": "Illustrious Historian",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Shaman",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{5}, Exile this card from your graveyard: Create a tapped 3/2 red and white Spirit creature token."
+}
