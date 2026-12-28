@@ -1,0 +1,43 @@
+# Bot2 bounces its Memnite in response: Attempted Murder's one target is illegal, so it doesn't resolve (CR 608.2b): no die, no Storm Crow.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Attempted Murder
+Island x12
+
+[Bot2 Deck]
+Island
+Memnite
+Ornithopter
+Unsummon
+Island x20
+
+[Dice]
+1; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Attempted Murder.Cast(Memnite; X: 2)
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Unsummon.Cast(Memnite)
+[Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.DiceRolled = (absent)
+Bot1.Graveyard = Attempted Murder; Black Lotus
+Bot2.Graveyard = Unsummon
+Bot1.Battlefield = Mox Jet
+Bot2.Battlefield.Ornithopter.Counters.MinusOneMinusOne = (absent)

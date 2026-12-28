@@ -1,0 +1,35 @@
+# "Blue" is a word of Attempted Murder's text (CR 612.2): with Sleight of Mind making it red on the stack, its Storm Crow is red (CR 612.2a).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Attempted Murder
+Island
+Sleight of Mind
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Attempted Murder.Cast(Memnite; X: 1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Attempted Murder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Storm Crow.Colors = Red
+Bot1.Battlefield.Memnite.Counters.MinusOneMinusOne = (absent)

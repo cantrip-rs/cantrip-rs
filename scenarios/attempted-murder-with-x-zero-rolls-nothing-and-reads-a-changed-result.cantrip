@@ -1,0 +1,63 @@
+# With X 0 Attempted Murder rolls no die: Bot1's own Phyrexian Walker gets no counter and there is no Storm Crow. With X 1 Night Shift of
+# the Living Dead makes the 1 a 0, an even result: two -1/-1 counters. On turn 3 it makes a 6 a 7, an odd one: a Storm Crow and no counter.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Swamp
+Phyrexian Walker
+Ornithopter
+Night Shift of the Living Dead
+Attempted Murder x3
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1; 6
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Night Shift of the Living Dead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Attempted Murder.Cast(Phyrexian Walker; X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.DiceRolled = (absent)
+? Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = (absent)
+? Bot1.Battlefield.Storm Crow = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Attempted Murder.Cast(Phyrexian Walker; X: 1)
+Bot1.Modes(to make it 0)
+[Bot1.Main2]
+? Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 2
+? Bot1.Battlefield.Storm Crow = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Attempted Murder.Cast(Phyrexian Walker; X: 1)
+Bot1.Modes(to make it 7)
+[Bot1.Main2]
+
+[Expect]
+Bot1.DiceRolled = d6: 7 (natural 6); d6: 0 (natural 1)
+Bot1.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 2
+Bot1.Battlefield.Storm Crow.Power = 1
+Bot1.Battlefield.Storm Crow#2 = (absent)
