@@ -1,0 +1,35 @@
+# Krosan Tusker cycled on turn 1 for {2}{G} and the "may" declined: Bot1 does not search and does not shuffle, and the
+# cycling draw still happens, so the hand is the three Forests plus that one card. The Krosan Tusker is in the graveyard.
+
+[Bot1 Deck]
+Krosan Tusker
+Mox Emerald
+Mox Jet
+Mox Ruby
+Forest x4
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Krosan Tusker.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Krosan Tusker
+Bot1.Hand.Count = 4
+Bot1.Shuffles = 0
+Bot2.Hand.Count = 7

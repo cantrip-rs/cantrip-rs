@@ -1,0 +1,26 @@
+# Krosan Tusker's cycling costs {2}{G}: two Moxes (Mox Emerald and Mox Jet) make only two mana, one short of the cost, so the
+# cycling is refused (CR 601.2h, 602.2b). The Tusker stays in hand and no trigger goes on the stack.
+
+[Bot1 Deck]
+Krosan Tusker
+Mox Emerald
+Mox Jet
+Forest x4
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Krosan Tusker.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 5
