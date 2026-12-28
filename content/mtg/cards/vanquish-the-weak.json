@@ -1,0 +1,6 @@
+{
+  "name": "Vanquish the Weak",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with power 3 or less."
+}
