@@ -1,0 +1,42 @@
+# Isamaru is Bot1's commander. A Memnite that entered this turn is no commander, so there is no target until Isamaru enters; it
+# gets a +1/+1 counter and no loyalty counter. On turn 3 it entered on an earlier turn and the ability has no target.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Forge of Heroes
+Mox Pearl
+Memnite
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.Forge of Heroes.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Forge of Heroes.Activate(Ability: commander)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forge of Heroes.Activate(Isamaru, Hound of Konda; Ability: commander)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Forge of Heroes.Activate(Ability: commander)
+Bot1.Battlefield.Forge of Heroes.Activate(Ability: Add)
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.Loyalty = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Forge of Heroes.Types = Land

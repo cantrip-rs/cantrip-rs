@@ -1,0 +1,57 @@
+# On Bot1's turn Gideon Blackblade is a creature and a planeswalker both and gets both counters. On turn 4 Bot2's commander Purphoros,
+# with devotion below five, is neither: it is a legal target, though an opponent's, and gets no counter (the 2018-07-13 rulings).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Gideon Blackblade
+
+[Bot2 Commander]
+Purphoros, God of the Forge
+
+[Bot1 Deck]
+Forge of Heroes
+Black Lotus
+Plains x32
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mountain x32
+
+[Actions]
+Bot1.Hand.Forge of Heroes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Gideon Blackblade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forge of Heroes.Activate(Gideon Blackblade; Ability: commander)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon Blackblade.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Gideon Blackblade.Counters.Loyalty = 5
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Command.Purphoros, God of the Forge.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Purphoros, God of the Forge.Types = Enchantment
+Bot2.Pass
+Bot1.Battlefield.Forge of Heroes.Activate(Bot2.Battlefield.Purphoros, God of the Forge; Ability: commander)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Purphoros, God of the Forge.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Purphoros, God of the Forge.Counters.Loyalty = (absent)

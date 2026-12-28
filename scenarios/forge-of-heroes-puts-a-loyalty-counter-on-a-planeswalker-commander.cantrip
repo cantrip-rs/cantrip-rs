@@ -1,0 +1,35 @@
+# A planeswalker commander (Daretti, Scrap Savant, loyalty 3) that entered this turn gets a loyalty counter and no +1/+1 one.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Daretti, Scrap Savant
+
+[Bot1 Deck]
+Forge of Heroes
+Black Lotus
+Mox Ruby
+Island x30
+
+[Bot2 Deck]
+Island x35
+
+[Actions]
+Bot1.Hand.Forge of Heroes.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Command.Daretti, Scrap Savant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forge of Heroes.Activate(Daretti, Scrap Savant; Ability: commander)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Daretti, Scrap Savant.Counters.Loyalty = 4
+Bot1.Battlefield.Daretti, Scrap Savant.Counters.PlusOnePlusOne = (absent)
