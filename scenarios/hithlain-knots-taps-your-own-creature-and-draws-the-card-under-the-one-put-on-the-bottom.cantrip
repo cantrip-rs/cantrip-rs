@@ -1,0 +1,43 @@
+# Hithlain Knots {1}{U}: "Tap target creature. Scry 1. Draw a card." Any creature is a legal target, here Bot1's own Memnite, but not a
+# Mox. The scry puts Swamp on the bottom before the draw, which takes Mountain.
+
+[Bot1 Deck]
+Hithlain Knots
+Mox Sapphire
+Mox Pearl
+Memnite
+Plains
+Plains
+Plains
+Swamp
+Mountain
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Hithlain Knots.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Hithlain Knots.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Swamp)
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Hand = Mountain; Plains; Plains; Plains
+Bot1.Library.Top = Forest

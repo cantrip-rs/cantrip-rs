@@ -1,0 +1,6 @@
+{
+  "name": "Hithlain Knots",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Tap target creature. Scry 1.\nDraw a card."
+}
