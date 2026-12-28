@@ -1,0 +1,6 @@
+{
+  "name": "Primevals' Glorious Rebirth",
+  "manaCost": "{5}{W}{B}",
+  "type": "Legendary Sorcery",
+  "oracleText": "(You may cast a legendary sorcery only if you control a legendary creature or planeswalker.)\nReturn all legendary permanent cards from your graveyard to the battlefield."
+}

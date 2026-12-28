@@ -1,0 +1,86 @@
+# Davriel, a legendary planeswalker, is enough to cast it (CR 205.4e). Eye of Nidhogg, a legendary Aura, chooses what it enchants as
+# it enters (CR 303.4f): one of the creatures already there, not Isamaru entering with it. Isamaru in Bot2's graveyard stays.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Black Lotus
+Entomb
+Entomb
+Davriel, Rogue Shadowmage
+Primevals' Glorious Rebirth
+Black Lotus
+Swamp x5
+Eye of Nidhogg
+Isamaru, Hound of Konda
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Entomb
+Grizzly Bears
+Llanowar Elves
+Island x10
+Isamaru, Hound of Konda
+Island x20
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Eye of Nidhogg)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Davriel, Rogue Shadowmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Search(Isamaru, Hound of Konda)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Isamaru, Hound of Konda)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Primevals' Glorious Rebirth.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Isamaru, Hound of Konda)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Eye of Nidhogg.AttachedTo = Grizzly Bears
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot2.Graveyard.Isamaru, Hound of Konda.Power = 2

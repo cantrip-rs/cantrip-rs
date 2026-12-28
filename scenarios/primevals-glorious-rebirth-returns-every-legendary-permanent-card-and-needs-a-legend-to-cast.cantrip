@@ -1,0 +1,75 @@
+# A legendary sorcery is castable only with a legendary creature or planeswalker (CR 205.4e): refused on turn 7 with seven
+# mana untapped, cast on turn 11 with Isamaru. Every legendary permanent card comes back at once (CR 110.2a) - both Isamarus
+# from the graveyard and Mox Opal - then the legend rule keeps one Isamaru (CR 704.5j). Grizzly Bears (not legendary) and
+# Urza's Ruinous Blast (legendary but no permanent card, CR 110.4a) stay.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Black Lotus
+Black Lotus
+Buried Alive
+Entomb
+Entomb
+Plains
+Swamp
+Primevals' Glorious Rebirth
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Grizzly Bears
+Mox Opal
+Urza's Ruinous Blast
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Isamaru, Hound of Konda; Isamaru, Hound of Konda; Grizzly Bears)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Mox Opal)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Urza's Ruinous Blast)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+! Bot1.Hand.Primevals' Glorious Rebirth.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+! Bot1.Hand.Primevals' Glorious Rebirth.Cast(Mana: short)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Primevals' Glorious Rebirth.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Isamaru, Hound of Konda; Mox Jet; Mox Opal; Plains; Swamp; Swamp
+Bot1.Graveyard.Count = 10
