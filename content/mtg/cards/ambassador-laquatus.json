@@ -1,0 +1,8 @@
+{
+  "name": "Ambassador Laquatus",
+  "manaCost": "{1}{U}{U}",
+  "type": "Legendary Creature — Merfolk Wizard",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{3}: Target player mills three cards."
+}

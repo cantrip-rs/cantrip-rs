@@ -1,0 +1,56 @@
+# Ambassador Laquatus: "{3}: Target player mills three cards." Paid by a Mox and an Island in the cast ({1}{U}{U}), then by
+# three more Moxen. Bot2 mills Plains, Swamp and Forest (the last one milled lies on top); a two-mana activation is refused
+# first, because the third Mox is still in hand.
+
+[Bot1 Deck]
+Ambassador Laquatus
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island
+Forest
+Plains
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x7
+Plains
+Swamp
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ambassador Laquatus.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Ambassador Laquatus.Activate(Bot2; Cost: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Ambassador Laquatus.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Forest; Swamp; Plains
+Bot2.Library.Count = 10
+Result = InProgress
