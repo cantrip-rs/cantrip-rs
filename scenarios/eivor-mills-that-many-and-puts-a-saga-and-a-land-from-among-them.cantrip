@@ -1,0 +1,47 @@
+# Eivor, Wolf-Kissed (CR 702.19a, 701.17c, 608.2d): 7 combat damage mills seven; one Saga and one land of them enter together,
+# Urza's Saga taking the land's place, and a second land is left in the graveyard.
+
+[Bot1 Deck]
+Eivor, Wolf-Kissed
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Island x2
+Avengers: Under Siege
+Urza's Saga
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Eivor, Wolf-Kissed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Eivor, Wolf-Kissed > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Avengers: Under Siege)
+! Bot1.Choose(Urza's Saga; Forest)
+Bot1.Choose(Urza's Saga)
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Avengers: Under Siege.Counters.Lore = 1
+Bot1.Battlefield.Urza's Saga.Counters.Lore = 1
+Bot1.Graveyard.Count = 6
