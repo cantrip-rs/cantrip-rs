@@ -1,0 +1,49 @@
+# Reef Pirates asks for damage to an opponent, not for combat damage. Quicksilver Dagger gives it "{T}: This creature deals 1
+# damage to target player or planeswalker. You draw a card." On turn 3 it hits Bot1, its own controller, and nobody mills. On
+# turn 5 it hits Bot2, and Bot2 mills its Swamp.
+
+[Bot1 Deck]
+Black Lotus
+Reef Pirates
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Quicksilver Dagger
+Island x18
+
+[Bot2 Deck]
+Island x9
+Swamp
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reef Pirates.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Quicksilver Dagger.Cast(Reef Pirates)
+Bot1.Battlefield.Reef Pirates.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot1.Graveyard = Black Lotus
+? Bot2.Graveyard.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Reef Pirates.Activate(Bot2)
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Swamp
+Bot1.Graveyard = Black Lotus
