@@ -56,25 +56,30 @@ fn starts_with_a_spells_haunt(text: &str) -> bool {
 ///   Forest is put into a graveyard, you may return this card from your graveyard to your hand");
 /// - otherwise on the battlefield (CR 113.6).
 fn said_zones(text: &str, name: &str) -> ZoneKinds {
+    zones_of_each_condition(text, name).into_iter().fold(ZoneKinds::NONE, |all, zones| all.union(zones))
+}
+
+/// `said_zones` of each trigger condition the text has, in the order it prints them.
+fn zones_of_each_condition(text: &str, name: &str) -> Vec<ZoneKinds> {
     // Haunt on an instant or sorcery triggers on the card's own move from the stack into a graveyard (CR 702.55a, 113.6k).
     if starts_with_a_spells_haunt(&text.to_ascii_lowercase()) {
-        return IN_A_GRAVEYARD;
+        return vec![IN_A_GRAVEYARD];
     }
     let text = without_reminders(&without_quotes(&text.to_ascii_lowercase().replace('\u{2014}', "-")));
     let name = name.to_ascii_lowercase();
     let text = text.split(&format!(". {ABOUT_THE_CHOSEN_CREATURE}")).next().unwrap_or_default().to_string();
     if starts_with_cast_keyword(&text) {
-        return ON_THE_STACK;
+        return vec![ON_THE_STACK];
     }
     // Suspend's two triggered abilities, which the rules give a card with suspend, "function in the exile zone" by the
     // keyword's own rule (CR 702.62a), not by their words.
     if text.starts_with("suspend: ") {
-        return ZoneKinds::of(&[ZoneKind::Exile]);
+        return vec![ZoneKinds::of(&[ZoneKind::Exile])];
     }
     // Recover, a triggered ability that "functions only while the card with recover is in a player's graveyard" by the
     // keyword's own rule (CR 702.59a); its text is the keyword and its cost.
     if starts_with_recover(&text) {
-        return IN_A_GRAVEYARD;
+        return vec![IN_A_GRAVEYARD];
     }
     let condition = text.split(", ").next().unwrap_or_default();
     let condition = condition.split(" - ").last().unwrap_or_default();
@@ -82,7 +87,7 @@ fn said_zones(text: &str, name: &str) -> ZoneKinds {
     for joint in [" and whenever ", " and when ", " or whenever "] {
         conditions = conditions.iter().flat_map(|c| c.split(joint).map(str::to_string).collect::<Vec<_>>()).collect();
     }
-    conditions.iter().fold(ZoneKinds::NONE, |zones, c| zones.union(condition_zones(c, &text, &name)))
+    conditions.iter().map(|c| condition_zones(c, &text, &name)).collect()
 }
 
 /// Every zone a discarded card can wind up in, a replacement effect's included (CR 113.6k, 702.29c, 614.1): read here
@@ -425,6 +430,43 @@ fn off_the_battlefield(zones: ZoneKinds) -> ZoneKinds {
     ZoneKinds(zones.0 & !ON_THE_BATTLEFIELD.0)
 }
 
+/// Whether abilities with one text function where it says, `functions` the zones of each and `said` those of each trigger condition
+/// the text has. An ability has the zones of all the conditions it is made for (Cityscape Leveler's one ability has both of its
+/// sentence's). A sentence whose conditions are an ability each (Bartered Cow: "when this creature dies and when you discard this
+/// card") has one ability for each condition, functioning where that condition does and nowhere else.
+fn function_where_said(functions: &[ZoneKinds], said: &[ZoneKinds]) -> bool {
+    if said.len() > 1 && functions.len() == said.len() {
+        let sorted = |zones: &[ZoneKinds]| {
+            let mut bits: Vec<_> = zones.iter().map(|z| z.0).collect();
+            bits.sort_unstable();
+            bits
+        };
+        return sorted(functions) == sorted(said);
+    }
+    let all = said.iter().fold(ZoneKinds::NONE, |all, &zones| all.union(zones));
+    functions.iter().all(|&zones| zones == all)
+}
+
+#[test]
+fn a_sentence_with_two_conditions_is_one_ability_or_one_for_each() {
+    let both = ZoneKinds(ON_THE_STACK.0 | ON_THE_BATTLEFIELD.0);
+    let said = [ON_THE_STACK, ON_THE_BATTLEFIELD];
+    assert!(function_where_said(&[both], &said));
+    assert!(function_where_said(&said, &said));
+    assert!(function_where_said(&[ON_THE_BATTLEFIELD, ON_THE_STACK], &said));
+    // One ability that forgets a condition, one of two with the other's zones too, and two of the same condition.
+    assert!(!function_where_said(&[ON_THE_BATTLEFIELD], &said));
+    assert!(!function_where_said(&[both, both], &said));
+    assert!(!function_where_said(&[both, ON_THE_BATTLEFIELD], &said));
+    assert!(!function_where_said(&[ON_THE_BATTLEFIELD, ON_THE_BATTLEFIELD], &said));
+    // One condition says its zones of every ability with its words.
+    assert!(!function_where_said(&[ON_THE_BATTLEFIELD, ON_THE_STACK], &[ON_THE_STACK]));
+    assert_eq!(
+        zones_of_each_condition("When this creature dies and when you discard this card, create a Food token.", "Bartered Cow").iter().map(|&z| names(z)).collect::<Vec<_>>(),
+        [names(ON_THE_BATTLEFIELD), names(WHERE_A_DISCARD_ENDS)]
+    );
+}
+
 #[test]
 fn functioning_zones_are_what_the_words_say() {
     let table = CardTable::new(cantrip_cards::all());
@@ -438,8 +480,12 @@ fn functioning_zones_are_what_the_words_say() {
             if t.state.is_some() {
                 continue;
             }
+            let same_words: Vec<ZoneKinds> = card.abilities.iter().filter_map(|a| match a {
+                AbilityDef::Triggered(other) if other.state.is_none() && other.text == t.text => Some(other.functions),
+                _ => None,
+            }).collect();
             let said = said_zones(t.text, card.name);
-            if t.functions != said {
+            if !function_where_said(&same_words, &zones_of_each_condition(t.text, card.name)) {
                 wrong.push(format!("{}: \"{}\" functions in {:?}, its words say {:?}", card.name, t.text, names(t.functions), names(said)));
             }
             declared = declared.union(off_the_battlefield(t.functions));
