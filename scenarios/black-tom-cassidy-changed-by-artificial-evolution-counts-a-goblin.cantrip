@@ -1,0 +1,50 @@
+# Artificial Evolution changes Mutant to Goblin in the text of Black Tom Cassidy (CR 612.2). Bot1 controls Raging Goblin and no
+# other Mutant, so the mana ability gains it 1 life.
+
+[Bot1 Deck]
+Black Tom Cassidy
+Artificial Evolution
+Raging Goblin
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Tom Cassidy.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Black Tom Cassidy)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mutant)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Tom Cassidy.Activate
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
