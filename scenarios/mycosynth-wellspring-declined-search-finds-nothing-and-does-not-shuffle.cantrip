@@ -1,0 +1,36 @@
+# Mycosynth Wellspring: the search is "you may", so when Bot1 declines on entering nothing is searched, the hand is unchanged, and the
+# library is not shuffled (CR 701.23, 603.5).
+
+[Bot1 Deck]
+Mycosynth Wellspring
+Mox Pearl
+Mox Sapphire
+Swamp
+Mountain
+Plains
+Island
+Forest x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mycosynth Wellspring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Mox Sapphire; Mycosynth Wellspring
+Bot1.Hand = Island; Mountain; Plains; Swamp
+Bot1.Library.Count = 20
+Bot1.Shuffles = 0
+Stack.Count = 0
