@@ -1,0 +1,8 @@
+{
+  "name": "Manic Vandal",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, destroy target artifact."
+}
