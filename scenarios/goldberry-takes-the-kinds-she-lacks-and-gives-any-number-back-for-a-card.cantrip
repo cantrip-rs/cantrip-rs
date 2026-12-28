@@ -1,0 +1,75 @@
+# Goldberry, River-Daughter: Walking Ballista has two +1/+1 and one charge counter; her first ability moves one of each kind she
+# lacks (CR 122.5). Later, with a +1/+1 counter on her already, it moves none of that kind. Her second ability moves one
+# or more of her counters - never none, here the +1/+1 and then the charge - and draws a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Goldberry, River-Daughter
+Walking Ballista
+Coretapper
+Forest x20
+
+[Bot2 Deck]
+Forest x7
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goldberry, River-Daughter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 2)
+Bot1.Choose(Confirm X)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Coretapper.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Coretapper.Activate(Walking Ballista; Ability: {T})
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Goldberry, River-Daughter.Activate(Walking Ballista; Ability: of each kind)
+Bot1.Pass
+Bot2.Pass
+? Turn = 7
+? Bot1.Battlefield.Goldberry, River-Daughter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Goldberry, River-Daughter.Counters.Charge = 1
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Walking Ballista.Counters.Charge = (absent)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Goldberry, River-Daughter.Activate(Walking Ballista; Ability: of each kind)
+Bot1.Pass
+Bot2.Pass
+? Turn = 9
+? Bot1.Battlefield.Goldberry, River-Daughter.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Goldberry, River-Daughter.Activate(Coretapper; Ability: one or more)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.RemoveCounters()
+Bot1.RemoveCounters(Goldberry, River-Daughter: PlusOnePlusOne 1)
+Bot1.RemoveCounters(Goldberry, River-Daughter: Charge 1)
+
+[Expect]
+Bot1.Battlefield.Coretapper.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Coretapper.Counters.Charge = 1
+Bot1.Battlefield.Goldberry, River-Daughter.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Goldberry, River-Daughter.Counters.Charge = (absent)
+Bot1.Hand.Count = 4

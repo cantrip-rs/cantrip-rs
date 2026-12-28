@@ -1,0 +1,55 @@
+# Goldberry, River-Daughter's second ability with Solemnity out: her counter can't be put on the target, so nothing is asked,
+# nothing moves and no card is drawn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Goldberry, River-Daughter
+Walking Ballista
+Solemnity
+Ornithopter
+Forest x20
+
+[Bot2 Deck]
+Forest x7
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goldberry, River-Daughter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Choose(Confirm X)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Goldberry, River-Daughter.Activate(Walking Ballista; Ability: of each kind)
+Bot1.Pass
+Bot2.Pass
+? Turn = 5
+? Bot1.Battlefield.Goldberry, River-Daughter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Solemnity.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Goldberry, River-Daughter.Activate(Ornithopter; Ability: one or more)
+Bot1.Pass
+Bot2.Pass
+? Turn = 7
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Goldberry, River-Daughter.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Count = 0
