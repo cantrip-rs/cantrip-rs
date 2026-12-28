@@ -2246,7 +2246,8 @@ pub struct ExileOnLeaveDef {
 /// applies only while that is more than none: "if an opponent was dealt damage this turn" is false where `count` is 0.
 #[derive(Clone, Copy)]
 pub struct EntersWithDef {
-    pub counter: CounterKind,
+    /// Which counters, asked of the entry as `count` is: sunburst's kind is decided by whether it enters as a creature (CR 702.44a).
+    pub counter: fn(&dyn Query, &Entering) -> CounterKind,
     /// Asked of the entry as the replacements applied so far have left it: "you" is `Entering::controller` (CR 614.12).
     pub count: fn(&dyn Query, &Entering) -> u32,
     pub text: &'static str,

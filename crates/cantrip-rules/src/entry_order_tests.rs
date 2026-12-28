@@ -166,7 +166,7 @@ fn life_lost(q: &dyn Query, entering: &Entering) -> u32 {
 }
 
 /// "This permanent enters with X +1/+1 counters on it", X the life lost: an ability of its own, as bloodthirst is (CR 702.54b).
-const THIRST: AbilityDef = AbilityDef::EntersWith(EntersWithDef { counter: CounterKind::PlusOne, count: life_lost, text: "Thirst X" });
+const THIRST: AbilityDef = AbilityDef::EntersWith(EntersWithDef { counter: |_, _| CounterKind::PlusOne, count: life_lost, text: "Thirst X" });
 
 /// A creature printing two instances of it (CR 702.54c).
 static THIRSTY: CardDef = CardDef { name: "Entry Order Thirsty", abilities: &[THIRST, THIRST], ..BEAR };

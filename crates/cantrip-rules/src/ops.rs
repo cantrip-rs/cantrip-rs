@@ -2332,7 +2332,7 @@ pub(crate) fn enters_with(cx: &Cx, would: &Chars, entering: &Entering, applied: 
         if !applied(ability, instance) {
             let count = (def.count)(cx, entering);
             if count > 0 {
-                found.push((ability, instance, def.counter, count));
+                found.push((ability, instance, (def.counter)(cx, entering), count));
             }
         }
     }

@@ -16,11 +16,11 @@ pub const fn bloodthirst<const N: u32>() -> AbilityDef {
         6 => "Bloodthirst 6",
         _ => panic!("no card prints this bloodthirst: add its text"),
     };
-    AbilityDef::EntersWith(EntersWithDef { counter: CounterKind::PlusOne, count: fixed::<N>, text })
+    AbilityDef::EntersWith(EntersWithDef { counter: |_, _| CounterKind::PlusOne, count: fixed::<N>, text })
 }
 
 /// "Bloodthirst X" (CR 702.54b).
-pub const BLOODTHIRST_X: AbilityDef = AbilityDef::EntersWith(EntersWithDef { counter: CounterKind::PlusOne, count: dealt, text: "Bloodthirst X" });
+pub const BLOODTHIRST_X: AbilityDef = AbilityDef::EntersWith(EntersWithDef { counter: |_, _| CounterKind::PlusOne, count: dealt, text: "Bloodthirst X" });
 
 fn fixed<const N: u32>(q: &dyn Query, entering: &Entering) -> u32 {
     if dealt(q, entering) > 0 { N } else { 0 }

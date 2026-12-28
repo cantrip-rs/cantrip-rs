@@ -3546,7 +3546,8 @@ ordinary ability slots, so it is printed in `abilities`, given from a card's `de
 of Vaasgoth, to a spell: CR 400.7a) or by a static ability, copied and lost as any ability is. Each instance the permanent would have
 on the battlefield is a replacement of its own (`replace::Origin::EntersWith`, CR 702.54c), ordered with the others as riot is and
 offered only while it would give a counter; several alone are not asked about, as their order changes nothing.
-`cantrip_mechanics::bloodthirst` builds bloodthirst N and X.
+`cantrip_mechanics::bloodthirst` builds bloodthirst N and X; `sunburst::GIVEN` is the sunburst Lux Artillery gives a spell, whose kind
+of counter is decided as it enters (CR 702.44a).
 
 A static ability may say an activated or triggered ability can't be countered (CR 101.2, 701.6a,
 `CardDef::uncounterable_abilities`): `resolve::counter_at` leaves such an ability on the stack

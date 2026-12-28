@@ -5,7 +5,7 @@
 //! counters), and Arcbound Wanderer, Skyreach Manta and Suntouched Myr (+1/+1 counters) print it. The number also sets
 //! another ability's (CR 702.44c): Arcbound Wanderer's "Modular-Sunburst".
 //!
-//! A card with sunburst has `enters: Some(sunburst::enters)`.
+//! A card with sunburst has `enters: Some(sunburst::enters)`. A card that gives it (Lux Artillery) lists `GIVEN` in `delayed`.
 
 use cantrip_api::*;
 
@@ -17,13 +17,23 @@ pub fn colors_spent(q: &dyn Query, object: ObjectId) -> i32 {
     [Mana::W, Mana::U, Mana::B, Mana::R, Mana::G].iter().filter(|&&m| spent.get(m) > 0).count() as i32
 }
 
-/// The counters it enters with: +1/+1 counters if it is entering as a creature by its copiable values (type-changing effects
-/// ignored), charge counters otherwise.
+/// The counters it enters with, as the card prints the ability.
 pub fn enters(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     let colors = colors_spent(g, entering.object);
-    // The card it enters as a copy of, else its own (CR 707.2, 707.5): Copy Artifact copying Suntouched Myr enters as a creature.
-    let card = entering.copy.map_or_else(|| g.obj(entering.object).card, |c| c.card);
-    let kind = if g.token_chars(card, entering.copy).is(CardType::Creature) { CounterKind::PlusOne } else { CounterKind::Charge };
-    entering.counters[kind as usize] += colors;
+    entering.counters[kind(g, entering) as usize] += colors;
     Ok(())
 }
+
+/// +1/+1 counters if it is entering as a creature, type-changing effects ignored (CR 702.44a), charge counters otherwise: by the
+/// card it enters as a copy of, else its own (CR 707.2, 707.5), so that Copy Artifact copying Suntouched Myr enters as a creature.
+fn kind(q: &dyn Query, entering: &Entering) -> CounterKind {
+    let card = entering.copy.map_or_else(|| q.obj(entering.object).card, |c| c.card);
+    if q.token_chars(card, entering.copy).is(CardType::Creature) { CounterKind::PlusOne } else { CounterKind::Charge }
+}
+
+fn count(q: &dyn Query, entering: &Entering) -> u32 {
+    colors_spent(q, entering.object) as u32
+}
+
+/// Sunburst as an ability an effect gives (CR 702.44a, 613.1f): each one given applies separately (CR 702.44d).
+pub const GIVEN: AbilityDef = AbilityDef::EntersWith(EntersWithDef { counter: kind, count, text: "Sunburst" });
