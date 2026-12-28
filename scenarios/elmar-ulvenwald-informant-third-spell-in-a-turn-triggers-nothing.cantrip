@@ -1,0 +1,56 @@
+# Elmar, Ulvenwald Informant: "Whenever you cast your second spell each turn, untap target creature, then investigate." (CR 603.2).
+# On turn 3 Bot1 casts Elmar (first spell: no trigger), then Mox Sapphire (second spell: one Clue, Elmar is the only creature so it is the
+# target), then Mox Jet (third spell: no trigger, so only one Clue is made in the turn).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mountain
+Elmar, Ulvenwald Informant
+Mox Sapphire
+Mox Jet
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Elmar, Ulvenwald Informant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Clue Token; Elmar, Ulvenwald Informant; Mountain; Mox Emerald; Mox Jet; Mox Ruby; Mox Sapphire
+Bot1.Battlefield.Elmar, Ulvenwald Informant.Tapped = false
+Stack.Count = 0
