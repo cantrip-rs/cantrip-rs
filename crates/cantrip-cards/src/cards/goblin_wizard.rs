@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_api::select::{Choice, SelectFn, Verdict};
-use cantrip_mechanics::{choose, lands, select, targets};
+use cantrip_mechanics::{choose, effects, lands, select, targets};
 use cantrip_oracle as oracle;
 
 /// Select a permanent card with the subtype named by the source's text (CR 110.4a, 612.2).
@@ -31,24 +31,6 @@ fn target_goblin_gains_protection_white_target_0(
     targets::permanent_of_any_subtype(q, asker, t, &[Subtype::Goblin])
 }
 
-/// "{R}: Target Goblin gains protection from white until end of turn." (CR 608.2, 611.2a).
-fn target_goblin_gains_protection_white(
-    g: &mut dyn Game,
-    item: &StackItem,
-) -> Result<(), Suspend> {
-    let objects_5 = targets::object(g, item, 0);
-    let kind_5_0_0 = EffectKind::Protection(ColorSet::of(g.words(item.object).color(Color::White)));
-    instruction(
-        g,
-        |g| {
-            if let Some(object) = objects_5 {
-                g.add_effect(item.object, object, kind_5_0_0, Duration::EndOfTurn);
-            }
-        },
-    );
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[
         ability(
@@ -58,7 +40,7 @@ pub static CARD: CardDef = CardDef {
         ),
         ability(
                 cost("{R}"),
-                target_goblin_gains_protection_white,
+                effects::target_gains_protection_from_color::<{ Color::White as u8 }>,
                 "{R}: Target Goblin gains protection from white until end of turn.",
             )
             .targets(&[target(target_goblin_gains_protection_white_target_0)]),

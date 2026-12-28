@@ -6891,6 +6891,26 @@ pub fn target_creature_gets_and_cant_be_blocked_this_turn<const P: i32, const T:
     })
 }
 
+/// "Target [creature] gains protection from [color] until end of turn" (CR 702.16, 611.2a), `COLOR` a `Color` as `u8`: the color
+/// is printed, not chosen, so it is the one the source's text now says (CR 612.2), and nothing happens if the target is no
+/// longer legal as this resolves (CR 608.2b). Goblin Wizard prints it with white, Crimson Acolyte with red, Obsidian Acolyte
+/// with black, and Eight-and-a-Half-Tails with white for a permanent.
+pub fn target_gains_protection_from_color<const COLOR: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let color = g.words(item.object).color(Color::ALL[COLOR as usize]);
+    g.add_effect(item.object, target, EffectKind::Protection(ColorSet::of(color)), Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "This creature gains protection from [color] until end of turn" (CR 702.16a, 611.2a), `COLOR` a `Color` as `u8`: the color is
+/// printed, not chosen, so it is the one the source's text now says (CR 612.2). Keeper of Kookus and Thick-Skinned Goblin print it
+/// with red.
+pub fn this_gains_protection_from_color<const COLOR: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let color = g.words(item.object).color(Color::ALL[COLOR as usize]);
+    g.add_effect(item.object, item.object, EffectKind::Protection(ColorSet::of(color)), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "This creature can't be blocked this turn" (CR 509.1b, 611.2): an effect on the source creature itself, for as long as it stays the
 /// same permanent (CR 611.2c, 400.7). Matterbending Mage and Snooping Page print it.
 pub fn this_cant_be_blocked_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {

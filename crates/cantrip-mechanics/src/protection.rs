@@ -207,6 +207,17 @@ pub const fn enchanted_from_color_not_removing_this_aura<const COLOR: u8>(text: 
     static_ability(Layer::Ability, crate::attach::attached_object, from_color_not_removing_this_aura_apply::<COLOR>, text)
 }
 
+/// "Target creature gains protection from the color of its controller's choice until end of turn" (CR 702.16, 608.2d), as the whole of
+/// a resolving ability's effect: the player who controls the first target as the ability resolves chooses then, not the ability's
+/// controller. Nothing if the target is no longer legal (CR 608.2b). Wishmonger and Pale Wayfarer print it.
+pub fn target_gains_from_color_of_its_controllers_choice(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let chooser = g.controller(creature);
+    let color = crate::choose_color(g, chooser, item.object)?;
+    g.add_effect(item.object, creature, EffectKind::Protection(ColorSet::of(color)), Duration::EndOfTurn);
+    Ok(())
+}
+
 /// "Enchanted creature has protection from the chosen color. This effect doesn't remove this Aura." (CR 702.16n, layer 6) as a
 /// static ability's `StaticDef::apply`: the color chosen as the Aura entered (CR 607.2d), no color word, so a text-changing effect
 /// leaves it (CR 612.2). An Aura with none chosen gives nothing.
