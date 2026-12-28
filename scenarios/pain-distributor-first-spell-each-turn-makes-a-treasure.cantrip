@@ -1,0 +1,44 @@
+# "Whenever a player casts their first spell each turn, they create a Treasure token."
+# Turn 5 Bot1 casts Pain Distributor with three Mountains; it is not on the battlefield yet when it is cast, so nothing triggers.
+# On turn 6 Bot2 casts Ornithopter for {0}: that is Bot2's first spell this turn, so Bot2, the caster, gets the Treasure.
+# Bot1 gets none.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Pain Distributor
+Pyroclasm
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Pain Distributor.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token = (absent)

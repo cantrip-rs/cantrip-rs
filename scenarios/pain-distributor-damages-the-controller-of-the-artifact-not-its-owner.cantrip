@@ -1,0 +1,45 @@
+# "Whenever an artifact an opponent controls is put into a graveyard ..., deals 1 damage to that player": Bot2 takes Bot1's
+# Memnite with Act of Treason, and Bot1 kills it with Shock. Bot2, who controlled it, takes the damage, though it goes to
+# Bot1's graveyard. The other damage is for Bot2's own Black Lotus, sacrificed to pay for it.
+
+[Bot1 Deck]
+Gleemox x4
+Pain Distributor
+Memnite
+Shock
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Pain Distributor.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Graveyard = Memnite; Shock
