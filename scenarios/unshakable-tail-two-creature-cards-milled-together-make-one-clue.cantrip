@@ -1,0 +1,65 @@
+# Unshakable Tail: "Whenever ONE OR MORE creature cards are put into YOUR graveyard from your library, investigate." (CR 603.2c). Thought Scour mills two creature cards of Bot1's at
+# once: one Clue. Milling Mox Ruby and Mox Pearl makes none, and neither does Bot2's milled Memnite. The first surveil keeps Memnite on top.
+
+[Bot1 Deck]
+Black Lotus
+Unshakable Tail
+Mox Sapphire
+Thought Scour
+Thought Scour
+Thought Scour
+Mox Sapphire
+Memnite
+Ornithopter
+Island
+Mox Ruby
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x8
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Unshakable Tail.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Memnite | )
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Unshakable Tail; Clue Token
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Thought Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Thought Scour; Mox Pearl; Mox Ruby; Thought Scour; Ornithopter; Memnite; Black Lotus
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Memnite; Island
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Mox Sapphire; Unshakable Tail; Clue Token
