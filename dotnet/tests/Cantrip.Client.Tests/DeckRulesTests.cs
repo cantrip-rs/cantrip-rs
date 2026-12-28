@@ -80,12 +80,18 @@ public sealed class DeckRulesTests
     {
         CatalogCard rats = Card("Relentless Rats", text: "A deck can have any number of cards named Relentless Rats.");
         CatalogCard dwarves = Card("Seven Dwarves", text: "Seven Dwarves gets +1/+1 for each other creature named Seven Dwarves you control.\nA deck can have up to seven cards named Seven Dwarves.");
-        Dictionary<string, CatalogCard> cards = Catalog(rats, dwarves, Forest);
+        CatalogCard wraiths = Card("Nazgûl", text: "Deathtouch\nA deck can have up to nine cards named Nazgûl.");
+        Dictionary<string, CatalogCard> cards = Catalog(rats, dwarves, wraiths, Forest);
 
         Assert.Empty(DeckRules.Problems(Deck("legacy", [new("Relentless Rats", 30), new("Seven Dwarves", 7), new("Forest", 23)]), cards));
         Assert.Contains("Seven Dwarves: 8 copies, more than the 7 a Legacy deck may have.",
             DeckRules.Problems(Deck("legacy", [new("Seven Dwarves", 8), new("Forest", 52)]), cards));
         Assert.Equal(7, DeckRules.MostCopies(dwarves, DeckFormat.Find("commander")!));
+
+        Assert.Empty(DeckRules.Problems(Deck("legacy", [new("Nazgûl", 9), new("Forest", 51)]), cards));
+        Assert.Contains("Nazgûl: 10 copies, more than the 9 a Legacy deck may have.",
+            DeckRules.Problems(Deck("legacy", [new("Nazgûl", 10), new("Forest", 50)]), cards));
+        Assert.Equal(9, DeckRules.MostCopies(wraiths, DeckFormat.Find("commander")!));
     }
 
     [Fact]

@@ -1,0 +1,79 @@
+# Nazgûl: it enters and the Ring tempts you; whenever the Ring tempts you, each Wraith you control gets a +1/+1 counter, each
+# Nazgûl's ability on its own. Turn 1 Bot1's first Nazgûl ends with one. Turn 2 Bot2's own Nazgûl tempts only Bot2 and counts only
+# Bot2's Wraiths. Turn 3 the second Nazgûl enters: two abilities trigger, one on each Nazgûl, so the first has 3 and the second 2.
+# Bot1's Memnite, no Wraith, gets none.
+
+[Bot1 Deck]
+Black Lotus
+Nazgûl
+Swamp
+Mox Jet
+Mox Pearl
+Memnite
+Nazgûl
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Ruby
+Nazgûl
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nazgûl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nazgûl.Counters.PlusOnePlusOne = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Nazgûl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nazgûl.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Nazgûl.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nazgûl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Nazgûl#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Nazgûl#2.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Nazgûl.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Nazgûl#1.Keywords = Deathtouch
