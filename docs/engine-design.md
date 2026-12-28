@@ -1269,7 +1269,9 @@ hand, graveyard and exile, its owner activating (CR 602.2) - an activation, neve
 `CardTable::functions_elsewhere` says per card which other zones to look in - and the rules' own abilities the layers give
 for a keyword are looked for where that keyword's object can trigger: suspend's two (CR 702.62a), which function in exile,
 on a card in exile that has a time counter or that the event took its last from, whether it prints suspend or gained it
-(Delay, Epochrasite; a keyword an effect gives a card in exile applies there, as an ability does) - and
+(Delay, Epochrasite; a keyword an effect gives a card in exile applies there, as an ability does). A triggered ability an effect
+gives a card outside the battlefield that functions where the card is (`EffectKind::AddAbility`: the exiled Cosima, God of the
+Voyage's) is found from the effects, once for a batch of events (`settle::given_elsewhere`) - and
 `cantrip-cards/tests/functioning_zones_match_text.rs` holds every ability's zones, declared or derived, to its words and
 its card's Oracle text. "Leaves the battlefield" look-back (CR 603.10) reads the frozen last-known rows. Whether a triggering
 looks back is the rules' to say from the event it matched (`CardTable::looks_back`), never a card's: a zone change
