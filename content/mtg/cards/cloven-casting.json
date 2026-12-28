@@ -1,0 +1,6 @@
+{
+  "name": "Cloven Casting",
+  "manaCost": "{5}{U}{R}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you cast a multicolored instant or sorcery spell, you may pay {1}. If you do, copy that spell. You may choose new targets for the copy."
+}
