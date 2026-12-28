@@ -1,0 +1,8 @@
+{
+  "name": "Shore Keeper",
+  "manaCost": "{U}",
+  "type": "Creature — Trilobite",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{7}{U}, {T}, Sacrifice this creature: Draw three cards."
+}
