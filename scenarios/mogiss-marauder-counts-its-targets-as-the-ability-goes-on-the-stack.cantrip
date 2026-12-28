@@ -1,0 +1,48 @@
+# X is settled as Mogis's Marauder's ability goes on the stack: Bot1 has devotion three and targets three creatures. Bot2 bolts one of them, Black
+# Knight, in response, which takes the devotion down to one: both targets left still gain intimidate and haste (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox x3
+Black Knight
+Mogis's Marauder
+Memnite
+Swamp x12
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Black Knight.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Mogis's Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite; Mogis's Marauder; Black Knight)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Black Knight)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Black Knight
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite.Keywords = Haste; Intimidate
+Bot1.Battlefield.Mogis's Marauder.Keywords = Haste; Intimidate

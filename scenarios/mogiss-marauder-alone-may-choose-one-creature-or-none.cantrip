@@ -1,0 +1,31 @@
+# Mogis's Marauder alone is a devotion to black of one: two targets are refused, and "up to" lets Bot1 choose none (CR 115.1d), so no creature
+# gains anything.
+
+[Bot1 Deck]
+Gleemox x3
+Mogis's Marauder
+Memnite
+Swamp x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Mogis's Marauder.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Memnite; Mogis's Marauder)
+Bot1.Target()
+[T1 Bot1.Main2]
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Mogis's Marauder.Keywords = (absent)
