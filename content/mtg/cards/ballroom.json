@@ -1,0 +1,5 @@
+{
+  "name": "Ballroom",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {W} or {B}.\n{4}, {T}: Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}

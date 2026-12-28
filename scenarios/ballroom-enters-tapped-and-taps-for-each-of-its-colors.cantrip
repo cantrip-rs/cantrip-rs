@@ -1,0 +1,25 @@
+# Ballroom enters tapped, so it cannot tap for mana on the turn it is played. Once it has untapped it taps for {W}, and on a
+# later turn for {B}; a color it does not make (Blue) is refused.
+
+[Bot1 Deck]
+Ballroom
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Ballroom.Play
+? Bot1.Battlefield.Ballroom.Tapped = true
+! Bot1.Battlefield.Ballroom.Activate(Color: White)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ballroom.Tapped = false
+! Bot1.Battlefield.Ballroom.Activate(Color: Blue)
+Bot1.Battlefield.Ballroom.Activate(Color: White)
+? Bot1.Mana = {W}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ballroom.Activate(Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Bot1.Battlefield.Ballroom.Tapped = true
