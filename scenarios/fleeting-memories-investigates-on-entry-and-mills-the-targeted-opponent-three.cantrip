@@ -1,0 +1,47 @@
+# "When this enchantment enters, investigate" (CR 603.6a) makes one Clue on entry. Sacrificing that Clue to its own ability is
+# "sacrifice a Clue" (CR 701.21): its trigger targets Bot2, who mills exactly three cards. Bot2 also discards one card to hand
+# size at the end of turn 2, so the check reads Bot2's library (30 - 7 - 1 draw - 3 mill = 19), not its graveyard.
+# Turn 1 casts three Moxen for Fleeting Memories (blue from Mox Sapphire) and investigates; turn 3 sacrifices the Clue and targets Bot2.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Fleeting Memories
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fleeting Memories.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 19
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Fleeting Memories.Types = Enchantment

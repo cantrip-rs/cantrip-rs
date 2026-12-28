@@ -1,0 +1,26 @@
+# Fleeting Memories costs {2}{U} (CR 202.1): three Moxen that make white, black and green cannot pay it, so the cast is refused
+# and nothing is investigated. Mox Sapphire is kept out of play on purpose.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Fleeting Memories
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Fleeting Memories.Cast(Cost: short)
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Fleeting Memories = (absent)
