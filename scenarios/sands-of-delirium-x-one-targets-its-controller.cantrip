@@ -1,0 +1,45 @@
+# Sands of Delirium: X = 1 paid by one Mox, targeting Bot1. Bot1 mills one of its seven cards; Bot2 keeps all twelve.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Sands of Delirium
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sands of Delirium.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sands of Delirium.Activate(Bot1; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 6
+Bot1.Graveyard.Count = 1
+Bot2.Library.Count = 12
+Result = InProgress
