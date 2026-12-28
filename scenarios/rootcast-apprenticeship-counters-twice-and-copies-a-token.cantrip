@@ -1,0 +1,44 @@
+# Rootcast Apprenticeship, a sorcery, is refused with Dragon Fodder on the stack. Then the counters mode is chosen twice (on two
+# creatures) and the copy mode once: Ornithopter and Memnite get two counters each and Bot1 has a third Goblin. A third
+# counters choice with a copy is refused by the three-mode total.
+
+[Bot1 Deck]
+Rootcast Apprenticeship
+Dragon Fodder
+Ornithopter
+Memnite
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Forest.Play
+Bot1.Hand.Dragon Fodder.Cast
+! Bot1.Hand.Rootcast Apprenticeship.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rootcast Apprenticeship.Cast
+! Bot1.Modes(1; 1; 1; 2)
+Bot1.Modes(1; 1; 2)
+Bot1.Target(Ornithopter)
+Bot1.Target(Memnite)
+Bot1.Target(Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Count = 6

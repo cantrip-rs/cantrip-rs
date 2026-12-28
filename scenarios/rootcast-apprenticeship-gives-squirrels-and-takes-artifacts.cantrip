@@ -1,0 +1,55 @@
+# Rootcast Apprenticeship choosing a Squirrel for Bot2 and the artifact sacrifice twice: Bot2 chooses which nontoken artifact
+# each time (Sol Ring, then Ornithopter, its Mox left). Its Treasure, a token, may not be chosen and stays.
+
+[Bot1 Deck]
+Rootcast Apprenticeship
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Sol Ring
+Ornithopter
+Mox Ruby
+Strike It Rich
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Strike It Rich.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rootcast Apprenticeship.Cast
+Bot1.Modes(3; 4; 4)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Treasure Token)
+Bot2.Choose(Sol Ring)
+Bot2.Choose(Ornithopter)
+
+[Expect]
+Bot2.Battlefield.Squirrel Token.Power = 1
+Bot2.Graveyard.Sol Ring.Colors.Count = 0
+Bot2.Graveyard.Ornithopter.Colors.Count = 0
+Bot2.Battlefield.Treasure Token.Types = Artifact
