@@ -1,0 +1,44 @@
+# Needle Storm ({2}{G}): 4 damage to each creature with flying. Turn 2: Bot2 has Chaos Dragon (4/4 flying).
+# Turn 3: Mox Emerald and two Islands pay {2}{G}; the Chaos Dragon takes 4 and dies. A 3-damage Needle Storm would leave it alive.
+
+[Bot1 Deck]
+Needle Storm
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Chaos Dragon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Chaos Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Needle Storm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Chaos Dragon
+Bot2.Life = 20
+Bot1.Graveyard = Needle Storm
