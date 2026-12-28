@@ -1,0 +1,51 @@
+# Sands of Delirium: "{X}, {T}: Target player mills X cards." The first activation (X = 3, Moxen Jet, Sapphire and Ruby) taps Sands.
+# Mox Emerald is then untapped and could pay X = 1, but a tapped Sands cannot activate again: the second activation is refused.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Sands of Delirium
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sands of Delirium.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 7
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sands of Delirium.Activate(Bot2; X: 3)
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Sands of Delirium.Activate(Bot2; X: 1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 7
+Bot2.Library.Count = 9
+Bot1.Graveyard.Count = 0
+Result = InProgress
