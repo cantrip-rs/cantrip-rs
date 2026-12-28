@@ -1,0 +1,75 @@
+# Sophia, Dogged Detective ({1}{G}{W}{U}, 3/4): Sophia's enter-the-battlefield trigger makes Tiny, a 2/2 Dog token. On turn 9 Tiny
+# attacks an empty board and deals combat damage to Bot2, so Bot1 creates a Food token, then investigates (a Clue). Bot1 then
+# sacrifices the Food for {1} to put a +1/+1 counter on each Dog: Tiny is a 3/3. Sophia's cost takes only an artifact token:
+# Tiny (a creature token that is not an artifact) and Sol Ring (an artifact that is not a token, cast on turn 5) are refused.
+[Bot1 Deck]
+Plains
+Forest
+Island
+Sophia, Dogged Detective
+Island
+Island
+Island
+Sol Ring
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sophia, Dogged Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Tiny > Bot2)
+[T9 Bot1.Main2]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Sophia, Dogged Detective.Activate
+! Bot1.Choose(Tiny)
+! Bot1.Choose(Sol Ring)
+Bot1.Choose(Food Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Tiny.Power = 3
+Bot1.Battlefield.Tiny.Toughness = 3
+Bot1.Battlefield.Tiny.Colors = Green
+Bot1.Battlefield.Tiny.Subtypes = Detective; Dog
+Bot1.Battlefield.Food Token = (absent)
+Bot1.Battlefield.Clue Token.Tapped = false

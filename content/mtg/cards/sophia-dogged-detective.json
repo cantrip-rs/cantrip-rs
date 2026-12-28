@@ -1,0 +1,8 @@
+{
+  "name": "Sophia, Dogged Detective",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Legendary Creature — Human Detective",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "When Sophia enters, create Tiny, a legendary 2/2 green Dog Detective creature token with trample.\n{1}, Sacrifice an artifact token: Put a +1/+1 counter on each Dog you control.\nWhenever a Dog you control deals combat damage to a player, create a Food token, then investigate."
+}

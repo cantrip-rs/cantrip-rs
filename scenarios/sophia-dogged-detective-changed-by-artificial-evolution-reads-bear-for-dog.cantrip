@@ -1,0 +1,63 @@
+# Sophia, Dogged Detective: "Dog" is a word of her text (CR 612.2). She makes Tiny, a legendary Dog Detective; Artificial Evolution then replaces Dog with Bear. On turn 5
+# Grizzly Bears and Tiny both hit Bot2: only the Bear, one trigger, makes a Food and a Clue. Sacrificing the Food puts a +1/+1 counter on Grizzly Bears
+# and none on Tiny.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Sophia, Dogged Detective
+Artificial Evolution
+Grizzly Bears
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sophia, Dogged Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tiny.Supertypes = Legendary
+? Bot1.Battlefield.Tiny.Keywords = Trample
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sophia, Dogged Detective)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dog)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears; Tiny > Bot2)
+[T5 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Battlefield = Mox Emerald; Mox Pearl; Plains; Sophia, Dogged Detective; Tiny; Grizzly Bears; Food Token; Clue Token
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sophia, Dogged Detective.Activate(Sacrifice: Food Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Tiny.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Plains; Sophia, Dogged Detective; Tiny; Grizzly Bears; Clue Token
