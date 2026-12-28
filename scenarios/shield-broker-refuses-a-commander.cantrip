@@ -1,0 +1,49 @@
+# Commander. Shield Broker targets a noncommander creature (CR 903.3): Bot2's commander Isamaru, Hound of Konda is refused, and
+# Hill Giant is taken.
+
+[Format]
+Commander
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Shield Broker
+Island x23
+
+[Bot2 Deck]
+Omniscience
+Hill Giant
+Grizzly Bears
+Plains
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Shield Broker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Omniscience; Shield Broker; Hill Giant
+Bot2.Battlefield = Omniscience; Plains; Isamaru, Hound of Konda; Grizzly Bears
