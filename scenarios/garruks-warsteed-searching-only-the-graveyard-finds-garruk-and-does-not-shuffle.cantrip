@@ -1,0 +1,71 @@
+# Garruk's Warsteed: Wheel of Fortune ({2}{R}, paid with Jet, Sapphire and Ruby) makes Bot1 discard Garruk, Savage Herald into its graveyard.
+# Bot1 plays a Forest and casts Garruk's Warsteed ({3}{G}{G}) from Black Lotus (green, GGG), Mox Pearl and the Forest. Bot1 answers "Graveyard only",
+# so the library is not searched and not shuffled (CR 701.23, 701.24): Garruk is found in the graveyard and put into the hand, and the library
+# keeps its order.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Garruk, Savage Herald
+Wheel of Fortune
+Garruk's Warsteed
+Forest
+Island x4
+Swamp
+Swamp
+Forest
+Mountain
+Plains x2
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Garruk's Warsteed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Choose(Garruk, Savage Herald)
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard = Black Lotus; Wheel of Fortune
+? Bot1.Library = Swamp; Forest; Mountain; Plains; Plains
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Garruk, Savage Herald; Island; Island; Island; Island; Swamp
+Bot1.Battlefield.Garruk's Warsteed.Power = 3
+Bot1.Graveyard = Black Lotus; Wheel of Fortune
+Bot1.Library = Swamp; Forest; Mountain; Plains; Plains
+Bot1.Revealed = Garruk, Savage Herald
+Bot1.Shuffles = 0

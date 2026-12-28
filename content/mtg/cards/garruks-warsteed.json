@@ -1,0 +1,11 @@
+{
+  "name": "Garruk's Warsteed",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Rhino",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Vigilance\nWhen this creature enters, you may search your library and/or graveyard for a card named Garruk, Savage Herald, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
