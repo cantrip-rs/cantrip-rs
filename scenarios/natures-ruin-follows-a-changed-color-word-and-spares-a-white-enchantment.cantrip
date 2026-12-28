@@ -1,0 +1,75 @@
+# Sleight of Mind changes green to white in Nature's Ruin on the stack (CR 612.1, 608.2). Bot1's Savannah Lions and Bot2's
+# Savannah Lions are destroyed, Bot2's green Grizzly Bears survives, and so does Bot2's Glorious Anthem, which is white and no
+# creature.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Savannah Lions
+Nature's Ruin
+Sleight of Mind
+Forest x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Savannah Lions
+Glorious Anthem
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Battlefield.Mox Pearl#4.Activate
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Hand.Nature's Ruin.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Stack.Nature's Ruin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+Bot1.Colors(White)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Jet; Mox Jet; Mox Jet; Mox Pearl; Mox Sapphire
+Bot2.Battlefield = Glorious Anthem; Grizzly Bears; Mox Emerald; Mox Emerald; Mox Pearl; Mox Pearl; Mox Pearl; Mox Pearl
+Bot2.Graveyard = Savannah Lions
