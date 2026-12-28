@@ -1,0 +1,11 @@
+{
+  "name": "Conquering Manticore",
+  "manaCost": "{4}{R}{R}",
+  "type": "Creature — Manticore",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters, gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
