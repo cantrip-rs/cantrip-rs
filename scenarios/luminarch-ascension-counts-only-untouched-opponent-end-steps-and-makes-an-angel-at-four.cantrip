@@ -1,0 +1,71 @@
+# Luminarch Ascension: at each opponent's end step, if you didn't lose life this turn, you may put a quest counter. The Bolt on
+# turn 4 stops that turn's counter; the offer on turn 6 is declined; at turn 10's end step it has three and the Angel ability
+# is not offered; the fourth counter arrives on turn 12 and the Angel is made in that same end step (the rulings).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Luminarch Ascension
+Forest x3
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Forest x5
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Luminarch Ascension.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Luminarch Ascension.Counters.Quest = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T4 Bot2.End]
+? Stack.Count = 0
+[T6 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Luminarch Ascension.Counters.Quest = 1
+[T8 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+[T10 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Luminarch Ascension.Counters.Quest = 3
+! Bot1.Battlefield.Luminarch Ascension.Activate
+[T12 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Luminarch Ascension.Activate
+? Turn = 12
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Angel Token.Power = 4
+Bot1.Battlefield.Angel Token.Colors = White
+Bot1.Battlefield.Angel Token.Keywords = Flying
+Bot1.Life = 17

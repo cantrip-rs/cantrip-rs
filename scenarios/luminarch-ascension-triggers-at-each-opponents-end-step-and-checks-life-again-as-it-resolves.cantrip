@@ -1,0 +1,55 @@
+# Luminarch Ascension with two opponents: it triggers at both their end steps and not at its controller's; a Bolt at Bot1 in
+# response to the trigger means no counter (the ruling: it does nothing, without asking).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Luminarch Ascension
+Forest x4
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Forest x5
+Forest x20
+
+[Bot3 Deck]
+Forest x7
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Luminarch Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T2 Bot2.End]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+! Bot1.Accept
+[T3 Bot3.End]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T4 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Luminarch Ascension.Counters.Quest = 1
+Bot1.Life = 17

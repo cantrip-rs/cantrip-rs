@@ -1,0 +1,44 @@
+# Luminarch Ascension, cast with flash (Leyline of Anticipation) on Bot2's turn 2 after a Lightning Bolt has taken 3 life from Bot1: it
+# does not trigger at that end step, though it wasn't there when the life was lost (the ruling). On turn 4 it does.
+
+[Bot1 Deck]
+Leyline of Anticipation
+Mox Pearl
+Mox Ruby
+Luminarch Ascension
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Luminarch Ascension.Cast
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot1.Battlefield.Luminarch Ascension.Counters.Quest = (absent)
+[T2 Bot2.End]
+? Stack.Count = 0
+[T4 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Luminarch Ascension.Counters.Quest = 1
