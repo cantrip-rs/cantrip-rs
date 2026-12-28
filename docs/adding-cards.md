@@ -716,7 +716,8 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
 - **Attaching** several permanents by one instruction is `attach::attach_together` (to one host) or `Game::attach_all` (each its own):
   at once, so none keeps another off (CR 701.3a).
 - **Printed "protection from [color]"** is `CardDef::protection` (White Knight); a text change reaches it, and a printed
-  landwalk (Bog Wraith), in layer 3 (CR 612.2).
+  landwalk (Bog Wraith), in layer 3 (CR 612.2). A granted one that "doesn't remove" some attachments is `Chars::protect_sparing`
+  with what it `Spares` (CR 702.16n-p): this Aura, every Aura, or what its controller already has attached.
 
 - **Entering with counters** (CR 122.6, 614.1c): `Game::put_onto_battlefield_with_counters` and
   `create_tokens_with_counters`; `mechanics::tokens::incubate` (CR 701.53). **`Game::win_game`** (CR 104.2b).

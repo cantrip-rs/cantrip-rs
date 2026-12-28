@@ -548,7 +548,8 @@ pub enum Event {
     /// `controller`'s control. No zone change (CR 702.26d): the same object, which nothing sees until it phases in.
     PhasedOut { permanent: ObjectId, controller: PlayerId, indirect: bool },
     /// A phased-out permanent phased in (CR 702.26c): the same object, which no "enters" ability sees enter (CR 702.26d).
-    PhasedIn { permanent: ObjectId },
+    /// `together`: in one event with the `PhasedIn` before it in the history, as `Attached` says it.
+    PhasedIn { permanent: ObjectId, together: bool },
     StepBegan { step: Step },
     /// `amount` counters of `kind` were put on a permanent (CR 122.6), as many as the replacement effects left (CR 614.1a),
     /// or it entered with them. `total` is how many of that kind it has once they are on it, so "when the fourth plan
@@ -1197,7 +1198,7 @@ impl Event {
             | Event::Entered { permanent, .. }
             | Event::TurnedFaceUp { permanent, .. }
             | Event::PhasedOut { permanent, .. }
-            | Event::PhasedIn { permanent }
+            | Event::PhasedIn { permanent, .. }
             | Event::ControlChanged { permanent, .. }
             | Event::DoorUnlocked { permanent, .. }
             | Event::BecameSaddled { permanent }

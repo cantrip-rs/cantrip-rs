@@ -122,6 +122,7 @@ fn game() -> Game {
         &LAND,
         &BEAR,
         &WHITE_WARD,
+        &BLESSING,
         &BLACK_WARD,
         &CHOSEN_WARD,
         &SPECTRA_WARD,
@@ -179,9 +180,9 @@ fn state_based_actions(g: &mut Game) {
     crate::settle::state_based_actions_alone(&mut cx).expect("nothing is asked");
 }
 
-/// Whether `id` is still on the battlefield attached to `host`.
+/// Whether `id` is still on the battlefield attached to `host`: the object that left keeps its last zone (CR 400.7).
 fn stays(g: &Game, id: ObjectId, host: ObjectId) -> bool {
-    g.state.obj(id).zone.is(ZoneKind::Battlefield) && g.state.obj(id).attached_to == Some(host)
+    g.state.obj(id).became.is_none() && g.state.obj(id).zone.is(ZoneKind::Battlefield) && g.state.obj(id).attached_to == Some(host)
 }
 
 /// Whether `id` was put into its owner's graveyard.
@@ -411,4 +412,101 @@ fn attachments_one_instruction_attaches_do_not_keep_each_other_off() {
     assert!(matches!(g.log.iter().last().map(|r| r.event), Some(Event::Attached { together: false, .. })));
     state_based_actions(&mut g);
     assert!(stays(&g, ward, bear) && stays(&g, blue, bear) && went_to_the_graveyard(&g, white));
+}
+
+/// "Enchanted creature has protection from white. This effect doesn't remove Auras and Equipment you control that are already attached
+/// to it."
+fn from_white_sparing_what_is_attached(view: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
+    if let Some(creature) = view.state().obj(source).attached_to {
+        let since = view.history().attached_since(source, creature);
+        chars.protect_sparing(ColorSet::of(Color::White), TypeSet::NONE, Spares::Already { since, controller: view.controller(source) });
+    }
+}
+static BLESSING: CardDef = aura("Sparing Blessing", ColorSet::of(Color::White), &[static_ability(Layer::Ability, attached_object, from_white_sparing_what_is_attached, "Protection.")]);
+
+/// `def`, `controller`'s, attached to `host` as an effect attaches it.
+fn attach_now(g: &mut Game, def: &'static CardDef, controller: PlayerId, host: ObjectId) -> ObjectId {
+    let id = put(g, def, Zone::BATTLEFIELD);
+    g.state.update_obj(id, |o| o.controller = controller);
+    assert!(crate::ops::attach(&mut cx(g), id, host), "{} can be attached", def.name);
+    id
+}
+
+/// CR 702.16p: what was attached before the Blessing, or became attached with it, stays while its controller controls it; what an
+/// opponent controls goes. One attached later, while the creature had lost the protection, goes as it has it again: "already" is as the
+/// Blessing became attached.
+#[test]
+fn a_blessing_spares_its_controllers_attachments_that_were_there_before_it() {
+    let mut g = game();
+    let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+    let theirs = attach_now(&mut g, &WHITE_AURA, PlayerId(1), bear);
+    let first = attach_now(&mut g, &WHITE_AURA, YOU, bear);
+    let (blessing, with_it) = (put(&mut g, &BLESSING, Zone::BATTLEFIELD), put(&mut g, &WHITE_AURA, Zone::BATTLEFIELD));
+    assert!(crate::ops::attach_all(&mut cx(&mut g), &[(blessing, bear), (with_it, bear)]));
+    assert_eq!(cx(&mut g).chars(bear).protection_colors(), ColorSet::of(Color::White));
+    state_based_actions(&mut g);
+    assert!(stays(&g, first, bear) && stays(&g, blessing, bear) && stays(&g, with_it, bear) && went_to_the_graveyard(&g, theirs));
+
+    effect(&mut g, bear, EffectKind::LoseAllAbilities);
+    let later = attach_now(&mut g, &WHITE_AURA, YOU, bear);
+    state_based_actions(&mut g);
+    assert!(stays(&g, later, bear), "no protection now");
+    g.state.effects_retain(|e| e.kind != EffectKind::LoseAllAbilities);
+    state_based_actions(&mut g);
+    assert!(went_to_the_graveyard(&g, later) && stays(&g, first, bear) && stays(&g, with_it, bear));
+
+    g.state.update_obj(first, |o| o.controller = PlayerId(1));
+    state_based_actions(&mut g);
+    assert!(went_to_the_graveyard(&g, first) && stays(&g, with_it, bear), "an opponent's now");
+}
+
+/// CR 702.26b, 702.16p: a phased-out permanent is treated as though it did not exist. A Blessing that phases in starts to apply again
+/// and spares what became attached meanwhile; an Aura that phases in onto a creature a Blessing came to meanwhile was not already
+/// attached to it, and goes. Phased in together, they spare as before.
+#[test]
+fn a_blessing_spares_what_is_attached_as_it_phases_in_and_nothing_that_phases_in_after_it() {
+    for (blessing_away, aura_away) in [(true, false), (false, true), (true, true)] {
+        let mut g = game();
+        let bear = put(&mut g, &BEAR, Zone::BATTLEFIELD);
+        let (mut blessing, mut aura) = (ObjectId::NONE, ObjectId::NONE);
+        let first: &[bool] = if aura_away && !blessing_away { &[false] } else if blessing_away && aura_away { &[false, true] } else { &[true] };
+        let put_one = |g: &mut Game, is_blessing: bool, blessing: &mut ObjectId, aura: &mut ObjectId| {
+            if is_blessing { *blessing = attach_now(g, &BLESSING, YOU, bear) } else { *aura = attach_now(g, &WHITE_AURA, YOU, bear) }
+        };
+        for &is_blessing in first { put_one(&mut g, is_blessing, &mut blessing, &mut aura); }
+        let away: Vec<ObjectId> = [blessing, aura].into_iter().filter(|&id| id != ObjectId::NONE).collect();
+        crate::phasing::phase_out(&mut cx(&mut g), &away, None, false);
+        if aura == ObjectId::NONE { put_one(&mut g, false, &mut blessing, &mut aura); }
+        if blessing == ObjectId::NONE { put_one(&mut g, true, &mut blessing, &mut aura); }
+        state_based_actions(&mut g);
+        crate::phasing::phase_in_and_out(&mut cx(&mut g), &away, &[]);
+        assert_eq!(cx(&mut g).chars(bear).protection_colors(), ColorSet::of(Color::White));
+        state_based_actions(&mut g);
+        assert!(stays(&g, blessing, bear));
+        assert_eq!(stays(&g, aura, bear), blessing_away, "{blessing_away} {aura_away}");
+        assert_eq!(went_to_the_graveyard(&g, aura), !blessing_away);
+    }
+}
+
+/// Two Blessings each spare what was there before them: an Aura attached between them, both of one player, goes to the first; and an
+/// instance of another kind from the same color removes any but what it spares itself (CR 702.16p).
+#[test]
+fn what_each_of_two_instances_spares_is_judged_by_the_first_of_them_and_by_both_controllers() {
+    let white = ColorSet::of(Color::White);
+    let spares = |since, seat| Spares::Already { since, controller: PlayerId(seat) };
+    let removes = |p: &SparedProtection, since: u32, seat: u8| p.removing_since(|| since, PlayerId(seat)).has(Color::White);
+    let mut p = SparedProtection::NONE;
+    assert!(!removes(&p, 9, 0));
+    p.add(white, TypeSet::NONE, spares(5, 0));
+    assert!(!p.is_empty() && p.colors() == white && p.aura_colors() == ColorSet::NONE);
+    assert!(!removes(&p, 5, 0) && !removes(&p, 0, 0) && removes(&p, 6, 0) && removes(&p, 5, 1));
+    let mut other_way = SparedProtection::NONE;
+    other_way.add(white, TypeSet::NONE, spares(8, 0));
+    other_way.add(white, TypeSet::NONE, spares(5, 0));
+    p.add(white, TypeSet::NONE, spares(8, 0));
+    assert_eq!(p, other_way);
+    assert!(!removes(&p, 5, 0) && removes(&p, 7, 0));
+    p.add(white, TypeSet::NONE, spares(5, 1));
+    assert!(removes(&p, 3, 0) && removes(&p, 3, 1), "each player's goes to the other's");
+    assert!(!p.removing(ObjectId(3)).0.has(Color::White), "no instance that spares Auras alone");
 }

@@ -3386,6 +3386,8 @@ enum Field {
     Bits(Vec<u64>),
     /// A number: the same change is the same difference.
     Number(Option<i32>),
+    /// Numbers each of which only a greater one replaces: the same change is the same number offered.
+    Greatest([u32; 5]),
     /// The abilities: the same change is the same ones added and removed, as multisets (CR 113.2c: an ability given twice
     /// is two instances).
     Abilities(Vec<AbilityRef>),
@@ -3393,7 +3395,7 @@ enum Field {
     Plain(u64),
 }
 
-fn fields(c: &Chars) -> [(&'static str, Field); 24] {
+fn fields(c: &Chars) -> [(&'static str, Field); 25] {
     use std::hash::{Hash, Hasher};
     let plain = |v: &dyn Fn(&mut std::collections::hash_map::DefaultHasher)| {
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -3415,8 +3417,9 @@ fn fields(c: &Chars) -> [(&'static str, Field); 24] {
         ("toughness", Field::Number(c.toughness)),
         ("keywords", Field::Bits(vec![c.keywords.0 as u64, (c.keywords.0 >> 64) as u64])),
         ("protection", bits(c.protection.0.into())),
-        // Each instance adds bits only (`SparedProtection`).
+        // Each instance adds bits, and a moment that stands if it is the first (`SparedProtection`).
         ("protection sparing Auras", Field::Bits(c.protection_spared.bits())),
+        ("protection sparing what is attached", Field::Greatest(c.protection_spared.moments())),
         ("protection from types", bits(c.protection_types.0.into())),
         ("protection from subtypes", Field::Bits(c.protection_subtypes.0.to_vec())),
         ("protection from creatures without", Field::Bits(c.protection_creatures_without.0.to_vec())),
@@ -3504,6 +3507,11 @@ fn takes_from_its_object(x: &Chars, ax: &Chars, y: &Chars, ay: &Chars, strict: b
             }
             return Some(name);
         }
+        if let (Field::Greatest(x_n), Field::Greatest(ax_n), Field::Greatest(y_n), Field::Greatest(ay_n)) = (x_i, ax_i, y_i, ay_i)
+            && (0..x_n.len()).all(|k| ax_n[k] == ay_n[k] || (ax_n[k] == x_n[k] && ax_n[k] > ay_n[k]) || (ay_n[k] == y_n[k] && ay_n[k] > ax_n[k]))
+        {
+            continue;
+        }
         if let (Some(dx), Some(dy)) = (change(x_i, ax_i), change(y_i, ay_i))
             && dx == dy
         {
@@ -3567,6 +3575,7 @@ fn contract_pairs(base: Chars, ability: AbilityRef) -> Vec<(Chars, Chars)> {
     vary(&|c| c.protection = ColorSet::of(Color::Red));
     vary(&|c| c.protect_sparing(ColorSet::of(Color::White), TypeSet::NONE, Spares::Aura(ObjectId(7))));
     vary(&|c| c.protect_sparing(ColorSet::NONE, TypeSet::of(&[CardType::Enchantment]), Spares::Auras));
+    vary(&|c| c.protect_sparing(ColorSet::of(Color::Green), TypeSet::NONE, Spares::Already { since: 7, controller: PlayerId(1) }));
     vary(&|c| c.protection_types = TypeSet::of(&[CardType::Creature]));
     vary(&|c| c.protection_subtypes = SubtypeSet::of(&[Subtype::Demon]));
     vary(&|c| c.protection_creatures_without = SubtypeSet::of(&[Subtype::Demon]));

@@ -50,7 +50,7 @@ pub struct Chars {
     pub protection: ColorSet,
     /// Protection whose instances don't remove some Auras (CR 702.16n): Black Ward's "This effect doesn't remove this Aura",
     /// Spectra Ward's "doesn't remove Auras". Protection in every other respect (`protected_from`); only the Aura state-based
-    /// action reads what it spares (`protection_removes_aura`).
+    /// action, and for `Spares::Already` the Equipment one, reads what it spares (`protection_removes`).
     pub protection_spared: SparedProtection,
     /// Protection from colorless (CR 702.16a).
     pub protection_colorless: bool,
@@ -632,26 +632,30 @@ impl Chars {
         from
     }
 
-    /// Whether its protection puts the Aura `aura`, with these characteristics and controlled by `controller`, into its
-    /// owner's graveyard as a state-based action (CR 702.16c, 704.5m): `protected_from_by`, less the instances that don't
-    /// remove it (CR 702.16n) - another instance from the same quality still does.
-    pub fn protection_removes_aura(&self, aura: ObjectId, source: &Chars, mana_value: impl FnOnce() -> u32, controller: PlayerId) -> bool {
-        let (colors, types) = self.protection_spared.removing(aura);
-        self.covers(ColorSet(self.protection.0 | colors.0), TypeSet(self.protection_types.0 | types.0), source, mana_value)
+    /// Whether its protection takes the attached `attachment`, with these characteristics, controlled by `controller` and attached since
+    /// `since` says, off it as a state-based action (CR 702.16c-d, 704.5m-n): `protected_from_by`, less the instances that don't remove
+    /// it (CR 702.16n-p) - another instance from the same quality still does. Those that spare Auras spare no Equipment, and those that
+    /// spare what is already attached both, but nothing else (a Fortification).
+    pub fn protection_removes(&self, attachment: ObjectId, source: &Chars, mana_value: impl FnOnce() -> u32, controller: PlayerId, since: impl FnOnce() -> u32) -> bool {
+        let spared = &self.protection_spared;
+        let (aura, equipment) = (source.has_subtype(Subtype::Aura), source.has_subtype(Subtype::Equipment));
+        let (colors, types) = if aura { spared.removing(attachment) } else { (spared.aura_colors(), spared.types()) };
+        let already = if aura || equipment { spared.removing_since(since, controller) } else { spared.colors() };
+        self.covers(ColorSet(self.protection.0 | colors.0 | already.0), TypeSet(self.protection_types.0 | types.0), source, mana_value)
             || self.protection_players & (1 << controller.0) != 0
     }
 
-    /// Every color it has protection from (CR 702.16a), whichever Auras the instances remove.
+    /// Every color it has protection from (CR 702.16a), whatever the instances spare.
     pub fn protection_colors(&self) -> ColorSet {
         ColorSet(self.protection.0 | self.protection_spared.colors().0)
     }
 
-    /// Every card type it has protection from (CR 702.16a), whichever Auras the instances remove.
+    /// Every card type it has protection from (CR 702.16a), whatever the instances spare.
     pub fn protection_card_types(&self) -> TypeSet {
         TypeSet(self.protection_types.0 | self.protection_spared.types().0)
     }
 
-    /// Protection from `colors` and `types` that doesn't remove `spares` (CR 702.16n, layer 6): "Enchanted creature has
+    /// Protection from `colors` and `types` that doesn't remove `spares` (CR 702.16n-p, layer 6): "Enchanted creature has
     /// protection from black. This effect doesn't remove this Aura."
     pub fn protect_sparing(&mut self, colors: ColorSet, types: TypeSet, spares: Spares) {
         self.protection_spared.add(colors, types, spares);

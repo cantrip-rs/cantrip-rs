@@ -949,6 +949,29 @@ impl<'a> History<'a> {
         self.select(EventQuery::kind(EventMask::ZONE_CHANGE).to(ZoneKind::Battlefield).this_turn())
             .any(|r| matches!(r.event, Event::ZoneChange { new, .. } if new == permanent))
     }
+
+    /// The moment since which `attachment` has been attached to `host`, where it is now (CR 701.3a): as it became attached, or phased in
+    /// there later - while it was phased out it was treated as though it did not exist (CR 702.26b), attached to nothing and, an Aura that
+    /// affects its host, affecting nothing. The serial of the first record of that event, so what became attached or phased in together
+    /// has one moment. The latest there can be while the record of its attaching is still to come. "Already attached to it" (CR 702.16p)
+    /// compares two.
+    pub fn attached_since(&self, attachment: ObjectId, host: ObjectId) -> u32 {
+        // The first record of the event of the last that says `of` it, where there is one.
+        let first = |records: &'a [Record], of: &dyn Fn(&Event) -> bool, began: fn(&Event) -> bool| {
+            let mut records = records.iter().rev();
+            let last = records.by_ref().find(|r| of(&r.event))?;
+            let first = if !began(&last.event) { records.find(|r| began(&r.event)).map_or(last.serial, |first| first.serial) } else { last.serial };
+            Some((first, last.event))
+        };
+        let attached = first(self.records, &|e| matches!(e, Event::Attached { attachment: a, .. } if *a == attachment), |e| matches!(e, Event::Attached { together: false, .. }));
+        let Some((attached, Event::Attached { to: Target::Object(to), .. })) = attached else { return u32::MAX - 1 };
+        if to != host {
+            return u32::MAX - 1;
+        }
+        // Only what came after it matters: a serial is its record's place in the history.
+        let phased_in = first(&self.records[attached as usize..], &|e| matches!(e, Event::PhasedIn { permanent, .. } if *permanent == attachment), |e| matches!(e, Event::PhasedIn { together: false, .. }));
+        phased_in.map_or(attached, |(phased_in, _)| phased_in)
+    }
 }
 
 #[cfg(test)]

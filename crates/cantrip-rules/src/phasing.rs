@@ -206,7 +206,7 @@ fn phase_in(cx: &mut Cx, permanents: &[ObjectId]) -> Vec<Event> {
         if cx.s().obj(id).prepared {
             crate::ops::prepared_copy(cx, id);
         }
-        let event = Event::PhasedIn { permanent: id };
+        let event = Event::PhasedIn { permanent: id, together: !events.is_empty() };
         cx.record(event);
         events.push(event);
         // It is controlled again, maybe by a player who did not control it since it hid a card (CR 702.26b, 702.75a).
@@ -483,9 +483,9 @@ mod tests {
     fn on_phasing(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> {
         match event {
             Event::PhasedOut { permanent, .. } if *permanent == source => Some(Fired { subject: Target::None, data: [1, 0] }),
-            Event::PhasedIn { permanent } if *permanent == source => Some(Fired { subject: Target::None, data: [2, 0] }),
+            Event::PhasedIn { permanent, .. } if *permanent == source => Some(Fired { subject: Target::None, data: [2, 0] }),
             // Any other permanent, in or out, that the watcher is phased in to see.
-            Event::PhasedOut { permanent, .. } | Event::PhasedIn { permanent } if q.obj(source).attached_to.is_none() => Fired::about(Target::Object(*permanent)),
+            Event::PhasedOut { permanent, .. } | Event::PhasedIn { permanent, .. } if q.obj(source).attached_to.is_none() => Fired::about(Target::Object(*permanent)),
             _ => None,
         }
     }

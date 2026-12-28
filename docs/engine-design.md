@@ -564,7 +564,10 @@ searches only the values those players have. An activated ability's defined X is
   remove Auras" (702.16n: Black Ward, Cho-Manno's Blessing, Tattoo Ward, Spectra Ward) is `Chars::protection_spared`
   (`Chars::protect_sparing`, `Spares`), from colors and card types, kept apart from `protection`: it is protection everywhere
   (`protection_colors`, `protection_card_types`), and only the Aura state-based action (704.5m, `attach::host_allows` not
-  attaching) asks `protection_removes_aura`, which leaves out the instances that spare that Aura. Another instance from the
+  attaching) asks `protection_removes`, which leaves out the instances that spare that Aura. "This effect doesn't remove Auras and
+  Equipment you control that are already attached to it" (702.16p: Benevolent Blessing) is `Spares::Already`: the moment its source
+  became attached there (`History::attached_since`, from `Event::Attached`, or `Event::PhasedIn` where it phased in there since: one moment for what one event attached or phased in) and who controls it
+  now; an Aura or Equipment of theirs attached no later stays (704.5m-n). Another instance from the
   same quality still removes it, two Auras each sparing only itself remove each other, and attaching an Aura (701.3b, 303.4i)
   or casting one at the creature is judged against every instance, as Spectra Ward's ruling has it. A text change is no copiable value (707.2), so a copy of a
   changed permanent has the printed text, and a permanent that leaves and returns is a new object with it too. An

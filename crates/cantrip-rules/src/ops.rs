@@ -8717,7 +8717,7 @@ fn source_interval_begins(cx: &Cx, e: &cantrip_state::ContinuousEffect) -> bool 
             Event::Tapped { permanent, .. } if permanent == e.source && tapped && record.serial >= tapped_since => Some(true),
             Event::ControlChanged { permanent, controller, .. } if permanent == e.source && controlled => Some(controller == e.controller),
             Event::PhasedOut { permanent, .. } if permanent == e.source && (controlled || record.serial >= tapped_since) => Some(false),
-            Event::PhasedIn { permanent } if permanent == e.source && (controlled || record.serial >= tapped_since) => Some(true),
+            Event::PhasedIn { permanent, .. } if permanent == e.source && (controlled || record.serial >= tapped_since) => Some(true),
             Event::ZoneChange { old, from, .. } if old == e.source && from.is(ZoneKind::Battlefield) => Some(false),
             _ => None,
         };

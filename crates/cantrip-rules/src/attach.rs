@@ -13,8 +13,8 @@ use crate::{Cx, R, ops};
 /// enchant abilities, Equipment's creature, or Fortification's land on the battlefield (CR 301.5c, 301.6), allow.
 /// Every restriction applies when it has several attachment subtypes. An Aura that is also a creature can
 /// enchant nothing (CR 303.4d). Judged without targeting, so hexproof does not matter. Not `attaching` - an attachment the
-/// state-based actions judge where it is (CR 704.5m-n) - an Aura is judged only against the protection that doesn't spare
-/// it (CR 702.16n, `Chars::protection_removes_aura`). An Aura is judged against what says the host can't be enchanted by it
+/// state-based actions judge where it is (CR 704.5m-n) - it is judged only against the protection that doesn't spare
+/// it (CR 702.16n-p, `Chars::protection_removes`). An Aura is judged against what says the host can't be enchanted by it
 /// (CR 303.4, `layers::enchanting_forbidden`): "can't be enchanted by other Auras" attaching or attached alike, "can't be
 /// enchanted" that "doesn't remove Auras already attached" only attaching.
 pub fn host_allows(q: &dyn Query, attachment: ObjectId, host: ObjectId, attaching: bool) -> bool {
@@ -52,14 +52,14 @@ pub(crate) fn host_allows_as(q: &dyn Query, attachment: ObjectId, it: Judged, co
         return false;
     }
     let hc = q.chars(host);
-    // An Aura already attached is put into the graveyard only by protection that doesn't spare it (CR 702.16n); one being
-    // attached can't be by any (CR 702.16c: "can't be enchanted"; Spectra Ward's ruling). Protection is a permanent's
+    // One already attached is taken off only by protection that doesn't spare it (CR 702.16n-p); one being attached can't be
+    // by any (CR 702.16c: "can't be enchanted"; Spectra Ward's ruling). Protection is a permanent's
     // static ability, functioning only on the battlefield (CR 113.6, 702.16c: "a permanent ... with protection"): a
     // creature card in a graveyard that an Aura enchants (Animate Dead's "enchant creature card in a graveyard") has none.
     let protected = if !q.is_on_battlefield(host) {
         false
-    } else if !attaching && ac.has_subtype(Subtype::Aura) {
-        hc.protection_removes_aura(attachment, ac, mana_value, controller)
+    } else if !attaching {
+        hc.protection_removes(attachment, ac, mana_value, controller, || q.history().attached_since(attachment, host))
     } else {
         hc.protected_from_by(ac, mana_value, controller)
     };
