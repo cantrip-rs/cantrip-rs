@@ -388,6 +388,9 @@ fn scenarios_that_once_failed_factor() {
             // are in no zone yet, and the observation holds them all the same.
             "face-yourself-tokens-of-magus-of-the-moon-and-dryad-a-wasteland-with-the-dryad-first-is-a-mountain",
             "face-yourself-tokens-of-magus-of-the-moon-and-dryad-a-wasteland-with-the-magus-first-is-every-basic-type",
+            // Looked-at cards where one place must take one, and only one card may go there (#5007): that card may go nowhere
+            // else, however many cards are left.
+            "trackers-instincts-flashback-refused-on-two-lands-then-exiles-it",
         ]
         .iter()
         .map(|n| {
