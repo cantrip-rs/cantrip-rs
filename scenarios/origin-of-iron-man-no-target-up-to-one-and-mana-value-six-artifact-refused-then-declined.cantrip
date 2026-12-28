@@ -1,0 +1,95 @@
+# Two players, no creature on either battlefield, so chapter I ("up to one target creature") has no target and is asked for none:
+# it resolves with nothing tapped (Bot2 plays only lands). Origin of Iron Man is cast on T9 by Bot1 with five lands. Chapter II (T11):
+# Bot1 draws two. Chapter III (T13): Bot1 may put an artifact card with mana value 5 or less from its hand onto the battlefield. Its
+# Wurmcoil Engine has mana value 6, so it is refused; Bot1 declines to choose anything. Bot1 then plays a Forest, and the Saga is
+# sacrificed after chapter III.
+# Bot1 opening hand: Island, Swamp, Forest, Island, Swamp, Origin of Iron Man, Wurmcoil Engine.
+
+[Bot1 Deck]
+Island
+Swamp
+Forest
+Island
+Swamp
+Origin of Iron Man
+Wurmcoil Engine
+Forest x20
+
+[Bot2 Deck]
+Forest x27
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Origin of Iron Man.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Origin of Iron Man.Counters.Lore = 1
+[T10 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Origin of Iron Man.Counters.Lore = 2
+[T12 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Wurmcoil Engine)
+Bot1.Choose()
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Wurmcoil Engine = (absent)
+? Bot1.Battlefield.Origin of Iron Man = (absent)
+? Bot1.Graveyard = Origin of Iron Man
