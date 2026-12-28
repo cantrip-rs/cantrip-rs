@@ -1,0 +1,54 @@
+# Imaginary Threats changes no creature's characteristics, so it is not locked to the creatures there as it resolves (CR 611.2c). Bot2
+# controls no creature as it resolves on turn 4. Bot2 then casts Raging Goblin (1/1, haste): it has to attack, so an empty attack is
+# refused, and it stays tapped through Bot2's untap step of turn 6.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Imaginary Threats
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Mountain x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Imaginary Threats.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Imaginary Threats
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack()
+Bot2.Attack(Raging Goblin > Bot1)
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Life = 19
+Bot2.Battlefield.Raging Goblin.Tapped = true
