@@ -1,0 +1,49 @@
+# Enthralling Victor, {3}{R}: "When this creature enters, gain control of target creature an opponent controls with power 2 or less until
+# end of turn. Untap that creature. It gains haste until end of turn." Grizzly Bears has power exactly 2, so it qualifies (CR 208.1). On
+# turn 7 Bot1 casts Victor and its trigger takes the Bears: untapped and hasty, the Bears attack Bot2 for 2. On turn 8 it is Bot2's again.
+
+[Bot1 Deck]
+Mountain x4
+Enthralling Victor
+Mountain x15
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Enthralling Victor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+Bot1.Attack(Grizzly Bears > Bot2)
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+? Bot1.Battlefield.Grizzly Bears = (absent)
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Forest; Forest; Grizzly Bears
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Enthralling Victor
