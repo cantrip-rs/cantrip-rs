@@ -1,0 +1,8 @@
+{
+  "name": "Trench Wurm",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Wurm",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{2}{R}, {T}: Destroy target nonbasic land."
+}
