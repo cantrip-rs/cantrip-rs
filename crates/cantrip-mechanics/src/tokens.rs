@@ -1665,6 +1665,17 @@ pub static WALL_0_4_DEFENDER: CardDef = CardDef {
     ..token!(Wall)
 };
 
+/// The 0/3 white Wall creature token with defender (CR 111.1, 111.4). Teyo, the Shieldmage and Rammas Echor, Ancient Shield make it.
+pub static WALL_0_3_WHITE_DEFENDER: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(0),
+    toughness: Some(3),
+    keywords: Keywords::of(&[Keyword::Defender]),
+    text: "Defender",
+    ..token!(Wall)
+};
+
 /// The 0/2 colorless Wall artifact creature token with defender (CR 111.4). Basalt Golem makes it when its blocker is sacrificed.
 pub static WALL_0_2_ARTIFACT_DEFENDER: CardDef = CardDef {
     colors: Some(ColorSet::NONE),

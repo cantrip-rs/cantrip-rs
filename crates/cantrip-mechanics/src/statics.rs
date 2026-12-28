@@ -1327,6 +1327,21 @@ pub fn opponents_cant_cast_spells_during_your_turn(q: &dyn Query, asker: &Asker,
     !(q.state().turn.active == asker.controller && caster != asker.controller)
 }
 
+/// "During your turn, your opponents can't ... activate abilities of artifacts, creatures, or enchantments" (CR 101.2, 602.5)
+/// as a `CardDef::activation_rules` entry. Judged on the source as it is now, on the battlefield: a card in a hand or graveyard
+/// is no artifact, creature or enchantment permanent, so its cycling, channel or unearth still works. Mana abilities are barred
+/// too (the text has no exception), loyalty abilities of a permanent that is no such type and special actions (CR 116.2) stay
+/// allowed. "Your opponents" is the activator, not the source's controller: an ability any player may activate (Armageddon
+/// Clock's, CR 602.2) is barred to an opponent on a Clock this player controls, and this player may still activate the one on a
+/// Clock an opponent controls. Grand Abolisher and Myrel, Shield of Argive print it.
+pub fn opponents_cant_activate_permanent_abilities_during_your_turn(q: &dyn Query, asker: &Asker, activator: PlayerId, source: ObjectId, _: &ActivatedDef) -> bool {
+    let chars = q.chars(source);
+    !(q.state().turn.active == asker.controller
+        && activator != asker.controller
+        && q.is_on_battlefield(source)
+        && (chars.is(CardType::Artifact) || chars.is(CardType::Creature) || chars.is(CardType::Enchantment)))
+}
+
 /// "Players can't play lands" (CR 101.2, 305.1) as a `CardDef::land_play_rules` entry: any player, any land, from anywhere and
 /// whatever allows the play. A land put onto the battlefield is not played (the ruling). Worms of the Earth and Territorial Dispute
 /// print it.
