@@ -1,0 +1,55 @@
+# Step Through, "Return two target creatures to their owners' hands" (CR 115.1): it takes exactly two targets. Bot1 casts it on
+# turn 3 with five mana, one Island's U and the moxen paying the rest, {3}{U}{U}. One target and three targets are refused; two
+# Bot2 creatures, Memnite and Ornithopter, go to Bot2's hand, and Memnite#2 stays on the battlefield.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Step Through
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Ornithopter
+Plains x4
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Step Through.Cast
+! Bot1.Target(Bot2.Battlefield.Memnite#1)
+! Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Memnite#2; Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Memnite#1; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Step Through
+Bot1.Hand.Count = 1
+Bot2.Battlefield = Memnite
+Bot2.Battlefield.Count = 1

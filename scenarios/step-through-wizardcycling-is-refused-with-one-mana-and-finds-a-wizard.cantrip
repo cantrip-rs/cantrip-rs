@@ -1,0 +1,39 @@
+# Step Through's Wizardcycling {2} (CR 702.29e): one Island is one mana, so the ability is refused. With Mox Pearl added it is paid
+# exactly, and the search finds Snapcaster Mage, a Wizard, while Metallic Sliver, in the library but not a Wizard, is refused.
+# Step Through is discarded.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Step Through
+Island
+Island
+Island
+Island
+Metallic Sliver
+Snapcaster Mage
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Step Through.Activate(Ability: Wizardcycling; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Step Through.Activate(Ability: Wizardcycling)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Metallic Sliver)
+Bot1.Search(Snapcaster Mage)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Step Through
+Bot1.Hand.Count = 5
+Bot1.Shuffles = 1
