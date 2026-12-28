@@ -356,6 +356,10 @@ class MemoryTest(unittest.TestCase):
     def test_a_build_goes_on_with_fewer_jobs(self):
         self.assertEqual(((0, "ok"), [None, "4"]), self.cargo(self.BUILD, (0, "ok")))
 
+    def test_a_library_that_could_not_be_mapped_is_memory_too(self):
+        ran = (101, "error: crate `cantrip_cards` required to be available in rlib format, but was not found in this form")
+        self.assertEqual(((0, "ok"), [None, "4"]), self.cargo(ran, (0, "ok")))
+
     def test_a_build_that_never_has_memory_is_the_machines(self):
         self.assertEqual(("machine", [None, "4", "2"]), self.cargo(self.BUILD, self.BUILD, self.BUILD))
 

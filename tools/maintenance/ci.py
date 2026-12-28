@@ -95,7 +95,9 @@ class Refused(Exception):
 
 # What rustc, the linker and Windows say of a build when memory (or the paging file) ran out.
 OUT_OF_MEMORY = re.compile(r"os error 1455|paging file is too small|memory allocation of \d+ bytes failed|"
-                           r"LLVM ERROR: out of memory|LNK1102")
+                           r"LLVM ERROR: out of memory|LNK1102|"
+                           # a library built a moment ago that could not be mapped
+                           r"required to be available in \w+ format, but was not found in this form")
 
 
 class InfraError(Exception):
