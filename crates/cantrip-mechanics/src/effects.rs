@@ -3935,6 +3935,50 @@ pub fn each_opponent_discards_cards<const N: u32>(g: &mut dyn Game, item: &Stack
     Ok(())
 }
 
+/// "Each player discards N cards" (CR 701.9, 101.4): every player still in the game chooses `N` cards of their hand (all of it if
+/// fewer), in turn order from the active player, and the cards are discarded together. Delirium Skeins (three) and Rankle's Prank
+/// (two) print it.
+pub fn each_player_discards_cards<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    crate::each_discards_cards(g, &players, item.object, N)?;
+    Ok(())
+}
+
+/// "Target player discards N cards and loses L life" (CR 701.9a, 119.3): the player the first target names chooses the cards (all of
+/// the hand if it holds fewer), they are discarded, and that player loses the life. Nothing happens if the target is no longer a
+/// legal one (CR 608.2b). Mental Agony and Davriel's Shadowfugue print it of two cards and two life.
+pub fn target_player_discards_cards_and_loses_life<const N: u32, const L: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if let Some(player) = crate::targets::player(g, item, 0) {
+        crate::discard_chosen(g, player, item.object, N)?;
+        g.lose_life(player, L);
+    }
+    Ok(())
+}
+
+/// "Destroy target [permanent]. Its controller discards a card" (CR 701.8a, 701.9a, 608.2c): the permanent's controller as the spell
+/// resolves, read before it is destroyed, chooses and discards a card, whether or not it was destroyed (an indestructible one
+/// stays, and its controller discards all the same). Nothing happens if the target is no longer a legal one (CR 608.2b).
+/// Assassin's Strike (a creature) and Desecrated Earth (a land) print it.
+pub fn destroy_first_target_then_its_controller_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let its_controller = g.controller(permanent);
+    crate::destroy_target(g, item, 0);
+    crate::discard_chosen(g, its_controller, item.object, 1)?;
+    Ok(())
+}
+
+/// "Draw N cards. If you control no artifacts, discard a card" (CR 121.1, 701.9a, 608.2c): the controller draws, and
+/// then, if they control no artifact, chooses and discards a card, one just drawn or not; with an artifact they can't discard.
+/// Artificer's Epiphany (two) and Tezzeret's Ambition (three) print it.
+pub fn draw_n_then_discard_a_card_if_you_control_no_artifacts<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    g.draw(item.controller, N);
+    let asker = Asker::spell(item.object, item.controller);
+    if crate::statics::you_control_no_card_type::<{ CardType::Artifact as u8 }, false>(&*g, &asker) {
+        crate::discard_chosen(g, item.controller, item.object, 1)?;
+    }
+    Ok(())
+}
+
 /// "Each player discards a card" (CR 701.9, 101.4): every player still in the game chooses in turn order from the active player
 /// and the cards are discarded together; one with no card in hand does not discard. Rotting Rats, Liliana of the Veil and
 /// Geier Reach Sanitarium print it.
@@ -6192,6 +6236,17 @@ pub fn return_first_target_to_hand(g: &mut dyn Game, item: &StackItem) -> Result
     Ok(())
 }
 
+/// "Return target permanent to its owner's hand. Then that player discards a card" (CR 701.9a, 608.2c): the owner of the permanent, as
+/// it was when the spell resolved, chooses and discards a card once the permanent is in their hand. Nothing happens if the target is
+/// no longer a legal one (CR 608.2b). Recoil and Dinrova Horror print it.
+pub fn return_first_target_to_hand_then_its_owner_discards_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(permanent) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let owner = g.obj(permanent).owner;
+    g.return_to_hand(&[permanent]);
+    crate::discard_chosen(g, owner, item.object, 1)?;
+    Ok(())
+}
+
 /// "Return [up to one] target [permanent] to its owner's hand. If you controlled it, ..." (CR 400.3, 608.2h): returns the first
 /// target and says whether the ability's controller controlled it, read as the effect resolves and before it leaves (CR 608.2h).
 /// False when there was no target or it is no longer a legal one (CR 608.2b). Boomerang Basics and Hotshot Investigators print it.
@@ -8367,6 +8422,14 @@ pub fn add_one_each_of_two_kinds<const A: u8, const B: u8>(g: &mut dyn Game, ite
 /// Transmutation and Twisted Image print this effect.
 pub fn switch_power_toughness_this_turn(g: &mut dyn Game, source: ObjectId, creature: ObjectId) {
     g.add_effect(source, creature, EffectKind::SwitchPt, Duration::EndOfTurn);
+}
+
+/// "Switch this creature's power and toughness until end of turn" (CR 613.4d, 611.2a): the ability's own source, in layer 7d, after
+/// every other change to them, one made later this turn included. Each switch is its own, so two put the numbers back.
+/// Aquamoeba, Valakut Fireboar and Wandering Fumarole print it.
+pub fn switch_this_power_and_toughness(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    switch_power_toughness_this_turn(g, item.object, item.object);
+    Ok(())
 }
 
 /// Triskelion and Walking Ballista both remove a +1/+1 counter to deal one damage to any target (CR 602.2, 115.4).

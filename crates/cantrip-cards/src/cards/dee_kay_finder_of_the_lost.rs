@@ -2,14 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{attractions, choose, effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever you roll a 4, you may tap or untap target artifact or creature." The target is chosen as the trigger goes on the
-/// stack (CR 603.3d), and as it resolves its controller chooses Tap, Untap or Do nothing (`choose::may_tap_or_untap_target`,
-/// CR 608.2d, 701.26); nothing if the target is gone (CR 608.2b).
-fn tap_or_untap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let card = g.card_id(&CARD);
-    choose::may_tap_or_untap_target(g, item, card)
-}
-
 pub static CARD: CardDef = CardDef {
     labels: choose::TAP_OR_UNTAP,
     abilities: &[
@@ -21,7 +13,7 @@ pub static CARD: CardDef = CardDef {
         ),
         triggered(
             when_asked(EventMask::DIE_ROLLED, triggers::you_roll_a::<4>),
-            tap_or_untap,
+            choose::may_tap_or_untap_its_target,
             "Whenever you roll a 4, you may tap or untap target artifact or creature.",
         )
         .targets(&[targets::ARTIFACT_OR_CREATURE]),

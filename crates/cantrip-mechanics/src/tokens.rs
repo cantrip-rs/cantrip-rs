@@ -3793,6 +3793,13 @@ pub static CITIZEN_1_1_WHITE: CardDef = CardDef {
     ..token!(Citizen)
 };
 
+/// "Create N 1/1 white Citizen creature tokens" (CR 701.7a): all at once, as one event, for the controller. Icatian Crier (two) and
+/// Icatian Town (four) print it; each lists `CITIZEN_1_1_WHITE` in its `EXTRA`.
+pub fn create_white_citizens<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create(g, item.controller, &CITIZEN_1_1_WHITE, N)?;
+    Ok(())
+}
+
 /// The 1/1 white Dog creature token. Release the Dogs and Krovod Haunch make it.
 pub static DOG: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),

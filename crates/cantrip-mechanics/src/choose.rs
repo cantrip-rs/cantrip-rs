@@ -923,6 +923,12 @@ pub fn may_tap_or_untap_target(g: &mut dyn Game, item: &StackItem, card: CardId)
     may_tap_or_untap_target_in_slot(g, item, card, 0)
 }
 
+/// `may_tap_or_untap_target` by the labels of the card whose ability this is (`StackItem::ability`), a spell's own among them: the
+/// effect of a card that prints nothing more. Twiddle, Pestermite and Mind Over Matter print it.
+pub fn may_tap_or_untap_its_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    may_tap_or_untap_target(g, item, item.ability.card)
+}
+
 /// `may_tap_or_untap_target` for the target in `slot`, for a spell with several ("you may tap or untap target permanent, then
 /// you may tap or untap another target permanent"): each slot is judged and chosen on its own (CR 608.2b, 608.2d). Hidden
 /// Strings prints it twice.
