@@ -1,0 +1,7 @@
+{
+  "name": "Inspirit, Flagship Vessel",
+  "manaCost": "{U}{R}{W}",
+  "type": "Legendary Artifact — Spacecraft",
+  "stationPt": "5/5",
+  "oracleText": "Station (Tap another creature you control: Put charge counters equal to its power on this Spacecraft. Station only as a sorcery. It's an artifact creature at 8+.)\n1+ | At the beginning of combat on your turn, put your choice of a +1/+1 counter or two charge counters on up to one other target artifact.\n8+ | Flying\nOther artifacts you control have hexproof and indestructible."
+}

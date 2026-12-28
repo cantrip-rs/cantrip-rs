@@ -1,0 +1,92 @@
+# Inspirit, Flagship Vessel: Station (CR 702.184) with Memnite to one charge counter turns on the 1+ striation: at the beginning of combat,
+# your choice of a +1/+1 counter or two charge counters on up to one other target artifact. Turn 1: two charge counters on Mox Pearl. Turn
+# 3: a +1/+1 counter on Ornithopter; then Colossal Dreadmaw stations it to seven, still one short of 8+: no creature, and nothing has
+# hexproof. Turn 5: Memnite makes it eight: a flying 5/5 artifact creature, and your other artifacts (not Inspirit, not Bot2's) have hexproof
+# and indestructible.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Black Lotus
+Inspirit, Flagship Vessel
+Memnite
+Colossal Dreadmaw
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Inspirit, Flagship Vessel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inspirit, Flagship Vessel.Activate(Ability: Station)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inspirit, Flagship Vessel.Counters.Charge = 1
+[T1 Bot1.BeginCombat]
+! Bot1.Target(Inspirit, Flagship Vessel)
+Bot1.Target(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Two charge counters)
+? Bot1.Battlefield.Mox Pearl.Counters.Charge = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(A +1/+1 counter)
+? Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Inspirit, Flagship Vessel.Activate(Ability: Station)
+Bot1.Choose(Colossal Dreadmaw)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Inspirit, Flagship Vessel.Counters.Charge = 7
+? Bot1.Battlefield.Inspirit, Flagship Vessel.Types = Artifact
+? Bot1.Battlefield.Inspirit, Flagship Vessel.Keywords = (absent)
+? Bot1.Battlefield.Mox Pearl.Keywords = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Inspirit, Flagship Vessel.Activate(Ability: Station)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Inspirit, Flagship Vessel.Counters.Charge = 8
+Bot1.Battlefield.Inspirit, Flagship Vessel.Types = Artifact; Creature
+Bot1.Battlefield.Inspirit, Flagship Vessel.Keywords = Flying
+Bot1.Battlefield.Inspirit, Flagship Vessel.Power = 5
+Bot1.Battlefield.Inspirit, Flagship Vessel.Toughness = 5
+Bot1.Battlefield.Mox Pearl.Keywords = Hexproof; Indestructible
+Bot1.Battlefield.Ornithopter.Keywords = Flying; Hexproof; Indestructible
+Bot2.Battlefield.Mox Jet.Keywords = (absent)
+Bot1.Battlefield.Colossal Dreadmaw.Keywords = Trample
