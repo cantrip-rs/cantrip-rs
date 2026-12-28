@@ -1,0 +1,11 @@
+{
+  "name": "Harvester of Souls",
+  "manaCost": "{4}{B}{B}",
+  "type": "Creature — Demon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhenever another nontoken creature dies, you may draw a card.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
