@@ -1,0 +1,62 @@
+# Struggle for Project Purity, Enclave (CR 508.3d, 122.1i): Bot2 attacks Bot1 with two Raging Goblins and Bot1's Dack Fayden with
+# Memnite: one trigger, and Bot2 gets four rad counters, the attacker of the planeswalker not counted. Removing an attacker in response
+# changes nothing (the card's ruling). Brotherhood's ability is absent.
+
+[Bot1 Deck]
+Struggle for Project Purity
+Lightning Bolt
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Mountain
+Dack Fayden
+Island x20
+
+[Bot2 Deck]
+Raging Goblin
+Raging Goblin
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Struggle for Project Purity.Cast
+Bot1.Name(Enclave)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dack Fayden.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin#1 > Bot1; Raging Goblin#2 > Bot1; Memnite > Dack Fayden)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Raging Goblin#1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Rad = 4
+
+[Expect]
+Bot2.Rad = 4
+Bot2.Battlefield.Raging Goblin.Tapped = true

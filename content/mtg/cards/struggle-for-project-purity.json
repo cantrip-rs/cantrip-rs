@@ -1,0 +1,6 @@
+{
+  "name": "Struggle for Project Purity",
+  "manaCost": "{3}{U}",
+  "type": "Enchantment",
+  "oracleText": "As this enchantment enters, choose Brotherhood or Enclave.\n• Brotherhood — At the beginning of your upkeep, each opponent draws a card. You draw a card for each card drawn this way.\n• Enclave — Whenever a player attacks you with one or more creatures, that player gets twice that many rad counters."
+}

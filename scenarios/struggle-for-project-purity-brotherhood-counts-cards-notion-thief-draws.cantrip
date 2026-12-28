@@ -1,0 +1,39 @@
+# Brotherhood counts cards drawn this way (CR 614.6): with Notion Thief the opponent's draw is replaced by Bot1 drawing, one card
+# was drawn this way, so Bot1 draws one more - two cards where the opponent drew none.
+
+[Bot1 Deck]
+Struggle for Project Purity
+Notion Thief
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Notion Thief.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Struggle for Project Purity.Cast
+Bot1.Name(Brotherhood)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7

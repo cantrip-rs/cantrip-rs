@@ -1,0 +1,44 @@
+# Struggle for Project Purity, Brotherhood (CR 503.1, 121.2c), three players: at Bot1's next upkeep each opponent draws a card
+# and Bot1 draws two, then its normal draw. Bot2 attacking Bot1 before that triggers nothing: Enclave was not chosen.
+
+[Bot1 Deck]
+Struggle for Project Purity
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Raging Goblin
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Struggle for Project Purity.Cast
+Bot1.Name(Brotherhood)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin > Bot1)
+? Stack.Count = 0
+[T4 Bot1.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Hand.Count = 6
+Bot2.Hand.Count = 7
+Bot3.Hand.Count = 8
