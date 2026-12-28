@@ -1,0 +1,43 @@
+# Magical Hack changes Forest to Island in the text of Fruition (CR 612.2). Bot1 controls two Islands and Bot2 one, and no Forest
+# is on the battlefield, so Bot1 gains 3 life.
+
+[Bot1 Deck]
+Fruition
+Magical Hack
+Island
+Island
+Mox Emerald
+Mox Sapphire
+Wastes x20
+
+[Bot2 Deck]
+Island
+Wastes x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Fruition.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Magical Hack.Cast(Fruition)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Forest)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20

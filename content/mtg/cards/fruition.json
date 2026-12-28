@@ -1,0 +1,6 @@
+{
+  "name": "Fruition",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "You gain 1 life for each Forest on the battlefield."
+}

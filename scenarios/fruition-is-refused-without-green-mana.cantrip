@@ -1,0 +1,24 @@
+# Fruition costs {G}. Bot1 has only a Plains and an Island on the battlefield on turn 3, so it cannot pay the green and the cast is refused.
+# Bot1's life stays at 20 (CR 118.3, 601.2h).
+
+[Bot1 Deck]
+Plains
+Fruition
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Fruition.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Stack.Count = 0
