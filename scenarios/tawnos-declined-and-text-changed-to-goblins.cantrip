@@ -1,0 +1,71 @@
+# Tawnos, the Toymaker (CR 608.2d, 612.2): declined, no copy. With Bird turned into Goblin in his text, a Birds of Paradise asks
+# nothing and a Mons's Goblin Raiders is copied; Nameless Inversion, a kindred instant of every creature type, asks nothing, being no
+# creature spell. Nor does Bot2's Birds of Paradise.
+
+[Bot1 Deck]
+Tawnos, the Toymaker
+Black Lotus
+Mox Sapphire
+Artificial Evolution
+Birds of Paradise
+Mox Emerald
+Birds of Paradise
+Mox Ruby
+Mons's Goblin Raiders
+Nameless Inversion
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Birds of Paradise
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tawnos, the Toymaker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Birds of Paradise.Cast
+? Stack.Count = 1
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Tawnos, the Toymaker)
+Bot1.Pass
+Bot1.Modes(Bird)
+Bot1.Modes(Goblin)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Birds of Paradise.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Birds of Paradise#1.Activate(Color: Black)
+Bot1.Hand.Nameless Inversion.Cast(Bot2.Battlefield.Birds of Paradise)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Mons's Goblin Raiders#1.Types = Creature; Artifact
+Bot1.Battlefield.Mons's Goblin Raiders#2.Types = Creature
+Bot2.Battlefield.Birds of Paradise = (absent)

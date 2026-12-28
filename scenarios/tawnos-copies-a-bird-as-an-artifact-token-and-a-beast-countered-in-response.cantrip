@@ -1,0 +1,79 @@
+# Tawnos, the Toymaker (CR 707.9b, 707.10, 707.10f): "Whenever you cast a Beast or Bird creature spell, you may copy it, except the
+# copy is an artifact in addition to its other types." A Birds of Paradise is copied into an artifact token; a Clone of that
+# token is an artifact too, since it is part of the copiable values. An Enormous Baloth (a Beast) countered by Counterspell is
+# still copied, as it last was on the stack. A Grizzly Bears, no Beast or Bird, asks nothing.
+
+[Bot1 Deck]
+Tawnos, the Toymaker
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Birds of Paradise
+Clone
+Grizzly Bears
+Black Lotus
+Enormous Baloth
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tawnos, the Toymaker.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Birds of Paradise.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Birds of Paradise#1)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Enormous Baloth.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Enormous Baloth)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Birds of Paradise#1.Types = Creature; Artifact
+Bot1.Battlefield.Birds of Paradise#2.Types = Creature
+Bot1.Battlefield.Birds of Paradise#3.Types = Creature; Artifact
+Bot1.Battlefield.Enormous Baloth.Types = Creature; Artifact
+Bot1.Battlefield.Enormous Baloth.Power = 7
+Bot1.Graveyard = Enormous Baloth; Black Lotus; Black Lotus; Black Lotus; Black Lotus
