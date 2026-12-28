@@ -1,0 +1,52 @@
+# Trailtracker Scout: "Whenever you expend 8, return up to one target permanent card from your graveyard to your hand."
+# The Scout ({1}{G}) and Lightning Bolt ({R}) spend three before Durkwood Boars ({4}{G}) spends the eighth mana, all in one
+# turn (CR 700.14). The Bolt is in the graveyard too, but no permanent card: only the sacrificed Black Lotus is a target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Trailtracker Scout
+Lightning Bolt
+Durkwood Boars
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trailtracker Scout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Durkwood Boars.Cast
+! Bot1.Target(Lightning Bolt)
+Bot1.Target(Black Lotus)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Black Lotus.Colors.Count = 0
+Bot1.Graveyard = Lightning Bolt
+Bot2.Life = 17

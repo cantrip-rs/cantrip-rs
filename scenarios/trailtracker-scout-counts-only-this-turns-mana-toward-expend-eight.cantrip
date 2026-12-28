@@ -1,0 +1,60 @@
+# Trailtracker Scout: expend counts the mana spent on spells during one turn (CR 700.14). A Lightning Bolt cast on turn 3
+# is not counted on turn 7, where the Scout ({1}{G}) and Durkwood Boars ({4}{G}) spend only seven: nothing triggers. Sol Ring's {1} is the
+# eighth, and "up to one target" may be none: the Black Lotus stays in the graveyard (CR 115.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Mox Jet
+Trailtracker Scout
+Lightning Bolt
+Durkwood Boars
+Mox Sapphire
+Mox Pearl
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Trailtracker Scout.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Durkwood Boars.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Target()
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Trailtracker Scout.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Graveyard = Black Lotus; Lightning Bolt

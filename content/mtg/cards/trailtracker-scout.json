@@ -1,0 +1,8 @@
+{
+  "name": "Trailtracker Scout",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Raccoon Scout",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Add one mana of any color.\nWhenever you expend 8, return up to one target permanent card from your graveyard to your hand. (You expend 8 as you spend your eighth total mana to cast spells during a turn.)"
+}
