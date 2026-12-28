@@ -1,0 +1,51 @@
+# Flint Golem: "Whenever this creature becomes blocked, defending player mills three cards." In a three-player game it attacks
+# Bot3, and two Llanowar Elves block it. It becomes blocked once, however many creatures block (CR 509.3c), so Bot3, the
+# defending player, mills three and not six. Bot2 mills nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Flint Golem
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Forest
+Mox Emerald
+Llanowar Elves x2
+Forest x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Flint Golem.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Forest.Play
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Forest.Activate
+Bot3.Hand.Llanowar Elves#1.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Llanowar Elves.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Flint Golem > Bot3)
+Bot3.Block(Llanowar Elves#1 > Flint Golem; Llanowar Elves#2 > Flint Golem)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot3.Graveyard.Count = 3
+Bot1.AssignDamage(Flint Golem > Llanowar Elves#1: 1; Flint Golem > Llanowar Elves#2: 1)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 20
+Bot3.Library.Count = 9
+Bot3.Graveyard.Count = 5
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 12
