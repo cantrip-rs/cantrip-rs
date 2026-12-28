@@ -1,0 +1,120 @@
+# Ajani Fells the Godsire in a two-player game. Bot2 casts Llanowar Elves on T2 and Zygon Infiltrator (a 3/2) on T6. Bot1 casts Ajani on T7
+# with four lands and its Llanowar Elves (five mana). Chapter I (T7): Zygon Infiltrator (power exactly 3) is the only legal target, as
+# Bot2's Llanowar Elves has power 1, so it is chosen for Bot1 and exiled.
+# Chapter II (T9): the Cat Warrior token is made and Bot1 puts the
+# vigilance counter on its Llanowar Elves. Chapter III (T11): the Elves gains double strike until end of turn, and is back to plain
+# vigilance on T13. Ajani is sacrificed after chapter III.
+
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Ajani Fells the Godsire
+Plains
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Zygon Infiltrator
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Zygon Infiltrator.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ajani Fells the Godsire.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Zygon Infiltrator = (absent)
+? Bot1.Battlefield.Ajani Fells the Godsire.Counters.Lore = 1
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Count = 6
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ajani Fells the Godsire.Counters.Lore = 2
+? Bot1.Battlefield.Cat Warrior Token.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Keywords = Vigilance
+? Bot1.Battlefield.Count = 7
+? Bot1.Battlefield.Llanowar Elves.Counters.Vigilance = 1
+[T11 Bot1.Main1]
+! Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = DoubleStrike; Vigilance
+? Bot1.Battlefield.Ajani Fells the Godsire = (absent)
+? Bot1.Graveyard = Ajani Fells the Godsire
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+? Bot1.Battlefield.Llanowar Elves.Keywords = Vigilance
+
+[Expect]
+Bot1.Battlefield.Ajani Fells the Godsire = (absent)
+Bot1.Graveyard = Ajani Fells the Godsire
+Bot1.Battlefield.Cat Warrior Token.Power = 2
+Bot1.Battlefield.Cat Warrior Token.Toughness = 1
+Bot1.Battlefield.Llanowar Elves.Keywords = Vigilance
+Bot1.Battlefield.Llanowar Elves.Counters.Vigilance = 1
+Bot2.Battlefield.Zygon Infiltrator = (absent)
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Bot2.Battlefield.Count = 4
+Stack.Count = 0
