@@ -1,0 +1,29 @@
+# Floodhound's {3} is paid in full: Bot1 has only two mana sources on turn 3 (Mox Sapphire and Mox Jet), so the ability is refused
+# and Floodhound stays untapped with no Clue.
+
+[Bot1 Deck]
+Floodhound
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Floodhound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Floodhound.Activate(Ability: Investigate; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Floodhound.Tapped = false
