@@ -1,0 +1,72 @@
+# Complete the Circuit on the opponent's turn: "You may cast sorcery spells this turn as though they had flash" (CR 702.8a). Artifist Acumen, a
+# sorcery, cannot be cast at the beginning of Bot1's own combat on turn 5, nor on Bot2's turn 6 before the Circuit has resolved. Bot1 casts the
+# Circuit on turn 6 with three Islands and Black Lotus. After it Ornithopter, a creature spell that costs nothing, is still refused, and
+# Artifist Acumen (Mox Ruby) can be cast. It is the next sorcery, so it is copied twice (CR 603.7b): three draws in all. On turn 8 the
+# permission has ended and the second Acumen is refused.
+
+[Bot1 Deck]
+Island
+Mox Ruby
+Black Lotus
+Complete the Circuit
+Artifist Acumen
+Artifist Acumen
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.BeginCombat]
+! Bot1.Hand.Artifist Acumen.Cast
+[T6 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Artifist Acumen.Cast
+Bot1.Hand.Complete the Circuit.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot2.Pass
+? Turn = 6
+! Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Artifist Acumen.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 3
+? Bot1.Library.Count = 18
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 15
+[T8 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Artifist Acumen.Cast
+
+[Expect]
+Turn = 8
+Stack.Count = 0
+Bot1.Library.Count = 14
+Bot1.Hand = Artifist Acumen; Island; Island; Island; Island; Ornithopter
