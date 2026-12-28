@@ -1,0 +1,72 @@
+# Endrek Sahr, Master Breeder: Gray Ogre (mana value 3) makes three 1/1 black Thrulls, Universal Automaton (1) one, and the
+# Automaton, a changeling, is a Thrull itself: five. Goblin Piker (2) makes two more. Seven Thrulls trigger the state trigger; Bot2 bolts one with it on the stack, and Endrek Sahr is sacrificed anyway (the ruling).
+# Casting Endrek Sahr himself makes none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Endrek Sahr, Master Breeder
+Gray Ogre
+Mountain
+Universal Automaton
+Goblin Piker
+Mountain x14
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Endrek Sahr, Master Breeder.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gray Ogre.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Thrull Token#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Endrek Sahr, Master Breeder.Power = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Endrek Sahr, Master Breeder; Black Lotus
+Bot1.Battlefield.Thrull Token#1.Power = 1
+Bot1.Battlefield.Thrull Token#1.Toughness = 1
+Bot1.Battlefield.Thrull Token#1.Colors = Black

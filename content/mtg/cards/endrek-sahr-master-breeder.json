@@ -1,0 +1,8 @@
+{
+  "name": "Endrek Sahr, Master Breeder",
+  "manaCost": "{4}{B}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a creature spell, create X 1/1 black Thrull creature tokens, where X is that spell's mana value.\nWhen you control seven or more Thrulls, sacrifice Endrek Sahr."
+}
