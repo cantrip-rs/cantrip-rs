@@ -1,0 +1,58 @@
+# Primal Command, modes 1 and 4: Bot1 gains 7 life (20 to 27) and searches for a creature card, which is revealed,
+# put into hand, and the library shuffled. Modes 1 and 4 must be the two chosen; one mode or three are refused.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Primal Command
+Island
+Island
+Island
+Island
+Phyrexian Walker
+Island x8
+Phyrexian Walker
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Primal Command.Cast
+! Bot1.Modes(1)
+! Bot1.Modes(1; 2; 4)
+Bot1.Modes(1; 4)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Phyrexian Walker; Phyrexian Walker)
+! Bot1.Search(Island)
+Bot1.Search(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 27
+Bot1.Battlefield = Gleemox; Gleemox
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 9
+Bot1.Revealed = Phyrexian Walker
+Bot1.Shuffles = 1
+Stack.Count = 0

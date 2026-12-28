@@ -1,0 +1,41 @@
+# Primal Command, modes 1 and 3, both with Bot2 as the target player: Bot2 gains 7 life, and Bot2's graveyard (Black Lotus) is
+# shuffled into Bot2's library. Bot1's own life, graveyard and library are untouched.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Gleemox
+Primal Command
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Island x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot2.Graveyard = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Primal Command.Cast
+Bot1.Modes(1; 3)
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 27
+Bot2.Graveyard.Count = 0
+Bot2.Library.Count = 8
+Bot2.Shuffles = 1
+Bot1.Graveyard = Primal Command; Black Lotus
+Bot1.Shuffles = 0
