@@ -1,0 +1,82 @@
+# The Locust God: "Whenever you draw a card, create a 1/1 blue and red Insect creature token with flying and haste.
+# {2}{U}{R}: Draw a card, then discard a card. When The Locust God dies, return it to its owner's hand at the beginning of the
+# next end step." (CR 121.2, 603.7). Ancestral Recall's three draws make three Insects; the loot makes one more. Murdered, the God
+# returns to hand at the end step.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+The Locust God
+Ancestral Recall
+Murder
+Mox Ruby
+Black Lotus
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.The Locust God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Insect Token#3.Keywords = Flying; Haste
+? Bot1.Battlefield.Insect Token#3.Colors = Blue; Red
+? Bot1.Battlefield.Insect Token#3.Toughness = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.The Locust God.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Insect Token#4.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.The Locust God)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Murder; The Locust God; Black Lotus; Island; Black Lotus; Ancestral Recall; Black Lotus; Black Lotus
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Hand = The Locust God; Island
+Bot1.Battlefield.Insect Token#5 = (absent)
+Bot1.Graveyard = Murder; Black Lotus; Island; Black Lotus; Ancestral Recall; Black Lotus; Black Lotus
