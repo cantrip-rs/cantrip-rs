@@ -1,0 +1,45 @@
+# No Escape ({2}{U}): Bot2 casts Ornithopter on its turn, and Bot1 answers with No Escape paid by an Island and two Mox Sapphires that were
+# cast on Bot1's first turn. The Ornithopter is countered and exiled (not in Bot2's graveyard), and Bot1 scries 1: the Plains on top
+# goes to the bottom, so the Mountain is the new top card.
+
+[Bot1 Deck]
+No Escape
+Island
+Island
+Mox Sapphire
+Mox Sapphire
+Plains
+Mountain
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+? Stack = Ornithopter
+Bot1.Hand.No Escape.Cast(Stack.Ornithopter)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Arrange( | Plains)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Top = Mountain
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Exile = Ornithopter
+Bot2.Graveyard.Count = 0
+Bot1.Graveyard = No Escape
+Bot1.Library.Top = Mountain

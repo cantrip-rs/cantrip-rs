@@ -1,0 +1,40 @@
+# No Escape ({2}{U}) targets only a creature or planeswalker spell (CR 115.1): Bot2's Lightning Bolt is not a legal target, so the cast
+# is refused and the Bolt resolves. Bot1 has the mana to pay, so the refusal is the target filter, not a cost.
+
+[Bot1 Deck]
+No Escape
+Island
+Island
+Mox Sapphire
+Mox Sapphire
+Plains
+Mountain
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack = Lightning Bolt
+! Bot1.Hand.No Escape.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Life = 17
+Bot1.Hand = No Escape; Island; Plains; Mountain
+Bot2.Graveyard = Lightning Bolt

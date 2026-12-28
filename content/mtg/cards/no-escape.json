@@ -1,0 +1,6 @@
+{
+  "name": "No Escape",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature or planeswalker spell. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.\nScry 1."
+}
