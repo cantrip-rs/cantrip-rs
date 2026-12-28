@@ -1,0 +1,66 @@
+# Unkicked on Bot2's attacking Prodigal Sorcerer: its combat damage to Bot1 is prevented, the damage of its ability isn't. Hill
+# Giant, not targeted, deals 3. Two turns later the Sorcerer deals its 1 in combat.
+
+[Variant]
+Bot1: hand 5; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Falling Timber
+Island
+Island x30
+
+[Bot2 Deck]
+Gleemox x7
+Prodigal Sorcerer
+Hill Giant
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Prodigal Sorcerer > Bot1; Hill Giant > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Falling Timber.Cast
+Bot1.Modes(Cast without)
+Bot1.Target(Bot2.Battlefield.Prodigal Sorcerer)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+? Bot1.Battlefield.Island.Tapped = false
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Prodigal Sorcerer > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 16
+Prevented = 1 Prodigal Sorcerer > Bot1 by Falling Timber

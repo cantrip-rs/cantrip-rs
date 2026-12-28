@@ -1,0 +1,80 @@
+# Falling Timber ({2}{G}) unkicked has one target. Kicked, by sacrificing a land and not Memnite, it has another target: the two
+# must differ, and there is one more, not two. Bot2's Grizzly Bears and Hill Giant deal no combat damage, its Goblin Piker deals 2.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Falling Timber
+Island
+Memnite
+Island x30
+
+[Bot2 Deck]
+Gleemox x8
+Grizzly Bears
+Hill Giant
+Goblin Piker
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Falling Timber.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Goblin Piker.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Hill Giant > Bot1; Goblin Piker > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Falling Timber.Cast
+Bot1.Modes(Kicker—Sacrifice a land)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Hill Giant; Bot2.Battlefield.Goblin Piker)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Choose(Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Falling Timber; Island
+Bot1.Block()
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Prevented = 2 Grizzly Bears > Bot1 by Falling Timber; 3 Hill Giant > Bot1 by Falling Timber
