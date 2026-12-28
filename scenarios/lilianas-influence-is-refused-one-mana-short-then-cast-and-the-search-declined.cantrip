@@ -1,0 +1,52 @@
+# Liliana's Influence ({4}{B}{B}) is refused with 5 mana, one too few, then cast with exactly 6. Bot1 declines the "may": nothing is
+# searched, and Liliana, Death Wielder stays on top of the library, which is not shuffled (CR 701.23, 701.24).
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Swamp
+Liliana's Influence
+Memnite
+Plains
+Liliana, Death Wielder
+Island
+Forest
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Liliana's Influence.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Liliana's Influence.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
+Bot1.Library = Liliana, Death Wielder; Island; Forest
