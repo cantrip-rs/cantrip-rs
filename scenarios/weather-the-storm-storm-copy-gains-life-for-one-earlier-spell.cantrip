@@ -1,0 +1,27 @@
+# Weather the Storm {1}{G}: gain 3 life (CR 119.3); storm (CR 702.40a). Bot1 casts Mox Ruby first, one earlier spell, so one
+# copy is made. The original and the copy each gain 3 life: 20 to 26.
+
+[Bot1 Deck]
+Forest
+Forest
+Mox Ruby
+Weather the Storm
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Weather the Storm.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Graveyard = Weather the Storm
+Stack.Count = 0
