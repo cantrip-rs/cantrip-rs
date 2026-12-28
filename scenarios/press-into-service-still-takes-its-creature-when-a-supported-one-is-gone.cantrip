@@ -1,0 +1,45 @@
+# Press into Service targets Bot1's Memnite with support and Bot2's Grizzly Bears with the steal. Bot2 answers with Murder on
+# the Memnite: that target is illegal and gets no counter, and the rest still happens (CR 608.2b): the Bears is Bot1's, with no
+# counter.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Press into Service
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Murder
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Press into Service.Cast(Ability: Without paying)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield = Omniscience; Grizzly Bears
+Bot2.Battlefield = Omniscience

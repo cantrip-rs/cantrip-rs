@@ -1,0 +1,59 @@
+# Press into Service (5 mana, sorcery): Support 2 puts a +1/+1 counter on each of up to two target creatures, and it gains control of
+# target creature until end of turn, untapped with haste. Bot1 steals Bot2's Mountain Goat (1/1, no counter: it is not a counter
+# target) and puts one counter on its own Memnite, which becomes 2/2. The Goat returns to Bot2 on Bot2's next turn (CR 122.1, 613.1b).
+
+[Bot1 Deck]
+Memnite
+Press into Service
+Mountain x20
+
+[Bot2 Deck]
+Mountain Goat
+Mountain x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Mountain Goat.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Press into Service.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Mountain Goat)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Mountain Goat.Power = 1
+? Bot1.Battlefield.Mountain Goat.Keywords = Haste; Mountainwalk
+? Bot1.Battlefield.Mountain Goat.Tapped = false
+? Bot2.Battlefield.Mountain Goat = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+? Bot1.Battlefield.Mountain Goat = (absent)
+? Bot2.Battlefield.Mountain Goat.Keywords = Mountainwalk
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
