@@ -1,0 +1,64 @@
+# Guul Draz Vampire ({B} 1/1, +2/+1 and intimidate while an opponent has 10 or less life): Bot1 bolts Bot2 on turns 3, 5 and 7, so Bot2
+# goes 20, 17, 14, 11. At 11 Guul Draz is still 1/1 with no intimidate. On turn 9 it attacks unblocked for 1, so Bot2 is at exactly 10 life
+# after combat damage and Guul Draz is 3/2 with intimidate (CR 611.3a: the bonus is judged while the life total is 10, which is "10 or less").
+
+[Bot1 Deck]
+Swamp
+Guul Draz Vampire
+Mountain x4
+Lightning Bolt x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Guul Draz Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 11
+[T8 Bot2.Main1]
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+? Bot2.Life = 11
+? Bot1.Battlefield.Guul Draz Vampire.Power = 1
+Bot1.Attack(Guul Draz Vampire > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+? Bot2.Life = 10
+? Bot1.Battlefield.Guul Draz Vampire.Power = 3
+? Bot1.Battlefield.Guul Draz Vampire.Toughness = 2
+? Bot1.Battlefield.Guul Draz Vampire.Keywords = Intimidate
+
+[Expect]
+Bot2.Life = 10
+Bot1.Battlefield.Guul Draz Vampire.Power = 3
+Bot1.Battlefield.Guul Draz Vampire.Toughness = 2
+Bot1.Battlefield.Guul Draz Vampire.Keywords = Intimidate
