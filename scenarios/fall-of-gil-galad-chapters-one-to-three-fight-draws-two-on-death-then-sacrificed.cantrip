@@ -1,0 +1,117 @@
+# Fall of Gil-galad cast on T5 with two Forests: chapter I scries Island and Mountain, which both stay on top (Bot1 keeps them in that
+# order). Chapter II (T7) puts two +1/+1 counters on Grizzly Bears, making it 4/4. Chapter III (T9) gives Bears "when this creature dies,
+# draw two cards" until end of turn, then Bears fights Bot2's Juggernaut (5/3): both die, the granted ability draws Bot1 two cards, and
+# the Saga is sacrificed after III. "Up to one other target" is refused for Bears itself, and Juggernaut is the only other creature.
+# Bot1 opening hand: Forest x5, Grizzly Bears, Fall of Gil-galad. Bot2 opening hand: Mountain x5, Juggernaut, Lightning Bolt.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Grizzly Bears
+Fall of Gil-galad
+Forest
+Forest
+Plains
+Plains
+Island
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Juggernaut
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Auto Mana]
+Bot2: off
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fall of Gil-galad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Mountain | )
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fall of Gil-galad.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Fall of Gil-galad.Counters.Lore = 2
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Juggernaut.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Juggernaut.Power = 5
+[T9 Bot1.Main1]
+! Bot1.Target(Juggernaut)
+Bot1.Target(Grizzly Bears)
+! Bot1.Target(Grizzly Bears)
+Bot1.Target(Juggernaut)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Bot2.Battlefield.Juggernaut = (absent)
+? Bot1.Battlefield.Fall of Gil-galad = (absent)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 8
+Bot1.Library.Count = 20
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Fall of Gil-galad = (absent)
+Bot2.Battlefield.Juggernaut = (absent)
