@@ -2752,6 +2752,14 @@ fn creature_card_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Targe
 /// "Target creature card in your graveyard". Recurring Nightmare and Metamorphosis Fanatic print it.
 pub const CREATURE_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_card_in_your_graveyard_filter);
 
+fn creature_or_planeswalker_card_in_your_graveyard(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    card_in_your_graveyard(q, asker, t, &[CardType::Creature, CardType::Planeswalker])
+}
+
+/// "Target creature or planeswalker card in your graveyard" (CR 115.1). Elspeth Conquers Death, Liliana, the Repentant and
+/// Archenemy's Charm (one or two of them) print it.
+pub const CREATURE_OR_PLANESWALKER_CARD_IN_YOUR_GRAVEYARD: TargetSpec = target(creature_or_planeswalker_card_in_your_graveyard);
+
 fn another_creature_card_in_your_graveyard_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     another_card_in_your_graveyard(q, asker, t, &[CardType::Creature])
 }
