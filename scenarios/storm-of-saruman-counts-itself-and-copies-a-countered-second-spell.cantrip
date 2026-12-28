@@ -1,0 +1,92 @@
+# Storm of Saruman (rulings 2023-06-16): spells cast before it count, itself among them; the copy may take new targets.
+# Turn 3: Storm is the first spell, a Bolt at Bot2 the second (copied, the copy turned on Bot1) and a third Bolt is not
+# copied. Turn 4: ward {3} counters Bot2's Disenchant. Turn 5: the second spell
+# is countered in response to the trigger and is still copied (CR 608.2h).
+
+[Bot1 Deck]
+Storm of Saruman
+Black Lotus x2
+Mox Ruby x2
+Lightning Bolt x2
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Disenchant
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Storm of Saruman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Storm of Saruman)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 11
+Bot1.Battlefield.Storm of Saruman.ManaValue = 6
+Stack.Count = 0
