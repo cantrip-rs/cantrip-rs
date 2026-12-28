@@ -1,0 +1,32 @@
+# Ravenous Rotbelly: choosing no Zombie, nothing is sacrificed and no reflexive ability triggers (CR 603.12).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Ravenous Rotbelly
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ravenous Rotbelly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Ravenous Rotbelly.Power = 4
+Bot1.Battlefield.Ravenous Rotbelly.Toughness = 5

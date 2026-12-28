@@ -1,0 +1,8 @@
+{
+  "name": "Ravenous Rotbelly",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Zombie Horror",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "When this creature enters, you may sacrifice up to three Zombies. When you sacrifice one or more Zombies this way, each opponent sacrifices that many creatures of their choice."
+}

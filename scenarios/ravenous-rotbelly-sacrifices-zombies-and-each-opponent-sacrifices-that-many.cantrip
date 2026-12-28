@@ -1,0 +1,73 @@
+# Ravenous Rotbelly: sacrificing two Zombies (itself one of them, Grizzly Bears no Zombie) triggers the reflexive ability,
+# and the opponent sacrifices two creatures of their choice.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Walking Corpse
+Ravenous Rotbelly
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Grizzly Bears
+Llanowar Elves
+Memnite
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenous Rotbelly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Walking Corpse; Ravenous Rotbelly)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Llanowar Elves; Memnite)
+
+[Expect]
+Bot1.Battlefield.Walking Corpse = (absent)
+Bot1.Battlefield.Ravenous Rotbelly = (absent)
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Memnite = (absent)

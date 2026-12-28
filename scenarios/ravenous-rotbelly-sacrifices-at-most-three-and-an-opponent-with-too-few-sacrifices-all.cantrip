@@ -1,0 +1,82 @@
+# Ravenous Rotbelly may sacrifice up to three Zombies, never four. With three sacrificed, each of two opponents sacrifices three
+# creatures: Bot2 chooses three of four, Bot3 has only two and sacrifices both (CR 609.3).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Swamp
+Moan of the Unhallowed
+Walking Corpse
+Ravenous Rotbelly
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Memnite x3
+Ornithopter
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Moan of the Unhallowed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Hand.Memnite#1.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ravenous Rotbelly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Walking Corpse; Zombie Token#1; Zombie Token#2; Ravenous Rotbelly)
+Bot1.Choose(Walking Corpse; Zombie Token#1; Zombie Token#2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite#1; Memnite#2; Ornithopter)
+
+[Expect]
+Bot1.Battlefield.Ravenous Rotbelly.Power = 4
+Bot1.Battlefield.Walking Corpse = (absent)
+Bot1.Battlefield.Zombie Token = (absent)
+Bot2.Battlefield = Memnite
+Bot3.Battlefield.Count = 0
