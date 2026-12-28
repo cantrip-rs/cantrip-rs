@@ -1,0 +1,59 @@
+# Sea Gate Stormcaller unkicked on turn 3, with Island, Mox Jet and Island (two blue lands for Sea Gate, the Moxen for the rest). Its
+# delayed ability is for an instant or sorcery with mana value 2 or less (CR 202.3, 603.7b). Bot1 then casts Fireball with X = 2 (mana
+# value 3, one past the limit): no copy, the delayed ability is still waiting (Delayed.Count = 1), and Fireball deals 2 to Bot2 (20 to 18).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Sea Gate Stormcaller
+Fireball
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Sea Gate Stormcaller.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Delayed.Count = 1
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fireball.Cast(X: 2)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Delayed.Count = 1
+? Bot2.Life = 18
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Life = 20

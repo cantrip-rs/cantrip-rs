@@ -1,0 +1,58 @@
+# Sea Gate Stormcaller ({1}{U}, kicker {4}{U}): Bot1 casts it unkicked on turn 1 with Island (U) and Mox Jet (generic). Its enters trigger
+# sets up the delayed ability for the next instant or sorcery with mana value 2 or less cast this turn, carrying one copy (CR 603.7b,
+# 702.33d). Lightning Bolt (mana value 1), cast the same turn with Mox Ruby, is copied once; the copy is aimed at Bot1 (3 to Bot1, 20 to
+# 17), the original at Bot2 (3, 20 to 17).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Sea Gate Stormcaller
+Lightning Bolt
+Fireball
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sea Gate Stormcaller.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Delayed.Count = 1
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
