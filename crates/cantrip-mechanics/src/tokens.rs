@@ -2238,6 +2238,9 @@ pub static CAT: CardDef = CardDef {
     ..token!(Cat)
 };
 
+/// A 2/2 white Cat creature token (CR 111). Ajani, Caller of the Pride and White Sun's Zenith create this exact token.
+pub static CAT_2_2: CardDef = CardDef { power: Some(2), toughness: Some(2), ..CAT };
+
 /// A 2/2 green Cat creature token (CR 111). Esika's Chariot and Jolrael, Mwonvuli Recluse create this exact token.
 pub static CAT_GREEN: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::Green)),

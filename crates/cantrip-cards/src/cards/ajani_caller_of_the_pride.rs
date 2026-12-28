@@ -2,20 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, tokens};
 use cantrip_oracle as oracle;
 
-/// The 2/2 white Cat creature token that the \u{2212}8 makes (CR 111.1).
-pub static CAT: CardDef = CardDef {
-    colors: Some(ColorSet::of(Color::White)),
-    types: TypeSet::of(&[CardType::Creature]),
-    power: Some(2),
-    toughness: Some(2),
-    ..token!(Cat)
-};
-
 /// \u{2212}8: "Create X 2/2 white Cat creature tokens, where X is your life total" (CR 111.1, 107.3c): X is your life total as the ability
 /// resolves (CR 608.2h), made together as one event, none at 0 or less life (CR 107.1b).
 fn create_cats_equal_to_your_life_total(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let life = g.state().player(item.controller).life.max(0) as u32;
-    tokens::create(g, item.controller, &CAT, life)?;
+    tokens::create(g, item.controller, &tokens::CAT_2_2, life)?;
     Ok(())
 }
 
@@ -38,4 +29,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::AJANI_CALLER_OF_THE_PRIDE
 };
 
-pub static EXTRA: &[&CardDef] = &[&CAT];
+pub static EXTRA: &[&CardDef] = &[&tokens::CAT_2_2];
