@@ -1,0 +1,27 @@
+# Furious Reprisal ({3}{R}) is refused with three moxen (three mana) on the battlefield. The moxen resolve first (both players pass),
+# then the sorcery is tried and refused. Bot2 stays at 20 and nothing is cast.
+
+[Bot1 Deck]
+Furious Reprisal
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Furious Reprisal.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Count = 3
