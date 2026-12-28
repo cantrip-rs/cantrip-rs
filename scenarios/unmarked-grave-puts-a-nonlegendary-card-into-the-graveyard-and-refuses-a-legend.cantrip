@@ -1,0 +1,31 @@
+# Unmarked Grave searches for a nonlegendary card only: Isamaru, Hound of Konda, a legend, can't be found, Grizzly Bears can.
+# The card goes to the graveyard, not revealed to the hand, and the library is shuffled (CR 701.23).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Unmarked Grave
+Island x4
+Isamaru, Hound of Konda
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unmarked Grave.Cast
+! Bot1.Search(Isamaru, Hound of Konda)
+Bot1.Search(Grizzly Bears)
+
+[Expect]
+Bot1.Graveyard = Unmarked Grave; Grizzly Bears
+Bot1.Hand.Count = 4
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Searches = 0

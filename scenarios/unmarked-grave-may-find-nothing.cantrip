@@ -1,0 +1,28 @@
+# Unmarked Grave searches for a card with a quality, so Bot1 may find nothing though Grizzly Bears is there (CR 701.23b); the
+# library is shuffled all the same.
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Unmarked Grave
+Island x4
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Unmarked Grave.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Bot1.Graveyard = Unmarked Grave
+Bot1.Library.Count = 21
+Bot1.Shuffles = 1

@@ -1,0 +1,6 @@
+{
+  "name": "Unmarked Grave",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for a nonlegendary card, put that card into your graveyard, then shuffle."
+}
