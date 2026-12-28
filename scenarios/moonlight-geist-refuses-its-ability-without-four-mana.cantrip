@@ -1,0 +1,43 @@
+# Moonlight Geist's {3}{W} ability is not offered on turn 5 right after casting it: the three Plains that paid {2}{W} are tapped, and
+# Black Lotus gives only 3 mana, one short of the four-mana cost. Bot2 has nothing to attack with, so Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Moonlight Geist
+Plains x5
+Plains x20
+[Bot2 Deck]
+Island x7
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moonlight Geist.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Moonlight Geist.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Moonlight Geist.Power = 2
