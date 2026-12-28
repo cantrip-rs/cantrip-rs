@@ -1,0 +1,37 @@
+# Gone Missing costs {4}{U}. Bot1 has no Mox Sapphire, so on turn 3 its only mana is the four Moxen that make no blue mana (Emerald, Jet,
+# Ruby, Pearl): four mana of no blue cannot pay {4}{U}, so the cast is refused. Bot2's Mox Pearl stays on the battlefield and no Clue is
+# made (CR 601.2f, 117.1).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Gone Missing
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Gone Missing.Cast(Bot2.Battlefield.Mox Pearl; Cost: short)
+
+[Expect]
+Bot2.Battlefield.Mox Pearl.Types = Artifact
+Bot1.Battlefield.Clue Token = (absent)
