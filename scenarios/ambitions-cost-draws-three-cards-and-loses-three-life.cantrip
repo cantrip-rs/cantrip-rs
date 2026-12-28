@@ -1,0 +1,39 @@
+# Ambition's Cost: "You draw three cards and lose 3 life." Bot1 casts it on turn 3 with four mana (Mox Jet for B, Mox Pearl, two Plains).
+# Library 27 - 7 - 1 (turn 3 draw) - 3 (spell draws) = 16; life 20 - 3 = 17.
+
+[Bot1 Deck]
+Ambition's Cost
+Mox Jet
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Ambition's Cost.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Library.Count = 16
+Bot1.Graveyard = Ambition's Cost
