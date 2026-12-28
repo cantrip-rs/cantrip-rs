@@ -1,0 +1,44 @@
+# Pain Seer {1}{B} 2/2: "Inspired — Whenever this creature becomes untapped, reveal the top card of your library and put that card into your
+# hand. You lose life equal to that card's mana value" (CR 207.2c, 603.2, 701.20, 119.3). Turn 1: Mox Jet and a Swamp pay for Pain Seer.
+# Turn 3: Bot1 draws a Swamp, does not play it, and Pain Seer attacks Bot2 and is tapped. Turn 5 upkeep: Pain Seer untaps, the trigger puts
+# the top card of the library, Lightning Bolt (mana value 1), into hand, and Bot1 loses 1 life (20 to 19).
+
+[Bot1 Deck]
+Mox Jet
+Pain Seer
+Swamp x5
+Swamp
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Pain Seer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Attack(Pain Seer > Bot2)
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Life = 19
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Pain Seer.Keywords = (absent)

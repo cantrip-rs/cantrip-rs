@@ -1,0 +1,8 @@
+{
+  "name": "Pain Seer",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, reveal the top card of your library and put that card into your hand. You lose life equal to that card's mana value."
+}
