@@ -1,0 +1,71 @@
+# Liberator, Urza's Battlethopter: "You may cast colorless spells and artifact spells as though they had flash. Whenever you
+# cast a spell, if the amount of mana spent to cast that spell is greater than Liberator's power, put a +1/+1 counter on
+# Liberator." In Bot2's upkeep on turn 2 Bot1 may not cast Grizzly Bears (colored, no artifact), but casts Culling Drone
+# (devoid, so colorless, and no artifact): 2 spent against power 1, one counter. Grizzly Bears on turn 3 (2 against 2) does
+# nothing. In Bot2's upkeep on turn 4 Hullcarver (a black artifact) is cast: 1 against 2, no trigger. Trained Armodon on
+# turn 5 (3 against 2) adds the second counter. The Moxen (0 spent) never do.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Liberator, Urza's Battlethopter
+Culling Drone
+Grizzly Bears
+Hullcarver
+Forest
+Trained Armodon
+Swamp x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Liberator, Urza's Battlethopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+[T2 Bot2.Upkeep]
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Culling Drone.Cast
+? Turn = 2
+? Step = Upkeep
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liberator, Urza's Battlethopter.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hullcarver.Cast
+? Turn = 4
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Trained Armodon.Cast
+? Stack.Count = 2
+
+[Expect]
+Bot1.Battlefield.Liberator, Urza's Battlethopter.Power = 3
+Bot1.Battlefield.Liberator, Urza's Battlethopter.Toughness = 4
+Bot1.Battlefield.Liberator, Urza's Battlethopter.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Liberator, Urza's Battlethopter.Keywords = Flash; Flying

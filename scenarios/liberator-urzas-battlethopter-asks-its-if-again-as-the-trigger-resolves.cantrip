@@ -1,0 +1,49 @@
+# Liberator, Urza's Battlethopter: the "if" is asked as the spell is cast and again as the ability resolves (CR 603.4).
+# Grizzly Bears (2 mana) triggers it at power 1; Giant Growth in response (1 mana, no trigger) makes Liberator 4/5, so the
+# ability finds 2 not greater than 4 and puts no counter on. On turn 3 Halo Hopper (mana value 3) is cast by convoking Grizzly
+# Bears and Liberator: only 1 mana was spent on it, which is not greater than 1 (the ruling), and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Liberator, Urza's Battlethopter
+Grizzly Bears
+Giant Growth
+Forest
+Halo Hopper
+Forest x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Liberator, Urza's Battlethopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Liberator, Urza's Battlethopter)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Liberator, Urza's Battlethopter.Power = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Halo Hopper.Cast(Convoke: Grizzly Bears, Liberator, Urza's Battlethopter)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Halo Hopper.Power = 3
+Bot1.Battlefield.Liberator, Urza's Battlethopter.Power = 1
+Bot1.Battlefield.Liberator, Urza's Battlethopter.Counters.PlusOnePlusOne = (absent)
