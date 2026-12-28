@@ -1,0 +1,66 @@
+# Discarded to Tormenting Voice, Hostility goes to the graveyard and then, as its trigger resolves, into Bot1's library. A second
+# one, destroyed on the battlefield by Murder, does the same.
+
+[Variant]
+Bot1: hand 16; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x12
+Hostility x2
+Tormenting Voice
+Murder
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tormenting Voice.Cast
+Bot1.Choose(Hostility)
+? Bot1.Graveyard = Hostility
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard =
+? Bot1.Library.Count = 31
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 29
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hostility.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Hostility)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Murder; Hostility; Tormenting Voice
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Murder; Tormenting Voice
+Bot1.Library.Count = 30

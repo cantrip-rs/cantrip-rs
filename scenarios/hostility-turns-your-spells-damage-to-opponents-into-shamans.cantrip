@@ -1,0 +1,81 @@
+# Hostility ({3}{R}{R}{R}, 6/6 haste). Shock at Bot2 is prevented and two 3/1 red Elemental Shamans with haste come. Shock at
+# Memnite is dealt, as is the ability of Prodigal Sorcerer, no spell, and Bot2's own Shock at Bot1. The Shamans and Hostility attack
+# at once: 12.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Hostility
+Prodigal Sorcerer
+Shock x2
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Memnite
+Shock
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Prodigal Sorcerer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 18
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Hostility.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hostility.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Sorcerer.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Shock
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Battlefield.Elemental Shaman Token#2.Power = 3
+? Bot1.Battlefield.Elemental Shaman Token#2.Toughness = 1
+? Bot1.Battlefield.Elemental Shaman Token#2.Colors = Red
+? Bot1.Battlefield.Elemental Shaman Token#2.Keywords = Haste
+? Bot1.Battlefield.Elemental Shaman Token#3 = (absent)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hostility > Bot2; Elemental Shaman Token#1 > Bot2; Elemental Shaman Token#2 > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 7
+Prevented = 2 Shock > Bot2 by Hostility
