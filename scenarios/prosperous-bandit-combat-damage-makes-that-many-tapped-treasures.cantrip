@@ -1,0 +1,38 @@
+# Prosperous Bandit deals combat damage to a player: "create that many tapped Treasure tokens" (CR 510.2, 111.10a). Turn 1 the Bandit is
+# cast with Mox Ruby, Mox Pearl and a Plains (no offspring). On turn 3 it attacks Bot2 for 2 (first strike, unblocked), so two tapped
+# Treasures appear and Bot2 takes 2 (18).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Plains
+Prosperous Bandit
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Prosperous Bandit.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Attack(Prosperous Bandit > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Treasure Token#1.Token = true
+Bot1.Battlefield.Treasure Token#1.Tapped = true
+Bot1.Battlefield.Treasure Token#2.Tapped = true
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot1.Battlefield.Prosperous Bandit.Keywords = FirstStrike

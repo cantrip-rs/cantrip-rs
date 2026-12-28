@@ -1,0 +1,32 @@
+# Prosperous Bandit cast with offspring ({2}{R} plus {1}, four mana from Mox Ruby, Mox Pearl, Mox Jet and a Plains on turn 1): when it
+# enters, a 1/1 token copy of it is created. The copy is a token, and no Treasure is made because nothing dealt combat damage.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Plains
+Prosperous Bandit
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Prosperous Bandit.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Prosperous Bandit#2.Token = true
+Bot1.Battlefield.Prosperous Bandit#2.Power = 1
+Bot1.Battlefield.Prosperous Bandit#3 = (absent)
+Bot1.Battlefield.Treasure Token = (absent)
