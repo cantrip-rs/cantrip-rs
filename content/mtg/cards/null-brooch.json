@@ -1,0 +1,6 @@
+{
+  "name": "Null Brooch",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{2}, {T}, Discard your hand: Counter target noncreature spell."
+}
