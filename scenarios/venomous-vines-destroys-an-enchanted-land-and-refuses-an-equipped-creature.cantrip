@@ -1,0 +1,53 @@
+# Venomous Vines ({2}{G}{G}, "Destroy target enchanted permanent."): Bot2's Forest, enchanted with its own Wild Growth, is destroyed though it is no
+# creature. Refused: Bot2's Ornithopter, which is equipped with Bonesplitter but has no Aura on it (CR 303.4b, 301.5).
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Jet
+Mox Pearl
+Venomous Vines
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Mox Pearl
+Ornithopter
+Bonesplitter
+Wild Growth
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Forest)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Ornithopter.Power = 2
+! Bot1.Hand.Venomous Vines.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Venomous Vines.Cast(Bot2.Battlefield.Forest)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Wild Growth; Forest
+Bot2.Battlefield = Mox Jet; Mox Pearl; Ornithopter; Bonesplitter
+Bot1.Graveyard = Venomous Vines

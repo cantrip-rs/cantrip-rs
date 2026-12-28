@@ -1,0 +1,6 @@
+{
+  "name": "Venomous Vines",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target enchanted permanent."
+}
