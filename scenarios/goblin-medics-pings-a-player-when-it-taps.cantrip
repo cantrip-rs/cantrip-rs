@@ -1,0 +1,39 @@
+# Goblin Medics attacks twice, becoming tapped each time. The first trigger deals 1 to Bot2's Shield Sphere, the second to
+# Bot2, who also takes 1 combat damage each turn.
+
+[Bot1 Deck]
+Gleemox x3
+Goblin Medics
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Goblin Medics.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Medics > Bot2)
+Bot1.Target(Bot2.Battlefield.Shield Sphere)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Shield Sphere.Damage = 1
+? Bot2.Life = 19
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Medics > Bot2)
+Bot1.Target(Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Shield Sphere.Damage = 0
