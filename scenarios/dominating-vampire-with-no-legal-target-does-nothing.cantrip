@@ -1,0 +1,38 @@
+# Bot2's only creature is Accorder Paladin (mana value 2). One Vampire, the one entering, gives a count of 1, so no creature is a legal
+# target: the trigger has no target and does nothing, and the Paladin stays Bot2's and untapped (CR 603.3d, 115.1, 202.3).
+
+[Bot1 Deck]
+Dominating Vampire x2
+Mountain x15
+
+[Bot2 Deck]
+Plains
+Accorder Paladin
+Plains x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Accorder Paladin.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dominating Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Accorder Paladin.Tapped = false
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Dominating Vampire
+Bot2.Battlefield = Plains; Plains; Accorder Paladin
