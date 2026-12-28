@@ -1,0 +1,78 @@
+# Tranquil Domain (an instant) destroys all non-Aura enchantments (CR 701.8a): Bot1's Ashes of the Abhorrent and Bot2's Ashes of the
+# Abhorrent both go. Bot1's Rancor, an Aura, stays on Bot1's Grizzly Bears. Domain ({1}{G}) is cast on Bot2's own turn, T8.
+
+[Bot1 Deck]
+Plains
+Ashes of the Abhorrent
+Forest
+Plains
+Grizzly Bears
+Forest
+Rancor
+Forest x20
+
+[Bot2 Deck]
+Plains
+Forest
+Ashes of the Abhorrent
+Tranquil Domain
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ashes of the Abhorrent.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Ashes of the Abhorrent.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Rancor.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Forest#3.Activate
+Bot2.Hand.Tranquil Domain.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 8
+Bot1.Battlefield = Forest; Forest; Grizzly Bears; Plains; Plains; Rancor
+Bot1.Graveyard = Ashes of the Abhorrent
+Bot2.Battlefield = Forest; Forest; Forest; Plains
+Bot2.Graveyard.Count = 2
