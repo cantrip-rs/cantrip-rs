@@ -1,0 +1,8 @@
+{
+  "name": "Bhaal's Invoker",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Dragon Shaman",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Scorching Ray — {8}: This creature deals 4 damage to each opponent."
+}
