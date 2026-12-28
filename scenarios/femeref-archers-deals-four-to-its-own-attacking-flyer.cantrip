@@ -1,0 +1,35 @@
+# Femeref Archers deals 4 damage, not 3: Bot1's own attacking PuPu UFO (0/4, flying) takes 4 and dies. Black Lotus (green), a Forest and Mox Pearl pay
+# {2}{G} for the Archers and {2} for PuPu UFO on turn 1; on turn 3 PuPu UFO attacks and the Archers tap to kill it.
+[Bot1 Deck]
+Black Lotus
+Forest
+Mox Pearl
+Femeref Archers
+PuPu UFO
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Femeref Archers.Cast
+Bot1.Hand.PuPu UFO.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(PuPu UFO > Bot2)
+Bot1.Battlefield.Femeref Archers.Activate(Bot1.Battlefield.PuPu UFO)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.PuPu UFO = (absent)
+Bot2.Life = 20

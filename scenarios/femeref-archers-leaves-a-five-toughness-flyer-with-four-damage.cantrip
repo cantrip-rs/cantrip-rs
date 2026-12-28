@@ -1,0 +1,43 @@
+# Femeref Archers deals 4 damage, not 5: Bot1's own attacking Dancing Scimitar (1/5, flying) survives with 4 damage. Black Lotus (green) pays
+# the Archers on turn 1; on turn 3 Forest, Mox Pearl, Mox Ruby and an Island pay {4} for the Scimitar; on turn 5 it attacks and the Archers tap for it.
+[Bot1 Deck]
+Black Lotus
+Forest
+Mox Pearl
+Mox Ruby
+Femeref Archers
+Dancing Scimitar
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Femeref Archers.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dancing Scimitar.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Dancing Scimitar > Bot2)
+Bot1.Battlefield.Femeref Archers.Activate(Bot1.Battlefield.Dancing Scimitar)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Dancing Scimitar.Damage = 4
+Bot2.Life = 20
