@@ -1,0 +1,6 @@
+{
+  "name": "Rally to Battle",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Creatures you control get +1/+3 until end of turn. Untap them."
+}
