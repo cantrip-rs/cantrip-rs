@@ -1410,6 +1410,20 @@ pub fn rest_to_bottom_in_random_order(g: &mut dyn Game, player: PlayerId, looked
     g.bottom_in_random_order(player, &rest);
 }
 
+/// "Look at the top `N` cards of your library. You may cast a spell from among them without paying its mana cost. Put the rest on the
+/// bottom of your library in a random order." (CR 608.2g, 118.9). A land is no spell, and a spell with X in its cost has X as zero
+/// (CR 107.3b). The rest go to the bottom once that spell is on the stack, so before it resolves (the ruling on Svella). Svella, Ice
+/// Shaper (four) and Aetherworks Marvel (six) print it.
+pub fn look_at_top_cast_one_free_rest_to_bottom<const N: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let looked = crate::top_of_library(g, you, N);
+    g.look_at(you, &looked);
+    let terms = CastTerms { instead: Some(ManaCost::ZERO), ..CastTerms::default() };
+    crate::choose::cast_up_to_among(g, you, item.object, Purpose::CastFree, &looked, 1, terms, |_, _, _| true)?;
+    rest_to_bottom_in_random_order(g, you, &looked);
+    Ok(())
+}
+
 /// "Reveal cards from the top of your library until you reveal a card that `qualifies`. Put that card into your hand and the
 /// rest on the bottom of your library in a random order" (CR 701.20, 401.4). A library holding no such card is revealed
 /// whole and put back in a random order. Spinner of Souls (a creature card), Page, Loose Leaf (an instant or sorcery card)
