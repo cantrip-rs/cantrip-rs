@@ -98,6 +98,17 @@ pub fn counter_first_target_spell_or_ability(g: &mut dyn Game, item: &StackItem)
     Ok(())
 }
 
+/// "Counter target spell. Draw a card." (CR 121.1, 608.2b, 701.6): the spell in the first target slot is countered, and you draw a
+/// card even if it can't be countered (Contradict's ruling). Nothing happens if the target is no longer legal: no card is drawn.
+/// Dismiss, Contradict, Exclude, Bone to Ash, Scatter Arc, Halt Order, Confound, Laquatus's Disdain, Hindering Light and School
+/// Daze print it.
+pub fn counter_first_target_then_draw(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if crate::counter_target(g, item, 0).is_none() {
+        return Ok(());
+    }
+    draw(g, item, 1)
+}
+
 /// "Gain control of target [permanent]" with no duration (CR 611.2a, 613.1b): the ability's controller keeps it whatever becomes of
 /// the source. Dack Fayden (artifact), Coveted Falcon (a permanent you own), Govern the Guildless (a monocolored creature) and Sliver Overlord (Sliver) print it.
 pub fn gain_control_of_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -4208,6 +4219,19 @@ pub fn damage_first_target_equal_to_the_spells_mana_value(g: &mut dyn Game, item
 /// Pierce ({2}) print it.
 pub fn counter_first_target_unless_pays<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::counter_unless_pays(g, item, 0, generic(N as u32))?;
+    Ok(())
+}
+
+/// "Counter target spell. Its controller loses N life." (CR 701.6, 119.3, 608.2h): the spell in the first target slot is countered,
+/// and the player who controlled it on the stack loses N life, read before it is countered, so a stolen spell's controller loses
+/// life and not its owner. A spell that can't be countered is still a legal target and its controller still loses life; a target
+/// that is no longer legal does nothing at all (CR 608.2b). Undermine, Countersquall and Psychic Barrier print it.
+pub fn counter_first_target_then_its_controller_loses_life<const N: i32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(spell) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let its_controller = g.controller(spell);
+    g.counter(spell);
+    g.end_sentence();
+    g.lose_life(its_controller, N);
     Ok(())
 }
 

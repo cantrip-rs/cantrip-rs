@@ -2,12 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{replacements, targets};
 use cantrip_oracle as oracle;
 
-/// "All damage that would be dealt this turn by target sorcery spell is dealt to that spell's controller instead." (CR 115.1).
-fn all_damage_would_be_dealt_target_0(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    (targets::SPELL.filter)(q, asker, t)
-        && matches!(t, Target::Object(id) if q.chars(id).is(CardType::Sorcery))
-}
-
 /// "All damage that would be dealt this turn by target sorcery spell is dealt to that spell's controller instead." (CR 614.1a).
 fn made_1_applies(
     q: &dyn Query,
@@ -32,7 +26,7 @@ fn all_damage_would_be_dealt(g: &mut dyn Game, item: &StackItem) -> Result<(), S
 
 pub static CARD: CardDef = CardDef {
     spell: spell(
-        &[target(all_damage_would_be_dealt_target_0)],
+        &[targets::SORCERY_SPELL],
         all_damage_would_be_dealt,
     ),
     granted_replacements: &[

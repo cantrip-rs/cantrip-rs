@@ -14,14 +14,9 @@ fn return_what_fights_the_target(g: &mut dyn Game, item: &StackItem) -> Result<(
 
 pub static TRIAL: CardDef = CardDef { spell: spell(&[targets::CREATURE], return_what_fights_the_target), ..oracle::TRIAL };
 
-/// "Multicolored spell": a spell of two or more colors (CR 105.2b), a split card's half judged alone (CR 709.3a).
-fn multicolored_spell(q: &dyn Query, asker: &Asker, t: Target) -> bool {
-    (targets::SPELL.filter)(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).colors.0.count_ones() >= 2)
-}
-
 /// Error: "Counter target multicolored spell."
 pub static ERROR: CardDef = CardDef {
-    spell: spell(&[target(multicolored_spell)], effects::counter_first_target),
+    spell: spell(&[targets::MULTICOLORED_SPELL], effects::counter_first_target),
     ..oracle::ERROR
 };
 

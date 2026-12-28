@@ -1550,6 +1550,14 @@ fn artifact_or_creature_spell_filter(q: &dyn Query, asker: &Asker, t: Target) ->
 /// creature is one spell, not two). Spectral Interference and Voracious Greatshark print it.
 pub const ARTIFACT_OR_CREATURE_SPELL: TargetSpec = target(artifact_or_creature_spell_filter);
 
+fn artifact_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).is(CardType::Artifact))
+}
+
+/// "Target artifact spell" (CR 115.1, 301.1): a spell on the stack with the card type artifact, whatever else it is (an artifact
+/// creature is one too). Halt Order and Artifact Blast print it.
+pub const ARTIFACT_SPELL: TargetSpec = target(artifact_spell_filter);
+
 fn spell_that_targets_a_creature_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     spell_with_a_target(q, t, |target| creature_filter(q, asker, target) && matches!(target, Target::Object(id) if q.controller(id) == asker.controller))
 }
@@ -1558,6 +1566,23 @@ fn spell_that_targets_a_creature_you_control_filter(q: &dyn Query, asker: &Asker
 /// battlefield, a creature the ability's controller controls (CR 608.2b: asked again as the spell resolves). Hydromorph Guardian and
 /// Hydromorph Gull print it. A creature that has left the battlefield is no target (CR 400.7).
 pub const SPELL_THAT_TARGETS_A_CREATURE_YOU_CONTROL: TargetSpec = target(spell_that_targets_a_creature_you_control_filter);
+
+fn spell_that_targets_a_creature_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_with_a_target(q, t, |target| creature_filter(q, asker, target))
+}
+
+/// "Target spell that targets a creature" (CR 115.1): a spell on the stack with at least one target that is, on the battlefield,
+/// a creature. Intervene and Confound print it.
+pub const SPELL_THAT_TARGETS_A_CREATURE: TargetSpec = target(spell_that_targets_a_creature_filter);
+
+fn spell_that_targets_a_permanent_you_control_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_with_a_target(q, t, |target| permanent_you_control_filter(q, asker, target))
+}
+
+/// "Target spell that targets a permanent you control" (CR 115.1): a spell on the stack with at least one target that is, on the
+/// battlefield, a permanent the ability's controller controls (CR 608.2b: asked again as the spell resolves). Turn Aside and Rebuff
+/// the Wicked print it. A permanent that has left the battlefield is no target (CR 400.7).
+pub const SPELL_THAT_TARGETS_A_PERMANENT_YOU_CONTROL: TargetSpec = target(spell_that_targets_a_permanent_you_control_filter);
 
 fn noncreature_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     spell_filter(q, asker, t) && matches!(t, Target::Object(id) if !q.chars(id).is(CardType::Creature))
@@ -2228,6 +2253,22 @@ pub const INSTANT_OR_SORCERY_SPELL_AN_OPPONENT_CONTROLS: TargetSpec = target(ins
 
 /// "Target instant or sorcery spell you control" (CR 115.1, 109.5). Lutri, the Spellchaser prints it.
 pub const INSTANT_OR_SORCERY_SPELL_YOU_CONTROL: TargetSpec = target(instant_or_sorcery_spell_you_control_filter);
+
+fn sorcery_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).is(CardType::Sorcery))
+}
+
+/// "Target sorcery spell" (CR 115.1, 307.1): a spell on the stack with the card type sorcery. Envelop, Extinguish,
+/// Warping Wail and Reverberation print it.
+pub const SORCERY_SPELL: TargetSpec = target(sorcery_spell_filter);
+
+fn multicolored_spell_filter(q: &dyn Query, asker: &Asker, t: Target) -> bool {
+    spell_filter(q, asker, t) && matches!(t, Target::Object(id) if q.chars(id).colors.0.count_ones() >= 2)
+}
+
+/// "Target multicolored spell" (CR 105.2b, 115.1): a spell on the stack of two or more colors, a split card's half judged alone
+/// (CR 709.3a). Neutralizing Blast, Null Elemental Blast and Error (Trial // Error) print it.
+pub const MULTICOLORED_SPELL: TargetSpec = target(multicolored_spell_filter);
 
 /// The one object or player a spell (`Target::Object`) or ability (`Target::Ability`) `of` targets, however many times it says
 /// "target" (CR 115.1, 115.9c), or nothing if it has none or several: a spell that has left the stack is read as it last was there

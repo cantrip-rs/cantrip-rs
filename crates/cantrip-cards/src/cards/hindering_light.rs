@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::{effects, targets};
 use cantrip_oracle as oracle;
 
 /// "Target spell that targets you or a permanent you control" (CR 115.1): a spell on the stack, one of whose targets is
@@ -9,19 +10,10 @@ fn targets_you_or_yours(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     let Target::Object(spell) = t else { return false };
     let Some(item) = q.state().stack.iter().find(|i| i.kind == StackKind::Spell && i.object == spell) else { return false };
     q.state().targets(item).contains(&Target::Player(asker.controller))
-        || cantrip_mechanics::targets::spell_targets_permanent_controlled_by(q, item, asker.controller)
-}
-
-/// Counter target spell that targets you or a permanent you control. Draw a card. A spell whose only target has become
-/// illegal does nothing at all (CR 608.2b).
-fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if cantrip_mechanics::counter_target(g, item, 0).is_some() {
-        g.draw(item.controller, 1);
-    }
-    Ok(())
+        || targets::spell_targets_permanent_controlled_by(q, item, asker.controller)
 }
 
 pub static CARD: CardDef = CardDef {
-    spell: spell(&[target(targets_you_or_yours)], effect),
+    spell: spell(&[target(targets_you_or_yours)], effects::counter_first_target_then_draw),
     ..oracle::HINDERING_LIGHT
 };
