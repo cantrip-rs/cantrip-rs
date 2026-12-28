@@ -382,6 +382,12 @@ pub enum Event {
     /// when it produced some mana (CR 106.12a): ordinary observers use the stack; triggered mana abilities it triggers
     /// (`TriggeredDef::mana_ability`) resolve at once, where the tap happens.
     TappedForMana { permanent: ObjectId, player: PlayerId, produced: ManaTally },
+    /// A mana ability of `source`, controlled by `player`, resolved (CR 605.3b, 605.4a) that is no tap for mana: an activated one
+    /// without {T} in its cost, or a triggered one (CR 605.1b). `produced` is the mana it added, of any restriction and to any
+    /// pool, which may be none. One with {T} is a `TappedForMana` instead, never both, so each mana ability that resolves is one
+    /// record; "whenever a mana ability of this creature resolves" (Tyvar the Bellicose) asks both of them
+    /// ([`Event::mana_ability_resolved`]).
+    ManaAbilityResolved { source: ObjectId, player: PlayerId, produced: ManaTally },
     /// `player` spent `mana` that `source` produced (CR 106.3; `ObjectId::NONE` for a player's own mana ability, CR 605.1a)
     /// to pay a cost of `on` (CR 601.2h, 602.2b, 118.3a): to cast it, a spell on the stack, if `cast`; otherwise an ability
     /// of it, or a payment as something resolves. One record for each source a payment took mana from, recorded as the
@@ -979,6 +985,16 @@ pub enum DrawReason {
 }
 
 impl Event {
+    /// The mana ability this event says resolved (CR 605.3b, 605.4a): its source, the player whose ability it was, and the mana it
+    /// added, none included - a tap for mana (`TappedForMana`) or any other (`ManaAbilityResolved`), each of which is one record.
+    pub fn mana_ability_resolved(&self) -> Option<(ObjectId, PlayerId, ManaTally)> {
+        match *self {
+            Event::TappedForMana { permanent, player, produced } => Some((permanent, player, produced)),
+            Event::ManaAbilityResolved { source, player, produced } => Some((source, player, produced)),
+            _ => None,
+        }
+    }
+
     /// Where the card or token a zone change put into its zone came from: its `from`, or the battlefield for a merged
     /// permanent's component that came along with the permanent's move (`ZoneChange::part`, CR 731.3). What "a card is put
     /// into a graveyard from the battlefield" asks of each card; "dies" asks the permanent's own move's `from`. None for any
@@ -1010,6 +1026,7 @@ impl Event {
             | Event::Tapped { player, .. }
             | Event::Exerted { player, .. }
             | Event::TappedForMana { player, .. }
+            | Event::ManaAbilityResolved { player, .. }
             | Event::ManaSpent { player, .. }
             | Event::SpentOnX { player, .. }
             | Event::BecameMonarch { player }
@@ -1092,6 +1109,7 @@ impl Event {
             }
             Event::AbilityActivated { source, .. }
             | Event::Resolved { source, .. }
+            | Event::ManaAbilityResolved { source, .. }
             | Event::Triggered { source, .. }
             | Event::TriggerOnStack { source, .. }
             | Event::ModesChosen { source, .. }
@@ -1175,6 +1193,10 @@ impl EventMask {
     /// observers such as Manabarbs/Burning Earth use the stack; triggered mana
     /// abilities still resolve immediately through their dedicated procedure.
     pub const TAPPED_FOR_MANA: EventMask = EventMask(1 << 65);
+    /// A mana ability resolved, whatever its cost (CR 605.3b, 605.4a, `Event::mana_ability_resolved`): what "whenever a mana
+    /// ability of this creature resolves" listens for. A tap for mana is one, so `of` gives `TappedForMana` this kind beside its
+    /// own; the history files each event under one kind (`of_history`), a tap under `TAPPED_FOR_MANA`.
+    pub const MANA_ABILITY_RESOLVED: EventMask = EventMask(1 << 100);
     /// Becoming untapped is distinct from tapping, including for mask-only history queries.
     pub const UNTAPPED: EventMask = EventMask(1 << 64);
     pub const LIFE_CHANGE: EventMask = EventMask(1 << 16);
@@ -1349,6 +1371,7 @@ impl EventMask {
             Event::CouldAttack { .. } => EventMask::COULD_ATTACK,
             Event::WouldHaveDrawn { .. } => EventMask::WOULD_HAVE_DRAWN,
             Event::Chose { .. } => EventMask::CHOSE,
+            Event::TappedForMana { .. } => EventMask::TAPPED_FOR_MANA,
             other => EventMask::of(other),
         }
     }
@@ -1418,7 +1441,10 @@ impl EventMask {
             Event::Unattached { .. } => EventMask::UNATTACHED,
             Event::Attached { .. } => EventMask::ATTACHED,
             Event::Tapped { .. } => EventMask::TAPPED,
-            Event::TappedForMana { .. } => EventMask::TAPPED_FOR_MANA,
+            // CR 106.12a: a tap that produced nothing triggers nothing that listens for a tap for mana, though the ability resolved.
+            Event::TappedForMana { produced, .. } if produced.is_empty() => EventMask::MANA_ABILITY_RESOLVED,
+            Event::TappedForMana { .. } => EventMask(EventMask::TAPPED_FOR_MANA.0 | EventMask::MANA_ABILITY_RESOLVED.0),
+            Event::ManaAbilityResolved { .. } => EventMask::MANA_ABILITY_RESOLVED,
             Event::Untapped { .. } => EventMask::UNTAPPED,
             Event::TappedForTeamwork { .. } => EventMask::TAPPED_FOR_TEAMWORK,
             Event::Crewed { .. } => EventMask::CREWED,

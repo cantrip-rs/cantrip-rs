@@ -4299,6 +4299,13 @@ on resolution announces just before it is paid (CR 118.13b), and `pay_mana_used`
 pools before and after it (its tapper's, and another's it adds to) - so a replacement of its mana counts, and the mana a triggered mana ability adds for the same tap
 does not (`pay::window::tapped_for_mana`).
 
+A mana ability that is no tap for mana - an activated one without {T}, a triggered one - is recorded as it resolves as
+`Event::ManaAbilityResolved { source, player, produced }` instead (CR 605.3b, 605.4a), so every mana ability that resolves is
+one record, never two; `Event::mana_ability_resolved` reads either. "Whenever a mana ability of this creature resolves"
+(Tyvar the Bellicose) listens for `EventMask::MANA_ABILITY_RESOLVED`, which a tap for mana is dispatched under too: also one
+that added nothing, which no "tapped for mana" ability triggers on (CR 106.12a). They are only recorded, and looked at for
+triggers only where something in the game could have one (`settle::mana_tap_watched`).
+
 Replacement effects on that mana (CR 106.12b: Damping Sphere's "produces {C} instead of any other type and amount", Mana
 Reflection's "twice as much of that mana", Contamination's {B}) are `ReplacementKind::ManaProduction` effects over a
 `Proposal::ManaProduction { permanent, player, to, mana, restriction, lasting }` (`player` the tapper, `to` whose pool): while one could apply

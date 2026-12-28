@@ -1825,6 +1825,12 @@ impl TriggeredDef {
         self.condition_matches(q, asker, event)
     }
 
+    /// Whether this is an ordinary triggered ability, one that uses the stack, that listens for a permanent being tapped for mana
+    /// or a mana ability resolving (`EventMask::TAPPED_FOR_MANA`, `MANA_ABILITY_RESOLVED`): what `mana_tap_observers` marks.
+    pub fn observes_mana_abilities(&self) -> bool {
+        !self.mana_ability && self.listens.intersects(EventMask(EventMask::TAPPED_FOR_MANA.0 | EventMask::MANA_ABILITY_RESOLVED.0))
+    }
+
     /// Its trigger condition asked of `event`, without "this ability triggers only if" (`only_if`, which `fires` asks
     /// first). An "is dealt damage" condition (`dealt`) is the engine's own over a damage event: the recipient its filter
     /// accepts is the subject and the amount `data[0]`; damage of 0 is not dealt (CR 120.8).
@@ -6440,7 +6446,7 @@ pub struct CardTable {
     /// functions off the battlefield (`TriggeredDef::functions`, CR 113.6): the only cards that `settle::collect_batch` asks of
     /// such an event in a hand, a graveyard, exile, a library or on the stack. False for every card printed so far.
     pub activation_triggers_elsewhere: Vec<bool>,
-    /// Per-card candidates for ordinary triggers on tapping for mana, read
+    /// Per-card candidates for ordinary triggers on tapping for mana, or on a mana ability resolving, read
     /// against actual objects in the game; triggered mana abilities are separate.
     pub mana_tap_observers: Vec<bool>,
     pub mana_tap_observers_elsewhere: Vec<bool>,
@@ -7403,12 +7409,12 @@ impl CardTable {
             .collect();
         let mana_tap_observers: Vec<bool> = cards.iter().map(|c| {
             c.abilities.iter().chain(c.delayed).any(|a| matches!(a, AbilityDef::Triggered(t)
-                if !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA)))
+                if t.observes_mana_abilities()))
                 || c.statics.iter().any(|s| s.own && s.layer == Layer::Ability)
         }).collect();
         let mana_tap_observers_elsewhere: Vec<bool> = cards.iter().map(|c| {
             c.abilities.iter().any(|a| matches!(a, AbilityDef::Triggered(t)
-                if !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA)
+                if t.observes_mana_abilities()
                 && t.functions.0 & !crate::ability::ON_THE_BATTLEFIELD.0 != 0))
         }).collect();
         let asks_producible: Vec<bool> = cards.iter().map(|c| {
@@ -7601,7 +7607,7 @@ impl CardTable {
                 table.state_triggers[front] |= triggered(|t| t.state.is_some());
                 table.mana_triggers[front] |= triggered(|t| t.mana_ability);
                 table.activation_triggers[front] |= triggered(|t| t.listens.intersects(EventMask::ABILITY_ACTIVATED));
-                table.mana_tap_observers[front] |= triggered(|t| !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA));
+                table.mana_tap_observers[front] |= triggered(TriggeredDef::observes_mana_abilities);
                 table.asks_producible[front] |= triggered(TriggeredDef::asks_what_its_subject_could_produce);
                 let ids = (table.find(left.name), table.find(right.name));
                 table.halves[front] = Some((ids.0.expect("a door is in the card table"), ids.1.expect("a door is in the card table")));

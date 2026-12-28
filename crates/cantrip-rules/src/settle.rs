@@ -1968,12 +1968,12 @@ pub(crate) fn activation_watched(cx: &Cx) -> bool {
         |t| t.listens.intersects(EventMask::ABILITY_ACTIVATED))
 }
 
-/// Mana taps stay history-only while this game contains no ordinary observer.
+/// Taps for mana, and the other mana abilities that resolve, stay history-only while this game contains no ordinary observer.
 /// The same conservative guard covers copies, grants, Rooms, delayed abilities
 /// and other zones, without querying every permanent's characteristics.
 pub(crate) fn mana_tap_watched(cx: &Cx) -> bool {
     event_watched(cx, &cx.cards().mana_tap_observers, &cx.cards().mana_tap_observers_elsewhere,
-        |t| !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA))
+        TriggeredDef::observes_mana_abilities)
 }
 
 fn event_watched(cx: &Cx, here: &[bool], elsewhere: &[bool], listens: fn(&TriggeredDef) -> bool) -> bool {

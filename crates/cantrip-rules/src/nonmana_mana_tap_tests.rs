@@ -21,7 +21,7 @@ static HAND_OBSERVER:CardDef=CardDef {name:"Mana observer in hand",abilities:&[D
 static GIFT:CardDef=CardDef {name:"Mana observer gift",abilities:&[],delayed:&[DAMAGE],..BARBS};
 static SPELL:CardDef=CardDef {name:"Mana observer payment spell",types:TypeSet::of(&[CardType::Instant]),has_cost:true,cost:mana("{G}{G}"),spell:spell(&[],|_,_|Ok(())),..CardDef::BLANK};
 fn board()->Game {
-    let cards=Box::leak(Box::new(CardTable::new([&FILL,&LAND,&ARTIFACT,&BARBS,&EXTRA,&EXTRA_NEW_MASK,&ZERO,&GIFT,&HAND_OBSERVER,&SPELL])));let filler=cards.id_of(&FILL);
+    let cards=Box::leak(Box::new(CardTable::new([&FILL,&LAND,&ARTIFACT,&BARBS,&EXTRA,&EXTRA_NEW_MASK,&ZERO,&GIFT,&HAND_OBSERVER,&SPELL,&WATCH,&PRESS])));let filler=cards.id_of(&FILL);
     let mut g=Game::new(cards,&Setup {decks:vec![vec![filler;20],vec![filler;20]],shuffle:false,..Default::default()});
     while !g.state.agenda.is_empty(){g.state.frame_remove(0);}g.state.frame_push(Frame::new(FrameKind::Priority));
     g.state.update_turn(|t|{t.number=1;t.active=YOU;t.priority=YOU;t.set_step(Step::PrecombatMain);});g
@@ -88,4 +88,79 @@ fn observers_functioning_in_other_zones_are_not_skipped_by_the_guard() {
     let mut g=board();put(&mut g,&HAND_OBSERVER,Zone::hand(YOU));let land=put(&mut g,&LAND,Zone::BATTLEFIELD);
     assert!(crate::settle::mana_tap_watched(&cx(&mut g)));
     activate(&mut g,land);assert_eq!(g.state.stack.len(),1);resolve(&mut g);assert_eq!(g.state.player(YOU).life,19);
+}
+
+/// "Whenever a mana ability resolves, you gain 10 life plus the amount of mana it added": an observer of every mana ability.
+fn any_resolves(_: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    let (_, _, produced) = event.mana_ability_resolved()?;
+    Some(Fired { subject: Target::None, data: [produced.total(), 0] })
+}
+static WATCH: CardDef = CardDef {
+    name: "Mana observer of every mana ability",
+    abilities: &[triggered(
+        when(EventMask::MANA_ABILITY_RESOLVED, any_resolves),
+        |g, item| {
+            g.gain_life(item.controller, 10 + item.data[0] as i32);
+            Ok(())
+        },
+        "Whenever a mana ability resolves, you gain 10 life plus the amount of mana it added.",
+    )],
+    ..BARBS
+};
+/// "{G}: Add {G}{G}{G}."
+static PRESS: CardDef = CardDef { name: "Mana observer press", abilities: &[mana_ability(cost("{G}"), add_n(Mana::G, 3), "{G}: Add {G}{G}{G}.")], ..ARTIFACT };
+
+fn mana_ability_records(g: &Game) -> Vec<(ObjectId, u32, bool)> {
+    let tap = |e: &Event| matches!(e, Event::TappedForMana { .. });
+    g.log.iter().filter_map(|r| r.event.mana_ability_resolved().map(|(source, _, n)| (source, n.total(), tap(&r.event)))).collect()
+}
+
+/// Each mana ability that resolves is one record (CR 605.3b, 605.4a), a tap for mana or not, with what it alone added.
+#[test]
+fn a_mana_ability_without_a_tap_and_a_triggered_one_are_seen_resolving() {
+    let mut g = board();
+    put(&mut g, &WATCH, Zone::BATTLEFIELD);
+    let extra = put(&mut g, &EXTRA, Zone::BATTLEFIELD);
+    let press = put(&mut g, &PRESS, Zone::BATTLEFIELD);
+    let land = put(&mut g, &LAND, Zone::BATTLEFIELD);
+    activate(&mut g, land);
+    assert_eq!(mana_ability_records(&g), [(land, 1, true), (extra, 1, false)]);
+    let r = g.pending().cloned().unwrap();
+    assert!(matches!(&r.kind, RequestKind::OrderTriggers { sources, .. } if sources.len() == 2), "the land's and the triggered mana ability's: {:?}", r.kind);
+    g.answer(r.id, r.player, Answer::Order(vec![0, 1])).unwrap();
+    resolve(&mut g);
+    assert_eq!(g.state.player(YOU).life, 42);
+    // Its cost is paid before it resolves: what it added is three, not the two more the pool then holds.
+    crate::pay::window::activate_mana(&mut cx(&mut g), YOU, press, 0, None, false, &[]).unwrap();
+    assert_eq!(mana_ability_records(&g)[2..], [(press, 3, false)]);
+}
+
+/// One that adds nothing resolved all the same, though nothing was tapped for mana (CR 106.12a).
+#[test]
+fn a_mana_ability_that_adds_nothing_is_seen_resolving() {
+    let mut g = board();
+    put(&mut g, &WATCH, Zone::BATTLEFIELD);
+    put(&mut g, &BARBS, Zone::BATTLEFIELD);
+    put(&mut g, &EXTRA, Zone::BATTLEFIELD);
+    put(&mut g, &ZERO, Zone::BATTLEFIELD);
+    let land = put(&mut g, &LAND, Zone::BATTLEFIELD);
+    crate::pay::window::activate_mana(&mut cx(&mut g), YOU, land, 0, None, false, &[]).unwrap();
+    assert_eq!(mana_ability_records(&g), [(land, 0, true)]);
+    g.run();
+    assert_eq!(g.state.stack.len(), 1);
+    resolve(&mut g);
+    assert_eq!(g.state.player(YOU).life, 30);
+}
+
+/// The history says it whether or not anything watches, and nothing watches where no such card is in the game.
+#[test]
+fn an_unwatched_mana_ability_is_recorded_alone() {
+    let mut g = board();
+    let press = put(&mut g, &PRESS, Zone::BATTLEFIELD);
+    g.state.update_player(YOU, |p| p.pool.0[Mana::G as usize] = 1);
+    assert!(!crate::settle::mana_tap_watched(&cx(&mut g)));
+    crate::pay::window::activate_mana(&mut cx(&mut g), YOU, press, 0, None, false, &[]).unwrap();
+    assert_eq!(mana_ability_records(&g), [(press, 3, false)]);
+    g.run();
+    assert!(g.state.stack.is_empty());
 }
