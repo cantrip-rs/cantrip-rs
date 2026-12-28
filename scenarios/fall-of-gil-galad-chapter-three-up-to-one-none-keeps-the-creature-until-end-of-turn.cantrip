@@ -1,0 +1,120 @@
+# Fall of Gil-galad as in the fight scenario, but Bot2 has no creature: chapter III's "up to one other target creature" has no
+# candidate, so Bears is the only target and nothing fights. Bears is 4/4 and survives T9. On T10 Bot2 casts two Lightning Bolts at
+# Bears (3 then 3 damage: dies on the second). The "when this creature dies, draw two cards" ability was until end of turn on T9,
+# so Bot1 draws nothing and keeps six cards. The Saga is sacrificed after III.
+# Bot1 opening hand: Forest x5, Grizzly Bears, Fall of Gil-galad. Bot2 opening hand: Mountain x5, Lightning Bolt x2.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Grizzly Bears
+Fall of Gil-galad
+Forest
+Forest
+Plains
+Plains
+Island
+Mountain
+Mountain
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Auto Mana]
+Bot2: off
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Fall of Gil-galad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Mountain | )
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fall of Gil-galad.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+? Bot1.Battlefield.Fall of Gil-galad.Counters.Lore = 2
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Fall of Gil-galad = (absent)
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Choose(Close mana window)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Choose(Close mana window)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Bot1.Hand.Count = 6
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Library.Count = 22
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Fall of Gil-galad = (absent)
