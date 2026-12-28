@@ -1,0 +1,82 @@
+# A Wolf already tapped (it attacked) is not tapped by the ability: it deals no damage and can't be dealt any (the ruling). Hill
+# Giant takes 2 from the other Wolf alone, and its controller chooses none of those Wolves (CR 107.1c): its damage is not
+# dealt at all. A target with 0 power (Phyrexian Walker) asks nothing, nor does one brought to 0 by the Wolves' own damage (CR 608.2h): with infect
+# (Tainted Strike) a Wolf puts three -1/-1 counters on Hill Giant before its power is read.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Master of the Wild Hunt
+Tainted Strike
+Forest x20
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Phyrexian Walker
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Master of the Wild Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Wolf Token > Bot2)
+[T5 Bot1.Main2]
+Bot1.Battlefield.Master of the Wild Hunt.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot2.Divide()
+? Bot2.Battlefield.Hill Giant.Damage = 2
+? Bot1.Battlefield.Wolf Token#1.Damage = 0
+? Bot1.Battlefield.Wolf Token#2.Damage = 0
+[T7 Bot1.Main1]
+Bot1.Battlefield.Master of the Wild Hunt.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Tainted Strike.Cast(Bot1.Battlefield.Wolf Token#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Master of the Wild Hunt.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Hill Giant; Phyrexian Walker
+Bot1.Battlefield.Wolf Token#1.Damage = 0

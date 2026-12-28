@@ -1,0 +1,66 @@
+# Master of the Wild Hunt (CR 608.2b-d, 701.7a): the upkeep makes a Wolf each turn. Its {T} taps all untapped Wolves you control,
+# the summoning-sick one too, and each deals its power to Hill Giant (3/3) at once; the Giant's controller then divides its 3
+# damage among those Wolves only (not the Master) as the ability resolves, 2 killing one Wolf and 1 marked on the other.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Master of the Wild Hunt
+Forest x20
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Master of the Wild Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wolf Token = (absent)
+? Bot1.Battlefield.Master of the Wild Hunt.Types = Creature
+? Bot1.Battlefield.Master of the Wild Hunt.Subtypes = Human; Shaman
+? Bot1.Battlefield.Master of the Wild Hunt.Power = 3
+? Bot1.Battlefield.Master of the Wild Hunt.Toughness = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Wolf Token#2.Power = 2
+Bot1.Battlefield.Master of the Wild Hunt.Activate(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Divide(Bot1.Battlefield.Master of the Wild Hunt: 3)
+Bot2.Divide(Wolf Token#1: 2; Wolf Token#2: 1)
+
+[Expect]
+Bot2.Graveyard = Hill Giant
+Bot1.Battlefield.Wolf Token.Damage = 1
+Bot1.Battlefield.Wolf Token.Tapped = true
+Bot1.Battlefield.Master of the Wild Hunt.Damage = 0
+Bot1.Battlefield.Master of the Wild Hunt.Tapped = true

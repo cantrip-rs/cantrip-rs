@@ -1,0 +1,72 @@
+# With its target gone the ability does not resolve: no Wolf is tapped (the ruling, CR 608.2b). After Artificial Evolution
+# changes "Wolf" to "Elf" on the Master (CR 612.2), its {T} taps Llanowar Elves instead of the Wolf, and the Elves deals its
+# power and is dealt the damage back.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Master of the Wild Hunt
+Llanowar Elves
+Artificial Evolution
+Forest x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Hill Giant
+Shock
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Hand.Master of the Wild Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Master of the Wild Hunt.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Wolf Token.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Master of the Wild Hunt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wolf)
+Bot1.Modes(Elf)
+Bot1.Battlefield.Master of the Wild Hunt.Activate(Bot1.Battlefield.Master of the Wild Hunt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Llanowar Elves: 3)
+
+[Expect]
+Bot1.Graveyard = Llanowar Elves; Artificial Evolution; Black Lotus
+Bot1.Battlefield.Master of the Wild Hunt.Damage = 1
+Bot1.Battlefield.Wolf Token#1.Tapped = false
+Bot1.Battlefield.Wolf Token#2.Tapped = false
