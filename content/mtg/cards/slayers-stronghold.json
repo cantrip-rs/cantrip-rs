@@ -1,0 +1,5 @@
+{
+  "name": "Slayers' Stronghold",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{R}{W}, {T}: Target creature gets +2/+0 and gains vigilance and haste until end of turn."
+}

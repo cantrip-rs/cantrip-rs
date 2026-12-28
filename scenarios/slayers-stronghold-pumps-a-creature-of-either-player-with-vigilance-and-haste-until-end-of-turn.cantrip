@@ -1,0 +1,53 @@
+# {R}{W}, {T}: target creature gets +2/+0, vigilance and haste until end of turn (CR 611.2a). Refused one color short, a
+# Mox is no creature, the Memnite attacks the turn it entered and stays untapped, and the pump is gone next turn. Bot1 then
+# pumps Bot2's Memnite.
+
+[Bot1 Deck]
+Slayers' Stronghold
+Mox Ruby
+Mox Pearl
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Slayers' Stronghold.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+! Bot1.Battlefield.Slayers' Stronghold.Activate(Ability: +2/+0; Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Slayers' Stronghold.Activate(Ability: +2/+0; Target: Mox Ruby)
+Bot1.Battlefield.Slayers' Stronghold.Activate(Ability: +2/+0; Target: Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Memnite.Keywords = Haste; Vigilance
+Bot1.Attack(Memnite > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Memnite.Tapped = false
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Slayers' Stronghold.Activate(Ability: +2/+0; Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 3
+Bot2.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Memnite.Power = 1
