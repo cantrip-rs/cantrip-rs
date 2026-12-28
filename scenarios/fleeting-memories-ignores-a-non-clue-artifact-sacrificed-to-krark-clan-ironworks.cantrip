@@ -1,0 +1,53 @@
+# "Whenever you sacrifice a Clue" is for Clues only (CR 701.21): Krark-Clan Ironworks sacrificing the Clue mills Bot2 three
+# cards, then sacrificing Mox Ruby, an artifact that is not a Clue, to the same cost adds no second mill: Bot2's library stays at 19.
+# Turn 1 casts Fleeting Memories with three Moxen (and investigates); turn 3 casts Krark-Clan Ironworks with all five Moxen.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Fleeting Memories
+Krark-Clan Ironworks
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fleeting Memories.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Krark-Clan Ironworks.Cast
+Bot2.Pass
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Clue Token)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 19
+Bot1.Battlefield.Krark-Clan Ironworks.Activate(Sacrifice: Mox Ruby)
+Bot2.Pass
+
+[Expect]
+Bot2.Library.Count = 19
+Bot1.Graveyard = Mox Ruby
