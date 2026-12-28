@@ -1,0 +1,8 @@
+{
+  "name": "Bellowing Saddlebrute",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Orc Warrior",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Raid — When this creature enters, you lose 4 life unless you attacked this turn."
+}
