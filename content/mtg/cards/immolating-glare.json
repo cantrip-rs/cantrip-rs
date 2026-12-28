@@ -1,0 +1,6 @@
+{
+  "name": "Immolating Glare",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target attacking creature."
+}
