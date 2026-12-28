@@ -1,0 +1,36 @@
+# Lindblum, Industrial Regency is a land card with an Adventure. Exiled by Vance's Blasting Cannons it is no nonland card, so its
+# Adventure, Mage Siege ({2}{R}), can't be cast either (the first ability), with three mana there for it.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Vance's Blasting Cannons
+Mountain
+Mountain
+Mountain
+Mountain
+Lindblum, Industrial Regency
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vance's Blasting Cannons.Cast
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+? Exile = Lindblum, Industrial Regency
+! Bot1.Exile.Lindblum, Industrial Regency.Cast(Ability: Adventure)
+! Bot1.Exile.Lindblum, Industrial Regency.Play
+
+[Expect]
+Bot1.Mana = {R}{R}{R}
+Bot1.Battlefield.Count = 4

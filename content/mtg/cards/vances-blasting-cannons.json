@@ -1,0 +1,11 @@
+{
+  "name": "Vance's Blasting Cannons",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Enchantment",
+  "oracleText": "At the beginning of your upkeep, exile the top card of your library. If it's a nonland card, you may cast that card this turn.\nWhenever you cast your third spell in a turn, you may transform Vance's Blasting Cannons.",
+  "backFace": {
+    "name": "Spitfire Bastion",
+    "type": "Legendary Land",
+    "oracleText": "(Transforms from Vance's Blasting Cannons.)\n{T}: Add {R}.\n{2}{R}, {T}: Spitfire Bastion deals 3 damage to any target."
+  }
+}

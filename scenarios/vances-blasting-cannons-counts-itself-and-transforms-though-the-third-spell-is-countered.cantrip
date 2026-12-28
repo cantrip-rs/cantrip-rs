@@ -1,0 +1,50 @@
+# Vance's Blasting Cannons is itself the first spell of the turn, Ornithopter the second. The third, Memnite, is countered, and the
+# ability transforms Vance's Blasting Cannons all the same (the rulings).
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Mountain
+Mountain
+Vance's Blasting Cannons
+Ornithopter
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Island
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Vance's Blasting Cannons.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mox Ruby; Ornithopter; Spitfire Bastion
