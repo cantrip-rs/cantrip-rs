@@ -1,0 +1,6 @@
+{
+  "name": "Serene Heart",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy all Auras."
+}

@@ -1,0 +1,57 @@
+# Serene Heart destroys only Auras (CR 701.8a): Bot1's Ashes of the Abhorrent, an enchantment that is not an Aura, and Bot1's
+# Grizzly Bears stay on the battlefield. Its cost {1}{G} is paid with the two Forests and nothing else, so the pool is empty.
+
+[Bot1 Deck]
+Plains
+Forest
+Plains
+Ashes of the Abhorrent
+Grizzly Bears
+Serene Heart
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ashes of the Abhorrent.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Serene Heart.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Ashes of the Abhorrent; Forest; Forest; Grizzly Bears; Plains; Plains
+Bot1.Graveyard = Serene Heart
