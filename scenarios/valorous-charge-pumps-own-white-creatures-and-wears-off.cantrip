@@ -1,0 +1,47 @@
+# Valorous Charge (Sorcery): White creatures get +2/+0 until end of turn (CR 611.2c). On turn 3 Black Lotus (white) pays {1}{W}{W} and Bot1's Savannah Lions is 4/1; on
+# turn 5 it is 2/1 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Savannah Lions
+Valorous Charge
+Plains
+Forest
+Plains
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Valorous Charge.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Power = 4
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Savannah Lions.Power = 2
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Savannah Lions.Toughness = 1

@@ -1,0 +1,47 @@
+# Valorous Charge pumps the creatures that are white as it resolves, whoever controls them (CR 611.2c): on turn 3 Bot1's and Bot2's Savannah Lions are 4/1
+# and Bot1's Ornithopter, which has no color, stays 0/2. The Elite Vanguard Bot1 casts later that turn stays 2/1.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Plains
+Valorous Charge
+Savannah Lions
+Ornithopter
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Valorous Charge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Power = 4
+Bot1.Battlefield.Savannah Lions.Toughness = 1
+Bot2.Battlefield.Savannah Lions.Power = 4
+Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Elite Vanguard.Power = 2
+Bot1.Battlefield.Elite Vanguard.Toughness = 1
