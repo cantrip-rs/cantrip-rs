@@ -1,0 +1,74 @@
+# Collective Effort with all three modes: escalate taps two untapped creatures, one of which (Memnite) came that turn
+# (ruling 2016-07-13). Serra Angel (power 4) is destroyed (Hill Giant, power 3, may not be targeted), Bad Moon is destroyed,
+# then Bot1's creatures get a +1/+1 counter each.
+
+[Bot1 Deck]
+Collective Effort
+Black Lotus
+Mox Pearl
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Serra Angel
+Hill Giant
+Bad Moon
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Bad Moon.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Collective Effort.Cast
+Bot1.Modes(1; 2; 3)
+! Bot1.Target(Hill Giant)
+Bot1.Target(Serra Angel)
+Bot1.Target(Bad Moon)
+Bot1.Target(Bot1)
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Ornithopter.Tapped = true
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Serra Angel.Colors = White
+Bot2.Graveyard.Bad Moon.Colors = Black
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Hill Giant.Counters.PlusOnePlusOne = (absent)
