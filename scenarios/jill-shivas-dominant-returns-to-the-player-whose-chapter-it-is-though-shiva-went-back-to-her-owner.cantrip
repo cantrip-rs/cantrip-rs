@@ -1,0 +1,91 @@
+# Bot2 takes Shiva, Warden of Ice with Confiscate, so her third chapter is Bot2's ability and taps Bot1's lands, not Bot2's. In
+# response Bot1 destroys Confiscate with Disenchant and has Shiva back. "Exile Shiva, then return it to the battlefield (front face up)"
+# names no owner, so Jill enters under the control of the player whose ability it is, Bot2 (CR 110.2a): neither under her owner's
+# control nor under that of the player Shiva was taken from.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Black Lotus
+Jill, Shiva's Dominant
+Memnite
+Island
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Island
+Island
+Black Lotus
+Mox Sapphire
+Confiscate
+Island x15
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jill, Shiva's Dominant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Jill, Shiva's Dominant.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Confiscate.Cast(Shiva, Warden of Ice)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Shiva, Warden of Ice.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Target(Shiva, Warden of Ice)
+Bot2.Pass
+Bot1.Pass
+[T8 Bot2.Main1]
+? Bot2.Battlefield.Shiva, Warden of Ice.Counters.Lore = 3
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disenchant.Cast(Confiscate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shiva, Warden of Ice.Counters.Lore = 3
+? Bot1.Battlefield.Island.Tapped = false
+Bot2.Pass
+Bot1.Pass
+Bot2.Target()
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Turn = 8
+Bot2.Battlefield.Jill, Shiva's Dominant.Counters.Lore = (absent)
+Bot1.Battlefield.Jill, Shiva's Dominant = (absent)
+Bot1.Battlefield.Island.Tapped = true
+Bot2.Battlefield.Island#1.Tapped = false

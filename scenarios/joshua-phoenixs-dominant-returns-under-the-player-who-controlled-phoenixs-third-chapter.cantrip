@@ -1,0 +1,80 @@
+# Bot2 takes Phoenix, Warden of Fire with Confiscate, so chapter II deals its 2 damage to Bot1, and its lifelink is
+# Bot2's (chapter I dealt 2 to Bot2 for Bot1, so both players are at 20). Chapter III returns no creature card (Bot2's
+# graveyard has none) and returns Phoenix front face up; the text names no owner, so Joshua enters under the control of
+# the player whose ability it is, Bot2 (CR 110.2a), who may discard and draw.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Joshua, Phoenix's Dominant
+Craw Wurm
+Memnite
+Mox Emerald
+Mountain x13
+
+[Bot2 Deck]
+Island
+Island
+Black Lotus
+Mox Sapphire
+Confiscate
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Joshua, Phoenix's Dominant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Joshua, Phoenix's Dominant.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Confiscate.Cast(Phoenix, Warden of Fire)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose()
+
+[Expect]
+Turn = 8
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Joshua, Phoenix's Dominant.Power = 3
+Bot1.Battlefield.Joshua, Phoenix's Dominant = (absent)
