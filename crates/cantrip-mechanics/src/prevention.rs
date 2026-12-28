@@ -114,7 +114,7 @@ pub fn untap_target_and_prevent_combat_damage_to_and_by_it(g: &mut dyn Game, ite
 
 /// "Prevent all combat damage that would be dealt by target creature this turn" (CR 615.1, 611.2a): the creature the resolving
 /// ability targeted in slot 0, if it is still a legal target (CR 608.2b). The card lists `COMBAT_DAMAGE_DEALT_BY` first in its
-/// `granted_preventions`.
+/// `granted_preventions`; Chain of Silence, whose text is "all damage", lists `DAMAGE_DEALT_BY` there instead, which then covers all of it.
 pub fn all_combat_damage_dealt_by_target_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
     g.add_effect(

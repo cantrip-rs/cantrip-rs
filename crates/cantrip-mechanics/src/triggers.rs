@@ -5711,6 +5711,19 @@ pub fn first_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<
 }
 
 pub const YOU_CAST_YOUR_FIRST_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, first_spell_you_cast);
+
+/// "Whenever you cast your first instant or sorcery spell each turn" (CR 603.2, 601.2i): an instant or sorcery its controller casts, no
+/// other one of either type having been cast by them this turn, one cast before this came to the battlefield included. Creature spells
+/// and other players' spells do not count, nor does a copy (CR 707.10). The spell is the subject. Aquatic Alchemist and Double Vision
+/// print it.
+pub fn first_instant_or_sorcery_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = you_cast_instant_or_sorcery(q, me, event)?;
+    let spell = fired.subject.object()?;
+    let instant_or_sorcery = |chars: &Chars| chars.is(CardType::Instant) || chars.is(CardType::Sorcery);
+    crate::cost_reduction::first_spell_you_cast_this_turn(q, spell, me.controller, instant_or_sorcery).then_some(fired)
+}
+
+pub const YOU_CAST_YOUR_FIRST_INSTANT_OR_SORCERY: Trigger = when_asked(EventMask::SPELL_CAST, first_instant_or_sorcery_you_cast);
 pub const THIS_ENTERS_OR_YOU_SACRIFICE_IT: Trigger = when_asked(EventMask::ZONE_CHANGE, this_enters_or_you_sacrifice_it);
 pub const THIS_ENTERS_OR_DEALS_COMBAT_DAMAGE_TO_PLAYER: Trigger =
     when(EventMask(EventMask::ZONE_CHANGE.0 | EventMask::DAMAGE.0), this_enters_or_deals_combat_damage_to_player);

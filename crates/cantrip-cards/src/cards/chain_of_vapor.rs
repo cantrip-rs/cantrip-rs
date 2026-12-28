@@ -1,8 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, select, targets};
+use cantrip_mechanics::{copy, effects, select, targets};
 use cantrip_oracle as oracle;
-
-const ASK: Question = Question::new("CopySpell", "copy this spell?", "You may choose a new target for the copy", "Copy it", "Don't copy").no_default();
 
 /// "Return target nonland permanent to its owner's hand. Then that permanent's controller may sacrifice a land of their
 /// choice. If the player does, they may copy this spell and may choose a new target for that copy." The controller is the
@@ -17,10 +15,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if effects::may_sacrifice(g, controller, item.object, select::LAND_CARD)?.is_empty() {
         return Ok(());
     }
-    if effects::ask_may(g, controller, item.object, Purpose::Ask(&ASK))? {
-        g.copy_spell(item.object, controller, true)?;
-    }
-    Ok(())
+    copy::may_copy_this_spell(g, item, controller)
 }
 
 pub static CARD: CardDef = CardDef {

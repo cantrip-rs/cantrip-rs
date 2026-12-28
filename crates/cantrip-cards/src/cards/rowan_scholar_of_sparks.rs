@@ -10,23 +10,12 @@ fn plus_one(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-const COPY_IT: Question = Question::new("CopySpell", "pay {cost} to copy that spell?", "You may choose new targets for the copy", "Pay {cost}", "Don't pay");
-
-/// "You may pay {2}. If you do, copy that spell. You may choose new targets for the copy." (CR 118.12, 707.10): once for each time it
-/// triggers (the ruling).
-fn pay_to_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    if g.may_pay(g.item_asker(item, item.controller), item.object, cost("{2}"), &COPY_IT)? {
-        copy::copy_the_cast_spell(g, item)?;
-    }
-    Ok(())
-}
-
 pub static EMBLEM: CardDef = CardDef {
     name: "Rowan, Scholar of Sparks emblem",
     has_cost: false,
     abilities: &[triggered(
         triggers::INSTANT_OR_SORCERY_YOU_CAST,
-        pay_to_copy,
+        |g, item| copy::may_pay_then_copy_the_cast_spell(g, item, cost("{2}")),
         "Whenever you cast an instant or sorcery spell, you may pay {2}. If you do, copy that spell. You may choose new targets for the copy.",
     )],
     text: "Whenever you cast an instant or sorcery spell, you may pay {2}. If you do, copy that spell. You may choose new targets for the copy.",
