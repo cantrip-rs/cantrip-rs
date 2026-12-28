@@ -1,0 +1,66 @@
+# Prava's {3}{W}, activated on Bot2's turn, makes a 1/1 white Soldier that is 1/1 there and 2/5 on Bot1's turn. Bot2's Goblin
+# tokens and Bot1's nontoken creatures (Prava too) get nothing (CR 613.4c).
+
+[Bot1 Deck]
+Black Lotus
+Prava of the Steel Legion
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Prava of the Steel Legion.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Prava of the Steel Legion.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soldier Token.Power = 1
+? Bot1.Battlefield.Soldier Token.Toughness = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Soldier Token.Power = 2
+Bot1.Battlefield.Soldier Token.Toughness = 5
+Bot1.Battlefield.Soldier Token.Colors = White
+Bot1.Battlefield.Prava of the Steel Legion.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Goblin Token#1.Power = 1
+Bot2.Battlefield.Goblin Token#1.Toughness = 1
