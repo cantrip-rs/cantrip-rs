@@ -1,0 +1,43 @@
+# Ursine Fylgja enters with four healing counters (CR 614.1c, 122.6). Its {2}{W} adds one more counter. On turn 3 Mox Pearl's white and Mox Ruby's
+# red are the only mana available (no untapped land yet), so the {2}{W} is refused; once Plains is played and tapped it is paid, and the counters go to five.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Ruby
+Black Lotus
+Ursine Fylgja
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Ursine Fylgja.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ursine Fylgja.Counters.Healing = 4
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Ursine Fylgja.Activate(Ability: Put a healing; Mana: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ursine Fylgja.Activate(Ability: Put a healing)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ursine Fylgja.Counters.Healing = 5
+
+[Expect]
+Bot1.Battlefield.Ursine Fylgja.Counters.Healing = 5

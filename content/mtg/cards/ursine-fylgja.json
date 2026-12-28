@@ -1,0 +1,8 @@
+{
+  "name": "Ursine Fylgja",
+  "manaCost": "{4}{W}",
+  "type": "Creature — Spirit Bear",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "This creature enters with four healing counters on it.\nRemove a healing counter from this creature: Prevent the next 1 damage that would be dealt to this creature this turn.\n{2}{W}: Put a healing counter on this creature."
+}
