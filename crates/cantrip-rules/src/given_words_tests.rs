@@ -377,7 +377,7 @@ fn a_permanent_that_becomes_a_copy_keeps_a_given_ability_in_the_giving_text() {
         }
         let mut cx = cx(&mut g);
         let values = cx.copiable_values(teacher);
-        cantrip_api::Game::become_copy(&mut cx, giver, bear, values, Duration::Indefinite);
+        cantrip_api::Game::become_copy(&mut cx, giver, bear, values, values, Duration::Indefinite);
         assert_eq!(read_by(&g, bear, text), [None, Some(Subtype::Elf)], "changed: {changed:?}");
         let marvin = real(&g, "Marvin, Murderous Mimic");
         let marvin = put(&mut g, marvin);

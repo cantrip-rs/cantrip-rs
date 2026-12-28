@@ -226,7 +226,7 @@ fn end_of_turn(g: &mut Game) {
 
 fn become_copy_of(g: &mut Game, id: ObjectId, of: &'static CardDef, duration: Duration) {
     let values = Copiable::of(g.cards.id_of(of));
-    cantrip_api::Game::become_copy(&mut cx(g), id, id, values, duration);
+    cantrip_api::Game::become_copy(&mut cx(g), id, id, values, values, duration);
 }
 
 fn turn_over(g: &mut Game, id: ObjectId) {

@@ -24,7 +24,7 @@ fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         }
     };
     let values = g.copiable_values(card);
-    g.become_copy(item.object, creature, values, Duration::AsLongAs(g.card_id(&CARD), 0));
+    g.become_copy(item.object, creature, values, values, Duration::AsLongAs(g.card_id(&CARD), 0));
     Ok(())
 }
 

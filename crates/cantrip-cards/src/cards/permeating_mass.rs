@@ -11,7 +11,7 @@ fn that_creature_becomes_a_copy_of_this(g: &mut dyn Game, item: &StackItem) -> R
         && targets::permanent(g, creature)
     {
         let values = g.copiable_values(item.object);
-        copy::become_copies(g, item.object, &[creature], values, Duration::Indefinite);
+        copy::become_copies(g, item.object, &[creature], values, values, Duration::Indefinite);
     }
     Ok(())
 }

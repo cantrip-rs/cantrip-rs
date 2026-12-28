@@ -89,7 +89,7 @@ fn land_damage_counter(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Resul
     let Target::Object(id) = item.target(0) else { return Ok(()) };
     let land = g.card_id(&LAND);
     let values = Copiable::of(land);
-    g.become_copy(item.object, id, values, Duration::EndOfTurn);
+    g.become_copy(item.object, id, values, values, Duration::EndOfTurn);
     if g.target_legal(item, 0) {
         assert_eq!(g.damage(item.object, item.target(0), 1), 0, "a land is dealt no damage (CR 120.1a)");
     }

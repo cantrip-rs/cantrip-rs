@@ -118,7 +118,7 @@ fn cast(g: &mut Game, card: ObjectId, by: AbilityRef) {
 
 fn become_copy(g: &mut Game, id: ObjectId, of: ObjectId) {
     let values = cx(g).copiable_values(of);
-    cantrip_api::Game::become_copy(&mut cx(g), of, id, values, Duration::EndOfTurn);
+    cantrip_api::Game::become_copy(&mut cx(g), of, id, values, values, Duration::EndOfTurn);
 }
 
 /// A permanent that used its own "once each turn" has a new one as a copy of another card's, of another of its own card, and of

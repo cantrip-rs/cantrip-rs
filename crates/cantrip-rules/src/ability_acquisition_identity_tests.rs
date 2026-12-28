@@ -161,9 +161,9 @@ fn acquisition_own_text_copy_and_new_copy_have_independent_once_budgets() {
     let mut g=game();let id=put(&mut g,&ONCE,Zone::BATTLEFIELD);let donor=put(&mut g,&ONCE,Zone::BATTLEFIELD);
     activate(&mut g,id,0);assert!(options(&mut g,id).is_empty());
     let values=cx(&mut g,usize::MAX).copiable_values(donor);
-    cantrip_api::Game::become_copy(&mut cx(&mut g,usize::MAX),donor,id,values,Duration::EndOfTurn);
+    cantrip_api::Game::become_copy(&mut cx(&mut g,usize::MAX),donor,id, values,values,Duration::EndOfTurn);
     assert_eq!(options(&mut g,id).len(),1);activate(&mut g,id,0);assert!(options(&mut g,id).is_empty());
-    cantrip_api::Game::become_copy(&mut cx(&mut g,usize::MAX),donor,id,values,Duration::EndOfTurn);
+    cantrip_api::Game::become_copy(&mut cx(&mut g,usize::MAX),donor,id, values,values,Duration::EndOfTurn);
     assert_eq!(options(&mut g,id).len(),1);
 }
 
@@ -172,7 +172,7 @@ fn acquisition_a_fresh_copy_of_static_granting_text_acquires_a_new_instance() {
     let mut g=game();let id=put(&mut g,&OOZE,Zone::BATTLEFIELD);let source=put(&mut g,&OOZE,Zone::BATTLEFIELD);put(&mut g,&ONCE,Zone::graveyard(YOU));
     activate(&mut g,id,0);assert!(options(&mut g,id).is_empty());
     let values=cx(&mut g,usize::MAX).copiable_values(source);
-    cantrip_api::Game::become_copy(&mut cx(&mut g,usize::MAX),source,id,values,Duration::EndOfTurn);
+    cantrip_api::Game::become_copy(&mut cx(&mut g,usize::MAX),source,id, values,values,Duration::EndOfTurn);
     assert_eq!(options(&mut g,id).len(),1,"the copied static ability is a new acquisition of the borrowed ability");
 }
 
@@ -183,7 +183,7 @@ fn acquisition_an_external_layer_six_static_grant_surviving_a_copy_keeps_its_bud
     cantrip_api::Game::add_effect(&mut cx(&mut g,usize::MAX),lender,id,EffectKind::AddAbility(ability),Duration::EndOfTurn);
     let available=options(&mut g,id);assert_eq!(available.len(),1);activate(&mut g,id,available[0].index);
     let key=g.log.iter().find(|r|matches!(r.event, Event::AbilityActivated {..})).map(|r|g.history().instance_of(r)).unwrap();
-    let values=cx(&mut g,usize::MAX).copiable_values(source);cantrip_api::Game::become_copy(&mut cx(&mut g,usize::MAX),source,id,values,Duration::EndOfTurn);
+    let values=cx(&mut g,usize::MAX).copiable_values(source);cantrip_api::Game::become_copy(&mut cx(&mut g,usize::MAX),source,id, values,values,Duration::EndOfTurn);
     assert_eq!(options(&mut g,id).len(),1,"only the newly copied text's grant is fresh; the external static survives unchanged");
     let chars=crate::layers::chars(g.cards,&g.state,&g.log,id);
     assert!(chars.abilities.iter().enumerate().any(|(slot,a)|a.is_some()&&crate::layers::instance(g.cards,&g.state,&g.log,id,&chars,slot)==key));

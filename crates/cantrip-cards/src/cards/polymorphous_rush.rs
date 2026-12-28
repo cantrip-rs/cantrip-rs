@@ -12,7 +12,7 @@ fn become_the_chosen(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     let Some(&chosen) = chosen.first() else { return Ok(()) };
     let values = g.copiable_values(chosen);
     let becoming = targets::legal_objects(g, item);
-    copy::become_copies(g, item.object, &becoming, values, Duration::EndOfTurn);
+    copy::become_copies(g, item.object, &becoming, values, values, Duration::EndOfTurn);
     Ok(())
 }
 

@@ -258,13 +258,13 @@ fn the_designation_is_not_a_copiable_value() {
     tempt(&mut game, tempter, Some(bear));
     // A creature that becomes a copy of the Ring-bearer copies its card's values only (CR 707.2, 701.54b).
     let bears_values = Copiable::of(game.state.obj(bear).card);
-    cx(&mut game).become_copy(tempter, ogre, bears_values, Duration::Indefinite);
+    cx(&mut game).become_copy(tempter, ogre, bears_values, bears_values, Duration::Indefinite);
     assert_eq!(game.chars(ogre).power, Some(2));
     assert!(!game.is_ring_bearer(ogre));
     assert!(!game.chars(ogre).supertypes.legendary, "the legendary supertype is the Ring's effect, not a copiable value");
     // The Ring-bearer becoming a copy of something else stays the Ring-bearer.
     let ogres_values = Copiable::of(game.cards.id_of(&OGRE));
-    cx(&mut game).become_copy(tempter, bear, ogres_values, Duration::Indefinite);
+    cx(&mut game).become_copy(tempter, bear, ogres_values, ogres_values, Duration::Indefinite);
     assert_eq!(game.chars(bear).power, Some(3));
     assert_eq!(game.ring_bearer(YOU), Some(bear));
     assert!(game.chars(bear).supertypes.legendary);

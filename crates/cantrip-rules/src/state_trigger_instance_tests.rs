@@ -161,7 +161,7 @@ fn a_new_timestamp_makes_a_lent_state_trigger_no_other_ability() {
             let watcher = put(&mut g, &WATCHER);
             let mut cx = cx(&mut g);
             let values = cx.copiable_values(koh);
-            cantrip_api::Game::become_copy(&mut cx, koh, bear, values, Duration::Indefinite);
+            cantrip_api::Game::become_copy(&mut cx, koh, bear, values, values, Duration::Indefinite);
             choose_for(cx.g, bear, watcher);
             bear
         } else {

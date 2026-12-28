@@ -197,13 +197,13 @@ fn a_flipped_permanent_that_copies_a_flip_card_has_that_cards_flipped_half() {
     let cx = &mut cx(&mut game);
     ops::flip(cx, monk);
     let values = cx.copiable_values(pupil);
-    cantrip_api::Game::become_copy(cx, monk, monk, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(cx, monk, monk, values, values, Duration::Indefinite);
     let c = cx.chars(monk);
     assert_eq!(c.name, "Flip Test Essence");
     assert!(c.is(CardType::Enchantment) && !c.is(CardType::Creature));
     assert_eq!(c.colors, ColorSet::of(Color::Blue));
     let values = cx.copiable_values(bear);
-    cantrip_api::Game::become_copy(cx, monk, monk, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(cx, monk, monk, values, values, Duration::Indefinite);
     assert_eq!((cx.chars(monk).name, cx.chars(monk).power), ("Flip Test Bear", Some(2)));
     assert!(cx.s().obj(monk).flipped);
 }
@@ -221,9 +221,9 @@ fn any_permanent_keeps_the_status_and_none_is_given_it_by_a_copy() {
     ops::flip(cx, bear);
     assert_eq!(cx.chars(bear).name, "Flip Test Bear");
     let values = cx.copiable_values(monk);
-    cantrip_api::Game::become_copy(cx, monk, bear, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(cx, monk, bear, values, values, Duration::Indefinite);
     assert_eq!(cx.chars(bear).name, "Flip Test Saint");
-    cantrip_api::Game::become_copy(cx, monk, other, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(cx, monk, other, values, values, Duration::Indefinite);
     assert_eq!(cx.chars(other).name, "Flip Test Monk");
 }
 

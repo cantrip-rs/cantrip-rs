@@ -14,8 +14,9 @@ fn become_a_copy_of_an_exiled_creature_card(g: &mut dyn Game, asker: &Asker) -> 
     let Some(&card) = choose::select(g, asker.controller, olag, Purpose::CopyWhich, cards, rule)?.first() else { return Ok(()) };
     let words = g.words(olag);
     let (blue, black, zombie) = (words.color(Color::Blue), words.color(Color::Black), words.subtype(Subtype::Zombie));
-    let values = g.copiable_values(card).named("Olag, Ludevic's Hubris").sized(4, 4).legendary();
-    copy::become_copies(g, olag, &[olag], values.with_color(blue).with_color(black).with_subtype(zombie), Duration::Indefinite);
+    let copied = g.copiable_values(card);
+    let values = copied.named("Olag, Ludevic's Hubris").sized(4, 4).legendary();
+    copy::become_copies(g, olag, &[olag], copied, values.with_color(blue).with_color(black).with_subtype(zombie), Duration::Indefinite);
     g.add_counters(olag, CounterKind::PlusOne, count);
     Ok(())
 }

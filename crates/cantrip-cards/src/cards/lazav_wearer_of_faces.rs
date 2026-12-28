@@ -23,7 +23,7 @@ fn become_copy_of_exiled(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
         return Ok(());
     };
     let values = g.copiable_values(card);
-    g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
+    g.become_copy(item.object, item.object, values, values, Duration::EndOfTurn);
     Ok(())
 }
 

@@ -766,7 +766,7 @@ fn a_copy_effect_below_a_merge_ending_leaves_the_merge_over_the_permanents_own_v
     let (mut g, bear, beast) = bear_and_beast();
     let soldier = put(&mut g, &SOLDIER, YOU, Zone::BATTLEFIELD);
     let elk_values = Copiable::of(g.cards.id_of(&ELK));
-    cantrip_api::Game::become_copy(&mut cx(&mut g), soldier, bear, elk_values, Duration::EndOfTurn);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), soldier, bear, elk_values, elk_values, Duration::EndOfTurn);
     assert_eq!(g.chars(bear).name, "Mutate Test Elk");
     cast_mutating(&mut g, beast, bear);
     resolve_all(&mut g, false);

@@ -50,9 +50,9 @@ fn copied_twice(g: &mut Game) -> (ObjectId, ObjectId) {
     let bear = put(g, &BEAR);
     let kobold = put(g, &KOBOLD);
     let kobold_values = cx(g).copiable_values(kobold);
-    cantrip_api::Game::become_copy(&mut cx(g), kobold, shifter, kobold_values, Duration::EndOfTurn);
+    cantrip_api::Game::become_copy(&mut cx(g), kobold, shifter, kobold_values, kobold_values, Duration::EndOfTurn);
     let values = cx(g).copiable_values(bear).uncopied_color();
-    cantrip_api::Game::become_copy(&mut cx(g), shifter, shifter, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(&mut cx(g), shifter, shifter, values, values, Duration::Indefinite);
     (shifter, bear)
 }
 
@@ -109,7 +109,7 @@ fn an_uncopied_color_over_a_room_is_its_unlocked_doors() {
     g.state.update_obj(room, |o| o.marks.doors = DOOR_LEFT);
     let bear = put(&mut g, &BEAR);
     let values = cx(&mut g).copiable_values(bear).uncopied_color();
-    cantrip_api::Game::become_copy(&mut cx(&mut g), room, room, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), room, room, values, values, Duration::Indefinite);
     assert_eq!(colors(&g, room), ColorSet::of(Color::Red));
 }
 /// Two copy effects that don't copy color, one over the other (the Doppelganger's upkeep trigger twice, CR 113.2c), leave it
@@ -119,7 +119,7 @@ fn uncopied_colors_one_over_another_reach_the_copy_beneath_both() {
     let mut g = game();
     let (shifter, bear) = copied_twice(&mut g);
     let values = cx(&mut g).copiable_values(bear).uncopied_color();
-    cantrip_api::Game::become_copy(&mut cx(&mut g), shifter, shifter, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), shifter, shifter, values, values, Duration::Indefinite);
     assert_eq!(colors(&g, shifter), ColorSet::of(Color::Red));
     g.state.effects_retain(|e| e.duration != Duration::EndOfTurn);
     assert_eq!(colors(&g, shifter), ColorSet::of(Color::Blue));

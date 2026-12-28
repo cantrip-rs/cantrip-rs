@@ -22,7 +22,7 @@ fn counter_then_exile_and_copy(g: &mut dyn Game, item: &StackItem) -> Result<(),
     let exiled = g.exile(card);
     if creature && g.obj(exiled).zone.is(ZoneKind::Exile) && g.is_on_battlefield(item.object) && ask_may(g, you, item.object, Purpose::Ask(&BECOME_COPY))? {
         let values = g.copiable_values(exiled);
-        g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
+        g.become_copy(item.object, item.object, values, values, Duration::EndOfTurn);
     }
     Ok(())
 }

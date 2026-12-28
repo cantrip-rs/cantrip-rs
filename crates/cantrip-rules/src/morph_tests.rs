@@ -804,7 +804,7 @@ fn a_face_down_token_cast_by_megamorph_turns_up_with_its_counter() {
 fn a_face_down_token_that_was_a_copy_for_a_turn_turns_up_as_the_card_it_was_cast_as() {
     let (mut g, token) = face_down_copy_resolved(&SKYWARDEN);
     let bear = Copiable::of(g.cards.id_of(&BEAR));
-    cantrip_api::Game::become_copy(&mut cx(&mut g), token, token, bear, Duration::EndOfTurn);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), token, token, bear, bear, Duration::EndOfTurn);
     assert_face_down_values(&g, token);
     add(&mut g, Mana::W, 4);
     assert!(turn_up_option(&mut g, token, TurnUp::Morph).is_none(), "the creature it is a copy of has no morph");

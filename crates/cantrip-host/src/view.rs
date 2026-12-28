@@ -2173,6 +2173,13 @@ impl<'a> Projector<'a> {
                         }
                         continue;
                     },
+                    // Abilities it can't have, whatever would give them (CR 113.11): "Can't have hexproof or shroud this turn."
+                    EffectKind::CantHaveKeywords(banned) => {
+                        let words: Vec<String> = KEYWORD_WORDS.iter().filter(|(k, _)| banned.has(*k)).map(|(_, w)| w.trim_end_matches('.').to_lowercase()).collect();
+                        let until = self.effect_until_text(e);
+                        view.granted_abilities.push(AbilityTextView { text: format!("Can't have {}{until}.", words.join(" or ")), spent: false });
+                        continue;
+                    }
                     // A requirement to block (CR 509.1c): "Blocks this turn if able."
                     EffectKind::MustBlock => {
                         let until = match self.effect_until_text(e) {
@@ -2904,6 +2911,14 @@ mod tests {
         let mut handles = HandleSpace::new();
         let handle = handles.handle(id);
         assert_eq!(projector.describe(id, handle, None, &mut handles).lost_abilities, ["Snow forestwalk"]);
+        // One it can't have (CR 113.11) is lost, and the effect says so whether or not it had it.
+        game.state.effects_retain(|_| false);
+        game.state.effect_push(ContinuousEffect { source: id, controller: owner, timestamp, affected: id,
+            kind: EffectKind::CantHaveKeywords(Keywords::of(&[Keyword::Hexproof, Keyword::SnowForestwalk])), duration: Duration::EndOfTurn, words: Words::NONE });
+        let projector = Projector { game: &game, viewer: owner, names: &names, conceded: &[false, false], faces: &faces };
+        let shown = projector.describe(id, handle, None, &mut handles);
+        assert_eq!(shown.lost_abilities, ["Snow forestwalk"]);
+        assert_eq!(shown.granted_abilities.iter().map(|a| a.text.as_str()).collect::<Vec<_>>(), ["Can't have hexproof or snow forestwalk this turn."]);
     }
 
     /// A printed enchant ability lost alone (`EffectKind::LoseEnchant`, CR 613.1f) is named lost, as any printed ability is:

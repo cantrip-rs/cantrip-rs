@@ -20,7 +20,7 @@ fn equipment_tokens_become_copies(g: &mut dyn Game, item: &StackItem) -> Result<
         .collect();
     instruction(g, |g| {
         for token in equipment_tokens {
-            g.become_copy(item.object, token, values, Duration::EndOfTurn);
+            g.become_copy(item.object, token, values, values, Duration::EndOfTurn);
         }
     });
     Ok(())

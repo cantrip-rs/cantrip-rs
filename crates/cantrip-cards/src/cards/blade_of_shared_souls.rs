@@ -15,7 +15,7 @@ fn may_become_a_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     let Some(other) = targets::object(g, item, 0) else { return Ok(()) };
     if g.attached_to(item.object) == Some(creature) && ask_may(g, item.controller, item.object, Purpose::Ask(&ASK))? {
         let values = g.copiable_values(other);
-        g.become_copy(item.object, creature, values, Duration::AsLongAs(g.card_id(&CARD), 0));
+        g.become_copy(item.object, creature, values, values, Duration::AsLongAs(g.card_id(&CARD), 0));
     }
     Ok(())
 }

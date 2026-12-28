@@ -2262,6 +2262,13 @@ pub enum EffectKind {
     /// and indestructible" (Shadowspear). Named landwalk references include the matching snow variant
     /// (`Keywords::for_effect`); grants stay exact. What is granted after it is kept.
     LoseKeywords(Keywords),
+    /// Loses these keywords and can't have them (CR 113.11, 613.1f), layer 6: "until end of turn, creatures your opponents
+    /// control lose hexproof and shroud and can't have hexproof or shroud" (Arcane Lighthouse). For as long as it lasts nothing
+    /// gives the object one of them, whatever its timestamp: not its own text or a copy effect's, not a static ability, not a
+    /// keyword counter (CR 122.1b) - which give it again once this ends - and an effect of a resolving spell or ability that
+    /// would begin to is created without that part, so it never does. Hexproof is every "hexproof from [quality]" too (CR
+    /// 702.11e), and a landwalk its snow variant (`Keywords::for_effect`).
+    CantHaveKeywords(Keywords),
     /// Loses every "bands with other" ability (CR 702.22, 613.1f), layer 6, at the effect's timestamp, ordinary banding
     /// kept: Shelkin Brownie's "target creature loses all 'bands with other' abilities until end of turn". What is granted
     /// after it is kept.

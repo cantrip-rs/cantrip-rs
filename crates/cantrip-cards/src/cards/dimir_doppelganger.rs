@@ -8,9 +8,10 @@ use cantrip_oracle as oracle;
 /// lasts (CR 611.2a). With the target gone nothing happens (CR 608.2b). The copy keeps no counters (CR 707.2).
 fn exile_and_become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(card) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(card).with_ability(item.ability);
+    let copied = g.copiable_values(card);
+    let values = copied.with_ability(item.ability);
     g.exile_all(&[card]);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
+    g.become_copy(item.object, item.object, copied, values, Duration::Indefinite);
     Ok(())
 }
 

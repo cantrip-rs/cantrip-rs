@@ -149,7 +149,7 @@ fn a_pair_outlasts_losing_abilities_and_becoming_a_copy() {
     assert!(game.chars(a).lost_all);
     assert_eq!(game.paired_with(a), Some(b), "it lost its abilities, and is still paired");
     let bear = game.cards.id_of(&BEAR);
-    cx(&mut game).become_copy(a, a, Copiable::of(bear), Duration::Indefinite);
+    cx(&mut game).become_copy(a, a, Copiable::of(bear), Copiable::of(bear), Duration::Indefinite);
     assert_eq!(game.chars(a).name, BEAR.name);
     assert_eq!(game.paired_with(a), Some(b), "a copy of another creature, still the same object and still paired");
     assert_eq!(game.paired_with(b), Some(a));

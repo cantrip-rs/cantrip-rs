@@ -35,7 +35,7 @@ fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     }
     let Some(&card) = choose::select(g, item.controller, item.object, Purpose::CopyWhich, exiled, rule)?.first() else { return Ok(()) };
     let values = g.copiable_values(card);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
+    g.become_copy(item.object, item.object, values, values, Duration::Indefinite);
     Ok(())
 }
 

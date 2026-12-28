@@ -121,7 +121,7 @@ fn graft(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(permanent) = item.target(0) else { return Ok(()) };
     let aura = g.state().zone(Zone::hand(item.controller)).iter().copied().find(|&c| g.chars(c).has_subtype(Subtype::Aura)).expect("an Aura card to copy");
     let values = g.copiable_values(aura);
-    g.become_copy(item.object, permanent, values, Duration::Indefinite);
+    g.become_copy(item.object, permanent, values, values, Duration::Indefinite);
     let host = creatures(g).into_iter().find(|&c| c != permanent && g.controller(c) == item.controller).expect("another creature");
     g.attach(permanent, host);
     Ok(())

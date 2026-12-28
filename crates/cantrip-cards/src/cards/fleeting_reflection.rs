@@ -15,7 +15,7 @@ fn gain_hexproof_untap_and_copy(g: &mut dyn Game, item: &StackItem) -> Result<()
     g.end_sentence();
     let Some(copied) = targets::object(g, item, 1) else { return Ok(()) };
     let values = g.copiable_values(copied);
-    g.become_copy(item.object, creature, values, Duration::EndOfTurn);
+    g.become_copy(item.object, creature, values, values, Duration::EndOfTurn);
     Ok(())
 }
 

@@ -143,7 +143,7 @@ fn a_copy_effect_over_a_double_faced_permanent_is_judged_on_the_card_it_copies()
     let (mut game, table) = game();
     let cx = &mut cx(&mut game);
     let lady = token(cx, Copiable::of(table.id_of(&LADY)).from_faces(Some(table.id_of(&LADY)), false));
-    cantrip_api::Game::become_copy(cx, lady, lady, Copiable::of(table.id_of(&BOND)).with_subtype(Subtype::Curse).with_subtype(Subtype::Equipment), Duration::Indefinite);
+    cantrip_api::Game::become_copy(cx, lady, lady, Copiable::of(table.id_of(&BOND)).with_subtype(Subtype::Curse).with_subtype(Subtype::Equipment), Copiable::of(table.id_of(&BOND)).with_subtype(Subtype::Curse).with_subtype(Subtype::Equipment), Duration::Indefinite);
     assert!(cx.double_faced(lady));
     let copy = token(cx, cx.copiable_values(lady).with_type(CardType::Artifact));
     assert_eq!(subtypes(cx, copy), [Subtype::Curse, Subtype::Elf]);

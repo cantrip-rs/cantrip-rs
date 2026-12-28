@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 fn becomes_a_copy_of_the_spell(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (Some(permanent), Some(spell)) = (targets::object(g, item, 0), item.subject.object()) else { return Ok(()) };
     let values = g.copiable_values(spell);
-    g.become_copy(item.object, permanent, values, Duration::EndOfTurn);
+    g.become_copy(item.object, permanent, values, values, Duration::EndOfTurn);
     Ok(())
 }
 

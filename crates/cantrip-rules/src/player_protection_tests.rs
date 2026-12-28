@@ -566,7 +566,7 @@ fn only_the_text_that_chose_reads_the_choice() {
     let mut g = game([&[], &[]]);
     let bear = put(&mut g, &BEAR, P0);
     let values = Copiable::of(g.cards.id_of(&EMISSARY));
-    cantrip_api::Game::become_copy(&mut cx(&mut g), bear, bear, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), bear, bear, values, values, Duration::Indefinite);
     assert_eq!(g.chars(bear).power, Some(7));
     assert_eq!(protected(&g, P0), TypeSet::NONE);
 

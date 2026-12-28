@@ -820,13 +820,13 @@ pub const COPY_IT_THE_NEXT_INSTANT_OR_SORCERY_YOU_CAST: AbilityDef = triggered(
 );
 
 /// "[These permanents] become copies of it [for `duration`]" (CR 707.2, 611.2c): every one of `permanents` becomes a copy of
-/// `values`, the copiable values of the object they copy, as one instruction. `source` is the spell or ability doing it. The set is
+/// `copied`, the copiable values of the object they copy, with the effect's exceptions `values` (`Game::become_copy`), as one instruction. `source` is the spell or ability doing it. The set is
 /// fixed as the effect begins (CR 611.2c), each keeps its own counters and effects that are no copiable value (CR 613.1). Naga
 /// Fleshcrafter's other creatures and Niko, Light of Hope's Shards print it.
-pub fn become_copies(g: &mut dyn Game, source: ObjectId, permanents: &[ObjectId], values: Copiable, duration: Duration) {
+pub fn become_copies(g: &mut dyn Game, source: ObjectId, permanents: &[ObjectId], copied: Copiable, values: Copiable, duration: Duration) {
     instruction(g, |g| {
         for &permanent in permanents {
-            g.become_copy(source, permanent, values, duration);
+            g.become_copy(source, permanent, copied, values, duration);
         }
     });
 }
@@ -847,8 +847,8 @@ pub fn this_becomes_a_copy_of(
     exception: impl FnOnce(Copiable) -> Copiable,
     duration: Duration,
 ) {
-    let values = exception(g.copiable_values(of));
-    become_copies(g, item.object, &[item.object], values, duration);
+    let copied = g.copiable_values(of);
+    become_copies(g, item.object, &[item.object], copied, exception(copied), duration);
 }
 
 /// `this_becomes_a_copy_of` the first target: "this permanent becomes a copy of target [...]". Nothing if no target was chosen or it is
@@ -914,7 +914,7 @@ pub fn each_other_becomes_a_copy(
     whose: Option<PlayerId>,
     exception: impl FnOnce(Copiable) -> Copiable,
 ) {
-    let values = exception(g.copiable_values(original));
+    let copied = g.copiable_values(original);
     let others: Vec<ObjectId> = g
         .state()
         .battlefield()
@@ -922,7 +922,7 @@ pub fn each_other_becomes_a_copy(
         .copied()
         .filter(|&id| id != original && whose.is_none_or(|player| g.controller(id) == player) && g.chars(id).is(kind))
         .collect();
-    become_copies(g, item.object, &others, values, Duration::EndOfTurn);
+    become_copies(g, item.object, &others, copied, exception(copied), Duration::EndOfTurn);
 }
 
 /// "Target [...] becomes a copy of [a second target], except [`exception`]" (CR 707.2, 707.9b): the first target takes the second's
@@ -935,7 +935,7 @@ pub fn first_target_becomes_a_copy_of_the_second(
     duration: Duration,
 ) -> Result<(), Suspend> {
     let (Some(first), Some(second)) = (crate::targets::object(g, item, 0), crate::targets::object(g, item, 1)) else { return Ok(()) };
-    let values = exception(g.copiable_values(second));
-    become_copies(g, item.object, &[first], values, duration);
+    let copied = g.copiable_values(second);
+    become_copies(g, item.object, &[first], copied, exception(copied), duration);
     Ok(())
 }

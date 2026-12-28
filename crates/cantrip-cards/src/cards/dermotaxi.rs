@@ -19,8 +19,9 @@ fn as_enters_exile_a_creature_card(g: &mut dyn Game, entering: &mut Entering) ->
 fn become_a_copy_of_the_exiled_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(&card) = g.exiled_with(g.linked(item)).first() else { return Ok(()) };
     let vehicle = g.words(item.object).subtype(Subtype::Vehicle);
-    let values = g.copiable_values(card).with_type(CardType::Artifact).with_subtype(vehicle);
-    instruction(g, |g| g.become_copy(item.object, item.object, values, Duration::EndOfTurn));
+    let copied = g.copiable_values(card);
+    let values = copied.with_type(CardType::Artifact).with_subtype(vehicle);
+    instruction(g, |g| g.become_copy(item.object, item.object, copied, values, Duration::EndOfTurn));
     Ok(())
 }
 

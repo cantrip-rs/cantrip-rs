@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 /// (CR 608.2b: the core doesn't resolve it).
 fn become_copies_of_the_chosen_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(original) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(original).nonlegendary();
+    let copied = g.copiable_values(original);
     let others: Vec<ObjectId> = g
         .state()
         .battlefield()
@@ -17,7 +17,7 @@ fn become_copies_of_the_chosen_creature(g: &mut dyn Game, item: &StackItem) -> R
         .copied()
         .filter(|&id| id != original && g.controller(id) == item.controller && g.chars(id).is(CardType::Creature))
         .collect();
-    copy::become_copies(g, item.object, &others, values, Duration::EndOfTurn);
+    copy::become_copies(g, item.object, &others, copied, copied.nonlegendary(), Duration::EndOfTurn);
     Ok(())
 }
 

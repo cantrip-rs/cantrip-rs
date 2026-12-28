@@ -11,7 +11,7 @@ fn reveal_until_creature_and_become_copy(g: &mut dyn Game, item: &StackItem) -> 
     let (found, rest) = library::reveal_until(g, opponent, &|q, card| q.chars(card).is(CardType::Creature));
     if let Some(card) = found {
         let values = g.copiable_values(card);
-        copy::become_copies(g, item.object, &[item.object], values, Duration::EndOfTurn);
+        copy::become_copies(g, item.object, &[item.object], values, values, Duration::EndOfTurn);
     }
     let revealed: Vec<ObjectId> = found.into_iter().chain(rest).collect();
     library::rest_to_bottom_in_random_order(g, opponent, &revealed);

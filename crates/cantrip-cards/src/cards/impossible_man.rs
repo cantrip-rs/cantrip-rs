@@ -7,8 +7,9 @@ use cantrip_oracle as oracle;
 /// them, so he has none of them while he is the copy. With the target gone nothing happens (CR 608.2b).
 fn become_copy_of_another_permanent(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(permanent) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g.copiable_values(permanent).named("Impossible Man");
-    g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
+    let copied = g.copiable_values(permanent);
+    let values = copied.named("Impossible Man");
+    g.become_copy(item.object, item.object, copied, values, Duration::EndOfTurn);
     Ok(())
 }
 

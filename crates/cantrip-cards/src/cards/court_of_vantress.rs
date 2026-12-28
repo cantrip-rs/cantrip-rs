@@ -15,8 +15,9 @@ fn copy_it_as_a_token_or_become_it(g: &mut dyn Game, item: &StackItem) -> Result
             copy::create_token_copy_of_target(g, item)?;
         }
     } else if effects::ask_may(g, item.controller, item.object, Purpose::Ask(&BECOME))? {
-        let values = g.copiable_values(original).with_ability(item.ability);
-        g.become_copy(item.object, item.object, values, Duration::Indefinite);
+        let copied = g.copiable_values(original);
+        let values = copied.with_ability(item.ability);
+        g.become_copy(item.object, item.object, copied, values, Duration::Indefinite);
     }
     Ok(())
 }

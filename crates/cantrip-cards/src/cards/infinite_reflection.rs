@@ -18,7 +18,7 @@ fn others_become_copies(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     let mut others = g.permanents_of(item.controller);
     others.retain(|&id| id != host && !g.obj(id).token && g.chars(id).is(CardType::Creature));
     let values = g.copiable_values(host);
-    copy::become_copies(g, item.object, &others, values, Duration::Indefinite);
+    copy::become_copies(g, item.object, &others, values, values, Duration::Indefinite);
     Ok(())
 }
 

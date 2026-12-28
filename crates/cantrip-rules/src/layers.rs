@@ -953,6 +953,8 @@ struct ObjCtx<'a> {
     in_exile_or_graveyard: bool,
     has_counters: bool,
     has_hone: bool,
+    /// The keywords it can't have (CR 113.11, `cant_have`).
+    cant_have: Keywords,
 }
 
 impl ObjCtx<'_> {
@@ -1060,7 +1062,7 @@ fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'
     let sources = crate::merge::sources(state, copy);
     // A copy effect that doesn't copy color leaves the colors of the values beneath it (CR 707.9c, 613.2a).
     let kept_colors = copy.filter(|c| c.color_uncopied()).map(|c| values_colors(cards, state, id, Some(c), u32::MAX));
-    let o = ObjCtx { id, obj, card, def, copy, kept_colors, sources, room, spell, on_battlefield: false, in_exile_or_graveyard: false, has_counters: false, has_hone: false };
+    let o = ObjCtx { id, obj, card, def, copy, kept_colors, sources, room, spell, on_battlefield: false, in_exile_or_graveyard: false, has_counters: false, has_hone: false, cant_have: Keywords::of(&[]) };
     // An object that has ceased to be itself - changed zones or ceased to exist - is as it last was (CR 400.7, 608.2h,
     // 603.10).
     if let Some(last) = state.last_known(id) {
@@ -1099,7 +1101,29 @@ fn object<'a>(cards: &CardTable, state: &'a GameState, id: ObjectId) -> Object<'
             return Object::Bare(card, true);
         }
     }
-    Object::Full(ObjCtx { on_battlefield, in_exile_or_graveyard, has_counters, has_hone, ..o })
+    let cant_have = if has_effects { cant_have(state, id) } else { Keywords::of(&[]) };
+    Object::Full(ObjCtx { on_battlefield, in_exile_or_graveyard, has_counters, has_hone, cant_have, ..o })
+}
+
+/// The keywords the effects on `id` say it can't have (CR 113.11, `EffectKind::CantHaveKeywords`), the snow variant of a landwalk
+/// with it.
+pub(crate) fn cant_have(state: &GameState, id: ObjectId) -> Keywords {
+    state.effects.iter().filter(|e| e.affected == id).fold(Keywords::of(&[]), |all, e| match e.kind {
+        EffectKind::CantHaveKeywords(k) => Keywords(all.0 | k.for_effect().0),
+        _ => all,
+    })
+}
+
+/// Takes `lost` from an object (CR 113.10, 613.1f): losing hexproof loses every "hexproof from [quality]" too (CR 702.11e), and
+/// losing banding every special kind, whether or not it has ordinary banding (CR 702.22b).
+fn lose_keywords(cards: &CardTable, lost: Keywords, chars: &mut Chars) {
+    chars.keywords = Keywords(chars.keywords.0 & !lost.0);
+    if lost.has(Keyword::Hexproof) {
+        chars.hexproof_from = HexproofFrom::NONE;
+    }
+    if lost.has(Keyword::Banding) {
+        lose_bands_with_others(cards, chars);
+    }
 }
 
 /// The effects that apply to a card in exile or a graveyard: an ability an effect gave it there (CR 113.6b, 613.1f) - one
@@ -1465,7 +1489,17 @@ fn starting(cx: &Ctx, o: &ObjCtx, li: usize, snap: &mut Snap) {
         let honed = static_sources(cx.cards, cx.state).honed.clone();
         hone(cx, o.id, &honed, chars);
     }
+    // CR 113.11: what an effect says it can't have it has at no point of layer 6 (`apply_raw`), whatever gives it and whatever
+    // the timestamps: an effect that reads whether it has the ability depends on this one and waits for it (CR 613.8a), and
+    // this one waits for none.
+    let bans = layer == Layer::Ability && o.cant_have.0 != 0;
+    if bans {
+        lose_keywords(cx.cards, o.cant_have, chars);
+    }
     own_statics(cx, o, layer, chars);
+    if bans {
+        lose_keywords(cx.cards, o.cant_have, chars);
+    }
 }
 
 thread_local! {
@@ -2222,6 +2256,7 @@ fn part_rank(kind: &EffectKind) -> u8 {
         | EffectKind::LoseSubtypesOf(_)
         | EffectKind::LoseAllAbilities
         | EffectKind::LoseKeywords(_)
+        | EffectKind::CantHaveKeywords(_)
         | EffectKind::LoseBandsWithOthers
         | EffectKind::LoseFlanking
         | EffectKind::LoseEnchant(_)
@@ -2727,7 +2762,12 @@ fn strippers_present(cards: &CardTable, state: &GameState) -> bool {
 /// the object's subtypes (`subtypes_follow_types`).
 fn apply_raw(view: &View, layer: Layer, o: &ObjCtx, entry: &GEntry, chars: &mut Chars) {
     if layer != Layer::Type {
-        return apply_written(view, layer, o, entry, chars);
+        apply_written(view, layer, o, entry, chars);
+        // Nothing gives it what an effect says it can't have (CR 113.11).
+        if layer == Layer::Ability && o.cant_have.0 != 0 {
+            lose_keywords(view.cards, o.cant_have, chars);
+        }
+        return;
     }
     let (types, subtypes) = (chars.types, chars.subtypes);
     apply_written(view, layer, o, entry, chars);
@@ -4146,6 +4186,7 @@ pub(crate) fn effect_layer(kind: EffectKind) -> Option<Layer> {
         | EffectKind::AddKeywords(_)
         | EffectKind::Suspected
         | EffectKind::LoseKeywords(_)
+        | EffectKind::CantHaveKeywords(_)
         | EffectKind::LoseBandsWithOthers
         | EffectKind::LoseFlanking
         | EffectKind::AddAbility(_)
@@ -4307,19 +4348,10 @@ fn apply_effect(cards: &CardTable, effect: &ContinuousEffect, layer: Layer, char
             (Layer::Ability, EffectKind::AddKeywords(k)) => chars.keywords = Keywords(chars.keywords.0 | k.0),
             // CR 701.60c: a suspected permanent has menace and "This creature can't block" for as long as it is suspected.
             (Layer::Ability, EffectKind::Suspected) => chars.keywords = chars.keywords.with(Keyword::Menace).with(Keyword::CantBlock),
-            // CR 613.1f: lost at this effect's timestamp, so a keyword granted after it is kept. Losing hexproof loses every
-            // "hexproof from [quality]" too (CR 702.11e).
-            (Layer::Ability, EffectKind::LoseKeywords(k)) => {
-                chars.keywords = Keywords(chars.keywords.0 & !k.for_effect().0);
-                if k.has(Keyword::Hexproof) {
-                    chars.hexproof_from = HexproofFrom::NONE;
-                }
-                // CR 702.22b applies even if the creature has no ordinary
-                // banding instance: losing banding loses every special kind.
-                if k.has(Keyword::Banding) {
-                    lose_bands_with_others(cards, chars);
-                }
-            }
+            // CR 613.1f: lost at this effect's timestamp, so a keyword granted after it is kept.
+            (Layer::Ability, EffectKind::LoseKeywords(k)) => lose_keywords(cards, k.for_effect(), chars),
+            // CR 113.11: taken all through the layer, from what the object is as it begins (`starting`, `apply_raw`).
+            (Layer::Ability, EffectKind::CantHaveKeywords(_)) => {}
             (Layer::Ability, EffectKind::LoseBandsWithOthers) => {
                 lose_bands_with_others(cards, chars);
             }

@@ -10,12 +10,12 @@ use cantrip_oracle as oracle;
 /// (CR 514.2), when the land is a land again.
 fn become_a_robot_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(creature) = targets::object(g, item, 0) else { return Ok(()) };
-    let values = g
-        .copiable_values(creature)
+    let copied = g.copiable_values(creature);
+    let values = copied
         .nonlegendary()
         .with_type(CardType::Artifact)
         .with_subtype(g.words(item.object).subtype(Subtype::Robot));
-    g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
+    g.become_copy(item.object, item.object, copied, values, Duration::EndOfTurn);
     Ok(())
 }
 

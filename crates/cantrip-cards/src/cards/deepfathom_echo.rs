@@ -18,7 +18,7 @@ fn explore_then_become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Su
         return Ok(());
     };
     let values = g.copiable_values(creature);
-    g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
+    g.become_copy(item.object, item.object, values, values, Duration::EndOfTurn);
     Ok(())
 }
 

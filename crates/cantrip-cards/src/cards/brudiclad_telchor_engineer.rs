@@ -22,7 +22,7 @@ fn create_a_myr_then_tokens_become_copies(g: &mut dyn Game, item: &StackItem) ->
     let Some(&original) = choose::select(g, you, item.object, Purpose::CopyWhich, tokens.clone(), rule)?.first() else { return Ok(()) };
     let others: Vec<ObjectId> = tokens.into_iter().filter(|&id| id != original).collect();
     let values = g.copiable_values(original);
-    copy::become_copies(g, item.object, &others, values, Duration::Indefinite);
+    copy::become_copies(g, item.object, &others, values, values, Duration::Indefinite);
     Ok(())
 }
 

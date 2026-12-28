@@ -16,7 +16,7 @@ fn lands_become_copies_with_haste(g: &mut dyn Game, item: &StackItem) -> Result<
     let values = g.copiable_values(creature);
     instruction(g, |g| {
         for land in lands {
-            g.become_copy(item.object, land, values, Duration::EndOfTurn);
+            g.become_copy(item.object, land, values, values, Duration::EndOfTurn);
             g.add_effect(item.object, land, EffectKind::AddKeywords(Keywords::of(&[Keyword::Haste])), Duration::EndOfTurn);
         }
     });

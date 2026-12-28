@@ -14,7 +14,7 @@ fn exile_it_and_shards_become_copies(g: &mut dyn Game, item: &StackItem) -> Resu
     delayed::exile_target_then_return_at_next_end_step(g, item, 0, 0);
     let shard = g.words(item.object).subtype(Subtype::Shard);
     let shards: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.controller(id) == item.controller && g.chars(id).has_subtype(shard)).collect();
-    copy::become_copies(g, item.object, &shards, values, Duration::UntilNextStepOf { step: Step::End, player: None });
+    copy::become_copies(g, item.object, &shards, values, values, Duration::UntilNextStepOf { step: Step::End, player: None });
     Ok(())
 }
 

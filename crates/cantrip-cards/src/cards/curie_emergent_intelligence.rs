@@ -28,8 +28,9 @@ fn become_copy_of_exiled(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
     let exiled = g.history().ability_cost_objects(item.serial, CostPart(0)).next();
     let Some(creature) = exiled else { return Ok(()) };
     let trigger = AbilityRef { card: g.card_id(&CARD), index: 0 };
-    let values = g.copiable_values(creature).with_ability(trigger);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
+    let copied = g.copiable_values(creature);
+    let values = copied.with_ability(trigger);
+    g.become_copy(item.object, item.object, copied, values, Duration::Indefinite);
     Ok(())
 }
 

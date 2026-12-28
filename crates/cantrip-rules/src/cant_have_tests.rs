@@ -1,0 +1,192 @@
+//! CR 113.11: "loses hexproof and shroud and can't have hexproof or shroud" (`EffectKind::CantHaveKeywords`, Arcane Lighthouse), on
+//! test-only cards: nothing gives the object the ability while the effect lasts, whatever the timestamps; what is no effect of
+//! a spell or ability that resolved meanwhile gives it again once it ends.
+use super::*;
+use crate::Game as RulesGame;
+
+const YOU: PlayerId = PlayerId(0);
+const HEXPROOF: Keywords = Keywords::of(&[Keyword::Hexproof]);
+const BANNED: Keywords = Keywords::of(&[Keyword::Hexproof, Keyword::Shroud]);
+
+fn a_creature(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, c: &Chars) -> bool {
+    c.is(CardType::Creature)
+}
+fn a_creature_with_hexproof(_: &dyn LayerQuery, _: ObjectId, _: ObjectId, c: &Chars) -> bool {
+    c.is(CardType::Creature) && c.has(Keyword::Hexproof)
+}
+
+static BEAR: CardDef = CardDef { name: "Cant have bear", types: TypeSet::of(&[CardType::Creature]), power: Some(2), toughness: Some(2), ..CardDef::BLANK };
+/// Hexproof, shroud, hexproof from monocolored and flying.
+static GUARDED: CardDef = CardDef {
+    name: "Cant have guarded",
+    keywords: Keywords::of(&[Keyword::Hexproof, Keyword::Shroud, Keyword::Flying]),
+    hexproof_from: HexproofFrom::MONOCOLORED,
+    ..BEAR
+};
+/// "Creatures have hexproof."
+static GIVER: CardDef = CardDef {
+    name: "Cant have giver",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    statics: &[static_ability(Layer::Ability, a_creature, |_, _, c| c.keywords = c.keywords.with(Keyword::Hexproof), "Creatures have hexproof.")],
+    ..CardDef::BLANK
+};
+/// "Creatures with hexproof have flying."
+static READER: CardDef = CardDef {
+    name: "Cant have reader",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    statics: &[static_ability(Layer::Ability, a_creature_with_hexproof, |_, _, c| c.keywords = c.keywords.with(Keyword::Flying), "Creatures with hexproof have flying.")],
+    ..CardDef::BLANK
+};
+
+fn cx(g: &mut RulesGame) -> Cx<'_> {
+    Cx { g, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None }
+}
+
+fn game() -> RulesGame {
+    let cards: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &GUARDED, &GIVER, &READER])));
+    RulesGame::new(cards, &crate::Setup { decks: vec![vec![cards.id_of(&BEAR); 20]; 2], ..Default::default() })
+}
+
+fn put(g: &mut RulesGame, card: &'static CardDef) -> ObjectId {
+    let id = g.state.push_obj(Obj::new(g.cards.id_of(card), YOU, Zone::BATTLEFIELD));
+    let timestamp = g.state.timestamp();
+    g.state.update_obj(id, |o| o.timestamp = timestamp);
+    g.state.zone_push(Zone::BATTLEFIELD, id);
+    g.state.see_statics();
+    id
+}
+
+fn effect(g: &mut RulesGame, on: ObjectId, kind: EffectKind, duration: Duration) {
+    cantrip_api::Game::add_effect(&mut cx(g), on, on, kind, duration);
+}
+
+fn ban(g: &mut RulesGame, on: ObjectId) {
+    effect(g, on, EffectKind::CantHaveKeywords(BANNED), Duration::EndOfTurn);
+}
+
+fn turn_ends(g: &mut RulesGame) {
+    g.state.effects_retain(|e| e.duration != Duration::EndOfTurn);
+}
+
+fn has(g: &RulesGame, id: ObjectId, keyword: Keyword) -> bool {
+    g.chars(id).has(keyword)
+}
+
+/// Its own text's, a static ability's from before and from after, and a keyword counter's (CR 122.1b): none is had while the effect
+/// lasts, "hexproof from [quality]" among them (CR 702.11e), and every one is again once it ends. Another keyword and another
+/// creature are left alone, and `revert` takes the effect back.
+#[test]
+fn what_is_no_resolved_effect_of_the_meantime_comes_back() {
+    for (case, older, newer, counter, printed) in [
+        ("printed", false, false, false, true),
+        ("a static ability from before", true, false, false, false),
+        ("a static ability from after", false, true, false, false),
+        ("a counter", false, false, true, false),
+        ("all of them", true, true, true, true),
+    ] {
+        let mut g = game();
+        let other = put(&mut g, &GUARDED);
+        let it = put(&mut g, if printed { &GUARDED } else { &BEAR });
+        if older {
+            put(&mut g, &GIVER);
+        }
+        let mark = g.state.mark();
+        ban(&mut g, it);
+        if newer {
+            put(&mut g, &GIVER);
+        }
+        if counter {
+            crate::counters::put(&mut cx(&mut g), it, CounterKind::Hexproof, 1, YOU, crate::counters::How::Effect);
+        }
+        let now = g.chars(it);
+        assert!(!now.has(Keyword::Hexproof) && !now.has(Keyword::Shroud) && now.hexproof_from == HexproofFrom::NONE, "{case}");
+        assert_eq!(now.has(Keyword::Flying), printed, "{case}: another keyword stays");
+        assert!(has(&g, other, Keyword::Hexproof) && has(&g, other, Keyword::Shroud), "{case}: another creature has its own");
+        turn_ends(&mut g);
+        assert!(has(&g, it, Keyword::Hexproof), "{case}: it has it again");
+        assert_eq!((has(&g, it, Keyword::Shroud), g.chars(it).hexproof_from != HexproofFrom::NONE), (printed, printed), "{case}");
+        g.state.revert(mark);
+        assert_eq!(has(&g, it, Keyword::Hexproof), older || printed, "{case}: the effect is undone");
+    }
+}
+
+/// The part of a resolving spell or ability's effect that would give it (CR 113.11): never had, though the effect would outlast the
+/// ban, while its other part is. One that began before the ban is had again once that ends.
+#[test]
+fn an_effect_that_would_begin_meanwhile_never_gives_it() {
+    let mut g = game();
+    let [before, during, from] = [(); 3].map(|()| put(&mut g, &BEAR));
+    let gift = EffectKind::AddKeywords(HEXPROOF.with(Keyword::Flying));
+    effect(&mut g, before, gift, Duration::Indefinite);
+    for id in [before, during, from] {
+        ban(&mut g, id);
+    }
+    effect(&mut g, during, gift, Duration::Indefinite);
+    effect(&mut g, during, EffectKind::AddKeywords(HEXPROOF), Duration::Indefinite);
+    effect(&mut g, from, EffectKind::HexproofFrom(HexproofFrom::MONOCOLORED), Duration::Indefinite);
+    for id in [before, during] {
+        assert_eq!((has(&g, id, Keyword::Hexproof), has(&g, id, Keyword::Flying)), (false, true));
+    }
+    turn_ends(&mut g);
+    assert_eq!((has(&g, before, Keyword::Hexproof), has(&g, before, Keyword::Flying)), (true, true));
+    assert_eq!((has(&g, during, Keyword::Hexproof), has(&g, during, Keyword::Flying)), (false, true));
+    assert_eq!(g.chars(from).hexproof_from, HexproofFrom::NONE);
+    effect(&mut g, during, EffectKind::AddKeywords(HEXPROOF), Duration::Indefinite);
+    assert!(has(&g, during, Keyword::Hexproof), "one that begins after the ban has ended is made whole");
+}
+
+/// CR 113.11, 707.9a: "becomes a copy of it, except it has hexproof and flying" (Lazav, Dimir Mastermind) begun meanwhile gives flying
+/// alone, now and once the ban has ended, and a copy of the copy has no hexproof either; the same from an object that already has the
+/// keyword by an exception of its own is copied, and had once the ban has ended. One begun before the ban, or after, is whole.
+#[test]
+fn a_copy_effect_that_would_begin_meanwhile_excepts_no_banned_keyword() {
+    let mut g = game();
+    let [before, during, copied, model] = [(); 4].map(|()| put(&mut g, &BEAR));
+    let plain = cx(&mut g).copiable_values(model);
+    let excepted = plain.with_keyword(Keyword::Hexproof).with_keyword(Keyword::Flying);
+    let become_it = |g: &mut RulesGame, it, from, to| cantrip_api::Game::become_copy(&mut cx(g), it, it, from, to, Duration::Indefinite);
+    become_it(&mut g, before, plain, excepted);
+    for id in [before, during, copied] {
+        ban(&mut g, id);
+    }
+    become_it(&mut g, during, plain, excepted);
+    become_it(&mut g, copied, excepted, excepted);
+    for id in [before, during, copied] {
+        assert_eq!((has(&g, id, Keyword::Hexproof), has(&g, id, Keyword::Flying)), (false, true));
+    }
+    turn_ends(&mut g);
+    assert_eq!([before, during, copied].map(|id| has(&g, id, Keyword::Hexproof)), [true, false, true]);
+    assert!(has(&g, during, Keyword::Flying));
+    let values = cx(&mut g).copiable_values(during);
+    become_it(&mut g, model, values, values);
+    assert_eq!((has(&g, model, Keyword::Hexproof), has(&g, model, Keyword::Flying)), (false, true));
+    become_it(&mut g, during, plain, excepted);
+    assert!(has(&g, during, Keyword::Hexproof), "one that begins after the ban has ended is made whole");
+}
+
+/// CR 613.8a: "creatures with hexproof have flying" depends on the effect that says a creature can't have it, so it applies after it
+/// however old it is, and to none that can't.
+#[test]
+fn an_older_effect_that_reads_the_ability_waits_for_the_ban() {
+    let mut g = game();
+    let [it, other] = [(); 2].map(|()| put(&mut g, &BEAR));
+    put(&mut g, &GIVER);
+    put(&mut g, &READER);
+    assert!(has(&g, it, Keyword::Flying));
+    ban(&mut g, it);
+    assert!(!has(&g, it, Keyword::Flying) && has(&g, other, Keyword::Flying));
+}
+
+/// CR 707.2, 613.2c: a copy effect gives it the copied creature's text in layer 1, and the ban takes hexproof from that in layer 6;
+/// once the ban ends, the copy has what its copiable values say.
+#[test]
+fn a_copy_of_a_creature_with_it_has_it_once_the_ban_ends() {
+    let mut g = game();
+    let [it, model] = [&BEAR, &GUARDED].map(|card| put(&mut g, card));
+    ban(&mut g, it);
+    let values = cx(&mut g).copiable_values(model);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), it, it, values, values, Duration::Indefinite);
+    assert_eq!((g.chars(it).name, has(&g, it, Keyword::Hexproof), has(&g, it, Keyword::Flying)), (GUARDED.name, false, true));
+    turn_ends(&mut g);
+    assert!(has(&g, it, Keyword::Hexproof));
+}

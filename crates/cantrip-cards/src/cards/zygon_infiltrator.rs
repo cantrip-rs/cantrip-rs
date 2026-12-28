@@ -11,7 +11,7 @@ fn tap_stun_and_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     effects::tap_and_stun::<1>(g, item)?;
     g.end_sentence();
     let values = g.copiable_values(creature);
-    g.become_copy(creature, item.object, values, Duration::AsLongAs(g.card_id(&CARD), 0));
+    g.become_copy(creature, item.object, values, values, Duration::AsLongAs(g.card_id(&CARD), 0));
     Ok(())
 }
 

@@ -31,8 +31,9 @@ fn token_becomes_a_copy_with_flying(g: &mut dyn Game, item: &StackItem) -> Resul
     let among = still_exiled(g, g.event_objects(item));
     let chosen = choose::select(g, item.controller, item.object, Purpose::CopyWhich, among, select::creature_cards(select::up_to(1)))?;
     if let Some(&card) = chosen.first() {
-        let values = g.copiable_values(card).with_keyword(Keyword::Flying);
-        g.become_copy(item.object, token, values, Duration::EndOfTurn);
+        let copied = g.copiable_values(card);
+        let values = copied.with_keyword(Keyword::Flying);
+        g.become_copy(item.object, token, copied, values, Duration::EndOfTurn);
     }
     Ok(())
 }

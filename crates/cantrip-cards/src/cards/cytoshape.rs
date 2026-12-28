@@ -12,7 +12,7 @@ fn target_becomes_a_copy_of_the_chosen_creature(g: &mut dyn Game, item: &StackIt
     let rule = select::creature_permanents(select::exactly(1));
     let Some(&chosen) = choose::select(g, item.controller, item.object, Purpose::CopyWhich, creatures, rule)?.first() else { return Ok(()) };
     let values = g.copiable_values(chosen);
-    copy::become_copies(g, item.object, &[target], values, Duration::EndOfTurn);
+    copy::become_copies(g, item.object, &[target], values, values, Duration::EndOfTurn);
     Ok(())
 }
 

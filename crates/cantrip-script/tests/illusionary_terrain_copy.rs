@@ -108,7 +108,7 @@ Bot1.Battlefield.Forest.Subtypes = Island
 
 fn copy_away_until_end_of_turn(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
     if let Some(target) = item.target(0).object() {
-        g.become_copy(item.object, target, Copiable::of(g.card_id(&COPIER)), Duration::EndOfTurn);
+        g.become_copy(item.object, target, Copiable::of(g.card_id(&COPIER)), Copiable::of(g.card_id(&COPIER)), Duration::EndOfTurn);
     }
     Ok(())
 }

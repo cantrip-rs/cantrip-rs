@@ -21,7 +21,7 @@ fn nontoken_artifact_you_control_with_mana_value_x(q: &dyn Query, asker: &Asker,
 fn become_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(artifact) = targets::object(g, item, 0) else { return Ok(()) };
     let values = g.copiable_values(artifact);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
+    g.become_copy(item.object, item.object, values, values, Duration::Indefinite);
     Ok(())
 }
 

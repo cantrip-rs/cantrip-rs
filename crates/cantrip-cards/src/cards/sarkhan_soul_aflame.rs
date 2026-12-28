@@ -20,8 +20,9 @@ const BECOME_COPY: Question = Question::new(
 fn may_become_a_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(dragon) = item.subject else { return Ok(()) };
     if effects::ask_may_this_card(g, item, Purpose::Ask(&BECOME_COPY))? {
-        let values = g.copiable_values(dragon).named("Sarkhan, Soul Aflame").legendary();
-        g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
+        let copied = g.copiable_values(dragon);
+        let values = copied.named("Sarkhan, Soul Aflame").legendary();
+        g.become_copy(item.object, item.object, copied, values, Duration::EndOfTurn);
     }
     Ok(())
 }

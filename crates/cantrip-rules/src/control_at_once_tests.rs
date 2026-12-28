@@ -323,7 +323,7 @@ fn a_copy_effect_ending_at_cleanup_gives_back_what_its_copy_controlled() {
     let plain = put(&mut game, table, &PLAIN, THEM);
     game.state.update_obj(plain, |o| o.attached_to = Some(bear));
     let mut cx = cx(&mut game);
-    cantrip_api::Game::become_copy(&mut cx, plain, plain, Copiable::of(table.id_of(&LEASH)), Duration::EndOfTurn);
+    cantrip_api::Game::become_copy(&mut cx, plain, plain, Copiable::of(table.id_of(&LEASH)), Copiable::of(table.id_of(&LEASH)), Duration::EndOfTurn);
     crate::ops::settle_control(&mut cx);
     assert_eq!(cx.s().obj(bear).controller, THEM);
     crate::turn::cleanup(&mut cx).expect("a cleanup with nothing to ask");

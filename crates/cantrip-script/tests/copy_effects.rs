@@ -19,7 +19,7 @@ fn mimic(g: &dyn Query) -> CardId {
 fn copy_for_the_turn(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(id) = item.target(0) {
         let values = g.copiable_values(id).with_ability(AbilityRef { card: mimic(g), index: 1 });
-        g.become_copy(item.object, item.object, values, Duration::EndOfTurn);
+        g.become_copy(item.object, item.object, values, values, Duration::EndOfTurn);
     }
     Ok(())
 }
@@ -28,7 +28,7 @@ fn copy_for_the_turn(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend>
 fn copy_for_good(g: &mut dyn Rules, item: &StackItem) -> Result<(), Suspend> {
     if let Target::Object(id) = item.target(0) {
         let values = g.copiable_values(id);
-        g.become_copy(item.object, item.object, values, Duration::Indefinite);
+        g.become_copy(item.object, item.object, values, values, Duration::Indefinite);
     }
     Ok(())
 }

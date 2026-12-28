@@ -27,7 +27,7 @@ fn each_nonland_permanent_you_control_becomes_a_copy(g: &mut dyn Game, item: &St
         .collect();
     instruction(g, |g| {
         for permanent in yours {
-            g.become_copy(item.object, permanent, values, Duration::Indefinite);
+            g.become_copy(item.object, permanent, values, values, Duration::Indefinite);
         }
     });
     Ok(())

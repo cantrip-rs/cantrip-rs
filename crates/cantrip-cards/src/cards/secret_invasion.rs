@@ -21,7 +21,7 @@ fn exile_and_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let values = g.copiable_values(target);
     exile_target_until_leaves(g, item, 0);
     g.end_sentence();
-    g.become_copy(item.object, enchanted, values, Duration::WhileSourceOnBattlefield);
+    g.become_copy(item.object, enchanted, values, values, Duration::WhileSourceOnBattlefield);
     Ok(())
 }
 

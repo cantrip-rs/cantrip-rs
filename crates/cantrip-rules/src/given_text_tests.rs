@@ -465,7 +465,7 @@ fn case(n: usize, had: Had, text: bool, holder: bool) -> Option<Case> {
             elf(&mut g, original);
             let mut cx = cx(&mut g);
             let values = cx.copiable_values(original);
-            cantrip_api::Game::become_copy(&mut cx, original, id, values, Duration::Indefinite);
+            cantrip_api::Game::become_copy(&mut cx, original, id, values, values, Duration::Indefinite);
             cantrip_api::Game::return_to_hand(&mut cx, &[original]);
             id
         }

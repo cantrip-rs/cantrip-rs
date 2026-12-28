@@ -18,6 +18,8 @@ mod x_rules;
 #[cfg(test)]
 mod computed_x_tests;
 #[cfg(test)]
+mod cant_have_tests;
+#[cfg(test)]
 mod loyalty_cost_tests;
 #[cfg(test)]
 mod loyalty_twice_tests;
@@ -2838,6 +2840,17 @@ impl<'a> Cx<'a> {
         if self.g.state.obj(affected).zone.is(ZoneKind::PhasedOut) && !kind.outlives(affected) {
             return;
         }
+        // CR 113.11: the part of it that would give the object an ability an effect says it can't have doesn't apply to it, now or
+        // once that effect has ended; its other parts do.
+        let kind = match kind {
+            EffectKind::AddKeywords(k) => match Keywords(k.0 & !layers::cant_have(&self.g.state, affected).0) {
+                given if given == k => kind,
+                Keywords(0) => return,
+                given => EffectKind::AddKeywords(given),
+            },
+            EffectKind::HexproofFrom(_) if layers::cant_have(&self.g.state, affected).has(Keyword::Hexproof) => return,
+            other => other,
+        };
         // "During its controller's next turn" counts from the turn it begins in, which the core reads, never the card.
         let duration = match duration {
             Duration::DuringControllersNextTurn(_) => {
@@ -5029,7 +5042,13 @@ impl cantrip_api::Game for Cx<'_> {
         counters::put_on_players(self, gifts.iter().map(|&(player, poison)| (player, counters::PlayerCounts { poison, ..Default::default() })), by);
     }
 
-    fn become_copy(&mut self, source: ObjectId, permanent: ObjectId, values: Copiable, duration: Duration) {
+    fn become_copy(&mut self, source: ObjectId, permanent: ObjectId, copied: Copiable, mut values: Copiable, duration: Duration) {
+        // CR 113.11: a keyword the exceptions would give it that an effect says it can't have is a part of this effect that
+        // doesn't apply, now or once that effect has ended. What it copies it copies, and layer 6 takes it (`layers::starting`).
+        let given = Keywords(values.extra_keywords.0 & !copied.extra_keywords.0);
+        if given.0 != 0 {
+            values.extra_keywords = Keywords(values.extra_keywords.0 & !(given.0 & layers::cant_have(&self.g.state, permanent).0));
+        }
         self.instruction(|cx| ops::become_copy(cx, source, permanent, values, duration), |_| true);
     }
 

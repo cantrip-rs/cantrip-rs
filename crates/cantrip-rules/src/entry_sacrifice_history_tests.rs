@@ -137,9 +137,9 @@ fn a_later_copy_of_the_same_text_is_a_different_acquisition() {
     let original = put(&mut g, t, &ENTRY, Zone::graveyard(YOU));
     let entered = cantrip_api::Game::put_onto_battlefield(&mut cx(&mut g), original, YOU, false).unwrap();
     assert_eq!(g.chars(entered).power, Some(1));
-    cantrip_api::Game::become_copy(&mut cx(&mut g), entered, entered, Copiable::of(t.id_of(&OTHER)), Duration::Indefinite);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), entered, entered, Copiable::of(t.id_of(&OTHER)), Copiable::of(t.id_of(&OTHER)), Duration::Indefinite);
     assert_eq!(g.chars(entered).power, Some(2));
-    cantrip_api::Game::become_copy(&mut cx(&mut g), entered, entered, Copiable::of(t.id_of(&ENTRY)), Duration::Indefinite);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), entered, entered, Copiable::of(t.id_of(&ENTRY)), Copiable::of(t.id_of(&ENTRY)), Duration::Indefinite);
     assert_eq!(g.chars(entered).power, Some(0));
     assert_eq!(g.history().sacrificed_as_entered(&g.state, g.text_linked(entered)).count(), 0);
 }

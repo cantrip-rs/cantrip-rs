@@ -8,8 +8,9 @@ use cantrip_oracle as oracle;
 fn become_copy_of_sacrificed(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let sacrificed = g.history().ability_cost_objects(item.serial, CostPart(0)).next();
     let Some(creature) = sacrificed else { return Ok(()) };
-    let values = g.copiable_values(creature).with_ability(item.ability);
-    g.become_copy(item.object, item.object, values, Duration::Indefinite);
+    let copied = g.copiable_values(creature);
+    let values = copied.with_ability(item.ability);
+    g.become_copy(item.object, item.object, copied, values, Duration::Indefinite);
     Ok(())
 }
 

@@ -23,7 +23,7 @@ fn exile_it_and_become_a_copy(g: &mut dyn Game, item: &StackItem) -> Result<(), 
     if exiled.is_empty() {
         return Ok(());
     }
-    copy::become_copies(g, item.object, &[item.object], values, Duration::EndOfTurn);
+    copy::become_copies(g, item.object, &[item.object], values, values, Duration::EndOfTurn);
     delayed::at_next_end_step_about(g, item, 0, &exiled);
     Ok(())
 }

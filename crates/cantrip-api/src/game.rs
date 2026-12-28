@@ -2207,13 +2207,19 @@ pub trait Game: Query {
     /// (725.2e); abilities that triggered during the process go on the stack in that next phase (725.2f).
     fn end_the_combat_phase(&mut self) -> Result<(), Suspend>;
 
-    /// `player` wins the game (CR 104.2b): their opponents lose and the game ends at once. Nothing if they have lost, or
-    /// are losing to a state-based action (CR 104.3f).
     /// `permanent` becomes a copy of these copiable values for `duration` (CR 707.2, 611.2b): the same object, as another
     /// card. `Duration::EndOfTurn` for "until end of turn" (Shifting Woodland, Saheeli); `Duration::Indefinite` for an
     /// effect that states no duration, which lasts as long as the permanent stays (CR 611.2a-b: Likeness Looter). `source`
     /// is the spell or ability doing it.
-    fn become_copy(&mut self, source: ObjectId, permanent: ObjectId, values: Copiable, duration: Duration);
+    ///
+    /// `copied` are the copiable values of what it copies (`Query::copiable_values`), and `values` the same with what the effect
+    /// excepts ("except it has hexproof"); one with no exception gives them twice. The engine tells a keyword the exception
+    /// gives from one that is copied by the two: a keyword an effect says the permanent can't have
+    /// (`EffectKind::CantHaveKeywords`) is a part of this effect that doesn't apply (CR 113.11), so the copy never has it,
+    /// while one that is copied it has once that effect ends.
+    fn become_copy(&mut self, source: ObjectId, permanent: ObjectId, copied: Copiable, values: Copiable, duration: Duration);
+    /// `player` wins the game (CR 104.2b): their opponents lose and the game ends at once. Nothing if they have lost, or
+    /// are losing to a state-based action (CR 104.3f).
     fn win_game(&mut self, player: PlayerId);
     /// An effect states that `player` loses the game (CR 104.3e): they are out at once, and the last one left has won.
     fn lose_game(&mut self, player: PlayerId);

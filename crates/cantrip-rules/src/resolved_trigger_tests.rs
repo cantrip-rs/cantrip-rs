@@ -549,7 +549,7 @@ fn a_saga_that_became_a_copy_is_judged_by_the_chapter_abilities_it_has_now() {
         put(&mut g, &NARCI);
         let saga = saga_at(&mut g, &SAGA, 2);
         let values = Copiable::of(g.cards.id_of(copied));
-        reach_then(&mut g, saga, 1, |cx| cantrip_api::Game::become_copy(cx, saga, saga, values, Duration::Indefinite));
+        reach_then(&mut g, saga, 1, |cx| cantrip_api::Game::become_copy(cx, saga, saga, values, values, Duration::Indefinite));
         assert_eq!((g.name(saga), sources_on_stack(&g)), (copied.name, vec![saga]));
         resolve_all(&mut g);
         assert_eq!(life(&g, YOU), 20 + gained, "as a copy of {}", copied.name);
@@ -676,7 +676,7 @@ fn a_listener_is_found_however_it_has_the_ability() {
     let mut g = game();
     let bear = put(&mut g, &BEAR);
     let values = Copiable::of(g.cards.id_of(&WITNESS));
-    cantrip_api::Game::become_copy(&mut cx(&mut g), bear, bear, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), bear, bear, values, values, Duration::Indefinite);
     let saga = saga_at(&mut g, &SAGA, 0);
     reach(&mut g, saga, 1);
     resolve_all(&mut g);
@@ -898,7 +898,7 @@ fn a_listener_a_copy_exception_adds_is_found() {
     let bear = put(&mut g, &BEAR);
     let given = AbilityRef { card: g.cards.id_of(&WITNESS), index: 0 };
     let values = Copiable::of(g.cards.id_of(&BEAR)).with_ability(given);
-    cantrip_api::Game::become_copy(&mut cx(&mut g), bear, bear, values, Duration::Indefinite);
+    cantrip_api::Game::become_copy(&mut cx(&mut g), bear, bear, values, values, Duration::Indefinite);
     let saga = saga_at(&mut g, &SAGA, 0);
     reach(&mut g, saga, 1);
     resolve_all(&mut g);

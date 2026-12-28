@@ -613,6 +613,15 @@ searches only the values those players have. An activated ability's defined X is
   "Equipped creature gets +3/+3") - each at the later of its object's timestamp and its giver's. One the object's own static
   ability gives it (Sedge Sliver, a Sliver itself) is one of them (`Giver::from`). One of an earlier layer is
   refused at table construction: it would come into being after its layer was done.
+- **"Can't have [keyword]" (113.11)** is `EffectKind::CantHaveKeywords` on each object it affects (Arcane Lighthouse:
+  hexproof and shroud), read once an object as its characteristics are computed (`ObjCtx::cant_have`, only for one with
+  effects). Its keywords are taken as layer 6 begins and after everything that applies to the object in it, whatever the
+  timestamps: every effect that reads whether the object has one depends on this one (613.8a), and it on none. So its
+  text, a copy effect's, static abilities and keyword counters give the keyword again once it ends, while an
+  `AddKeywords` or `HexproofFrom` of a spell or ability that resolves meanwhile is begun without that part
+  (`Cx::begin_effect`) and never gives it. Nor does a copy effect that begins meanwhile by an exception ("except it has
+  hexproof", Lazav, Dimir Mastermind): `Game::become_copy` takes the values copied beside those with the exceptions, and
+  leaves out a banned keyword that only the exceptions give; one that is copied is in the copiable values still.
 - **New timestamps (613.7d-g).** An object's timestamp (`Obj::timestamp`) is given as it enters a zone, and given anew,
   on the battlefield, by `GameState::give_new_timestamp` alone, from each event the rules name: an Aura, Equipment or
   Fortification becoming attached (`ops::attach`, 613.7e), a permanent turned face up (`ops::turn_face_up_as`, 613.7f)

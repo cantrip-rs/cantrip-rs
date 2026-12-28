@@ -16,7 +16,7 @@ fn put_flood_and_change(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspen
     g.add_counters(other, CounterKind::Flood, 1);
     if g.chars(other).is(CardType::Creature) {
         let values = g.copiable_values(item.object);
-        copy::become_copies(g, item.object, &[other], values, Duration::Indefinite);
+        copy::become_copies(g, item.object, &[other], values, values, Duration::Indefinite);
     }
     if g.chars(other).is(CardType::Land) {
         let island = g.words(item.object).subtype(Subtype::Island);
