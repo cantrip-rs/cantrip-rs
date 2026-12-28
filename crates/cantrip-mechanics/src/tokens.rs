@@ -405,9 +405,23 @@ pub static BLOOD: CardDef = CardDef {
     ..token!(Blood)
 };
 
-/// Investigate (CR 701.16a): create a Clue token. Used by Thraben Inspector and Tireless Tracker.
+/// Investigate (CR 701.16a): create a Clue token. Used by Thraben Inspector and Tireless Tracker. Every investigation goes through
+/// here or `investigate_together`; "create a Clue token" is none and is made with `create`.
 pub fn investigate(g: &mut dyn Game, controller: PlayerId) -> Result<(), Suspend> {
-    create_by_rule(g, controller, &CLUE, 1, false)?;
+    investigate_together(g, &[controller])
+}
+
+/// Each of `players` investigates at the same time (CR 101.4, 701.16a): the Clues, tokens a rule defines (CR 111.10f), are created in
+/// one event, so what watches "one or more tokens enter" sees them once. Then each investigation is recorded
+/// (`Event::Investigated`), also when a replacement effect made something else of its Clue. No Witnesses has several players
+/// investigate; `investigate` is it for one.
+pub fn investigate_together(g: &mut dyn Game, players: &[PlayerId]) -> Result<(), Suspend> {
+    let clue = g.card_id(&CLUE);
+    let clues: Vec<(CardId, PlayerId)> = players.iter().map(|&player| (clue, player)).collect();
+    g.create_tokens_worded(&clues, false, None, Words::NONE)?;
+    for &player in players {
+        g.investigated(player);
+    }
     Ok(())
 }
 
