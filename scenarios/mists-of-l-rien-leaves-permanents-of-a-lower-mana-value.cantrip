@@ -1,0 +1,41 @@
+# Mists of Lórien on Bot2's Llanowar Elves (mana value 1): only permanents with that same mana value return. Bot2's
+# Memnite and Bot1's Moxen, mana value 0, stay, and so do the lands.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mists of Lórien
+Island x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mists of Lórien.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Ruby
+Bot2.Battlefield = Forest; Memnite
+Bot2.Hand.Count = 6
+Bot1.Graveyard = Mists of Lórien
