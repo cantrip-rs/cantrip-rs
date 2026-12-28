@@ -1,6 +1,6 @@
 //! Fabricate N (CR 702.123a), a triggered ability: "When this permanent enters, you may put N +1/+1 counters on it. If you
 //! don't, create N 1/1 colorless Servo artifact creature tokens." Each instance triggers separately (CR 702.123b). Marionette
-//! Apprentice prints it with 1, Marionette Master with 3.
+//! Apprentice prints it with 1, Marionette Master with 3. `TRIGGER_1`, `TRIGGER_2` and `TRIGGER_3` are the three printed forms.
 //!
 //! The choice is made as the ability resolves. If the permanent can't take the counters for any reason - it is no longer the
 //! permanent that entered (CR 400.7), or counters can't be put on it (Solemnity; CR 122.6, 101.2) - nothing is asked and the
@@ -30,4 +30,21 @@ pub const TRIGGER_1: AbilityDef = triggered(
     THIS_ENTERS,
     fabricate::<1>,
     "Fabricate 1 (When this creature enters, put a +1/+1 counter on it or create a 1/1 colorless Servo artifact creature token.)",
+);
+
+/// Fabricate 2 (CR 702.123a): "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless
+/// Servo artifact creature tokens.)" Angel of Invention, Cultivator of Blades, Elegant Edgecrafters, Visionary Augmenter and
+/// Weaponcraft Enthusiast print it.
+pub const TRIGGER_2: AbilityDef = triggered(
+    THIS_ENTERS,
+    fabricate::<2>,
+    "Fabricate 2 (When this creature enters, put two +1/+1 counters on it or create two 1/1 colorless Servo artifact creature tokens.)",
+);
+
+/// Fabricate 3 (CR 702.123a): "Fabricate 3 (When this creature enters, put three +1/+1 counters on it or create three 1/1 colorless
+/// Servo artifact creature tokens.)" Marionette Master prints it.
+pub const TRIGGER_3: AbilityDef = triggered(
+    THIS_ENTERS,
+    fabricate::<3>,
+    "Fabricate 3 (When this creature enters, put three +1/+1 counters on it or create three 1/1 colorless Servo artifact creature tokens.)",
 );
