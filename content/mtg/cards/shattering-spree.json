@@ -1,0 +1,6 @@
+{
+  "name": "Shattering Spree",
+  "manaCost": "{R}",
+  "type": "Sorcery",
+  "oracleText": "Replicate {R} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nDestroy target artifact."
+}
