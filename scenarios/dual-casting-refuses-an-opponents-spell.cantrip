@@ -1,0 +1,67 @@
+# The granted ability copies only an instant or sorcery spell YOU control (CR 115.1). On turn 4 Bot2 casts Lightning Bolt at Bot1:
+# Bot1's enchanted Ornithopter cannot target that spell, so the ability is not offered (CR 602.2b). The Bolt resolves once, for 3 to Bot1.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Ornithopter
+Dual Casting
+Island
+Mountain
+Mountain
+Mountain x14
+
+[Bot2 Deck]
+Lightning Bolt
+Mountain
+Island
+Island
+Island
+Island
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Dual Casting.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+! Bot1.Battlefield.Ornithopter.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 20
+Bot2.Graveyard = Lightning Bolt
