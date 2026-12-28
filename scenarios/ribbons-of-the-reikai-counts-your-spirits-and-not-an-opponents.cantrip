@@ -1,0 +1,39 @@
+# Omniscience makes every spell free. Bot1 controls Murmuring Phantasm, a Spirit, and Memnite, which is none; Bot2 controls
+# Tattered Haunter, a Spirit. One card.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ribbons of the Reikai
+Murmuring Phantasm
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Tattered Haunter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Tattered Haunter)
+Bot1.Hand.Murmuring Phantasm.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ribbons of the Reikai.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 19
