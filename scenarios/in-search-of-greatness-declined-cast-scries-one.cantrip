@@ -1,0 +1,44 @@
+# In Search of Greatness: Chromatic Star is offered in Bot1's upkeep, and Bot1 declines it (the "you may" choice is empty), so
+# the Star stays in hand and the trigger's "if you don't, scry 1" happens (CR 608.2g, 118.9). The scry looks at Island and puts it
+# on the bottom, so Plains is the new top card of the library. Once the trigger is done both players pass, and the draw step draws that Plains.
+
+[Bot1 Deck]
+Forest
+Forest
+In Search of Greatness
+Chromatic Star
+Forest
+Forest
+Forest
+Mountain
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.In Search of Greatness.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Bot1.Hand.Count = 5
+Bot1.Choose()
+? Bot1.Hand.Count = 5
+Bot1.Arrange( | Island)
+? Bot1.Library.Top = Plains
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Library.Top = Plains
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Count = 3

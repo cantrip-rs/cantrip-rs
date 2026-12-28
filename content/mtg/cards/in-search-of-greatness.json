@@ -1,0 +1,6 @@
+{
+  "name": "In Search of Greatness",
+  "manaCost": "{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, you may cast a permanent spell from your hand with mana value equal to 1 plus the greatest mana value among other permanents you control without paying its mana cost. If you don't, scry 1."
+}

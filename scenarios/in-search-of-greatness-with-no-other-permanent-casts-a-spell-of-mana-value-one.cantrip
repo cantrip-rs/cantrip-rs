@@ -1,0 +1,40 @@
+# In Search of Greatness looks at "other permanents you control". With none the greatest mana value is 0, so Bot1 may cast a spell with
+# mana value 1: Savannah Lions is cast for nothing. Grizzly Bears (2) is refused, and so is Hill Giant (4); the enchantment's own mana
+# value 2 would make it 3.
+
+[Bot1 Deck]
+In Search of Greatness
+Black Lotus
+Savannah Lions
+Grizzly Bears
+Hill Giant
+Hawkeye, Bowslinger
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.In Search of Greatness.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+! Bot1.Choose(Hawkeye, Bowslinger)
+! Bot1.Choose(Hill Giant)
+Bot1.Choose(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = In Search of Greatness; Savannah Lions
+Bot1.Hand = Grizzly Bears; Hawkeye, Bowslinger; Hill Giant; Plains

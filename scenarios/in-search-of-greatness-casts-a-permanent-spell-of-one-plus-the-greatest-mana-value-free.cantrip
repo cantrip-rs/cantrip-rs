@@ -1,0 +1,39 @@
+# In Search of Greatness: in Bot1's upkeep the other permanents are all lands (mana value 0), so the greatest is 0 and the spell
+# must have mana value 1. Chromatic Star (mana value 1, an artifact) is the only one in hand, so it is offered and cast for
+# nothing, and it resolves onto the battlefield (CR 608.2g, 118.9). The enchantment is not one of the "other" permanents.
+
+[Bot1 Deck]
+Forest
+Forest
+In Search of Greatness
+Chromatic Star
+Forest
+Forest
+Forest
+Mountain
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.In Search of Greatness.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Choose(Chromatic Star)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Chromatic Star.Tapped = false
