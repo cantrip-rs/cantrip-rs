@@ -1,0 +1,32 @@
+# The number of Treasures is the sacrificed creature's power: Ornithopter has power 0, so it goes to the graveyard for nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Ruthless Technomancer
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ruthless Technomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Treasure Token = (absent)

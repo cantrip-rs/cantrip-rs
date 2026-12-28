@@ -1,0 +1,66 @@
+# "Sacrifice X artifacts: Return target creature card with power X or less from your graveyard to the battlefield. X can't be 0." Bot1
+# has two artifacts: X = 0 and X = 3 are refused. For X = 2 Hill Giant (power 3) and Bot2's Memnite are refused as targets, and Grizzly
+# Bears (power 2) comes back for a tapped Gleemox and Memnite.
+
+[Bot1 Deck]
+Gleemox
+Black Lotus x3
+Buried Alive
+Ruthless Technomancer
+Memnite
+Island
+Hill Giant
+Grizzly Bears
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Shock
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Hill Giant; Grizzly Bears; Ornithopter)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ruthless Technomancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Ruthless Technomancer.Activate(X: 2)
+! Bot1.Battlefield.Ruthless Technomancer.Activate(X: 0)
+! Bot1.Battlefield.Ruthless Technomancer.Activate(X: 3)
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+! Bot1.Target(Bot2.Graveyard.Memnite)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Choose(Gleemox; Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Gleemox = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Hill Giant = (absent)
