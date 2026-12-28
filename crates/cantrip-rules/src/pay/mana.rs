@@ -1405,7 +1405,12 @@ pub(crate) fn spend_any_now(cx: &Cx, player: PlayerId, source: ObjectId, helpers
     };
     let spenders = static_rules::any_mana_spenders(cx);
     let any = given.max(static_rules::lets_spend_any_mana(cx, &spenders, &SpendingAsked { player, source: Some(source), purpose: spending_for(cx, source, helpers.purpose) }));
-    let as_though = if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, player) };
+    // What a resolved effect lets be spent on the ability being activated ("spend blue mana as though ... to activate those abilities").
+    let own = match helpers.purpose {
+        Paying::Activating(_, instance) => static_rules::activating_as_though(cx, player, source, instance),
+        _ => [0; 6],
+    };
+    let as_though = if spenders.is_empty() && own == [0; 6] { own } else { static_rules::spend_as_though(cx, &spenders, player, own) };
     spending(cx, player, source, helpers.purpose, any, as_though)
 }
 

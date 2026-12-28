@@ -2246,6 +2246,14 @@ impl<'a> Projector<'a> {
                         view.granted_abilities.push(AbilityTextView { text: format!("Attacks {whom}{} if able.", self.effect_until_text(e)), spent: false });
                         continue;
                     }
+                    // About its controller, and said on the permanent whose abilities it is of (Grell Philosopher).
+                    EffectKind::SpendAsAnyColorToActivate { mana, .. } => {
+                        let (who, color) = (self.names.get(e.controller.index()).cloned().unwrap_or_default(), mana.color().map_or("colorless", |c| c.name()));
+                        let who = if e.controller == self.viewer { "You".to_string() } else { who };
+                        let until = self.effect_until_text(e);
+                        view.granted_abilities.push(AbilityTextView { text: format!("{who} may spend {} mana as though it were mana of any color to activate the abilities that effect gave it{until}.", color.to_lowercase()), spent: false });
+                        continue;
+                    }
                     // Used up by the next time it adapts (Biomancer's Familiar).
                     EffectKind::AdaptsAsThoughNoCounters => {
                         let text = format!("The next time it adapts{}, it adapts as though it had no +1/+1 counters on it.", self.effect_until_text(e));

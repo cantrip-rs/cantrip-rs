@@ -4257,6 +4257,13 @@ wherever that pays what it would not as its own (`ActionOption::spend_as`, `Spen
 (`Event::SpentOnX`), for converge and "if {R} was spent"; whether a rule for one spell was needed counts it as able to pay
 either (`credit_reading`). It is read as each unit is spent, as `AnyMana` is (`spend_any_now`).
 
+A resolved effect may let its controller spend a type of mana so on the abilities it gave alone ("each Horror you control gains all
+activated abilities of target artifact ... You may spend blue mana as though it were mana of any color to activate those abilities",
+Grell Philosopher): `Game::gains_activated_abilities_of` gives the abilities as one instruction, each an `EffectKind::AddAbility`, and
+an `EffectKind::SpendAsAnyColorToActivate` beside them that names their timestamp, which an ability given so carries
+(`Acquired::stamp`). The payment of an activation joins what that allows its ability (`static_rules::activating_as_though`) to the
+relation above, and so does the advice (`Available::for_activation`); an ability no effect gave asks nothing.
+
 Which mana pays which symbol is one relation, `mana::spending::pays(unit, symbol, how)` (#3334): a unit (`ManaGroup`: its
 type, snow source, restriction) pays a `Symbol` (a type, a hybrid pair, X's part only some mana may pay, the rest of the
 generic mana, {S}) where its restriction lets it pay for what is paid for (CR 106.6), it comes from a snow source if the

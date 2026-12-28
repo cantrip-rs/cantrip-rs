@@ -82,7 +82,9 @@ pub(crate) fn sync(cx: &mut Cx) {
 fn synchronize(cx: &mut Cx) {
     let asked = cantrip_api::history::reads_total();
     let mut given = cx.s().given.clone();
-    let mut ended = None;
+    // When what each effect gave ended: one timestamp for all of it, which is linked, and another for another effect's, which is known
+    // by nothing else (`GivenAbility::name`).
+    let mut ended: Vec<(Acquired, u32)> = Vec::new();
     let mut holders: Vec<ObjectId> = given.iter().map(|g| g.holder).collect();
     holders.sort_unstable();
     holders.dedup();
@@ -107,7 +109,14 @@ fn synchronize(cx: &mut Cx) {
                 Some(ability) => now.contains(&(ability, g.by)),
             };
             if g.had && !has {
-                given[at].since = *ended.get_or_insert_with(|| cx.st().timestamp());
+                given[at].since = match ended.iter().find(|(by, _)| *by == g.by) {
+                    Some(&(_, since)) => since,
+                    None => {
+                        let since = cx.st().timestamp();
+                        ended.push((g.by, since));
+                        since
+                    }
+                };
             }
             given[at].had = has;
         }

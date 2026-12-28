@@ -302,6 +302,13 @@ impl More {
 }
 
 impl Available {
+    /// The same for activating the ability `instance` of `source`, where a resolved effect lets `player` spend some mana on that
+    /// ability alone as though it were of any color (CR 609.4b, `static_rules::activating_as_though`): `None` where none does.
+    pub(crate) fn for_activation(&self, cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance) -> Option<Available> {
+        let own = static_rules::activating_as_though(cx, player, source, instance);
+        (own != [0; 6]).then(|| Available { as_though: static_rules::spend_as_though(cx, &self.spenders, player, own), guessed: Default::default(), ..self.clone() })
+    }
+
     /// The same for a cost whose symbols paid with life are announced already (`More::symbol_life`): the rest is owed in mana.
     pub(crate) fn of_mana_alone(mut self) -> Available {
         if let Some(more) = &mut self.more {
@@ -1731,7 +1738,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
         grantors: pay_with_grantors(cx),
         restricted,
         any: static_rules::spend_any_mana_always(cx, &spenders, player),
-        as_though: if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, player) },
+        as_though: if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, player, [0; 6]) },
         spenders,
         linked,
         complex,

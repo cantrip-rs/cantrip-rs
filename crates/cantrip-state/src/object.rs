@@ -2692,6 +2692,12 @@ pub enum EffectKind {
     /// means the object (CR 201.5). The Irencrag's "become a legendary Equipment artifact named Everflame, Heroes'
     /// Legacy".
     SetName(&'static str),
+    /// "You may spend blue mana as though it were mana of any color to activate those abilities" (CR 609.4b, 611.2a; Grell
+    /// Philosopher): the effect's controller may spend this type of mana so on activating an ability of the `affected` object that
+    /// the effect with the timestamp `gained` gave it (`AbilityAcquisition`; `Game::gains_activated_abilities_of`), not one it has
+    /// any other way, for the payment of that ability alone. About the player, so it outlives its `affected` object: one sacrificed
+    /// for the cost first leaves the rest of the cost to be paid so.
+    SpendAsAnyColorToActivate { mana: Mana, gained: u32 },
     /// "The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it" (CR 611.2a, 701.46a;
     /// Biomancer's Familiar): about its `affected` object, and used up by the next time it adapts, whether or not it had any
     /// (`Game::begin_to_adapt`). It puts on and takes off no counter itself.
@@ -2852,6 +2858,7 @@ impl EffectKind {
                 | EffectKind::ManaKept(_)
                 | EffectKind::CastAsThoughFlash(_)
                 | EffectKind::NextSpellAsThoughFlash(_)
+                | EffectKind::SpendAsAnyColorToActivate { .. }
                 | EffectKind::InstantLoyalty(_)
                 | EffectKind::LoyaltyTwice
                 | EffectKind::MaximumHandSize(_)

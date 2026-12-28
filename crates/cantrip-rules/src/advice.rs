@@ -322,6 +322,9 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         let instance = AbilityInstance { ability, acquisition: instance_nth(cx, source, &chars, index) };
         let own = activation_available(cx, player, source, instance, def, bend, || &plain);
         let a = own.as_ref().unwrap_or(&plain);
+        // Mana a resolved effect lets be spent on this ability alone as though it were of any color (`activating_as_though`).
+        let widened = a.for_activation(cx, player, source, instance);
+        let a = widened.as_ref().unwrap_or(a);
         let x_cost = def.cost.mana.x > 0;
         let payment = activation_payment(cx, source, &chars, def, x_cost);
         let any = activation_any_of(cx, player, source, def, x_cost, instance);
@@ -713,7 +716,7 @@ pub fn spend_as_though_now(game: &crate::Game, player: PlayerId) -> [u8; 6] {
     let mut copy = advice_game(game);
     let cx = Cx { g: &mut copy, frame: usize::MAX, cursor: 0, mana_source: None, entering: None, lineage: Vec::new(), damage: None, asked_at: None, doer: None, producing: None, reached: None };
     let spenders = static_rules::any_mana_spenders(&cx);
-    if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(&cx, &spenders, player) }
+    if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(&cx, &spenders, player, [0; 6]) }
 }
 
 /// `options_with_mana_to_spare` for a payment: the mana abilities `player` could activate while paying a cost (CR 601.2g,

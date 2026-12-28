@@ -1587,6 +1587,15 @@ pub trait Game: Query {
     /// explores" (Twists and Turns) scries, once for each such effect (CR 614.5); the explore itself is the caller's
     /// (`cantrip_mechanics::explore`).
     fn would_explore(&mut self, creature: ObjectId);
+    /// "`receiver` gains all activated abilities of `donor`" for `duration` (CR 602.1, 611.2c, 613.1f): the activated abilities `donor`
+    /// has as the effect begins, mana abilities and activated keywords among them, however it has them, but no special action (CR
+    /// 116.2). Each becomes the receiver's own, so "this permanent" in it, or its name, means the receiver (CR 201.5); one another
+    /// object's effect gave the donor still means that object where it names it (`AbilityAcquisition::granter`). Their text is the
+    /// donor's as it is now (CR 611.2c, 612.1), what later happens to the donor changes nothing, and an object with as many
+    /// abilities as it can hold has no more. `source` is the effect's; `as_any_color` is for "you may spend blue mana as though it were
+    /// mana of any color to activate those abilities" (CR 609.4b), those this gives alone: `EffectKind::SpendAsAnyColorToActivate`.
+    /// Grell Philosopher.
+    fn gains_activated_abilities_of(&mut self, source: ObjectId, receiver: ObjectId, donor: ObjectId, as_any_color: Option<Mana>, duration: Duration);
     /// `permanent` adapts now (CR 701.46a): whether it does as though it had no +1/+1 counters on it, for an effect that says so of
     /// the next time it adapts (`EffectKind::AdaptsAsThoughNoCounters`). Each such effect is about this time, and is used up. The
     /// adapting itself is the caller's (`cantrip_mechanics::adapt`).

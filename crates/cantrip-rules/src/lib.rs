@@ -4237,6 +4237,33 @@ impl cantrip_api::Game for Cx<'_> {
         replace::would_explore(self, creature);
     }
 
+    fn gains_activated_abilities_of(&mut self, source: ObjectId, receiver: ObjectId, donor: ObjectId, as_any_color: Option<Mana>, duration: Duration) {
+        let chars = self.chars(donor);
+        let givers = std::cell::OnceCell::new();
+        // Each with the object whose text it is, which its effect is from: the one another gave the donor names that one.
+        let given: Vec<(AbilityRef, ObjectId)> = chars
+            .abilities()
+            .enumerate()
+            .filter(|&(_, ability)| matches!(self.cards().ability(ability), AbilityDef::Activated(def) if !def.special_action))
+            .map(|(index, ability)| (ability, activate::granted_by(self, donor, Some(&chars), index, ability, &givers).map_or(donor, |by| by.object)))
+            .collect();
+        if given.is_empty() {
+            return;
+        }
+        self.instruction(
+            |cx| {
+                for (ability, of) in given {
+                    cx.begin_effect(of, receiver, EffectKind::AddAbility(ability), duration);
+                }
+                // The timestamp they took names them (`Acquired::stamp`).
+                if let (Some(mana), Some(Some(gained))) = (as_any_color, cx.g.effect_scope) {
+                    cx.begin_effect(source, receiver, EffectKind::SpendAsAnyColorToActivate { mana, gained }, duration);
+                }
+            },
+            |_| true,
+        );
+    }
+
     fn begin_to_adapt(&mut self, permanent: ObjectId) -> bool {
         ops::begin_to_adapt(self, permanent)
     }

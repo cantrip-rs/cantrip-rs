@@ -136,6 +136,17 @@ fn acquisition_concurrent_grants_each_have_a_once_budget_and_keep_it_after_slot_
     grant(&mut g,s,id);assert_eq!(options(&mut g,id).iter().map(|o|o.index).collect::<Vec<_>>(),vec![1],"a same-turn new grant is fresh");
 }
 
+/// Two effects' abilities lost at one time and had again are two abilities still (CR 113.2c, 607.5), each with a limit of its own.
+#[test]
+fn acquisition_two_grants_lost_at_once_and_had_again_each_have_a_budget() {
+    let mut g=game();let s=put(&mut g,&TOUCH,Zone::graveyard(YOU));let id=put(&mut g,&BODY,Zone::BATTLEFIELD);
+    grant(&mut g,s,id);grant(&mut g,s,id);activate(&mut g,id,0);activate(&mut g,id,1);assert!(options(&mut g,id).is_empty());
+    cantrip_api::Game::add_effect(&mut cx(&mut g,usize::MAX),s,id,EffectKind::LoseAllAbilities,Duration::EndOfTurn);
+    g.state.effects_retain(|e|e.kind!=EffectKind::LoseAllAbilities);crate::ops::settle_lasting_and_control(&mut cx(&mut g,usize::MAX));
+    assert_eq!(options(&mut g,id).len(),2);activate(&mut g,id,1);
+    assert_eq!(options(&mut g,id).iter().map(|o|o.index).collect::<Vec<_>>(),vec![0],"the other was not activated since");
+}
+
 #[test]
 fn acquisition_both_bats_donors_have_two_uses_without_pooling() {
     let mut g=game();let id=put(&mut g,&OOZE,Zone::BATTLEFIELD);put(&mut g,&BATS,Zone::graveyard(YOU));put(&mut g,&BATS,Zone::graveyard(YOU));

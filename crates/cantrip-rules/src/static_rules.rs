@@ -1089,9 +1089,10 @@ pub fn any_mana_spenders(cx: &Cx) -> Vec<RuleText> {
 /// For each type of mana (as `Mana` orders them), the other types the `spenders` (from `any_mana_spenders`) let `player`
 /// spend a unit of it as though it were, for every payment (CR 609.4b, `CardDef::spend_as_though`: Sunglasses of Urza's white
 /// as though red), a bit for each `Mana`. One that satisfies another applies with it (CR 609.4a): white as though red, and
-/// red as though green, let white be spent as though green. All zero where no such rule applies - and never asked then.
-pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], player: PlayerId) -> [u8; 6] {
-    let mut extra = [0u8; 6];
+/// red as though green, let white be spent as though green. `own` is what a resolved effect lets be spent for this payment
+/// (`activating_as_though`), and applies with them. All zero where no such rule applies - and never asked then.
+pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], player: PlayerId, own: [u8; 6]) -> [u8; 6] {
+    let mut extra = own;
     for t in spenders {
         for (k, rule) in t.def.spend_as_though.iter().enumerate() {
             let asker = t.asker(q, RuleList::SpendAsThough, k);
@@ -1116,6 +1117,27 @@ pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], player: PlayerId) -
             return extra;
         }
     }
+}
+
+/// For each type of mana, the other types a resolved effect lets `player` spend it as though it were to activate the ability
+/// `instance` of `source` (CR 609.4b, `EffectKind::SpendAsAnyColorToActivate`): any color, for an ability that effect's
+/// instruction gave `source`, also one it lost and has again (`GameState::effect_named`). All zero for every other, as in nearly
+/// every game.
+pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance) -> [u8; 6] {
+    let mut extra = [0u8; 6];
+    let acquired = instance.acquisition.acquired;
+    if acquired.by != AcquiredBy::Grant {
+        return extra;
+    }
+    for e in cx.s().effects.iter().filter(|e| e.affected == source && e.controller == player) {
+        if let EffectKind::SpendAsAnyColorToActivate { mana, gained } = e.kind
+            && acquired.source == ObjectId::NONE
+            && gained == cx.s().effect_named(source, acquired).stamp
+        {
+            extra[mana as usize] |= 0b1_1111 & !(1 << mana as u8);
+        }
+    }
+    extra
 }
 
 /// What the `spenders` (from `any_mana_spenders`) let the payment `spending` be made with, as though the mana spent were of

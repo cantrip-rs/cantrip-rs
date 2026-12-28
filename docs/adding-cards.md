@@ -672,6 +672,9 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
 
 ## Rules bricks added with the second wave of cards
 
+- **"Gains all activated abilities of"** as a one-shot effect (CR 611.2c, 602.1): `Game::gains_activated_abilities_of(source, receiver,
+  donor, as_any_color, duration)`, once for each receiver inside one `instruction`; `Some(Mana::U)` for "you may spend blue mana as though it were
+  mana of any color to activate those abilities" (Grell Philosopher).
 - **Control** (CR 613.1b): `Game::gain_control(source, permanent, player, duration)` and `exchange_control` for a resolved
   effect (`effects::gain_control_untap_haste` is Act of Treason's whole text), `gain_control_of_all(source, permanents,
   player, duration)` for one action on several ("gain control of all artifacts that player controls"), whose permanents
