@@ -1,0 +1,6 @@
+{
+  "name": "Declaration in Stone",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile target creature and all other creatures its controller controls with the same name as that creature. That player investigates for each nontoken creature exiled this way."
+}

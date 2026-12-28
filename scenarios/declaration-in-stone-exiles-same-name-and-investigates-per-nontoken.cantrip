@@ -1,0 +1,40 @@
+# Declaration in Stone: Bot2 has two Memnites (same name, both nontoken). Bot1 targets one on T3: both are exiled (CR 201.2), and Bot2,
+# their controller, investigates once for each nontoken creature exiled this way, so Bot2 controls two Clues. Bot1 controls no Clue.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Declaration in Stone
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Declaration in Stone.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Clue Token#2.Token = True
+Bot2.Battlefield.Count = 2
+Bot1.Battlefield.Clue Token = (absent)
