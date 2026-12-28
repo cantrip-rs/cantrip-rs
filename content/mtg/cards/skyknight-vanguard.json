@@ -1,0 +1,11 @@
+{
+  "name": "Skyknight Vanguard",
+  "manaCost": "{R}{W}",
+  "type": "Creature — Human Knight",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature attacks, create a 1/1 white Soldier creature token that's tapped and attacking.",
+  "keywords": [
+    "Flying"
+  ]
+}

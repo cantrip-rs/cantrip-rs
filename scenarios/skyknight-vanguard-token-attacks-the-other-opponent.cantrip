@@ -1,0 +1,37 @@
+# Skyknight Vanguard (CR 508.4): it flies, and as it attacks Bot2 the 1/1 white Soldier it makes enters tapped and attacking Bot3,
+# chosen by its controller (the card's ruling). Three players. The token was never declared, so nothing else triggers.
+
+[Bot1 Deck]
+Skyknight Vanguard
+Mox Ruby
+Mox Pearl
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skyknight Vanguard.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Skyknight Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Combat.Attackers = Skyknight Vanguard > Bot2; Soldier Token > Bot3
+? Bot1.Battlefield.Soldier Token.Tapped = true
+? Bot1.Battlefield.Soldier Token.Token = true
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Skyknight Vanguard.Keywords = Flying
+Bot1.Battlefield.Soldier Token.Power = 1
+Bot1.Battlefield.Soldier Token.Toughness = 1
+Bot1.Battlefield.Soldier Token.Colors = White
