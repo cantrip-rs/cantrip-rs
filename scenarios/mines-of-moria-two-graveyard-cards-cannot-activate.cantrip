@@ -1,0 +1,34 @@
+# "{3}{R}, {T}, Exile three cards from your graveyard: Create two Treasure tokens." Only two cards are in the graveyard on turn 3
+# (two Black Lotuses sacrificed for mana), and the mana is enough ({3}{R} = three floating from the Lotus plus a Mountain), so the
+# refusal is the graveyard count alone: Mines of Moria cannot be activated and no Treasure is made.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mines of Moria
+Mountain x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mines of Moria.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Mines of Moria.Activate(Ability: Exile three; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Treasure Token = (absent)

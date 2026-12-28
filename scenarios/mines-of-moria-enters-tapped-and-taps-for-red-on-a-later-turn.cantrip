@@ -1,0 +1,27 @@
+# Mines of Moria enters tapped when its controller controls no legendary creature (checked on turn 1, after it is played), and on
+# turn 3 it untaps and taps for {R} with its mana ability "{T}: Add {R}." The tapped state after entering is checked mid-game; the
+# red mana ability is activated, which fails if the ability does not exist.
+
+[Bot1 Deck]
+Mines of Moria
+Mountain x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mines of Moria.Play
+? Bot1.Battlefield.Mines of Moria.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Mines of Moria.Tapped = false
+Bot1.Battlefield.Mines of Moria.Activate(Ability: Add {R})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mines of Moria.Tapped = true

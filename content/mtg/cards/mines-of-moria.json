@@ -1,0 +1,5 @@
+{
+  "name": "Mines of Moria",
+  "type": "Legendary Land",
+  "oracleText": "Mines of Moria enters tapped unless you control a legendary creature.\n{T}: Add {R}.\n{3}{R}, {T}, Exile three cards from your graveyard: Create two Treasure tokens."
+}

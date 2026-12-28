@@ -1,0 +1,24 @@
+# "Enters tapped unless you control a legendary creature": Bot1 controls Isamaru, so the Mines enter untapped and make {R} at once.
+
+[Bot1 Deck]
+Gleemox
+Isamaru, Hound of Konda
+Mines of Moria
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mines of Moria.Play
+? Bot1.Battlefield.Mines of Moria.Tapped = false
+Bot1.Battlefield.Mines of Moria.Activate
+
+[Expect]
+Bot1.Mana = {R}
+Bot1.Battlefield.Mines of Moria.Tapped = true

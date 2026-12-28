@@ -1,0 +1,45 @@
+# "{3}{R}, {T}, Exile three cards from your graveyard: Create two Treasure tokens." Mines of Moria enters tapped (no legendary creature)
+# on turn 1. Each Black Lotus is cast and sacrificed for mana, so one card goes to the graveyard per Lotus. On turn 3 the graveyard holds
+# three Lotuses. The second Lotus's mana empties in main phase 1; in main phase 2 the third Lotus's three mana and a Mountain's one pay
+# exactly {3}{R} (four mana), Mines of Moria exiles the three and makes two Treasure tokens.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mines of Moria
+Mountain x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mines of Moria.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mines of Moria.Activate(Ability: Exile three)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token#1.Token = true
+Bot1.Battlefield.Treasure Token#2.Token = true
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot1.Graveyard.Count = 0
