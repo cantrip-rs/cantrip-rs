@@ -1,0 +1,63 @@
+# Foxfire Oak's {R/G}{R/G}{R/G} ability needs three mana (CR 602.2b, 118.3). Foxfire Oak costs six ({5}{G}): Black Lotus (three) and three Forests cast it on turn 9.
+# Five Forests are played by turn 9 and the Oak uses three of them, so two Forests stay untapped. The ability is refused with Mana: short and the Oak stays 3/6 (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Foxfire Oak
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Foxfire Oak.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Foxfire Oak.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Foxfire Oak.Power = 3
+
+[Expect]
+Bot1.Battlefield.Foxfire Oak.Power = 3
+Bot1.Battlefield.Foxfire Oak.Toughness = 6
