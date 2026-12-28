@@ -1,0 +1,84 @@
+# Katilda, Dawnhart Prime: Bot1's Humans tap for any of their own colors (CR 613.1f). Elite Vanguard adds {W} and Katilda {W};
+# Metallic Mimic, a colorless Human by its chosen type, adds nothing (CR 106.5); Grizzly Bears and Bot2's Bird Admirer, a Human,
+# have no such ability. Bird Admirer, a Werewolf, can't block Katilda (CR 702.16f) though it blocks the Bears. On turn 7
+# {4}{G}{W} puts a counter on each creature of Bot1's only.
+
+[Bot1 Deck]
+Black Lotus
+Katilda, Dawnhart Prime
+Mox Emerald
+Mox Pearl
+Elite Vanguard
+Metallic Mimic
+Grizzly Bears
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Bird Admirer
+Forest x6
+Mox Sapphire
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Katilda, Dawnhart Prime.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Bird Admirer.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Metallic Mimic.Activate
+? Bot1.Mana =
+? Bot1.Battlefield.Metallic Mimic.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+! Bot2.Battlefield.Bird Admirer.Activate
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2; Katilda, Dawnhart Prime > Bot2)
+! Bot2.Block(Bird Admirer > Katilda, Dawnhart Prime)
+Bot2.Block(Bird Admirer > Grizzly Bears)
+[T5 Bot1.Main2]
+Bot1.Hand.Mox Jet.Cast
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Grizzly Bears.Activate
+! Bot1.Battlefield.Elite Vanguard.Activate(Color: Green)
+Bot1.Battlefield.Elite Vanguard.Activate(Color: White)
+? Bot1.Mana = {W}
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Katilda, Dawnhart Prime.Activate(Ability: {4})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Katilda, Dawnhart Prime.Power = 2
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Elite Vanguard.Power = 3
