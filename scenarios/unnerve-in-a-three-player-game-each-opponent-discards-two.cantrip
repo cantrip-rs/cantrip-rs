@@ -1,0 +1,41 @@
+# Unnerve: "Each opponent discards two cards" (CR 101.4). In a game of three, Bot2 and Bot3 choose two cards each, and
+# Bot1, who cast it, discards none.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Unnerve
+Island x20
+
+[Bot2 Deck]
+Forest x2
+Island x20
+
+[Bot3 Deck]
+Mountain x2
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unnerve.Cast
+Bot1.Pass
+Bot2.Choose(Forest; Forest)
+Bot3.Choose(Mountain; Mountain)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Unnerve
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 5
+Bot2.Graveyard = Forest; Forest
+Bot3.Graveyard = Mountain; Mountain
