@@ -1,0 +1,77 @@
+# Key to the City: "{T}, Discard a card: Up to one target creature can't be blocked this turn. Whenever this artifact becomes
+# untapped, you may pay {2}. If you do, draw a card." (CR 509.1h, 603.2e). Memnite can't be blocked by Bot2's Ornithopter. The
+# Key untaps in Bot1's next untap step: {2} paid once, one card drawn. It is activated again with no target, and Memnite can be
+# blocked that turn. Twiddle untapping it triggers it too: declined, nothing is drawn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Key to the City
+Memnite
+Twiddle
+Island
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Key to the City.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Key to the City.Activate(Bot1.Battlefield.Memnite)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Stack.Count = 0
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Key to the City.Activate
+Bot1.Choose(Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Key to the City)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Key to the City.Tapped = false
