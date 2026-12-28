@@ -1,0 +1,42 @@
+# Kellogg, Dangerous Mind has haste. Bot1 casts it on turn 3 with Black Lotus (Color: Black) and a Mountain, attacks Bot2 with it,
+# and the attack trigger creates a Treasure token. Kellogg's three combat damage takes Bot2 from 20 to 17.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Mountain
+Kellogg, Dangerous Mind
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Kellogg, Dangerous Mind.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kellogg, Dangerous Mind > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Kellogg, Dangerous Mind.Power = 3
+Bot1.Battlefield.Kellogg, Dangerous Mind.Keywords = FirstStrike; Haste
+Bot2.Life = 17

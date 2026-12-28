@@ -1,0 +1,58 @@
+# Kellogg's steal needs five Treasures. Bot1 attacks with Kellogg on turns 3, 5, 7 and 9, which makes four Treasures.
+# On turn 9 the steal of Bot2's Memnite is refused, so Memnite stays with Bot2 and Bot2 takes 12 damage (20 to 8).
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Mountain
+Kellogg, Dangerous Mind
+Island x3
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Kellogg, Dangerous Mind.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kellogg, Dangerous Mind > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Kellogg, Dangerous Mind > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Kellogg, Dangerous Mind > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Kellogg, Dangerous Mind > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+! Bot1.Battlefield.Kellogg, Dangerous Mind.Activate(Target: Bot2.Battlefield.Memnite; Cost: short)
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Life = 8
+Bot1.Battlefield.Kellogg, Dangerous Mind.Power = 3
