@@ -1,0 +1,6 @@
+{
+  "name": "Furious Reprisal",
+  "manaCost": "{3}{R}",
+  "type": "Sorcery",
+  "oracleText": "Furious Reprisal deals 2 damage to each of two targets."
+}

@@ -1,0 +1,28 @@
+# Furious Reprisal ({3}{R}) is refused with four mana of blue, black, white and blue (Island) but no red. The moxen resolve first.
+# Bot2 stays at 20.
+
+[Bot1 Deck]
+Furious Reprisal
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+! Bot1.Hand.Furious Reprisal.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Battlefield.Count = 4
