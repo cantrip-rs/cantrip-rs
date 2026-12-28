@@ -1,0 +1,25 @@
+# Nourish {G}{G}: "You gain 6 life." Two Forests are tapped for {G}{G} and Nourish is cast; Bot1 goes from 20 to 26 and the opponent's life stays at 20.
+
+[Bot1 Deck]
+Forest
+Nourish
+Forest x20
+
+[Bot2 Deck]
+Plains x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Nourish.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 20
+Bot1.Graveyard = Nourish

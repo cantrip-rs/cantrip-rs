@@ -1,0 +1,6 @@
+{
+  "name": "Nourish",
+  "manaCost": "{G}{G}",
+  "type": "Instant",
+  "oracleText": "You gain 6 life."
+}
