@@ -1,0 +1,59 @@
+# The mana ability Citanul Hierophants gives has {T} in its cost, so on turn 1 neither the Hierophants nor an Ornithopter cast
+# that turn can use it (CR 302.6). On turn 5 Ornithopter adds {G}; once Lightning Bolt kills the Hierophants the other
+# Ornithopter has no mana ability any more (CR 611.3a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Forest
+Citanul Hierophants
+Ornithopter
+Lightning Bolt
+Ornithopter
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Citanul Hierophants.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Citanul Hierophants.Activate
+! Bot1.Battlefield.Ornithopter.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ornithopter#1.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Citanul Hierophants)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Citanul Hierophants; Lightning Bolt
+! Bot1.Battlefield.Ornithopter#2.Activate
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Ornithopter#1.Tapped = true
+Bot1.Battlefield.Ornithopter#2.Tapped = false
