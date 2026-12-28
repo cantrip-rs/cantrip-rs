@@ -1,0 +1,6 @@
+{
+  "name": "Zombie Apocalypse",
+  "manaCost": "{3}{B}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Return all Zombie creature cards from your graveyard to the battlefield tapped, then destroy all Humans."
+}

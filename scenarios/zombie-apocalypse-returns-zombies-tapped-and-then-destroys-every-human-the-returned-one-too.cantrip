@@ -1,0 +1,93 @@
+# Zombie Apocalypse returns the Zombie creature cards from its caster's graveyard tapped, then destroys all Humans (both
+# players'). Woodland Changeling is a Zombie and a Human, so it comes back and is destroyed (the ruling, 2011-01-22). Grizzly
+# Bears is no Zombie and stays, as does Firdoch Core, a Zombie card but no creature card; Bot2's Walking Corpse is not in Bot1's graveyard.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Black Lotus
+Alaborn Trooper
+Buried Alive
+Mox Jet
+Entomb
+Zombie Apocalypse
+Walking Corpse
+Woodland Changeling
+Grizzly Bears
+Firdoch Core
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Black Lotus
+Alaborn Trooper
+One with Nothing
+Walking Corpse
+Island x20
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Alaborn Trooper.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse; Woodland Changeling; Grizzly Bears)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Firdoch Core)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Alaborn Trooper.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zombie Apocalypse.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Tapped = true
+Bot1.Battlefield.Woodland Changeling = (absent)
+Bot1.Battlefield.Alaborn Trooper = (absent)
+Bot2.Battlefield.Alaborn Trooper = (absent)
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Firdoch Core = (absent)
+Bot2.Battlefield.Walking Corpse = (absent)
