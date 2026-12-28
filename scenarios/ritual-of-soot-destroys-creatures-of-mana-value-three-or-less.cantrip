@@ -1,0 +1,86 @@
+# Ritual of Soot ({2}{B}{B}) destroys every creature with mana value 3 or less (CR 701.8a, 202.3): Bot1's Memnite (0), Nezumi
+# Shadow-Watcher (1), Bot1's Gray Ogre (3) and Bot2's Ornithopter (0) die. Bot1's Hill Giant (mana value 4) survives.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mountain
+Memnite
+Nezumi Shadow-Watcher
+Hill Giant
+Ritual of Soot
+Gray Ogre
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Hand.Nezumi Shadow-Watcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Hand.Gray Ogre.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Hand.Ritual of Soot.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Bot1.Battlefield = Forest; Hill Giant; Mountain; Swamp; Swamp
+Bot1.Graveyard.Count = 4
+Bot2.Battlefield = Forest; Forest; Forest; Forest
+Bot2.Graveyard = Ornithopter
