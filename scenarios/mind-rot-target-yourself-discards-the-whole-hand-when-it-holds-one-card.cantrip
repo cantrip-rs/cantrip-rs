@@ -1,0 +1,33 @@
+# "Target player discards two cards" aimed at its caster: Bot1 holds one card when Mind Rot resolves (Island), and discards it whole,
+# with no choice asked (CR 701.9a: a hand with fewer cards than the number discards them all). Four Moxen pay for Mind Rot's {2}{B}.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mind Rot
+Swamp
+Island
+
+[Bot2 Deck]
+Island x7
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mind Rot.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Mind Rot; Island
+Bot2.Hand.Count = 7

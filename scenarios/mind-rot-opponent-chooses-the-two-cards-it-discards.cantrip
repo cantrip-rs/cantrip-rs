@@ -1,0 +1,34 @@
+# Mind Rot: "Target player discards two cards" (CR 701.9b). Bot2 chooses Forest and Mountain from its seven cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mind Rot
+Swamp x17
+
+[Bot2 Deck]
+Island
+Forest
+Mountain
+Plains
+Swamp x16
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mind Rot.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest; Mountain)
+
+[Expect]
+Bot2.Hand = Island; Plains; Swamp; Swamp; Swamp
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Mind Rot
