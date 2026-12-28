@@ -1,0 +1,39 @@
+# Peema Outrider, Fabricate 1 (CR 702.123a): declined, so one Servo token is created and the Outrider gets no counter.
+
+[Bot1 Deck]
+Peema Outrider
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Peema Outrider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Peema Outrider.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Servo Token.Power = 1
+Bot1.Battlefield.Servo Token.Types = Artifact; Creature
+Bot1.Battlefield.Count = 6

@@ -1,0 +1,34 @@
+# Peema Outrider (4/4 with its counter) has trample: Memnite, 1/1, blocks it, and the other 3 damage goes to Bot2 (20 to 17).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Peema Outrider
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Peema Outrider.Cast
+Bot1.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Peema Outrider > Bot2)
+Bot2.Block(Memnite > Peema Outrider)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Battlefield.Memnite = (absent)
