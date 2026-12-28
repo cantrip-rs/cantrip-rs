@@ -1,0 +1,42 @@
+# God-Eternal Bontu (its ruling): sacrificing zero others draws nothing; an Edict makes Bot1 sacrifice her, so she dies, and the
+# declined "may" leaves her in the graveyard.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+God-Eternal Bontu
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Diabolic Edict
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.God-Eternal Bontu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Diabolic Edict.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = God-Eternal Bontu; Black Lotus; Black Lotus
+Bot1.Battlefield = Mox Jet

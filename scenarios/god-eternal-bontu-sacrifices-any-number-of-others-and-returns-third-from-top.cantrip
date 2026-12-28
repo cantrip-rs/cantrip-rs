@@ -1,0 +1,56 @@
+# God-Eternal Bontu (CR 701.21a, 603.6c): sacrificing the Memnite and the Mox (not Bontu, not the Ornithopter) draws two; then
+# Swords to Plowshares exiles her and the accepted "may" puts her into the library third from the top. Menace is read.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Jet
+Memnite
+Ornithopter
+God-Eternal Bontu
+Island x3
+Forest
+Mountain
+Swamp
+Plains
+Island x8
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.God-Eternal Bontu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(God-Eternal Bontu)
+Bot1.Choose(Memnite; Mox Jet)
+? Bot1.Battlefield = God-Eternal Bontu; Ornithopter
+? Bot1.Hand.Count = 3
+? Bot1.Battlefield.God-Eternal Bontu.Keywords = Menace
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.God-Eternal Bontu)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+
+[Expect]
+Exile =
+Bot1.Library = Forest; Mountain; God-Eternal Bontu; Swamp; Plains; Island; Island; Island; Island; Island; Island; Island; Island
