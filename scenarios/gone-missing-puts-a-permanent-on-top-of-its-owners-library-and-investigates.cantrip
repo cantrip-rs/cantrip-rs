@@ -1,0 +1,46 @@
+# Gone Missing (cost {4}{U}): "Put target permanent on top of its owner's library. Investigate." Bot2 casts Mox Pearl on turn 2, then on
+# turn 3 Bot1 taps all five of its Moxen (Mox Sapphire supplies the {U}) and casts Gone Missing targeting Bot2's Mox Pearl. The Pearl leaves
+# the battlefield and goes on top of Bot2's library (CR 400.7), and Bot1 gets a Clue (CR 701.16a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Gone Missing
+Island x13
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gone Missing.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mox Pearl = (absent)
+? Bot2.Library.Top = Mox Pearl
+? Bot1.Battlefield.Clue Token.Token = true
+
+[Expect]
+Bot2.Battlefield.Mox Pearl = (absent)
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Graveyard = Gone Missing
