@@ -1,0 +1,39 @@
+# Prosper, Tome-Bound's end-step exile on turn 3 takes Memnite. The card may be played only until the end of Bot1's next turn (turn 5),
+# so on turn 7 Bot1 is refused the cast: the card stays in exile. (An exile at upkeep would make it playable through turn 7.)
+# Prosper's trigger also fires at the end of turn 5 and exiles a second card, playable through turn 7, so on turn 7 two cards are in exile.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Prosper, Tome-Bound
+Island x5
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Prosper, Tome-Bound.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T5 Bot1.Main2]
+[T7 Bot1.Main1]
+! Bot1.Exile.Memnite.Cast
+[T7 Bot1.Main2]
+
+[Expect]
+Exile.Count = 2
