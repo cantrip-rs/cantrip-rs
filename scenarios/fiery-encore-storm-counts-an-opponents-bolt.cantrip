@@ -1,0 +1,54 @@
+# Storm counts each spell cast before it this turn, by any player (CR 702.40a): Bot2's Lightning Bolt in Bot1's upkeep
+# makes one copy of Fiery Encore. The copy discards Serra Angel for 5 damage to Shield Sphere; the original discards an
+# Island and does nothing more.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Fiery Encore
+Serra Angel
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Shield Sphere
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Battlefield.Mountain.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Fiery Encore.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Choose(Serra Angel)
+Bot1.Target(Bot2.Battlefield.Shield Sphere)
+Bot1.Choose(Island)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Battlefield.Shield Sphere.Damage = 5
+Bot1.Hand = Island; Island
+Bot1.Graveyard.Count = 3
