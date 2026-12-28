@@ -1,0 +1,8 @@
+{
+  "name": "Karlov of the Ghost Council",
+  "manaCost": "{W}{B}",
+  "type": "Legendary Creature — Spirit Advisor",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you gain life, put two +1/+1 counters on Karlov.\n{W}{B}, Remove six +1/+1 counters from Karlov: Exile target creature."
+}
