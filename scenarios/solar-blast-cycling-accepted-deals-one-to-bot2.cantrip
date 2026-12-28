@@ -1,0 +1,50 @@
+# Solar Blast cycling {1}{R}{R}: on turn 5 Bot1 taps its three Mountains and cycles it. The trigger lets it deal 1 damage to any
+# target; Bot1 accepts and targets Bot2, which goes from 20 to 19. The card is discarded.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Solar Blast
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Hand.Solar Blast.Activate(Ability: Cycling)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Life = 19
+? Bot1.Battlefield.Count = 3
+? Bot1.Graveyard = Solar Blast
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Solar Blast
+Bot2.Life = 19
+Bot1.Battlefield.Count = 3

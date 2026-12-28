@@ -1,0 +1,6 @@
+{
+  "name": "Solar Blast",
+  "manaCost": "{3}{R}",
+  "type": "Instant",
+  "oracleText": "Solar Blast deals 3 damage to any target.\nCycling {1}{R}{R} ({1}{R}{R}, Discard this card: Draw a card.)\nWhen you cycle this card, you may have it deal 1 damage to any target."
+}
