@@ -1,0 +1,55 @@
+# Enchanted Evening, though newer, applies first, since Starfield's effect depends on it (CR 613.8a): Bot1's Moxen, its Forest, both
+# enchantments make seven, so each but Starfield is a creature, and the Moxen and the Forest, 0/0, die (CR 704.5f). Two enchantments
+# are left, so Enchanted Evening is a creature no more. Bot2's Mox is not touched.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Starfield of Nyx
+Enchanted Evening
+Forest
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Starfield of Nyx.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Enchanted Evening.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Enchanted Evening; Starfield of Nyx
+Bot1.Battlefield.Enchanted Evening.Types = Enchantment
+Bot2.Battlefield.Mox Jet.Types = Artifact; Enchantment

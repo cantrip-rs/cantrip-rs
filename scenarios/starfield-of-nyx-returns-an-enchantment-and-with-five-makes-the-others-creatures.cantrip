@@ -1,0 +1,102 @@
+# With four enchantments of Bot1's own nothing is a creature: Bot2's Exploration does not count. The upkeep trigger returns Whip of
+# Erebos, the fifth: each other non-Aura one of Bot1's is a creature with power and toughness equal to its mana value (CR 613.1d,
+# 613.4b) - not Starfield itself, not Wild Growth, an Aura, and not Bot2's Exploration. Go-Shintai is 4/4; its Shrine token has
+# mana value 0, so it is 0/0 and dies (CR 704.5f).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Forest
+Wild Growth
+Riveteers Ascendancy
+Mardu Ascendancy
+Starfield of Nyx
+Entomb
+Go-Shintai of Life's Origin
+Whip of Erebos
+Swamp x20
+
+[Bot2 Deck]
+Mox Emerald
+Exploration
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wild Growth.Cast(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Riveteers Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Exploration.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mardu Ascendancy.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Starfield of Nyx.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Whip of Erebos)
+? Bot1.Battlefield.Riveteers Ascendancy.Types = Enchantment
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Riveteers Ascendancy.Power = 3
+? Bot1.Battlefield.Mardu Ascendancy.Toughness = 3
+? Bot1.Battlefield.Whip of Erebos.Power = 4
+? Bot1.Battlefield.Starfield of Nyx.Types = Enchantment
+? Bot1.Battlefield.Wild Growth.Types = Enchantment
+? Bot2.Battlefield.Exploration.Types = Enchantment
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Go-Shintai of Life's Origin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Go-Shintai of Life's Origin.Power = 4
+Bot1.Battlefield.Go-Shintai of Life's Origin.Toughness = 4
+Bot1.Battlefield.Shrine Token = (absent)
+Bot1.Battlefield.Whip of Erebos.Types = Artifact; Enchantment; Creature
