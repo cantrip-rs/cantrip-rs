@@ -1,0 +1,48 @@
+# Mana Severance with "any number" taken as zero: Bot1 casts the Severance as in the other scenario and chooses no land cards. Nothing is
+# exiled, the library keeps all its lands, and it is still shuffled.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mana Severance
+Forest
+Swamp
+Mountain
+Island
+Plains
+Bothersome Quasit
+Forest
+Island
+Swamp
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Mana Severance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Stack.Count = 0
+Exile =
+Exile.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Mana Severance
+Bot1.Library.Count = 6
+Bot1.Shuffles = 1
