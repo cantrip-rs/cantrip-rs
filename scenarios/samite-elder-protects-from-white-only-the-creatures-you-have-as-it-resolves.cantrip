@@ -1,0 +1,49 @@
+# Samite Elder: the creatures that gain protection are those Bot1 controls as the ability resolves (CR 611.2c). On turn 3 the white Elder chooses
+# itself, and Bot1 casts Memnite afterwards. Swords to Plowshares can't target the Elder, and it does exile the Memnite (Bot1 gains 1 life).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Samite Elder
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Samite Elder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Samite Elder.Activate(Bot1.Battlefield.Samite Elder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Samite Elder.ProtectionFrom = White
+? Bot1.Battlefield.Memnite.ProtectionFrom = (absent)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+! Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Samite Elder)
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 21
+Exile = Memnite

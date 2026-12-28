@@ -1,0 +1,8 @@
+{
+  "name": "Samite Elder",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Choose target permanent you control. Creatures you control gain protection from each of that permanent's colors until end of turn."
+}
