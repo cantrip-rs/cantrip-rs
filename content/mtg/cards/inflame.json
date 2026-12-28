@@ -1,0 +1,6 @@
+{
+  "name": "Inflame",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Inflame deals 2 damage to each creature dealt damage this turn."
+}
