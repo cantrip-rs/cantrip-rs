@@ -1,0 +1,32 @@
+# Nantuko Husk: "Sacrifice a creature" may be the Husk itself (CR 701.21a). Black Lotus (black) pays {2}{B} on turn 1; the Husk sacrifices itself
+# as the cost, so the +2/+2 finds no creature to change (CR 400.7). The Husk is in the graveyard, and the Lotus is there too.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Nantuko Husk
+Swamp
+Swamp
+Plains
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nantuko Husk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nantuko Husk.Activate(Sacrifice: Nantuko Husk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Nantuko Husk; Black Lotus
