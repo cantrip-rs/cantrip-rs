@@ -1,0 +1,42 @@
+# Morska, Undersea Sleuth: "Whenever you draw your second card each turn, put two +1/+1 counters on Morska." (CR 121.2, 603.2c, 122.1)
+# Turn 3: the draw step is Bot1's first card this turn, so it puts no counters. Sacrificing the Clue (from Morska's upkeep investigate)
+# draws its second card, which adds exactly two counters: Morska is 4/5 (base 2/3). The Clue's draw is an ordinary draw (CR 121.1).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Morska, Undersea Sleuth
+Island x25
+
+[Bot2 Deck]
+Island x40
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Morska, Undersea Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Morska, Undersea Sleuth.Power = 4
+Bot1.Battlefield.Morska, Undersea Sleuth.Toughness = 5
