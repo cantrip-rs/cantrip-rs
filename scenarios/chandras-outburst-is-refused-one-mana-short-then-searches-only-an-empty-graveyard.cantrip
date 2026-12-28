@@ -1,0 +1,50 @@
+# Chandra's Outburst ({3}{R}{R}) is refused with 4 mana, one too few, then cast with exactly 5. A land is not a legal target. The search is
+# mandatory, but Bot1 may search only the graveyard, where no card named Chandra, Bold Pyromancer is: Chandra, Bold Pyromancer stays on top
+# of the library, which is neither searched nor shuffled (CR 701.23, 701.24).
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Chandra's Outburst
+Memnite
+Plains
+Plains
+Chandra, Bold Pyromancer
+Island
+Forest
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Chandra's Outburst.Cast(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Hand.Chandra's Outburst.Cast(Bot1.Battlefield.Mountain)
+Bot1.Hand.Chandra's Outburst.Cast(Bot1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
+Bot1.Library = Chandra, Bold Pyromancer; Island; Forest
