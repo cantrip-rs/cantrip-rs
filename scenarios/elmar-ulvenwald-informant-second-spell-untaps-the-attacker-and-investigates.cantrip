@@ -1,0 +1,60 @@
+# Elmar, Ulvenwald Informant (Haste; "Whenever you cast your second spell each turn, untap target creature, then investigate." CR 603.2,
+# 702.10a, 701.16a, 701.26b). On turn 3 Bot1 casts Elmar with two Moxen and a Mountain: that is its first spell this turn, so nothing
+# triggers. Elmar has haste and attacks Bot2 for 3, leaving it tapped. Bot1's second spell, Mox Sapphire, triggers: Elmar untaps and
+# Bot1 gets a Clue. Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mountain
+Elmar, Ulvenwald Informant
+Mox Sapphire
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Elmar, Ulvenwald Informant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Elmar, Ulvenwald Informant > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Hand.Mox Sapphire.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Elmar, Ulvenwald Informant.Tapped = false
+Bot1.Battlefield.Elmar, Ulvenwald Informant.Power = 3
+Bot1.Battlefield.Elmar, Ulvenwald Informant.Toughness = 2
+Bot1.Battlefield.Elmar, Ulvenwald Informant.Subtypes = Human
+Bot1.Battlefield.Elmar, Ulvenwald Informant.Supertypes = Legendary
+Bot1.Battlefield = Clue Token; Elmar, Ulvenwald Informant; Mountain; Mox Emerald; Mox Ruby; Mox Sapphire
+Stack.Count = 0

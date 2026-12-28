@@ -1,0 +1,74 @@
+# Elmar, Ulvenwald Informant: "Whenever you cast your second spell each turn, untap target creature, then investigate." (CR 603.2,
+# 608.2b). Its only target is the creature, and "then investigate" has no target of its own. On turn 5 Bot1's second spell (Mox Sapphire)
+# targets Bot2's Memnite; Bot2 answers the trigger with Lightning Bolt on that Memnite. When the trigger resolves its only target is
+# illegal, so the whole ability doesn't resolve (CR 608.2b): no Clue, and Bot1 does not untap anything.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mountain
+Elmar, Ulvenwald Informant
+Mox Sapphire
+Forest
+Island
+Island x20
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Elmar, Ulvenwald Informant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Battlefield.Mountain.Activate
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Elmar, Ulvenwald Informant; Mountain; Mox Emerald; Mox Ruby; Mox Sapphire
+Bot2.Graveyard = Memnite; Lightning Bolt
+Stack.Count = 0
