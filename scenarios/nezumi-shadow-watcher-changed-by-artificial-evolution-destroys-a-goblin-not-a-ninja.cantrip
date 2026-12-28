@@ -1,0 +1,62 @@
+# Artificial Evolution changes Ninja to Goblin in Nezumi Shadow-Watcher's text (CR 612.1): Bot2's Biting-Palm Ninja is refused
+# and Bot2's Goblin Piker is destroyed.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Nezumi Shadow-Watcher
+Artificial Evolution
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Ruby
+Mox Ruby
+Biting-Palm Ninja
+Goblin Piker
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nezumi Shadow-Watcher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Nezumi Shadow-Watcher)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ninja)
+Bot1.Modes(Goblin)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Jet#3.Activate
+Bot2.Hand.Biting-Palm Ninja.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Nezumi Shadow-Watcher.Activate(Bot2.Battlefield.Biting-Palm Ninja)
+Bot1.Battlefield.Nezumi Shadow-Watcher.Activate(Bot2.Battlefield.Goblin Piker)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Mox Jet; Mox Sapphire
+Bot1.Graveyard = Nezumi Shadow-Watcher; Artificial Evolution
+Bot2.Battlefield = Biting-Palm Ninja; Mox Jet; Mox Jet; Mox Jet; Mox Ruby; Mox Ruby
+Bot2.Graveyard = Goblin Piker

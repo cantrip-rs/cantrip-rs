@@ -1,0 +1,8 @@
+{
+  "name": "Nezumi Shadow-Watcher",
+  "manaCost": "{B}",
+  "type": "Creature — Rat Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Sacrifice this creature: Destroy target Ninja."
+}
