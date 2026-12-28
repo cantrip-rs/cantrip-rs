@@ -1,0 +1,40 @@
+# Drownyard Lurker cycling {2}{U}: on turn 5 Bot1 taps its three Islands and cycles the card. The cycle trigger creates a 0/1 Eldrazi
+# Spawn; the Islands stay in play, so the battlefield has four permanents.
+
+[Bot1 Deck]
+Drownyard Lurker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Drownyard Lurker.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Drownyard Lurker
+Bot1.Battlefield.Eldrazi Spawn Token.Power = 0
+Bot1.Battlefield.Count = 4
