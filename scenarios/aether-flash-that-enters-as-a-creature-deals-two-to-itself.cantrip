@@ -1,0 +1,32 @@
+# Opalescence makes the entering Aether Flash a 4/4 creature, so Aether Flash triggers for itself as well as for others
+# (CR 603.6a) and is dealt 2.
+
+[Bot1 Deck]
+Gleemox x4
+Opalescence
+Aether Flash
+Mountain x13
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Opalescence.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Aether Flash.Cast
+
+[Expect]
+Bot1.Battlefield.Aether Flash.Toughness = 4
+Bot1.Battlefield.Aether Flash.Damage = 2
