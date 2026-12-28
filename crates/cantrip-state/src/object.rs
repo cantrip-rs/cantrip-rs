@@ -3290,6 +3290,8 @@ pub enum SpellsAllowed {
     Permanent,
     /// "You may cast it if it's a creature spell": Vivien, Champion of the Wilds.
     Creature,
+    /// "You may play lands from among those cards" (CR 305.1, `PlayGrant::lands`): no spell, whatever faces the card has. The Omenkeel.
+    None,
 }
 
 /// Whether a permission casts a foretold card for a foretell cost (CR 702.143a), an alternative cost (CR 118.9).

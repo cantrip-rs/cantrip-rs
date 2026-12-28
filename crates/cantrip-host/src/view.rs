@@ -1757,6 +1757,7 @@ impl<'a> Projector<'a> {
             SpellsAllowed::InstantOrSorcery => text.push_str(", as an instant or sorcery spell"),
             SpellsAllowed::Permanent => text.push_str(", as a permanent spell"),
             SpellsAllowed::Creature => text.push_str(", as a creature spell"),
+            SpellsAllowed::None => text.push_str(", as a land only"),
         }
         if grant.sorcery_speed {
             text.push_str(", as a sorcery");
