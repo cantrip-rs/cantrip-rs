@@ -1,0 +1,56 @@
+# Ranger's Longbow ({1}{G} Equipment: equipped creature gets +2/+1 and has reach; Equip {3}). Mox Pearl and a Forest pay {1}{G} on
+# turn 1, and Memnite is cast for free. On turn 3 Mox Pearl and the Forest give 2 mana with no other source in play, so the equip is
+# refused one short (`Cost: short`); a Plains played that turn pays the third and Memnite becomes 3/2 with reach.
+
+[Bot1 Deck]
+Mox Pearl
+Ranger's Longbow
+Forest
+Memnite
+Ornithopter
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ranger's Longbow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ranger's Longbow.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Ranger's Longbow.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Cost: short)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Ranger's Longbow.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Keywords = Reach
+Bot1.Life = 20
