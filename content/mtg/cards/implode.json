@@ -1,0 +1,6 @@
+{
+  "name": "Implode",
+  "manaCost": "{4}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land.\nDraw a card."
+}
