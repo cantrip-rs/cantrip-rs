@@ -1,0 +1,92 @@
+# Screeching Scorchbeast (CR 122.1i, 603.2h): attacking, each player gets two rad. Bot2's rad mill of two Memnites triggers once
+# and Bot1 declines. Next turn a declined Tome Scour mill does not use the turn up. The next one (three nonland cards) triggers, and in
+# response Thought Scour's two do as well: that one, resolving first, makes two 2/2 black Zombie Mutants, and the one under it then
+# does nothing. A third Tome Scour triggers nothing.
+
+[Bot1 Deck]
+Screeching Scorchbeast
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Tome Scour
+Tome Scour
+Thought Scour
+Black Lotus
+Island x2
+Tome Scour
+Island x20
+
+[Bot2 Deck]
+Island x8
+Memnite x5
+Island x3
+Memnite x15
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Screeching Scorchbeast.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Screeching Scorchbeast > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Rad = 2
+? Bot2.Rad = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Bot1.Battlefield.Zombie Mutant Token = (absent)
+? Bot2.Life = 13
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Zombie Mutant Token = (absent)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Zombie Mutant Token#2.Power = 2
+? Bot1.Battlefield.Zombie Mutant Token#2.Toughness = 2
+? Bot1.Battlefield.Zombie Mutant Token#2.Colors = Black
+? Bot1.Battlefield.Zombie Mutant Token#3 = (absent)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Zombie Mutant Token#3 = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Zombie Mutant Token#3 = (absent)
