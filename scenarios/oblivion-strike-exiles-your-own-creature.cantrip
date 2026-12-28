@@ -1,0 +1,36 @@
+# Oblivion Strike's target is "target creature" with no controller limit (CR 115.1): Bot1 can target its own Memnite (colorless, MV 0) on T3 and
+# exile it. Bot2 has no creature and keeps all 20 life; the Memnite leaves the battlefield, so Bot1's graveyard has no Memnite.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Mox Jet
+Memnite
+Oblivion Strike
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Oblivion Strike.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 1
+Bot2.Life = 20
+Bot1.Graveyard.Count = 1
