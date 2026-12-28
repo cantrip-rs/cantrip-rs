@@ -1,0 +1,6 @@
+{
+  "name": "Ionize",
+  "manaCost": "{1}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Ionize deals 2 damage to that spell's controller."
+}
