@@ -1,0 +1,44 @@
+# Dominating Vampire is the only Vampire Bot1 controls, so its target has mana value 1 or less (CR 115.1, 202.3): Grizzly Bears
+# (2) is refused, Llanowar Elves (1) is taken, with haste. On turn 4 the Elves is Bot2's again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Dominating Vampire
+Island x23
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Llanowar Elves
+Memnite
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Dominating Vampire.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Keywords = Haste
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Llanowar Elves.Keywords = (absent)
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Omniscience; Dominating Vampire

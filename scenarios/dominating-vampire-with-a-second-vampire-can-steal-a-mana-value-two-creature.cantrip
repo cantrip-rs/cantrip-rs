@@ -1,0 +1,54 @@
+# With a second Vampire on the battlefield the count is 2, so Bot2's Accorder Paladin (mana value 2) becomes a legal target next to the
+# Memnite. Bot1 targets the Paladin, which it controls untapped with haste until end of turn; the Memnite is still Bot2's (CR 115.1,
+# 202.3, 608.2b, 611.2a). The first Vampire's trigger on turn 5 stole only the Memnite, since the count was 1 then.
+
+[Bot1 Deck]
+Dominating Vampire x2
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Plains
+Accorder Paladin
+Plains x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Accorder Paladin.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dominating Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dominating Vampire.Cast
+Bot1.Target(Bot2.Battlefield.Accorder Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Accorder Paladin.Tapped = false
+? Bot1.Battlefield.Accorder Paladin.Power = 3
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain; Dominating Vampire; Dominating Vampire
+Bot2.Battlefield = Plains; Plains; Memnite; Accorder Paladin

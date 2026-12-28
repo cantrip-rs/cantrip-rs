@@ -1,0 +1,44 @@
+# Dominating Vampire's trigger reads the number of Vampires its controller controls when the target is chosen. With only the Vampire
+# itself on the battlefield the count is 1, so Bot2's Memnite (mana value 0) is the only legal target and is chosen automatically.
+# Bot2's Accorder Paladin (mana value 2) is not a legal target (CR 115.1, 202.3, 608.2b). The Memnite is untapped with haste under
+# Bot1's control this turn and returns to Bot2 at cleanup (CR 611.2a, 613.1b).
+
+[Bot1 Deck]
+Dominating Vampire x2
+Mountain x15
+
+[Bot2 Deck]
+Memnite
+Plains
+Accorder Paladin
+Plains x15
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Accorder Paladin.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Dominating Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot2.Battlefield.Accorder Paladin.Tapped = false
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Dominating Vampire
+Bot2.Battlefield = Plains; Plains; Memnite; Accorder Paladin
