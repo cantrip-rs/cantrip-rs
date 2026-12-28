@@ -1,0 +1,109 @@
+# Zimone, Infinite Analyst 0/4: "The first spell you cast with {X} in its mana cost each turn costs {1} less to cast for
+# each +1/+1 counter on Zimone. Whenever you cast your first spell with {X} in its mana cost each turn, put two +1/+1
+# counters on Zimone" (CR 601.2f, 603.2). Turn 1: a Fireball is cast before Zimone, so the next one is not the first and
+# gives no counters (ruling 2026-03-20). Turn 3: a Nyxborn Hydra is the first and puts two counters on her. Turn 4: Bot2's
+# Fireball is not discounted. Turn 9: Bot1's first Fireball with X = 3 costs {1}{R} (two counters, not the four she has
+# once it is cast); the second costs its full {1}{R}.
+
+[Bot1 Deck]
+Zimone, Infinite Analyst
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Fireball
+Fireball
+Nyxborn Hydra
+Mox Ruby
+Fireball
+Fireball
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Fireball
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fireball.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zimone, Infinite Analyst.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fireball.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Zimone, Infinite Analyst.Counters.PlusOnePlusOne = (absent)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nyxborn Hydra.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Zimone, Infinite Analyst.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Fireball.Cast(X: 1)
+Bot2.Target(Bot1)
+? Bot2.Mana = {R}
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Fireball.Cast(X: 3)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Zimone, Infinite Analyst.Counters.PlusOnePlusOne = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Zimone, Infinite Analyst.Power = 4
+Bot1.Battlefield.Zimone, Infinite Analyst.Toughness = 8
+Bot1.Battlefield.Zimone, Infinite Analyst.Subtypes = Human; Wizard
+Bot2.Life = 16
+Bot1.Life = 19
