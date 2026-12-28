@@ -1,0 +1,60 @@
+# Rhystic Scrying in a game of three: Bot1 declines, then Bot2 and Bot3 each pay {2}. "If any player pays" is true once:
+# Bot1 discards three cards, not six.
+
+[Bot1 Deck]
+Rhystic Scrying
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Forest
+Swamp
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Island x20
+
+[Bot3 Deck]
+Mox Emerald
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Hand.Forest.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rhystic Scrying.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Battlefield.Forest.Activate
+Bot3.Pass
+Bot1.Decline
+Bot2.PayCost
+Bot3.PayCost
+Bot1.Choose(Forest; Swamp; Plains)
+
+[Expect]
+Turn = 4
+Bot1.Hand = Mountain; Island; Island; Island
+Bot1.Graveyard.Count = 4
+Bot2.Mana =
+Bot3.Mana =
