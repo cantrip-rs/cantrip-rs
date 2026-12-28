@@ -1,0 +1,63 @@
+# Natural End ({2}{G}, an instant) is cast by Bot1 on T5 with three Forests. The refused target is Bot2's Grizzly Bears, which is neither
+# an artifact nor an enchantment. The accepted target is Bot2's Memnite, which is destroyed; Bot1 gains 3 life (23).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Natural End
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+! Bot1.Hand.Natural End.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Natural End.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 23
+Bot1.Battlefield = Forest; Forest; Forest
+Bot2.Battlefield = Forest; Forest; Grizzly Bears
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Natural End
