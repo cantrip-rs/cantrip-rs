@@ -1,0 +1,32 @@
+# Expedite: "Target creature gains haste until end of turn. Draw a card." Bot1 gives Bot2's Memnite haste on turn 3; Bot1 has drawn the spell's card (library 18); on turn 4 the haste is gone.
+
+[Bot1 Deck]
+Expedite
+Mountain x6
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Expedite.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Keywords = Haste
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Expedite
+Bot1.Library.Count = 18
