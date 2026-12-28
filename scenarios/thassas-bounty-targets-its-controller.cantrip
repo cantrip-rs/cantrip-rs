@@ -1,0 +1,37 @@
+# Thassa's Bounty: "Draw three cards. Target player mills three cards." Bot1 targets itself. The draw comes first, so Bot1 draws
+# the Forest, the Mountain and the Island on top and mills the next three cards, the Swamp, the Plains and the Swamp.
+
+[Bot1 Deck]
+Black Lotus
+Thassa's Bounty
+Mox Jet
+Mox Ruby
+Mox Emerald
+Island x2
+Forest
+Mountain
+Island
+Swamp
+Plains
+Swamp
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Thassa's Bounty.Cast(Bot1)
+
+[Expect]
+Bot1.Graveyard = Thassa's Bounty; Swamp; Plains; Swamp; Black Lotus
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 8
+Bot2.Library.Count = 13
