@@ -1,0 +1,68 @@
+# Uglúk of the White Hand: "Whenever another creature you control dies, put a +1/+1 counter on Uglúk. If that creature
+# was a Goblin or Orc, put two +1/+1 counters on Uglúk instead." Bot1's Pyroclasm kills Memnite, Goblin Piker, Ironclaw
+# Orcs and Bot2's Memnite; Uglúk (3/3) survives it. Three triggers: 1 for the Memnite, 2 for the Goblin and 2 for the
+# Orc, five counters, none for Bot2's creature.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Uglúk of the White Hand
+Memnite
+Goblin Piker
+Ironclaw Orcs
+Pyroclasm
+Mox Ruby
+Mox Jet
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Uglúk of the White Hand.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ironclaw Orcs.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Uglúk of the White Hand.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Uglúk of the White Hand.Power = 8
+Stack.Count = 0

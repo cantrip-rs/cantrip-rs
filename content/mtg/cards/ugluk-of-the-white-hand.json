@@ -1,0 +1,8 @@
+{
+  "name": "Uglúk of the White Hand",
+  "manaCost": "{2}{B}{R}",
+  "type": "Legendary Creature — Orc Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever another creature you control dies, put a +1/+1 counter on Uglúk. If that creature was a Goblin or Orc, put two +1/+1 counters on Uglúk instead."
+}
