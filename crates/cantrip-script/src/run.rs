@@ -3178,7 +3178,9 @@ impl<'s> Run<'s> {
                         return Ok(());
                     }
                 }
-                let answer = self.remove_counters(action, pools, *total, *up_to)?;
+                // `! Bot1.RemoveCounters()` where a number must come off is judged by the rules too: none can't be chosen.
+                let none = action.positional().next().is_none();
+                let answer = self.remove_counters(action, pools, *total, *up_to || none)?;
                 if check_answer(&self.game, request, &answer).is_ok() {
                     return fail(format!("line {line} says {text} must not be a removal the question allows, but it is"));
                 }

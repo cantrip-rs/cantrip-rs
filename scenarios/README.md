@@ -651,7 +651,7 @@ A list of names that are not all among them (for `Choose(..)` and `Search(..)` a
 
 A removal of counters, `! Bot1.RemoveCounters(Dyadrine, Synthesis Amalgam: 2)`, is checked at that player's next question of counters to remove
 (CR 118.3, 122.1) and fails if the rules' own check accepts it as an answer (more counters from one permanent than the question lets come
-off it: Dyadrine's one counter from each of two creatures); written like the `RemoveCounters` that answers it, whose next line is the
+off it: Dyadrine's one counter from each of two creatures; none at all, `! Bot1.RemoveCounters()`, where at least one must); written like the `RemoveCounters` that answers it, whose next line is the
 positive control.
 
 A name, `! Bot1.Name(Lightning Bolt)`, is checked at that player's next card name question and fails if the question would accept
