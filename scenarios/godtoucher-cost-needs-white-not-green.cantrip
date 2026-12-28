@@ -1,0 +1,84 @@
+# Godtoucher's {1}{W} cost is refused on Bot1's own turn when Bot1 has only Forest and Island untapped (Bone Flute took the three Plains): the green Forest cannot pay the white part, so the ability is refused and Bot2's Apes of Rath takes no prevention.
+
+[Bot1 Deck]
+Forest
+Plains
+Plains
+Plains
+Island
+Godtoucher
+Bone Flute
+Island x20
+[Bot2 Deck]
+Forest
+Forest
+Mountain
+Swamp
+Apes of Rath
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Godtoucher.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Apes of Rath.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Bone Flute.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Godtoucher.Activate(Bot2.Battlefield.Apes of Rath; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield.Apes of Rath.Damage = 0
+Bot1.Battlefield.Godtoucher.Tapped = false

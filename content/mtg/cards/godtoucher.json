@@ -1,0 +1,8 @@
+{
+  "name": "Godtoucher",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Elf Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{W}, {T}: Prevent all damage that would be dealt to target creature with power 5 or greater this turn."
+}
