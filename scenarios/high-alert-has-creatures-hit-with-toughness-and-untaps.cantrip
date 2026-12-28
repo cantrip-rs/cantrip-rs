@@ -1,0 +1,75 @@
+# High Alert: "Each creature you control assigns combat damage equal to its toughness rather than its power. Creatures you control
+# can attack as though they didn't have defender. {2}{W}{U}: Untap target creature." (CR 510.1a, 702.3b). Sylvan Caryatid (0/3,
+# defender) attacks and deals 3; Bot2's Dark Confidant (2/1), blocking the Wall of Omens (0/4), is dealt 2 and deals its power, 2,
+# not its toughness of 1. Then the ability untaps the Caryatid.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+High Alert
+Sylvan Caryatid
+Wall of Omens
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Dark Confidant
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.High Alert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sylvan Caryatid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Wall of Omens.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Sylvan Caryatid; Wall of Omens > Bot2)
+Bot2.Block(Dark Confidant > Wall of Omens)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot2.Graveyard = Dark Confidant; Black Lotus
+? Bot1.Battlefield.Wall of Omens.Damage = 2
+? Bot1.Battlefield.Sylvan Caryatid.Tapped = true
+? Bot1.Battlefield.Sylvan Caryatid.Power = 0
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.High Alert.Activate(Bot1.Battlefield.Sylvan Caryatid)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sylvan Caryatid.Tapped = false
