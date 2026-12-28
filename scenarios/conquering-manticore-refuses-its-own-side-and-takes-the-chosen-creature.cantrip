@@ -1,0 +1,42 @@
+# Conquering Manticore targets a creature an opponent controls (CR 115.1): Bot1's own Memnite is refused; of Bot2's two
+# creatures Hill Giant is the one taken, and Grizzly Bears stays.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Memnite
+Conquering Manticore
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Grizzly Bears
+Hill Giant
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Conquering Manticore.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Keywords = Haste
+
+[Expect]
+Bot1.Battlefield = Omniscience; Memnite; Conquering Manticore; Hill Giant
+Bot2.Battlefield = Omniscience; Grizzly Bears
