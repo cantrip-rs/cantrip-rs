@@ -1,0 +1,58 @@
+# Gluttonous Troll (3/3, trample) attacks on turn 5, Bot1's third turn. Bot2's Grizzly Bears (2/2, cast on turn 4) blocks it:
+# trample lets 3 - 2 = 1 damage through to Bot2 (CR 702.19b) and the Bears die to the 2 assigned. Without trample all three
+# damage goes to the Bears and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Gluttonous Troll
+Plains x10
+
+[Bot2 Deck]
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Gluttonous Troll.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Gluttonous Troll > Bot2)
+Bot2.Block(Grizzly Bears > Gluttonous Troll)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Gluttonous Troll.Power = 3
