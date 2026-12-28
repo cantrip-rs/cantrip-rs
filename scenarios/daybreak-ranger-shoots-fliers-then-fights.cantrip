@@ -1,0 +1,52 @@
+# Daybreak Ranger's {T} deals 2 damage to a creature with flying and to no other; Nightfall Predator's {R}, {T} fights any creature,
+# each dealing damage equal to its power to the other (CR 701.14a).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Daybreak Ranger
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Island
+Air Elemental
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Daybreak Ranger.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Air Elemental.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Daybreak Ranger.Activate(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Daybreak Ranger.Activate(Bot2.Battlefield.Air Elemental)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Air Elemental.Damage = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Nightfall Predator.Power = 4
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nightfall Predator.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Nightfall Predator.Damage = 1
+Bot1.Battlefield.Nightfall Predator.Tapped = true
