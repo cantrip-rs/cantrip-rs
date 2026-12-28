@@ -1,0 +1,50 @@
+# Defiler of Flesh with hybrid and Phyrexian symbols (CR 601.2b, 601.2f, 107.4e-f): each is announced before the {B} comes off. For 2 life Slitherhead
+# ({B/G}) costs no mana, its symbol announced as black, and Vault Skirge ({1}{B/P}) costs {1}, its symbol {B} and not 2 more life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Defiler of Flesh
+Slitherhead
+Vault Skirge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Defiler of Flesh.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Slitherhead.Cast
+Bot1.Modes(Pay 2 life)
+Bot1.Modes(Count: 0)
+? Bot1.Life = 18
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vault Skirge.Cast
+Bot1.Modes(Pay 2 life)
+Bot1.Target(Bot1.Battlefield.Slitherhead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 16
+Bot1.Mana =
+Bot1.Battlefield = Defiler of Flesh; Mox Jet; Mox Sapphire; Slitherhead; Vault Skirge
+Bot1.Battlefield.Defiler of Flesh.Power = 5
+Bot1.Battlefield.Slitherhead.Power = 2
