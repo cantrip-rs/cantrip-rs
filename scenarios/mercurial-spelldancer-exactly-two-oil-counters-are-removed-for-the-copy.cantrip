@@ -1,0 +1,67 @@
+# Mercurial Spelldancer: "you may remove two oil counters from it" with exactly two on it (CR 122.1). Bot1 casts Spelldancer on turn 1,
+# then Mox Ruby and Mox Pearl (two oil counters). On turn 3 Bot1 plays a Mountain and attacks without casting anything first, so the
+# unblockable 2 combat damage (20 to 18) finds exactly two counters. Bot1 accepts: both come off, and the next instant, Lightning Bolt
+# cast after combat, is copied (new target: Bot1). The Bolt's own cast then puts one counter back. Bot2 takes 3 from the Bolt (18 to 15)
+# and Bot1 takes 3 from the copy (20 to 17).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mercurial Spelldancer
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mercurial Spelldancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Mercurial Spelldancer > Bot2)
+! Bot2.Block(Ornithopter > Mercurial Spelldancer)
+[T3 Bot1.CombatDamage]
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = (absent)
+? Bot2.Life = 18
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 15
+Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 1
+Bot1.Graveyard = Lightning Bolt

@@ -1,0 +1,65 @@
+# Mercurial Spelldancer: "you may remove two oil counters from it" is not offered with fewer than two (CR 122.1). Spelldancer has one oil
+# counter (from Mox Ruby on turn 1, after it is on the battlefield). Its unblockable 2 combat damage on turn 3 (20 to 18) offers nothing:
+# the trigger asks nothing (a Bot1.Accept line would fail, as the question never comes). The two Lightning Bolts cast after combat (Mountain, then Mox Ruby) add oil counters but set up
+# no delayed copy, so neither is copied: Bot2 takes 3 twice (18 to 12). Bot1 keeps 20.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mercurial Spelldancer
+Lightning Bolt
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mercurial Spelldancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Mercurial Spelldancer > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 12
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 12
+Bot1.Battlefield.Mercurial Spelldancer.Counters.Oil = 3
+Bot1.Graveyard = Lightning Bolt; Lightning Bolt
