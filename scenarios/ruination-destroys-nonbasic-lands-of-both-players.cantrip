@@ -1,0 +1,71 @@
+# Ruination destroys every nonbasic land (CR 701.8a): Bot1's Arcane Sanctum and Bot2's Arcane Sanctum go at once, and every
+# Mountain on both sides survives because a basic land is not nonbasic (CR 205.4a). Ruination is paid with four Mountains on T9.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Arcane Sanctum
+Mountain
+Mountain
+Ruination
+Grizzly Bears
+Mountain x20
+
+[Bot2 Deck]
+Arcane Sanctum
+Mountain
+Mountain
+Forest
+Forest
+Forest
+Forest
+Mountain x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Arcane Sanctum.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Arcane Sanctum.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Battlefield.Mountain#4.Activate
+Bot1.Hand.Ruination.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Bot1.Battlefield = Mountain; Mountain; Mountain; Mountain
+Bot1.Graveyard.Count = 2
+Bot2.Battlefield = Forest; Mountain; Mountain
+Bot2.Graveyard = Arcane Sanctum
