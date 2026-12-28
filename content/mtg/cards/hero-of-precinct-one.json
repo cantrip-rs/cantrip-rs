@@ -1,0 +1,8 @@
+{
+  "name": "Hero of Precinct One",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast a multicolored spell, create a 1/1 white Human creature token."
+}
