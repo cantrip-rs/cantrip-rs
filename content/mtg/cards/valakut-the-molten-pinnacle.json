@@ -1,0 +1,5 @@
+{
+  "name": "Valakut, the Molten Pinnacle",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhenever a Mountain you control enters, if you control at least five other Mountains, you may have this land deal 3 damage to any target.\n{T}: Add {R}."
+}

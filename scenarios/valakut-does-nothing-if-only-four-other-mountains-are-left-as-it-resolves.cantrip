@@ -1,0 +1,59 @@
+# The sixth Mountain triggers Valakut; with the trigger on the stack Bot2's Strip Mine destroys another Mountain, so only four
+# others are left and it does nothing - no question is asked (CR 603.4, the 2009-10-01 ruling).
+
+[Bot1 Deck]
+Valakut, the Molten Pinnacle
+Mox Emerald
+Fastbond
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Strip Mine
+Island x20
+
+[Actions]
+Bot1.Hand.Valakut, the Molten Pinnacle.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Bot1.Battlefield.Mountain#1; Ability: Destroy)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Valakut, the Molten Pinnacle.Types = Land

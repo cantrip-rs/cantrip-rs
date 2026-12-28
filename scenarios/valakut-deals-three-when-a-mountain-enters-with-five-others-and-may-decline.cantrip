@@ -1,0 +1,63 @@
+# Valakut enters tapped. Fastbond puts four Mountains down on turn 1. The fifth (turn 3) sees four others: nothing. The sixth
+# (turn 5) triggers and deals 3 to Bot2; for the seventh Bot1 declines the damage as it resolves (CR 603.4, 608.2d).
+
+[Bot1 Deck]
+Valakut, the Molten Pinnacle
+Mox Emerald
+Fastbond
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Valakut, the Molten Pinnacle.Play
+? Bot1.Battlefield.Valakut, the Molten Pinnacle.Tapped = true
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Fastbond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Life = 17
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Valakut, the Molten Pinnacle.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Valakut, the Molten Pinnacle.Types = Land
