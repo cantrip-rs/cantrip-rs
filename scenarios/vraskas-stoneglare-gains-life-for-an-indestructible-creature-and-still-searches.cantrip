@@ -1,0 +1,73 @@
+# Vraska's Stoneglare targets Bot2's indestructible 0/1 Darksteel Myr, made 3/4 by Giant Growth in response: it is not destroyed (CR
+# 702.12b), and Bot1 gains 4, its present toughness (Scryfall ruling). Bot1 may still search: Vraska, Regal Gorgon is taken from the
+# library, which is shuffled.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Swamp
+Vraska's Stoneglare
+Plains
+Plains
+Island
+Vraska, Regal Gorgon
+Forest
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Forest
+Giant Growth
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vraska's Stoneglare.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search(Vraska, Regal Gorgon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 24
+Bot2.Battlefield.Darksteel Myr.Toughness = 4
+Bot2.Graveyard = Giant Growth; Black Lotus
+Bot1.Revealed = Vraska, Regal Gorgon
+Bot1.Shuffles = 1
