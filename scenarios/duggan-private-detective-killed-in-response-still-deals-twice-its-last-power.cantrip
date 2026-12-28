@@ -1,0 +1,68 @@
+# Duggan, Private Detective: "Duggan deals damage equal to twice its power to another target creature." (CR 608.2h). Bot2 answers with Lightning Bolt on Duggan, a 3/3 with
+# three cards in Bot1's hand: Duggan is gone, but deals twice the power it last had, 6, and kills Juggernaut (5/3).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Duggan, Private Detective
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mountain
+Mox Ruby
+Juggernaut
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Duggan, Private Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Juggernaut.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Duggan, Private Detective.Power = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Duggan, Private Detective.Activate(Bot2.Battlefield.Juggernaut)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Duggan, Private Detective)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Duggan, Private Detective; Black Lotus
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Juggernaut; Lightning Bolt; Black Lotus

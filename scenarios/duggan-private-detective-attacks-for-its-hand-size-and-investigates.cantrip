@@ -1,0 +1,56 @@
+# Duggan, Private Detective attacks (CR 508.1m, 603.2): "Whenever Duggan enters or attacks, investigate." (CR 701.16a). On turn 5 Bot1
+# plays an Island, so its hand (Island, Forest, Plains) is 3 and Duggan attacks as a 3/3 for 3 unblocked (Bot2 has no creature), and
+# the attack trigger makes a second Clue. Bot2 goes from 20 to 17.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Duggan, Private Detective
+Island
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Duggan, Private Detective.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Duggan, Private Detective > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield = Clue Token; Clue Token; Duggan, Private Detective; Island; Mox Emerald; Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Duggan, Private Detective.Tapped = true
+Stack.Count = 0
