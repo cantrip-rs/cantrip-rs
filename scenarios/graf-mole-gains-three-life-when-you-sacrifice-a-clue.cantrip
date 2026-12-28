@@ -1,0 +1,53 @@
+# Graf Mole ({2}{G}, 2/4): "Whenever you sacrifice a Clue, you gain 3 life." Novice Inspector ({W}) makes a Clue on turn 1.
+# Turn 5 the Mole is cast with Plains and two Forests (life stays 20). Turn 7 the Clue is sacrificed for {2}: life 23.
+[Bot1 Deck]
+Plains
+Novice Inspector
+Graf Mole
+Forest
+Forest
+Forest
+Forest
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Novice Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Graf Mole.Cast
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Graf Mole.Power = 2
+Bot1.Battlefield.Clue Token = (absent)

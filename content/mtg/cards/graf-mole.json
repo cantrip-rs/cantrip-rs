@@ -1,0 +1,8 @@
+{
+  "name": "Graf Mole",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Mole Beast",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever you sacrifice a Clue, you gain 3 life."
+}
