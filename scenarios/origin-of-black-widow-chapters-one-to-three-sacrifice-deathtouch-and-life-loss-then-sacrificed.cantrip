@@ -1,0 +1,87 @@
+# Two players. Origin of Black Widow ({2}{B}) is cast on T5 by Bot1 with Swamp, Swamp and Forest. Bot1's Ornithopter (free) is cast on T1.
+# Bot2 casts two Ornithopters (free), on T2 and T4. Chapter I (T5): Bot2 sacrifices one of its two creatures of its own choice (Bot2
+# keeps one; the sacrificed card is its graveyard's only creature card). Chapter II (T7): Bot1's Ornithopter gains deathtouch until end
+# of turn, Bot2's Ornithopter does not; on T8 neither has it any more. Chapter III (T9): Bot2 loses 1 life for its one creature card
+# (20 to 19), Bot1 loses none, and the Saga is sacrificed after it resolves.
+# Bot1 opening hand: Swamp, Swamp, Forest, Ornithopter, Origin of Black Widow, Forest, Forest.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Forest
+Ornithopter
+Origin of Black Widow
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Origin of Black Widow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Ornithopter)
+? Stack.Count = 0
+? Bot1.Battlefield.Origin of Black Widow.Counters.Lore = 1
+? Bot2.Graveyard = Ornithopter
+? Bot2.Battlefield.Ornithopter#2 = (absent)
+? Bot2.Life = 20
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Origin of Black Widow.Counters.Lore = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+? Bot1.Life = 20
+? Bot1.Battlefield.Origin of Black Widow = (absent)
+? Bot1.Graveyard = Origin of Black Widow

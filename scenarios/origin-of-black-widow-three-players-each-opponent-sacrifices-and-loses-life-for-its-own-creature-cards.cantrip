@@ -1,0 +1,123 @@
+# Three players. Bot1 casts Mox Jet and Ornithopter on T1, then Origin of Black Widow on T4 (Swamp, Swamp, Mox Jet). Bot2 casts Memnite and
+# Ornithopter on T2. Bot3 casts Savannah Lions on T3. Chapter I (T4): each opponent sacrifices a creature of its choice: Bot2 sacrifices
+# Memnite (keeps Ornithopter), Bot3 sacrifices its only creature, Savannah Lions. Chapter II (T7): Bot1's Ornithopter gains deathtouch
+# until end of turn; Bot2's does not. Chapter III (T10): Bot2 and Bot3 each lose 1 life for their own one creature card (20 to 19),
+# Bot1 loses none, and the Saga is sacrificed after it resolves.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Ornithopter
+Origin of Black Widow
+Swamp
+Forest
+Forest
+Forest x21
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot3 Deck]
+Plains
+Savannah Lions
+Island
+Island
+Island
+Island
+Island
+Island x21
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Hand.Savannah Lions.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Origin of Black Widow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+? Stack.Count = 0
+? Bot1.Battlefield.Origin of Black Widow.Counters.Lore = 1
+? Bot2.Graveyard = Memnite
+? Bot3.Graveyard = Savannah Lions
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Life = 20
+? Bot3.Life = 20
+[T5 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Origin of Black Widow.Counters.Lore = 2
+? Bot1.Battlefield.Ornithopter.Keywords = Deathtouch; Flying
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+? Bot2.Battlefield.Ornithopter.Keywords = Flying
+[T9 Bot3.Main1]
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 0
+? Bot2.Life = 19
+? Bot3.Life = 19
+? Bot1.Life = 20
+? Bot1.Battlefield.Origin of Black Widow = (absent)
+? Bot1.Graveyard = Origin of Black Widow
