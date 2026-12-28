@@ -1,0 +1,28 @@
+# Limits of Solidarity's cycling {2} (CR 702.29a): paying {2} and discarding the card from the hand draws a card, the Forest on
+# top. The cost {2} is paid exactly with Mana Crypt's {C}{C}, so the pool ends empty. With only Blasted Landscape's {C} the
+# ability is not offered.
+
+[Bot1 Deck]
+Blasted Landscape
+Mana Crypt
+Limits of Solidarity
+Plains x4
+Forest
+Plains x12
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Blasted Landscape.Play
+! Bot1.Hand.Limits of Solidarity.Activate(Mana: short)
+Bot1.Hand.Mana Crypt.Cast
+Bot1.Pass
+Bot1.Battlefield.Mana Crypt.Activate
+Bot1.Hand.Limits of Solidarity.Activate
+Bot1.Pass
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Graveyard = Limits of Solidarity
+Bot1.Hand = Forest; Plains; Plains; Plains; Plains
