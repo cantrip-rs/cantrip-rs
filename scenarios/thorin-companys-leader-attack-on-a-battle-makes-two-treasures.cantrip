@@ -1,0 +1,53 @@
+# Thorin deals combat damage to a battle: Bot1 casts Invasion of Tarkir (defense 5) on turn 1 with two Moxes, and on turn 5 Thorin attacks it.
+# Thorin's 4 damage leaves it at 1 defense, so it survives; combat damage to a battle is "to a battle" (CR 310.9b, 120.3), so two
+# untapped Treasures appear (CR 603.2c). Bot2 is not the damaged object; only the battle takes damage.
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Plains
+Thorin, Company's Leader
+Invasion of Tarkir
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Tarkir.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Thorin, Company's Leader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Thorin, Company's Leader > Invasion of Tarkir)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Treasure Token#1.Token = true
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Token = true
+Bot1.Battlefield.Treasure Token#2.Tapped = false
+Bot1.Battlefield.Treasure Token#3 = (absent)

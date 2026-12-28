@@ -1,0 +1,72 @@
+# "{10}: Creatures you control gain double strike until end of turn." With nine mana it is refused, with ten it is paid. Thorin then
+# hits twice for 4, and each hit makes two Treasures. Bot2's Memnite gets nothing.
+
+[Bot1 Deck]
+Gleemox x5
+Thorin, Company's Leader
+Ancestral Recall
+Gleemox x4
+Memnite
+Gleemox
+Island x25
+
+[Bot2 Deck]
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Thorin, Company's Leader.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Battlefield.Thorin, Company's Leader.Activate(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Thorin, Company's Leader.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thorin, Company's Leader.Keywords = DoubleStrike
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Attack(Thorin, Company's Leader > Bot2)
+[T7 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield.Treasure Token#4.Tapped = false
+? Bot1.Battlefield.Treasure Token#5 = (absent)
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Thorin, Company's Leader.Keywords = (absent)
