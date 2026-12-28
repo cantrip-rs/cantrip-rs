@@ -1,0 +1,112 @@
+# Roiling Vortex: "Whenever a player casts a spell, if no mana was spent to cast that spell, this enchantment deals 5 damage to
+# that player." (CR 601.2h, 603.4). Walking Ballista with X of 0, the Lightning Bolt cascade casts without paying its mana cost,
+# and Sol Ring under Helm of Awakening spent none: 5 damage each to Bot1, the Vortex's own controller. Everflowing Chalice costs
+# {0}, but {2} went to its multikicker; and Fork's copy of a paid Bolt is not cast (CR 707.10): nothing for either.
+
+[Life]
+Bot1: 40
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Roiling Vortex
+Walking Ballista
+Everflowing Chalice
+Shardless Agent
+Lightning Bolt
+Helm of Awakening
+Sol Ring
+Island x10
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Lightning Bolt
+Fork
+Mountain x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Roiling Vortex.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Walking Ballista.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 35
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Everflowing Chalice.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Everflowing Chalice.Counters.Charge = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+? Bot1.Life = 34
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shardless Agent.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 29
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T5 Bot1.Main1]
+? Bot1.Life = 28
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Helm of Awakening.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+? Bot2.Life = 14
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Battlefield.Mountain#2.Activate
+Bot2.Battlefield.Mountain#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 22
+? Bot2.Life = 14
+[T7 Bot1.Main1]
+? Bot1.Life = 21
+Bot1.Hand.Sol Ring.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 16

@@ -1,0 +1,84 @@
+# Roiling Vortex: "At the beginning of each player's upkeep, this enchantment deals 1 damage to them. Whenever a player casts a
+# spell, if no mana was spent to cast that spell, this enchantment deals 5 damage to that player. {R}: Your opponents can't gain
+# life this turn." (CR 603.4, 601.2h, 119.7). Both players' upkeeps take 1. Bot2's Memnite (cost {0}) takes 5; Healing Salve,
+# paid with mana, takes none. After {R}, Bot2's Healing Salve gains Bot2 nothing and Bot1's own Salve gains as usual.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Roiling Vortex
+Healing Salve
+Mountain
+Mountain x2
+Mountain x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Memnite
+Healing Salve
+Healing Salve
+Plains x10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Roiling Vortex.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Bot2.Life = 19
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 14
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 9
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 12
+[T3 Bot1.Main1]
+? Bot1.Life = 19
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Roiling Vortex.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Target player gains 3 life)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 11
+Bot1.Life = 22
