@@ -1,0 +1,54 @@
+# Omniscience makes every spell free. The ability costs {2}: one mana is refused, two pay for it. Bot2's creature and Bot1's
+# artifact are refused as the sacrifice, the Soothsayer itself is not; the card is drawn though it is gone.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Thallid Soothsayer
+Mox Pearl
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Ornithopter)
+Bot1.Hand.Thallid Soothsayer.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Thallid Soothsayer.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Thallid Soothsayer.Activate
+? Bot1.Mana =
+! Bot1.Choose(Bot2.Battlefield.Ornithopter)
+! Bot1.Choose(Mox Jet)
+Bot1.Choose(Thallid Soothsayer)
+? Bot1.Battlefield.Thallid Soothsayer = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl; Omniscience
+Bot1.Library.Count = 19
