@@ -2205,6 +2205,14 @@ pub fn cant_become_suspected(q: &dyn Query, cards: &'static CardTable, id: Objec
     any_static(q, cards, RuleList::SuspectBans, |d| d.suspect_bans, |rule, asker| rule(q, asker, id))
 }
 
+/// Whether the permanent `id` can't transform (CR 101.2, 701.27), nor so convert (CR 701.28g): a static ability of a permanent
+/// or of an emblem says so (`CardDef::transform_bans`: Immerwolf's non-Human Werewolves). No ability of `id`'s, so it holds
+/// whatever abilities `id` has lost (CR 613.1f). Asked where a permanent would be turned over (`ops::turn_over`) and where day
+/// and night look for the ones to turn (`day_night`).
+pub fn cant_transform(q: &dyn Query, cards: &'static CardTable, id: ObjectId) -> bool {
+    any_static(q, cards, RuleList::TransformBans, |d| d.transform_bans, |rule, asker| rule(q, asker, id))
+}
+
 /// Whether the permanent `id` can't phase out (CR 101.2, 702.26): a resolved effect says so (`EffectKind::CantPhaseOut`), which
 /// it keeps whatever abilities it loses. Asked where permanents would phase out (`phasing::phase_out`).
 pub fn cant_phase_out(q: &dyn Query, id: ObjectId) -> bool {

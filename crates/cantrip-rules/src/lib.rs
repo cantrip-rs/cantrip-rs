@@ -467,6 +467,8 @@ mod unsuspect_tests;
 #[cfg(test)]
 mod cant_become_suspected_tests;
 #[cfg(test)]
+mod cant_transform_tests;
+#[cfg(test)]
 mod renown_tests;
 #[cfg(test)]
 mod colorless_damage_source_tests;

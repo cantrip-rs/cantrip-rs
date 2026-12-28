@@ -4003,9 +4003,10 @@ pub fn turn_over(cx: &mut Cx, id: ObjectId) -> R<bool> {
 /// copy effect on it is still that card (Glasspool Mimic as a copy of a daybound creature), and stays that copy with its
 /// other face up (CR 707.2); a token made as a copy of a double-faced permanent is double-faced, each face under its
 /// exceptions (CR 707.8a); a token made of one face alone is not, nor is a face-down permanent. Nor does one transform
-/// whose other face is an instant or sorcery face (CR 701.27e). Whether it turned over.
+/// whose other face is an instant or sorcery face (CR 701.27e), or that a static ability says can't (CR 101.2,
+/// `CardDef::transform_bans`). Whether it turned over.
 fn turn_over_recording(cx: &mut Cx, id: ObjectId, event: Event) -> R<bool> {
-    if !live(cx.s(), id) {
+    if !live(cx.s(), id) || crate::static_rules::cant_transform(cx, cx.cards(), id) {
         return Ok(false);
     }
     let obj = cx.s().obj(id);

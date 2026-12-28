@@ -4400,6 +4400,13 @@ pub type FaceUpBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 /// would be suspected.
 pub type SuspectBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
 
+/// A static ability that says permanents can't transform (CR 101.2, 701.27): true for a permanent that can't, judged as it is
+/// now. "Can't" beats the instruction to transform it, day and night turning it over (CR 702.145c), and converting it (CR
+/// 701.28g); entering the battlefield transformed is no transformation (CR 712.11a) and is untouched. It is the source's
+/// effect, no ability of the permanent, so one that loses its abilities is still under it (CR 613.1f): Immerwolf's "non-Human
+/// Werewolves you control can't transform". The core reads it wherever a permanent would be turned over.
+pub type TransformBan = fn(&dyn Query, &Asker, ObjectId) -> bool;
+
 /// A static ability that says permanents don't untap during their controllers' untap steps (CR 502.3): true for a permanent
 /// of the active player, judged as it is now, before anything untaps. It is the source's effect, no ability of the
 /// permanent - "doesn't untap" has no "has" (CR 113.1a) - so one that loses its abilities is still under it (CR 613.1f), and
@@ -5469,6 +5476,9 @@ pub struct CardDef {
     /// Its static abilities that say permanents can't become suspected (CR 701.60, 101.2), while it is on the battlefield
     /// with its abilities: Airtight Alibi's "enchanted creature ... can't become suspected". See `SuspectBan`.
     pub suspect_bans: &'static [SuspectBan],
+    /// Its static abilities that say permanents can't transform (CR 101.2, 701.27), while it is on the battlefield with its
+    /// abilities: Immerwolf's "non-Human Werewolves you control can't transform". See `TransformBan`.
+    pub transform_bans: &'static [TransformBan],
     /// Its static abilities that say permanents don't untap during their controllers' untap steps (CR 502.3), while it is on
     /// the battlefield with its abilities. See `UntapBan`.
     pub untap_bans: &'static [UntapBan],
@@ -5791,6 +5801,7 @@ impl CardDef {
         regeneration_bans: &[],
         face_up_bans: &[],
         suspect_bans: &[],
+        transform_bans: &[],
         untap_bans: &[],
         untap_limits: &[],
         skip_steps: &[],
@@ -6255,6 +6266,7 @@ rule_lists! {
         CantBecomeUntapped => |d| d.cant_become_untapped.len(),
         FaceUpBans => |d| d.face_up_bans.len(),
         SuspectBans => |d| d.suspect_bans.len(),
+        TransformBans => |d| d.transform_bans.len(),
         SacrificeBans => |d| d.sacrifice_bans.len(),
         RegenerationBans => |d| d.regeneration_bans.len(),
         GrantedWays => |d| d.granted_ways.len(),

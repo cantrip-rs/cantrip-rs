@@ -884,6 +884,8 @@ searches only the values those players have. An activated ability's defined X is
   and in `ops::turn_face_up_as`, which every turning up - special action or instruction - goes through: a banned permanent
   stays face down, unrevealed. "Can't become suspected" (CR 701.60, 101.2) is the same kind of rule
   (`CardDef::suspect_bans`: Airtight Alibi), read by `static_rules::cant_become_suspected` in `ops::suspect`.
+  "Can't transform" (CR 101.2, 701.27, 701.28g) is another (`CardDef::transform_bans`: Immerwolf), read by
+  `static_rules::cant_transform` where every turning over ends (`ops::turn_over`) and where day and night pick what to turn.
 - **A prototype card cast prototyped (702.160a, 719)** is cast as its prototyped face (`WAY_PROTOTYPE`): the card with only
   the inset frame's mana cost, power and toughness, and the color that mana cost gives (719.3b). The values are the card's
   content (`"prototype": {"manaCost", "power", "toughness"}`, `CardDef::prototype`); the face is made from the card by
