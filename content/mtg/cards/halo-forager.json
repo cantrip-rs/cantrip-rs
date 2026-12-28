@@ -1,0 +1,11 @@
+{
+  "name": "Halo Forager",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Faerie Rogue",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature enters, you may pay {X}. When you do, you may cast target instant or sorcery card with mana value X from a graveyard without paying its mana cost. If that spell would be put into a graveyard, exile it instead.",
+  "keywords": [
+    "Flying"
+  ]
+}
