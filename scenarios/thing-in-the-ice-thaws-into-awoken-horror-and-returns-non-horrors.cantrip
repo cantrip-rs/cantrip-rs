@@ -1,0 +1,89 @@
+# Thing in the Ice // Awoken Horror (CR 614.1c, 122.1, 701.27a): it enters with four ice counters, loses one for each instant or
+# sorcery, and transforms on the fourth. Awoken Horror then returns every non-Horror creature to its owner's hand: Bot1's and
+# Bot2's, two Goblin tokens with them, which cease to exist; the Abyssal Gatekeeper, a Horror, stays.
+
+[Bot1 Deck]
+Thing in the Ice
+Black Lotus
+Mox Ruby
+Lava Dart
+Mountain
+Lava Dart
+Memnite
+Black Lotus
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Abyssal Gatekeeper
+Mox Jet
+Mox Ruby
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thing in the Ice.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thing in the Ice.Counters.Ice = 4
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Token#2.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Abyssal Gatekeeper.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thing in the Ice.Counters.Ice = 3
+Bot1.Graveyard.Lava Dart.Cast(Bot2; Ability: Flashback)
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thing in the Ice.Counters.Ice = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Pass
+Bot1.Pass
+? Bot1.Battlefield.Thing in the Ice.Counters.Ice = 1
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Pass
+? Stack.Count = 2
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Awoken Horror.Power = 7
+Bot2.Battlefield.Abyssal Gatekeeper.Power = 1
+Bot1.Hand = Memnite
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Goblin Token = (absent)
+Bot2.Life = 15

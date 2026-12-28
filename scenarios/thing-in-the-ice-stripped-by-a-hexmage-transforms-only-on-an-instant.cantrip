@@ -1,0 +1,48 @@
+# Thing in the Ice (the ruling of 2025-01-24): Vampire Hexmage removes all its ice counters and nothing transforms; the next
+# instant's trigger finds no ice counter to remove and transforms it. A trigger that waited beneath it doesn't transform it back (CR
+# 701.27g).
+
+[Bot1 Deck]
+Thing in the Ice
+Black Lotus
+Mox Ruby
+Vampire Hexmage
+Black Lotus
+Lava Dart
+Mountain
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Thing in the Ice.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Pass
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Thing in the Ice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Thing in the Ice.Counters.Ice = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lava Dart.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Awoken Horror.Power = 7
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Battlefield.Awoken Horror.Toughness = 8
