@@ -1,0 +1,6 @@
+{
+  "name": "Aura Mutation",
+  "manaCost": "{G}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that enchantment's mana value."
+}

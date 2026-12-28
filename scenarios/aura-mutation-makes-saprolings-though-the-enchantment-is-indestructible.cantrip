@@ -1,0 +1,66 @@
+# Enchanted Evening makes Darksteel Myr (mana value 3) an enchantment; Aura Mutation can't destroy it, and Bot1 still gets
+# three Saprolings (CR 702.12b, 608.2h). A second one destroys an Island, an enchantment of mana value 0, and makes none.
+
+[Bot1 Deck]
+Aura Mutation
+Aura Mutation
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Darksteel Myr
+Enchanted Evening
+Black Lotus
+Black Lotus
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Enchanted Evening.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aura Mutation.Cast(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Aura Mutation.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Power = 0
+Bot1.Battlefield.Saproling Token#3.Power = 1
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield.Island = (absent)
+Bot1.Battlefield.Saproling Token#1.Toughness = 1

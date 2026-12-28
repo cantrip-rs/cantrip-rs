@@ -1,0 +1,51 @@
+# Aura Mutation destroys Bot2's Glorious Anthem (mana value 3) and Bot1 gets three 1/1 green Saprolings. A second Aura
+# Mutation on the same Anthem, cast first and resolving last, finds it gone and makes none (the card's ruling, CR 608.2b).
+# Aura Mutation {G}{W}: Instant - Destroy target enchantment. Create X 1/1 green Saproling creature tokens, where X is that
+# enchantment's mana value.
+
+[Bot1 Deck]
+Aura Mutation
+Aura Mutation
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Glorious Anthem
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aura Mutation.Cast(Bot2.Battlefield.Glorious Anthem)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Aura Mutation.Cast(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#3.Colors = Green
+Bot1.Battlefield.Count = 5
+Bot2.Graveyard = Glorious Anthem; Black Lotus
