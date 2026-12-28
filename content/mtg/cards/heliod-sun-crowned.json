@@ -1,0 +1,11 @@
+{
+  "name": "Heliod, Sun-Crowned",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Enchantment Creature — God",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Indestructible\nAs long as your devotion to white is less than five, Heliod isn't a creature.\nWhenever you gain life, put a +1/+1 counter on target creature or enchantment you control.\n{1}{W}: Another target creature gains lifelink until end of turn.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

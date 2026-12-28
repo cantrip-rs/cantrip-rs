@@ -1,0 +1,73 @@
+# Heliod (one white), Silver Knight ({W}{W}) and two Healer's Hawks ({W} each) make devotion to white five: Heliod is a
+# creature. Heliod can't target itself with its own ability. The two Hawks deal lifelink damage together: two life-gaining events, two
+# triggers (the ruling), one counter each on Heliod and on the Knight. Then Bot2 Bolts a Hawk: at devotion four Heliod is no creature,
+# and keeps his counter (the ruling).
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Black Lotus
+Heliod, Sun-Crowned
+Healer's Hawk
+Healer's Hawk
+Silver Knight
+Plains
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Heliod, Sun-Crowned.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healer's Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healer's Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Silver Knight.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heliod, Sun-Crowned.Types = Enchantment; Creature
+! Bot1.Battlefield.Heliod, Sun-Crowned.Activate(Heliod, Sun-Crowned)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Healer's Hawk#1 > Bot2; Healer's Hawk#2 > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Target(Heliod, Sun-Crowned)
+Bot1.Target(Silver Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heliod, Sun-Crowned.Power = 6
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Healer's Hawk#1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Battlefield.Heliod, Sun-Crowned.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Heliod, Sun-Crowned.Types = Enchantment
+Bot1.Battlefield.Silver Knight.Counters.PlusOnePlusOne = 1

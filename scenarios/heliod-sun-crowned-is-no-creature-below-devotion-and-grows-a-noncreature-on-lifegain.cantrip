@@ -1,0 +1,59 @@
+# Heliod, Sun-Crowned with devotion 1 is not a creature. {1}{W} gives lifelink to another creature (Bot2's too may be chosen,
+# as "another target creature" says). Your Memnite deals 1 lifelink damage: you gain life and Heliod's trigger takes a target
+# creature or enchantment you control - Heliod itself (an enchantment, the ruling), not Bot2's Memnite. The lifelink ends with
+# the turn.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Heliod, Sun-Crowned
+Memnite
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Heliod, Sun-Crowned.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Heliod, Sun-Crowned.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Heliod, Sun-Crowned.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Lifelink
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Heliod, Sun-Crowned)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 19
+Bot1.Battlefield.Heliod, Sun-Crowned.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Heliod, Sun-Crowned.Types = Enchantment
+Bot1.Battlefield.Heliod, Sun-Crowned.Keywords = Indestructible
+Bot1.Battlefield.Memnite.Keywords = (absent)
