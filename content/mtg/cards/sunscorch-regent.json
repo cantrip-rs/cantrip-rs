@@ -1,0 +1,11 @@
+{
+  "name": "Sunscorch Regent",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Dragon",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Flying\nWhenever an opponent casts a spell, put a +1/+1 counter on this creature and you gain 1 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

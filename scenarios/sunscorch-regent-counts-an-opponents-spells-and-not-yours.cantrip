@@ -1,0 +1,48 @@
+# Sunscorch Regent: "Whenever an opponent casts a spell, put a +1/+1 counter on this creature and you gain 1 life." Your own
+# Mox cast after it adds nothing; Bot2's Memnite does. It has flying: Memnite can't block it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Sunscorch Regent
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sunscorch Regent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sunscorch Regent.Power = 4
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Sunscorch Regent.Counters.PlusOnePlusOne = 1
+? Bot1.Life = 21
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sunscorch Regent > Bot2)
+! Bot2.Block(Memnite > Sunscorch Regent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Life = 21
+Bot1.Battlefield.Sunscorch Regent.Power = 5
+Bot1.Battlefield.Sunscorch Regent.Toughness = 4
