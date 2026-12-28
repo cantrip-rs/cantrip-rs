@@ -1,0 +1,27 @@
+# Blessed Reversal cast on Bot1's own turn 3, with no creature attacking Bot1. The count is zero, so no life is gained: 20 stays 20
+# (CR 119.3, 508.1). Bot2 has no creature in play at all.
+
+[Bot1 Deck]
+Plains
+Plains
+Blessed Reversal
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Blessed Reversal.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Stack.Count = 0
