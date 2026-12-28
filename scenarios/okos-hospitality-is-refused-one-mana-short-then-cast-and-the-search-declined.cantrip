@@ -1,0 +1,48 @@
+# Oko's Hospitality ({3}{G}{U}) is refused with 4 mana, one too few, then cast with exactly 5. Bot1 declines the "may": nothing is searched,
+# and Oko, the Trickster stays on top of the library, which is not shuffled (CR 701.23, 701.24).
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Oko's Hospitality
+Memnite
+Plains
+Plains
+Oko, the Trickster
+Island
+Forest
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Oko's Hospitality.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oko's Hospitality.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
+Bot1.Library = Oko, the Trickster; Island; Forest
