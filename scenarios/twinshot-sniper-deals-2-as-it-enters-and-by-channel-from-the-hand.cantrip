@@ -1,0 +1,69 @@
+# Twinshot Sniper {3}{R}, "When this creature enters, it deals 2 damage to any target." and "Channel - {1}{R}, Discard this card: It
+# deals 2 damage to any target." The first copy enters and hits Bot2's face. On Bot2's turn the second is channelled from the hand
+# (instant speed), paid with Mox Ruby; before Ruby is in play a Mox Sapphire and Mox Pearl can't pay its {R}. The first one, reach,
+# blocks Bot2's flying Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Twinshot Sniper
+Twinshot Sniper
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Twinshot Sniper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Twinshot Sniper.Activate(Bot2; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Twinshot Sniper.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Twinshot Sniper > Ornithopter)
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Graveyard = Twinshot Sniper; Black Lotus
+Bot1.Battlefield.Twinshot Sniper.Keywords = Reach
+Bot1.Battlefield.Twinshot Sniper.Types = Artifact; Creature
