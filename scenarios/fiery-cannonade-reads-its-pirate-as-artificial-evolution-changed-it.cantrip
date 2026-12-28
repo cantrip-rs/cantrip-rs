@@ -1,0 +1,57 @@
+# Fiery Cannonade's "Pirate" is a creature type word of its text (CR 612.2). Bot1 casts it and, holding priority, changes the word to "Human"
+# with Artificial Evolution: each non-Human creature is dealt 2. Bot2's Breeches, Eager Pillager (3/3 Goblin Pirate) is dealt 2, and its
+# Monastery Swiftspear (1/2), a Human, is dealt nothing.
+
+[Bot1 Deck]
+Fiery Cannonade
+Artificial Evolution
+Mox Ruby
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Mox Jet
+Breeches, Eager Pillager
+Monastery Swiftspear
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Breeches, Eager Pillager.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fiery Cannonade.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Fiery Cannonade)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Pirate)
+Bot1.Modes(Human)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Breeches, Eager Pillager.Damage = 2
+Bot2.Battlefield.Monastery Swiftspear.Damage = 0
+Bot1.Graveyard = Fiery Cannonade; Artificial Evolution
