@@ -1,0 +1,74 @@
+# Clone enters as a copy of Ironwill Forger and the Forger itself is exiled. The copy's lieutenant ability gives the Memnite
+# myriad, though the source's own card is Clone (CR 707.2): attacking Bot2, it makes a token attacking Bot3, exiled at end
+# of combat. Three players.
+
+[Format]
+Commander
+[Variant]
+Bot1: hand 9; maximum 20
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Ironwill Forger
+Memnite
+Clone
+Swords to Plowshares
+Plains x40
+[Bot2 Commander]
+Raging Goblin
+[Bot2 Deck]
+Plains x40
+[Bot3 Commander]
+Raging Goblin
+[Bot3 Deck]
+Plains x40
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ironwill Forger.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Target(Ironwill Forger)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Ironwill Forger#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Ironwill Forger
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot3)
+? Bot1.Battlefield = Ironwill Forger; Isamaru, Hound of Konda; Memnite; Memnite; Mox Pearl; Mox Sapphire
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 39
+Bot3.Life = 39
+Bot1.Battlefield = Ironwill Forger; Isamaru, Hound of Konda; Memnite; Mox Pearl; Mox Sapphire
