@@ -1,0 +1,6 @@
+{
+  "name": "Geistblast",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Geistblast deals 2 damage to any target.\n{2}{U}, Exile this card from your graveyard: Copy target instant or sorcery spell you control. You may choose new targets for the copy."
+}

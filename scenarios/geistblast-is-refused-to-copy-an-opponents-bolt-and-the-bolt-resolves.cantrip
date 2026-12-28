@@ -1,0 +1,48 @@
+# Geistblast copies only an instant or sorcery spell its controller controls (CR 115.1, 601.2c). Turn 1 Bot1 casts Geistblast at Bot2,
+# and it goes to the graveyard. Turn 4 Bot2 casts Lightning Bolt at Bot1: with mana for {2}{U} open, Bot1's graveyard ability is not
+# offered for that spell. The Bolt resolves and deals 3 to Bot1; Bot2 stays at 18 from Geistblast.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Island
+Geistblast
+Mountain
+Mountain
+Island x13
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Geistblast.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+? Stack.Count = 1
+! Bot1.Graveyard.Geistblast.Activate(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+
+[Expect]
+Turn = 4
+Bot1.Life = 17
+Bot2.Life = 18
+Bot1.Graveyard = Geistblast
