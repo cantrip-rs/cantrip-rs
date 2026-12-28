@@ -1,0 +1,8 @@
+{
+  "name": "Riku of Two Reflections",
+  "manaCost": "{2}{G}{U}{R}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you cast an instant or sorcery spell, you may pay {U}{R}. If you do, copy that spell. You may choose new targets for the copy.\nWhenever another nontoken creature you control enters, you may pay {G}{U}. If you do, create a token that's a copy of that creature."
+}
