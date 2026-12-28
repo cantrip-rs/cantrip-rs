@@ -1,0 +1,67 @@
+# Demonic Embrace: "Enchanted creature gets +3/+1, has flying, and is a Demon in addition to its other types. You may cast
+# this card from your graveyard by paying 3 life and discarding a card in addition to paying its other costs." Bot1 enchants
+# its Grizzly Bears, a 5/3 flying Bear Demon; the Bears dies to Lightning Bolt and the Aura goes to the graveyard. On turn 5 it
+# is cast from there onto Bot2's Memnite, paying {1}{B}{B}, 3 life and a Swamp discarded.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Grizzly Bears
+Demonic Embrace
+Mox Ruby
+Lightning Bolt
+Swamp
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Demonic Embrace.Cast(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Flying
+? Bot1.Battlefield.Grizzly Bears.Subtypes = Bear; Demon
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Graveyard.Demonic Embrace.Cast(Memnite)
+Bot1.Choose(Swamp)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Demonic Embrace.AttachedTo = Memnite
+Bot2.Battlefield.Memnite.Power = 4
+Bot2.Battlefield.Memnite.Toughness = 2
+Bot2.Battlefield.Memnite.Keywords = Flying
+Bot2.Battlefield.Memnite.Subtypes = Construct; Demon
+Bot1.Life = 17

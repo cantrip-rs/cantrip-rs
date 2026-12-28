@@ -1,0 +1,51 @@
+# Demonic Embrace: its own permission owes 3 life and a discarded card; another effect's owes neither (the 2020-06-23 ruling).
+# Faithless Looting discards the Embrace on turn 1, and with an empty hand it can't be cast by its own permission, the mana
+# there. On turn 3, the hand empty again, Yawgmoth's Will lets Bot1 cast it for {1}{B}{B} alone.
+
+[Bot1 Deck]
+Mox Ruby
+Faithless Looting
+Demonic Embrace
+Memnite
+Mox Jet
+Mox Pearl
+Black Lotus
+Swamp
+Swamp
+Yawgmoth's Will
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Demonic Embrace; Swamp)
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 0
+! Bot1.Graveyard.Demonic Embrace.Cast(Memnite; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Yawgmoth's Will.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Graveyard.Demonic Embrace.Cast(Memnite; Ability: Yawgmoth's Will)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Demonic Embrace.AttachedTo = Memnite
+Bot1.Life = 20

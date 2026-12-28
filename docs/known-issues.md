@@ -1149,7 +1149,8 @@ what a static ability imposes (Drought) and a casualty granted (Silverquill) are
 needs a fifth, and four is what a cost holds, with none to spare: a card that adds one more to such a cast raises `PayParts::MOST`
 as it is added, which the test then demands. The same test
 proves it on the whole card table (`every_join_a_cast_or_an_activation_makes_holds_all_its_parts`): each card's additional cost
-joined with what every permission in the table adds, escalate's, each of its ways of paying, its optional cost, its kicker's
+joined with what every permission in the table adds (a card's own to be cast from its graveyard with that card alone, which no
+other card is cast by), escalate's, each of its ways of paying, its optional cost, its kicker's
 (each paid once and paid again: multikicker, replicate and escalate pay one cost so many times, `Cost::times`, never one more
 part for each), the cost its targets define and the splice costs of every card that could be spliced onto it at once
 (`CardDef::splice`, two parts between them however many are spliced), and each activated ability's cost with each of its ways

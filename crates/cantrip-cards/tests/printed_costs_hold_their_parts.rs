@@ -65,7 +65,8 @@ fn any_card(_: &dyn Query, _: &Asker, _: ObjectId) -> bool {
 /// of a land card), escalate's, each of its own ways of paying an additional cost, its optional cost, its kicker's (each paid once
 /// and paid again, multikicker's, replicate's and escalate's, `Cost::times`), the cost
 /// its targets define, and the splice costs of every card in the table that could be spliced onto it, all of them at once - and whatever an activation joins (its cost and each of its ways of paying it), comes to no more than a
-/// cost holds. Every permission is tried with every card, more than the game allows, so what passes here passes in play.
+/// cost holds. Every permission is tried with every card it could be asked of - a card's
+/// own cast from its graveyard with that card alone - and more than the game allows, so what passes here passes in play.
 #[test]
 fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
     let table = CardTable::new(cantrip_cards::all());
@@ -78,7 +79,8 @@ fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
         for way in card.granted_ways.iter().chain(card.lasting_ways) {
             permissions.push((format!("{}: {}", card.name, way.text), way.additional, way.additional_choice.iter().map(|c| c.cost).collect()));
         }
-        for cast in card.exile_casts {
+        // A permission from the graveyard is read off its own card only (`ExileCast::from`): tried with that card below.
+        for cast in card.exile_casts.iter().filter(|c| c.from != ZoneKind::Graveyard) {
             permissions.push((format!("{}: {}", card.name, cast.text), cast.additional, Vec::new()));
         }
     }
@@ -102,7 +104,9 @@ fn every_join_a_cast_or_an_activation_makes_holds_all_its_parts() {
             wrong.push(format!("{}: every splice cost at once", card.name));
             continue;
         };
-        for (name, additional, choices) in &permissions {
+        let from_graveyard = card.exile_casts.iter().filter(|c| c.from == ZoneKind::Graveyard);
+        let own_permissions: Vec<(String, Cost, Vec<Cost>)> = from_graveyard.map(|c| (format!("{}: {}", card.name, c.text), c.additional, Vec::new())).collect();
+        for (name, additional, choices) in permissions.iter().chain(&own_permissions) {
             let way_choices: Vec<Cost> = if choices.is_empty() { vec![Cost::NONE] } else { choices.clone() };
             let Some(owed) = join(card.additional_cost.unwrap_or(Cost::NONE), *additional) else {
                 wrong.push(format!("{}: additional cost with {name}", card.name));
