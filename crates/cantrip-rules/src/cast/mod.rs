@@ -857,10 +857,9 @@ pub(crate) fn cast(
     // additional cost, a splice or a cost its targets define, is still in the total's (`ManaCost::plus`, `plus_x` keep it) at
     // any X, 0 included; a waterbend's {X} is set apart from it (`bend`), a kicker {X} is in it only kicked, and
     // an {X} a permission defines is its generic mana (`ManaCost::x_defined`). What reduces the total takes no symbol off.
-    let x_cost = cost.mana.x > 0
-        || bend.x > 0
-        || (instead_x && !by.life_for_mana_value)
-        || def.kicker.is_some_and(|k| k.cost.x > 0 && kicks > 0);
+    // And whether it contains {C} (CR 107.4c; Cultivator Drone's "a cost that contains {C}"), which is in the total's symbols, a
+    // hybrid one's half as it is announced below (CR 601.2b).
+    let contains_x = bend.x > 0 || (instead_x && !by.life_for_mana_value) || def.kicker.is_some_and(|k| k.cost.x > 0 && kicks > 0);
     // CR 118.8, 601.2f: an additional cost a static ability applies to the spell ("spells cost an additional 'Sacrifice a
     // Swamp' to cast", Drought) joins the total as one of its own parts, its permanents chosen as it is paid (CR 601.2h); a
     // cast that cannot pay it is taken back.
@@ -872,6 +871,7 @@ pub(crate) fn cast(
     if any_type_part(&mana_cost_share) {
         on_announced(&mut mana_cost_share, &before, &cost.mana, &halves);
     }
+    let symbols = CostSymbols::of(&cost.mana).or_x(contains_x);
     let split = announce_reduction(cx, player, spell, Costed::Spell(spell), &cost.mana, &targets, any)?;
     // The total in the cheapest order of the reductions; the player may choose another once every reduction is known
     // (`announce_order`, below), and it is worked out again from `announced` then.
@@ -932,9 +932,9 @@ pub(crate) fn cast(
     // (K'rrik's), chosen before any mana ability's window - assist's included - and paid with the mana. The total, and the
     // spell's mana value, stay what they are (K'rrik's ruling).
     let mut payable = cost.mana;
-    let symbol_life = announce_symbol_life_as(cx, player, spell, &mut payable, Paying::Casting { x_cost }, Some(CostFor::Spell), life_owed, true, any)?;
+    let symbol_life = announce_symbol_life_as(cx, player, spell, &mut payable, Paying::Casting { symbols }, Some(CostFor::Spell), life_owed, true, any)?;
     // CR 702.132a: with assist, another player the caster chooses may pay generic mana of the total cost before they do.
-    let assisted = if with.assist && !no_mana && payable.generic > 0 { assist(cx, player, spell, payable, Paying::Casting { x_cost })? } else { None };
+    let assisted = if with.assist && !no_mana && payable.generic > 0 { assist(cx, player, spell, payable, Paying::Casting { symbols })? } else { None };
     let mut owed = payable;
     if let Some(a) = &assisted {
         owed.generic -= a.generic;
@@ -956,7 +956,7 @@ pub(crate) fn cast(
         for_mana: pay::for_mana::of(with, waterbend),
         waterbends,
         no_mana,
-        purpose: Paying::Casting { x_cost },
+        purpose: Paying::Casting { symbols },
         attackers: &[],
         blockers: &[],
         life: life_owed + symbol_life.life,

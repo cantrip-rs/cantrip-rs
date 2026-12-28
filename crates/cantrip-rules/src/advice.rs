@@ -154,7 +154,7 @@ pub fn looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption) -
         }
         ActionKind::ActivateAbility => activation_looks_payable(advice, player, option, source),
         // {3} (CR 702.139a), which mana for abilities or spells alone can't pay (CR 106.6).
-        ActionKind::TakeCompanion => advice.with(|cx| advice.available(cx, player).covers_for(&COMPANION_COST, &ManaPayment::Other { x_cost: false })),
+        ActionKind::TakeCompanion => advice.with(|cx| advice.available(cx, player).covers_for(&COMPANION_COST, &ManaPayment::Other { symbols: CostSymbols::NONE })),
         _ => true,
     }
 }
@@ -324,12 +324,12 @@ fn activation_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOp
         let instance = AbilityInstance { ability, acquisition: instance_nth(cx, source, &chars, index) };
         let own = activation_available(cx, player, source, instance, def, bend, || &plain);
         let a = own.as_ref().unwrap_or(&plain);
-        let x_cost = def.cost.mana.x > 0;
-        let payment = activation_payment(cx, source, &chars, def, x_cost);
+        let symbols = CostSymbols::of(&def.cost.mana);
+        let payment = activation_payment(cx, source, &chars, def, symbols);
         // Mana that may be spent on this ability alone as though it were of any color (`Available::for_activation`).
         let widened = a.for_activation(cx, player, source, instance, payment);
         let a = widened.as_ref().unwrap_or(a);
-        let any = activation_any_of(cx, player, source, def, x_cost, instance);
+        let any = activation_any_of(cx, player, source, def, symbols, instance);
         // What the cost takes may add its mana cost to it (`PayRule::more_mana`): one of them is chosen, and what changes the total
         // meets it all (CR 601.2f).
         if option.paid_by.is_none() && def.cost.parts.adds_mana() {

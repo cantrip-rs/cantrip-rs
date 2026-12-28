@@ -578,6 +578,16 @@ public enum ManaSpendFilterView
     MonocoloredRedSpells = 59,
     /// <summary>Only to cast monocolored green spells: see <see cref="MonocoloredWhiteSpells"/>.</summary>
     MonocoloredGreenSpells = 60,
+    /// <summary>
+    /// Only to cast colorless spells, to activate abilities of colorless permanents, or on any cost that contains {C} (CR 106.6,
+    /// 105.2c, 107.4c): Cultivator Drone's.
+    /// </summary>
+    ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts = 61,
+    /// <summary>
+    /// Only to cast colorless spells, or spells whose total cost contains {C}: Cultivator Drone's mana that may be spent only to cast
+    /// spells too (Piracy).
+    /// </summary>
+    ColorlessSpellsOrSpellsWithColorlessCosts = 62,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>

@@ -602,7 +602,7 @@ fn activate_worded(
 
     // What mana may pay for it (CR 609.4b), which the advice of each choice below reads as the payment will.
     let instance = AbilityInstance { ability, acquisition: item.instance };
-    let any = activation_any_of(cx, player, source, def, mana.x > 0, instance);
+    let any = activation_any_of(cx, player, source, def, CostSymbols::of(&mana), instance);
     // CR 602.2b, 601.2b: a modal ability's modes first, then X, then the Phyrexian symbols paid with life.
     let mut mask = 0u32;
     if let Some(modal) = def.modal {
@@ -691,8 +691,8 @@ fn activate_worded(
     let types = permanent_types(cx, source, &chars);
     // Whether its activation cost contains {X} (CR 602.2b, 107.3): the {X} of the ability's cost, or of the cost paid rather
     // than it (CR 118.9) or a way of paying it chosen, still on `mana` (`ManaCost::plus_x` keeps it), announced or defined by
-    // its text (CR 107.3c), at any X.
-    let paying = activation_payment(cx, source, &chars, def, mana.x > 0);
+    // its text (CR 107.3c), at any X. Or {C} (CR 107.4c), as it is on it.
+    let paying = activation_payment(cx, source, &chars, def, CostSymbols::of(&mana));
     // CR 602.2a, 701.27g: put on the stack now, before its costs are paid; a slot counted by X reads the X announced.
     // Or, where the text says what X is ("where X is the number of verse counters on this enchantment"), that number as the
     // targets are chosen (CR 601.2c), with the source and its counters still there: its cost is paid later (CR 601.2h).

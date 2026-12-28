@@ -145,7 +145,7 @@ fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
         card: ObjectId::NONE,
         flashback: false,
         face_down: false,
-        x_cost: false,
+        symbols: CostSymbols::NONE,
     };
     let ability = ManaPayment::Ability {
         source: TypeSet::of(&[CardType::Instant]),
@@ -154,14 +154,14 @@ fn mana_that_shelters_instants_and_sorceries_pays_for_anything() {
         on_battlefield: false,
         equip: false,
         class_level: false,
-        x_cost: false,
+        symbols: CostSymbols::NONE,
     };
     let restriction = ManaRestriction::InstantOrSorceryUncounterable;
     for sheltered in [spell(&[CardType::Instant]), spell(&[CardType::Sorcery]), spell(&[CardType::Kindred, CardType::Instant])] {
         assert!(restriction.may_pay(&sheltered));
         assert_eq!(restriction.effects_on(&sheltered), MANA_MAKES_UNCOUNTERABLE);
     }
-    for other in [spell(&[CardType::Creature]), ability, ManaPayment::PlayerAbility { x_cost: false }, ManaPayment::OTHER] {
+    for other in [spell(&[CardType::Creature]), ability, ManaPayment::PlayerAbility { symbols: CostSymbols::NONE }, ManaPayment::OTHER] {
         assert!(restriction.may_pay(&other));
         assert_eq!(restriction.effects_on(&other), 0);
     }

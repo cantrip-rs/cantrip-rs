@@ -11,7 +11,7 @@ use crate::activate::{
     limit_reached, restriction_of_activation,
 };
 use crate::cast::cost::{at_least, change_any, cost_change_sources, mana_activation_cost, phyrexian_with_life};
-use crate::cast::payable::{pay_with_grantors, spell_x_cost};
+use crate::cast::payable::{pay_with_grantors, spell_symbols};
 use crate::layers;
 use crate::mana::search::{ANY_COLOR, any_types, Demand, Supply};
 use crate::mana::spending::{self, Spending};
@@ -40,7 +40,7 @@ pub(crate) fn attack_total_payable(cx: &Cx, a: &Available, player: PlayerId, tot
         return None;
     }
     a.guessed.set(false);
-    let paid = phyrexian_with_life(cx, player, *total, 0, None, &|| false, &mut |cost, _| a.covers_for(&cost, &ManaPayment::Other { x_cost }));
+    let paid = phyrexian_with_life(cx, player, *total, 0, None, &|| false, &mut |cost, _| a.covers_for(&cost, &ManaPayment::Other { symbols: CostSymbols::of(total).or_x(x_cost) }));
     // A guess only ever answers yes, and ends the search there.
     (!(paid && a.guessed.get())).then_some(paid)
 }
@@ -53,14 +53,18 @@ pub(crate) fn attack_total_payable(cx: &Cx, a: &Available, player: PlayerId, tot
 /// any color where a static ability lets `player` do so to cast it (CR 609.4b).
 ///
 /// The cost contains {X} where `cost` still has one (`ManaCost::x`), or, for a spell, where its additional cost or kicker
-/// could add one (`spell_x_cost`).
+/// could add one (`spell_symbols`); and {C} likewise.
 ///
 /// Every symbol `outer` reaches is paid with any mana (`AnyMana::view`, CR 609.4b) - what a permission to cast the spell says,
 /// or a static ability of the ability being activated (`activation_any`): the cost is still judged on its own symbols first,
 /// for those a static ability lets be paid with life (`Available::covers_viewed`).
 pub(crate) fn can_afford_as(cx: &Cx, player: PlayerId, source: ObjectId, cost: &ManaCost, outer: AnyMana) -> bool {
-    let x_cost = cost.x > 0 || cx.s().obj(source).zone.is(ZoneKind::Stack) && spell_x_cost(cx.card(cx.s().obj(source).card), cost, false);
-    cost.mana_value() == 0 || affordable_with(cx, &available(cx, player), player, source, cost, x_cost, outer)
+    let symbols = if cx.s().obj(source).zone.is(ZoneKind::Stack) {
+        spell_symbols(cx.card(cx.s().obj(source).card), cost, false)
+    } else {
+        CostSymbols::of(cost)
+    };
+    cost.mana_value() == 0 || affordable_with(cx, &available(cx, player), player, source, cost, symbols, outer)
 }
 
 /// `can_afford_as` with no such permission.
@@ -76,9 +80,9 @@ pub(crate) fn activation_covered(a: &Available, cost: &ManaCost, payment: &ManaP
     a.covers_here(cost, payment, &|cost| any.view(cost), takes)
 }
 
-/// `can_afford_as`, with `a` what `player` has to pay with; `x_cost`, whether the cost contains {X} (CR 107.3); `outer`, as
+/// `can_afford_as`, with `a` what `player` has to pay with; `symbols`, whether the cost contains {X} or {C} (CR 107.3, 107.4c); `outer`, as
 /// it reads it. Mana alone: what a spell being cast may be paid with besides is `covers_spell`'s to judge.
-pub(crate) fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, cost: &ManaCost, x_cost: bool, outer: AnyMana) -> bool {
+pub(crate) fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: ObjectId, cost: &ManaCost, symbols: CostSymbols, outer: AnyMana) -> bool {
     if cost.mana_value() == 0 {
         return true;
     }
@@ -90,9 +94,9 @@ pub(crate) fn affordable_with(cx: &Cx, a: &Available, player: PlayerId, source: 
         } else {
             static_rules::lets_spend_any_mana(cx, &a.spenders, &SpendingAsked { player, source: Some(source), purpose: SpendingFor::Casting })
         };
-        a.covers_here(cost, &spell_payment(cx, player, source, subtypes, x_cost), &|cost| any.max(outer).view(cost), &|| false)
+        a.covers_here(cost, &spell_payment(cx, player, source, subtypes, symbols), &|cost| any.max(outer).view(cost), &|| false)
     } else {
-        a.covers_viewed(cost, &ability_payment(cx, source, &chars, false, x_cost), &|cost| outer.view(cost))
+        a.covers_viewed(cost, &ability_payment(cx, source, &chars, false, symbols), &|cost| outer.view(cost))
     }
 }
 
@@ -1350,7 +1354,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
                     more: None,
                 };
             }
-            let source = ability_payment(cx, id, &chars, false, cost.mana.x > 0);
+            let source = ability_payment(cx, id, &chars, false, CostSymbols::of(&cost.mana));
             // Its own cost, as the mana that may pay for this ability pays it (CR 609.4b, 605.3a).
             let mut owed = ManaCost { x: 0, ..cost.mana };
             if !owed.is_zero() {
@@ -1851,7 +1855,7 @@ fn hand_sources(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, window: ManaW
                 combination: k > 1 && !def.any_color,
                 restriction: def.restricted.filter(|r| r.limits()).map(|r| restriction_from(cx, id, r, None)),
                 cost: ManaCost { x: 0, ..cost.mana },
-                source: ability_payment(cx, id, &chars, false, cost.mana.x > 0),
+                source: ability_payment(cx, id, &chars, false, CostSymbols::of(&cost.mana)),
                 tapped: false,
                 taps: None,
                 ..Alternative::tapping(Tap::Bends)

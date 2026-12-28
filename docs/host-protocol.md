@@ -469,6 +469,12 @@ and "spells, not generic costs". Version 275.
 the stack (CR 106.6, 105.2a: Throne of Eldraine's "spend this mana only to cast monocolored spells of that color"), the color the one
 chosen for its source as the mana was made. The pool chip reads "monocolored green spells". Version 276.
 
+**Mana for what is colorless.** Cultivator Drone's "Spend this mana only to cast a colorless spell, activate an ability of a colorless
+permanent, or pay a cost that contains {C}" (CR 106.6, 105.2c, 107.4c) is the `ManaSpendFilterView`
+`ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (61): one word for the three, since a cost with {C} may be a colored spell's, a
+special action's or one paid as something resolves. The pool chip reads "colorless & costs with {C}". Where Piracy lets the mana
+be spent only to cast spells as well it is `ColorlessSpellsOrSpellsWithColorlessCosts` (62). Version 278.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -776,6 +782,9 @@ Wellspring. Prior filter values are unchanged.
 
 Protocol 276 adds the mana spend filters `MonocoloredWhiteSpells` (56) to `MonocoloredGreenSpells` (60; CR 106.6, 105.2a) and
 `XManaWholeCost` (key 39) of a decision, for Throne of Eldraine. Prior filter values are unchanged.
+
+Protocol 278 adds the mana spend filters `ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (61) and
+`ColorlessSpellsOrSpellsWithColorlessCosts` (62; CR 106.6), for Cultivator Drone. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have
