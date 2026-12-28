@@ -1,0 +1,8 @@
+{
+  "name": "Mardu Hordechief",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Raid — When this creature enters, if you attacked this turn, create a 1/1 white Warrior creature token."
+}
