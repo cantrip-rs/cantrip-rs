@@ -1,0 +1,6 @@
+{
+  "name": "Mental Note",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Mill two cards.\nDraw a card."
+}

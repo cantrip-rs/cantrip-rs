@@ -1,0 +1,30 @@
+# Mental Note: "Mill two cards. Draw a card." The top three are Plains, Swamp, Forest: the two milled cards are the top
+# two (Plains, then Swamp, so Swamp lies on top of Plains in the graveyard) and the draw takes the third, Forest.
+
+[Bot1 Deck]
+Mox Sapphire
+Mental Note
+Island
+Island
+Island
+Island
+Island
+Plains
+Swamp
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mental Note.Cast
+[Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Mental Note; Swamp; Plains
+Bot1.Hand = Island; Island; Island; Island; Island; Forest
+Bot1.Library.Count = 10

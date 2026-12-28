@@ -1,0 +1,26 @@
+# Mental Note with exactly two cards in the library: both are milled, and the draw that follows comes from an empty
+# library, so Bot1 loses the next time state-based actions are checked (CR 704.5b, 121.4).
+
+[Bot1 Deck]
+Mox Sapphire
+Mental Note
+Island
+Island
+Island
+Island
+Island
+Plains
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mental Note.Cast
+
+[Expect]
+Result = Bot2 won
+Bot1.Graveyard = Mental Note; Swamp; Plains
+Bot1.Library.Count = 0
