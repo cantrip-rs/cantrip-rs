@@ -1,0 +1,31 @@
+# A token that is destroyed is put into a graveyard before it ceases to exist (CR 111.7, the ruling): 3 damage for Bot2's Treasure.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Afflicted Deserter
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Strike It Rich
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Afflicted Deserter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Strike It Rich.Cast
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2.Battlefield.Treasure Token)
+Bot1.Accept
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Mox Ruby
+Bot2.Life = 17

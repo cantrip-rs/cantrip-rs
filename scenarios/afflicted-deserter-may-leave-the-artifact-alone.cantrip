@@ -1,0 +1,29 @@
+# "You may destroy target artifact": declined, the artifact stays and no damage is dealt.
+
+[Bot1 Deck]
+Mox Ruby
+Black Lotus
+Afflicted Deserter
+Mountain x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Afflicted Deserter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield = Ornithopter
+Bot2.Life = 20
+Bot1.Battlefield.Werewolf Ransacker.Transformed = true
