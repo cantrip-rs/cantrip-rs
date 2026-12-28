@@ -1,0 +1,79 @@
+# Urianger Augurelt exiles a Shock on turn 3, is returned to hand and cast again on turn 5: a new object (CR 400.7, 607.2a). It exiles a Lightning
+# Bolt on turn 7 and a Mountain on turn 9. On turn 11 "Play Arcanum" doesn't make the Bolt payable with {W} and {U}: it takes off only generic mana
+# (CR 118.7a). On turn 13 it lets the Bolt be cast for {R}, not the Shock. The Mountain, left, is refused on turn 15, the permission over.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Urianger Augurelt
+Unsummon
+Island
+Island
+Island
+Shock
+Island
+Island
+Lightning Bolt
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Urianger Augurelt.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile.FaceDown = Shock
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Urianger Augurelt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Urianger Augurelt.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T9 Bot1.Main1]
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T11 Bot1.Upkeep]
+Bot1.Battlefield.Mox Ruby.Activate
+[T11 Bot1.Main1]
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Lightning Bolt.Cast(Bot2; Mana: short)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Urianger Augurelt.Activate(Ability: #3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Shock.Cast(Bot2)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+? Bot1.Mana =
+[T15 Bot1.Main1]
+! Bot1.Exile.Mountain.Play
+
+[Expect]
+Turn = 15
+Bot1.Life = 22
+Bot2.Life = 17
+Exile.FaceDown = Mountain; Shock
