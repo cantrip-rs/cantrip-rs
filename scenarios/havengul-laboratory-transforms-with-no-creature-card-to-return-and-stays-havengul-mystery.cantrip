@@ -1,0 +1,68 @@
+# Havengul Laboratory // Havengul Mystery: with no creature card in Bot1's graveyard the trigger has no target and is removed (CR 603.3d), and the land
+# stays Havengul Mystery. No creature was put onto the battlefield with it, so Bot2 killing Memnite does not turn it back.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Havengul Laboratory
+Lonis, Cryptozoologist
+Memnite
+Ornithopter
+Shield Sphere
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Havengul Laboratory.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lonis, Cryptozoologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lonis, Cryptozoologist.Activate(Bot2; X: 3)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Havengul Mystery; Lonis, Cryptozoologist; Ornithopter; Shield Sphere

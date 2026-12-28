@@ -1,0 +1,30 @@
+# Havengul Laboratory: "{4}, {T}: Investigate." (CR 602.1, 701.16a). Three mana are too few. Two and the {C}{C} of Sol Ring pay it; the land is tapped and
+# Bot1 has one Clue.
+
+[Bot1 Deck]
+Sol Ring
+Black Lotus
+Havengul Laboratory
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Havengul Laboratory.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Battlefield.Havengul Laboratory.Activate(Ability: Investigate; Mana: short)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Havengul Laboratory.Activate(Ability: Investigate)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Havengul Laboratory.Tapped = true
+
+[Expect]
+Bot1.Battlefield = Sol Ring; Havengul Laboratory; Clue Token
