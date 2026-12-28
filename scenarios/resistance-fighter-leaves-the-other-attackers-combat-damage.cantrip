@@ -1,0 +1,44 @@
+# Resistance Fighter targets only Bot2's Savannah Lions: when the Lions and Memnite attack together, the Lions' 2 damage is
+# prevented but Memnite's 1 damage to Bot1 is still dealt (CR 615.1, 615.6).
+
+[Bot1 Deck]
+Mox Pearl
+Resistance Fighter
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Memnite
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Resistance Fighter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions; Memnite > Bot1)
+Bot1.Battlefield.Resistance Fighter.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 19
+
+[Expect]
+Bot1.Graveyard = Resistance Fighter
+Bot1.Life = 19
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot2.Battlefield.Memnite.Power = 1

@@ -1,0 +1,48 @@
+# Resistance Fighter: sacrificed to prevent all combat damage Bot2's Savannah Lions would deal this turn (CR 615.1, 611.2a).
+# On turn 4 the Lions' attack deals no damage to Bot1; the prevention is about the Lions alone and lasts only that turn, so the
+# Lions' turn 6 attack deals 2 damage to Bot1.
+
+[Bot1 Deck]
+Mox Pearl
+Resistance Fighter
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Resistance Fighter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+! Bot1.Battlefield.Resistance Fighter.Activate(Bot2)
+Bot1.Battlefield.Resistance Fighter.Activate(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 20
+? Bot1.Graveyard = Resistance Fighter
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T7 Bot1.Main1]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Graveyard = Resistance Fighter
+Bot1.Life = 18
+Bot2.Battlefield.Savannah Lions.Power = 2
