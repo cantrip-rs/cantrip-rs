@@ -1,0 +1,72 @@
+# Ioreth's first ability untaps another permanent (not itself); its second two other legendary creatures, whoever controls
+# them, never one alone, a nonlegendary creature or Ioreth. Bot2 bounces its own Yoshimaru in response to the second, and
+# Isamaru is untapped all the same (CR 115.1, 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Ioreth of the Healing House
+Mox Sapphire
+Isamaru, Hound of Konda
+Ornithopter
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Yoshimaru, Ever Faithful
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ioreth of the Healing House.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Yoshimaru, Ever Faithful.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Ioreth of the Healing House.Activate(Ability: another target permanent; Bot1.Battlefield.Ioreth of the Healing House)
+Bot1.Battlefield.Ioreth of the Healing House.Activate(Ability: another target permanent; Bot1.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Sapphire.Tapped = false
+[T4 Bot2.BeginCombat]
+Bot2.Attack(Yoshimaru, Ever Faithful > Bot1)
+[T5 Bot1.BeginCombat]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = true
+Bot1.Battlefield.Ioreth of the Healing House.Activate(Ability: two other)
+! Bot1.Target(Bot1.Battlefield.Isamaru, Hound of Konda)
+! Bot1.Target(Bot1.Battlefield.Ioreth of the Healing House; Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Isamaru, Hound of Konda; Bot2.Battlefield.Yoshimaru, Ever Faithful)
+? Bot2.Battlefield.Yoshimaru, Ever Faithful.Tapped = true
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Yoshimaru, Ever Faithful)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = false
+Bot2.Battlefield.Yoshimaru, Ever Faithful = (absent)
