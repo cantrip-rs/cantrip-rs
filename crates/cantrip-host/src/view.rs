@@ -1589,6 +1589,7 @@ impl<'a> Projector<'a> {
             given.protection_creatures_without = SubtypeSet::NONE;
             given.protection_mana_values = ManaValueSet::NONE;
             given.protection_colored_spells = false;
+            given.protection_spell_types = TypeSet::NONE;
             given.protection_multicolored = false;
             given.protection_snow = false;
             given.protection_corrupted = false;
@@ -1604,6 +1605,7 @@ impl<'a> Projector<'a> {
                     EffectKind::ProtectionFromCreaturesWithout(t) => given.protection_creatures_without = given.protection_creatures_without.with(t),
                     EffectKind::ProtectionFromManaValues(values) => given.protect_from_mana_values(values),
                     EffectKind::ProtectionFromColoredSpells => given.protection_colored_spells = true,
+                    EffectKind::ProtectionFromSpellTypes(types) => given.protection_spell_types = TypeSet(given.protection_spell_types.0 | types.0),
                     EffectKind::ProtectionFromMulticolored => given.protection_multicolored = true,
                     EffectKind::ProtectionFromSnow => given.protection_snow = true,
                     EffectKind::ProtectionFromCorrupted => given.protection_corrupted = true,
@@ -2497,6 +2499,7 @@ fn protection_words(c: &Chars, names: &[String]) -> Option<String> {
     if c.protection_colored_spells {
         words.push("colored spells".to_string());
     }
+    words.extend(c.protection_spell_types.iter().map(|t| format!("{} spells", t.name().to_lowercase())));
     // Plural, as cards print it: "from instants", "from sorceries". Kindred, no noun in a card's text, stays as it is.
     words.extend(c.protection_card_types().iter().map(|t| {
         let name = t.name().to_lowercase();

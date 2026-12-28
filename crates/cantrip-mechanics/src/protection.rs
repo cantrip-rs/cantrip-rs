@@ -36,6 +36,7 @@ pub fn gain_every_protection_of(view: &dyn LayerQuery, card: ObjectId, chars: &m
     chars.protection_players |= theirs.protection_players;
     chars.protection_colorless |= theirs.protection_colorless;
     chars.protection_colored_spells |= theirs.protection_colored_spells;
+    chars.protection_spell_types = TypeSet(chars.protection_spell_types.0 | theirs.protection_spell_types.0);
     chars.protection_snow |= theirs.protection_snow;
     chars.protection_corrupted |= theirs.protection_corrupted;
     chars.protection_ring_bearers |= theirs.protection_ring_bearers;

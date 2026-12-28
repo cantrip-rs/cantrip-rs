@@ -45,6 +45,8 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let snow = creatures.iter().any(|&id| g.chars(id).protection_snow);
     let corrupted = creatures.iter().any(|&id| g.chars(id).protection_corrupted);
     let ring_bearers = creatures.iter().any(|&id| g.chars(id).protection_ring_bearers);
+    // Protection from spells of a card type (Devoted Caretaker's instant spells and sorcery spells) is one more quality.
+    let spell_types = TypeSet(creatures.iter().fold(0, |types, &id| types | g.chars(id).protection_spell_types.0));
     let protected_players: Vec<PlayerId> = g.state().seats().filter(|p| players & (1 << p.0) != 0).collect();
     instruction(g, |g| {
         effects::creatures_you_control_gain_keywords_they_have(g, item, &keywords());
@@ -81,6 +83,9 @@ fn grant(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
             }
             if colored_spells {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromColoredSpells, Duration::EndOfTurn);
+            }
+            if spell_types != TypeSet::NONE {
+                g.add_effect(item.object, id, EffectKind::ProtectionFromSpellTypes(spell_types), Duration::EndOfTurn);
             }
             if everything {
                 g.add_effect(item.object, id, EffectKind::ProtectionFromEverything, Duration::EndOfTurn);
