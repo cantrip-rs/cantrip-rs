@@ -1,0 +1,45 @@
+# Ghoulcaller's Bell: "{T}: Each player mills a card." The Bell is tapped on turn 1 (Bot1 mills its Forest, Bot2 its Swamp), untaps
+# in Bot1's untap step on turn 3, and mills again: Bot1 mills the Island that lies after the Plains it drew, Bot2 the Island after
+# the Plains it drew on turn 2.
+
+[Bot1 Deck]
+Mox Sapphire
+Ghoulcaller's Bell
+Island
+Island
+Island
+Island
+Island
+Forest
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x7
+Swamp
+Plains
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ghoulcaller's Bell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ghoulcaller's Bell.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Swamp
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ghoulcaller's Bell.Activate
+? Bot1.Battlefield.Ghoulcaller's Bell.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island; Forest
+Bot1.Library.Count = 9
+Bot2.Library.Count = 9
+Result = InProgress
