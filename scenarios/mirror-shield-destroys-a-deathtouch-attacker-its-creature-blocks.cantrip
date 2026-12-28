@@ -1,0 +1,55 @@
+# The equipped Grizzly Bears block Bot2's Ankle Biter: deathtouch blocked by the creature is destroyed before damage, so the
+# Bears live.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Mirror Shield
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ankle Biter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mirror Shield.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ankle Biter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mirror Shield.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Ankle Biter > Bot1)
+Bot1.Block(Grizzly Bears > Ankle Biter)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Ankle Biter; Black Lotus
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Grizzly Bears.Damage = 0

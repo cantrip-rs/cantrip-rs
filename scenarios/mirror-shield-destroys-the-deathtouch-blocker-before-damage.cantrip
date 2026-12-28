@@ -1,0 +1,85 @@
+# Mirror Shield ({2}, equip {2}) on Grizzly Bears: +0/+2 and hexproof, so Bot2 can't Bolt them. Attacking, they are blocked by
+# Ankle Biter (deathtouch), a Memnite and Pestilent Wolf, which gains deathtouch only after blocking. Only the Biter is
+# destroyed, before damage (the rulings of 2020-01-24); the Wolf's later deathtouch triggers nothing, and its damage kills
+# the Bears. Bot2 takes no damage: the Bears stay blocked.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Mirror Shield
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Lightning Bolt
+Ankle Biter
+Memnite
+Pestilent Wolf
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mirror Shield.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ankle Biter.Cast
+Bot2.Pass
+Bot2.Hand.Pestilent Wolf.Cast
+Bot2.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mirror Shield.Activate(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Ankle Biter > Grizzly Bears; Memnite > Grizzly Bears; Pestilent Wolf > Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ankle Biter; Black Lotus
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Pestilent Wolf.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Pestilent Wolf.Keywords = Deathtouch
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Grizzly Bears
+Bot2.Battlefield.Pestilent Wolf.Power = 2
