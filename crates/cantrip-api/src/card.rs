@@ -2234,6 +2234,13 @@ pub enum AbilityDef {
     /// object that has it is on the battlefield, and the core orders each instance with the other effects that would change the
     /// damage (CR 616.1, `cantrip_rules::replace::given_preventions`).
     Prevention(GivenPreventionDef),
+    /// Convoke, delve, improvise or assist as an ability a spell is given (CR 613.1f, 702.51a, 702.66a, 702.126a, 702.132a), one of a
+    /// card's `delayed` list (`given_pay_with`): "the next spell you cast this turn has improvise" (`LastingSpellGain`). The spell has
+    /// it among its abilities from the moment it is put on the stack, so what pays for it counts it
+    /// (`cantrip_rules::cast::payable::pay_with`), an effect that takes all its abilities takes it, and a copy of the spell has not
+    /// (CR 707.2). A card that prints the keyword has it in `CardDef::pay_with`, and a static ability that gives it to spells is a
+    /// `CardDef::grants_pay_with`.
+    PayWith(GivenPayWithDef),
 }
 
 /// The named quality of "bands with other [quality]". The quality describes
@@ -2319,6 +2326,14 @@ pub struct GivenPreventionDef {
     pub text: &'static str,
 }
 
+/// Convoke, delve, improvise or assist as an ability a spell is given (`AbilityDef::PayWith`): which, and the keyword as the text
+/// that gives it names it.
+#[derive(Clone, Copy)]
+pub struct GivenPayWithDef {
+    pub with: PayWith,
+    pub text: &'static str,
+}
+
 /// A play rule as an ability an object is given (`AbilityDef::PlayRule`): the rule, and the quoted text that gives it.
 #[derive(Clone, Copy)]
 pub struct PlayRuleDef {
@@ -2343,6 +2358,7 @@ impl AbilityDef {
             AbilityDef::GrantedWay(way) => way.text,
             AbilityDef::Replacement(given) => given.text,
             AbilityDef::Prevention(given) => given.text,
+            AbilityDef::PayWith(given) => given.text,
         }
     }
 
@@ -3795,6 +3811,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::GrantedWay(way) => way.text,
         AbilityDef::Replacement(given) => given.text,
         AbilityDef::Prevention(given) => given.text,
+        AbilityDef::PayWith(given) => given.text,
     }
 }
 
@@ -4708,6 +4725,16 @@ impl PayWith {
 
     pub const fn any(self) -> bool {
         self.convoke || self.delve || self.improvise
+    }
+
+    /// What a spell with both has: several instances of one are redundant (CR 702.51d, 702.66c, 702.126c).
+    pub const fn or(self, other: PayWith) -> PayWith {
+        PayWith {
+            convoke: self.convoke || other.convoke,
+            delve: self.delve || other.delve,
+            improvise: self.improvise || other.improvise,
+            assist: self.assist || other.assist,
+        }
     }
 }
 
@@ -7010,7 +7037,7 @@ impl CardTable {
                 "{}: absorb is given from the battlefield",
                 card.name
             );
-            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_))), "{}: a printed replacement or prevention effect is in its replacements or preventions", card.name);
+            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_))), "{}: a printed replacement or prevention effect is in its replacements or preventions, and a printed convoke, delve, improvise or assist in its pay_with", card.name);
             // "Choose one at random" is built for a triggered ability's one mode (`ModalDef::at_random`).
             let random = |m: Option<&ModalDef>| m.is_some_and(|m| m.at_random);
             assert!(
@@ -8005,7 +8032,7 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => None,
         }
     }
 
@@ -8024,7 +8051,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => &[],
         }
     }
 

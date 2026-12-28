@@ -153,11 +153,36 @@ static WARDEN: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "The next spell you cast this turn has improvise", and the same of convoke, delve and assist (CR 702.126a, 702.51a, 702.66a,
+/// 702.132a).
+static PAYER: CardDef = CardDef {
+    name: "Spell Gains Test Payer",
+    types: TypeSet::of(&[CardType::Instant]),
+    lasting_spell_gains: &[
+        LastingSpellGain { text: "improvise", gain: SpellGain { gains: |_, _, _, _| true, ability: 0 }, next: true },
+        LastingSpellGain { text: "convoke", gain: SpellGain { gains: |_, _, _, _| true, ability: 1 }, next: true },
+        LastingSpellGain { text: "delve", gain: SpellGain { gains: |_, _, _, _| true, ability: 2 }, next: true },
+        LastingSpellGain { text: "assist", gain: SpellGain { gains: |_, _, _, _| true, ability: 3 }, next: true },
+    ],
+    delayed: &[
+        given_pay_with(PayWith { improvise: true, ..PayWith::NONE }, "Improvise"),
+        given_pay_with(PayWith { convoke: true, ..PayWith::NONE }, "Convoke"),
+        given_pay_with(PayWith { delve: true, ..PayWith::NONE }, "Delve"),
+        given_pay_with(PayWith { assist: true, ..PayWith::NONE }, "Assist"),
+    ],
+    ..CardDef::BLANK
+};
+const IMPROVISE: u8 = 0;
+
+/// A {2} creature spell, and an artifact creature that taps for nothing.
+static COSTLY: CardDef = CardDef { name: "Spell Gains Test Costly", cost: mana("{2}"), has_cost: true, text: "", ways: &[], ..ELEMENTAL };
+static RELIC: CardDef = CardDef { name: "Spell Gains Test Relic", types: TypeSet::of(&[CardType::Artifact, CardType::Creature]), text: "", ways: &[], ..ELEMENTAL };
+
 static FILLER: CardDef = CardDef { name: "Spell Gains Test Filler", has_cost: false, types: TypeSet::of(&[CardType::Land]), ..CardDef::BLANK };
 
 fn game() -> Game {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &WAY_GIVER, &GIFT, &SELF_GIVER, &ELEMENTAL, &ADVENTURER, &ADVENTURE, &GOBLIN, &STRIPPER, &TAX, &WARDEN])));
+        Box::leak(Box::new(CardTable::new([&FILLER, &GIVER, &WAY_GIVER, &GIFT, &SELF_GIVER, &ELEMENTAL, &ADVENTURER, &ADVENTURE, &GOBLIN, &STRIPPER, &TAX, &WARDEN, &PAYER, &COSTLY, &RELIC])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -442,6 +467,18 @@ fn give(g: &mut Game, index: u8, player: PlayerId, words: Words) {
     cantrip_api::Game::add_player_effect(&mut cx(g), player, gift, kind, Duration::EndOfTurn);
 }
 
+/// The same of PAYER.
+fn give_to_pay(g: &mut Game, index: u8) {
+    let source = put(g, &PAYER, Zone::graveyard(YOU));
+    let kind = EffectKind::SpellGain { card: g.cards.id_of(&PAYER), index, player: YOU, words: Words::NONE };
+    cantrip_api::Game::add_player_effect(&mut cx(g), YOU, source, kind, Duration::EndOfTurn);
+}
+
+/// What may pay for `card`, in hand or on the stack, besides mana.
+fn paid_with(g: &mut Game, card: ObjectId) -> PayWith {
+    crate::cast::payable::pay_with(&cx(g), &[], YOU, card, &COSTLY, None)
+}
+
 fn lasting_gains(g: &Game) -> usize {
     g.state.effects.iter().filter(|e| matches!(e.kind, EffectKind::SpellGain { .. })).count()
 }
@@ -551,4 +588,50 @@ fn a_cast_trigger_given_to_the_spell_triggers_with_no_static_ability_in_play() {
         settle(&mut g);
         assert_eq!(life(&g), before + 1, "{}", def.name);
     }
+}
+
+/// "The next spell you cast this turn has improvise" (CR 702.126a, 611.2f): a spell judged before it is cast has it, so its cast is
+/// offered; the spell has it on the stack as its {2} is paid by tapping two artifacts, and uses up every such effect, two being
+/// redundant (CR 702.126c). A copy of it has not (CR 707.2), and neither does the next spell. Convoke, delve and assist are given
+/// the same way.
+#[test]
+fn the_next_spell_has_a_way_to_pay_given_by_a_resolved_effect() {
+    let mut g = game();
+    let [card, next] = [&COSTLY, &COSTLY].map(|def| put(&mut g, def, Zone::hand(YOU)));
+    let relics = [&RELIC, &RELIC].map(|def| put(&mut g, def, Zone::BATTLEFIELD));
+    let mark = g.state.mark();
+    assert_eq!(paid_with(&mut g, card), PayWith::NONE);
+    for (index, with) in [
+        (1, PayWith { convoke: true, ..PayWith::NONE }),
+        (2, PayWith { delve: true, ..PayWith::NONE }),
+        (3, PayWith { assist: true, ..PayWith::NONE }),
+    ] {
+        give_to_pay(&mut g, index);
+        assert_eq!(paid_with(&mut g, card), with);
+        g.state.revert(mark);
+        assert_eq!(paid_with(&mut g, card), PayWith::NONE, "the effect is undone");
+    }
+    give_to_pay(&mut g, IMPROVISE);
+    give_to_pay(&mut g, IMPROVISE);
+    let option = casts(&mut g, card).into_iter().next().expect("two artifacts pay {2}");
+    let r = g.pending().cloned().expect("priority");
+    g.answer(r.id, r.player, Answer::Act(Action::of(&option))).expect("a legal answer");
+    let mut tapped = 0;
+    let spell = loop {
+        g.run();
+        let r = g.pending().cloned().expect("a question");
+        let RequestKind::PayCosts { options, .. } = &r.kind else { break g.state.obj(card).became.expect("it was cast") };
+        let tap = options.iter().find(|o| o.kind == ActionKind::TapToPay && o.index == PAY_IMPROVISE);
+        tapped += u32::from(tap.is_some());
+        let pay = tap.or_else(|| options.iter().find(|o| o.kind == ActionKind::ConfirmCasting)).expect("something pays").clone();
+        g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
+    };
+    assert_eq!((tapped, relics.map(|r| g.state.obj(r).tapped)), (2, [true, true]));
+    assert_eq!((times(&g, spell), lasting_gains(&g)), (2, 0), "one spell uses both up");
+    assert!(paid_with(&mut g, spell).improvise && !paid_with(&mut g, next).any());
+    let copy = meanwhile(&mut g, |cx| ops::copy_spell(cx, spell, YOU, false)).ok().flatten().expect("the spell is copied");
+    assert!(!paid_with(&mut g, copy).any(), "a copy has not what an effect gave the spell");
+    // An effect that takes the spell's abilities takes improvise from it (CR 613.1f).
+    cantrip_api::Game::add_effect(&mut cx(&mut g), spell, spell, EffectKind::LoseAllAbilities, Duration::EndOfTurn);
+    assert!(!paid_with(&mut g, spell).any());
 }

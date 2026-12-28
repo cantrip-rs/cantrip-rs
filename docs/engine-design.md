@@ -2958,7 +2958,11 @@ or convoke where it may be, which pays at least what the waterbend would, and ot
 altar that would sacrifice it, Urza that would tap it - so the existing search over alternatives decides, alike
 permanents counted together; one nothing else would spend is sure to be tapped (`Available::tapped`, taken off the cost
 by `less_taps`). Several instances are redundant (CR 702.51d, 702.66c, 702.126c). "The next spell you cast this turn
-has convoke" (Wand of the Worldsoul, Archway of Innovation's improvise) is not built.
+has improvise" (Archway of Innovation) is what a resolved ability gives a spell as it is put on the stack, the `LastingSpellGain`
+that gives one cascade: its ability is an `AbilityDef::PayWith` of the card's `delayed` list (`given_pay_with`: convoke, delve,
+improvise or assist), so the spell has it among its abilities on the stack, "loses all abilities" takes it and a copy of the
+spell has it not (CR 707.2). `pay_with` counts it there, and before the cast what the lasting effects would give the card
+(`permissions::will_be_given`). In a game with no such effect it is one look through the effects there are.
 
 A cost change may set the least the total comes to (`CostDelta::at_least`: Trinisphere's "each spell that would cost less
 than three mana to cast costs three mana to cast"). It is one of the "effects that directly affect the total cost" CR 601.2f

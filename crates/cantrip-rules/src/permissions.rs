@@ -975,7 +975,7 @@ pub(crate) fn give_spell_gains(cx: &mut Cx, player: PlayerId, spell: ObjectId) -
         give_ability(cx, source, controller, spell, ability, timestamp, words);
     }
     let lasting: Vec<(ContinuousEffect, LastingSpellGain, AbilityRef, Words)> =
-        cx.s().effects.iter().filter_map(|e| lasting_spell_gain(cx, e, player, spell).map(|(gain, ability, words)| (*e, gain, ability, words))).collect();
+        cx.s().effects.iter().filter_map(|e| lasting_spell_gain(cx, cx, e, player, spell).map(|(gain, ability, words)| (*e, gain, ability, words))).collect();
     for &(e, _, ability, words) in &lasting {
         let timestamp = cx.st().timestamp();
         give_ability(cx, e.source, e.controller, spell, ability, timestamp, words);
@@ -987,14 +987,21 @@ pub(crate) fn give_spell_gains(cx: &mut Cx, player: PlayerId, spell: ObjectId) -
 }
 
 /// What the lasting effect `e` gives `spell`, being cast by `player`, if it gives it anything (`EffectKind::SpellGain`): the
-/// ability, and the words it has, those of the text that made the effect as it resolved (CR 608.2h).
-fn lasting_spell_gain(cx: &Cx, e: &ContinuousEffect, player: PlayerId, spell: ObjectId) -> Option<(LastingSpellGain, AbilityRef, Words)> {
+/// ability, and the words it has, those of the text that made the effect as it resolved (CR 608.2h). `q` reads the spell: a card
+/// judged before it is cast, as the face it would be cast as (`AsFace`).
+fn lasting_spell_gain(cx: &Cx, q: &dyn Query, e: &ContinuousEffect, player: PlayerId, spell: ObjectId) -> Option<(LastingSpellGain, AbilityRef, Words)> {
     let EffectKind::SpellGain { card, index, player: whose, words } = e.kind else { return None };
     let gain = cx.card(card).lasting_spell_gains[index as usize];
     let ability = AbilityRef::delayed(card, gain.gain.ability);
     let asker = Asker::ability(e.source, e.controller, AbilityInstance::new(ability, Acquired::OWN), None);
-    let reads = WithWords { q: cx, source: e.source, words, into: Target::None, value: 0, player: None };
+    let reads = WithWords { q, source: e.source, words, into: Target::None, value: 0, player: None };
     (whose == player && (gain.gain.gains)(&reads, &asker, spell, player)).then_some((gain, ability, words))
+}
+
+/// The abilities the lasting effects of resolved spells and abilities would give `card`, not cast yet, as `player` puts it on the
+/// stack (`EffectKind::SpellGain`, CR 611.2f, 601.2a), read by `q`: what may be judged of the cast before it (`payable::pay_with`).
+pub(crate) fn will_be_given(cx: &Cx, q: &dyn Query, player: PlayerId, card: ObjectId) -> Vec<AbilityRef> {
+    cx.s().effects.iter().filter_map(|e| lasting_spell_gain(cx, q, e, player, card).map(|(_, ability, _)| ability)).collect()
 }
 
 /// `affected`, a spell being cast or a land played, gains `ability` from `source`, controlled by `controller`, whose text has

@@ -1173,9 +1173,20 @@ pub(crate) fn pay_with_grantors(cx: &Cx) -> Vec<ObjectId> {
 /// improvise and assist (CR 702.51a, 702.66a, 702.126a, 702.132a), and those the permanents `grantors` give it ("noncreature
 /// spells you cast have improvise"), read with its characteristics as that spell - as `face` (`AsFace`) when it is judged in a
 /// zone before it is cast as one of its faces. Several instances of one are redundant (CR 702.51d, 702.66c, 702.126c).
+///
+/// So are those an effect of a resolved spell or ability gives it ("the next spell you cast this turn has improvise",
+/// `AbilityDef::PayWith`): on the stack, what it has among its abilities; judged before it is cast, what it would be given as it is
+/// put there (`permissions::will_be_given`, CR 611.2f, 601.2a).
 pub(crate) fn pay_with(cx: &Cx, grantors: &[ObjectId], player: PlayerId, spell: ObjectId, def: &CardDef, face: Option<CardId>) -> PayWith {
     let mut with = def.pay_with;
-    if grantors.is_empty() {
+    // Only an effect in the game gives a spell such an ability, so a game with none that could asks nothing more.
+    let given = if cx.s().obj(spell).zone.is(ZoneKind::Stack) {
+        let given = |e: &cantrip_state::ContinuousEffect| e.affected == spell && matches!(e.kind, EffectKind::AddAbility(a) if matches!(cx.cards().ability(a), AbilityDef::PayWith(_)));
+        cx.s().effects.iter().any(given)
+    } else {
+        cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::SpellGain { .. }))
+    };
+    if grantors.is_empty() && !given {
         return with;
     }
     // Each permanent's own text, though an ability of it is having the spell cast (`Query::others_text`).
@@ -1190,11 +1201,19 @@ pub(crate) fn pay_with(cx: &Cx, grantors: &[ObjectId], player: PlayerId, spell: 
     };
     for &source in grantors {
         for grant in cx.cards().texts(cx.s(), cx.s().obj(source)).flat_map(|c| cx.card(c).grants_pay_with) {
-            let given = grant(q, source, player, spell);
-            with.convoke |= given.convoke;
-            with.delve |= given.delve;
-            with.improvise |= given.improvise;
-            with.assist |= given.assist;
+            with = with.or(grant(q, source, player, spell));
+        }
+    }
+    if given {
+        let abilities: Vec<AbilityRef> = if cx.s().obj(spell).zone.is(ZoneKind::Stack) {
+            cx.chars(spell).abilities().collect()
+        } else {
+            crate::permissions::will_be_given(cx, q, player, spell)
+        };
+        for ability in abilities {
+            if let AbilityDef::PayWith(given) = cx.cards().ability(ability) {
+                with = with.or(given.with);
+            }
         }
     }
     with

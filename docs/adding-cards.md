@@ -561,7 +561,9 @@ shapes have an example:
   gives them to the spells a player casts ("noncreature spells you cast have improvise": Ironheart, Clever Champion; Chief
   Engineer's convoke; Teval's delve) is a `PayWithGrant` in `CardDef.grants_pay_with`,
   `fn(q, source, caster, spell) -> PayWith`, asked of the spell as it is cast and of the card (as the face it would be cast
-  as) when the cast is judged; it checks "you cast" itself (`q.controller(source) == caster`).
+  as) when the cast is judged; it checks "you cast" itself (`q.controller(source) == caster`). "The next spell you cast this
+  turn has improvise" (Archway of Innovation) is a `LastingSpellGain` whose ability, in the card's `delayed`, is
+  `given_pay_with(PayWith { improvise: true, ..PayWith::NONE }, "Improvise")`.
   "Activate only once" is `.once()`;
   **cast limits and bans** are
   `CardDef.cast_rules` (`fn(&dyn Query, &Asker, caster, from: Zone) -> bool`, false forbids casting from that zone, told
