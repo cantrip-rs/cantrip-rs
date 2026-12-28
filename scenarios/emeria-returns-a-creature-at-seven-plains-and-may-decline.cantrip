@@ -1,0 +1,64 @@
+# With six Plains nothing triggers; with seven the upkeep trigger targets a creature card in your graveyard only (Bot2's
+# Memnite is there too, and no choice is asked), and "you may" lets it be declined, then taken. Emeria enters tapped and
+# taps for {W}.
+
+[Bot1 Deck]
+Emeria, the Sky Ruin
+Memnite
+Plains x6
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Emeria, the Sky Ruin.Play
+? Bot1.Battlefield.Emeria, the Sky Ruin.Tapped = true
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Memnite)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T15 Bot1.Upkeep]
+? Stack.Count = 0
+[T15 Bot1.Main1]
+Bot1.Battlefield.Emeria, the Sky Ruin.Activate
+? Bot1.Mana = {W}
+Bot1.Hand.Plains.Play
+[T17 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Memnite
+[T19 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Graveyard.Memnite.Power = 1

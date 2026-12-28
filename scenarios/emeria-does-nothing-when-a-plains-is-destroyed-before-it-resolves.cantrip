@@ -1,0 +1,52 @@
+# The intervening "if" is checked again as it resolves (CR 603.4): Bot2's Strip Mine takes a Plains in response, leaving six,
+# and the Memnite stays in the graveyard.
+
+[Bot1 Deck]
+Emeria, the Sky Ruin
+Memnite
+Plains x6
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Strip Mine
+Mountain x20
+
+[Actions]
+Bot1.Hand.Emeria, the Sky Ruin.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Strip Mine.Play
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T15 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T17 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy; Target: Plains)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Memnite = (absent)
