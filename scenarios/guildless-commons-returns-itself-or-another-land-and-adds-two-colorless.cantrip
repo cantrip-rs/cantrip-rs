@@ -1,0 +1,32 @@
+# With no other land it enters tapped and must return itself (the 2020-11-10 ruling). Played again beside an Island, it returns
+# the Island and stays, and later taps for {C}{C}.
+
+[Bot1 Deck]
+Guildless Commons
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Guildless Commons.Play
+? Bot1.Battlefield.Guildless Commons.Tapped = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Guildless Commons)
+? Bot1.Hand.Count = 7
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Guildless Commons.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot1.Battlefield.Count = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Guildless Commons.Activate
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Bot1.Battlefield.Guildless Commons.Types = Land
