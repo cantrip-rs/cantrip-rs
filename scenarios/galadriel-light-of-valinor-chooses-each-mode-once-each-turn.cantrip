@@ -1,0 +1,72 @@
+# Galadriel, Light of Valinor: each other creature of yours that enters lets you choose a mode not yet chosen this turn. Three
+# Memnites choose Add {G}{G}{G} (which uses the stack, so is no mana ability), the counters (on every creature you have, not
+# Bot2's Memnite), and scry 2 then draw; the fourth has no mode left and its ability is removed (ruling 2023-11-03).
+
+[Bot1 Deck]
+Galadriel, Light of Valinor
+Black Lotus
+Black Lotus
+Mox Emerald
+Memnite
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Galadriel, Light of Valinor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Add)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {G}{G}{G}
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Galadriel, Light of Valinor.Power = 4
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Stack.Count = 0
+? Step = Main1
+
+[Expect]
+Bot1.Battlefield.Galadriel, Light of Valinor.Subtypes = Elf; Noble
+Bot1.Battlefield.Galadriel, Light of Valinor.Supertypes = Legendary
+Bot1.Battlefield.Galadriel, Light of Valinor.Toughness = 4
+Bot1.Battlefield.Galadriel, Light of Valinor.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Count = 1

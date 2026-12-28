@@ -1,0 +1,8 @@
+{
+  "name": "Galadriel, Light of Valinor",
+  "manaCost": "{2}{G}{W}{U}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Alliance — Whenever another creature you control enters, choose one that hasn't been chosen this turn —\n• Add {G}{G}{G}.\n• Put a +1/+1 counter on each creature you control.\n• Scry 2, then draw a card."
+}
