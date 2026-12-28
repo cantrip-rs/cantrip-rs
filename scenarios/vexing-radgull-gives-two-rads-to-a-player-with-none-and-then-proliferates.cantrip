@@ -1,0 +1,45 @@
+# Vexing Radgull (CR 122.1i, 701.34a). On turn 3 it hits Bot2, who has no rad counters: two rad counters. Bot2 mills two lands at
+# its next main phase (no life lost, the counters stay). On turn 5 it hits again: Bot2 has rad counters, so Bot1 proliferates
+# instead and chooses Bot2 for a third. Flying: Bot2's Memnite cannot block.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Vexing Radgull
+Plains x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vexing Radgull.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Vexing Radgull > Bot2)
+! Bot2.Block(Memnite > Vexing Radgull)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+? Bot2.Rad = 2
+[T5 Bot1.Main1]
+? Bot2.Rad = 2
+Bot1.Attack(Vexing Radgull > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+
+[Expect]
+Bot2.Rad = 3
+Bot2.Life = 18
+Bot1.Rad = (absent)

@@ -1,0 +1,11 @@
+{
+  "name": "Vexing Radgull",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Bird Mutant",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, that player gets two rad counters if they don't have any rad counters. Otherwise, proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)",
+  "keywords": [
+    "Flying"
+  ]
+}
