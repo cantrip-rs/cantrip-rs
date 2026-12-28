@@ -1,0 +1,38 @@
+# Ninja Pizza: the granted "Add one mana of any color" makes exactly one mana (CR 106.1, 605.3b). Bot1 taps its three moxes for Ninja
+# Pizza on turn 1, so none of them has mana left in the second main phase. The Food from the second-main trigger taps for one blue
+# and is sacrificed; Mind Stone costs {2}, so one blue mana is not enough and the cast is refused (the Stone stays in hand).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Ninja Pizza
+Mind Stone
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ninja Pizza.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Food Token.Activate(Ability: #2; Color: Blue)
+! Bot1.Hand.Mind Stone.Cast(Mana: short)
+? Bot1.Hand = Mind Stone; Forest; Forest
+
+[Expect]
+Bot1.Hand = Mind Stone; Forest; Forest
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Ninja Pizza
