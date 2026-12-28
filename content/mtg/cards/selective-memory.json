@@ -1,0 +1,6 @@
+{
+  "name": "Selective Memory",
+  "manaCost": "{3}{U}",
+  "type": "Sorcery",
+  "oracleText": "Search your library for any number of nonland cards, exile them, then shuffle."
+}
