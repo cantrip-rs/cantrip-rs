@@ -1,0 +1,60 @@
+# Ursapine's {G} ability targets "target creature" and gives +1/+1 until end of turn (CR 611.2a). Cast on turn 3 with Black Lotus (3 green) and two
+# Forests. Bot1 pays {G} with a Forest on turn 5 and Ursapine becomes 4/4; on turn 7 it is back to 3/3 (CR 514.2).
+# On turn 3, after the cast, no mana is left, so the activation is refused for lack of mana.
+
+[Bot1 Deck]
+Black Lotus
+Ursapine
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Ursapine.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ursapine.Power = 3
+! Bot1.Battlefield.Ursapine.Activate(Target: Ursapine; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Ursapine.Activate(Target: Ursapine)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ursapine.Power = 4
+? Bot1.Battlefield.Ursapine.Toughness = 4
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Ursapine.Power = 3
+
+[Expect]
+Bot1.Battlefield.Ursapine.Power = 3
+Bot1.Battlefield.Ursapine.Toughness = 3
