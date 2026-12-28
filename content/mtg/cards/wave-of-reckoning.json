@@ -1,0 +1,6 @@
+{
+  "name": "Wave of Reckoning",
+  "manaCost": "{4}{W}",
+  "type": "Sorcery",
+  "oracleText": "Each creature deals damage to itself equal to its power."
+}
