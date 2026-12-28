@@ -1,0 +1,56 @@
+# Tangletrove Kelp, "{2}, Sacrifice this creature: Draw a card." Bot1 casts Kelp on turn 1 with all seven mana. On turn 3 the Moxen
+# untap. Bot1 taps exactly two Moxen (Sapphire, Jet) for the {2}, Kelp is sacrificed and Bot1 draws. Pearl and Emerald stay untapped,
+# which pins the cost at exactly {2} (a {3} cost would need a third source).
+# Hand: two Islands from the opening hand, one from turn 3's draw step, one from the Kelp draw = three Islands.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Black Lotus
+Tangletrove Kelp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Tangletrove Kelp.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tangletrove Kelp.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Tangletrove Kelp.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard = Tangletrove Kelp; Black Lotus
+Bot1.Battlefield.Mox Pearl.Tapped = false
+Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Life = 20
