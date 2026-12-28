@@ -1,0 +1,51 @@
+# Undying (CR 702.93a): Witch-king, Sky Scourge killed with no +1/+1 counter returns with one, and killed again stays dead.
+
+[Bot1 Deck]
+Black Lotus x3
+Witch-king, Sky Scourge
+Mox Jet
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Black Lotus x2
+Mox Jet
+Mox Ruby
+Terminate
+Terminate
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Witch-king, Sky Scourge.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Witch-king, Sky Scourge)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Witch-king, Sky Scourge.Power = 6
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Terminate.Cast(Bot1.Battlefield.Witch-king, Sky Scourge)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard.Witch-king, Sky Scourge.Colors = Black; Red
