@@ -1,0 +1,11 @@
+{
+  "name": "Noxious Gearhulk",
+  "manaCost": "{4}{B}{B}",
+  "type": "Artifact Creature — Construct",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Menace\nWhen this creature enters, you may destroy another target creature. If a creature is destroyed this way, you gain life equal to its toughness.",
+  "keywords": [
+    "Menace"
+  ]
+}

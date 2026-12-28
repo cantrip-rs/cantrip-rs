@@ -1,0 +1,73 @@
+# Noxious Gearhulk (its rulings, CR 701.19a): a regenerated Memnite isn't destroyed, so no life. A second Gearhulk destroys it; Rest
+# in Peace exiles it instead of the graveyard, but it was destroyed, and Bot1 gains 2: its toughness under Glorious Anthem as it last
+# was on the battlefield, not the card's 1.
+
+[Bot1 Deck]
+Rest in Peace
+Black Lotus x5
+Noxious Gearhulk x2
+Island x10
+
+[Bot2 Deck]
+Black Lotus x2
+Glorious Anthem
+Memnite
+Regenerate
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Rest in Peace.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Noxious Gearhulk.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Regenerate.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot2.Replace(regenerate)
+? Bot1.Life = 20
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Noxious Gearhulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 22
+Bot2.Battlefield = Glorious Anthem
+Bot2.Graveyard =

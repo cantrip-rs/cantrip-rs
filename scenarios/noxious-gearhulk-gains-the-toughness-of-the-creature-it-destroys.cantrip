@@ -1,0 +1,40 @@
+# Noxious Gearhulk (CR 608.2h, its ruling): "another target creature" does not offer the Gearhulk; the accepted "may" destroys a
+# Kraken Hatchling and Bot1 gains its toughness, 4, not its power. Menace is read.
+
+[Bot1 Deck]
+Black Lotus x2
+Noxious Gearhulk
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Kraken Hatchling
+Memnite
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Noxious Gearhulk.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Noxious Gearhulk)
+Bot1.Target(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Life = 24
+Bot2.Graveyard = Kraken Hatchling; Black Lotus
+Bot1.Battlefield.Noxious Gearhulk.Keywords = Menace
