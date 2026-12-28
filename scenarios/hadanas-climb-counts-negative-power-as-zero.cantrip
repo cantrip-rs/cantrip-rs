@@ -1,0 +1,58 @@
+# Dismember gives Kraken Hatchling, a 0/4 with three +1/+1 counters, -5/-5. Winged Temple of Orazca counts its power of -2 as 0 (CR
+# 107.1b): it gains flying and stays a -2/2.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Forest
+Hadana's Climb
+Island
+Kraken Hatchling
+Dismember
+Forest
+Island
+Island
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hadana's Climb.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Kraken Hatchling.Cast
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main2]
+? Bot1.Battlefield.Winged Temple of Orazca.Types = Land
+? Bot1.Battlefield.Kraken Hatchling.Power = 3
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Dismember.Cast(Bot1.Battlefield.Kraken Hatchling)
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kraken Hatchling.Power = -2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Winged Temple of Orazca.Activate(Kraken Hatchling; Ability: gains flying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kraken Hatchling.Keywords = Flying
+? Bot1.Battlefield.Kraken Hatchling.Power = -2
+
+[Expect]
+Bot1.Battlefield.Kraken Hatchling.Toughness = 2

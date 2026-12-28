@@ -1,0 +1,50 @@
+# The third +1/+1 counter transforms Hadana's Climb, not the second. That same combat Winged Temple of Orazca gives the 4/4 Memnite
+# flying and +4/+4.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Forest
+Hadana's Climb
+Memnite
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hadana's Climb.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Power = 2
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Hadana's Climb.Types = Enchantment
+? Bot1.Battlefield.Memnite.Power = 3
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Winged Temple of Orazca.Types = Land
+Bot1.Attack(Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Winged Temple of Orazca.Activate(Memnite; Ability: gains flying)
+[T5 Bot1.Main2]
+? Bot2.Life = 12
+? Bot1.Battlefield.Memnite.Keywords = Flying
+? Bot1.Battlefield.Memnite.Toughness = 8
+[T7 Bot1.Main1]
+Bot1.Battlefield.Winged Temple of Orazca.Activate(Ability: #1; Color: Black)
+
+[Expect]
+Bot1.Mana = {B}
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Keywords = (absent)
