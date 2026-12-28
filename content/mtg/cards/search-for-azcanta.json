@@ -1,0 +1,11 @@
+{
+  "name": "Search for Azcanta",
+  "manaCost": "{1}{U}",
+  "type": "Legendary Enchantment",
+  "oracleText": "At the beginning of your upkeep, surveil 1. Then if you have seven or more cards in your graveyard, you may transform Search for Azcanta. (Look at the top card of your library. You may put that card into your graveyard.)",
+  "backFace": {
+    "name": "Azcanta, the Sunken Ruin",
+    "type": "Legendary Land",
+    "oracleText": "(Transforms from Search for Azcanta.)\n{T}: Add {U}.\n{2}{U}, {T}: Look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in any order."
+  }
+}
