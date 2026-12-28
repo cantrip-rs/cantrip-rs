@@ -1,0 +1,6 @@
+{
+  "name": "Bright Reprisal",
+  "manaCost": "{4}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target attacking creature.\nDraw a card."
+}
