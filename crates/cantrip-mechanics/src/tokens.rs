@@ -375,10 +375,18 @@ pub fn create_a_tapped_treasure(g: &mut dyn Game, item: &StackItem) -> Result<()
     create_tapped_treasure(g, item.controller)
 }
 
-/// "Create that many Treasure tokens" (CR 111.10a, 510.2): as many as the combat damage dealt, `data[0]` of a trigger that fires for
-/// one creature and its amount. Ant-Man, Elusive Avenger and Old Gnawbone make them.
+/// "Create that many Treasure tokens" (CR 111.10a, 510.2): as many as the damage dealt, `data[0]` of a trigger that fires for
+/// one source or one damaged permanent and its amount. Ant-Man, Elusive Avenger, Old Gnawbone, RMS Titanic and Smaug the
+/// Impenetrable make them.
 pub fn create_that_many_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create_by_rule(g, item.controller, &TREASURE, item.data[0], false)?;
+    Ok(())
+}
+
+/// "Create that many tapped Treasure tokens" (CR 111.10a, 510.2): `create_that_many_treasures`, each one entering tapped. Prosperous
+/// Bandit and Grilka, Widowed Warrior (the ability it gives) print it.
+pub fn create_that_many_tapped_treasures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    create_by_rule(g, item.controller, &TREASURE, item.data[0], true)?;
     Ok(())
 }
 

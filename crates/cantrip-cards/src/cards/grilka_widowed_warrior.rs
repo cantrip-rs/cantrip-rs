@@ -2,15 +2,6 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
-/// "Whenever this creature deals combat damage to a player, create that many tapped Treasure tokens.": "that many" is the
-/// combat damage dealt (CR 510.2), which `DEALS_COMBAT_DAMAGE_TO_PLAYER_SUBJECT` carries as its first number (the plain
-/// trigger fires without one). The Treasures come from the ability's
-/// controller, which the granted ability's controller is (CR 109.5, 603.3a).
-fn make_treasure(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create_by_rule(g, item.controller, &tokens::TREASURE, item.data[0] as u32, true)?;
-    Ok(())
-}
-
 /// "Gain control of target creature an opponent controls until end of turn. Untap it. Until end of turn, it gains trample,
 /// haste, and '...'". Control and untap and haste are Act of Treason's (CR 613.1b, 611.2a, 702.10); trample and the
 /// granted triggered ability are fixed to the creature as the ability resolves (CR 611.2c), the ability in layer 6 (CR
@@ -37,7 +28,7 @@ pub static CARD: CardDef = CardDef {
     .targets(&[targets::CREATURE_AN_OPPONENT_CONTROLS])],
     delayed: &[triggered(
         triggers::DEALS_COMBAT_DAMAGE_TO_PLAYER_SUBJECT,
-        make_treasure,
+        tokens::create_that_many_tapped_treasures,
         "Whenever this creature deals combat damage to a player, create that many tapped Treasure tokens.",
     )],
     ..oracle::GRILKA_WIDOWED_WARRIOR
