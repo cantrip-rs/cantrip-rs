@@ -1,0 +1,96 @@
+# Archmage of Echoes: Fugitive Wizard (a Wizard) and Zephyr Sprite (a Faerie) are copied, each copy becoming a token; Grizzly
+# Bears is not, nor is Nameless Inversion, a kindred instant with every creature type: no permanent spell. Archmage is not
+# copied as it is cast, and Bot2's Fugitive Wizard is not "you cast". Bot2's Lightning Bolt with one mana left can't pay ward {2}.
+# Naban, a legendary Wizard, is copied too, and the legend rule leaves one of the two (CR 704.5j).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Archmage of Echoes
+Fugitive Wizard
+Zephyr Sprite
+Grizzly Bears
+Island
+Nameless Inversion
+Mox Jet
+Naban, Dean of Iteration
+Swamp x14
+
+[Bot2 Deck]
+Mox Sapphire
+Fugitive Wizard
+Mountain
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Archmage of Echoes.Cast
+? Stack.Count = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Fugitive Wizard.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Fugitive Wizard.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Zephyr Sprite.Cast
+? Stack.Count = 2
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Lightning Bolt.Cast(Archmage of Echoes)
+! Bot2.PayCost
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Archmage of Echoes.Damage = 0
+? Bot2.Graveyard = Lightning Bolt
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nameless Inversion.Cast(Grizzly Bears)
+? Stack.Count = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Naban, Dean of Iteration.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Naban, Dean of Iteration.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Naban, Dean of Iteration)
+
+[Expect]
+Bot1.Battlefield.Fugitive Wizard#2.Power = 1
+Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Naban, Dean of Iteration#2 = (absent)
+Bot1.Battlefield.Zephyr Sprite#2.Power = 1
+Bot1.Battlefield.Count = 10

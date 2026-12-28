@@ -1,0 +1,11 @@
+{
+  "name": "Archmage of Echoes",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Faerie Wizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, ward {2}\nWhenever you cast a Faerie or Wizard permanent spell, copy it. (The copy becomes a token.)",
+  "keywords": [
+    "Flying"
+  ]
+}
