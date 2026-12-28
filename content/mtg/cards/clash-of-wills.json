@@ -1,0 +1,6 @@
+{
+  "name": "Clash of Wills",
+  "manaCost": "{X}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller pays {X}."
+}
