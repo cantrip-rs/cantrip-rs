@@ -1,0 +1,52 @@
+# Control for the protection-from-red scenario: Jodah's Avenger's {0} ability on turn 5 chooses vigilance instead, so the Avenger has
+# no protection. The -1/-1 lasts until end of turn (CR 611.2a), so the Avenger is a 3/3 on turn 5 while Bot2 casts Lightning Bolt
+# at it (CR 115.1): the Bolt deals 3 and the Avenger dies (CR 704.5g). On turn 6 the -1/-1 is gone, so the Avenger would be a 4/4.
+
+[Bot1 Deck]
+Jodah's Avenger
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jodah's Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jodah's Avenger.Activate
+Bot1.Pass
+Bot1.Modes(Vigilance)
+Bot1.Pass
+? Bot1.Battlefield.Jodah's Avenger.Power = 3
+? Bot1.Battlefield.Jodah's Avenger.Toughness = 3
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Jodah's Avenger)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard = Lightning Bolt; Island
+? Bot1.Graveyard = Jodah's Avenger; Black Lotus
+[T5 Bot1.End]
+Bot1.Pass
+

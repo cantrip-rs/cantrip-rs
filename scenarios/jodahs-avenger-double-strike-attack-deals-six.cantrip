@@ -1,0 +1,48 @@
+# Jodah's Avenger's {0} ability, choosing double strike, on turn 7 (CR 702.4, 613.4c): the Avenger is 3/3 after its -1/-1 and attacks
+# unblocked with double strike, so first-strike and regular combat damage of 3 each takes Bot2 from 20 to 14. Bot1 casts it on turn 5
+# with Black Lotus's {U}{U}{U} and three Islands (six mana).
+
+[Bot1 Deck]
+Jodah's Avenger
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jodah's Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Jodah's Avenger.Activate
+Bot1.Pass
+Bot1.Modes(Double strike)
+? Bot1.Battlefield.Jodah's Avenger.Keywords = DoubleStrike
+? Bot1.Battlefield.Jodah's Avenger.Power = 3
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Jodah's Avenger > Bot2)
+[T7 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.Jodah's Avenger.Power = 3
+Bot1.Battlefield.Jodah's Avenger.Tapped = true

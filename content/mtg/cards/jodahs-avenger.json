@@ -1,0 +1,8 @@
+{
+  "name": "Jodah's Avenger",
+  "manaCost": "{5}{U}",
+  "type": "Creature — Shapeshifter",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "{0}: Until end of turn, this creature gets -1/-1 and gains your choice of double strike, protection from red, vigilance, or shadow. (A creature with shadow can block or be blocked by only creatures with shadow.)"
+}
