@@ -1,0 +1,35 @@
+# Weakness makes Marionette Master (fabricate declined) -1/2. Bot1 sacrifices Black Lotus: the ability triggers, but an amount of life
+# below 0 is 0 (CR 107.1b), so Bot2 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Marionette Master
+Mox Jet
+Weakness
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Marionette Master.Cast
+Bot1.Decline
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Weakness.Cast(Bot1.Battlefield.Marionette Master)
+Bot1.Hand.Black Lotus.Cast
+? Bot1.Battlefield.Marionette Master.Power = -1
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Stack.Count = 1
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Marionette Master.Toughness = 2
+Bot2.Life = 20

@@ -1,0 +1,38 @@
+# Marionette Master takes its three counters (power 4). Bot1 sacrifices Black Lotus: Bot2 loses 4 (20 to 16). On turn 2 Bot2 sacrifices
+# its own Black Lotus, which Bot1 does not control, so nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Marionette Master
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Marionette Master.Cast
+Bot1.Accept
+? Bot1.Battlefield.Marionette Master.Toughness = 6
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+[T2 Bot2.Main1]
+? Bot2.Life = 16
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+? Stack.Count = 0
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 20
+Bot2.Life = 16
