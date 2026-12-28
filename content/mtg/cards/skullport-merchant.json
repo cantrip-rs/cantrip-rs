@@ -1,0 +1,8 @@
+{
+  "name": "Skullport Merchant",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Dwarf Citizen",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When this creature enters, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{1}{B}, Sacrifice another creature or a Treasure: Draw a card."
+}

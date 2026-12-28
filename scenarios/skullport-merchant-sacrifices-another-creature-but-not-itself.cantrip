@@ -1,0 +1,41 @@
+# "{1}{B}, Sacrifice another creature or a Treasure: Draw a card." The Merchant itself is refused as the sacrifice; Memnite is taken
+# and Bot1 draws.
+
+[Bot1 Deck]
+Gleemox x5
+Skullport Merchant
+Memnite
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Skullport Merchant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+? Bot1.Hand.Count = 0
+Bot1.Battlefield.Skullport Merchant.Activate
+! Bot1.Choose(Skullport Merchant)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Memnite
+Bot1.Battlefield.Skullport Merchant.Power = 1
+Bot1.Battlefield.Treasure Token.Tapped = false

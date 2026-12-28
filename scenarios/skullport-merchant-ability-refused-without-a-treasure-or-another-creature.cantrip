@@ -1,0 +1,46 @@
+# "{1}{B}, Sacrifice another creature or a Treasure: Draw a card."
+# Turn 3 Skullport Merchant is cast and makes one Treasure. On turn 5 the ability is activated once, sacrificing that Treasure. With two
+# Swamps still giving {B} and no Treasure or other creature left, a second activation is refused (its sacrifice cost cannot be paid).
+
+[Bot1 Deck]
+Mox Jet
+Swamp
+Swamp
+Island
+Island
+Skullport Merchant
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skullport Merchant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Skullport Merchant.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+! Bot1.Battlefield.Skullport Merchant.Activate(Ability: Sacrifice another creature or a Treasure; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Skullport Merchant.Types = Creature
