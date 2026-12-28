@@ -1,0 +1,105 @@
+# Two players. Phyrexian Scriptures ({2}{B}{B}) is cast on T7 by Bot1 with Swamp, Swamp, Forest and Island; Bot1 cast Llanowar Elves on T3,
+# Bot2 cast its own on T2. Chapter I (T7) puts a +1/+1 counter on Bot1's Llanowar Elves, which
+# becomes a 2/2 artifact creature that is still a creature. Chapter II (T9) destroys all nonartifact creatures: Bot2's
+# Llanowar Elves dies, Bot1's artifact one stays. Chapter III (T11) exiles Bot2's graveyard (its Llanowar Elves), and the Saga is
+# sacrificed after it resolves. Bot1's graveyard keeps nothing but the Saga itself.
+# Bot1 opening hand: Swamp, Forest, Llanowar Elves, Swamp, Island, Phyrexian Scriptures, Swamp.
+
+[Bot1 Deck]
+Swamp
+Forest
+Llanowar Elves
+Swamp
+Island
+Phyrexian Scriptures
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Phyrexian Scriptures.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Phyrexian Scriptures.Counters.Lore = 1
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Types = Creature; Artifact
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Phyrexian Scriptures.Counters.Lore = 2
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot1.Battlefield.Llanowar Elves.Types = Creature; Artifact
+? Bot2.Battlefield.Llanowar Elves = (absent)
+? Bot2.Graveyard = Llanowar Elves
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Phyrexian Scriptures = (absent)
+? Bot1.Battlefield.Llanowar Elves.Power = 2
+? Bot2.Graveyard.Count = 0
+? Exile.Count = 1
+? Bot1.Graveyard = Phyrexian Scriptures
