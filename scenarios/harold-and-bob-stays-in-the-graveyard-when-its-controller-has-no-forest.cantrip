@@ -1,0 +1,36 @@
+# With no Forest its controller controls, Harold and Bob, First Numens stays in the graveyard (CR 303.4g, its ruling): Bot2's Forest is none
+# of Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Harold and Bob, First Numens
+Plains x18
+
+[Bot2 Deck]
+Forest
+Mox Jet
+Infernal Grasp
+Forest x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harold and Bob, First Numens.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Harold and Bob, First Numens)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard = Harold and Bob, First Numens; Black Lotus

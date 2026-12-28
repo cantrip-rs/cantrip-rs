@@ -1,0 +1,54 @@
+# Harold and Bob, First Numens (3/3, reach, vigilance) dies as a creature and returns as an Aura on a Forest its controller chooses as it
+# enters: one of Bot1's two, not Bot2's ("you control", CR 303.4f). It is a legendary green enchantment with neither reach nor
+# vigilance. The Forest has "{T}: Add three mana of any one color. You get two rad counters": a mana ability, so {R}{R}{R} and the
+# counters are there with nothing on the stack (CR 605.3b).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Harold and Bob, First Numens
+Forest
+Mox Jet
+Mox Ruby
+Infernal Grasp
+Forest x13
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harold and Bob, First Numens.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+? Bot1.Battlefield.Harold and Bob, First Numens.Keywords = Reach; Vigilance
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Infernal Grasp.Cast(Bot1.Battlefield.Harold and Bob, First Numens)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Forest)
+Bot1.Target(Bot1.Battlefield.Forest)
+? Bot1.Rad = (absent)
+Bot1.Battlefield.Forest.Activate(Ability: Add three mana; Color: Red)
+? Bot1.Mana = {R}{R}{R}
+? Bot1.Rad = 2
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Harold and Bob, First Numens.AttachedTo = Forest
+Bot1.Battlefield.Harold and Bob, First Numens.Types = Enchantment
+Bot1.Battlefield.Harold and Bob, First Numens.Supertypes = Legendary
+Bot1.Battlefield.Harold and Bob, First Numens.Subtypes = Aura
+Bot1.Battlefield.Harold and Bob, First Numens.Colors = Green
+Bot1.Battlefield.Harold and Bob, First Numens.Keywords = (absent)
