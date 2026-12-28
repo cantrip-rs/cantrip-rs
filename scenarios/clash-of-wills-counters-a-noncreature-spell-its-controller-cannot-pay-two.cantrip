@@ -1,0 +1,50 @@
+# Clash of Wills (X=2): counters Lightning Bolt, a noncreature spell; Bot2 has only its Mountain (tapped for the Bolt) and cannot pay {2}.
+# Bot1 stays at 20 life because the Bolt is countered. A creature-only filter would refuse the Bolt.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Clash of Wills
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clash of Wills.Cast(Lightning Bolt; X: 2)
+! Bot2.PayCost
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Clash of Wills
