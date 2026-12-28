@@ -169,9 +169,10 @@ pub const PLUS_ONE_COUNTERS_ON_YOUR_CREATURES: ReplacementDef = replacement(
     "puts that many plus one +1/+1 counters instead",
 );
 
-/// "... twice that many +1/+1 counters are put on it instead": the +1/+1 counters alone; counters of other kinds put with
-/// them are left as they are.
-fn twice_that_many_plus_one_counters(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+/// "... twice that many +1/+1 counters are put on it instead" (CR 614.1a): the +1/+1 counters alone; counters of other
+/// kinds put with them are left as they are. Corpsejack Menace, The Earth Crystal (`DOUBLE_PLUS_ONE_COUNTERS_ON_YOUR_CREATURES`)
+/// and Primal Vigor, whose creatures are anyone's, apply it.
+pub fn twice_that_many_plus_one_counters(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::Counters(c) = proposal {
         c.counts[CounterKind::PlusOne as usize] *= 2;
     }
