@@ -1,0 +1,52 @@
+# Krydle of Baldur's Gate attacks on turn 3 and the attack trigger's {2} is declined: nothing becomes unblockable, Bot2's Ornithopter blocks
+# Krydle (1 damage to a 0/2, nothing to Bot2), and no combat damage trigger happens. Bot2 stays at 20, Bot1 at 20, and the top card
+# of Bot1's library (the Plains) is untouched because no scry is asked.
+
+[Bot1 Deck]
+Krydle of Baldur's Gate
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Pearl
+Island
+Island
+Mountain
+Plains
+Forest
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Krydle of Baldur's Gate.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Krydle of Baldur's Gate > Bot2)
+Bot1.Target(Krydle of Baldur's Gate)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Ornithopter > Krydle of Baldur's Gate)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Life = 20
+Bot2.Battlefield = Ornithopter
+Bot1.Library.Top = Plains
