@@ -1,0 +1,39 @@
+# Refuse to Yield's target is any creature, an opponent's too (CR 115.1). Bot2's Raging Goblin attacks on turn 2 and is tapped; Bot1 casts the spell with Black
+# Lotus and the Goblin is 3/8 and untapped. It deals 3, and Bot1's Ornithopter is not changed. On turn 3 the Goblin is 1/1 again (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Refuse to Yield
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Raging Goblin)
+? Bot2.Battlefield.Raging Goblin.Tapped = true
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Refuse to Yield.Cast(Target: Bot2.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Raging Goblin.Tapped = false
+? Bot2.Battlefield.Raging Goblin.Power = 3
+? Bot2.Battlefield.Raging Goblin.Toughness = 8
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Battlefield.Raging Goblin.Power = 1
+Bot2.Battlefield.Raging Goblin.Toughness = 1
