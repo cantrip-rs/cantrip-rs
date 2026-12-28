@@ -1,0 +1,49 @@
+# Radstorm storm (CR 702.40a): on turn 7 Bot1 casts Mox Sapphire first (drawn on turn 3), so Radstorm has one copy. The copy and the
+# original each proliferate once: the Walking Ballista, with one counter from turn 3, ends with three.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Island
+Walking Ballista
+Radstorm
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Radstorm.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 3

@@ -1,0 +1,42 @@
+# Proliferate lets Bot1 choose any number of permanents and players with counters (CR 701.34a): with Radstorm {3}{U} it
+# chooses only itself, going from two {E} to three, and Walking Ballista keeps its one +1/+1 counter.
+
+[Bot1 Deck]
+Forest
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Attune with Aether
+Walking Ballista
+Radstorm
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Attune with Aether.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Search()
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Radstorm.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Target(Bot1)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Energy = 3
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
