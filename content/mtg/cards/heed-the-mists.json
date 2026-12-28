@@ -1,0 +1,6 @@
+{
+  "name": "Heed the Mists",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Mill a card, then draw cards equal to the milled card's mana value."
+}

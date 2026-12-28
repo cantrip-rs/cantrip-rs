@@ -1,0 +1,40 @@
+# Bot2's Bruvac the Grandiloquent doubles what an opponent of Bot2 mills, so Heed the Mists mills Mindwrack Harpy (mana value four)
+# and Shriekgeist (two). "The milled card's mana value" is then the sum of both (CR 701.17d), and Bot1 draws six cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Heed the Mists
+Island x4
+Mindwrack Harpy
+Shriekgeist
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Bruvac the Grandiloquent
+Island x17
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Bruvac the Grandiloquent.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Hand.Count = 5
+Bot1.Hand.Heed the Mists.Cast
+
+[Expect]
+Bot1.Hand.Count = 10
+Bot1.Library.Count = 4
+Bot1.Graveyard.Count = 4
