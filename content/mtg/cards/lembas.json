@@ -1,0 +1,6 @@
+{
+  "name": "Lembas",
+  "manaCost": "{2}",
+  "type": "Artifact — Food",
+  "oracleText": "When this artifact enters, scry 1, then draw a card.\n{2}, {T}, Sacrifice this artifact: You gain 3 life.\nWhen this artifact is put into a graveyard from the battlefield, its owner shuffles it into their library."
+}
