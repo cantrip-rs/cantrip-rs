@@ -1,0 +1,6 @@
+{
+  "name": "Pumpkin Bombs",
+  "manaCost": "{1}{R}",
+  "type": "Artifact",
+  "oracleText": "{T}, Discard two cards: Draw three cards, then put a fuse counter on this artifact. It deals damage equal to the number of fuse counters on it to target opponent. They gain control of this artifact."
+}
