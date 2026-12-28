@@ -1,0 +1,82 @@
+# Reprobation on Bot2's Isamaru (legendary white Dog wearing Flight) and on its Ornithopter (an artifact creature with
+# flying): each loses all abilities and is a 0/1 Coward creature, keeping supertypes and color but no other type (the rulings of
+# 2019-06-14). The earlier Flight is lost with the rest; the Holy Strength still modifies, and a Flight attached afterwards is
+# kept.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Reprobation
+Reprobation
+Flight
+Flight
+Holy Strength
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Isamaru, Hound of Konda
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flight.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = Flying
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reprobation.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reprobation.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+? Bot2.Battlefield.Ornithopter.Keywords = (absent)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flight.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 0
+Bot2.Battlefield.Isamaru, Hound of Konda.Toughness = 1
+Bot2.Battlefield.Isamaru, Hound of Konda.Types = Creature
+Bot2.Battlefield.Isamaru, Hound of Konda.Supertypes = Legendary
+Bot2.Battlefield.Isamaru, Hound of Konda.Subtypes = Coward
+Bot2.Battlefield.Isamaru, Hound of Konda.Colors = White
+Bot2.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot2.Battlefield.Ornithopter.Types = Creature
+Bot2.Battlefield.Ornithopter.Subtypes = Coward
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
