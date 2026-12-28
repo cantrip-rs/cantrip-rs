@@ -1,0 +1,34 @@
+# Bog Witch: "{B}, {T}, Discard a card". The turn it comes in Bot1 has {B} from a Swamp in its pool and two Islands to
+# discard, but the Witch is summoning sick, so its {T} can't be paid (CR 302.6).
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Bog Witch
+Swamp
+Island x22
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Bog Witch.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+? Bot1.Battlefield.Bog Witch.SummoningSick = true
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Bog Witch.Activate
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Bog Witch.Tapped = false
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 2
