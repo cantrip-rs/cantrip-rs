@@ -1,0 +1,6 @@
+{
+  "name": "Spine of Ish Sah",
+  "manaCost": "{7}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, destroy target permanent.\nWhen this artifact is put into a graveyard from the battlefield, return it to its owner's hand."
+}
