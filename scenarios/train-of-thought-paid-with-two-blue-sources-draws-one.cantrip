@@ -1,0 +1,31 @@
+# Train of Thought paid only with blue: Mox Sapphire and Island make {U}{U}, which pays {1}{U} exactly (CR 107.4b, 601.2h).
+# No black or red source is on the battlefield, so a black-generic cost could not be paid. One card is drawn.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Train of Thought
+Mountain
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Train of Thought.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Train of Thought
+Stack.Count = 0
