@@ -1,0 +1,74 @@
+# Birthday Escape makes Sauron Bot1's Ring-bearer. The Wraith token he makes from a Memnite - an artifact creature still,
+# now black, a Wraith and no Construct (CR 707.9b, the 2023-06-16 rulings) - stays through the end step.
+# On turn 5 he raises a Raptor Companion too, and then a second Birthday Escape makes the Memnite the Ring-bearer: the Raptor
+# is exiled at that end step, and the Memnite, whose time has passed, stays.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Sauron, the Necromancer
+Birthday Escape
+Birthday Escape
+Mox Sapphire
+Swamp x4
+Memnite
+Raptor Companion
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite; Raptor Companion)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sauron, the Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Sauron, the Necromancer > Bot2)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot2.Life = 13
+[T5 Bot1.Main1]
+Bot1.Attack(Sauron, the Necromancer > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Raptor Companion.Subtypes = Wraith
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 6
+Bot1.Battlefield = Memnite; Mox Sapphire; Sauron, the Necromancer
+Exile = Memnite; Raptor Companion
+Bot1.Battlefield.Memnite.Colors = Black
+Bot1.Battlefield.Memnite.Subtypes = Wraith
+Bot1.Battlefield.Memnite.Types = Artifact; Creature
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = Menace

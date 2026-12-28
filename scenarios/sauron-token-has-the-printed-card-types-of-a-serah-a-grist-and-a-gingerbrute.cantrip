@@ -1,0 +1,84 @@
+# The token Sauron makes keeps the card types printed on the card and is a Wraith instead of its other subtypes (CR 707.9b,
+# the 2023-06-16 ruling). Sauron is Bot1's Ring-bearer, so each stays. Serah Farron's is a Wraith, and transformed (CR 707.8a)
+# it is an artifact, black, and no creature. Grist, a creature card in the graveyard, is a planeswalker and no creature on the
+# battlefield, so its token isn't attacking (CR 508.4). Gingerbrute's is an artifact creature and no Food.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Buried Alive
+Sauron, the Necromancer
+Birthday Escape
+Isamaru, Hound of Konda
+Swamp x4
+Serah Farron
+Grist, the Hunger Tide
+Gingerbrute
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Serah Farron; Grist, the Hunger Tide; Gingerbrute)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sauron, the Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Sauron, the Necromancer > Bot2)
+Bot1.Target(Serah Farron)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Serah Farron.Types = Creature
+? Bot1.Battlefield.Serah Farron.Subtypes = Wraith
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Crystallized Serah.Types = Artifact
+? Bot1.Battlefield.Crystallized Serah.Colors = Black
+Bot1.Attack(Sauron, the Necromancer > Bot2)
+Bot1.Target(Grist, the Hunger Tide)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grist, the Hunger Tide.Types = Planeswalker
+? Bot1.Battlefield.Grist, the Hunger Tide.Subtypes = (absent)
+? Bot1.Battlefield.Grist, the Hunger Tide.Colors = Black
+[T5 Bot1.Main2]
+? Bot2.Life = 7
+[T7 Bot1.Main1]
+Bot1.Attack(Sauron, the Necromancer > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gingerbrute.Types = Artifact; Creature
+Bot1.Battlefield.Gingerbrute.Subtypes = Wraith
+Bot1.Battlefield.Gingerbrute.Power = 3

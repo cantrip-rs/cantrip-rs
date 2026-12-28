@@ -1,0 +1,51 @@
+# Buried Alive puts a Raptor Companion (a white Dinosaur) and a Memnite into Bot1's graveyard. Sauron (menace) attacks:
+# the Raptor is exiled and a token copy is tapped and attacking, a 3/3 black Wraith - no Dinosaur - with menace. Sauron is
+# not Bot1's Ring-bearer, so the token is exiled at the next end step.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Sauron, the Necromancer
+Swamp x4
+Raptor Companion
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Raptor Companion; Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sauron, the Necromancer.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Sauron, the Necromancer > Bot2)
+Bot1.Target(Raptor Companion)
+Bot1.Pass
+Bot2.Pass
+? Exile = Raptor Companion
+? Bot1.Battlefield.Raptor Companion.Tapped = true
+? Bot1.Battlefield.Raptor Companion.Colors = Black
+? Bot1.Battlefield.Raptor Companion.Subtypes = Wraith
+? Bot1.Battlefield.Raptor Companion.Power = 3
+? Bot1.Battlefield.Raptor Companion.Keywords = Menace
+[T3 Bot1.Main2]
+? Bot2.Life = 13
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 13
+Exile = Raptor Companion
+Bot1.Battlefield = Sauron, the Necromancer

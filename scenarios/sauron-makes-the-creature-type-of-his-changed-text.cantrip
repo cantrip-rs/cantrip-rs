@@ -1,0 +1,48 @@
+# Artificial Evolution changes "Wraith" to "Zombie" on Sauron, the Necromancer (CR 612.2): the token copy of Memnite that
+# his attack makes is a 3/3 black Zombie with menace.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Buried Alive
+Sauron, the Necromancer
+Artificial Evolution
+Swamp
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sauron, the Necromancer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sauron, the Necromancer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wraith)
+Bot1.Modes(Zombie)
+Bot1.Attack(Sauron, the Necromancer > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Subtypes = Zombie
+Bot1.Battlefield.Memnite.Colors = Black

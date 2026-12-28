@@ -1,0 +1,68 @@
+# Sauron is Bot1's Ring-bearer as he makes the Wraith token of a Memnite. Bot1 copies the token with Cackling Counterpart
+# and exiles Sauron with Swords to Plowshares before the end step: he is no longer Bot1's Ring-bearer, so the token is
+# exiled (the 2023-06-16 ruling). The copy, a 3/3 black Wraith with menace as the token is (CR 707.9b), stays.
+
+[Variant]
+Bot1: hand 11; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Buried Alive
+Sauron, the Necromancer
+Birthday Escape
+Cackling Counterpart
+Swords to Plowshares
+Swamp x4
+Memnite
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sauron, the Necromancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Birthday Escape.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Sauron, the Necromancer > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Sauron, the Necromancer.RingBearer = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cackling Counterpart.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Memnite; Memnite; Mox Pearl; Mox Sapphire; Sauron, the Necromancer
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Sauron, the Necromancer)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Memnite; Mox Pearl; Mox Sapphire
+Bot1.Battlefield.Memnite.Colors = Black
+Bot1.Battlefield.Memnite.Subtypes = Wraith
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = Menace
