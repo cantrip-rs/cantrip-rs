@@ -520,6 +520,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect grants the activated abilities of the cards exiled with it, a link no synthetic state makes; its scenarios show the abilities of one and of several exiled artifacts",
     ),
     (
+        "Steward of the Harvest",
+        "its effect grants the activated abilities of the land cards exiled with it, a link no synthetic state makes; its scenarios show a Forest's, a Strip Mine's and a Mountain's",
+    ),
+    (
         "Idris, Soul of the TARDIS",
         "its +X/+X reads the mana value of the card exiled with it and it grants that card's abilities, both through the link to the exiled card (`Obj::exiled`), which no synthetic state makes; its scenarios show 4/4 while Sol Ring is exiled, the mana ability of an exiled Sol Ring, the triggered ability of an exiled Dragon's Claw, and 6/6 with the abilities of both cards when two are exiled",
     ),

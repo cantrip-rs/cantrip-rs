@@ -1,0 +1,8 @@
+{
+  "name": "Steward of the Harvest",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, exile up to three target land cards from your graveyard.\nCreatures you control have all activated abilities of all land cards exiled with this creature."
+}

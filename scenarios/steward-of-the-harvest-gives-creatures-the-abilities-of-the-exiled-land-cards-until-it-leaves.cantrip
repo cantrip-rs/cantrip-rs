@@ -1,0 +1,77 @@
+# Steward of the Harvest exiles Forest, Strip Mine and Island from its controller's graveyard: three land cards, not a fourth (the
+# other Island). Memnite
+# has their abilities: Forest's mana (Steward, summoning sick, can't tap for it yet, CR 302.6), and Strip Mine's, which
+# sacrifices Memnite itself to destroy an Island. Once Lightning Bolt kills Steward, Ornithopter has neither.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Memnite
+One with Nothing
+Forest
+Strip Mine
+Island
+Island
+Steward of the Harvest
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steward of the Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Forest; Bot1.Graveyard.Strip Mine; Bot1.Graveyard.Island#1; Bot1.Graveyard.Island#2)
+Bot1.Target(Bot1.Graveyard.Forest; Bot1.Graveyard.Strip Mine; Bot1.Graveyard.Island#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Steward of the Harvest.Activate(Ability: {T}: Add {G}.)
+Bot1.Battlefield.Memnite.Activate(Ability: {T}: Add {G}.)
+? Bot1.Mana = {G}
+[T9 Bot1.Main1]
+Bot1.Battlefield.Memnite.Activate(Bot2.Battlefield.Island; Ability: Destroy target land)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Island = (absent)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Steward of the Harvest)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T15 Bot1.Main1]
+! Bot1.Battlefield.Ornithopter.Activate
+
+[Expect]
+Bot1.Battlefield.Memnite = (absent)
+Exile = Forest; Strip Mine; Island
+Bot1.Battlefield.Steward of the Harvest = (absent)

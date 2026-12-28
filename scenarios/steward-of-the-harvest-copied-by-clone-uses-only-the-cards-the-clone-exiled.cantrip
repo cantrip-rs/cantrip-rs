@@ -1,0 +1,74 @@
+# Clone enters as Steward of the Harvest and its ability exiles Mountain: the cards exiled with each object are its own (CR
+# 607.2a). Memnite has Forest's and Mountain's mana. Once the first Steward dies, only the Clone's Mountain is left.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Mox Ruby
+One with Nothing
+Forest
+Mountain
+Memnite
+Steward of the Harvest
+Clone
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steward of the Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Steward of the Harvest)
+Bot1.Target(Bot1.Graveyard.Mountain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Memnite.Activate(Ability: {T}: Add {R}.)
+? Bot1.Mana = {R}
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Steward of the Harvest#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Memnite.Activate(Ability: {T}: Add {G}.)
+Bot1.Battlefield.Memnite.Activate(Ability: {T}: Add {R}.)
+
+[Expect]
+Exile = Forest; Mountain
+Bot1.Mana = {R}
