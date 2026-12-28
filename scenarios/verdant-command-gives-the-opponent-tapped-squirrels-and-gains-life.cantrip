@@ -1,0 +1,35 @@
+# Verdant Command, the first and fourth modes: the target player (Bot2) gets two tapped 1/1 green Squirrels and the target
+# player of the other mode (Bot1) gains 3 life. A mode can't be chosen twice (CR 700.2d).
+
+[Bot1 Deck]
+Verdant Command
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Verdant Command.Cast
+! Bot1.Modes(4; 4)
+Bot1.Modes(1; 4)
+Bot1.Target(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Squirrel Token#1.Tapped = true
+Bot2.Battlefield.Squirrel Token#2.Tapped = true
+Bot2.Battlefield.Squirrel Token#1.Power = 1
+Bot2.Battlefield.Squirrel Token#1.Colors = Green
+Bot2.Battlefield.Count = 2
+Bot1.Life = 23
+Bot2.Life = 20

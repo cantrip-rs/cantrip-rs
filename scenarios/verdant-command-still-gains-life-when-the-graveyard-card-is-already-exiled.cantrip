@@ -1,0 +1,43 @@
+# Bot1 casts two Verdant Commands, the second answering the first; both target the same card. The second exiles
+# it, so the first finds that target illegal and still gains Bot1 3 life (the card's ruling, CR 608.2b). The card is the
+# Black Lotus, in the graveyard after being sacrificed for mana.
+
+[Bot1 Deck]
+Verdant Command
+Verdant Command
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Verdant Command.Cast
+Bot1.Modes(3; 4)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Verdant Command.Cast
+Bot1.Modes(3; 4)
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Exile = Black Lotus
+Bot1.Graveyard.Count = 2
