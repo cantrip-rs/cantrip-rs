@@ -1,0 +1,43 @@
+# Defeat ({1}{B}, "Destroy target creature with power 2 or less."): an opponent's Savannah Lions has power 2 exactly and is destroyed.
+# Refused: Bot2's Blight Pile, a 3/3.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Defeat
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Jet
+Mox Pearl
+Savannah Lions
+Blight Pile
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Blight Pile.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Defeat.Cast(Bot2.Battlefield.Blight Pile)
+Bot1.Hand.Defeat.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot2.Battlefield = Plains; Mox Jet; Mox Pearl; Blight Pile
+Bot1.Graveyard = Defeat
