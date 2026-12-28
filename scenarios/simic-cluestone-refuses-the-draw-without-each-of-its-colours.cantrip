@@ -1,0 +1,57 @@
+# Simic Cluestone's draw costs {G}{U}, {T} and the Cluestone. Two mana that hold {G} but no {U} do not pay for it on turn 1, nor
+# do two that hold {U} but no {G} on turn 3 (CR 118.3): the Cluestone cannot tap for the missing colour too, as {T} is in the
+# cost. On turn 5 {G}{U} pays, it is sacrificed and a card is drawn. Its own mana is {G} or {U}, so white is refused.
+
+[Bot1 Deck]
+Simic Cluestone
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Simic Cluestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{G}
+! Bot1.Battlefield.Simic Cluestone.Activate(Ability: Draw a card.; Cost: short)
+! Bot1.Battlefield.Simic Cluestone.Activate(Ability: {T}; Color: White)
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}{U}
+! Bot1.Battlefield.Simic Cluestone.Activate(Ability: Draw a card.; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Simic Cluestone.Activate(Ability: Draw a card.)
+? Bot1.Battlefield.Simic Cluestone = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Simic Cluestone; Black Lotus

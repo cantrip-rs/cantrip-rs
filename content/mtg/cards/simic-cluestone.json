@@ -1,0 +1,6 @@
+{
+  "name": "Simic Cluestone",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {G} or {U}.\n{G}{U}, {T}, Sacrifice this artifact: Draw a card."
+}
