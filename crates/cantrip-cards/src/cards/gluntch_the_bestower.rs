@@ -9,7 +9,7 @@ fn others(g: &dyn Game, chosen: &[Option<PlayerId>]) -> Vec<PlayerId> {
 
 /// "Choose a player. They put two +1/+1 counters on a creature they control. Choose a second player to draw a card. Then choose a third
 /// player to create two Treasure tokens." (CR 608.2c-d): three different players, each chosen after the one before has done their
-/// part, and none at all once there is nobody left to choose. The first may have no creature (the rulings).
+/// part, and none at all once there is nobody left to choose. "They put" the counters, not you (CR 122.6). The first may have no creature (the rulings).
 fn bestow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let (you, gluntch) = (item.controller, item.object);
     let players = others(g, &[]);
@@ -19,7 +19,7 @@ fn bestow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         let creatures: Vec<ObjectId> = g.permanents_of(player).into_iter().filter(|&id| g.chars(id).is(CardType::Creature)).collect();
         let rule = select::Selection::of(select::exactly(1), &[]).called("creature");
         for creature in choose::select(g, player, gluntch, Purpose::PutCounters(CounterKind::PlusOne, 2), creatures, rule)? {
-            g.add_counters(creature, CounterKind::PlusOne, 2);
+            g.add_counters_by(player, creature, CounterKind::PlusOne, 2);
         }
     }
     g.end_sentence();
