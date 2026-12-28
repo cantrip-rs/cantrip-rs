@@ -1,0 +1,8 @@
+{
+  "name": "Timberwatch Elf",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Target creature gets +X/+X until end of turn, where X is the number of Elves on the battlefield."
+}
