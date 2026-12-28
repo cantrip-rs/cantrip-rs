@@ -1,0 +1,70 @@
+# Gideon's Battle Cry with no creature under Bot1's control still lets it search. With the spell on the stack Bot1 activates Lion's Eye
+# Diamond, which discards the hand, Gideon, the Oathsworn with it. Bot1 accepts the "may" and searches only the graveyard: an Island there
+# is refused, Gideon, the Oathsworn is found and revealed, and the library is neither searched nor shuffled (CR 701.23, 701.24), so it keeps
+# its order.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Plains
+Gideon's Battle Cry
+Mox Jet
+Mox Ruby
+Lion's Eye Diamond
+Gideon, the Oathsworn
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Gideon's Battle Cry.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Gideon, the Oathsworn)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Hand = Gideon, the Oathsworn
+Bot1.Revealed = Gideon, the Oathsworn
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest
