@@ -1,0 +1,60 @@
+# Comeuppance itself deals the damage (the ruling), a white instant: Bot2's Memnite wears Holy Strength and Furnace of Rath, which
+# doubles each source's damage, is on the battlefield. Memnite's 2 to Bot1 is doubled or prevented first as Bot1 chooses (CR 616.1):
+# prevented first, 2 are prevented and Comeuppance's 2 become 4 and kill the 2/3.
+
+[Variant]
+Bot1: hand 10; maximum 30
+Bot2: hand 3; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Comeuppance
+Furnace of Rath
+Island x30
+
+[Bot2 Deck]
+Gleemox x1
+Memnite
+Holy Strength
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Furnace of Rath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Holy Strength.Cast(Memnite)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Comeuppance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Comeuppance)
+[T4 Bot2.Main2]
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Prevented = 2 Memnite > Bot1 by Comeuppance
+Bot2.Graveyard = Holy Strength; Memnite

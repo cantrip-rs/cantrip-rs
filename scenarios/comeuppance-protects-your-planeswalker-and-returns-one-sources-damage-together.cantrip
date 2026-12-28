@@ -1,0 +1,88 @@
+# Bot1's Jace Beleren is a planeswalker Bot1 controls: Hill Giant attacks it and Woodland Druid, 1/2, attacks Bot1. All of it is
+# prevented, Jace keeps his loyalty and each creature is dealt what it alone would have dealt, 3 and 1. Bot2's own Chandra Nalaar
+# isn't protected from Bot1's Shock.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Jace Beleren
+Comeuppance
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x10
+Woodland Druid
+Hill Giant
+Chandra Nalaar
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Woodland Druid.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Chandra Nalaar.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Hill Giant > Bot1.Battlefield.Jace Beleren; Woodland Druid > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Comeuppance.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 3
+? Bot2.Graveyard = Hill Giant
+? Bot2.Battlefield.Woodland Druid.Damage = 1
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Chandra Nalaar)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Chandra Nalaar.Counters.Loyalty = 4
