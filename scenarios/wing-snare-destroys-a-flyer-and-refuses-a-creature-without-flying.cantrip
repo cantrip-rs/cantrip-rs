@@ -1,0 +1,55 @@
+# Wing Snare {2}{G}: destroy target creature with flying. Refused: Llanowar Elves (no flying). Destroyed: Ornithopter.
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Llanowar Elves
+Wing Snare
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Wing Snare.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Hand.Wing Snare.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Forest; Llanowar Elves; Ornithopter
+Bot1.Graveyard = Wing Snare; Ornithopter
+Bot1.Battlefield = Mox Jet; Mox Emerald; Mox Pearl; Mox Sapphire; Llanowar Elves

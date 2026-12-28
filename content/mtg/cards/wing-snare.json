@@ -1,0 +1,6 @@
+{
+  "name": "Wing Snare",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature with flying."
+}
