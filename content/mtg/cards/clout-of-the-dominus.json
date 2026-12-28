@@ -1,0 +1,6 @@
+{
+  "name": "Clout of the Dominus",
+  "manaCost": "{U/R}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nAs long as enchanted creature is blue, it gets +1/+1 and has shroud. (It can't be the target of spells or abilities.)\nAs long as enchanted creature is red, it gets +1/+1 and has haste."
+}

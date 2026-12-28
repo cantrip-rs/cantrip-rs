@@ -1,0 +1,85 @@
+# Clout of the Dominus: on an Izzet Guildmage (blue and red) both bonuses: +2/+2, shroud and haste (the ruling of 2008-08-01).
+# On a red Mons's Goblin Raiders +1/+1 and haste alone, on a blue Merfolk of the Pearl Trident +1/+1 and shroud alone, on green
+# Grizzly Bears nothing. The shroud Clout gives keeps even its controller's Giant Growth off (the Aura stays on, CR 702.18a).
+# {U/R} is paid with a Sapphire or a Ruby.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Mox Jet
+Izzet Guildmage
+Clout of the Dominus
+Clout of the Dominus
+Mons's Goblin Raiders
+Merfolk of the Pearl Trident
+Clout of the Dominus
+Grizzly Bears
+Clout of the Dominus
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x22
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Izzet Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clout of the Dominus.Cast(Izzet Guildmage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clout of the Dominus.Cast(Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clout of the Dominus.Cast(Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Clout of the Dominus.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Izzet Guildmage.Power = 4
+? Bot1.Battlefield.Izzet Guildmage.Toughness = 4
+? Bot1.Battlefield.Izzet Guildmage.Keywords = Haste; Shroud
+? Bot1.Battlefield.Mons's Goblin Raiders.Power = 2
+? Bot1.Battlefield.Mons's Goblin Raiders.Toughness = 2
+? Bot1.Battlefield.Mons's Goblin Raiders.Keywords = Haste
+? Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 2
+? Bot1.Battlefield.Merfolk of the Pearl Trident.Keywords = Shroud
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Giant Growth.Cast(Izzet Guildmage)
+
+[Expect]
+Bot1.Battlefield.Izzet Guildmage.Keywords = Haste; Shroud
+Bot1.Battlefield.Grizzly Bears.Power = 2
