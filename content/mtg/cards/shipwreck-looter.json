@@ -1,0 +1,8 @@
+{
+  "name": "Shipwreck Looter",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Raid — When this creature enters, if you attacked this turn, you may draw a card. If you do, discard a card."
+}

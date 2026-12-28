@@ -1,0 +1,51 @@
+# Shipwreck Looter ({1}{U}, 2/1): "Raid — When this creature enters, if you attacked this turn, you may draw a card. If you do, discard a card."
+# Fanatical Firebrand (haste) attacks on turn 3, then in the postcombat main phase Shipwreck Looter enters. Bot1 accepts: it draws a
+# Plains and discards it, so its graveyard is that Plains. Bot2 takes 1 from Firebrand (20 -> 19).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Fanatical Firebrand
+Shipwreck Looter
+Island
+Mountain
+Island
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Attack(Fanatical Firebrand > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Shipwreck Looter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Plains)
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Shipwreck Looter.Power = 2
+Bot1.Graveyard = Plains
