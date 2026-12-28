@@ -1,0 +1,37 @@
+# Devastate's only target is a land (CR 115.1): Bot2's Memnite is refused, and with the same mana Bot2's Forest is a legal target. The
+# Memnite then dies to the 1 damage dealt to each creature.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x5
+Devastate
+Mountain x20
+[Bot2 Deck]
+Memnite
+Forest
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+! Bot1.Hand.Devastate.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Devastate.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot2.Graveyard = Memnite; Forest
+Turn = 3

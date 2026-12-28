@@ -1,0 +1,6 @@
+{
+  "name": "Devastate",
+  "manaCost": "{3}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. Devastate deals 1 damage to each creature and each player."
+}
