@@ -24,15 +24,10 @@ fn enchanted_permanent_dies_or_is_exiled(q: &dyn Query, ghostform: ObjectId, eve
 
 /// "Return that card to the battlefield under your control" (CR 603.6c, 731.3c): each card the permanent became, if it is
 /// still where it went (CR 400.7), under the ability's controller, together.
-fn return_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(permanent) = item.subject else { return Ok(()) };
-    effects::return_what_it_became_under(g, permanent, item.controller, &[])
-}
-
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         when(EventMask::ZONE_CHANGE, enchanted_permanent_dies_or_is_exiled),
-        return_that_card,
+        effects::return_the_subject_under_your_control,
         "When enchanted permanent dies or is put into exile, return that card to the battlefield under your control.",
     )],
     enchant: Some(target(creature_or_planeswalker_you_control)),

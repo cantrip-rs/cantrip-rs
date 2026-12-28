@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{copy, effects, sacrifice_one_of, targets};
+use cantrip_mechanics::{copy, effects, sacrifice_attacking_creatures, targets};
 use cantrip_oracle as oracle;
 
 /// "Flip a coin. If it comes up heads, counter target instant or sorcery spell. If it comes up tails, copy that spell and you may
@@ -17,8 +17,7 @@ pub static ODDS: CardDef = CardDef { spell: spell(&[targets::INSTANT_OR_SORCERY_
 /// "Target player sacrifices two attacking creatures of their choice": both if they control only two, the one if only one.
 fn ends(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(player) = targets::player(g, item, 0) else { return Ok(()) };
-    let attacking: Vec<ObjectId> = g.permanents_of(player).into_iter().filter(|&id| g.is_attacking(id)).collect();
-    sacrifice_one_of(g, player, item.object, 2, attacking)?;
+    sacrifice_attacking_creatures(g, player, item.object, 2)?;
     Ok(())
 }
 

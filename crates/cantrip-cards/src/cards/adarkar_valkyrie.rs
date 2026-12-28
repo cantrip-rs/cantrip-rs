@@ -10,14 +10,8 @@ fn watch_for_its_death(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
-/// "Return that card to the battlefield under your control" (CR 603.7c, 400.7e): the card the creature became in the graveyard, if it
-/// is still there, each card of a merged permanent together (CR 731.3c), under the control of the player who activated the ability (CR
-/// 603.7d-e). A token has ceased to exist (the 2006-07-15 ruling).
-fn return_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(creature) = item.subject.object() else { return Ok(()) };
-    effects::return_what_it_became_under(g, creature, item.controller, &[])
-}
-
+/// "Return that card to the battlefield under your control" (CR 603.7c, 400.7e): under the control of the player who activated the
+/// ability (CR 603.7d-e). A token has ceased to exist (the 2006-07-15 ruling).
 pub static CARD: CardDef = CardDef {
     abilities: &[ability(
         TAP,
@@ -27,7 +21,7 @@ pub static CARD: CardDef = CardDef {
     .targets(&[targets::OTHER_CREATURE])],
     delayed: &[triggered(
         triggers::THIS_DIES,
-        return_that_card,
+        effects::return_the_subject_under_your_control,
         "When target creature other than this creature dies this turn, return that card to the battlefield under your control.",
     )],
     ..oracle::ADARKAR_VALKYRIE

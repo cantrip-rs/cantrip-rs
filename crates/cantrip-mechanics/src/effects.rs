@@ -4192,13 +4192,27 @@ pub fn suspect_target<const SLOT: usize>(g: &mut dyn Game, item: &StackItem) -> 
 /// "[Source] deals damage equal to that spell's mana value to any target" (CR 120.3, 202.3, 608.2h): the subject spell's mana value
 /// as the ability resolves, or as it last was on the stack if it has left, an {X} in its cost counting as the X announced
 /// (CR 202.3e); nothing for 0 or a target that is no longer legal (CR 608.2b). Which targets are allowed is the card's own. Thor,
-/// God of Thunder and Breeches, the Blastmaker print it.
+/// God of Thunder and Breeches, the Blastmaker print it. A reflexive ability about a discarded card reads "that card's mana value" the
+/// same way, where the discard put it, an {X} in its cost being 0 there: Narset of the Ancient Way and Fiery Encore print that.
 pub fn damage_first_target_equal_to_the_spells_mana_value(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Target::Object(spell) = item.subject else { return Ok(()) };
     let amount = g.mana_value(spell);
     if amount > 0 {
         crate::damage_target(g, item, 0, amount);
     }
+    Ok(())
+}
+
+/// "Target [player] reveals a card at random from their hand. [Source] deals damage equal to that card's mana value to that player"
+/// (CR 701.9b, 701.20a, 202.3, 120.3): the card stays in the hand. With no card in hand nothing is revealed and no damage is dealt;
+/// nothing if the first target is no longer legal (CR 608.2b). Planeswalker's Fury and Ignite Memories print it.
+pub fn first_target_reveals_at_random_and_takes_its_mana_value(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(player) = crate::targets::player(g, item, 0) else { return Ok(()) };
+    let shown = crate::cards_at_random_from_hand(g, player, 1);
+    let Some(&card) = shown.first() else { return Ok(()) };
+    g.reveal(player, &shown);
+    g.end_sentence();
+    g.damage(item.object, Target::Player(player), g.mana_value(card));
     Ok(())
 }
 
@@ -4751,6 +4765,15 @@ pub fn return_what_it_became_under(g: &mut dyn Game, left: ObjectId, controller:
         g.put_all_onto_battlefield_with_counters(&cards, counters)?;
     }
     Ok(())
+}
+
+/// "Return that card to the battlefield under your control" (or "return it", or "put that card onto the battlefield") as the effect of
+/// an ability about a permanent that left the battlefield, its subject (CR 110.2a, 400.7e, 603.10a): `return_what_it_became_under` the
+/// ability's controller, with no counters. Minion's Return, Necrogen Communion, Changing Loyalty, Adarkar Valkyrie, Kaya's Ghostform
+/// and It That Betrays print it.
+pub fn return_the_subject_under_your_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(left) = item.subject.object() else { return Ok(()) };
+    return_what_it_became_under(g, left, item.controller, &[])
 }
 
 /// "Return it to the battlefield tapped under its owner's control" as a "when this dies" ability's effect (CR 110.2a, 400.7,

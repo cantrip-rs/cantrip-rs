@@ -1,15 +1,13 @@
 use cantrip_api::*;
 use cantrip_mechanics::escalate;
-use cantrip_mechanics::{effects, sacrifice_one_of, targets};
+use cantrip_mechanics::{effects, sacrifice_attacking_creatures, targets};
 use cantrip_oracle as oracle;
 
 /// "Target opponent sacrifices an attacking creature of their choice" (CR 701.21a, 608.2b): the creatures are those attacking as
 /// this resolves, and the opponent chooses one of them when they control more than one; none if the opponent is no longer legal.
 fn opponent_sacrifices_an_attacking_creature(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(opponent) = targets::player(g, item, 0) else { return Ok(()) };
-    let attackers: Vec<ObjectId> =
-        g.permanents_of(opponent).into_iter().filter(|&id| g.chars(id).is(CardType::Creature) && g.is_attacking(id)).collect();
-    sacrifice_one_of(g, opponent, item.object, 1, attackers)?;
+    sacrifice_attacking_creatures(g, opponent, item.object, 1)?;
     Ok(())
 }
 

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose_color_among, damage_target, effects, hand, targets, tokens, triggers};
+use cantrip_mechanics::{choose_color_among, effects, hand, targets, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// {U}, {R}, or {W}.
@@ -25,15 +25,6 @@ fn draw_then_may_discard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspe
             g.reflexive_trigger(item.object, you, AbilityRef::delayed(item.ability.card, 0), Target::Object(card));
         }
     }
-    Ok(())
-}
-
-/// "Narset deals damage equal to that card's mana value to target creature or planeswalker" (CR 202.3): the mana value the card has
-/// where the discard put it, X in its cost being 0 (CR 202.3e), whether or not Narset is still there (CR 113.7a).
-fn damage_equal_to_its_mana_value(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Target::Object(card) = item.subject else { return Ok(()) };
-    let mana_value = g.mana_value(card);
-    damage_target(g, item, 0, mana_value);
     Ok(())
 }
 
@@ -76,7 +67,7 @@ pub static CARD: CardDef = CardDef {
         ),
     ],
     delayed: &[delayed_trigger(
-        damage_equal_to_its_mana_value,
+        effects::damage_first_target_equal_to_the_spells_mana_value,
         "When you discard a nonland card this way, Narset deals damage equal to that card's mana value to target creature or planeswalker.",
     )
     .targets(&[targets::CREATURE_OR_PLANESWALKER])],

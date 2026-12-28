@@ -780,6 +780,14 @@ pub fn sacrifice_a_creature_not_of_subtype<const SUBTYPE: u16>(g: &mut dyn Game,
     sacrifice_one_of(g, item.controller, item.object, 1, eligible)
 }
 
+/// "[Player] sacrifices [`count`] attacking creature[s] of their choice" (CR 701.21a, 508.1k): `sacrifice_one_of` the creatures they
+/// control that are attacking as this resolves, whichever player or planeswalker is attacked. What was sacrificed, for a text that
+/// reads it. Wing Shards, Blessed Alliance, Entrapment Maneuver, Odds // Ends (two) and Dispense Justice (one or two) print it.
+pub fn sacrifice_attacking_creatures(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: u32) -> Result<LeftBattlefield, Suspend> {
+    let attacking: Vec<ObjectId> = g.permanents_of(player).into_iter().filter(|&id| g.is_attacking(id)).collect();
+    sacrifice_one_of(g, player, source, count, attacking)
+}
+
 /// What `player` will sacrifice of `eligible`: of those they can sacrifice (`Game::can_sacrifice`, CR 701.21a, 101.2 - "you can't try
 /// to sacrifice [it], fail, and therefore ignore the effect"), all of them when there are no more than `count`, otherwise
 /// `count` of their choice. Nothing is sacrificed yet, so that several players' choices can be sacrificed together (CR 101.4).
