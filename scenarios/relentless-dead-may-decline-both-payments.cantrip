@@ -1,0 +1,58 @@
+# Relentless Dead dies and its controller declines both payments, though able to pay: it and Walking Corpse stay in the
+# graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Ruby
+Buried Alive
+Relentless Dead
+Lightning Bolt
+Island
+Walking Corpse
+Scathe Zombies
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse; Scathe Zombies)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Relentless Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Relentless Dead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard.Walking Corpse.Power = 2
+Bot1.Graveyard.Relentless Dead.Colors = Black
+Bot1.Battlefield.Walking Corpse = (absent)

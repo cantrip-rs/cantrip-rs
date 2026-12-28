@@ -1,0 +1,78 @@
+# Relentless Dead dies to Lightning Bolt and both triggers go on the stack. Only another Zombie creature card is a target
+# for the {X} one: not the Relentless Dead itself, nor Grizzly Bears, nor Firdoch Core (a noncreature card of every creature type). Paying X = 2 returns
+# Walking Corpse (mana value 2) to the battlefield, and paying {B} returns the Dead to hand.
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Ruby
+Buried Alive
+Relentless Dead
+Entomb
+Lightning Bolt
+Island
+Firdoch Core
+Grizzly Bears
+Walking Corpse
+Scathe Zombies
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Walking Corpse; Scathe Zombies)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Relentless Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Firdoch Core)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Relentless Dead)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Relentless Dead)
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+! Bot1.Target(Bot1.Graveyard.Firdoch Core)
+Bot1.Target(Bot1.Graveyard.Walking Corpse)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Power = 2
+Bot1.Hand.Relentless Dead.Colors = Black
+Bot1.Mana =

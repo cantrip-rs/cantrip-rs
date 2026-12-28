@@ -1,0 +1,11 @@
+{
+  "name": "Relentless Dead",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace (This creature can't be blocked except by two or more creatures.)\nWhen this creature dies, you may pay {B}. If you do, return it to its owner's hand.\nWhen this creature dies, you may pay {X}. If you do, return another target Zombie creature card with mana value X from your graveyard to the battlefield.",
+  "keywords": [
+    "Menace"
+  ]
+}

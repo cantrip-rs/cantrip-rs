@@ -1,0 +1,73 @@
+# Artificial Evolution changes "Zombie" to "Bear" on Relentless Dead: as it dies, its trigger (read from its last known
+# information, CR 603.10a) targets a Bear creature card, not Walking Corpse, and returns Grizzly Bears.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Sapphire
+Buried Alive
+Relentless Dead
+Artificial Evolution
+Mox Ruby
+Lightning Bolt
+Walking Corpse
+Grizzly Bears
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Walking Corpse; Grizzly Bears; Grizzly Bears)
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Relentless Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Relentless Dead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Bear)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Relentless Dead)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Walking Corpse)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.PayCost(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot1.Graveyard.Relentless Dead.Colors = Black
+Bot1.Graveyard.Walking Corpse.Power = 2
