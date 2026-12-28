@@ -1,0 +1,44 @@
+# Path of Annihilation's granted ability has {T}, so a Spawn that came this turn can't use it (CR 302.6); on turn 3 it
+# can. Naturalize then destroys Path, the ability is gone (CR 611.3a), and the second Spawn has only its own sacrifice
+# ability.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Path of Annihilation
+Naturalize
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Path of Annihilation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Eldrazi Spawn Token#1.Activate(Ability: any color)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Eldrazi Spawn Token#1.Activate(Ability: any color; Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Naturalize.Cast(Bot1.Battlefield.Path of Annihilation)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Eldrazi Spawn Token#2.Activate(Ability: any color)
+Bot1.Battlefield.Eldrazi Spawn Token#2.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Graveyard = Naturalize; Path of Annihilation
+Bot1.Battlefield.Count = 5
