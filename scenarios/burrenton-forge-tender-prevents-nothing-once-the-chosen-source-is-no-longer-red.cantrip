@@ -1,0 +1,51 @@
+# Burrenton Forge-Tender: the chosen source must still be red as it would deal the damage (CR 609.7b). On turn 4 Bot1 chooses the attacking Goblin
+# Piker (2/1); Bot2 then makes the Piker black with Deathlace, so its 2 damage is dealt (20 -> 18).
+
+[Bot1 Deck]
+Mox Pearl
+Burrenton Forge-Tender
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mox Jet
+Goblin Piker
+Deathlace
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Burrenton Forge-Tender.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Goblin Piker > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Burrenton Forge-Tender.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Goblin Piker)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Deathlace.Cast(Bot2.Battlefield.Goblin Piker)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot1.Graveyard = Burrenton Forge-Tender

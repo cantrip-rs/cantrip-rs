@@ -1,0 +1,8 @@
+{
+  "name": "Burrenton Forge-Tender",
+  "manaCost": "{W}",
+  "type": "Creature — Kithkin Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Protection from red\nSacrifice this creature: Prevent all damage a red source of your choice would deal this turn."
+}

@@ -1,0 +1,33 @@
+# Burrenton Forge-Tender has protection from red (CR 702.16b): Bot2's Lightning Bolt can't target it, and can target Bot1 (20 -> 17).
+
+[Bot1 Deck]
+Mox Pearl
+Burrenton Forge-Tender
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Burrenton Forge-Tender.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Burrenton Forge-Tender)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Burrenton Forge-Tender.ProtectionFrom = Red
