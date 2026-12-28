@@ -1,0 +1,8 @@
+{
+  "name": "Gyre Engineer",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add {G}{U}."
+}

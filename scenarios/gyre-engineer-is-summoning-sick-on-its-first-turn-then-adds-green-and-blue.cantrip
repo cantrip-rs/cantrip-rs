@@ -1,0 +1,50 @@
+# Gyre Engineer {1}{G}{U} (Oracle): "{T}: Add {G}{U}." The three Moxen pay its cost on turn 1, so it is on the battlefield
+# summoning sick: its {T} ability is refused that turn (CR 302.6 / 602.5a). On Bot1's next turn (turn 3) it has been under
+# control since the start of the turn, so the ability is offered and adds exactly {G}{U}, and the pool holds nothing else.
+# It is tapped after that, so a second activation is refused.
+
+[Bot1 Deck]
+Gyre Engineer
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Gyre Engineer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Gyre Engineer.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gyre Engineer.Activate
+? Bot1.Mana = {U}{G}
+? Bot1.Battlefield.Gyre Engineer.Tapped = true
+! Bot1.Battlefield.Gyre Engineer.Activate
+? Bot1.Mana = {U}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Gyre Engineer.Tapped = true
+Bot1.Battlefield.Gyre Engineer.Power = 1
+Bot1.Battlefield.Gyre Engineer.Toughness = 1
+Bot1.Battlefield.Gyre Engineer.Types = Creature
+Bot1.Battlefield.Gyre Engineer.Subtypes = Vedalken; Wizard
+Bot1.Battlefield.Gyre Engineer.Colors = Blue; Green

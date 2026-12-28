@@ -1,0 +1,40 @@
+# Gyre Engineer costs {1}{G}{U} (Oracle mana cost). Three Moxen give {G}, {W} and {R} on turn 1: that is three mana, enough for
+# the generic part and the green, but no blue, so the cast is refused as short of mana ("Mana: short") while the Engineer stays
+# in hand. The pool is checked right after the refusal, so the three colors are still there and nothing was spent.
+
+[Bot1 Deck]
+Gyre Engineer
+Mox Emerald
+Mox Pearl
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{R}{G}
+! Bot1.Hand.Gyre Engineer.Cast(Mana: short)
+? Bot1.Mana = {W}{R}{G}
+? Bot1.Hand.Gyre Engineer.Colors = Blue; Green
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Gyre Engineer.Colors = Blue; Green
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Mox Ruby.Tapped = true
+Bot1.Battlefield.Mox Pearl.Tapped = true
