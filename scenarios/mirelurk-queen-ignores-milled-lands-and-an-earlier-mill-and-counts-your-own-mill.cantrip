@@ -1,0 +1,64 @@
+# Mirelurk Queen, three Tome Scours in one turn after she enters with Bot2 already milled this turn. The Memnites milled before she was on
+# the battlefield don't trigger her and don't use up "only once each turn". Five Islands milled are no nonland card: nothing. Then Bot1
+# mills itself, a Memnite and four Islands: any player's mill counts, so she triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mirelurk Queen
+Tome Scour
+Tome Scour
+Tome Scour
+Island x3
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x10
+Memnite x5
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Memnite#5.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Mirelurk Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Mirelurk Queen.Counters.PlusOnePlusOne = 1

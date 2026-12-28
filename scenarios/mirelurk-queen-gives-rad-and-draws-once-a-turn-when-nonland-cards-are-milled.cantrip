@@ -1,0 +1,67 @@
+# Mirelurk Queen: "target player gets two rad counters"; "Whenever one or more nonland cards are milled, draw a card, then put a
+# +1/+1 counter on this creature. This ability triggers only once each turn." Bot2's rad mill on turn 2 mills two nonland cards at
+# once: one trigger, one card drawn. On turn 3 the first Tome Scour triggers it again (a new turn), the second does not. Vigilance: it attacks
+# and stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mirelurk Queen
+Island
+Tome Scour
+Tome Scour
+Island x20
+
+[Bot2 Deck]
+Island x8
+Memnite x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mirelurk Queen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Rad = 2
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 2
+? Bot2.Life = 18
+? Bot1.Battlefield.Mirelurk Queen.Counters.PlusOnePlusOne = 1
+? Bot1.Hand.Count = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirelurk Queen.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Attack(Mirelurk Queen > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Mirelurk Queen.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mirelurk Queen.Power = 6
+Bot1.Battlefield.Mirelurk Queen.Tapped = False
+Bot2.Graveyard.Count = 13
