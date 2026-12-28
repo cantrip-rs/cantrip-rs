@@ -1,0 +1,6 @@
+{
+  "name": "Take Vengeance",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target tapped creature."
+}
