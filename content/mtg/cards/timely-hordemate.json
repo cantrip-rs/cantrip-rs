@@ -1,0 +1,8 @@
+{
+  "name": "Timely Hordemate",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Raid — When this creature enters, if you attacked this turn, return target creature card with mana value 2 or less from your graveyard to the battlefield."
+}

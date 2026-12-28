@@ -1,0 +1,40 @@
+# Fanatical Firebrand attacks on turn 3 and Lightning Bolt kills Bot2's Memnite. The only creature card in a graveyard is Bot2's, so
+# Timely Hordemate's ability has no target and is removed: Memnite stays there.
+
+[Bot1 Deck]
+Mox Ruby
+Fanatical Firebrand
+Lightning Bolt
+Black Lotus
+Plains
+Timely Hordemate
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fanatical Firebrand.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Fanatical Firebrand > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Timely Hordemate.Cast
+[T3 Bot1.End]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Timely Hordemate.Power = 3
