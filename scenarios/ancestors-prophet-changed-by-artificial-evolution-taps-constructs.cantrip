@@ -1,0 +1,67 @@
+# Artificial Evolution changes Cleric to Construct in the text of Ancestor's Prophet, its type line included (CR 612.2). Bot1 taps
+# the Prophet and four Memnites, which are Constructs, and gains 10 life.
+
+[Bot1 Deck]
+Black Lotus
+Ancestor's Prophet
+Artificial Evolution
+Memnite
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Memnite x3
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestor's Prophet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ancestor's Prophet)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Cleric)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ancestor's Prophet.Activate
+Bot1.Choose(Ancestor's Prophet; Memnite; Memnite#2; Memnite#3; Memnite#4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 30
+Bot2.Life = 20
+Bot1.Battlefield.Ancestor's Prophet.Tapped = true

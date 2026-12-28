@@ -1,0 +1,63 @@
+# Ancestor's Prophet needs five untapped Clerics you control. On turn 9 only four are present: the Prophet, Anointed Chorister, Angel's Herald
+# and Benevolent Bodyguard. Memnite is not a Cleric, so the ability is refused, and nothing is tapped and no life is gained (CR 118.3, 602.2b).
+
+[Bot1 Deck]
+Plains
+Anointed Chorister
+Angel's Herald
+Benevolent Bodyguard
+Memnite
+Plains
+Plains
+Plains
+Plains
+Ancestor's Prophet
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Anointed Chorister.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Angel's Herald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Benevolent Bodyguard.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ancestor's Prophet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ancestor's Prophet.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ancestor's Prophet.Tapped = false
+Bot1.Battlefield.Anointed Chorister.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = false
+Stack.Count = 0

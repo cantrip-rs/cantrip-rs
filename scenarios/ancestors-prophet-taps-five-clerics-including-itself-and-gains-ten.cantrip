@@ -1,0 +1,69 @@
+# Ancestor's Prophet (1/5, {4}{W}) is cast on turn 9 with five Plains. Its ability taps five untapped Clerics you control: the Prophet
+# itself, Anointed Chorister, Angel's Herald, Benevolent Bodyguard and Icatian Priest, all summoning sick but not using {T} (CR 602.2b,
+# 302.6). Bot1 gains 10 life, 20 + 10 = 30. The five are tapped now, so the ability cannot be activated again.
+
+[Bot1 Deck]
+Plains
+Anointed Chorister
+Angel's Herald
+Benevolent Bodyguard
+Icatian Priest
+Plains
+Plains
+Plains
+Plains
+Ancestor's Prophet
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Anointed Chorister.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Angel's Herald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Benevolent Bodyguard.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Icatian Priest.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ancestor's Prophet.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ancestor's Prophet.Activate
+Bot1.Choose(Ancestor's Prophet; Anointed Chorister; Angel's Herald; Benevolent Bodyguard; Icatian Priest)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ancestor's Prophet.Activate(Cost: short)
+
+[Expect]
+Bot1.Life = 30
+Bot1.Battlefield.Ancestor's Prophet.Tapped = true
+Bot1.Battlefield.Anointed Chorister.Tapped = true
+Bot1.Battlefield.Angel's Herald.Tapped = true
+Bot1.Battlefield.Benevolent Bodyguard.Tapped = true
+Bot1.Battlefield.Icatian Priest.Tapped = true
+Stack.Count = 0
