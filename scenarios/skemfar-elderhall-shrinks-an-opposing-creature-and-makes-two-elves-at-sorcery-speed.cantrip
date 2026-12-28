@@ -1,0 +1,62 @@
+# {2}{B}{B}{G}, sacrifice: "Up to one target creature you don't control gets -2/-2 until end of turn. Create two 1/1 green Elf
+# Warrior creature tokens. Activate only as a sorcery." Refused in the upkeep with the mana there; your own creature is no
+# target. The Armodon is 1/1 until the turn ends.
+
+[Bot1 Deck]
+Skemfar Elderhall
+Savannah Lions
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Trained Armodon
+Island x20
+
+[Actions]
+Bot1.Hand.Skemfar Elderhall.Play
+? Bot1.Battlefield.Skemfar Elderhall.Tapped = true
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+! Bot1.Battlefield.Skemfar Elderhall.Activate(Ability: Sacrifice)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skemfar Elderhall.Activate(Ability: {G}.)
+? Bot1.Mana = {G}
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Skemfar Elderhall.Activate(Bot1.Battlefield.Savannah Lions; Ability: Sacrifice)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Skemfar Elderhall.Activate(Bot2.Battlefield.Trained Armodon; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Trained Armodon.Power = 1
+? Bot2.Battlefield.Trained Armodon.Toughness = 1
+[T7 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Trained Armodon.Power = 3
+Bot1.Battlefield.Elf Warrior Token#2.Power = 1
+Bot1.Battlefield.Skemfar Elderhall = (absent)

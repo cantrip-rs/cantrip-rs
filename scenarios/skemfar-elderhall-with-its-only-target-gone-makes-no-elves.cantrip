@@ -1,0 +1,54 @@
+# With its only target illegal the ability doesn't resolve, tokens included (CR 608.2b, the ruling of 2021-02-05).
+
+[Bot1 Deck]
+Skemfar Elderhall
+Black Lotus
+Mox Emerald
+Mox Pearl
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Trained Armodon
+Unsummon
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Skemfar Elderhall.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Trained Armodon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Skemfar Elderhall.Activate(Bot2.Battlefield.Trained Armodon; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Trained Armodon)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Trained Armodon.Colors = Green
+Bot1.Battlefield.Elf Warrior Token = (absent)
