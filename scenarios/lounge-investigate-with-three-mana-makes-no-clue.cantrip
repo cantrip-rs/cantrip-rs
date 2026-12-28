@@ -1,0 +1,33 @@
+# Lounge: with only three mana to pay {4} (three Moxen, the land untapped), Investigate is refused and no Clue appears, so the
+# land is still untapped afterwards.
+
+[Bot1 Deck]
+Lounge
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lounge.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Lounge.Activate(Ability: Investigate; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Lounge.Tapped = false
+Bot1.Battlefield.Clue Token = (absent)

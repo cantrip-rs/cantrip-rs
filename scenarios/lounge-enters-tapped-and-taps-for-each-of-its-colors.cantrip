@@ -1,0 +1,25 @@
+# Lounge enters tapped, so it cannot tap for mana on the turn it is played. Once it has untapped it taps for {B}, and on a
+# later turn for {G}; a color it does not make (White) is refused.
+
+[Bot1 Deck]
+Lounge
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Lounge.Play
+? Bot1.Battlefield.Lounge.Tapped = true
+! Bot1.Battlefield.Lounge.Activate(Color: Black)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Lounge.Tapped = false
+! Bot1.Battlefield.Lounge.Activate(Color: White)
+Bot1.Battlefield.Lounge.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lounge.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Lounge.Tapped = true
