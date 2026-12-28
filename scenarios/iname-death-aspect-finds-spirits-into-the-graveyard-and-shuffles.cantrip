@@ -1,0 +1,60 @@
+# Iname, Death Aspect: "When Iname enters, you may search your library for any number of Spirit cards, put them into your
+# graveyard, then shuffle." (CR 603.2, 701.23a). Bot1 casts Iname for {4}{B}{B} (Swamp plus five Moxen) and accepts. An Island
+# is refused; both copies of Iname and Nameless Inversion (every creature type, so a Spirit card, though an instant) go from
+# its library to the graveyard. The Spirit in the opponent's library stays there.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Iname, Death Aspect
+Iname, Death Aspect
+Iname, Death Aspect
+Nameless Inversion
+Island x10
+
+[Bot2 Deck]
+Island x7
+Iname, Death Aspect
+Island x12
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Iname, Death Aspect.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Iname, Death Aspect; Iname, Death Aspect; Nameless Inversion)
+
+[Expect]
+Bot1.Battlefield = Swamp; Mox Jet; Mox Pearl; Mox Sapphire; Mox Ruby; Mox Emerald; Iname, Death Aspect
+Bot1.Graveyard = Nameless Inversion; Iname, Death Aspect; Iname, Death Aspect
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1
+Bot2.Library.Count = 13
+Bot1.Revealed = (absent)

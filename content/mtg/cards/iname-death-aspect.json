@@ -1,0 +1,8 @@
+{
+  "name": "Iname, Death Aspect",
+  "manaCost": "{4}{B}{B}",
+  "type": "Legendary Creature — Spirit",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Iname enters, you may search your library for any number of Spirit cards, put them into your graveyard, then shuffle."
+}
