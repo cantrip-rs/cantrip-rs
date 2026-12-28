@@ -1,0 +1,32 @@
+# Refuse to Yield is refused with Mana: short while every source is spent: the Forest pays for Llanowar Elves, and Elves is summoning sick (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Black Lotus
+Llanowar Elves
+Refuse to Yield
+Forest
+Plains
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Refuse to Yield.Cast(Target: Llanowar Elves; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Battlefield.Llanowar Elves.Toughness = 1

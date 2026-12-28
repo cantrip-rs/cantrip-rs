@@ -1,0 +1,6 @@
+{
+  "name": "Refuse to Yield",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Target creature gets +2/+7 until end of turn. Untap it."
+}
