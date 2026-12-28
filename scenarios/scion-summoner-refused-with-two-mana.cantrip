@@ -1,0 +1,24 @@
+# Scion Summoner costs three mana (CR 117.1, 118.3). Bot1 has only two (Forest and Mox Emerald, both green), one short, so the cast is refused.
+# The Summoner stays in hand and no Scion is made.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Scion Summoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Scion Summoner.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Scion Summoner.Colors =
+Bot1.Battlefield.Count = 2
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot2.Life = 20
