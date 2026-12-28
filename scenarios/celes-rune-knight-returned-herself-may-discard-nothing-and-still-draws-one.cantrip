@@ -1,0 +1,39 @@
+# Celes returned by Reanimate: "one or more other creatures" (CR 603.6a) never counts her own entry, so no counter; she
+# discards nothing and still draws one (her 2025-06-06 ruling).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Careful Study
+Celes, Rune Knight
+Reanimate
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Celes, Rune Knight; Forest)
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Celes, Rune Knight)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Celes, Rune Knight.Power = 4
