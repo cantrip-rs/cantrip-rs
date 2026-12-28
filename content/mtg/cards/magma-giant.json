@@ -1,0 +1,8 @@
+{
+  "name": "Magma Giant",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Giant",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "When this creature enters, it deals 2 damage to each creature and each player."
+}
