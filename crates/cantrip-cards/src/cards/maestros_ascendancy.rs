@@ -1,23 +1,14 @@
 use cantrip_api::*;
-use cantrip_mechanics::{cast_from_your_graveyard, history, replacements, targets};
+use cantrip_mechanics::{cast_from_your_graveyard, replacements, targets};
 use cantrip_oracle as oracle;
 
 /// "Once during each of your turns, you may cast an instant or sorcery spell from your graveyard by sacrificing a creature in
-/// addition to paying its other costs" (CR 601.3, 604.1): a permission for its controller ("you") only (`asker.controller`),
-/// on their own turn (`turn.active`), used once per turn (`history::permission_used_this_turn`, as Lurrus's permission), for an
-/// instant or sorcery card in their graveyard, cast for its mana cost (CR 118.8). The sacrifice is the additional cost of
-/// `GrantedWay::additional`, paid as well as the mana cost.
-fn cast_instant_or_sorcery_once(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> Option<Cost> {
-    if q.state().turn.active != player || history::permission_used_this_turn(q, asker) {
-        return None;
-    }
-    cast_from_your_graveyard::instant_or_sorcery_card(q, asker, card, player)
-}
-
+/// addition to paying its other costs" (CR 601.3, 604.1): the shared once-each-turn permission, cast for its mana cost (CR
+/// 118.8), with the sacrifice as the additional cost of `GrantedWay::additional`, paid as well as the mana cost.
 pub static CARD: CardDef = CardDef {
     granted_ways: &[GrantedWay {
         text: "Once during each of your turns, you may cast an instant or sorcery spell from your graveyard by sacrificing a creature in addition to paying its other costs.",
-        cost: cast_instant_or_sorcery_once,
+        cost: cast_from_your_graveyard::instant_or_sorcery_once_during_your_turn,
         permission: true,
         additional: Cost::sacrifice(1, targets::filters::creature),
         spell_replacement: Some(0),

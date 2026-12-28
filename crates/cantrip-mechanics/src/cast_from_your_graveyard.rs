@@ -74,6 +74,18 @@ pub fn instant_or_sorcery_card(q: &dyn Query, asker: &Asker, card: ObjectId, pla
     def.has_cost.then(|| Cost::mana(def.cost))
 }
 
+/// "Once during each of your turns, you may cast an instant or sorcery spell from your graveyard" (CR 601.3, 604.1): as the
+/// `cost` of a `GrantedWay` that is a permission, [`instant_or_sorcery_card`] only on its controller's turn (`turn.active`)
+/// and only while this object's permission has not been used this turn (`history::permission_used_this_turn`, so a permanent
+/// that is a new object has it again). Kess, Dissident Mage and Maestros Ascendancy (by sacrificing a creature as well) print
+/// it.
+pub fn instant_or_sorcery_once_during_your_turn(q: &dyn Query, asker: &Asker, card: ObjectId, player: PlayerId) -> Option<Cost> {
+    if q.state().turn.active != player || history::permission_used_this_turn(q, asker) {
+        return None;
+    }
+    instant_or_sorcery_card(q, asker, card, player)
+}
+
 /// "Until end of turn, you may cast [spells] from your graveyard ..." (CR 611.2a, 601.3): gives the ability's controller the first of
 /// its card's `lasting_ways` for the turn, whether or not the source stays. Osteomancer Adept, Bösium Strip,
 /// Liliana, Untouched by Death and Urabrask's The Great Work (from any graveyard) print it.
