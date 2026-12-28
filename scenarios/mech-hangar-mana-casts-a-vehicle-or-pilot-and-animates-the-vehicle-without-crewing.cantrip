@@ -1,0 +1,60 @@
+# The Hangar's colored mana casts Smuggler's Copter (a Vehicle) and Canyon Vaulter (a Pilot) but not Isamaru. {3}, {T} makes the
+# uncrewed Copter a 3/3 artifact creature until end of turn; it attacks, and is no creature on the next turn (CR 301.7b).
+
+[Bot1 Deck]
+Mech Hangar
+Mox Pearl
+Mox Ruby
+Mox Jet
+Smuggler's Copter
+Isamaru, Hound of Konda
+Canyon Vaulter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mech Hangar.Play
+Bot1.Battlefield.Mech Hangar.Activate(Color: White; Ability: Pilot)
+? Bot1.Mana = {W} (PilotOrVehicleSpells)
+! Bot1.Hand.Isamaru, Hound of Konda.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Smuggler's Copter.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mech Hangar.Activate(Smuggler's Copter; Ability: becomes)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact; Creature
+? Bot1.Battlefield.Smuggler's Copter.Power = 3
+? Bot1.Battlefield.Smuggler's Copter.Toughness = 3
+Bot1.Attack(Smuggler's Copter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Smuggler's Copter.Types = Artifact
+? Bot2.Life = 17
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mech Hangar.Activate(Color: White; Ability: Pilot)
+Bot1.Hand.Canyon Vaulter.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Canyon Vaulter.Types = Creature
+Bot1.Battlefield.Mech Hangar.Types = Land
