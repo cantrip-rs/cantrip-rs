@@ -1,0 +1,25 @@
+# Trenchpost: "{T}: Add {C}." makes colorless mana only. Its one colorless mana cannot pay the {G} of Llanowar Elves, so the cast is
+# refused. A green-producing Trenchpost would pay it.
+
+[Bot1 Deck]
+Trenchpost
+Llanowar Elves
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Trenchpost.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Trenchpost.Activate(Ability: Add {C})
+! Bot1.Hand.Llanowar Elves.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 4
+Bot2.Library.Count = 12
+Result = InProgress
