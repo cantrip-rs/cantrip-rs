@@ -1,0 +1,6 @@
+{
+  "name": "Jace's Defeat",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target blue spell. If it was a Jace planeswalker spell, scry 2."
+}

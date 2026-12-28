@@ -1,0 +1,56 @@
+# Jace's Defeat counters Narset, Parter of Veils ({1}{U}{U}): a blue planeswalker that is not a Jace, so the Jace check fails and
+# there is no scry. Bot2 casts four Moxen on turn 2 (two Sapphires for UU, Jet and Pearl for the generic) and then Narset; Bot1
+# counters it with Mox Sapphire and Mox Pearl. The Island on top stays there.
+
+[Bot1 Deck]
+Jace's Defeat
+Mox Sapphire
+Mox Pearl
+Swamp x4
+Island
+Mountain
+Swamp x8
+
+[Bot2 Deck]
+Narset, Parter of Veils
+Mox Sapphire
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire#1.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Narset, Parter of Veils.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jace's Defeat.Cast(Stack.Narset, Parter of Veils)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Bot2.Graveyard = Narset, Parter of Veils
+Bot1.Library.Top = Island

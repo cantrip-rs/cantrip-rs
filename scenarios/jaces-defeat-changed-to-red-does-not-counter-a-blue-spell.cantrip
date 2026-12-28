@@ -1,0 +1,64 @@
+# Jace's Defeat's "blue" is a word of its text (CR 612.2): in response Bot2's Sleight of Mind turns it into red. As Jace's Defeat
+# resolves, Opt is no red spell, so its one target is illegal and it does nothing (CR 608.2b). Opt resolves and draws.
+
+[Bot1 Deck]
+Jace's Defeat
+Mox Sapphire
+Mox Pearl
+Plains
+Plains
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Opt
+Sleight of Mind
+Island
+Island
+Island
+Island
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Hand.Opt.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jace's Defeat.Cast(Stack.Opt)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Sleight of Mind.Cast(Stack.Jace's Defeat)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(Blue)
+Bot2.Colors(Red)
+Bot2.Pass
+Bot1.Pass
+? Stack = Opt
+Bot2.Pass
+Bot1.Pass
+Bot2.Arrange(Mountain | )
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Hand = Island; Island; Island; Island; Mountain
+Bot1.Graveyard = Jace's Defeat
