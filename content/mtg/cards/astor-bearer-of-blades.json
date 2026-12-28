@@ -1,0 +1,8 @@
+{
+  "name": "Astor, Bearer of Blades",
+  "manaCost": "{2}{R}{W}",
+  "type": "Legendary Creature — Human Warrior",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When Astor enters, look at the top seven cards of your library. You may reveal an Equipment or Vehicle card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nEquipment you control have equip {1}.\nVehicles you control have crew 1."
+}
