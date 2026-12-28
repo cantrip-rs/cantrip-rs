@@ -1,0 +1,8 @@
+{
+  "name": "Kazuul, Tyrant of the Cliffs",
+  "manaCost": "{3}{R}{R}",
+  "type": "Legendary Creature — Ogre Warrior",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Whenever a creature an opponent controls attacks, if you're the defending player, create a 3/3 red Ogre creature token unless that creature's controller pays {3}."
+}

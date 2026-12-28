@@ -1,0 +1,61 @@
+# Bot2's Memnite attacks and Bot1 exiles it in response to Kazuul's trigger. Bot1 is still the player it was attacking (CR
+# 508.5), so the ability does its work, and its last controller Bot2 may still pay {3}, which it does: no Ogre. On turn 6 the
+# Ornithopter attacks and is exiled too; Bot2 doesn't pay and there is an Ogre.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Kazuul, Tyrant of the Cliffs
+Swords to Plowshares
+Swords to Plowshares
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kazuul, Tyrant of the Cliffs.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.PayCost
+? Bot1.Battlefield = Kazuul, Tyrant of the Cliffs; Mox Pearl
+[T6 Bot2.Main1]
+Bot2.Attack(Ornithopter > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite; Ornithopter
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Bot1.Battlefield = Kazuul, Tyrant of the Cliffs; Mox Pearl; Ogre Token

@@ -1,0 +1,76 @@
+# Three players. Bot2 attacks Kazuul's controller with a Memnite, Bot1's Jace with a Raging Goblin and Bot3 with an
+# Ornithopter: two triggers, one for each creature attacking Bot1 or its planeswalker (the 2010-03-01 and 2023-07-28
+# rulings). Bot2 pays {3} for one and not the other: one Ogre, which can block in that combat.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Kazuul, Tyrant of the Cliffs
+Jace Beleren
+Mountain x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Raging Goblin
+Ornithopter
+Mountain x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Kazuul, Tyrant of the Cliffs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1; Raging Goblin > Jace Beleren; Ornithopter > Bot3)
+Bot1.Triggers(Kazuul, Tyrant of the Cliffs; Kazuul, Tyrant of the Cliffs)
+? Stack.Count = 2
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.PayCost
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot1.Battlefield = Jace Beleren; Kazuul, Tyrant of the Cliffs; Ogre Token
+Bot1.Block(Ogre Token > Memnite)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Ogre Token.Power = 3
+Bot1.Battlefield.Ogre Token.Colors = Red
