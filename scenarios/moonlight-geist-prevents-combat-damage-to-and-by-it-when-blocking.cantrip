@@ -1,0 +1,55 @@
+# Moonlight Geist (2/1 flying) blocks Bot2's Memnite (1/1) on turn 8 after its {3}{W} ability: all combat damage to and by the Geist is
+# prevented, so the Geist takes 1 and survives, and Memnite takes none from the Geist's 2 and survives. Without the ability both die.
+# The four mana is Black Lotus (3) plus one Plains; Bot1 has only three lands by turn 5.
+
+[Bot1 Deck]
+Black Lotus
+Moonlight Geist
+Plains x5
+Plains x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moonlight Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+Bot1.Block(Moonlight Geist > Memnite)
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Moonlight Geist.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Moonlight Geist.Power = 2
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Life = 20

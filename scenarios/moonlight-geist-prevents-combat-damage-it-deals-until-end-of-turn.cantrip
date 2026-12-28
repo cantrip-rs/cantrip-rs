@@ -1,0 +1,63 @@
+# Moonlight Geist attacks Bot2 on turn 7 after its ability: the 2 combat damage it would deal Bot2 is prevented, so Bot2 stays at 20.
+# On turn 9 the Geist attacks again with no ability activated: the prevention ended at turn 7's cleanup, so Bot2 goes from 20 to 18.
+# The turn 7 mana is Black Lotus (3) plus one Plains.
+
+[Bot1 Deck]
+Black Lotus
+Moonlight Geist
+Plains x5
+Plains x20
+[Bot2 Deck]
+Memnite
+Island x6
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Moonlight Geist.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Moonlight Geist > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Moonlight Geist.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Moonlight Geist > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

@@ -1,0 +1,11 @@
+{
+  "name": "Moonlight Geist",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\n{3}{W}: Prevent all combat damage that would be dealt to and dealt by this creature this turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
