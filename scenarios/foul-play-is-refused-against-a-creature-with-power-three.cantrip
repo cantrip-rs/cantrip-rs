@@ -1,0 +1,41 @@
+# Foul Play's target must have power 2 or less (CR 115.1): Hill Giant (power 3) cannot be targeted, so the cast is refused,
+# no Clue is made, and Hill Giant stays on the battlefield.
+
+[Bot1 Deck]
+Foul Play
+Ornithopter
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Foul Play.Cast(Bot2.Battlefield.Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Ornithopter.Power = 0

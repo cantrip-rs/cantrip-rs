@@ -1,0 +1,6 @@
+{
+  "name": "Foul Play",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature with power 2 or less. Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}
