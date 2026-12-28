@@ -1,0 +1,5 @@
+{
+  "name": "Homeward Path",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{T}: Each player gains control of all creatures they own."
+}

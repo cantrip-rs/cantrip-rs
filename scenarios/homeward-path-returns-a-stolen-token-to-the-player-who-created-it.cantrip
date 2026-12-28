@@ -1,0 +1,44 @@
+# A token is owned by the player who created it (CR 111.2): Bot1 takes one of the two Goblins Bot2 made with Dragon Fodder, and
+# Homeward Path gives it back to Bot2.
+
+[Bot1 Deck]
+Homeward Path
+Black Lotus
+Act of Treason
+Forest x15
+
+[Bot2 Deck]
+Dragon Fodder
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Homeward Path.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 2
+? Bot2.Battlefield.Count = 3
+Bot1.Battlefield.Homeward Path.Activate(Ability: gains control)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Homeward Path
+Bot2.Battlefield.Count = 4
