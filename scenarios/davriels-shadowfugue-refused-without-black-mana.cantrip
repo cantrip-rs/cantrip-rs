@@ -1,0 +1,29 @@
+# Davriel's Shadowfugue costs {3}{B}. Mox Pearl, Mox Ruby, Mox Sapphire and an Island make four mana, enough in number,
+# but none is black: the cast can't be paid.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Davriel's Shadowfugue
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Davriel's Shadowfugue.Cast(Bot2; Mana: short)
+
+[Expect]
+Turn = 1
+Bot2.Hand.Count = 7
+Bot2.Life = 20
+Bot1.Hand.Count = 3
