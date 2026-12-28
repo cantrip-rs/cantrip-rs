@@ -1,0 +1,35 @@
+# Goblin Ringleader (CR 701.20a, 401.4; its ruling): of the top four, every Goblin card goes to the hand with no choice, a kindred
+# Goblin instant (Tarfire) as much as a creature; the Bears and the Island go to the bottom in the order chosen. Haste is read.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Goblin Ringleader
+Island x4
+Goblin Piker
+Grizzly Bears
+Tarfire
+Island x6
+
+[Bot2 Deck]
+Goblin Piker x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Ringleader.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Grizzly Bears)
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Goblin Ringleader.Keywords = Haste
+Bot1.Library = Island; Island; Island; Island; Island; Island; Grizzly Bears
+Bot2.Library.Count = 8

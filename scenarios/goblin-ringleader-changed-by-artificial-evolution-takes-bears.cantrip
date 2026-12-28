@@ -1,0 +1,41 @@
+# Goblin Ringleader (CR 612.2, 400.7a): its Goblins changed to Bears on the stack, it takes the Grizzly Bears of the top four and
+# leaves both Goblin Pikers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Sapphire
+Goblin Ringleader
+Artificial Evolution
+Island x2
+Goblin Piker
+Grizzly Bears
+Goblin Piker
+Island x7
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Ringleader.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Goblin Ringleader)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Hand.Grizzly Bears.Power = 2
