@@ -1,0 +1,8 @@
+{
+  "name": "Sojourner's Companion",
+  "manaCost": "{7}",
+  "type": "Artifact Creature — Salamander",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Affinity for artifacts\nArtifact landcycling {2} ({2}, Discard this card: Search your library for an artifact land card, reveal it, put it into your hand, then shuffle.)"
+}

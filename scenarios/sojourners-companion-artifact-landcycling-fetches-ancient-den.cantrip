@@ -1,0 +1,36 @@
+# Artifact landcycling costs {2} (CR 702.29e). On turn 1 one Island cannot pay the {2}, so the cycling is refused. On turn 3 two Islands
+# pay it: Sojourner's Companion is discarded, and the search may find only an artifact land card, so a basic Island (no artifact) and Mox
+# Jet (no land) are both refused, and Bot1 takes Ancient Den from the library into hand.
+
+[Bot1 Deck]
+Sojourner's Companion
+Island x7
+Ancient Den
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Sojourner's Companion.Activate(Ability: Artifact landcycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sojourner's Companion.Activate(Ability: Artifact landcycling)
+Bot1.Pass
+! Bot1.Search(Island)
+! Bot1.Search(Mox Jet)
+Bot1.Search(Ancient Den)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Sojourner's Companion
+Bot1.Hand.Count = 6
