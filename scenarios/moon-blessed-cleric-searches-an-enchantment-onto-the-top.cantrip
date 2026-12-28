@@ -1,0 +1,41 @@
+# Moon-Blessed Cleric {2}{W}, "you may search your library for an enchantment card, reveal it, then shuffle and put that card on top."
+# A creature card is not offered. Glorious Anthem is revealed and put on top after the shuffle ([Shuffles] Reverse turns the rest
+# around), and Bot2's library is not searched.
+
+[Bot1 Deck]
+Moon-Blessed Cleric
+Black Lotus
+Plains x5
+Grizzly Bears
+Glorious Anthem
+Island x2
+
+[Bot2 Deck]
+Island x7
+Glorious Anthem
+Island x8
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Moon-Blessed Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Glorious Anthem)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Glorious Anthem; Island; Island; Grizzly Bears
+Bot1.Revealed = Glorious Anthem
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Searches = 0
+Bot1.Battlefield.Moon-Blessed Cleric.Subtypes = Cleric; Elf; Human
