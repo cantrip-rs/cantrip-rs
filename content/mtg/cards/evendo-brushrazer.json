@@ -1,0 +1,8 @@
+{
+  "name": "Evendo Brushrazer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Insect Warrior",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you sacrifice a nontoken permanent, exile the top card of your library.\nDuring your turn, as long as you've sacrificed a nontoken permanent this turn, you may play cards exiled with this creature.\n{T}, Sacrifice a land: Add {R}{R}."
+}

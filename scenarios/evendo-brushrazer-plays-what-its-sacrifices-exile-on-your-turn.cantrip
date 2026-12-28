@@ -1,0 +1,69 @@
+# Evendo Brushrazer: "Whenever you sacrifice a nontoken permanent, exile the top card of your library. During your turn, as long
+# as you've sacrificed a nontoken permanent this turn, you may play cards exiled with this creature. {T}, Sacrifice a land:
+# Add {R}{R}." (CR 603.10a, 607.2a, 305.2). Sacrificing a Mountain for its own mana exiles the top card (an Island), which is
+# played at once as the turn's land. Black Lotus, sacrificed in Bot2's turn, exiles a Lightning Bolt: it may not be cast in that
+# turn, nor in Bot1's next turn before anything is sacrificed, and may once a Mountain is. The Swamp exiled then can't be played:
+# Bot1 has played a land this turn.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Emerald
+Black Lotus
+Evendo Brushrazer
+Mountain
+Mountain
+Mountain
+Island
+Lightning Bolt
+Black Lotus
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Evendo Brushrazer.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Evendo Brushrazer.Activate(Sacrifice: Mountain)
+? Bot1.Mana = {R}{R}
+Bot1.Pass
+Bot2.Pass
+? Exile = Island
+Bot1.Exile.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+? Turn = 4
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Evendo Brushrazer.Activate(Sacrifice: Mountain)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Swamp.Play
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+
+[Expect]
+Exile = Swamp
