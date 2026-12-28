@@ -1478,3 +1478,15 @@ sees, never the rules.
 whoever may look at a meld card may look at both its sides (CR 713.3). The C# card reader ignores `meld`, so looking at Vanille or
 Fang in a hand, library view, graveyard or exile shows no Ragnarok, Divine Deliverance. The melded permanent itself is drawn
 from the host's view of it. The fix reads `meld.into` as a face the card view can turn to, as a back face is. Display only.
+
+### KI-194: The client no longer shows which tokens Dance of Many made
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | host (`crates/cantrip-host/src/view.rs`) | 2026-12-27, reviewing the fix of #4937 |
+
+**Notes.** With that fix Dance of Many asks the event history for every token its first ability created instead of remembering one
+chosen object, so its card lists no creature and hovering it draws no arrow to a token. Remembering the object again would be a
+second record of the history, and hold one token only. A fix has `describe` add a `ChoiceView` for each living token the
+permanent's ability created; the client draws several arrows already. Saproling Burst, Tetravus and Arcane Artisan could show
+theirs the same way. Display only.
