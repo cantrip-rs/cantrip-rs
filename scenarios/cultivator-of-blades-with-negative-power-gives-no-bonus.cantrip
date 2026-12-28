@@ -1,0 +1,42 @@
+# Cultivator of Blades (3/3 with its two counters) attacks with Memnite. With its ability on the stack Bot2 casts Shrink on it, -2/3. X
+# is its power as the ability resolves, and below 0 it is 0 (CR 107.1b), so Memnite stays 1/1 and deals the only damage (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Cultivator of Blades
+Memnite
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Shrink
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Cultivator of Blades.Cast
+Bot1.Accept
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Cultivator of Blades > Bot2; Memnite > Bot2)
+? Stack.Count = 1
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Shrink.Cast(Bot1.Battlefield.Cultivator of Blades)
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Cultivator of Blades.Power = -2
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
