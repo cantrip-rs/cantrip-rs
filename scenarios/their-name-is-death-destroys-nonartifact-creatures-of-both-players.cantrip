@@ -1,0 +1,69 @@
+# Their Name Is Death ({3}{B}{B}{B}, a sorcery) destroys all nonartifact creatures (CR 701.8a): Bot1's Grizzly Bears and Bot2's Grizzly Bears
+# both go, whoever controls them. Bot1's Ornithopter is an artifact creature and stays. Six mana on turn 5: Black Lotus (three black)
+# plus Mox Pearl, Mox Sapphire and Mox Jet.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Ornithopter
+Forest
+Forest
+Grizzly Bears
+Their Name Is Death
+Forest x20
+
+[Bot2 Deck]
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Their Name Is Death.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Battlefield = Forest; Forest; Mox Jet; Mox Pearl; Mox Sapphire; Ornithopter
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Forest; Forest
+Bot2.Graveyard = Grizzly Bears
