@@ -1,0 +1,46 @@
+# Chapter I (T1) mills Frodo, Adventurous Hobbit (legendary), Grizzly Bears and an Island: the Bears isn't historic and is refused, and Bot1 takes Frodo. Chapter II (T3)
+# mills Fall of the Impostor, a Saga, which Bot1 takes, and two Islands (CR 700.6).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ballad of the Black Flag
+Island x3
+Frodo, Adventurous Hobbit
+Grizzly Bears
+Island
+Forest
+Fall of the Impostor
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Ballad of the Black Flag.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Frodo, Adventurous Hobbit)
+? Bot1.Hand = Frodo, Adventurous Hobbit; Island; Island; Island
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Island)
+Bot1.Choose(Fall of the Impostor)
+? Bot1.Hand = Fall of the Impostor; Forest; Frodo, Adventurous Hobbit; Island; Island; Island
+? Bot1.Library.Count = 18
+? Bot1.Graveyard.Count = 6
