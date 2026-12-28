@@ -1,0 +1,31 @@
+# Reckless Handling asks whether an artifact card was discarded, not whether one was found: Bot1 may find nothing in a hidden
+# zone (CR 701.23b), the card it discards is one of the artifacts in its hand, and Bot2 takes 2.
+
+[Bot1 Deck]
+Reckless Handling
+Mox Ruby
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reckless Handling.Cast
+Bot1.Search()
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot1.Hand.Count = 3
+Bot1.Shuffles = 1
+Bot1.Graveyard.Count = 2

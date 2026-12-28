@@ -1,0 +1,38 @@
+# Reckless Handling: the artifact found joins four other artifacts in hand, so the card discarded at random is an artifact whichever
+# it is, and Bot2 takes 2. A Forest is refused by the search. Bot1 pays {1}{R} with Mox Ruby and Mox Sapphire.
+
+[Bot1 Deck]
+Reckless Handling
+Mox Ruby
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Reckless Handling.Cast
+! Bot1.Search(Forest)
+Bot1.Search(Mox Sapphire)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Life = 20
+Bot1.Hand.Count = 4
+Bot1.Graveyard.Count = 2
+Bot1.Library.Count = 10
+Bot1.Revealed = Mox Sapphire
+Bot1.Shuffles = 1
