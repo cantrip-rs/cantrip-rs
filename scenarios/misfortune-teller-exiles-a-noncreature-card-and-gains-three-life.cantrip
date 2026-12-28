@@ -1,0 +1,41 @@
+# Misfortune Teller: "Otherwise, you gain 3 life." Black Lotus is sacrificed for {B} on turn 3 to pay for the Teller (three
+# mana from the Lotus, one from a Swamp); its enters trigger exiles the Lotus, an artifact that is neither a creature nor a
+# land, so Bot1 gains 3 life (20 to 23) and makes no Rogue and no Treasure.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Misfortune Teller
+Swamp
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Misfortune Teller.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Black Lotus
+Bot1.Life = 23
+Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Rogue Token = (absent)

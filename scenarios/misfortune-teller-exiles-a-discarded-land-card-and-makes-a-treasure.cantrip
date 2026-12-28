@@ -1,0 +1,40 @@
+# Misfortune Teller: "If it was a land card, create a Treasure token." Black Lotus (red) pays for Faithless Looting on turn 1; the
+# Looting discards Mountain and Island. Two red mana from the Lotus remain, with Mox Jet and Swamp they pay {3}{B} for the Teller.
+# Its enters trigger exiles the Mountain card from Bot1's graveyard: a land card, so Bot1 gets a Treasure and gains no life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Faithless Looting
+Misfortune Teller
+Swamp
+Mountain
+Island
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Mountain; Island)
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Misfortune Teller.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Graveyard.Mountain)
+Bot1.Pass
+Bot2.Pass
+[Bot1.Main2]
+
+[Expect]
+Exile = Mountain
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Life = 20
