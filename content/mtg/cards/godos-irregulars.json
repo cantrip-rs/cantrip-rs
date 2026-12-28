@@ -1,0 +1,8 @@
+{
+  "name": "Godo's Irregulars",
+  "manaCost": "{R}",
+  "type": "Creature — Human Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{R}: This creature deals 1 damage to target creature blocking it."
+}
