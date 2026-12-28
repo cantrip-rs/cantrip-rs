@@ -1910,6 +1910,7 @@ pub(crate) fn can_block(cx: &Cx, blocker: ObjectId, attacker: ObjectId, rule_sou
                 || (walks.has(Keyword::SnowLandwalk) && land.supertypes.snow)
                 || (walks.has(Keyword::NonbasicLandwalk) && !land.supertypes.basic)
                 || (walks.has(Keyword::LegendaryLandwalk) && land.supertypes.legendary)
+                || (walks.has(Keyword::ArtifactLandwalk) && land.is(CardType::Artifact))
             )
         });
         if walked { return false; }

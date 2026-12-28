@@ -2623,11 +2623,14 @@ pub enum Keyword {
     /// takes it. Another permanent's "you may have that creature assign ..." is its `CardDef::damage_as_though_unblocked`, and one
     /// with no choice `LastingRuleKind::AssignsDamageAsThoughUnblocked`.
     MayAssignDamageAsThoughUnblocked = 97,
+    /// Artifact landwalk (CR 702.14): it can't be blocked as long as the defending player controls a land that is also an
+    /// artifact (CR 702.14c). Granted by Vectis Gloves.
+    ArtifactLandwalk = 98,
 }
 
 impl Keyword {
     /// Every supported landwalk variant (CR 702.14a), for effects referring to landwalk without a qualifier.
-    pub const ALL_LANDWALKS: [Keyword; 37] = [
+    pub const ALL_LANDWALKS: [Keyword; 38] = [
         Self::Plainswalk, Self::Islandwalk, Self::Swampwalk, Self::Mountainwalk, Self::Forestwalk,
         Self::NonbasicLandwalk, Self::LegendaryLandwalk, Self::SnowPlainswalk, Self::SnowIslandwalk,
         Self::SnowSwampwalk, Self::SnowMountainwalk, Self::SnowForestwalk, Self::SnowLandwalk, Self::Desertwalk,
@@ -2636,6 +2639,7 @@ impl Keyword {
         Self::SnowTownwalk, Self::SnowUrzaswalk,
         Self::Cavewalk, Self::Gatewalk, Self::Lairwalk, Self::Locuswalk, Self::Minewalk, Self::Planetwalk,
         Self::PowerPlantwalk, Self::Spherewalk, Self::Towerwalk, Self::Townwalk, Self::Urzaswalk,
+        Self::ArtifactLandwalk,
     ];
 
     /// Each landwalk naming a land type alone, and that land type (CR 702.14c, 205.3i): one for every land type
@@ -4275,7 +4279,7 @@ mod landwalk_keyword_tests {
             assert!(Keywords::of(&[walk]).has_landwalk());
             assert!(Keywords::LANDWALKS.has(walk));
         }
-        assert_eq!(Keywords::LANDWALKS.0.count_ones(), 37);
+        assert_eq!(Keywords::LANDWALKS.0.count_ones(), 38);
         assert_eq!(Keywords::of(&[Keyword::Flying]).for_effect(), Keywords::of(&[Keyword::Flying]));
     }
 
