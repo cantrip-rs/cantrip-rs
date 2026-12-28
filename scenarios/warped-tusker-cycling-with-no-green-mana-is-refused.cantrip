@@ -1,0 +1,28 @@
+# Warped Tusker's cycling costs {2}{G}: Mox Ruby, Mox Jet and Mox Pearl make three mana but none of it is green, so the cycling is
+# refused (CR 602.2b). The card stays in hand and no Eldrazi Spawn is created.
+
+[Bot1 Deck]
+Warped Tusker
+Mox Ruby
+Mox Jet
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Warped Tusker.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Battlefield = Mox Ruby; Mox Jet; Mox Pearl
