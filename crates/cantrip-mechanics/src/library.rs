@@ -2828,8 +2828,9 @@ pub fn you_mill_then_return_a_creature_card_to_the_battlefield<const N: u32>(g: 
     return_a_card_from_your_graveyard_to_the_battlefield(g, item, crate::select::creature_cards(crate::select::as_many_as_can(1)))
 }
 
-/// The choice and the move of the functions above that return a card to the battlefield: one card `rule` allows, from the graveyard as it stands, tapped or not.
-fn put_a_card_from_your_graveyard_onto_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection, tapped: bool) -> Result<(), Suspend> {
+/// The choice and the move of the functions above that return a card to the battlefield: one card `rule` allows, from the graveyard as it
+/// stands, tapped or not (CR 608.2d, 110.2a). Black Sun's Twilight returns a creature card tapped with it.
+pub fn put_a_card_from_your_graveyard_onto_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection, tapped: bool) -> Result<(), Suspend> {
     let you = item.controller;
     let graveyard = g.state().graveyard_cards(you).collect();
     if let Some(&card) = crate::choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?.first() {
