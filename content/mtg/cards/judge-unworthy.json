@@ -1,0 +1,6 @@
+{
+  "name": "Judge Unworthy",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Choose target attacking or blocking creature. Scry 3, then reveal the top card of your library. Judge Unworthy deals damage equal to that card's mana value to that creature."
+}
