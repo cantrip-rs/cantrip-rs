@@ -3110,6 +3110,16 @@ pub fn each_opponent_loses_life_lost_this_turn(g: &mut dyn Game, player: PlayerI
     g.lose_life_together(&losses)
 }
 
+/// "Each opponent loses 1 life for each creature card in their graveyard" (CR 119.3, 404.1, 101.4): each opponent's own creature
+/// cards are counted as the ability resolves, and the losses happen together. One Ring to Rule Them All and Origin of Black Widow
+/// print it.
+pub fn each_opponent_loses_life_for_each_creature_card_in_their_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
+    let losses: Vec<(PlayerId, i32)> = opponents.into_iter().map(|p| (p, crate::creature_cards_in_graveyard(g, p) as i32)).collect();
+    g.lose_life_together(&losses);
+    Ok(())
+}
+
 /// "Each opponent loses `N` life and you gain `N` life" (CR 119.3): every opponent still in the game loses it together, and the
 /// ability's controller gains `N`. Gollum, Riddle Master, Unholy Annex and Sneering Shadewriter print it of 2, and
 /// `each_opponent_loses_1_life_you_gain_1` is of 1.
@@ -5341,6 +5351,19 @@ pub fn you_may_untap_it_and_remove_it_from_combat(g: &mut dyn Game, item: &Stack
     if ask_may(g, item.controller, item.object, Purpose::Optional)? {
         g.untap(creature);
         g.remove_from_combat(creature);
+    }
+    Ok(())
+}
+
+/// "Sacrifice another creature. If you can't, this deals `N` damage to you" (CR 701.21a, 608.2c, 120.3): the sacrifice is no
+/// "may", so a player with another creature they can sacrifice chooses one, and only a player with none is dealt the damage, by
+/// the ability's source. Lord of the Pit (7) and the Demon token of Rite of Belzenlok (6) print it of their controller's upkeep.
+pub fn sacrifice_another_creature_or_be_dealt<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let rule = crate::select::another_creature_permanents(crate::select::as_many_as_can(1));
+    let sacrificed = may_sacrifice(g, item.controller, item.object, rule)?;
+    g.end_sentence();
+    if sacrificed.is_empty() {
+        g.damage(item.object, Target::Player(item.controller), N);
     }
     Ok(())
 }
@@ -7878,6 +7901,17 @@ pub fn plus_one_counter_on_target_then_double(g: &mut dyn Game, item: &StackItem
     g.add_counters(creature, CounterKind::PlusOne, 1);
     g.end_sentence();
     crate::double::counters(g, &[creature], CounterKind::PlusOne);
+    Ok(())
+}
+
+/// "Put a +1/+1 counter on target creature. That creature becomes an artifact in addition to its other types" (CR 122.1a, 205.1b):
+/// nothing with no legal target (CR 608.2b). The second sentence states no duration, so the type stays for as long as the creature
+/// is that object (CR 611.2a), whatever becomes of the source. Ashnod's Transmogrant and Phyrexian Scriptures' chapter I print it.
+pub fn plus_one_counter_on_target_that_becomes_an_artifact(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    g.add_counters(creature, CounterKind::PlusOne, 1);
+    g.end_sentence();
+    g.add_effect(item.object, creature, EffectKind::AddTypes(TypeSet::of(&[CardType::Artifact])), Duration::Indefinite);
     Ok(())
 }
 
