@@ -1,0 +1,45 @@
+# Ongoing Investigation: "Whenever one or more creatures you control deal combat damage to a player, investigate" (CR 603.2c). Bot1's two
+# Memnites attack Bot2 on turn 3 with no blockers and deal 2 combat damage in one combat damage step. That is one trigger, one Clue (not
+# two), and Bot2 goes 20 -> 18. The Memnites are still on the battlefield, so 6 permanents: two Moxen, the enchantment, two Memnites, the Clue.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Ongoing Investigation
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Ongoing Investigation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2; Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Clue Token.Token = True
+Stack.Count = 0
