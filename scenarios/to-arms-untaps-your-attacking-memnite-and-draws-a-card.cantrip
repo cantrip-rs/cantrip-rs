@@ -1,0 +1,36 @@
+# To Arms!: "Untap all creatures you control. Draw a card." Bot1's Memnite attacks on turn 3 (tapped); Bot1 casts To Arms! during combat with two Plains: the Memnite is untapped, stays attacking and deals 1 (20 -> 19); Bot1 draws (library 21 - 1 - 1 = 19).
+
+[Bot1 Deck]
+To Arms!
+Memnite
+Plains x6
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.To Arms!.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Graveyard = To Arms!
+Bot2.Life = 19
+Bot1.Library.Count = 19
