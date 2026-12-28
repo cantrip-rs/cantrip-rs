@@ -1,0 +1,55 @@
+# Artificial Evolution changes Knight to Elf in the text of the spell (CR 612.2): the Saga then makes 2/2 white Elves with vigilance, and chapter III
+# (T5) pumps the Elves, Llanowar Elves too, but not Silver Knight.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Silver Knight
+Llanowar Elves
+History of Benalia
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+White Knight
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(White Knight)
+Bot1.Hand.Silver Knight.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.History of Benalia.Cast(Ability: Without paying)
+Bot1.Hand.Artificial Evolution.Cast(Stack.History of Benalia; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Knight)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Token.Subtypes = Elf
+? Bot1.Battlefield.Elf Token.Keywords = Vigilance
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elf Token#2.Power = 4
+? Bot1.Battlefield.Elf Token#2.Toughness = 3
+? Bot1.Battlefield.Llanowar Elves.Power = 3
+? Bot1.Battlefield.Silver Knight.Power = 2

@@ -1,0 +1,71 @@
+# History of Benalia: chapters I and II each make a 2/2 white Knight with vigilance; Bot1's Memnite (a 1/1 Construct, not a Knight) is
+# not pumped by chapter III. Cast on T5 with three Plains, the Saga's lore counter reads 1 and Knight Token#1 appears (chapter I). On
+# T7 lore is 2 and Knight Token#2 appears (chapter II). On T9 lore is 3 and chapter III makes both Knights 4/3 until end of turn;
+# the Saga is then sacrificed after III. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Memnite
+History of Benalia
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.History of Benalia.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.History of Benalia.Counters.Lore = 1
+? Bot1.Battlefield.Knight Token.Power = 2
+? Bot1.Battlefield.Count = 6
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.History of Benalia.Counters.Lore = 2
+? Bot1.Battlefield.Count = 7
+? Bot1.Battlefield.Knight Token#2.Power = 2
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.History of Benalia = (absent)
+? Bot1.Battlefield.Knight Token#1.Power = 4
+? Bot1.Battlefield.Knight Token#2.Power = 4
+? Bot1.Battlefield.Knight Token#2.Toughness = 3
+? Bot1.Battlefield.Memnite.Power = 1
+
+[Expect]
+Bot1.Battlefield.History of Benalia = (absent)
+Bot1.Graveyard = History of Benalia
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Knight Token#1.Keywords = Vigilance
+Bot1.Battlefield.Knight Token#2.Keywords = Vigilance
+Stack.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "History of Benalia",
+  "manaCost": "{1}{W}{W}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Create a 2/2 white Knight creature token with vigilance.\nIII — Knights you control get +2/+1 until end of turn."
+}
