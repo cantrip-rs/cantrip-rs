@@ -1,0 +1,18 @@
+{
+  "name": "Duskwatch Recruiter",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Warrior Werewolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{2}{G}: Look at the top three cards of your library. You may reveal a creature card from among them and put it into your hand. Put the rest on the bottom of your library in any order.\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "backFace": {
+    "name": "Krallenhorde Howler",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Creature spells you cast cost {1} less to cast.\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature."
+  }
+}

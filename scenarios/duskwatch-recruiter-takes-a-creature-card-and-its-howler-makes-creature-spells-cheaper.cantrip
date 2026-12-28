@@ -1,0 +1,51 @@
+# {2}{G}: the top three cards are looked at, a creature card among them may be taken, the rest go to the bottom in the order chosen
+# (CR 401.4). Krallenhorde Howler takes {1} off creature spells and off no other (CR 601.2f): two mana pay for Centaur
+# Courser ({2}{G}), and two do not pay for Recollect ({2}{G}).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Duskwatch Recruiter
+Centaur Courser
+Giant Growth
+Recollect
+Island
+Memnite
+Swamp
+Plains
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Duskwatch Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Duskwatch Recruiter.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Island | Memnite; Swamp)
+Bot1.Arrange(Memnite | Swamp; Island)
+[T1 Bot1.Main2]
+? Bot1.Revealed = Memnite
+? Bot1.Hand = Centaur Courser; Giant Growth; Memnite; Recollect
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Krallenhorde Howler.Power = 3
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Recollect.Cast(Bot1.Graveyard.Black Lotus; Mana: short)
+Bot1.Hand.Centaur Courser.Cast
+? Bot1.Mana =
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Centaur Courser; Krallenhorde Howler; Mox Emerald; Mox Jet
