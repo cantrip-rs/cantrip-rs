@@ -1,0 +1,73 @@
+# Glass-Cast Heart's last ability sacrifices itself and thirteen Blood tokens. With Anointed Procession and Parallel Lives each
+# Vampire attack makes four: after three attacks there are twelve and it can't be activated; the fourth makes sixteen, so it
+# can, three Blood remain, Bot2 loses 13 and Bot1 gains 13.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Glass-Cast Heart
+Vampire of the Dire Moon
+Anointed Procession
+Swamp
+Parallel Lives
+Swamp x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Anointed Procession.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Glass-Cast Heart.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Vampire of the Dire Moon.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire of the Dire Moon > Bot2)
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire of the Dire Moon > Bot2)
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire of the Dire Moon > Bot2)
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Blood Token#12.Tapped = false
+? Bot1.Battlefield.Blood Token#13 = (absent)
+! Bot1.Battlefield.Glass-Cast Heart.Activate(Ability: Sacrifice; Cost: short)
+[T11 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire of the Dire Moon > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main2]
+? Bot1.Battlefield.Blood Token#16.Tapped = false
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Glass-Cast Heart.Activate(Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 3
+Bot1.Life = 37
+Bot1.Battlefield.Blood Token#3.Tapped = false
+Bot1.Battlefield.Blood Token#4 = (absent)
+Bot1.Battlefield.Glass-Cast Heart = (absent)
