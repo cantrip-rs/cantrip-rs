@@ -1721,6 +1721,7 @@ impl Game {
                     goaded: false,
                     producible: None,
                     blocking: false,
+                    alone_in_combat: false,
                     blocked_creatures: Default::default(),
                     blocking_creatures: Default::default(),
                     banded_creatures: Default::default(),

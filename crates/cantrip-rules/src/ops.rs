@@ -4356,6 +4356,7 @@ pub fn last_known_from(cx: &mut Cx, id: ObjectId, c: &Chars) -> LastKnown {
         goaded: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).is_some_and(|last| last.goaded),
         producible: cx.s().last_known(id).or_else(|| cx.s().phased_last_known(id)).and_then(|last| last.producible),
         blocking: cx.s().blockers.contains(&id),
+        alone_in_combat: attacker.is_some() && cx.s().attackers.len() == 1 || cx.s().blockers.contains(&id) && cx.s().blockers.len() == 1,
         blocked_creatures,
         blocking_creatures,
         banded_creatures,

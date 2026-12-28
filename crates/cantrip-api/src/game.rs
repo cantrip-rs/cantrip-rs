@@ -1367,6 +1367,12 @@ pub trait Query {
         self.state().last_known(id).is_some_and(|row| row.blocking)
     }
 
+    /// Whether a creature that has left the battlefield was attacking alone or blocking alone as it last was there (CR 506.5,
+    /// 603.10a), from its last-known information: two that left together were not alone.
+    fn was_alone_in_combat(&self, id: ObjectId) -> bool {
+        self.state().last_known(id).is_some_and(|row| row.alone_in_combat)
+    }
+
     /// Whether an attacking creature has been blocked (CR 509.1h): it stays blocked when its blockers leave.
     fn is_blocked(&self, id: ObjectId) -> bool {
         self.state().attackers.iter().any(|a| a.id == id && a.blocked)

@@ -3851,6 +3851,9 @@ pub struct LastKnown {
     /// It was a blocking creature (CR 509.1g) as it last was on the battlefield, even if every creature it blocked had left
     /// combat: `blocked_creatures` is empty then, so "whenever a blocking creature dies" asks this (`Query::was_blocking`).
     pub blocking: bool,
+    /// It was the only attacking creature, or the only blocking creature (CR 506.5), as it last was on the battlefield: "whenever a
+    /// creature dies, if it was attacking or blocking alone" asks this (`Query::was_alone_in_combat`).
+    pub alone_in_combat: bool,
     /// Exact incarnations this object was blocking, and creatures blocking it, at this snapshot (CR 608.2h, 113.7a).
     /// Runs of the existing immutable `GameState::members` arena; no fixed blocker limit or per-card remembered state.
     /// Source queries use these only after leaving its expected battlefield zone; current relationships stay separate.
