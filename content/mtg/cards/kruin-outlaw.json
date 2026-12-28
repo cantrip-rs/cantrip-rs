@@ -1,0 +1,24 @@
+{
+  "name": "Kruin Outlaw",
+  "manaCost": "{1}{R}{R}",
+  "type": "Creature — Human Rogue Werewolf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "First strike\nAt the beginning of each upkeep, if no spells were cast last turn, transform this creature.",
+  "keywords": [
+    "FirstStrike"
+  ],
+  "backFace": {
+    "name": "Terror of Kruin Pass",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Creature — Werewolf",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "Double strike\nWerewolves you control have menace. (A creature with menace can't be blocked except by two or more creatures.)\nAt the beginning of each upkeep, if a player cast two or more spells last turn, transform this creature.",
+    "keywords": [
+      "DoubleStrike"
+    ]
+  }
+}

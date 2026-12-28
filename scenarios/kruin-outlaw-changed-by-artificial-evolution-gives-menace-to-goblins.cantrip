@@ -1,0 +1,42 @@
+# "Werewolves" is a word of Terror of Kruin Pass's text (CR 612.2): changed to Goblin, Raging Goblin has menace.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Kruin Outlaw
+Mox Sapphire
+Raging Goblin
+Artificial Evolution
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kruin Outlaw.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Keywords = Haste
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Terror of Kruin Pass)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Werewolf)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Keywords = Haste; Menace
+Bot1.Battlefield.Terror of Kruin Pass.Subtypes = Goblin
+Bot1.Battlefield.Terror of Kruin Pass.Keywords = DoubleStrike; Menace
