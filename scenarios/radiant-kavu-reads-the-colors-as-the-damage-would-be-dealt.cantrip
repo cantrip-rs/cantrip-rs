@@ -1,0 +1,77 @@
+# Radiant Kavu's prevention is about whichever creatures are blue or black as they would deal combat damage, not a set fixed as it resolves (CR 611.2c
+# is about effects that change characteristics or control). On turn 4 a white Savannah Lions and a blue Snapcaster Mage (2/1 each) attack and Bot1's
+# Kavu ability resolves. Then Deathlace makes the Lions black, so its 2 damage is prevented, and Lifelace makes the Mage green, so its 2 damage is
+# dealt (20 -> 18).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Emerald
+Mox Ruby
+Mox Jet
+Radiant Kavu
+Deathlace
+Lifelace
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Savannah Lions
+Snapcaster Mage
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Radiant Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Snapcaster Mage.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions; Snapcaster Mage > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Radiant Kavu.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Deathlace.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Lifelace.Cast(Bot2.Battlefield.Snapcaster Mage)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Prevented = 2 Savannah Lions > Bot1 by Radiant Kavu
+
+[Expect]
+Bot1.Life = 18

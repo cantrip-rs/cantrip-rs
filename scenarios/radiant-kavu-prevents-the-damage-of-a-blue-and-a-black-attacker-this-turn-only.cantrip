@@ -1,0 +1,63 @@
+# Radiant Kavu ({R}{G}{W}): "Prevent all combat damage blue creatures and black creatures would deal this turn." On turn 4 Bot2 attacks with a blue
+# Snapcaster Mage and a black Gravecrawler (2/1 each): both deal their damage in the same step and all of it is prevented. On turn 6 the prevention
+# has ended (CR 514.2) and the same attack deals 4 (20 -> 16).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Radiant Kavu
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Sapphire
+Mox Sapphire
+Snapcaster Mage
+Gravecrawler
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Radiant Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Snapcaster Mage.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Snapcaster Mage; Gravecrawler > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Radiant Kavu.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+? Bot1.Life = 20
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Snapcaster Mage; Gravecrawler > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
