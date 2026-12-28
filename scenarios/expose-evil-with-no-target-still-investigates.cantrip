@@ -1,0 +1,31 @@
+# Expose Evil (CR 701.26a, 701.16a): "Tap up to two target creatures. Investigate." "Up to two" allows no target at all, so Bot1 casts it
+# with Mox Pearl and Mox Jet, chooses none, and the spell still resolves: one Clue is made.
+
+[Bot1 Deck]
+Expose Evil
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Expose Evil.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
