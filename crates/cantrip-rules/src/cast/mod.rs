@@ -14,13 +14,13 @@ use crate::{Cx, ops, R, static_rules, Stop};
 use crate::actions::stack_item;
 use crate::cast::announce::{
     announce_cast_option, announce_hybrids_as, announce_life, announce_optional, announce_order, announce_reduction,
-    announce_symbol_life_as, announce_twobrids_for, announce_x, cast_modes, cast_options, choose_additional,
+    announce_symbol_life_as, announce_twobrids_for, announce_x, ask_optional, cast_modes, cast_options, choose_additional,
     choose_one_additional, least_x, most_x, multikick_most, on_announced, paid_options_now, share_within, spell_x_mana,
     x_bound, x_only_zero, x_spent_as_the_text_says,
 };
 use crate::cast::as_cast::{back_face_of, cast_face, mutating_face_of, WithWords};
 use crate::cast::cost::{
-    add_extra_totals, apply_cost_changes_before_least, at_least, cast_way_costs, cost_additions, cost_change_sources,
+    add_extra_totals, apply_cost_changes_before_least, at_least, cast_way_costs, cost_additions, cost_change_sources, cost_options,
     granted_way_cost, kicker_total, lasting_changes, WayCosts, x_total,
 };
 use crate::cast::payable::{pay_with, pay_with_grantors};
@@ -462,6 +462,21 @@ pub(crate) fn cast(
         }
     }
 
+    // CR 601.2b, 118.8: the optional additional costs static abilities of permanents offer (the Defilers' "you may pay 2 life"),
+    // one after another, each paid as a part of its own and changing the spell's cost by itself. One that can't be paid with the
+    // life owed already is not asked about (CR 118.3, 119.4).
+    let mut options_added: Vec<(CostOrigin, Cost, Option<Asker>)> = Vec::new();
+    for (asker, worded, option) in cost_options(cx, &cost_change_sources(cx), cx, player, spell) {
+        let owed = option.cost.try_plus_life(cost.life() + extra.life() + u32::from(life));
+        if !owed.is_some_and(|owed| can_pay_other(cx, spell, player, &owed)) || !ask_optional(cx, player, spell, worded, cx.card(worded).labels.len(), true)? {
+            continue;
+        }
+        extra = add_extra_totals(extra, option.cost).ok_or(Stop::Cancel)?;
+        cost.mana = cost.mana.plus(&option.cost.mana);
+        options_added.push((CostOrigin::Imposed(asker.source), option.cost, Some(asker)));
+        cx.g.cast_changes.get_mut().push((spell, option.change));
+    }
+
     // CR 601.2b: what the parts that take something off the total take is chosen as their costs are, before X and any target
     // (`PayRule::less`): emerge's permanent (CR 702.119c), harmonize's creature (CR 702.180b), the cards a March exiles. What is
     // announced after them could still change the generic mana they come off (CR 601.2b-f): X, a kicker, the modes a payment
@@ -872,6 +887,7 @@ pub(crate) fn cast(
     // cast that cannot pay it is taken back.
     // Each asked as the spell itself but those a static ability of another permanent adds, asked as that ability.
     let mut extra_parts: Vec<_> = extra_parts.into_iter().map(|(origin, cost)| (origin, cost, None)).collect();
+    extra_parts.extend(options_added);
     extra_parts.extend(cost_additions(cx, &cost_change_sources(cx), player, Costed::Spell(spell)));
     let before = cost.mana;
     let halves = announce_hybrids_as(cx, player, spell, Costed::Spell(spell), &mut cost.mana, &targets, any)?;

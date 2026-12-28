@@ -2959,6 +2959,15 @@ advice offers no cast or activation whose payer controls too few permanents that
 before payment (CR 601.2a-g) can give them more, so it refuses only what could never be paid. The mana and life a static
 ability adds stay `CostDelta`'s.
 
+A static ability may instead offer an optional additional cost and a cheaper spell for it (CR 601.2b, 601.2f, `CardDef::cost_options`,
+a `CostOption`): the Defilers' "as an additional cost to cast green permanent spells, you may pay 2 life. Those spells cost {G} less to
+cast if you paid life this way". Each such ability that applies to the spell on the stack asks its caster once, right after the
+spell's own optional costs and whatever the spell is cast for (`cast::cost::cost_options`), unless what it asks could not be paid
+beside the life owed already (CR 118.3). One paid is a part of the total of its own (`CostOrigin::Imposed`), and its `change` is an
+effect of its own among the spell's (`Game::cast_changes`), so two Defilers' reductions are ordered as any others are. It is found
+with the other permanents that change costs (`cost_change_sources`). The hint of what looks payable judges the spell with the
+largest choices its caster could pay when it is not payable without (`cast::cost::looks_payable_by_options`).
+
 A cost change may be made by a resolving spell or ability for a duration rather than be a static ability (CR 611.2a/c:
 Armor Wars's "artifact spells you cast this turn cost {1} less to cast", Urza, Planeswalker's +2, Academy Loremaster's
 "spells they cast this turn cost {2} more"): an `EffectKind::SpellCostChange { card, index, player }` about the player,

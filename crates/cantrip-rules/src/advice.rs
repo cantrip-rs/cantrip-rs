@@ -10,7 +10,7 @@ use crate::activate::{activation_available, ability_text, ability_words, activat
 use crate::cast::announce::{at_least_x, most_x, x_only_zero};
 use crate::cast::announce::{with_defined_x, x_mana};
 use crate::cast::as_cast::cast_face;
-use crate::cast::cost::{cast_change, cast_changes, cost_addition_sources, mana_more, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value, loyalty_change};
+use crate::cast::cost::{cast_change, cast_changes, looks_payable_by_options, cost_addition_sources, mana_more, phyrexian_with_life, cast_parts, CastParts, change_total, judged_way, cost_changers, deltas, life_for_mana_value, loyalty_change};
 use crate::cast::payable::{cast_looks_covered, LooksCast, raised_x, spell_may_tap, x_available, x_payable};
 use crate::cast::as_cast::as_though_flash;
 use crate::permissions::{flash_cost_needed, judging_cast};
@@ -262,7 +262,10 @@ fn cast_looks_payable(advice: &Advice, player: PlayerId, option: &ActionOption, 
         let each = changes && targets_with_cast(cx.cards(), parts.def) && option.targets_required == 1 && !option.target_candidates.is_empty();
         judging_cast(cx, card, option.granted_by, player, || {
             let judge = |targets: &[Target]| cast_looks_covered(cx, a, player, card, parts.def, &cast, targets);
-            if each { option.target_candidates.iter().any(|&t| judge(&[t])) || option.targets_optional && judge(&[]) } else { judge(&[]) }
+            let looks = || if each { option.target_candidates.iter().any(|&t| judge(&[t])) || option.targets_optional && judge(&[]) } else { judge(&[]) };
+            // Else by paying what static abilities let its caster pay for a cheaper spell (the Defilers' 2 life).
+            looks()
+                || looks_payable_by_options(cx, advice.sources(), player, card, parts.face, &|cost| cost.try_plus_life(parts.life).is_some_and(|whole| other(&whole)), &looks)
         })
     })
 }

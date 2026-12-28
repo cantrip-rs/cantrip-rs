@@ -142,6 +142,74 @@ pub(crate) fn cost_additions_as(cx: &Cx, sources: &[ObjectId], q: &dyn Query, pl
     added
 }
 
+/// The optional additional costs static abilities let `player` pay to cast `spell` (CR 601.2b, 118.8, `CardDef::cost_options`), each
+/// with what it is asked as - the static ability of the permanent that has it, of the permanents `sources`
+/// (`cost_change_sources`) - and the card whose text it is, which words it. Read through `q`: the game, or the spell as it would
+/// be cast. Empty, so unallocated, in nearly every game.
+pub(super) fn cost_options(cx: &Cx, sources: &[ObjectId], q: &dyn Query, player: PlayerId, spell: ObjectId) -> Vec<(Asker, CardId, &'static CostOption)> {
+    let _others = (!sources.is_empty()).then(|| cx.others_text());
+    let mut options = Vec::new();
+    for &source in sources.iter().filter(|&&source| changes_cost_of(source, Costed::Spell(spell))) {
+        // A merged permanent's other components' are its own (CR 702.140e), each read as its own card's.
+        for (card, link) in cx.cards().texts_linked(cx.s(), source).filter(|&(card, _)| cost_changes_function(cx, source, card)) {
+            for (k, option) in cx.card(card).cost_options.iter().enumerate() {
+                let applies = match link {
+                    Some(link) => (option.applies)(&crate::merge::AsText { q, source, link }, source, player, spell),
+                    None => (option.applies)(q, source, player, spell),
+                };
+                if applies {
+                    options.push((Asker::rule(cx.cards(), cx.s(), source, player, link, card, RuleList::CostOptions, k), card, option));
+                }
+            }
+        }
+    }
+    options
+}
+
+/// Whether casting `card` as `face` looks payable (`looks`) with some of the optional additional costs static abilities let
+/// `player` pay (`cost_options`), each choice of them that `pays` says could be paid judged with what it takes off the total
+/// (`cast_change`). Only the largest choices are judged, since paying more of them never leaves more mana to pay. With more than
+/// six options it is said to without judging: a guess (`advice::looks_payable`) that may offer too much, never too little, the cast
+/// itself asking about every one.
+pub(crate) fn looks_payable_by_options(cx: &Cx, sources: &[ObjectId], player: PlayerId, card: ObjectId, face: Option<CardId>, pays: &dyn Fn(&Cost) -> bool, looks: &dyn Fn() -> bool) -> bool {
+    if sources.is_empty() {
+        return false;
+    }
+    // Asked of the spell the card would be, as what changes its cost is (`deltas_each`).
+    let view;
+    let as_face: &dyn Query = match face {
+        Some(face) => {
+            view = AsFace { cx, spell: card, face };
+            &view
+        }
+        None => cx,
+    };
+    let as_spell = spell_chars(cx, card, face).map(|chars| AsSpell { q: as_face, spell: card, chars });
+    let q: &dyn Query = match &as_spell {
+        Some(view) => view,
+        None => as_face,
+    };
+    let options = cost_options(cx, sources, q, player, card);
+    if options.len() > 6 {
+        return true;
+    }
+    let mut judged: Vec<u32> = Vec::new();
+    for chosen in (1..1u32 << options.len()).rev() {
+        if judged.iter().any(|with| with & chosen == chosen) {
+            continue;
+        }
+        let paid = || (0..options.len()).filter(move |n| chosen & (1 << n) != 0).map(|n| options[n].2);
+        if paid().try_fold(Cost::NONE, |sum, option| sum.try_and(option.cost)).is_some_and(|cost| pays(&cost)) {
+            judged.push(chosen);
+            let _changes: Vec<CastChange> = paid().map(|option| cast_change(cx, card, option.change)).collect();
+            if looks() {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 /// Whether a cost change a resolved spell or ability made still lasts (CR 611.2c, `EffectKind::SpellCostChange`): read from
 /// the effects in play, which nearly never hold one.
 pub(super) fn lasting_changes(cx: &Cx) -> bool {

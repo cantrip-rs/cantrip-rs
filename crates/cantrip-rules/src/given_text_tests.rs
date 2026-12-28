@@ -1218,6 +1218,7 @@ static RULES: CardDef = CardDef {
     activation_rules: &[|q, me, _, _, _| hear(q, me.source, "activation", true)],
     cost_changes: &[|q, source, _, _, _| hear(q, source, "cost change", CostDelta::NONE)],
     cost_additions: &[|q, source, _, _| hear(q, source, "cost addition", None)],
+    cost_options: &[CostOption { applies: |q, source, _, _| hear(q, source, "cost option", false), cost: Cost::NONE, change: CostDelta::NONE }],
     grants_pay_with: &[|q, source, _, _| hear(q, source, "pay with", PayWith::NONE)],
     ability_alternatives: &[|q, me, _, _, _| hear(q, me.source, "ability alternative", None)],
     spend_any_mana: &[|q, me, _| hear(q, me.source, "spend any", AnyMana::No)],
@@ -1425,7 +1426,7 @@ fn every_static_rule_asked_while_an_ability_of_its_object_is_read_is_its_own_tex
     let mut kinds: Vec<&str> = heard.iter().map(|(name, _)| *name).collect();
     kinds.sort_unstable();
     kinds.dedup();
-    assert_eq!(kinds.len(), 73, "every rule was asked: {kinds:?}");
+    assert_eq!(kinds.len(), 74, "every rule was asked: {kinds:?}");
 }
 
 /// "As this enters" and "you may have this enter as a copy" of the object itself, each telling what its text calls a Goblin.

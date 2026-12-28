@@ -710,7 +710,8 @@ pub struct Game {
     /// begins. Bookkeeping of a call.
     pub(crate) casting: Option<Casting>,
     /// The cost changes the cast of a spell makes itself (CR 601.2f), each effect's its own: what the permission it is cast by takes
-    /// off (`CastTerms::reduced`), and what the parts of its cost take off in mana of each type once what they take is chosen
+    /// off (`CastTerms::reduced`), what each optional additional cost its caster pays does to it (`CostOption::change`: the
+    /// Defilers), and what the parts of its cost take off in mana of each type once what they take is chosen
     /// (`PayRule::less_mana`: offering, CR 702.48a). Of the spell being cast, or of the card the advice judges as cast so
     /// (`cast::cost::cast_change`). Each is one of the spell's cost changes from then on (`deltas_each`), so whatever works out a
     /// total has it. Cleared as a cast begins. Bookkeeping of a call; empty, and nothing allocated, in nearly every cast.
