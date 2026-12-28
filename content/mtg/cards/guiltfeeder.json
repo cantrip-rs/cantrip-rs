@@ -1,0 +1,11 @@
+{
+  "name": "Guiltfeeder",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Horror",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "Fear (This creature can't be blocked except by artifact creatures and/or black creatures.)\nWhenever this creature attacks and isn't blocked, defending player loses 1 life for each card in their graveyard.",
+  "keywords": [
+    "Fear"
+  ]
+}

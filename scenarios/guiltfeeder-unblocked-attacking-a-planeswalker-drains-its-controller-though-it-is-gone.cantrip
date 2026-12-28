@@ -1,0 +1,49 @@
+# Guiltfeeder attacks Bot2's Jace Beleren and isn't blocked. With the trigger on the stack Bot2 exiles Guiltfeeder: the
+# defending player is still Jace's controller (CR 508.5), who loses 1 life for each card in their graveyard as the ability
+# resolves - the Black Lotus and the Swords to Plowshares just cast, two.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Guiltfeeder
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Jace Beleren
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Guiltfeeder.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Guiltfeeder > Jace Beleren)
+[T3 Bot1.DeclareBlockers]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Guiltfeeder)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 20
+? Exile = Guiltfeeder
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Swords to Plowshares; Black Lotus
