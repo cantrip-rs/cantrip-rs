@@ -1,0 +1,6 @@
+{
+  "name": "Retaliate",
+  "manaCost": "{2}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy all creatures that dealt damage to you this turn."
+}
