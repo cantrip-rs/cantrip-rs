@@ -1,0 +1,65 @@
+# Anointed Procession doubles the token of Furnace-Blessed Conqueror: each of the two gets a +1/+1 counter for each of the two on the
+# Conqueror, and both are sacrificed at the next end step.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Sun-Blessed Guardian
+Black Lotus
+Sol Ring
+Mana Vault
+Anointed Procession
+Mox Emerald
+Battlegrowth
+Battlegrowth
+Plains x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sun-Blessed Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Anointed Procession.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sun-Blessed Guardian.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Emerald.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Furnace-Blessed Conqueror)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Battlegrowth.Cast(Furnace-Blessed Conqueror)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Furnace-Blessed Conqueror)
+[T7 Bot1.Blockers]
+? Bot1.Battlefield.Furnace-Blessed Conqueror#2.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Furnace-Blessed Conqueror#3.Counters.PlusOnePlusOne = 2
+? Combat.Attackers.Count = 3
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Furnace-Blessed Conqueror.Token = (absent)
+Bot1.Battlefield.Count = 7
+Bot2.Life = 5
