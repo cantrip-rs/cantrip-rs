@@ -5583,6 +5583,15 @@ pub fn may_draw_a_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
     Ok(())
 }
 
+const MAY_DRAW_TWO: Question = Question::new("Draw", "draw two cards?", "", "Draw two", "Don't draw");
+
+/// "You may draw two cards" (CR 121.3, 608.2d): asked of the ability's controller, not offered a player who can't draw two cards
+/// (`may_draw`): both cards or neither. Consecrated Sphinx, Drelnoch and Infiltration Lens print it.
+pub fn may_draw_two(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    may_draw(g, item.controller, item.object, 2, &MAY_DRAW_TWO)?;
+    Ok(())
+}
+
 const PAY_OR_THEY_MAY_DRAW: Question = Question::new("Pay", "pay {cost}, or the ability's controller may draw a card?", "", "Pay {cost}", "Don't pay");
 
 /// "You may draw a card unless that player pays `cost`" (CR 118.12a, 608.2d, 121.3), for a trigger about a player
