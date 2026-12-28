@@ -1,0 +1,66 @@
+# Iymrith, Desert Doom: "Iymrith has ward {4} as long as it's untapped." (CR 702.21a) and "Whenever Iymrith deals combat damage to
+# a player, draw a card. Then if you have fewer than three cards in hand, draw cards equal to the difference." (CR 608.2c). Bot2's
+# first Shock at the untapped Iymrith is countered by ward; the second, at the tapped one on turn 3, triggers none. With an empty
+# hand the damage draws one and then two; on turn 5, with four cards in hand, it draws the one alone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Iymrith, Desert Doom
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Iymrith, Desert Doom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Iymrith, Desert Doom)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Attack(Iymrith, Desert Doom > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Iymrith, Desert Doom)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+Bot1.Attack(Iymrith, Desert Doom > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 10
+Bot1.Hand.Count = 5
+Bot1.Battlefield.Iymrith, Desert Doom.Keywords = Flying
