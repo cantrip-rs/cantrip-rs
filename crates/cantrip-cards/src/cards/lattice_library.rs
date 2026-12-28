@@ -3,18 +3,9 @@ use cantrip_mechanics::{effects, tokens, triggers};
 use cantrip_oracle as oracle;
 
 /// "When this enchantment enters and whenever you cast your first spell with {X} in its mana cost each turn" (CR 603.2, 603.6a): one
-/// ability with two events. The first such spell is the first cast this turn, whether or not this enchantment was there to see it (the
-/// ruling): its own controller cast no other before it (`casts_by`), this enchantment's own spell included.
+/// ability with two events, `this_enters` and `first_spell_with_x_you_cast`.
 fn this_enters_or_you_cast_your_first_spell_with_x(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    if let Some(entered) = triggers::this_enters(q, me.source, event) {
-        return Some(entered);
-    }
-    let fired = triggers::you_cast_a_spell_with_x_in_its_mana_cost(q, me, event)?;
-    let Target::Object(spell) = fired.subject else { return None };
-    if q.history().casts_by(me.controller).any(|c| c.spell != spell && q.mana_cost(c.spell).x > 0) {
-        return None;
-    }
-    Some(fired)
+    triggers::this_enters(q, me.source, event).or_else(|| triggers::first_spell_with_x_you_cast(q, me, event))
 }
 
 /// "Create a 0/0 green and blue Fractal creature token. Put a number of +1/+1 counters on it equal to the number of study counters on

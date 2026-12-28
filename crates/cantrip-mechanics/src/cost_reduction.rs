@@ -145,6 +145,16 @@ pub fn first_spell_you_cast_this_turn(q: &dyn Query, spell: ObjectId, player: Pl
     kind(&q.chars(spell)) && !q.history().casts_by(player).any(|c| c.spell != spell && kind(&c.chars(q)))
 }
 
+/// Whether `spell` is the first spell with {X} in its mana cost `player` casts this turn (CR 107.3, 202.1, 601.2i): its mana
+/// cost has {X}, whatever was chosen for it, and no other spell they cast this turn had one - before the source came to the
+/// battlefield included (the rulings). An earlier spell is judged by its cost as it was cast (`Cast::chars`), not by what its
+/// card is once it has left the stack. Lattice Library, Nev, the Practical Dean, Owlin Spiralmancer and Zimone, Infinite
+/// Analyst print it.
+pub fn first_spell_with_x_you_cast_this_turn(q: &dyn Query, spell: ObjectId, player: PlayerId) -> bool {
+    let has_x = |id: ObjectId, chars: &Chars| mana_cost_of(&|card| q.card(card), q.obj(id), chars).x > 0;
+    has_x(spell, &q.chars(spell)) && !q.history().casts_by(player).any(|c| c.spell != spell && has_x(c.spell, &c.chars(q)))
+}
+
 /// "The first [kind] spell you cast each turn costs {`amount`} less to cast" (CR 601.2f, 118.7): up to that much generic mana of its
 /// total cost, after any increases; never a colored symbol, and not the mana cost or mana value of the spell. For the source's
 /// controller's spells only. Radagast of Rhosgobel (creature, {2}) and Serah Farron (legendary creature, {2}) print it.

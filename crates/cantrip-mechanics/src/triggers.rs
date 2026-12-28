@@ -5779,6 +5779,17 @@ pub fn first_spell_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<
 
 pub const YOU_CAST_YOUR_FIRST_SPELL: Trigger = when_asked(EventMask::SPELL_CAST, first_spell_you_cast);
 
+/// "Whenever you cast your first spell with {X} in its mana cost each turn" (CR 603.2, 601.2i):
+/// `you_cast_a_spell_with_x_in_its_mana_cost`, of the first such spell of the turn
+/// (`cost_reduction::first_spell_with_x_you_cast_this_turn`). The spell is the subject. Lattice Library, Nev, the Practical
+/// Dean, Owlin Spiralmancer and Zimone, Infinite Analyst print it.
+pub fn first_spell_with_x_you_cast(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let fired = you_cast_a_spell_with_x_in_its_mana_cost(q, me, event)?;
+    crate::cost_reduction::first_spell_with_x_you_cast_this_turn(q, fired.subject.object()?, me.controller).then_some(fired)
+}
+
+pub const YOU_CAST_YOUR_FIRST_SPELL_WITH_X: Trigger = when_asked(EventMask::SPELL_CAST, first_spell_with_x_you_cast);
+
 /// "Whenever you cast your first instant or sorcery spell each turn" (CR 603.2, 601.2i): an instant or sorcery its controller casts, no
 /// other one of either type having been cast by them this turn, one cast before this came to the battlefield included. Creature spells
 /// and other players' spells do not count, nor does a copy (CR 707.10). The spell is the subject. Aquatic Alchemist and Double Vision
