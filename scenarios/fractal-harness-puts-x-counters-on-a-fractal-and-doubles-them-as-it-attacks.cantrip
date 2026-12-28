@@ -1,0 +1,58 @@
+# Fractal Harness ({X}{2}{G}, equip {2}) cast with X = 2 under Doubling Season: two Fractal tokens, each given the 2 counters
+# doubled to 4, and Bot1 attaches the Harness to the first. When it attacks, doubling its 4 counters puts 4 more, which the
+# Season makes 8 (the ruling of 2021-04-16): 12 counters, while the other keeps 4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Doubling Season
+Fractal Harness
+Black Lotus
+Sol Ring
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fractal Harness.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Fractal Token#1)
+? Bot1.Battlefield.Fractal Token#1.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Fractal Token#2.Counters.PlusOnePlusOne = 4
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Fractal Token#1 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fractal Token#1.Counters.PlusOnePlusOne = 12
+? Bot1.Battlefield.Fractal Token#2.Counters.PlusOnePlusOne = 4
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 8
