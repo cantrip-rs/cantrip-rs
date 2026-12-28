@@ -1,0 +1,55 @@
+# Contagion Engine (CR 701.34a, its rulings): a -1/-1 counter on each creature of the target player alone, then {4}, {T} is two
+# whole proliferates with their own choices: the Hatchling is chosen both times (3 counters), the Crab only the second (2).
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Ornithopter
+Contagion Engine
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Kraken Hatchling
+Shorecomber Crab
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Kraken Hatchling.Cast
+Bot2.Hand.Shorecomber Crab.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Contagion Engine.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Contagion Engine.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Kraken Hatchling)
+Bot1.Target(Bot2.Battlefield.Kraken Hatchling; Bot2.Battlefield.Shorecomber Crab)
+
+[Expect]
+Bot2.Battlefield.Kraken Hatchling.Counters.MinusOneMinusOne = 3
+Bot2.Battlefield.Shorecomber Crab.Counters.MinusOneMinusOne = 2
