@@ -1,0 +1,51 @@
+# Mindstatic ({3}{U}): counter unless its controller pays {6}. Bot2 casts Lightning Bolt, a noncreature spell, at Bot1 and has only its Mountain
+# (tapped for the Bolt), so it cannot pay; the Bolt is countered (Bot1 stays at 20). A creature-only filter would refuse the Bolt.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Mindstatic
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mindstatic.Cast(Lightning Bolt)
+! Bot2.PayCost
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Mindstatic
