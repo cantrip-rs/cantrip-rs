@@ -1,0 +1,37 @@
+# Pyreswipe Hawk's expend trigger needs the sixth total mana spent on spells. Hawk alone spends five (Black Lotus, Mox Ruby, Mox
+# Emerald, Mountain paid 6 but the Hawk takes 5 and nothing else is cast), so no expend 6 happens and Bot2 keeps its Memnite.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Emerald
+Black Lotus
+Pyreswipe Hawk
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyreswipe Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Mountain; Mox Ruby; Mox Emerald; Pyreswipe Hawk

@@ -1,0 +1,43 @@
+# Pyreswipe Hawk's expend trigger: Hawk costs {3}{R}{R}, paid exactly by Sol Ring's two colorless and Black Lotus's three red, so
+# Bot1 has spent five mana on spells. Lightning Bolt's {R}, paid with a Mountain's red, is the sixth: Bot1 expends 6 and the
+# trigger takes Bot2's Memnite (an artifact) for as long as Bot1 controls the Hawk. The Bolt still resolves: 3 damage to Bot2.
+
+[Bot1 Deck]
+Mountain
+Sol Ring
+Black Lotus
+Pyreswipe Hawk
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Pyreswipe Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Life = 17

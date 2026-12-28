@@ -1,0 +1,12 @@
+{
+  "name": "Pyreswipe Hawk",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Elemental Bird",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying, haste\nWhenever this creature attacks, it gets +X/+0 until end of turn, where X is the greatest mana value among artifacts you control.\nWhenever you expend 6, gain control of up to one target artifact for as long as you control this creature. (You expend 6 as you spend your sixth total mana to cast spells during a turn.)",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
