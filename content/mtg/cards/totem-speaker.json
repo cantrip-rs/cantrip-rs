@@ -1,0 +1,8 @@
+{
+  "name": "Totem Speaker",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a Beast enters, you may gain 3 life."
+}
