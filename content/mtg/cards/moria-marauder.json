@@ -1,0 +1,11 @@
+{
+  "name": "Moria Marauder",
+  "manaCost": "{R}{R}",
+  "type": "Creature — Goblin Warrior",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Double strike\nWhenever a Goblin or Orc you control deals combat damage to a player, exile the top card of your library. You may play that card this turn.",
+  "keywords": [
+    "DoubleStrike"
+  ]
+}
