@@ -1,0 +1,6 @@
+{
+  "name": "Fodder Cannon",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}, Sacrifice a creature: This artifact deals 4 damage to target creature."
+}

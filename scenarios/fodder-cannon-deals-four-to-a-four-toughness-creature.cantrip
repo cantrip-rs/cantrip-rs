@@ -1,0 +1,47 @@
+# Fodder Cannon ({4}): "{4}, {T}, Sacrifice a creature: This artifact deals 4 damage to target creature." Bot2's Steel Wall (Defender, 4 toughness)
+# takes 4 and dies. Bot1 sacrifices its Memnite on turn 3, when Mountain, Mox Ruby, Mox Pearl and an Island pay {4}.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain
+Fodder Cannon
+Memnite
+Island x20
+[Bot2 Deck]
+Steel Wall
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fodder Cannon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Fodder Cannon.Activate(Bot2.Battlefield.Steel Wall)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Graveyard = Steel Wall
+Bot1.Graveyard = Memnite; Black Lotus
