@@ -1,0 +1,21 @@
+{
+  "name": "Westvale Abbey",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{5}, {T}, Pay 1 life: Create a 1/1 white and black Human Cleric creature token.\n{5}, {T}, Sacrifice five creatures: Transform this land, then untap it.",
+  "backFace": {
+    "name": "Ormendahl, Profane Prince",
+    "colorIndicator": [
+      "Black"
+    ],
+    "type": "Legendary Creature — Demon",
+    "power": 9,
+    "toughness": 7,
+    "oracleText": "Flying, lifelink, indestructible, haste",
+    "keywords": [
+      "Flying",
+      "Lifelink",
+      "Indestructible",
+      "Haste"
+    ]
+  }
+}
