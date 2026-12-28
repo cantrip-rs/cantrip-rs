@@ -1,0 +1,75 @@
+# Knight of Dusk ({1}{B}{B}) is cast by Bot1 on T5 with three Swamps. On T7 it attacks; Bot2's Memnite blocks it. Bot1 pays {B}{B} to destroy
+# the blocking Memnite. The refused target is Bot2's Grizzly Bears, which is not blocking the Knight.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Swamp
+Knight of Dusk
+Swamp
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#3.Activate(Ability: {B})
+Bot1.Hand.Knight of Dusk.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Knight of Dusk > Bot2)
+Bot2.Block(Memnite > Knight of Dusk)
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+! Bot1.Battlefield.Knight of Dusk.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Battlefield.Knight of Dusk.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Knight of Dusk; Swamp; Swamp; Swamp; Swamp
+Bot2.Battlefield = Forest; Forest; Forest; Grizzly Bears
+Bot2.Graveyard = Memnite
+Bot2.Life = 20
