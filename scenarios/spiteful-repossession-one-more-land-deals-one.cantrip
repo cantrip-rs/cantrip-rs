@@ -1,0 +1,52 @@
+# Spiteful Repossession deals damage to each opponent equal to how many more lands that opponent controls than its controller, and
+# creates a Treasure for each point of damage. On turn 7 Bot2 has three lands and Bot1 has two (Forest, Mountain), so Bot2 takes one
+# damage (life 20 to 19) and Bot1 gets one Treasure. Bot1 pays {4}{R} with Black Lotus (three red), Forest and Mountain.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Mountain
+Spiteful Repossession
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Spiteful Repossession.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot1.Life = 20
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
