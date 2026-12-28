@@ -971,6 +971,38 @@ pub fn count_you_control(q: &dyn LayerQuery, source: ObjectId, counts: &dyn Fn(&
     q.state().battlefield().iter().filter(|&&id| q.controller(id) == controller && counts(&q.chars(id))).count() as i32
 }
 
+/// How many permanents with the land subtype `TYPE` `controller` controls other than `entered` (CR 305.6): read through the
+/// layers and the words of `source`'s text (CR 612.2), and by subtype alone, as "five other Mountains" says no card type.
+fn others_of_land_type<const TYPE: u16>(q: &dyn Query, source: ObjectId, controller: PlayerId, entered: ObjectId) -> usize {
+    let wanted = word(q, source, TYPE);
+    q.state().battlefield().iter().filter(|&&id| id != entered && q.controller(id) == controller && q.chars(id).has_subtype(wanted)).count()
+}
+
+/// "Whenever a [land type] you control enters, if you control at least five other [land type]s" (CR 603.2, 603.4, 603.6a), as
+/// the matcher of the triggered ability, with `TYPE` from `sub`: about the permanent that entered, and the intervening "if"
+/// judged as it enters, "other" than that one - so permanents entering together each count the others, and the source need not
+/// be of the type. The effect asks again with `five_others_of_that_land_type` as it resolves. Roiling Canopy (Forest) and
+/// Valakut, the Molten Pinnacle (Mountain) print it.
+pub fn land_type_you_control_enters_with_five_others<const TYPE: u16>(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { new, to, .. }
+            if to.is(ZoneKind::Battlefield)
+                && q.controller(*new) == asker.controller
+                && q.chars(*new).has_subtype(word(q, asker.source, TYPE))
+                && others_of_land_type::<TYPE>(q, asker.source, asker.controller, *new) >= 5 =>
+        {
+            Fired::about(Target::Object(*new))
+        }
+        _ => None,
+    }
+}
+
+/// The intervening "if" of `land_type_you_control_enters_with_five_others` as the ability resolves (CR 603.4): five other than the
+/// one that entered, whether or not that one is still there.
+pub fn five_others_of_that_land_type<const TYPE: u16>(q: &dyn Query, item: &StackItem) -> bool {
+    matches!(item.subject, Target::Object(entered) if others_of_land_type::<TYPE>(q, item.object, item.controller, entered) >= 5)
+}
+
 /// Power and toughness each equal the number of a land subtype you control (CR 604.3, 613.4a).
 /// Nightmare and Korlash, Heir to Blackblade count Swamps and Eluge, the Shoreless Sea counts Islands; the subtype is read through the source's text.
 pub fn power_and_toughness_are_subtype_you_control<const SUBTYPE: u16>(q: &dyn LayerQuery, source: ObjectId, chars: &mut Chars) {
