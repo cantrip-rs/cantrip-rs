@@ -896,6 +896,18 @@ pub static GREEN_CENTAUR: CardDef = CardDef {
 /// The 3/3 green Centaur enchantment creature token (CR 111.1, 111.4). Fated Intervention and Pheres-Band Raiders make it.
 pub static CENTAUR_ENCHANTMENT: CardDef = CardDef { types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]), ..GREEN_CENTAUR };
 
+/// The 2/2 blue Bird enchantment creature token with flying (CR 111.4, 205.2a). Rise of Eagles and Aerie Worshippers make it.
+pub static BIRD_ENCHANTMENT: CardDef = CardDef { types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]), ..BLUE_BIRD };
+
+/// The 2/2 black Zombie enchantment creature token (CR 111.4, 205.2a). Forlorn Pseudamma makes it.
+pub static ZOMBIE_ENCHANTMENT: CardDef = CardDef { types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]), ..ZOMBIE };
+
+/// The 1/1 white Soldier enchantment creature token (CR 111.4, 205.2a). God-Favored General makes two of it.
+pub static SOLDIER_ENCHANTMENT: CardDef = CardDef { types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]), ..SOLDIER };
+
+/// The 3/1 red Elemental enchantment creature token with haste (CR 111.4, 205.2a, 702.10). Satyr Nyx-Smith makes it.
+pub static ELEMENTAL_ENCHANTMENT: CardDef = CardDef { types: TypeSet::of(&[CardType::Enchantment, CardType::Creature]), ..ELEMENTAL_3_1_RED_HASTE };
+
 /// The 3/2 colorless Vehicle artifact token with crew 1 (CR 111, 301.7, 702.122). Chandra, Spark Hunter and Mu Yanling, Wind Rider
 /// make it.
 pub static VEHICLE_CREW_1: CardDef = CardDef {
@@ -1181,6 +1193,17 @@ pub fn create_and_when_you_do(g: &mut dyn Game, item: &StackItem, def: &'static 
     let made = create(g, item.controller, def, count)?;
     for once in made_as_asked(g, &made, def).chunks_exact(count.max(1) as usize) {
         g.reflexive_trigger(item.object, item.controller, AbilityRef::delayed(item.ability.card, 0), Target::Object(once[0]));
+    }
+    Ok(())
+}
+
+/// "You may pay [payment]. If you do, create [count] [token]" (CR 118.12, 608.2c): the controller of the ability is asked as it
+/// resolves whether to pay, and the tokens are made under that player's control only on a yes; a declined or unpaid payment makes
+/// none. `question` is the card's own wording of the payment. Aerie Worshippers, Forlorn Pseudamma, God-Favored General,
+/// Pheres-Band Raiders and Satyr Nyx-Smith print it, each as an Inspired trigger.
+pub fn may_pay_to_create(g: &mut dyn Game, item: &StackItem, payment: Cost, question: &'static Question, def: &'static CardDef, count: u32) -> Result<(), Suspend> {
+    if g.may_pay(g.item_asker(item, item.controller), item.object, payment, question)? {
+        create(g, item.controller, def, count)?;
     }
     Ok(())
 }
