@@ -1,0 +1,42 @@
+# Pippin, Guard of the Citadel: vigilance (CR 702.20b): attacking doesn't tap Pippin, so after combat (in its controller's second
+# main phase) it can still tap for its ability (CR 602.2, 302.6). On turn 3 Pippin attacks alone and Bot2 has no creature to block
+# it: Bot2 takes 2 and Pippin stays untapped. Then Pippin's ability gives Memnite protection from creatures (named as it resolves),
+# and Pippin is tapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Pippin, Guard of the Citadel
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pippin, Guard of the Citadel.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Pippin, Guard of the Citadel)
+? Bot1.Battlefield.Pippin, Guard of the Citadel.Tapped = false
+[T3 Bot1.Main2]
+Bot1.Battlefield.Pippin, Guard of the Citadel.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Creature)
+? Bot1.Battlefield.Pippin, Guard of the Citadel.Tapped = true
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Pippin, Guard of the Citadel.Tapped = true

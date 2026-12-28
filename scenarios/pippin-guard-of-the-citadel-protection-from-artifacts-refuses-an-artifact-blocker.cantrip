@@ -1,0 +1,42 @@
+# Pippin, Guard of the Citadel: the card type is chosen as the ability resolves (CR 608.2d) and is any card type. Here Bot1
+# names Artifact for its Memnite (CR 205.2a, 702.16a): Bot2's own Memnite is an artifact creature, so it may not block it. Bot2
+# takes 1 from the unblocked Memnite.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Pippin, Guard of the Citadel
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pippin, Guard of the Citadel.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Pippin, Guard of the Citadel.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Name(Artifact)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+! Bot2.Block(Bot2.Battlefield.Memnite > Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
