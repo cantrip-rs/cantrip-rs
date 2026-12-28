@@ -387,11 +387,13 @@ pub enum Event {
     /// of it, or a payment as something resolves. One record for each source a payment took mana from, recorded as the
     /// payment is made, so a spell's come before its `Cast`: "using mana produced by [this]", "mana from a Treasure was spent
     /// to cast it" (`History::mana_spent_to_cast`). Only recorded.
-    /// `rider` is the "when that mana is spent" delayed ability the mana carried (`ManaFrom::rider`), 0 for none. `kinds` is
+    /// `rider` is the "when that mana is spent" delayed ability the mana carried (`ManaFrom::rider`), 0 for none, and `rides` the
+    /// card whose text that ability is, `CardId(0)` with none: "this mana" is asked by it (Opal Palace), as a number is used
+    /// again once its mana is gone and one source may have made mana with several cards' abilities (Thespian's Stage). `kinds` is
     /// what the source was as it produced the mana - snow (CR 107.4h), a Treasure, a creature (`ManaFrom::kinds`) - which the
     /// source itself no longer says: it may have changed or gone since. One event for each source, rider and `kinds`, so all
     /// of `mana` is of that or none of it: "mana from a Treasure" is asked of it (`History::mana_from_spent_to_cast`).
-    ManaSpent { player: PlayerId, source: ObjectId, on: ObjectId, cast: bool, mana: ManaTally, kinds: SourceKinds, rider: u32 },
+    ManaSpent { player: PlayerId, source: ObjectId, on: ObjectId, cast: bool, mana: ManaTally, kinds: SourceKinds, rider: u16, rides: CardId },
     /// Of the mana `player` spent to pay a cost of `on` (as `ManaSpent` says), `n` of the type `mana` paid its X, where only
     /// some mana may be spent on X ("Spend only black and/or red mana on X", CR 107.3, 601.2h): which mana pays which part
     /// of a cost is the payer's choice as it is paid, and the mana's own type, not one it was spent as though it were (CR

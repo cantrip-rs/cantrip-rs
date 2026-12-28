@@ -1463,11 +1463,12 @@ impl GameState {
     }
 
     /// A number for the delayed ability that will ride mana about to be produced (`DelayedWhen::ThatMana`): one no
-    /// waiting delayed ability or mana in a pool has, so that no other mana is told for that mana.
+    /// waiting delayed ability or mana in a pool has, so that no other mana is told for that mana. It fits 16 bits, as the
+    /// history keeps it (`Event::ManaSpent`): the lowest free once the highest is past them.
     pub fn new_mana_rider(&self) -> u32 {
-        let mut n = self.delayed.iter().filter_map(|d| d.when.rides_mana()).max().unwrap_or(0).wrapping_add(1);
+        let mut n = (self.delayed.iter().filter_map(|d| d.when.rides_mana()).max().unwrap_or(0) + 1) % (1 << 16);
         while n == 0 || self.mana_rider_used(n) {
-            n = n.wrapping_add(1);
+            n = (n + 1) % (1 << 16);
         }
         n
     }

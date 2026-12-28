@@ -281,10 +281,10 @@ fn two_riders_of_one_source_are_a_choice_and_each_pays_as_chosen() {
         resolve(&mut g);
         assert_eq!(riders(&g), vec![(probe, kept, 1)], "the rider not chosen is left in the pool");
         assert!(
-            g.log.iter().any(|rec| matches!(rec.event, Event::ManaSpent { source, cast: true, rider, .. } if source == probe && rider == spent)),
-            "the history says which rider was spent"
+            g.log.iter().any(|rec| matches!(rec.event, Event::ManaSpent { source, cast: true, rider, rides, .. } if source == probe && u32::from(rider) == spent && rides == g.cards.id_of(&PROBE))),
+            "the history says which rider was spent, and whose text it is"
         );
-        assert!(!g.log.iter().any(|rec| matches!(rec.event, Event::ManaSpent { rider, .. } if rider == kept)), "and not the other");
+        assert!(!g.log.iter().any(|rec| matches!(rec.event, Event::ManaSpent { rider, .. } if u32::from(rider) == kept)), "and not the other");
         assert_eq!(g.state.player(YOU).life, if gains { life + 1 } else { life - 1 }, "only the spent rider's ability triggered");
         assert!(g.state.battlefield().iter().any(|&id| g.state.obj(id).card == g.cards.id_of(&IMP)), "the Imp resolved");
         let done = g.at;

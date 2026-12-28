@@ -712,7 +712,9 @@ fn record_spent(cx: &mut Cx, player: PlayerId, on: ObjectId, cast: bool, taken: 
         by[at].3.add(t.mana, t.n);
     }
     for (source, rider, kinds, mana) in by {
-        cx.record(Event::ManaSpent { player, source, on, cast, mana, kinds, rider });
+        let rides = cx.s().delayed.iter().find(|d| rider != 0 && d.when.rides_mana() == Some(rider)).map_or(CardId(0), |d| d.ability.card);
+        // A rider's number fits (`GameState::new_mana_rider`).
+        cx.record(Event::ManaSpent { player, source, on, cast, mana, kinds, rider: rider as u16, rides });
     }
 }
 

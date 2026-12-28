@@ -2129,7 +2129,7 @@ fn that_mana_spent(cx: &Cx, rider: u32, event: &Event) -> u32 {
     cx.g.log[since..].iter().rev()
         .take_while(|r| r.turn == cx.s().turn.number)
         .filter_map(|r| match r.event {
-            Event::ManaSpent { on, cast, mana, rider: r, .. } if on == paid_for && cast == casting && r == rider => Some(mana.total()),
+            Event::ManaSpent { on, cast, mana, rider: r, .. } if on == paid_for && cast == casting && u32::from(r) == rider => Some(mana.total()),
             _ => None,
         })
         .sum()

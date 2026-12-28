@@ -2022,7 +2022,7 @@ impl<'s> Run<'s> {
             if let Event::ManaSpent { player, source, on, mana, kinds, rider, .. } = record.event
                 && player == casting.player
             {
-                records.push((on, source, kinds, rider, mana));
+                records.push((on, source, kinds, u32::from(rider), mana));
             }
         }
         let Some((spends, before)) = pool_spends(&self.game, casting.player, casting.began_mark) else {
