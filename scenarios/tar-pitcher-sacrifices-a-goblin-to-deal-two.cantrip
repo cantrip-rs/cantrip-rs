@@ -1,0 +1,39 @@
+# Tar Pitcher can't pay {T} on the turn it is cast. On Bot1's next turn it may not sacrifice Shield Sphere, sacrifices
+# Raging Goblin, and deals 2 to Bot2.
+
+[Bot1 Deck]
+Gleemox x5
+Tar Pitcher
+Raging Goblin
+Shield Sphere
+Mountain x13
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tar Pitcher.Cast
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Tar Pitcher.Activate(Bot2; Cost: short)
+[T3 Bot1.Main1]
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Battlefield.Tar Pitcher.Activate(Bot2)
+! Bot1.Choose(Shield Sphere)
+Bot1.Choose(Raging Goblin)
+? Bot1.Battlefield.Tar Pitcher.Tapped = true
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Raging Goblin

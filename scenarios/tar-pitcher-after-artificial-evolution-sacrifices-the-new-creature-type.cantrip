@@ -1,0 +1,44 @@
+# Artificial Evolution changes Goblin to Construct in Tar Pitcher's text (CR 612.2): Memnite, a Construct, may be
+# sacrificed to its ability, and Raging Goblin, a Goblin, may not.
+
+[Bot1 Deck]
+Gleemox x5
+Tar Pitcher
+Raging Goblin
+Artificial Evolution
+Memnite
+Mountain x13
+
+[Bot2 Deck]
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tar Pitcher.Cast
+Bot1.Hand.Raging Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Tar Pitcher)
+Bot1.Modes(Goblin)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tar Pitcher.Activate(Bot2)
+! Bot1.Choose(Raging Goblin)
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Graveyard = Memnite; Artificial Evolution
+Bot1.Battlefield.Raging Goblin.Tapped = false
+Bot2.Life = 18
