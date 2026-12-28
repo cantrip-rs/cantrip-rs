@@ -1,0 +1,154 @@
+# Gimli (CR 603.12, 700.4): each other creature of yours that dies (Viscera Seer's sacrifices) puts a +1/+1 counter on him, and he
+# is indestructible from the second death this turn. The third resolution, and only it, has him fight up to one creature you
+# don't control, chosen as that reflexive ability goes on the stack; a fourth death only adds a counter. On the next turn
+# the indestructibility is gone. The count starts again each turn: on turn 7 two Goblin tokens and the Seer itself die, tokens
+# counting too, and at the third resolution "up to one" lets Bot1 choose no creature.
+
+[Bot1 Deck]
+Gleemox
+Black Lotus
+Gimli, Mournful Avenger
+Memnite
+Memnite
+Memnite
+Viscera Seer
+Ornithopter
+Dragon Fodder
+Forest x20
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gimli, Mournful Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gimli, Mournful Avenger.Types = Creature
+? Bot1.Battlefield.Gimli, Mournful Avenger.Supertypes = Legendary
+? Bot1.Battlefield.Gimli, Mournful Avenger.Subtypes = Dwarf; Warrior
+? Bot1.Battlefield.Gimli, Mournful Avenger.Power = 3
+? Bot1.Battlefield.Gimli, Mournful Avenger.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gimli, Mournful Avenger.Keywords = (absent)
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gimli, Mournful Avenger.Keywords = Indestructible
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Hill Giant
+? Bot1.Battlefield.Gimli, Mournful Avenger.Power = 6
+? Bot1.Battlefield.Gimli, Mournful Avenger.Damage = 3
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Gimli, Mournful Avenger.Power = 7
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Gimli, Mournful Avenger.Keywords = (absent)
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gimli, Mournful Avenger.Keywords = (absent)
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Goblin Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gimli, Mournful Avenger.Keywords = Indestructible
+Bot1.Battlefield.Viscera Seer.Activate
+Bot1.Choose(Viscera Seer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Gimli, Mournful Avenger.Power = 10
+Bot1.Battlefield.Gimli, Mournful Avenger.Damage = 0
+Bot2.Battlefield.Memnite.Damage = 0
