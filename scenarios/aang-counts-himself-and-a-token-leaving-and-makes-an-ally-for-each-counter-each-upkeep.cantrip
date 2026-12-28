@@ -1,0 +1,82 @@
+# Aang, Airbending Master bounced alone is himself a creature you control leaving without dying: one counter. Cast again he
+# airbends your Memnite, the second, so your upkeep makes two Allies. One of those tokens bounced is a third counter, though it
+# ceases to exist: the next upkeep makes three more.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Memnite
+Aang, Airbending Master
+Island
+Island
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Unsummon
+Unsummon
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aang, Airbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Aang, Airbending Master)
+Bot2.Pass
+Bot1.Pass
+? Stack = Aang, Airbending Master
+Bot2.Pass
+Bot1.Pass
+? Bot1.Experience = 1
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Ally Token = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aang, Airbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Experience = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Ally Token#2.Power = 1
+? Bot1.Battlefield.Ally Token#3 = (absent)
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Ally Token#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Experience = 3
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Ally Token#4.Power = 1
+Bot1.Battlefield.Ally Token#5 = (absent)

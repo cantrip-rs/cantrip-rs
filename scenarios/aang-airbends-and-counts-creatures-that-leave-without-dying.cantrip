@@ -1,0 +1,97 @@
+# Aang airbends the opponent's Grizzly Bears (no experience: not yours). Devastation Tide later returns Aang and both Memnites
+# at once, which is one "one or more" trigger. Cast again, he airbends your own Ornithopter (a second counter), and at your
+# upkeep there is one Ally for each of the two counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Memnite
+Memnite
+Aang, Airbending Master
+Black Lotus
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Forest
+Mox Emerald
+Grizzly Bears
+Black Lotus
+Devastation Tide
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite#1.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aang, Airbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot1.Experience = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Devastation Tide.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 1
+[T5 Bot1.Upkeep]
+? Bot1.Battlefield.Ally Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aang, Airbending Master.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Experience = 2
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Experience = 2
+Bot1.Battlefield.Ally Token#1.Colors = White
+Bot1.Battlefield.Ally Token#2.Power = 1
+Bot1.Battlefield.Ally Token#3 = (absent)
