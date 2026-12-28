@@ -1,0 +1,48 @@
+# Pack's Betrayal, {2}{R}: "Gain control of target creature until end of turn. Untap that creature. It gains haste until end of
+# turn. If you control a Wolf or Werewolf, scry 2." Bot2's Snarling Wolf is stolen on turn 5. It is a Wolf Bot1 controls when the
+# spell resolves, so the scry 2 happens (CR 608.2c): Bot1 keeps Lightning Bolt on top, with Island under it. On turn 6 the Wolf is
+# Bot2's again, without haste (CR 611.2a).
+
+[Bot1 Deck]
+Mountain x3
+Pack's Betrayal
+Mountain x3
+Mountain x2
+Island
+Lightning Bolt
+Mountain x9
+
+[Bot2 Deck]
+Forest
+Snarling Wolf
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Snarling Wolf.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pack's Betrayal.Cast(Bot2.Battlefield.Snarling Wolf)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Lightning Bolt | Island)
+? Bot1.Battlefield.Snarling Wolf.Tapped = false
+? Bot1.Battlefield.Snarling Wolf.Keywords = Haste
+Bot1.Attack(Snarling Wolf > Bot2)
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Snarling Wolf.Keywords = (absent)
+? Bot1.Battlefield.Snarling Wolf = (absent)
+
+[Expect]
+Bot1.Graveyard = Pack's Betrayal
+Bot1.Library.Count = 11
+Bot1.Library.Top = Lightning Bolt
+Bot2.Battlefield = Forest; Snarling Wolf

@@ -1,0 +1,42 @@
+# Pack's Betrayal's scry needs a Wolf or Werewolf that you control. Bot2's Snarling Wolf does not count for Bot1: Pack's Betrayal
+# stealing Bot2's Memnite does not scry, and Bot1's library top stays Island (CR 109.4, 608.2c).
+
+[Bot1 Deck]
+Mountain x3
+Pack's Betrayal
+Mountain x3
+Mountain x2
+Island
+Lightning Bolt
+Mountain x9
+
+[Bot2 Deck]
+Memnite
+Snarling Wolf
+Forest x18
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Snarling Wolf.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pack's Betrayal.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Library.Top = Island
+
+[Expect]
+Bot1.Graveyard = Pack's Betrayal
+Bot1.Library.Count = 11
+Bot1.Library.Top = Island
+Bot1.Battlefield = Mountain; Mountain; Mountain; Memnite
