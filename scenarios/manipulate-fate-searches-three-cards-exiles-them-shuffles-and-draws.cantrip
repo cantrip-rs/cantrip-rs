@@ -1,0 +1,44 @@
+# Manipulate Fate ({1}{U}): "Search your library for three cards, exile them, then shuffle. Draw a card." On turn 1 Bot1 pays with Mox
+# Sapphire and an Island. Two cards or four are refused (three cards must be found, CR 701.23d), then Grizzly Bears, Swamp and Plains are exiled
+# and the library is shuffled, so the card the spell draws is one of the ten Islands. Turn 3 draws one more, so the hand is 6 cards: Mox Ruby,
+# Mox Emerald, Mox Pearl, Island, and the two cards drawn. Bot2's library is not searched.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Manipulate Fate
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Island
+Grizzly Bears
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Manipulate Fate.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears; Swamp)
+! Bot1.Search(Grizzly Bears; Swamp; Plains; Island)
+Bot1.Search(Grizzly Bears; Swamp; Plains)
+? Bot1.Mana =
+[T3 Bot1.Main1]
+
+[Expect]
+Exile = Grizzly Bears; Swamp; Plains
+Bot1.Library.Count = 8
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0
+Bot2.Library.Count = 12
+Bot1.Hand.Count = 6
+Bot1.Revealed = (absent)
