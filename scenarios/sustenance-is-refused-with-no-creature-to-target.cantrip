@@ -1,0 +1,32 @@
+# Sustenance with no creature on the battlefield: the ability needs a target creature (CR 115.1), and none exists, so it is not offered and the
+# Forest is not sacrificed (CR 602.2b). Black Lotus pays {1}{G} on turn 1 and the Forest stays in play.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Sustenance
+Plains
+Plains
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sustenance.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sustenance.Activate(Sacrifice: Forest)
+? Bot1.Battlefield.Forest.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Graveyard = Black Lotus
