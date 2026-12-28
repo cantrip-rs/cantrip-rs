@@ -1,0 +1,41 @@
+# Dragon Fodder's two Goblins enter together, and Alliance triggers for each. The mode chosen for the first trigger can't be chosen for
+# the second ("that hasn't been chosen this turn"): one +1/+1 counter and one tapped Treasure, no life.
+
+[Bot1 Deck]
+Gleemox x4
+Gala Greeters
+Dragon Fodder
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gala Greeters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Put a +1/+1 counter on this creature.)
+! Bot1.Modes(Put a +1/+1 counter on this creature.)
+Bot1.Modes(Create a tapped Treasure token.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Gala Greeters.Power = 2
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Treasure Token#2 = (absent)

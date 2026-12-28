@@ -1,0 +1,49 @@
+# "One that hasn't been chosen this turn" is read for each Gala Greeters alone. The second Greeters makes the first one gain 2 life.
+# When Memnite enters, the second Greeters may still choose the life, but the first may not.
+
+[Bot1 Deck]
+Gleemox x4
+Gala Greeters
+Gala Greeters
+Memnite
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Gala Greeters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Gala Greeters.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(You gain 2 life.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Modes(You gain 2 life.)
+Bot1.Modes(Put a +1/+1 counter on this creature.)
+Bot1.Modes(You gain 2 life.)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot1.Battlefield.Gala Greeters#1.Power = 2
+Bot1.Battlefield.Gala Greeters#2.Power = 1
+Bot1.Battlefield.Treasure Token = (absent)
