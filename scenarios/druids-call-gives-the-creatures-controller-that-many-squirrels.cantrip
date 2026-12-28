@@ -1,0 +1,53 @@
+# Druid's Call: "Whenever enchanted creature is dealt damage, its controller creates that many 1/1 green Squirrel creature
+# tokens." Bot2 has taken Bot1's Memnite with Control Magic; Bot1 enchants it and Bolts it: it dies, and Bot2, who last
+# controlled it, not its owner, gets three Squirrels for the 3 damage dealt to its toughness of 1.
+
+[Bot1 Deck]
+Memnite
+Mox Emerald
+Mox Jet
+Mox Ruby
+Druid's Call
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Druid's Call.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 4
+Bot2.Battlefield.Squirrel Token#3.Power = 1
+Bot2.Battlefield.Squirrel Token#3.Toughness = 1
+Bot2.Battlefield.Squirrel Token#3.Colors = Green
+Bot2.Battlefield.Squirrel Token#3.Subtypes = Squirrel
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Druid's Call; Memnite; Lightning Bolt
