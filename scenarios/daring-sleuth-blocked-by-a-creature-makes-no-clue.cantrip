@@ -1,0 +1,75 @@
+# Daring Sleuth, transformed on turn 5 as Bearer of Overwhelming Truths (3/2), attacks Bot2, which blocks with its Thraben Inspector (1/2).
+# The combat damage goes to the creature, not to a player: Bot2 stays at 20 and Bot1 gets no Clue. The Inspector dies to 3 damage.
+
+[Bot1 Deck]
+Island
+Plains
+Black Lotus
+Thraben Inspector
+Daring Sleuth
+Island
+Plains
+Island x20
+
+[Bot2 Deck]
+Plains
+Island
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Daring Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Bearer of Overwhelming Truths > Bot2)
+Bot2.Block(Thraben Inspector > Bearer of Overwhelming Truths)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Island; Plains; Thraben Inspector; Bearer of Overwhelming Truths

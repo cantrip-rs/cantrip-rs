@@ -1,0 +1,76 @@
+# Daring Sleuth: the front face has no prowess. Bot1 casts two noncreature spells (Mox Pearl, Mox Jet) on turn 3 and the Sleuth stays
+# 2/1. The Clue sacrifice on turn 5 transforms it to Bearer of Overwhelming Truths, 3/2 with prowess (CR 702.108a): one more
+# noncreature spell, Mox Sapphire, makes it 4/3 until end of turn, and on turn 7 it is 3/2 again.
+
+[Bot1 Deck]
+Island
+Plains
+Black Lotus
+Daring Sleuth
+Thraben Inspector
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Mountain x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Daring Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Daring Sleuth.Power = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bearer of Overwhelming Truths.Power = 3
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bearer of Overwhelming Truths.Power = 4
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bearer of Overwhelming Truths.Power = 3
+Bot1.Battlefield.Bearer of Overwhelming Truths.Toughness = 2
