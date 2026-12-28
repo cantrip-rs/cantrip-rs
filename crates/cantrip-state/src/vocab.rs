@@ -3030,6 +3030,7 @@ counter_kinds! {
     Winch = 231, "winch", "Winch";
     Theft = 232, "theft", "Theft";
     Enlightened = 233, "enlightened", "Enlightened";
+    Ribbon = 234, "ribbon", "Ribbon";
 }
 
 impl CounterKind {
@@ -4195,10 +4196,10 @@ mod carrion_counter_tests {
         assert_eq!(CounterKind::Bait as usize, 115);
         assert_eq!(CounterKind::Gold as usize, 116);
         assert_eq!(CounterKind::Bloodline as usize, 117);
-        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231), (CounterKind::Theft, 232), (CounterKind::Enlightened, 233)] {
+        for (kind, id) in [(CounterKind::Acorn, 118), (CounterKind::Isolation, 175), (CounterKind::Winch, 231), (CounterKind::Theft, 232), (CounterKind::Enlightened, 233), (CounterKind::Ribbon, 234)] {
             assert_eq!(kind as usize, id);
         }
-        assert_eq!(CounterKind::COUNT, 234);
+        assert_eq!(CounterKind::COUNT, 235);
         assert!(!CounterKind::POWER_TOUGHNESS.iter().any(|(kind, _, _)| *kind == carrion));
     }
     #[test]
