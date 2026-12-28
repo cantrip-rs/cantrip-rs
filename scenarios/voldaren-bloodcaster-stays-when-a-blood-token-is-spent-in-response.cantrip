@@ -1,0 +1,62 @@
+# The fifth Blood token puts the last ability on the stack. One token is sacrificed for its own ability in response, and with four
+# as it resolves Voldaren Bloodcaster doesn't transform (the ruling).
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Sol Ring
+Ashnod's Altar
+Voldaren Bloodcaster
+Memnite
+Memnite
+Memnite
+Swamp
+Ornithopter
+Ornithopter
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Voldaren Bloodcaster.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+[T7 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+[T9 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Blood Token#1.Activate
+Bot1.Choose(Swamp)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Voldaren Bloodcaster.Power = 2
+Bot1.Battlefield.Count = 8

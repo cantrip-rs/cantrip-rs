@@ -1,0 +1,104 @@
+# Each nontoken creature of its controller that dies makes a Blood token; the fifth transforms Voldaren Bloodcaster, the fourth
+# doesn't. Bloodbat Summoner makes one Blood a 2/2 black Bat with flying and haste that is still a Blood artifact, for good;
+# made a Goblin too, once Artificial Evolution has changed the word, it is still a Bat. A Plant token and Bot2's Blood token don't count.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Sol Ring
+Ashnod's Altar
+Voldaren Bloodcaster
+Ornithopter
+Memnite
+Khalni Garden
+Phyrexian Walker
+Shield Sphere
+Memnite
+Mox Sapphire
+Artificial Evolution
+Swamp x20
+
+[Bot2 Deck]
+Mox Ruby
+Voldaren Epicure
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Voldaren Bloodcaster.Cast
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Voldaren Epicure.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Khalni Garden.Play
+[T5 Bot1.Main1]
+? Bot2.Battlefield = Blood Token; Mox Ruby; Voldaren Epicure
+? Bot1.Battlefield = Ashnod's Altar; Blood Token; Blood Token; Khalni Garden; Mox Jet; Plant Token; Sol Ring; Voldaren Bloodcaster
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Phyrexian Walker)
+[T7 Bot1.Main1]
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Shield Sphere)
+[T9 Bot1.Main1]
+? Bot1.Battlefield = Ashnod's Altar; Blood Token; Blood Token; Blood Token; Blood Token; Khalni Garden; Mox Jet; Plant Token; Sol Ring; Voldaren Bloodcaster
+? Bot1.Battlefield.Voldaren Bloodcaster.Power = 2
+? Bot1.Battlefield.Voldaren Bloodcaster.Keywords = Flying
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloodbat Summoner.Power = 3
+? Bot1.Battlefield.Bloodbat Summoner.Keywords = Flying
+[T9 Bot1.BeginCombat]
+! Bot1.Target(Bot1.Battlefield.Plant Token)
+! Bot1.Target(Bot1.Battlefield.Mox Jet)
+! Bot1.Target(Bot2.Battlefield.Blood Token)
+Bot1.Target(Bot1.Battlefield.Blood Token)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Blood Token)
+[T10 Bot2.Main1]
+? Bot2.Life = 18
+? Bot1.Battlefield.Count = 11
+? Bot1.Battlefield.Blood Token#1.Subtypes = Bat; Blood
+[T13 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bloodbat Summoner)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bat)
+Bot1.Modes(Goblin)
+[T13 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Blood Token#1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Blood Token#1.Power = 2
+Bot1.Battlefield.Blood Token#1.Toughness = 2
+Bot1.Battlefield.Blood Token#1.Types = Artifact; Creature
+Bot1.Battlefield.Blood Token#1.Subtypes = Bat; Blood; Goblin
+Bot1.Battlefield.Blood Token#1.Colors = Black
+Bot1.Battlefield.Blood Token#1.Keywords = Flying; Haste
