@@ -1,0 +1,6 @@
+{
+  "name": "Cremate",
+  "manaCost": "{B}",
+  "type": "Instant",
+  "oracleText": "Exile target card from a graveyard.\nDraw a card."
+}

@@ -1,0 +1,46 @@
+# Cremate: "Exile target card from a graveyard. Draw a card." Bot1 casts Stun (turn 3) at Bot2's Memnite, so Stun is in Bot1's graveyard; on turn 5 Bot1 casts Cremate targeting its own Stun: Stun is exiled (Graveyard = Cremate only) and Bot1 draws. Library 22 - 2 (turn 3 and 5 draws) - 2 (Stun and Cremate draws) = 18.
+
+[Bot1 Deck]
+Stun
+Cremate
+Swamp
+Mountain
+Mountain x5
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Stun.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Cremate.Cast(Bot1.Graveyard.Stun)
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Cremate
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Library.Count = 18
