@@ -1,0 +1,29 @@
+# Revealing a Treefolk lets it enter untapped; {W} or {B} deals 1 damage to you, the Forest type's {G} does not. The second
+# Bosk, with the Treefolk declined, enters tapped.
+
+[Bot1 Deck]
+Murmuring Bosk
+Murmuring Bosk
+Sheltering Ancient
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Murmuring Bosk.Play
+Bot1.Accept
+Bot1.Choose(Sheltering Ancient)
+Bot1.Battlefield.Murmuring Bosk.Activate(Ability: damage; Color: White)
+? Bot1.Mana = {W}
+? Bot1.Life = 19
+[T3 Bot1.Main1]
+Bot1.Hand.Murmuring Bosk.Play
+Bot1.Decline
+? Bot1.Battlefield.Murmuring Bosk#2.Tapped = true
+Bot1.Battlefield.Murmuring Bosk#1.Activate(Ability: {G})
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Murmuring Bosk#1.Subtypes = Forest
+
+[Expect]
+Bot1.Life = 19
