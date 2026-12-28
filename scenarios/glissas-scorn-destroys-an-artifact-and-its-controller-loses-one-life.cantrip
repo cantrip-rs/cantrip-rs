@@ -1,0 +1,61 @@
+# Glissa's Scorn ({1}{G}, an instant) is cast by Bot1 on T5 with two Forests. The refused target is Bot2's Grizzly Bears, which is not an
+# artifact. Bot2's Memnite is destroyed, and its controller, Bot2, loses 1 life (19).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Glissa's Scorn
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+! Bot1.Hand.Glissa's Scorn.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Glissa's Scorn.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot2.Life = 19
+Bot2.Battlefield = Forest; Forest; Grizzly Bears
+Bot2.Graveyard = Memnite
+Bot1.Graveyard = Glissa's Scorn
