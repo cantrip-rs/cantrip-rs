@@ -1,0 +1,47 @@
+# Shadowborn Apostle need not sacrifice itself: "it can be six other Shadowborn Apostles" (ruling 2013-07-01). On turn 9 Bot1 has
+# seven, casts the last one that turn, and activates that one's ability, which has no {T}, by sacrificing the six older ones. The
+# one left is the summoning sick one, the source itself.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Shadowborn Apostle x4
+Swamp
+Shadowborn Apostle x3
+Bothersome Quasit
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Choose(Omniscience)
+Bot1.Hand.Shadowborn Apostle.Cast(Ability: Without paying)
+Bot1.Hand.Shadowborn Apostle.Cast(Ability: Without paying)
+Bot1.Hand.Shadowborn Apostle.Cast(Ability: Without paying)
+Bot1.Hand.Shadowborn Apostle.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Shadowborn Apostle.Cast(Ability: Without paying)
+[T7 Bot1.Main1]
+Bot1.Hand.Shadowborn Apostle.Cast(Ability: Without paying)
+[T9 Bot1.Main1]
+Bot1.Hand.Shadowborn Apostle.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Shadowborn Apostle#7.Activate
+Bot1.Choose(Shadowborn Apostle#1; Shadowborn Apostle#2; Shadowborn Apostle#3; Shadowborn Apostle#4; Shadowborn Apostle#5; Shadowborn Apostle#6)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Bothersome Quasit)
+
+[Expect]
+Bot1.Battlefield = Omniscience; Swamp; Shadowborn Apostle; Bothersome Quasit
+Bot1.Battlefield.Shadowborn Apostle.SummoningSick = true
+Bot1.Shuffles = 1
