@@ -1,0 +1,45 @@
+# Lobelia Sackville-Baggins: "create X Treasure tokens, where X is the exiled card's power" (CR 107.1b, 111.10a): Bot2's Phyrexian Walker
+# (power 0, toughness 3) is put into Bot2's graveyard by Bot1's Lightning Bolt on turn 3, and Lobelia exiles it. X is 0, so Bot1 gets
+# no Treasure at all.
+
+[Bot1 Deck]
+Gleemox x4
+Lightning Bolt
+Lobelia Sackville-Baggins
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Target: Phyrexian Walker)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lobelia Sackville-Baggins.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Phyrexian Walker
+Bot1.Battlefield.Lobelia Sackville-Baggins.Power = 2
+Bot1.Battlefield.Treasure Token = (absent)

@@ -1,0 +1,33 @@
+# Lobelia Sackville-Baggins has flash (CR 702.8a): Bot1 casts it during Bot2's turn 2, in Bot2's main phase, and it enters as a 2/3.
+# No creature card was put into a graveyard this turn, so its enters-the-battlefield trigger has no target and nothing is exiled.
+
+[Bot1 Deck]
+Gleemox x4
+Lobelia Sackville-Baggins
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Hand.Lobelia Sackville-Baggins.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lobelia Sackville-Baggins.Power = 2
+Bot1.Battlefield.Lobelia Sackville-Baggins.Keywords = Flash; Menace
+Bot1.Battlefield.Treasure Token = (absent)

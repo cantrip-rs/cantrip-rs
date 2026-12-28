@@ -1,0 +1,48 @@
+# Lobelia Sackville-Baggins (flash, 2/3): "When Lobelia enters, exile target creature card from an opponent's graveyard that was put there
+# from the battlefield this turn, then create X Treasure tokens, where X is the exiled card's power" (CR 603.6a, 608.2h, 400.7).
+# Bot2's Memnite (power 1) is put into Bot2's graveyard by Bot1's Lightning Bolt on turn 3; Bot1 flashes Lobelia in after the Bolt
+# resolves. Memnite is exiled and Bot1 gets exactly one Treasure.
+
+[Bot1 Deck]
+Gleemox x4
+Lightning Bolt
+Lobelia Sackville-Baggins
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Target: Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lobelia Sackville-Baggins.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Lobelia Sackville-Baggins.Power = 2
+Bot1.Battlefield.Lobelia Sackville-Baggins.Keywords = Flash; Menace
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
