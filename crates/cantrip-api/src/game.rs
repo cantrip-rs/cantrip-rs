@@ -2486,6 +2486,9 @@ pub trait Game: Query {
     /// Records that `player` discovered `n` (CR 701.57a): `cantrip_mechanics::discover` calls it once the process is complete, even
     /// when the library ran out first (CR 701.57b).
     fn discovered(&mut self, player: PlayerId, n: u32);
+    /// Records that `player` investigated (CR 701.16a): `cantrip_mechanics::tokens::investigate_together` calls it once for each
+    /// investigation, once the Clue has been made, whatever a replacement effect made of it.
+    fn investigated(&mut self, player: PlayerId);
     /// Records that `player` clashed, and whether they won (CR 701.30d): `cantrip_mechanics::clash` calls it for each clashing
     /// player once the revealed cards have been put where those players chose.
     fn clashed(&mut self, player: PlayerId, won: bool);

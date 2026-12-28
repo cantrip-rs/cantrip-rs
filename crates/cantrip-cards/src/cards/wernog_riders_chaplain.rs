@@ -12,7 +12,7 @@ const INVESTIGATE: Question = Question::new(
 
 /// "Each opponent may investigate. Each opponent who doesn't loses 1 life. You investigate X times, where X is one plus the number of
 /// opponents who investigated this way." (CR 101.4, 608.2d): the opponents choose in turn order, each knowing the choices before
-/// theirs, then those who chose to do so. The investigations are one after another (CR 701.16a).
+/// theirs, then those who chose to do so together. Your own investigations are one after another (CR 701.16a).
 fn each_opponent_may_investigate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&player| player != you).collect();
@@ -22,9 +22,7 @@ fn each_opponent_may_investigate(g: &mut dyn Game, item: &StackItem) -> Result<(
         list.push(player);
         Ok(())
     })?;
-    for &player in &investigators {
-        tokens::investigate(g, player)?;
-    }
+    tokens::investigate_together(g, &investigators)?;
     g.lose_life_together(&others.iter().map(|&player| (player, 1)).collect::<Vec<_>>());
     for _ in 0..=investigators.len() {
         tokens::investigate(g, you)?;

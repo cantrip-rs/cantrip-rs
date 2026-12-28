@@ -756,6 +756,10 @@ pub enum Event {
     /// nothing had a counter to choose, included ("whenever you proliferate" triggers then too, the ruling). A proliferate a
     /// replacement effect replaced did not happen (CR 614.6) and is not recorded; each proliferate it made in its place is.
     Proliferated { player: PlayerId },
+    /// `player` investigated (CR 701.16a), recorded once for each investigation, as it is complete: also when a replacement effect
+    /// had the Clue made as something else, as more tokens or not at all, since the player did investigate. An effect that says
+    /// "create a Clue token" is no investigation and records none.
+    Investigated { player: PlayerId },
     /// `creature` fought `other` (CR 701.14a), recorded as the fight begins to deal its damage: one for each of the two, in one
     /// batch, so an ability about one creature sees its own and a "one or more" ability both together (CR 603.2c). A creature
     /// that fights itself fought once (CR 701.14c), and an instruction to fight that did nothing (CR 701.14b) is not recorded.
@@ -1065,6 +1069,7 @@ impl Event {
             | Event::CumulativeUpkeep { player, .. }
             | Event::EchoPaid { player, .. }
             | Event::Proliferated { player }
+            | Event::Investigated { player }
             | Event::Bent { player, .. }
             | Event::Foraged { player, .. }
             | Event::CollectedEvidence { player, .. }
@@ -1157,7 +1162,7 @@ impl Event {
             | Event::DoorUnlocked { permanent, .. }
             | Event::BecameSaddled { permanent }
             | Event::BecameCrewed { permanent } => permanent == object,
-            Event::Ventured { .. } => false,
+            Event::Ventured { .. } | Event::Investigated { .. } => false,
             Event::Mutated { permanent, spell, .. } => permanent == object || spell == object,
             Event::Melded { permanent, card } => permanent == object || card == object,
             Event::Unattached { attachment, from, .. } => attachment == object || from == object,
@@ -1314,6 +1319,8 @@ impl EventMask {
     pub const COULD_ATTACK: EventMask = EventMask(1 << 78);
     /// A player proliferated (CR 701.34a).
     pub const PROLIFERATED: EventMask = EventMask(1 << 79);
+    /// A player investigated (CR 701.16a).
+    pub const INVESTIGATED: EventMask = EventMask(1 << 101);
     /// The Ring tempted a player (CR 701.54d).
     pub const RING_TEMPTED: EventMask = EventMask(1 << 80);
     /// A player chose a creature as their Ring-bearer (CR 701.54a).
@@ -1498,6 +1505,7 @@ impl EventMask {
             Event::Clashed { .. } => EventMask::CLASHED,
             Event::VotingFinished { .. } => EventMask::VOTING_FINISHED,
             Event::Proliferated { .. } => EventMask::PROLIFERATED,
+            Event::Investigated { .. } => EventMask::INVESTIGATED,
             Event::Fought { .. } => EventMask::FOUGHT,
             Event::RolledToVisit { .. } => EventMask::ROLLED_TO_VISIT,
             Event::AttractionVisited { .. } => EventMask::ATTRACTION_VISITED,

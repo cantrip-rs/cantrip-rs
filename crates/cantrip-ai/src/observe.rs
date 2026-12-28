@@ -373,7 +373,7 @@ impl View<'_> {
     /// are not among them, nor is the record of which creatures could attack (`CouldAttack`), which is no happening
     /// but the history's note of the state at a declaration of attackers, nor the choices published as a resolution
     /// made them (`Chose`), nor day and night changing (`DayNightChanged`), nor a clash (`Clashed`),
-    /// nor players finishing a vote (`VotingFinished`).
+    /// nor players finishing a vote (`VotingFinished`), nor a player investigating (`Investigated`).
     ///
     /// An event names an object only where the seat could have followed it from the event to now. An object keeps its
     /// id only while it stays in one zone, so in a zone the seat looks into it could; in a hidden one (another player's
@@ -408,8 +408,9 @@ impl View<'_> {
             // a clash (`Clashed`), and a cumulative upkeep paid or not (`CumulativeUpkeep`) or an echo cost paid (`EchoPaid`), which the model was trained without,
             // or a card foretold (`Foretold`), whose exile is told,
             // or a mana ability other than a tap for mana resolving (`ManaAbilityResolved`), whose activation and mana are told, as a tap's are,
-            // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::WouldHaveDrawn { .. }))
+            // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own,
+            // or a player investigating (`Investigated`), whose Clue is told as it enters.
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;

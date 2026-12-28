@@ -119,6 +119,9 @@ abilities: &[
   "Whenever you discover" listens to `EventMask::DISCOVERED` (`discover::YOU_DISCOVER`): `cantrip_mechanics::discover::discover` records
   `Event::Discovered { player, n }` once the process is complete (CR 701.57a), the library running out first included (CR
   701.57b), so every discover goes through it; the trigger's `data[0]` is the discover value.
+  "Whenever you investigate" listens to `EventMask::INVESTIGATED`: `tokens::investigate`, and `tokens::investigate_together` for
+  several players at once, record `Event::Investigated { player }` once for each investigation (CR 701.16a), whatever a
+  replacement effect made of the Clue, so every "investigate" goes through them and no "create a Clue token" does.
   "Whenever you win a clash" listens to `EventMask::CLASHED` (`clash::YOU_WIN_A_CLASH`): `cantrip_mechanics::clash` records
   `Event::Clashed { player, won }` for each clashing player once the revealed cards are where those players put them (CR 701.30c-d),
   so every clash goes through it; "whenever you clash" listens to the same event and reads `won` for its "if you won".

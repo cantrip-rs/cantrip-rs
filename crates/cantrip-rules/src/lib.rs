@@ -512,6 +512,8 @@ mod day_night_event_tests;
 #[cfg(test)]
 mod discover_event_tests;
 #[cfg(test)]
+mod investigate_event_tests;
+#[cfg(test)]
 mod clash_tests;
 #[cfg(test)]
 mod vote_tests;
@@ -5182,6 +5184,10 @@ impl cantrip_api::Game for Cx<'_> {
 
     fn discovered(&mut self, player: PlayerId, n: u32) {
         self.emit(Event::Discovered { player, n });
+    }
+
+    fn investigated(&mut self, player: PlayerId) {
+        self.emit(Event::Investigated { player });
     }
 
     fn clashed(&mut self, player: PlayerId, won: bool) {
