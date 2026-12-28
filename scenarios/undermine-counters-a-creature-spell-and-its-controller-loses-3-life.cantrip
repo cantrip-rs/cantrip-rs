@@ -1,0 +1,40 @@
+# Undermine counters Bot2's Grizzly Bears: the Bears go to the graveyard and Bot2, its controller, loses 3 life. Bot1 loses
+# none (CR 701.6a).
+# Undermine {U}{U}{B}: Instant - Counter target spell. Its controller loses 3 life.
+
+[Bot1 Deck]
+Undermine
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Undermine.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 17
+Bot1.Life = 20
+Bot1.Graveyard = Undermine
+Bot2.Battlefield.Grizzly Bears = (absent)

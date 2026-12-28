@@ -1,0 +1,6 @@
+{
+  "name": "Undermine",
+  "manaCost": "{U}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Its controller loses 3 life."
+}
