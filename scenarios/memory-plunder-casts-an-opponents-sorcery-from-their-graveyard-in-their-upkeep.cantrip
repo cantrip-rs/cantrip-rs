@@ -1,0 +1,61 @@
+# In Bot2's upkeep Bot1 casts Memory Plunder ({U/B}x4, paid with black alone, the second with blue) on the Divination milled into Bot2's
+# graveyard: the sorcery is cast as the Plunder resolves, whatever its timing (CR 608.2g), Bot1 draws two, and the card goes back
+# to its owner's graveyard. A second Plunder can't target Bot1's own Tome Scour, and it is
+# declined: the other Divination stays where it is.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Tome Scour
+Memory Plunder x2
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x7
+Divination x2
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Memory Plunder.Cast(Bot2.Graveyard.Divination#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Step = Upkeep
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Memory Plunder.Cast(Bot1.Graveyard.Tome Scour)
+Bot1.Hand.Memory Plunder.Cast(Bot2.Graveyard.Divination)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Graveyard = Memory Plunder; Memory Plunder; Tome Scour
+Bot2.Graveyard.Count = 6
+Exile =
