@@ -1,0 +1,6 @@
+{
+  "name": "Mentor's Guidance",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "When you cast this spell, copy it if you control a planeswalker, Cleric, Druid, Shaman, Warlock, or Wizard.\nScry 1, then draw a card."
+}

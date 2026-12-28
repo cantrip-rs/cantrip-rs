@@ -1,0 +1,67 @@
+# Mentor's Guidance's trigger exists on the stack apart from the spell (CR 113.7a). In response to it Artificial Evolution turns the
+# spell's "Wizard" into Goblin; the trigger still asks for a Wizard, Wingcrafter is one, and the spell is copied. Copy and spell each
+# scry 1 and draw a card.
+
+[Bot1 Deck]
+Mentor's Guidance
+Wingcrafter
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Artificial Evolution
+Island
+Swamp
+Mountain
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Wingcrafter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mentor's Guidance.Cast
+? Stack.Count = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Mentor's Guidance)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wizard)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | )
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand = Forest; Swamp
+Bot1.Library.Top = Plains
