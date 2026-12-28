@@ -1,0 +1,8 @@
+{
+  "name": "Mardu Outrider",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Orc Warrior",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "As an additional cost to cast this spell, discard a card."
+}

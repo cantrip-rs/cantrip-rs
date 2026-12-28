@@ -1,0 +1,30 @@
+# Mardu Outrider: "As an additional cost to cast this spell, discard a card" (CR 601.2f, 118.8). Bot1 pays {1}{B}{B} and
+# discards one of its three Islands as it casts the Outrider, a 5/5.
+[Bot1 Deck]
+Mardu Outrider
+Mox Jet
+Mox Sapphire
+Swamp
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x21
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mardu Outrider.Cast
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mardu Outrider.Power = 5
+? Bot1.Battlefield.Mardu Outrider.Toughness = 5
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 2
+Bot1.Graveyard = Island
