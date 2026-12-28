@@ -1,0 +1,41 @@
+# {1}, {T} stores a counter. "Remove any number of storage counters": none may be removed (CR 107.1c), adding nothing, and the
+# mana added is what was removed, both of them here.
+
+[Bot1 Deck]
+Mage-Ring Network
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mage-Ring Network.Play
+Bot1.Battlefield.Mage-Ring Network.Activate(Ability: {T}: Add {C}.)
+? Bot1.Mana = {C}
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mage-Ring Network.Activate(Ability: Put a storage counter)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mage-Ring Network.Activate(Ability: Put a storage counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mage-Ring Network.Counters.Storage = 2
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mage-Ring Network.Activate(Ability: Remove any number; X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Bot1.Battlefield.Mage-Ring Network.Counters.Storage = 2
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mage-Ring Network.Activate(Ability: Remove any number; X: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Bot1.Battlefield.Mage-Ring Network.Counters.Storage = (absent)
