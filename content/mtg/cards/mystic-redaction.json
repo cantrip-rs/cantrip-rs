@@ -1,0 +1,6 @@
+{
+  "name": "Mystic Redaction",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, scry 1.\nWhenever you discard a card, each opponent mills two cards. (They put the top two cards of their library into their graveyard.)"
+}
