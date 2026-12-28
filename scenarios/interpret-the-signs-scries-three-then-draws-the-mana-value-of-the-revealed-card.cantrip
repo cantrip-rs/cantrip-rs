@@ -1,0 +1,57 @@
+# Interpret the Signs ({5}{U}): "Scry 3, then reveal the top card of your library. Draw cards equal to that card's mana value."
+# Bot1 plays Plains and casts five Moxen on turn 1, draws Grizzly Bears on turn 3 and pays six with the five Moxen and the Plains.
+# The scry looks at Grizzly Bears, Swamp, Swamp; Bot1 keeps the Bears on top (mana value 2) and draws two: the Bears and a Swamp.
+
+[Bot1 Deck]
+Interpret the Signs
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Plains
+Grizzly Bears
+Grizzly Bears
+Swamp x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Interpret the Signs.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Swamp; Swamp)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 7
+Bot1.Battlefield.Grizzly Bears = (absent)
