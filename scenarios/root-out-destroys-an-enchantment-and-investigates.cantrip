@@ -1,0 +1,32 @@
+# Root Out: "Destroy target artifact or enchantment. Investigate." (CR 701.8a, 701.16a). Bot2's Glorious Anthem, an
+# enchantment and no artifact, is destroyed and Bot1 has a Clue.
+
+[Bot1 Deck]
+Black Lotus
+Root Out
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Root Out.Cast(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Glorious Anthem; Black Lotus
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Clue Token#2 = (absent)
+Bot2.Battlefield.Clue Token = (absent)
