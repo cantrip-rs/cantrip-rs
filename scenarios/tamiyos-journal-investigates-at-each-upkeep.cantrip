@@ -1,0 +1,46 @@
+# Tamiyo's Journal: "At the beginning of your upkeep, investigate." Bot1 casts five Moxen on turn 1 and the Journal (five mana) on turn 3.
+# Its first upkeep after it is on the battlefield is turn 5, so Bot1 controls one Clue by its turn-5 main phase.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Tamiyo's Journal
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Tamiyo's Journal.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Tamiyo's Journal.Types = Artifact
+Bot1.Battlefield.Clue Token.Token = True
+Bot1.Battlefield.Clue Token#2 = (absent)
