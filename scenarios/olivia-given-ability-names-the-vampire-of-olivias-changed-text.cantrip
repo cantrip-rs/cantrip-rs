@@ -1,0 +1,50 @@
+# Artificial Evolution changes "Vampire" to "Dinosaur" on Olivia, Crimson Bride (CR 612.2), who is then a legendary
+# Dinosaur and whose attack trigger gives "When you don't control a legendary Dinosaur, exile this creature" (CR 612.3).
+# The returned Raptor Companion reads the words it was given, so it stays beside her.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Buried Alive
+Olivia, Crimson Bride
+Artificial Evolution
+Swamp
+Raptor Companion
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Raptor Companion)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Olivia, Crimson Bride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Olivia, Crimson Bride)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Dinosaur)
+Bot1.Attack(Olivia, Crimson Bride > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire; Olivia, Crimson Bride; Raptor Companion
+Bot1.Battlefield.Olivia, Crimson Bride.Subtypes = Dinosaur; Noble

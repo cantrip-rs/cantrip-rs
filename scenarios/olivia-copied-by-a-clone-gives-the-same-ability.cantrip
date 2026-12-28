@@ -1,0 +1,67 @@
+# Clone enters as a copy of Olivia, Crimson Bride and Bot1 keeps it by the legend rule. It attacks, with haste, and the Raptor
+# Companion it returns has the ability Olivia's text gives, though the attacker's own card is Clone (CR 707.2): it stays
+# while the copy is Bot1's legendary Vampire and is exiled when that one is.
+
+[Variant]
+Bot1: hand 10; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Sapphire
+Buried Alive
+Olivia, Crimson Bride
+Clone
+Swords to Plowshares
+Raptor Companion
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Raptor Companion)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Olivia, Crimson Bride.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Accept
+Bot1.Choose(Olivia, Crimson Bride#2)
+? Bot1.Graveyard.Count = 7
+Bot1.Attack(Olivia, Crimson Bride > Bot2)
+Bot1.Target(Raptor Companion)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield = Black Lotus; Mox Sapphire; Olivia, Crimson Bride; Raptor Companion
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Olivia, Crimson Bride)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Sapphire
+Exile = Clone; Raptor Companion
