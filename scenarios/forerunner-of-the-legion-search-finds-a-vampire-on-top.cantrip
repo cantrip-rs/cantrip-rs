@@ -1,0 +1,57 @@
+# Forerunner of the Legion: "you may search your library for a Vampire card, reveal it, then shuffle and put that card on top."
+# Bot1's library holds Vampire Neonate deep down, with an Island, Grizzly Bears and Merfolk Cave-Diver beside it. Bot1 accepts: the
+# Island, the Bears and the Merfolk are refused (none is a Vampire card), Vampire Neonate is found, revealed and put on top, so it is
+# turn 3's draw (CR 701.23, 701.20).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Forerunner of the Legion
+Island
+Island
+Merfolk Cave-Diver
+Island x4
+Vampire Neonate
+Island x10
+Grizzly Bears
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forerunner of the Legion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Merfolk Cave-Diver)
+Bot1.Search(Vampire Neonate)
+? Bot1.Revealed = Vampire Neonate
+? Bot1.Library.Top = Vampire Neonate
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Forerunner of the Legion.Power = 2
+Bot1.Hand = Island; Island; Vampire Neonate
+Bot1.Shuffles = 1

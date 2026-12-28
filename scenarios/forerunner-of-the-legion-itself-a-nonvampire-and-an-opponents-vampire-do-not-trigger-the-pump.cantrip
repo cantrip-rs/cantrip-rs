@@ -1,0 +1,50 @@
+# Forerunner of the Legion: "Whenever another Vampire you control enters". The Forerunner's own entering, Bot1's Ornithopter
+# (no Vampire) and Bot2's Vampire Neonate each enter without the ability triggering: the stack is empty after each.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Forerunner of the Legion
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Swamp
+Vampire Neonate
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Forerunner of the Legion.Cast
+? Stack.Count = 1
+Bot1.Decline
+? Stack.Count = 0
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Vampire Neonate.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Vampire Neonate.Power = 0
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Forerunner of the Legion.Power = 2
+Bot2.Battlefield = Swamp; Vampire Neonate
+Stack.Count = 0
