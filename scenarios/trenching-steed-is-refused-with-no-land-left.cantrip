@@ -1,0 +1,37 @@
+# Trenching Steed with no land left to sacrifice: after the Plains is sacrificed for +0/+3, the second activation cannot pay its sacrifice
+# cost and is refused (CR 602.2b, 118.3). The Steed stays a 2/6 until end of turn.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Trenching Steed
+Plains
+Forest
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Trenching Steed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Trenching Steed.Activate(Sacrifice: Plains)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Trenching Steed.Activate(Cost: short)
+? Bot1.Battlefield.Trenching Steed.Toughness = 6
+
+[Expect]
+Bot1.Battlefield.Trenching Steed.Power = 2
+Bot1.Battlefield.Trenching Steed.Toughness = 6
+Bot1.Graveyard = Plains; Black Lotus

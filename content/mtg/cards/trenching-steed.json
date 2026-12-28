@@ -1,0 +1,8 @@
+{
+  "name": "Trenching Steed",
+  "manaCost": "{3}{W}",
+  "type": "Creature — Horse Rebel",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Sacrifice a land: This creature gets +0/+3 until end of turn."
+}
