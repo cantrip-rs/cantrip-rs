@@ -1,0 +1,67 @@
+# Valkmira, Protector's Shield, the back face ({3}{W}): "If a source an opponent controls would deal damage to you or a permanent
+# you control, prevent 1 of that damage." Two attacking Memnites lose 1 each (CR 510.2: each is its own source), so Bot1 loses
+# nothing, and Pyroclasm deals 1 of its 2 to each creature Bot1 controls and all 2 to Bot2's own. Bot1's own Shock at itself is not
+# reduced.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 5; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Reidane, God of the Worthy
+Shock
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Memnite x2
+Pyroclasm
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Reidane, God of the Worthy.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 18
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+[T4 Bot2.Main2]
+? Bot1.Life = 18
+? Prevented = 1 Memnite > Bot1 by Valkmira, Protector's Shield; 1 Memnite > Bot1 by Valkmira, Protector's Shield
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Hill Giant.Damage = 1
+
+[Expect]
+Turn = 4
+Bot1.Life = 18
+Bot2.Graveyard = Memnite; Memnite; Pyroclasm

@@ -1,0 +1,98 @@
+# "Whenever you or another permanent you control becomes the target of a spell or ability an opponent controls, counter that spell
+# or ability unless its controller pays {1}." Bot2's Shock at Bot1 is countered as Bot2 does not pay; a second one, paid for, deals
+# 1 of its 2. Prodigal Sorcerer's ability at Bot1's Memnite is countered too. Shatter on Valkmira itself triggers nothing, nor does
+# Bot1's own Shock at its Memnite.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Reidane, God of the Worthy
+Memnite
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x10
+Shock x2
+Prodigal Sorcerer
+Shatter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Reidane, God of the Worthy.Cast(Ability: back face)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Shock.Cast(Bot1)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+? Bot1.Life = 20
+? Bot2.Graveyard = Shock
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Valkmira, Protector's Shield)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Valkmira, Protector's Shield = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Memnite; Shock; Reidane, God of the Worthy
