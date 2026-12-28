@@ -1,0 +1,63 @@
+# Volcanic Awakening {4}{R}{R}: destroy target land (CR 701.8a); storm (CR 702.40a). Bot2 casts Lightning Bolt in Bot1's turn-5
+# upkeep, so one spell was cast before Volcanic Awakening this turn: one copy. Bot1 aims the original at Bot2's Mountain and the
+# copy, on a new target, at Bot2's Island. Both lands are destroyed, and the Bolt still hits Bot1 for 3.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mountain
+Mountain
+Volcanic Awakening
+Island
+Island x10
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island
+Island
+Island
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Upkeep]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Volcanic Awakening.Cast(Bot2.Battlefield.Mountain)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana =
+Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot1.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 0
+Bot1.Life = 17
