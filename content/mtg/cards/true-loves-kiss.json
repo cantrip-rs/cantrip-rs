@@ -1,0 +1,6 @@
+{
+  "name": "True Love's Kiss",
+  "manaCost": "{2}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target artifact or enchantment.\nDraw a card."
+}
