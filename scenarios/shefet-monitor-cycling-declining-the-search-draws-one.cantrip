@@ -1,0 +1,40 @@
+# Shefet Monitor cycled on turn 1 for {3}{G} and the "may" declined: Bot1 does not search and does not shuffle,
+# no land enters the battlefield, and the cycling draw still happens. The battlefield keeps only the four Moxes.
+
+[Bot1 Deck]
+Shefet Monitor
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest x2
+Shefet Dunes
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shefet Monitor.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Shefet Monitor
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Pearl
+Bot1.Hand.Count = 3
+Bot1.Shuffles = 0
+Bot2.Hand.Count = 7

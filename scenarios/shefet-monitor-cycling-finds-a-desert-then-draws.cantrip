@@ -1,0 +1,42 @@
+# Shefet Monitor cycled on turn 1 for {3}{G} (Mox Emerald's green, Mox Jet, Mox Ruby and Mox Pearl): the cycling trigger searches
+# for a Desert card (Shefet Dunes, the top card of the library) and puts it onto the battlefield untapped, then the cycling draw
+# takes an Island from the shuffled library. Bot2 has only Shefet Dunes in its hand; it stays there.
+
+[Bot1 Deck]
+Shefet Monitor
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Forest x2
+Shefet Dunes
+Island x10
+
+[Bot2 Deck]
+Shefet Dunes x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shefet Monitor.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Shefet Dunes)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Shefet Monitor
+Bot1.Battlefield = Mox Emerald; Mox Jet; Mox Ruby; Mox Pearl; Shefet Dunes
+Bot1.Battlefield.Shefet Dunes.Tapped = false
+Bot1.Hand = Forest; Forest; Island
+Bot2.Hand.Count = 7
