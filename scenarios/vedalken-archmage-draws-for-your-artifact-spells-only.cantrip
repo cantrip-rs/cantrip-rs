@@ -1,0 +1,48 @@
+# Vedalken Archmage (CR 603.2): "Whenever you cast an artifact spell, draw a card." Its controller's Mox Pearl and Memnite draw;
+# Savannah Lions, a creature spell that is no artifact, and Bot2's Mox Jet don't.
+
+[Bot1 Deck]
+Vedalken Archmage
+Black Lotus
+Mox Sapphire
+Mox Pearl
+Memnite
+Savannah Lions
+Island
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vedalken Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Hand.Count = 3

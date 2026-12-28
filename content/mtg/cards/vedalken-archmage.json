@@ -1,0 +1,8 @@
+{
+  "name": "Vedalken Archmage",
+  "manaCost": "{2}{U}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Whenever you cast an artifact spell, draw a card."
+}
