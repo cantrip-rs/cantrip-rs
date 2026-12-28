@@ -1,0 +1,8 @@
+{
+  "name": "Wandering Mage",
+  "manaCost": "{W}{U}{B}",
+  "type": "Creature — Human Cleric Wizard",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "{W}, Pay 1 life: Prevent the next 2 damage that would be dealt to target creature this turn.\n{U}: Prevent the next 1 damage that would be dealt to target Cleric or Wizard creature this turn.\n{B}, Put a -1/-1 counter on a creature you control: Prevent the next 2 damage that would be dealt to target player or planeswalker this turn."
+}
