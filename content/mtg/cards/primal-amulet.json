@@ -1,0 +1,11 @@
+{
+  "name": "Primal Amulet",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Instant and sorcery spells you cast cost {1} less to cast.\nWhenever you cast an instant or sorcery spell, put a charge counter on this artifact. Then if there are four or more charge counters on it, you may remove those counters and transform it.",
+  "backFace": {
+    "name": "Primal Wellspring",
+    "type": "Land",
+    "oracleText": "(Transforms from Primal Amulet.)\n{T}: Add one mana of any color. When that mana is spent to cast an instant or sorcery spell, copy that spell and you may choose new targets for the copy."
+  }
+}
