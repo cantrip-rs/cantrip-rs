@@ -1,0 +1,100 @@
+# Glorious Sunrise, one mode each combat: with no land the second mode can't be chosen; the first pumps only Bot1's
+# creatures; a land gains "{T}: Add {G}{G}{G}" until end of turn; the draw is judged as it resolves (its ruling), with no
+# creature of power 3 it does nothing, with a Hill Giant it draws, and once the Giant is bolted in response it doesn't; and 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Glorious Sunrise
+Grizzly Bears
+Black Lotus
+Black Lotus
+Island
+Island
+Hill Giant
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Glorious Sunrise.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+! Bot1.Modes(2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T3 Bot1.BeginCombat]
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate(Ability: {G})
+? Bot1.Mana = {G}{G}{G}
+[T5 Bot1.Main1]
+! Bot1.Battlefield.Island.Activate(Ability: {G})
+[T5 Bot1.BeginCombat]
+Bot1.Modes(3)
+? Bot1.Library.Count = 22
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 22
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.BeginCombat]
+? Bot1.Library.Count = 21
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 20
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T9 Bot1.BeginCombat]
+Bot1.Modes(3)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Library.Count = 19
+[T11 Bot1.BeginCombat]
+Bot1.Modes(4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23

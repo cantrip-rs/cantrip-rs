@@ -1,0 +1,6 @@
+{
+  "name": "Glorious Sunrise",
+  "manaCost": "{3}{G}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of combat on your turn, choose one —\n• Creatures you control get +1/+1 and gain trample until end of turn.\n• Target land gains \"{T}: Add {G}{G}{G}\" until end of turn.\n• Draw a card if you control a creature with power 3 or greater.\n• You gain 3 life."
+}
