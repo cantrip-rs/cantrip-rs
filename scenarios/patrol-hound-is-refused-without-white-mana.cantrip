@@ -1,0 +1,21 @@
+# Patrol Hound costs {1}{W}. Mox Ruby and Mox Sapphire make two mana, enough in number, but none is white: the cast can't
+# be paid.
+[Bot1 Deck]
+Patrol Hound
+Mox Ruby
+Mox Sapphire
+Island
+Island
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Patrol Hound.Cast(Mana: short)
+[Expect]
+Turn = 1
+Bot1.Battlefield.Patrol Hound = (absent)
+Bot1.Hand.Count = 5
