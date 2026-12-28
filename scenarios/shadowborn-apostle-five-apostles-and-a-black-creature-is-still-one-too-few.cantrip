@@ -1,0 +1,69 @@
+# Shadowborn Apostle: the sacrifice is of six creatures named Shadowborn Apostle, so five Apostles are one too few. A non-Apostle
+# creature, Vampire Neonate ({B}), is on the battlefield too: a filter that counted any creature as well as the Apostles would count
+# six and accept the ability. Bot1 casts four Apostles and the Neonate by turn 3 and a fifth Apostle on turn 5, then pays {B} from a
+# Swamp: the ability is refused and the library is neither searched nor shuffled.
+
+[Bot1 Deck]
+Shadowborn Apostle
+Shadowborn Apostle
+Shadowborn Apostle
+Shadowborn Apostle
+Swamp
+Swamp
+Mox Jet
+Vampire Neonate
+Shadowborn Apostle
+Island x11
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadowborn Apostle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shadowborn Apostle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Neonate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Shadowborn Apostle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Shadowborn Apostle.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadowborn Apostle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Battlefield.Shadowborn Apostle#1.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Shadowborn Apostle; Shadowborn Apostle; Shadowborn Apostle; Shadowborn Apostle; Shadowborn Apostle; Swamp; Swamp; Vampire Neonate
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 0
+Bot1.Library.Count = 11
+Bot1.Shuffles = 0
+Stack.Count = 0
