@@ -1,0 +1,8 @@
+{
+  "name": "Grolnok, the Omnivore",
+  "manaCost": "{2}{G}{U}",
+  "type": "Legendary Creature — Frog",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever a Frog you control attacks, mill three cards.\nWhenever a permanent card is put into your graveyard from your library, exile it with a croak counter on it.\nYou may play lands and cast spells from among cards you own in exile with croak counters on them."
+}

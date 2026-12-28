@@ -1,0 +1,60 @@
+# Grolnok (CR 508.3a, 603.2, 305.2, 601.3): he is a Frog, so his attack mills three. The Forest and Grizzly Bears are exiled
+# with croak counters, the Lightning Bolt stays in the graveyard. The Forest is played as the turn's land and the Bears cast.
+
+[Bot1 Deck]
+Grolnok, the Omnivore
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Island
+Island
+Forest
+Grizzly Bears
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grolnok, the Omnivore.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Grolnok, the Omnivore > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Exile.Forest.Play
+! Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Exile.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Graveyard = Lightning Bolt; Black Lotus
+Exile.Count = 0

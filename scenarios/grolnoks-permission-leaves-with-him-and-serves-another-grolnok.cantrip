@@ -1,0 +1,78 @@
+# Grolnok (CR 603.6, 611.3, the rulings): a card Codex Shredder mills into Bot1's graveyard is exiled with a croak
+# counter. Bot2, taking Grolnok with Act of Treason, may not cast Memnite, a card it doesn't own. With Grolnok murdered Bot1 can't
+# cast it either; a second Grolnok lets it be.
+
+[Bot1 Deck]
+Grolnok, the Omnivore
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Codex Shredder
+Murder
+Island
+Memnite
+Grolnok, the Omnivore
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Act of Treason
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grolnok, the Omnivore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Codex Shredder.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Codex Shredder.Activate(Ability: mills; Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Grolnok, the Omnivore)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grolnok, the Omnivore.Tapped = false
+! Bot2.Exile.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Grolnok, the Omnivore)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Exile.Memnite.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grolnok, the Omnivore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Grolnok, the Omnivore.Power = 3
+Exile.Count = 0

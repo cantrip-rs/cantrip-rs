@@ -1,0 +1,49 @@
+# Grolnok (CR 508.3a, 612.2): Memnite, no Frog, attacks and nothing triggers. With Grolnok's "Frog" changed to "Construct" by
+# Artificial Evolution, Memnite's attack mills three, and each of the three lands is exiled.
+
+[Bot1 Deck]
+Grolnok, the Omnivore
+Artificial Evolution
+Memnite
+Black Lotus
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Grolnok, the Omnivore.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Grolnok, the Omnivore)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Frog)
+Bot1.Modes(Construct)
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Island; Island; Island
