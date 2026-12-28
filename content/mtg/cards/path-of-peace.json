@@ -1,0 +1,6 @@
+{
+  "name": "Path of Peace",
+  "manaCost": "{3}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature. Its owner gains 4 life."
+}
