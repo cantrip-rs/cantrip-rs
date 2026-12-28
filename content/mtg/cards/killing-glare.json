@@ -1,0 +1,6 @@
+{
+  "name": "Killing Glare",
+  "manaCost": "{X}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with power X or less."
+}
