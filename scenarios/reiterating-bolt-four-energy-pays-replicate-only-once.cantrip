@@ -1,0 +1,57 @@
+# Four {E} pay the replicate cost {E}{E}{E} once and leave one: replicating Reiterating Bolt twice is refused, though
+# Bot1 has mana left over, since the cost is energy alone (CR 107.14). The original and its one copy each deal 3 damage
+# to a Shield Sphere (0/6).
+
+[Shuffles]
+Keep
+Keep
+Keep
+Keep
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Ruby
+Mox Jet
+Attune with Aether
+Attune with Aether
+Reiterating Bolt
+Island x20
+
+[Bot2 Deck]
+Shield Sphere
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Attune with Aether.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Search()
+Bot1.Hand.Attune with Aether.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Search()
+[T2 Bot2.Main1]
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+? Bot1.Energy = 4
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reiterating Bolt.Cast(Bot2.Battlefield.Shield Sphere#1; Kicked: 1)
+! Bot1.Hand.Reiterating Bolt.Cast(Kicked: 2)
+Bot1.Target(Bot2.Battlefield.Shield Sphere#2)
+? Bot1.Energy = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Energy = 1
+Bot2.Battlefield.Shield Sphere#1.Damage = 3
+Bot2.Battlefield.Shield Sphere#2.Damage = 3
+Bot1.Graveyard.Count = 3
