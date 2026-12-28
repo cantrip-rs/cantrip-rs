@@ -1,0 +1,6 @@
+{
+  "name": "Stolen Grain",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Stolen Grain deals 5 damage to target opponent or planeswalker. You gain 5 life."
+}
