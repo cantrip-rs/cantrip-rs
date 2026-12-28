@@ -1,19 +1,35 @@
 //! Support (CR 701.41): "support N" on an instant or sorcery spell is "put a +1/+1 counter on each of up to N target creatures" (CR
-//! 701.41a). The Crowd Goes Wild prints it.
+//! 701.41a). The Crowd Goes Wild prints it. On a permanent it is "... each of up to N other target creatures" (CR 701.41a): Blitzball
+//! Stadium prints it as its enters ability.
 //!
 //! | Oracle text | Written as |
 //! | --- | --- |
 //! | "Support X." of a spell | `support::X_TARGETS` among its targets, and `support::support(g, item)?` where the text says it |
+//! | "When this [permanent] enters, support X." | `support::enters_support_x(text)` among its abilities |
 
 use cantrip_api::*;
 
-use crate::targets;
+use crate::{targets, triggers};
 
 /// The targets of "support X" on a spell (CR 701.41a, 115.1): up to X target creatures, whoever controls them, X as announced.
 pub const X_TARGETS: TargetSpec = targets::CREATURE.between(0, TargetSpec::COUNTED);
+
+/// The targets of "support X" on a permanent (CR 701.41a, 115.1): up to X target creatures other than that permanent.
+const X_OTHER_TARGETS: &[TargetSpec] = &[targets::OTHER_CREATURE.between(0, TargetSpec::COUNTED)];
 
 /// "Support N" (CR 701.41a): a +1/+1 counter on each of its targets still legal as it resolves (CR 608.2b), put on together, for a
 /// spell or ability whose only targets are those supported.
 pub fn support(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     crate::effects::plus_one_counter_on_each_target(g, item)
+}
+
+/// X as the permanent was cast (CR 107.3m): the permanent keeps the value, 0 for one that was not cast.
+fn x_it_was_cast_with(q: &dyn Query, asker: &Asker) -> u32 {
+    q.obj(asker.source).x
+}
+
+/// "When this [permanent] enters, support X" (CR 701.41a, 107.3m, 603.3d): the targets are chosen as the ability goes on the stack,
+/// X being the value the permanent was cast with.
+pub const fn enters_support_x(text: &'static str) -> AbilityDef {
+    triggered(triggers::THIS_ENTERS, support, text).targets(X_OTHER_TARGETS).counted_by(x_it_was_cast_with)
 }

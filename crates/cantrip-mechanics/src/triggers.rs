@@ -906,6 +906,24 @@ pub fn you_put_plus_one_counters_on_a_creature_you_control(q: &dyn Query, me: &A
     you_put_plus_one_counters_on_a_creature(q, me, event).filter(|fired| fired.subject.object().is_some_and(|c| q.controller(c) == me.controller))
 }
 
+/// "Whenever you put one or more -1/-1 counters on a creature" (CR 122.6, 603.2c): put by you, on anyone's creature, each creature
+/// its own event, whatever put them there: an effect, a cost, damage from a source with wither or infect, or a creature entering
+/// with them. It is judged as the creature was just after they were put (CR 603.10), so one they kill counts. The creature is the
+/// subject, the number put ("that many") `data[0]`. Nest of Scarabs, Hapatra, Vizier of Poisons and Obelisk Spider print it.
+pub fn you_put_minus_one_counters_on_a_creature(_: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::CountersPut { object, kind: CounterKind::MinusOne, amount, by, types, .. }
+            if *amount > 0 && *by == me.controller && types.has(CardType::Creature) =>
+        {
+            Some(Fired { subject: Target::Object(*object), data: [*amount as u32, object.0] })
+        }
+        _ => None,
+    }
+}
+
+/// `you_put_minus_one_counters_on_a_creature` as a trigger condition.
+pub const YOU_PUT_MINUS_ONE_COUNTERS_ON_A_CREATURE: Trigger = when_asked(EventMask::COUNTERS, you_put_minus_one_counters_on_a_creature);
+
 /// "Whenever you cast a spell with {X} in its mana cost" (CR 107.3, 601.2i, 603.2): the spell's mana cost as it is on the
 /// stack, whatever X is chosen to be; a copy is not cast (CR 707.10). The trigger is about the spell (its subject), and
 /// carries no X: an ability that needs it reads the spell's X as the ability resolves (on the stack, or as it last was there
@@ -4887,6 +4905,15 @@ pub fn subtype_you_control_deal_combat_damage_to_player<const SUBTYPE: u16>(q: &
         }
         _ => None,
     }
+}
+
+/// `subtype_you_control_deal_combat_damage_to_player` for an ability that refers to the creature ("whenever a Vampire you control
+/// deals combat damage to a player, put a +1/+1 counter on it"): the trigger's subject is the creature that dealt the damage, one
+/// trigger for each creature and player (CR 603.2). Rakish Heir and Stensia Masquerade print it.
+pub fn subtype_you_control_deals_combat_damage_to_player_about_it<const SUBTYPE: u16>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    subtype_you_control_deal_combat_damage_to_player::<SUBTYPE>(q, me, event)?;
+    let Event::Damage { source, .. } = event else { return None };
+    Fired::about(Target::Object(*source))
 }
 
 /// "Whenever a creature you control with flying deals combat damage to a player" (CR 510.2, 603.2, 702.9): flying as the layers
