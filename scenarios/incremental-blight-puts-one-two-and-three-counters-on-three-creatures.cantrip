@@ -1,0 +1,79 @@
+# Incremental Blight needs three different creatures: with only two it can't be cast (the card's ruling). With three, the
+# first gets one -1/-1 counter, the second two, the third three, and none can be chosen twice. The second dies to a Shock in
+# response; the others keep their numbers (CR 608.2b).
+
+[Bot1 Deck]
+Incremental Blight
+Black Lotus
+Mox Jet
+Sol Ring
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Serra Angel
+Shock
+Black Lotus
+Black Lotus
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Incremental Blight.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Incremental Blight.Cast
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+! Bot1.Target(Bot1.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Counters.MinusOneMinusOne = 1
+Bot2.Battlefield.Serra Angel.Counters.MinusOneMinusOne = 3
+Bot2.Battlefield.Serra Angel.Power = 1
+Bot2.Graveyard.Count = 5
+Bot2.Battlefield.Grizzly Bears = (absent)
