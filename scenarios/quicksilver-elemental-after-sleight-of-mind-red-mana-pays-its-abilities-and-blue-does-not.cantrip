@@ -1,0 +1,60 @@
+# Sleight of Mind makes Quicksilver Elemental's "You may spend blue mana" say "red mana" (CR 612.2): {R} pays the {B} of the ability it
+# gained of Vampire Bats, and {U}, which would have before, doesn't. The {U} of its own cost is a symbol, not a word, and is still paid.
+
+[Bot1 Deck]
+Black Lotus
+Quicksilver Elemental
+Mox Sapphire
+Island
+Vampire Bats
+Mox Jet
+Sleight of Mind
+Mox Ruby
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quicksilver Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Bats.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Quicksilver Elemental)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Quicksilver Elemental.Activate(Bot1.Battlefield.Vampire Bats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vampire Bats.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Battlefield.Quicksilver Elemental.Activate(Ability: +1/+0; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Quicksilver Elemental.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Mana = {U}
+Bot1.Battlefield.Quicksilver Elemental.Power = 4

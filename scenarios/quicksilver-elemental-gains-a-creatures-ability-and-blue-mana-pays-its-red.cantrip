@@ -1,0 +1,63 @@
+# Quicksilver Elemental gains "{R}, {T}: This creature deals damage equal to its power to any target" of Bot2's Spikeshot Goblin: "its" is
+# the Elemental's 3 (CR 201.5b). {U} pays the {R} (CR 609.4b), but not the {B} of Vampire Bats, another creature's ability. Next turn the ability is gone.
+
+[Bot1 Deck]
+Black Lotus
+Quicksilver Elemental
+Mox Sapphire
+Island
+Vampire Bats
+Mox Jet
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Spikeshot Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quicksilver Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Bats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Spikeshot Goblin.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vampire Bats.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vampire Bats.Power = 1
+! Bot1.Battlefield.Vampire Bats.Activate(Mana: short)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Quicksilver Elemental.Activate(Bot2.Battlefield.Spikeshot Goblin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Quicksilver Elemental.Activate(Bot2; Ability: deals damage)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Quicksilver Elemental.Tapped = true
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Quicksilver Elemental.Activate(Bot2; Ability: deals damage)
+
+[Expect]
+Turn = 5
+Bot2.Life = 17
