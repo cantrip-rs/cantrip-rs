@@ -1,0 +1,40 @@
+# "Artifacts you control have '{T}: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.'" Memnite, an
+# artifact, has the ability too, and the Treasure is only tapped for it, not sacrificed. The red mana can't cast Goblin Tomb Raider but
+# casts Lightning Bolt.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox
+Galazeth Prismari
+Memnite
+Goblin Tomb Raider
+Lightning Bolt
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Galazeth Prismari.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Memnite.Activate(Color: Red)
+Bot1.Battlefield.Treasure Token.Activate(Ability: one mana of any color. Spend; Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Ability: one mana of any color. Spend; Color: Red)
+! Bot1.Hand.Goblin Tomb Raider.Cast(Mana: short)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Treasure Token.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = true
