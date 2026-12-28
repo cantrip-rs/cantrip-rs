@@ -1,0 +1,67 @@
+# Cliffside Rescuer: "protection from each of your opponents" (CR 702.16k). Three players: on turn 4 Bot1's Memnite gains it, so neither Bot2's nor
+# Bot3's Lightning Bolt can target it, and Bot1's own Giant Growth still can.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Cliffside Rescuer
+Memnite
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cliffside Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Cliffside Rescuer.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+Bot2.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+! Bot3.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot3.Life = 17
+Bot1.Battlefield.Memnite.Damage = 0

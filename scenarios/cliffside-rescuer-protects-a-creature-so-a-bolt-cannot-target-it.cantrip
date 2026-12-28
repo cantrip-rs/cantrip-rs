@@ -1,0 +1,56 @@
+# Cliffside Rescuer's sacrifice gives Savannah Lions protection from Bot2 until end of turn, so Bot2's Lightning Bolt cannot target it
+# on turn 5. Bot1 sacrifices the Rescuer (cost paid) and stays at 20 life.
+
+[Bot1 Deck]
+Plains
+Cliffside Rescuer
+Savannah Lions
+Island x4
+Plains
+Plains
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Cliffside Rescuer.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Cliffside Rescuer.Activate(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Graveyard = Cliffside Rescuer

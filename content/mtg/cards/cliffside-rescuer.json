@@ -1,0 +1,11 @@
+{
+  "name": "Cliffside Rescuer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Kor Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance\n{T}, Sacrifice this creature: Target permanent you control gains protection from each of your opponents until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything controlled by those players.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}
