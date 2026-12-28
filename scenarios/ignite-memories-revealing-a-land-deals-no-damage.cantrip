@@ -1,0 +1,43 @@
+# Ignite Memories targeting a player whose hand is all Island (mana value 0): the revealed card is a land, so Bot2 takes no damage
+# (CR 202.3). The spell still resolves and the copy count is zero (no earlier spell this turn, CR 702.40a).
+
+[Bot1 Deck]
+Mountain
+Island
+Island
+Island
+Island
+Mox Ruby
+Ignite Memories
+Lightning Bolt x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Ignite Memories.Cast(Bot2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Revealed = Island
+Bot1.Graveyard.Count = 1
+Stack.Count = 0

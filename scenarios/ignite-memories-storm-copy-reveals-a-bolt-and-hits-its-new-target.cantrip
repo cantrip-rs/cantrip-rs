@@ -1,0 +1,50 @@
+# Ignite Memories cast after Mox Ruby this turn (CR 702.40a): Mox Ruby is a spell too, so one copy is made, and its controller may
+# choose new targets (CR 707.10c). Bot1 aims the copy at itself. Each player reveals a random card from their hand (CR 701.20a); every
+# card here is Lightning Bolt (mana value 1), so the damage is 1 whichever card is revealed (CR 202.3). Bot1 takes 1 from the copy
+# (20 to 19), and Bot2 takes 1 from the original (20 to 19).
+
+[Bot1 Deck]
+Mountain
+Island
+Island
+Island
+Island
+Mox Ruby
+Ignite Memories
+Lightning Bolt x30
+
+[Bot2 Deck]
+Lightning Bolt x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Ignite Memories.Cast(Bot2)
+Bot1.Target(Bot1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot2.Life = 19
+Bot1.Hand.Count = 4
+Bot1.Revealed = Lightning Bolt
+Bot2.Revealed = Lightning Bolt
+Stack.Count = 0
