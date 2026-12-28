@@ -1,0 +1,8 @@
+{
+  "name": "Prophet of Distortion",
+  "manaCost": "{U}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\n{3}{C}: Draw a card. ({C} represents colorless mana.)"
+}
