@@ -1,0 +1,46 @@
+# Impede Momentum: "Tap target creature and put three stun counters on it. Scry 1." Turn 1: Bot1 plays an Island. Turn 2: Bot2 casts
+# Ornithopter. Turn 3: Bot1 plays a Plains and casts Impede Momentum on Ornithopter (paid with the Island and the Plains): it is tapped
+# with three stun counters, and the scry 1 puts the top card (Island) on the bottom, so the top of the library is now Swamp.
+
+[Bot1 Deck]
+Impede Momentum
+Island
+Plains
+Mountain
+Swamp
+Mountain
+Plains
+Plains
+Island
+Swamp
+Plains
+Island
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Impede Momentum.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = True
+Bot2.Battlefield.Ornithopter.Counters.Stun = 3
+Bot1.Library.Top = Swamp

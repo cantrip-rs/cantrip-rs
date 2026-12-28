@@ -1,0 +1,6 @@
+{
+  "name": "Impede Momentum",
+  "manaCost": "{1}{U}",
+  "type": "Sorcery",
+  "oracleText": "Tap target creature and put three stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nScry 1. (Look at the top card of your library. You may put that card on the bottom.)"
+}
