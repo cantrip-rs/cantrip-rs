@@ -1,0 +1,6 @@
+{
+  "name": "Reality Hemorrhage",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nReality Hemorrhage deals 2 damage to any target."
+}
