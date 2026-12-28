@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{choose, delayed, select};
+use cantrip_mechanics::{attach, choose, delayed, select};
 use cantrip_oracle as oracle;
 
 /// "Return any number of Aura cards from your graveyard to the battlefield attached to creatures you control" (CR 303.4f, 303.4i,
@@ -18,15 +18,7 @@ fn return_auras(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         shown.iter().copied().filter(|&aura| creatures.iter().any(|&host| g.could_enter_attached(aura, you, host))).collect();
     let rule = Selection::listed(select::ANY_NUMBER, &shown, eligible).called("Aura");
     let chosen = choose::select(g, you, item.object, Purpose::PutOntoBattlefield, shown, rule)?;
-    let mut entering = Vec::new();
-    for aura in chosen {
-        // The Aura names the question, as the core's own Aura-host choice does, so that with several chosen the player knows which one
-        // this creature is for; `Choose` captions it "<Aura>: choose a creature", where `Attach` would read as if the creature were attached.
-        let hosts: Vec<ObjectId> = creatures.iter().copied().filter(|&host| g.could_enter_attached(aura, you, host)).collect();
-        if let Some(&host) = choose::select(g, you, aura, Purpose::Choose, hosts, select::creature_permanents(select::exactly(1)))?.first() {
-            entering.push((aura, you, host));
-        }
-    }
+    let entering = attach::choose_a_creature_for_each(g, you, &chosen, &creatures)?;
     let entered: Vec<ObjectId> = g.put_all_onto_battlefield_attached(&entering)?.into_iter().flatten().collect();
     for &aura in &entered {
         g.exile_on_leave(aura);

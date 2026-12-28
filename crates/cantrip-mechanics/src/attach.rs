@@ -24,6 +24,30 @@ pub fn attach_to_a_land_of_their_choice(g: &mut dyn Game, item: &StackItem, play
     Ok(())
 }
 
+/// The creature each of `auras` will enter attached to, chosen by `chooser` as the effect resolves, not targeting, among
+/// `creatures` (CR 303.4f, 303.4i): each Aura in order takes one it could enchant as it enters under `chooser` (`Game::
+/// could_enter_attached`), asked only where there is more than one, and judged for all of them before any has moved, so none
+/// enchants another entering with it. An Aura with none is left out and stays where it is. The result is what
+/// `Game::put_all_onto_battlefield_attached` takes. Storm Herald ("attached to creatures you control") and Retether ("only
+/// creatures can be enchanted this way") print it.
+pub fn choose_a_creature_for_each(
+    g: &mut dyn Game,
+    chooser: PlayerId,
+    auras: &[ObjectId],
+    creatures: &[ObjectId],
+) -> Result<Vec<(ObjectId, PlayerId, ObjectId)>, Suspend> {
+    let mut entering = Vec::new();
+    for &aura in auras {
+        // The Aura names the question, as the core's own Aura-host choice does, so that with several chosen the player knows which one
+        // this creature is for; `Choose` captions it "<Aura>: choose a creature", where `Attach` would read as if the creature were attached.
+        let hosts: Vec<ObjectId> = creatures.iter().copied().filter(|&host| g.could_enter_attached(aura, chooser, host)).collect();
+        if let Some(&host) = choose::select(g, chooser, aura, Purpose::Choose, hosts, select::creature_permanents(select::exactly(1)))?.first() {
+            entering.push((aura, chooser, host));
+        }
+    }
+    Ok(entering)
+}
+
 /// "Attach this to target creature you control": the effect of equip, and of an attach ability at any speed.
 pub fn attach_to_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if g.target_legal(item, 0)
