@@ -1,0 +1,66 @@
+# "Myr card" is a word of Myr Reservoir's text (CR 612.2): made into Goblin by Artificial Evolution, its ability returns
+# the Goblin card in the graveyard and no longer the Alpha Myr beside it.
+
+[Bot1 Deck]
+Black Lotus
+Myr Reservoir
+Mox Ruby
+Shock
+Shock
+Alpha Myr
+Mons's Goblin Raiders
+Black Lotus
+Black Lotus
+Black Lotus
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mons's Goblin Raiders.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Mons's Goblin Raiders)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Alpha Myr)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Myr Reservoir.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Myr Reservoir)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Myr)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Myr Reservoir.Activate(Alpha Myr; Ability: Return)
+Bot1.Battlefield.Myr Reservoir.Activate(Mons's Goblin Raiders; Ability: Return)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Mons's Goblin Raiders.Power = 1
+Bot1.Graveyard.Alpha Myr.Power = 2

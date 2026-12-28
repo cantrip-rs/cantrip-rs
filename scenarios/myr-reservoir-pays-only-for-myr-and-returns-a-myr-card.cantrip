@@ -1,0 +1,69 @@
+# Myr Reservoir: {C}{C} pays a Myr spell - a changeling's too (CR 702.73a) - and an ability of a Myr permanent, never another spell (CR 106.6, 109.2). Its
+# other ability returns a Myr card from your graveyard - not the sacrificed Black Lotus there.
+
+[Bot1 Deck]
+Black Lotus
+Myr Reservoir
+Mind Stone
+Alpha Myr
+Myr Galvanizer
+Mox Ruby
+Shock
+Black Lotus
+Universal Automaton
+Shock
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Myr Reservoir.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Myr Reservoir.Activate(Ability: Add)
+! Bot1.Hand.Mind Stone.Cast(Mana: short)
+Bot1.Hand.Alpha Myr.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Myr Galvanizer.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Myr Reservoir.Activate(Ability: Add)
+Bot1.Battlefield.Myr Galvanizer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Alpha Myr)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Myr Galvanizer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Battlefield.Myr Reservoir.Activate(Black Lotus; Ability: Return)
+Bot1.Battlefield.Myr Reservoir.Activate(Alpha Myr; Ability: Return)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Alpha Myr.Power = 2
+Bot1.Graveyard.Myr Galvanizer.Power = 2
