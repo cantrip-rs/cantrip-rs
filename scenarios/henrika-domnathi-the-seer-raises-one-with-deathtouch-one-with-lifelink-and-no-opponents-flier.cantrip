@@ -1,0 +1,50 @@
+# Henrika, Infernal Seer raises each creature you control with any of the three abilities: Typhoid Rats has deathtouch alone, Child of
+# Night lifelink alone. Bot2's Ornithopter flies and stays 0/2.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Henrika Domnathi
+Swamp
+Typhoid Rats
+Child of Night
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Henrika Domnathi.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Typhoid Rats.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Modes(3)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Child of Night.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Henrika, Infernal Seer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Henrika, Infernal Seer.Power = 4
+Bot1.Battlefield.Typhoid Rats.Power = 2
+Bot1.Battlefield.Typhoid Rats.Toughness = 1
+Bot1.Battlefield.Child of Night.Power = 3
+Bot2.Battlefield.Ornithopter.Power = 0
