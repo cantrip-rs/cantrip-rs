@@ -1,0 +1,64 @@
+# Tamiyo Meets the Story Circle: chapter III on turn 9 (CR 714.2) is "shuffle up to three target cards from your graveyard into your
+# library". Turn 7's chapter II discards all four Moxes and Black Lotus, so Bot1's graveyard has four cards. Three are targeted: they go
+# into the library and the fourth, Mox Jet, stays. Four targets are refused (up to three), and Bot2's Cathodion is not a card here.
+
+[Bot1 Deck]
+Island
+Island
+Tamiyo Meets the Story Circle
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Cathodion
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Cathodion.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Tamiyo Meets the Story Circle.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Choose(Black Lotus; Mox Pearl; Mox Sapphire; Mox Jet)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+! Bot1.Target(Black Lotus; Mox Pearl; Mox Sapphire; Mox Jet)
+Bot1.Target(Black Lotus; Mox Pearl; Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Tamiyo Meets the Story Circle; Mox Jet
+Bot1.Library.Count = 19

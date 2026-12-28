@@ -1,0 +1,62 @@
+# Tamiyo Meets the Story Circle: chapter II (CR 714.2) is "discard any number of cards, then investigate twice for each card discarded
+# this way". On turn 7, after the draw, Bot1 discards Black Lotus and Mox Pearl together (CR 701.9a) and investigates twice for each:
+# four Clues (CR 701.16a). Bot1's hand also holds two Mox cards that stay in hand. Two discarded cards, not one or three.
+
+[Bot1 Deck]
+Island
+Island
+Tamiyo Meets the Story Circle
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Cathodion
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Cathodion.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Tamiyo Meets the Story Circle.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Choose(Black Lotus; Mox Pearl)
+? Bot1.Graveyard = Mox Pearl; Black Lotus
+
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Mox Pearl; Black Lotus
+Bot1.Hand = Mox Sapphire; Mox Jet; Island; Island; Island
+Bot1.Battlefield = Island; Island; Tamiyo Meets the Story Circle; Clue Token; Clue Token; Clue Token; Clue Token
