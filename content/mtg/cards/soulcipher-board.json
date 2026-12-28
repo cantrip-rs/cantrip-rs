@@ -1,0 +1,19 @@
+{
+  "name": "Soulcipher Board",
+  "manaCost": "{1}{U}",
+  "type": "Artifact",
+  "oracleText": "This artifact enters with three omen counters on it.\n{1}{U}, {T}: Look at the top two cards of your library. Put one of them into your graveyard.\nWhenever a creature card is put into your graveyard from anywhere, remove an omen counter from this artifact. Then if it has no omen counters on it, transform it.",
+  "backFace": {
+    "name": "Cipherbound Spirit",
+    "colorIndicator": [
+      "Blue"
+    ],
+    "type": "Creature — Spirit",
+    "power": 3,
+    "toughness": 2,
+    "oracleText": "Flying\nThis creature can block only creatures with flying.\n{3}{U}: Draw two cards, then discard a card.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}
