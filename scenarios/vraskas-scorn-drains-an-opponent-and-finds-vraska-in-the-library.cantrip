@@ -1,0 +1,58 @@
+# Vraska's Scorn: "target opponent" refuses Bot1 itself; Bot2 loses 4 life. Bot1 accepts the "may" and searches both zones: an Island is
+# refused, Vraska, Scheming Gorgon is taken from the library and revealed, and the library is shuffled (CR 701.23, 701.24): Reverse turns it
+# over, so the Forest at the bottom is on top.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Vraska's Scorn
+Plains
+Plains
+Plains
+Plains
+Island
+Island
+Vraska, Scheming Gorgon
+Island
+Forest
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Vraska's Scorn.Cast(Bot1)
+Bot1.Hand.Vraska's Scorn.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Vraska, Scheming Gorgon)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 20
+Bot1.Revealed = Vraska, Scheming Gorgon
+Bot1.Shuffles = 1
+Bot1.Library.Count = 3
+Bot1.Library.Top = Forest

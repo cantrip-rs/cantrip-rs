@@ -1,0 +1,45 @@
+# Vraska's Scorn ({2}{B}{B}) is refused with 3 mana, one too few, then cast with exactly 4. A creature is not a legal target. Bot1 declines
+# the "may": nothing is searched, and Vraska, Scheming Gorgon stays on top of the library, which is not shuffled (CR 701.23, 701.24).
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Vraska's Scorn
+Memnite
+Plains
+Plains
+Plains
+Vraska, Scheming Gorgon
+Island
+Forest
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Vraska's Scorn.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Vraska's Scorn.Cast(Bot1.Battlefield.Memnite)
+Bot1.Hand.Vraska's Scorn.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
+Bot1.Library = Vraska, Scheming Gorgon; Island; Forest
