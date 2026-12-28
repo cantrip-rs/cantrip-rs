@@ -118,7 +118,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-192](#ki-192-the-naive-guess-of-what-looks-payable-misses-some-one-step-cost-facts) | The naive guess of what looks payable misses some one-step cost facts | Pri-2 | Open |
 | [KI-193](#ki-193-the-scenario-runner-loops-for-ever-when-its-default-answer-picks-a-card-that-cant-be-cast) | The scenario runner loops for ever when its default answer picks a card that can't be cast | Pri-2 | Open |
 | [KI-194](#ki-194-the-client-no-longer-shows-which-tokens-dance-of-many-made) | The client no longer shows which tokens Dance of Many made | Pri-2 | Open |
-| [KI-198](#ki-198-a-replicate-cost-is-asked-about-as-a-kick-or-as-squad) | A replicate cost is asked about as a kick, or as squad | Pri-2 | Open |
+| [KI-199](#ki-199-a-replicate-cost-is-asked-about-as-a-kick-or-as-squad) | A replicate cost is asked about as a kick, or as squad | Pri-2 | Open |
 | [KI-195](#ki-195-a-question-about-putting-more-than-255-counters-says-255) | A question about putting more than 255 counters says 255 | Pri-3 | Open |
 | [KI-197](#ki-197-a-freely-chosen-amount-of-damage-is-at-most-10000000) | A freely chosen amount of damage is at most 10,000,000 | Pri-3 | Won't fix: beyond practical scale |
 | [KI-198](#ki-198-nihiloors-question-doesnt-say-which-opponent-the-creature-is-tapped-for) | Nihiloor's question doesn't say which opponent the creature is tapped for | Pri-2 | Open |
@@ -1546,7 +1546,7 @@ generic mana, which only that mana can't pay. Play cannot reach it: a cost's col
 additional costs announced for it, each with an object or an announcement of its own, and a player would need 16 million mana that
 can't pay generic costs to notice.
 
-### KI-198: A replicate cost is asked about as a kick, or as squad
+### KI-199: A replicate cost is asked about as a kick, or as squad
 
 | Priority | Status | Area | Found |
 | --- | --- | --- | --- |
