@@ -1,0 +1,6 @@
+{
+  "name": "Death Grasp",
+  "manaCost": "{X}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Death Grasp deals X damage to any target. You gain X life."
+}

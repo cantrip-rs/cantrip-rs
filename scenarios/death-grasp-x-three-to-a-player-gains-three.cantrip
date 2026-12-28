@@ -1,0 +1,41 @@
+# Death Grasp ({X}{W}{B}, X = 3 = five mana): 3 damage to Bot2 (20 to 17), and Bot1 gains 3 (20 to 23). All five moxen are cast on
+# turn 1, activated on turn 3: Pearl (W), Jet (B), and Ruby, Emerald, Sapphire for the generic.
+
+[Bot1 Deck]
+Death Grasp
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Death Grasp.Cast(Bot2; X: 3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 17
+Bot1.Life = 23
+Bot1.Graveyard = Death Grasp
