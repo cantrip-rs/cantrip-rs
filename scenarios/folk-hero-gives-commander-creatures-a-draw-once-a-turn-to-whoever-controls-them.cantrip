@@ -1,0 +1,85 @@
+# Folk Hero: Bot1's commander Isamaru (a Dog) draws a card for Bot1 when Bot1 casts a spell sharing a creature type:
+# Memnite (a Construct) does not; Alpine Watchdog (a Dog) does; Warclamp Mastiff, a second Dog the same turn, does not. On
+# Bot2's turn 4 Act of Treason takes Isamaru: it is still a commander Bot1 owns, and the ability is now Bot2's "you": Bot2's
+# Nameless Inversion, a kindred changeling instant and so a Dog, draws Bot2 a card.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Folk Hero
+Memnite
+Alpine Watchdog
+Warclamp Mastiff
+Plains x14
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Act of Treason
+Nameless Inversion
+Mountain
+Mox Emerald
+Island x16
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Folk Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Alpine Watchdog.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Warclamp Mastiff.Cast
+? Stack.Count = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Act of Treason.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand.Count = 2
+Bot1.Hand.Count = 1
+Bot2.Battlefield.Isamaru, Hound of Konda.Power = 2

@@ -1,0 +1,6 @@
+{
+  "name": "Folk Hero",
+  "manaCost": "{1}{W}",
+  "type": "Legendary Enchantment — Background",
+  "oracleText": "Commander creatures you own have \"Whenever you cast a spell that shares a creature type with this creature, draw a card. This ability triggers only once each turn.\""
+}
