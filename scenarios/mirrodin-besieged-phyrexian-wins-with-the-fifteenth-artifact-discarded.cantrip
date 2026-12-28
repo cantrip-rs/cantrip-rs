@@ -1,0 +1,56 @@
+# Mirrodin Besieged with Phyrexian chosen: the target is chosen as the end step begins, and the graveyard is counted after
+# the draw and the discard (CR 608.2c, the ruling). Four Black Lotuses and a Glimpse the Unthinkable put fourteen artifact
+# cards in Bot1's graveyard on turn 1; that end step draws and discards an Island (fourteen: no loss). On turn 3 the card
+# discarded is a Memnite, the fifteenth, and Bot2 loses. No artifact spell makes a Myr.
+
+[Bot1 Deck]
+Black Lotus x4
+Mirrodin Besieged
+Glimpse the Unthinkable
+Island
+Memnite x10
+Swamp
+Memnite
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirrodin Besieged.Cast
+Bot1.Name(Phyrexian)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Glimpse the Unthinkable.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+? Bot1.Graveyard.Count = 15
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+? Bot2.Life = 20
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Result = Bot1 won
+Bot1.Battlefield.Count = 1
