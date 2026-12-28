@@ -1,0 +1,38 @@
+# Root Out (CR 701.8, 701.16a): "Destroy target artifact or enchantment. Investigate." Bot1 pays {2}{G} with Mox Emerald, Mox Jet and Mox Pearl;
+# Ornithopter (an artifact creature) is destroyed and Bot1 makes one Clue.
+
+[Bot1 Deck]
+Root Out
+Mox Emerald
+Mox Jet
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Root Out.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot2.Battlefield.Ornithopter = (absent)
