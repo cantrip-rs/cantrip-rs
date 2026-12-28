@@ -1,0 +1,39 @@
+# Unhinge's target is "target player", so Bot1 may target itself: Bot1 discards a Plains from its own hand, then draws one.
+# Library 27 - 7 - 1 - 1 = 18. The Plains goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Unhinge
+Mox Jet
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Unhinge.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot1.Library.Count = 18
+Bot1.Graveyard = Unhinge; Plains

@@ -1,0 +1,39 @@
+# Unhinge {2}{B}: "Target player discards a card. Draw a card." Bot1 targets Bot2, who discards an Island; Bot1 then draws.
+# Library 27 - 7 - 1 (turn 3) - 1 (Unhinge draw) = 18.
+
+[Bot1 Deck]
+Unhinge
+Mox Jet
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Unhinge.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Bot2.Graveyard = Island
+Bot1.Library.Count = 18
+Bot1.Graveyard = Unhinge

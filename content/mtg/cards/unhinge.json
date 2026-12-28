@@ -1,0 +1,6 @@
+{
+  "name": "Unhinge",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards a card.\nDraw a card."
+}
