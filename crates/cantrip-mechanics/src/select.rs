@@ -199,40 +199,50 @@ pub const fn three_colors(a: Color, b: Color, c: Color, words: &'static str) -> 
 
 fn three_colors_rule(q: &dyn Query, choice: &Choice, n: u32) -> Verdict {
     let slots = three_slots(q, choice.source, n);
-    let fits = |cards: &[ObjectId]| cards.len() <= 3 && fills_colors(q, cards, slots, [false; 3]);
-    let complete = choice.selected.len() == 3 && fits(choice.selected);
+    let mut verdict = one_card_to_a_slot(choice, 3, |card, slot| q.chars(card).colors.has(slots[slot]));
+    verdict.complete &= choice.selected.len() == 3;
+    verdict
+}
+
+/// A largest set of cards that fill the three slots, one card to a slot (`largest_one_card_to_a_slot`).
+fn largest_three_colors(q: &dyn Query, choice: &Choice, n: u32) -> Vec<ObjectId> {
+    let slots = three_slots(q, choice.source, n);
+    largest_one_card_to_a_slot(choice, 3, |card, slot| q.chars(card).colors.has(slots[slot]))
+}
+
+/// The verdict of "a [kind A] card, a [kind B] card, and/or a [kind C] card": any of the `slots` kinds, each filled by at most one
+/// card and each card filling at most one, `fits(card, slot)` saying which kinds a card is. A card of several kinds fills
+/// whichever slot lets the others fill theirs. The cards chosen are complete however few they are; a rule that needs every
+/// slot filled adds that itself. `three_colors` (Dragon's Herald) and Kaalia, Zenith Seeker (Angel, Demon, Dragon) use it.
+pub fn one_card_to_a_slot(choice: &Choice, slots: usize, fits: impl Fn(ObjectId, usize) -> bool) -> Verdict {
+    let complete = fill_slots(choice.selected, slots, &fits, 0);
     let addable = Bits::of(choice.candidates.len(), |i| {
         let card = choice.candidates[i];
         !choice.selected.contains(&card) && {
             let with: Vec<ObjectId> = choice.selected.iter().copied().chain([card]).collect();
-            fits(&with)
+            fill_slots(&with, slots, &fits, 0)
         }
     });
     Verdict { complete, addable }
 }
 
-/// A largest set of cards that fill the three slots, one card to a slot: the cards that can be matched to the slots form a
-/// matroid, so taking each candidate in turn while the cards so far still fill slots is exact (CR 118.3).
-fn largest_three_colors(q: &dyn Query, choice: &Choice, n: u32) -> Vec<ObjectId> {
-    let slots = three_slots(q, choice.source, n);
+/// A largest set of the candidates that fill slots as `one_card_to_a_slot` judges it: the sets that can be matched to the slots
+/// form a matroid, so taking each candidate in turn while the cards so far still fill slots is exact.
+fn largest_one_card_to_a_slot(choice: &Choice, slots: usize, fits: impl Fn(ObjectId, usize) -> bool) -> Vec<ObjectId> {
     let mut chosen: Vec<ObjectId> = Vec::new();
     for &card in choice.candidates {
         chosen.push(card);
-        if !fills_colors(q, &chosen, slots, [false; 3]) {
+        if !fill_slots(&chosen, slots, &fits, 0) {
             chosen.pop();
         }
     }
     chosen
 }
 
-/// Whether `cards` can each take a slot not yet `used`, one card to one slot (CR 118.3: each card is sacrificed once).
-fn fills_colors(q: &dyn Query, cards: &[ObjectId], slots: [Color; 3], used: [bool; 3]) -> bool {
+/// Whether `cards` can each take a slot not in `taken` (a bit for each), one card to one slot.
+fn fill_slots(cards: &[ObjectId], slots: usize, fits: &dyn Fn(ObjectId, usize) -> bool, taken: u32) -> bool {
     let Some((&card, rest)) = cards.split_first() else { return true };
-    (0..3).any(|slot| !used[slot] && q.chars(card).colors.has(slots[slot]) && fills_colors(q, rest, slots, {
-        let mut taken = used;
-        taken[slot] = true;
-        taken
-    }))
+    (0..slots).any(|slot| taken & (1 << slot) == 0 && fits(card, slot) && fill_slots(rest, slots, fits, taken | (1 << slot)))
 }
 
 fn basic_land_of_type_rule(q: &dyn Query, choice: &Choice, word: u32) -> Verdict {
