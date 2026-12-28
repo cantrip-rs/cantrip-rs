@@ -1,0 +1,53 @@
+# Devoted Caretaker's {W}, {T} gives Savannah Lions protection from instant spells and sorcery spells on turn 5, so Bot2's Lightning Bolt
+# cannot target it when Bot2 gets priority in Bot1's turn 5. Bot1 stays at 20 life, Lions stays untapped and Caretaker stays tapped.
+
+[Bot1 Deck]
+Plains
+Devoted Caretaker
+Savannah Lions
+Plains
+Plains
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Devoted Caretaker.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Devoted Caretaker.Activate(Savannah Lions)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Battlefield.Devoted Caretaker.Tapped = true

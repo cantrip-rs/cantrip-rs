@@ -1,0 +1,42 @@
+# Devoted Caretaker's {W}, {T} is refused on turn 3 when Bot1's only untapped land is an Island: Plains was tapped for Savannah Lions, so
+# the {W} cannot be paid. Caretaker stays untapped and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Plains
+Devoted Caretaker
+Savannah Lions
+Island
+Island
+Island
+Island x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x5
+Island
+Mountain
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Devoted Caretaker.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains#1.Activate
+! Bot1.Battlefield.Devoted Caretaker.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Devoted Caretaker.Tapped = false
+Bot1.Battlefield.Savannah Lions.Tapped = false

@@ -1,0 +1,48 @@
+# Devoted Caretaker: a sorcery spell's damage to the protected permanent is prevented (CR 702.16e; the ruling of 2004-10-04). On turn 4 Bot1 answers
+# Pyroclasm by protecting Savannah Lions (2/1): the Lions are dealt nothing, and the Caretaker (1/2) dies.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Devoted Caretaker
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Pyroclasm
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Devoted Caretaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Pyroclasm.Cast
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Devoted Caretaker.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.ProtectionFromSpellTypes = Instant; Sorcery
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Savannah Lions.Damage = 0
+Bot1.Graveyard = Devoted Caretaker

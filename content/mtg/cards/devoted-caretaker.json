@@ -1,0 +1,8 @@
+{
+  "name": "Devoted Caretaker",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{W}, {T}: Target permanent you control gains protection from instant spells and from sorcery spells until end of turn."
+}

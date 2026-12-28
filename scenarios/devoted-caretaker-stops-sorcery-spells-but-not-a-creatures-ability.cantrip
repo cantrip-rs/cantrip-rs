@@ -1,0 +1,68 @@
+# Devoted Caretaker: protection from instant spells and from sorcery spells is about spells (CR 702.16a, 112.1). On turn 4 Savannah Lions has it, so
+# Bot2's Volcanic Hammer can't target the Lions, though it can target Bot1 (20 -> 17); Prodigal Sorcerer's ability still targets the 2/1 Lions and its
+# 1 damage kills it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Devoted Caretaker
+Savannah Lions
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Mox Ruby
+Mox Ruby
+Prodigal Sorcerer
+Volcanic Hammer
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Devoted Caretaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Battlefield.Mox Sapphire#3.Activate
+Bot2.Hand.Prodigal Sorcerer.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Devoted Caretaker.Activate(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+! Bot2.Hand.Volcanic Hammer.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Hand.Volcanic Hammer.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 17
+Bot2.Battlefield.Prodigal Sorcerer.Activate(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Savannah Lions
+Bot2.Graveyard = Volcanic Hammer
