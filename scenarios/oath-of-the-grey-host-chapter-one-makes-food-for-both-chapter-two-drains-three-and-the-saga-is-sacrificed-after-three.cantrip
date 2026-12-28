@@ -1,0 +1,93 @@
+# Oath of the Grey Host in a two-player game. Bot1 casts it on T7 with four Swamps. Chapter I (T7) makes a Food for Bot1 and one for its
+# only opponent, Bot2 (the target is chosen automatically). Chapter II (T9) makes Bot1 a Treasure and drains Bot2 for 3 (20 -> 17).
+# Chapter III (T11) makes three tapped 1/1 white Spirits with flying, and the Saga is sacrificed after it: 4 Swamps + Food + Treasure + 3 Spirits = 9.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Oath of the Grey Host
+Swamp
+Swamp
+Forest
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Oath of the Grey Host.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oath of the Grey Host.Counters.Lore = 1
+? Bot1.Battlefield.Food Token.Token = true
+? Bot2.Battlefield.Food Token.Token = true
+? Bot2.Life = 20
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+? Bot1.Life = 20
+? Bot1.Battlefield.Oath of the Grey Host.Counters.Lore = 2
+? Bot1.Battlefield.Treasure Token.Token = true
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token#1.Tapped = true
+? Bot1.Battlefield.Spirit Token#2.Tapped = true
+? Bot1.Battlefield.Spirit Token#3.Tapped = true
+? Bot1.Battlefield.Spirit Token#1.Power = 1
+? Bot1.Battlefield.Spirit Token#1.Toughness = 1
+? Bot1.Battlefield.Spirit Token#1.Colors = White
+? Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+? Bot1.Battlefield.Count = 9
+? Bot1.Battlefield.Oath of the Grey Host = (absent)
+
+[Expect]
+Bot1.Battlefield.Oath of the Grey Host = (absent)
+Bot1.Graveyard = Oath of the Grey Host
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Food Token.Token = true
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Battlefield.Food Token.Token = true
+Stack.Count = 0

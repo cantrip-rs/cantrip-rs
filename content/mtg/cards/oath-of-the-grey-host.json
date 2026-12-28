@@ -1,0 +1,6 @@
+{
+  "name": "Oath of the Grey Host",
+  "manaCost": "{3}{B}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — You and target opponent each create a Food token.\nII — Each opponent loses 3 life. Create a Treasure token.\nIII — Create three tapped 1/1 white Spirit creature tokens with flying."
+}
