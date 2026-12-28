@@ -1,0 +1,34 @@
+# "Create your choice of a Clue token, a Food token, or a Treasure token": Bot1 chooses the Food. It is the only token, and as a
+# noncreature token it makes the Doctor 3/3.
+
+[Bot1 Deck]
+Gleemox x4
+The Third Doctor
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.The Third Doctor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Food)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Food Token.Subtypes = Food
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.The Third Doctor.Power = 3
+Bot1.Battlefield.The Third Doctor.Toughness = 3
