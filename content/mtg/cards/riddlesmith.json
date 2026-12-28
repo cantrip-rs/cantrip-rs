@@ -1,0 +1,8 @@
+{
+  "name": "Riddlesmith",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Human Artificer",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you cast an artifact spell, you may draw a card. If you do, discard a card."
+}
