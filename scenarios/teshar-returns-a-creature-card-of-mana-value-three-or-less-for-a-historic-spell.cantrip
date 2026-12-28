@@ -1,0 +1,52 @@
+# Teshar, Ancestor's Apostle (CR 603.2, 700.6, 202.3): "Whenever you cast a historic spell, return target creature card with mana
+# value 3 or less from your graveyard to the battlefield." Casting Teshar himself triggers nothing. A Mox then returns: the
+# Vampire Nighthawk (mana value 3, at the limit) is a legal target and Hill Giant (4) is not. A Grizzly Bears, no historic
+# spell, triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Buried Alive
+Teshar, Ancestor's Apostle
+Mox Pearl
+Mox Ruby
+Grizzly Bears
+Vampire Nighthawk
+Hill Giant
+Savannah Lions
+Forest
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot1.Search(Vampire Nighthawk; Hill Giant; Savannah Lions)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Teshar, Ancestor's Apostle.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Target(Bot1.Graveyard.Vampire Nighthawk)
+Bot1.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Teshar, Ancestor's Apostle.Keywords = Flying
+Bot1.Battlefield.Vampire Nighthawk.Power = 2
+Bot1.Graveyard = Black Lotus; Buried Alive; Savannah Lions; Hill Giant; Black Lotus
