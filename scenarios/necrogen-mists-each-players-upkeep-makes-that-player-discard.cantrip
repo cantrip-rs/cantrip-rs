@@ -1,0 +1,50 @@
+# Necrogen Mists {2}{B}: "At the beginning of each player's upkeep, that player discards a card." (CR 503.1a, 701.9a). Bot1 casts it on turn 1
+# with Mox Jet, Mox Ruby and Mox Pearl. At Bot2's turn-2 upkeep Bot2 discards an Island of its choice; at Bot1's turn-3 upkeep Bot1
+# discards its Island. Each graveyard then holds exactly the upkeep's card, and Bot2 is at six cards after its draw and land.
+[Bot1 Deck]
+Necrogen Mists
+Mox Jet
+Mox Ruby
+Mox Pearl
+Swamp
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Necrogen Mists.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+[T2 Bot2.Main1]
+? Bot2.Graveyard = Island
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island
+Bot2.Graveyard = Island
+Bot1.Hand.Count = 2
