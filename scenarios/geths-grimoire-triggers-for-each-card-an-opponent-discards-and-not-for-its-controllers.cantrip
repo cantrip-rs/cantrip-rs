@@ -1,0 +1,54 @@
+# Geth's Grimoire: "Whenever an opponent discards a card, you may draw a card." Delirium Skeins makes Bot1 discard its one
+# card and Bot2 three: three abilities trigger, one for each of Bot2's cards (CR 603.2c) and none for Bot1's. Bot1 draws
+# for the first and the third.
+
+[Bot1 Deck]
+Geth's Grimoire
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Delirium Skeins
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Geth's Grimoire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Delirium Skeins.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Forest; Forest; Forest)
+? Bot1.Hand.Count = 0
+Bot1.Triggers(Geth's Grimoire; Geth's Grimoire; Geth's Grimoire)
+? Stack.Count = 3
+Bot1.Accept
+Bot1.Decline
+Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 2
+Bot2.Graveyard = Forest; Forest; Forest

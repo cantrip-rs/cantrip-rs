@@ -1,0 +1,6 @@
+{
+  "name": "Geth's Grimoire",
+  "manaCost": "{4}",
+  "type": "Artifact — Book",
+  "oracleText": "Whenever an opponent discards a card, you may draw a card."
+}
