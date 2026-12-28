@@ -1,0 +1,59 @@
+# Cast in Bot2's turn with no counter on a creature Bot1 controls there is no kind to choose: nothing happens, and Bot2's Experiment
+# One, which has a +1/+1 counter, is neither chosen nor changed.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 5; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Contractual Safeguard
+Memnite
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Experiment One
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Experiment One.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Experiment One.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Contractual Safeguard.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Contractual Safeguard
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Counters.Shield = (absent)
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Experiment One.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Grizzly Bears.Counters.Shield = (absent)
