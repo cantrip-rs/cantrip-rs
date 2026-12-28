@@ -1,0 +1,34 @@
+# "{T}: Add {G}." (CR 605.1a, 605.3b): Radha taps for green as a mana ability, the pool holding exactly {G} on turn 3 in the main phase.
+# Radha was cast on turn 1 with Mox Ruby and Mox Emerald, so she is no longer summoning sick.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Radha, Heir to Keld
+Forest
+Forest
+Forest
+Forest
+Forest x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Radha, Heir to Keld.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Radha, Heir to Keld.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Radha, Heir to Keld.Tapped = true
