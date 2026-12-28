@@ -1,0 +1,65 @@
+# Princess Yue's own "{T}: Scry 2" is refused the turn she is cast (CR 302.6) and works on turn 3. Then she dies and returns as the land
+# Moon; Stone Rain destroys the Moon, which was a land and no creature, so it does not return a second time.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Lightning Bolt
+Princess Yue
+Mox Pearl
+Mox Jet
+Stone Rain
+Swamp
+Forest
+Mountain
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Princess Yue.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Princess Yue.Activate(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Princess Yue.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Mountain | Forest)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Princess Yue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Moon.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stone Rain.Cast(Bot1.Battlefield.Moon)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Ruby
+Bot1.Graveyard = Stone Rain; Princess Yue; Lightning Bolt; Black Lotus
+Bot1.Library.Top = Plains
