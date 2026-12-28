@@ -1,0 +1,50 @@
+# Prize Pig (CR 400.7, 608.2b): Swords to Plowshares exiles it in response to its trigger. The trigger resolves and does nothing: no
+# counters on the card in exile. Its controller gains life equal to its power, 0, which triggers nothing (CR 119.9).
+
+[Bot1 Deck]
+Prize Pig
+Mox Emerald
+Mox Jet
+Mox Pearl
+Healing Salve
+Plains x15
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Prize Pig.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Prize Pig)
+Bot2.Pass
+Bot1.Pass
+? Exile = Prize Pig
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Exile = Prize Pig
+Stack.Count = 0
