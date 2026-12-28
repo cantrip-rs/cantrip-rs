@@ -1,0 +1,54 @@
+# Channel with X = 2 pays {2}{2}{G}{G} (X counted twice, CR 107.3i) and returns two nonlegendary cards, of any type (Black
+# Lotus and One with Nothing); the two Isamarus, legendary, are not targets. The second Shigeki channels with X = 0: {G}{G},
+# no target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Jet
+One with Nothing
+Isamaru, Hound of Konda
+Isamaru, Hound of Konda
+Shigeki, Jukai Visionary
+Shigeki, Jukai Visionary
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shigeki, Jukai Visionary.Activate(X: 2)
+! Bot1.Target(Bot1.Graveyard.Isamaru, Hound of Konda#1; Bot1.Graveyard.Isamaru, Hound of Konda#2)
+Bot1.Target(Bot1.Graveyard.Black Lotus; Bot1.Graveyard.One with Nothing)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shigeki, Jukai Visionary.Activate(X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Hand.Count = 2

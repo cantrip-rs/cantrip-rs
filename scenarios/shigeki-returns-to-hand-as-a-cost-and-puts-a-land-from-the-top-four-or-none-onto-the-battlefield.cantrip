@@ -1,0 +1,66 @@
+# Shigeki's ability returns it to hand as a cost, so he is gone as it resolves: the top four cards are revealed, Plains
+# goes onto the battlefield tapped (one land card: not Forest as well, nor Shock) and the other three to the graveyard. Recast and activated again, its controller declines
+# the land and all four go to the graveyard (CR 608.2d).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Shigeki, Jukai Visionary
+Island
+Island
+Island
+Island
+Forest
+Shock
+Plains
+Grizzly Bears
+Island
+Island
+Mountain
+Shock
+Shock
+Shock
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Shigeki, Jukai Visionary.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Shigeki, Jukai Visionary.Activate
+? Bot1.Mana =
+? Bot1.Hand.Shigeki, Jukai Visionary.Colors = Green
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Shock)
+! Bot1.Choose(Forest; Plains)
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = true
+? Bot1.Graveyard.Count = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shigeki, Jukai Visionary.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Shigeki, Jukai Visionary.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield.Shigeki, Jukai Visionary = (absent)
+Bot1.Battlefield.Mountain = (absent)
+Bot1.Graveyard.Count = 8

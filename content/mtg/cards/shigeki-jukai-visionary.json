@@ -1,0 +1,8 @@
+{
+  "name": "Shigeki, Jukai Visionary",
+  "manaCost": "{1}{G}",
+  "type": "Legendary Enchantment Creature — Snake Druid",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{1}{G}, {T}, Return Shigeki to its owner's hand: Reveal the top four cards of your library. You may put a land card from among them onto the battlefield tapped. Put the rest into your graveyard.\nChannel — {X}{X}{G}{G}, Discard this card: Return X target nonlegendary cards from your graveyard to your hand."
+}
