@@ -1,0 +1,75 @@
+# Aftershock is cast at Bot1's own indestructible Darksteel Relic, at a land, at an artifact and at a creature. Bot1 is
+# dealt 3 each time, also when nothing is destroyed. An enchantment and a player are refused.
+
+[Bot1 Deck]
+Gleemox x4
+Darksteel Relic
+Aftershock x5
+Mountain x13
+
+[Bot2 Deck]
+Gleemox x3
+Deadapult
+Shield Sphere
+Island x15
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Darksteel Relic.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Aftershock.Cast(Bot2)
+Bot1.Hand.Aftershock.Cast(Bot1.Battlefield.Darksteel Relic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Deadapult.Cast
+Bot2.Hand.Shield Sphere.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Aftershock.Cast(Bot2.Battlefield.Deadapult)
+Bot1.Hand.Aftershock.Cast(Bot2.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 14
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Aftershock.Cast(Bot2.Battlefield.Gleemox)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 11
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Aftershock.Cast(Bot2.Battlefield.Shield Sphere)
+
+[Expect]
+Bot1.Life = 8
+Bot2.Life = 20
+Bot2.Graveyard = Shield Sphere; Gleemox; Island
+Bot2.Battlefield.Deadapult.Tapped = false
+Bot1.Battlefield.Darksteel Relic.Tapped = false
