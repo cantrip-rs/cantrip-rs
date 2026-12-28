@@ -1,0 +1,8 @@
+{
+  "name": "Old Rutstein",
+  "manaCost": "{1}{B}{G}",
+  "type": "Legendary Creature — Human Peasant",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When Old Rutstein enters and at the beginning of your upkeep, mill a card. If a land card is milled this way, create a Treasure token. If a creature card is milled this way, create a 1/1 green Insect creature token. If a noncreature, nonland card is milled this way, create a Blood token."
+}
