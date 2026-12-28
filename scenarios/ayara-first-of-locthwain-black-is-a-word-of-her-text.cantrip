@@ -1,0 +1,64 @@
+# Ayara, First of Locthwain: "black" is a word of her text, in both abilities (CR 612.2). Once Sleight of Mind makes it blue,
+# Triton Shorethief (blue) entering drains and may be sacrificed, and Typhoid Rats (black) does neither.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Sapphire
+Ayara, First of Locthwain
+Sleight of Mind
+Typhoid Rats
+Island
+Triton Shorethief
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ayara, First of Locthwain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Ayara, First of Locthwain)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Typhoid Rats.Tapped = false
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Triton Shorethief.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+Bot1.Battlefield.Ayara, First of Locthwain.Activate
+! Bot1.Choose(Typhoid Rats)
+Bot1.Choose(Triton Shorethief)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Triton Shorethief; Sleight of Mind; Black Lotus

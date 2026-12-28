@@ -1,0 +1,8 @@
+{
+  "name": "Ayara, First of Locthwain",
+  "manaCost": "{B}{B}{B}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever Ayara or another black creature you control enters, each opponent loses 1 life and you gain 1 life.\n{T}, Sacrifice another black creature: Draw a card."
+}

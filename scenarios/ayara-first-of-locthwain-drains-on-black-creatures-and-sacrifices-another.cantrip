@@ -1,0 +1,97 @@
+# Ayara, First of Locthwain: "Whenever Ayara or another black creature you control enters, each opponent loses 1 life and you
+# gain 1 life. {T}, Sacrifice another black creature: Draw a card." (CR 603.6a, 201.5, 701.21a). Ayara herself drains (turn 1),
+# Typhoid Rats and Bartolomé del Presidio (white and black) drain; Illness in the Ranks (black, no creature), Memnite (colorless)
+# and Bot2's Dark Confidant (black, not Bot1's) do not.
+# Ayara's ability takes only another black creature: not Memnite, not herself.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Ayara, First of Locthwain
+Typhoid Rats
+Memnite
+Bartolomé del Presidio
+Illness in the Ranks
+Swamp x10
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Dark Confidant
+Swamp x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ayara, First of Locthwain.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+? Bot2.Life = 19
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot2.Life = 18
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Dark Confidant.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bartolomé del Presidio.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot2.Life = 17
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Illness in the Ranks.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Ayara, First of Locthwain.Activate
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Ayara, First of Locthwain)
+Bot1.Choose(Typhoid Rats)
+? Bot1.Battlefield.Ayara, First of Locthwain.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Graveyard = Typhoid Rats; Black Lotus
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Ayara, First of Locthwain.Power = 2
+Bot1.Battlefield.Ayara, First of Locthwain.Toughness = 3
