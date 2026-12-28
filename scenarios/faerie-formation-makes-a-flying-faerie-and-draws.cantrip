@@ -1,0 +1,51 @@
+# Faerie Formation flies, and its {3}{U}, activated here on the opponent's turn for exactly four mana, makes a 1/1 blue Faerie
+# with flying and draws a card (CR 111.1, 121.1).
+
+[Bot1 Deck]
+Black Lotus
+Faerie Formation
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Faerie Formation.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Faerie Formation.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Faerie Formation.Keywords = Flying
+Bot1.Battlefield.Faerie Token.Power = 1
+Bot1.Battlefield.Faerie Token.Toughness = 1
+Bot1.Battlefield.Faerie Token.Colors = Blue
+Bot1.Battlefield.Faerie Token.Keywords = Flying
+Bot2.Battlefield.Count = 0
