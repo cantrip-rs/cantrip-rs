@@ -1,0 +1,53 @@
+# Mana Severance: "Search your library for any number of land cards, exile them, then shuffle." Bot1 casts Mox Sapphire on T1, and on T3
+# taps the Mox and an Island for {1}{U} and casts the Severance. Bothersome Quasit (a nonland card in the library) is refused, and the
+# three lands Plains, Forest and Swamp are chosen: exactly those three are exiled, and the library is shuffled.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mana Severance
+Forest
+Swamp
+Mountain
+Island
+Plains
+Bothersome Quasit
+Forest
+Island
+Swamp
+Plains
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Mana Severance.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Bothersome Quasit)
+Bot1.Search(Plains; Forest; Swamp)
+
+[Expect]
+Stack.Count = 0
+Exile = Forest; Plains; Swamp
+Exile.Count = 3
+Bot1.Hand = Forest; Island; Mountain; Swamp
+Bot1.Hand.Count = 4
+Bot1.Battlefield = Island; Island; Mox Sapphire
+Bot1.Graveyard = Mana Severance
+Bot1.Library.Count = 3
+Bot1.Shuffles = 1
+Bot1.Revealed = (absent)
