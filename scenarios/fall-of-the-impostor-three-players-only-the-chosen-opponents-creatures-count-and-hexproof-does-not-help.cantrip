@@ -1,0 +1,63 @@
+# Three players. Chapter I (T1) refuses Bot2's Slippery Bogle, which has hexproof, and its counter goes on Bot1's Grizzly Bears. Chapter III (T7) targets an
+# opponent, so Bot1 is refused, and Bot2 is chosen. Only Bot2's creatures are compared: Slippery Bogle (1/1) is the only one, and it is
+# exiled though it has hexproof, because it isn't a target (the ruling). Bot3's Hill Giant (3/3) stays.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Grizzly Bears
+Fall of the Impostor
+Island x20
+
+[Bot2 Deck]
+Slippery Bogle
+Forest x20
+
+[Bot3 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Slippery Bogle)
+Bot3.Choose(Hill Giant)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Fall of the Impostor.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot2.Battlefield.Slippery Bogle)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+[T4 Bot1.Main1]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+! Bot1.Target(Bot1)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Slippery Bogle)
+? Exile = Slippery Bogle
+? Bot3.Battlefield.Hill Giant.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Fall of the Impostor = (absent)

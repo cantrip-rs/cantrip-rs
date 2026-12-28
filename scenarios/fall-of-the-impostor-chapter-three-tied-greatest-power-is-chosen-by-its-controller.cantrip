@@ -1,0 +1,103 @@
+# Fall of the Impostor with Bot2 controlling two creatures tied for the greatest power: Grizzly Bears (2/2) and Goblin Piker (2/1), with
+# different names so the choice is real. Chapter III (T9) has Bot1, who controls the Saga, choose which one is exiled (2021-02-05
+# ruling): Bot1 chooses Grizzly Bears, so Goblin Piker stays on Bot2's battlefield. Chapters I and II take no target, so no counter
+# goes on either creature.
+# Bot1 opening hand: Forest, Plains, Plains, Fall of the Impostor, Forest, Forest, Forest.
+# Bot2 opening hand: Forest, Mountain, Mountain, Mountain, Grizzly Bears, Goblin Piker, Mountain.
+
+[Bot1 Deck]
+Forest
+Plains
+Plains
+Fall of the Impostor
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Mountain
+Mountain
+Mountain
+Grizzly Bears
+Goblin Piker
+Mountain
+Mountain x20
+
+[Auto Mana]
+Bot2: off
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Fall of the Impostor.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fall of the Impostor.Counters.Lore = 1
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Goblin Piker.Cast
+Bot2.Choose(Close mana window)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Goblin Piker.Power = 2
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Fall of the Impostor.Counters.Lore = 2
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+? Bot2.Battlefield.Grizzly Bears = (absent)
+? Bot2.Battlefield.Goblin Piker.Power = 2
+? Bot2.Exile.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Fall of the Impostor = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Fall of the Impostor
+Bot2.Battlefield.Goblin Piker.Power = 2
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Exile.Grizzly Bears.Power = 2

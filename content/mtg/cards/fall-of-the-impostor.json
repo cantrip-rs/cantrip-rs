@@ -1,0 +1,6 @@
+{
+  "name": "Fall of the Impostor",
+  "manaCost": "{1}{G}{W}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI, II — Put a +1/+1 counter on up to one target creature.\nIII — Exile a creature with the greatest power among creatures target opponent controls."
+}
