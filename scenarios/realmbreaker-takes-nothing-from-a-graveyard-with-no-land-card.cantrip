@@ -1,0 +1,35 @@
+# Realmbreaker (CR 608.2d): Bot2 mills three cards, none of them a land, so nothing is put onto the battlefield.
+
+[Bot1 Deck]
+Realmbreaker, the Invasion Tree
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Memnite
+Memnite
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Realmbreaker, the Invasion Tree.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Realmbreaker, the Invasion Tree.Activate(Ability: mills; Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Memnite; Memnite; Memnite
+Bot1.Battlefield.Count = 3

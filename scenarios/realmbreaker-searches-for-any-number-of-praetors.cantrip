@@ -1,0 +1,46 @@
+# Realmbreaker's last ability (CR 701.23b): {10}, {T}, sacrifice: two Praetor cards are found and enter together; Grizzly
+# Bears is no Praetor.
+
+[Bot1 Deck]
+Realmbreaker, the Invasion Tree
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island x3
+Elesh Norn, Mother of Machines
+Vorinclex, Voice of Hunger
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Realmbreaker, the Invasion Tree.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Realmbreaker, the Invasion Tree.Activate(Ability: Search)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+Bot1.Search(Elesh Norn, Mother of Machines; Vorinclex, Voice of Hunger)
+
+[Expect]
+Bot1.Battlefield.Elesh Norn, Mother of Machines.Power = 4
+Bot1.Battlefield.Vorinclex, Voice of Hunger.Power = 7
+Bot1.Battlefield.Count = 3

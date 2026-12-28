@@ -1,0 +1,77 @@
+# Realmbreaker (CR 701.17a, 608.2d, 614.1a): Bot2 mills three and Bot1 must take a land card of that graveyard, tapped. On turn 3
+# three Memnites are milled and Bot1 takes the Plains already there (the ruling). Realmbreaker is Shattered, and Stone Rain on
+# the Forest afterwards still has it exiled instead.
+
+[Bot1 Deck]
+Realmbreaker, the Invasion Tree
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Island x3
+Island x10
+
+[Bot2 Deck]
+Stone Rain
+Shatter
+Mox Ruby
+Mox Jet
+Black Lotus
+Island x2
+Island
+Plains
+Forest
+Island
+Memnite x3
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Realmbreaker, the Invasion Tree.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Realmbreaker, the Invasion Tree.Activate(Ability: mills; Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose()
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Tapped = true
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Realmbreaker, the Invasion Tree.Activate(Ability: mills; Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Plains)
+? Bot1.Battlefield.Plains.Tapped = true
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Realmbreaker, the Invasion Tree)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Realmbreaker, the Invasion Tree = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Forest)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Forest
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 7
