@@ -1,0 +1,62 @@
+# Hunter's Prowess: "Until end of turn, target creature gets +3/+3 and gains trample and 'Whenever this creature deals combat
+# damage to a player, draw that many cards.'" (CR 611.2a, 613.1f, 702.19). Hill Giant is a 6/6 trampler on turn 3: Ornithopter
+# blocks it, lethal damage 2 goes to it and 4 to Bot2, so Bot1 draws four. The turn over, it is a 3/3 without trample again, and
+# its attack on turn 5 draws nothing. Bot1's hand: Hunter's Prowess leaves it empty, then four cards and a draw step.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Hill Giant
+Hunter's Prowess
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hunter's Prowess.Cast(Bot1.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 6
+? Bot1.Battlefield.Hill Giant.Toughness = 6
+? Bot1.Battlefield.Hill Giant.Keywords = Trample
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Ornithopter > Hill Giant)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Hill Giant.Power = 3
+? Bot1.Battlefield.Hill Giant.Keywords = (absent)
+Bot1.Attack(Hill Giant > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Hand.Count = 5
