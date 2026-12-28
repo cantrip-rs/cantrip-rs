@@ -1,0 +1,60 @@
+# Wolverine is blocked by Bot2's Jade Statue, a creature until end of combat, and deals it 4. By the end step it is only an artifact
+# again, but it was a creature as it was dealt the damage: he gets a +1/+1 counter. On turn 4 he deals no damage and gets none.
+
+[Variant]
+Bot1: hand 4; maximum 30
+Bot2: hand 7; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Wolverine, Best There Is
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Jade Statue
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Wolverine, Best There Is.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Jade Statue.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Wolverine, Best There Is > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Jade Statue.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Block(Jade Statue > Wolverine, Best There Is)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Wolverine, Best There Is.Activate(Ability: Regenerate)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Jade Statue.Types = Artifact
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Wolverine, Best There Is.Counters.PlusOnePlusOne = 1
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Wolverine, Best There Is.Counters.PlusOnePlusOne = 1
