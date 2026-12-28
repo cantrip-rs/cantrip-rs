@@ -1,0 +1,42 @@
+# Champion of Dusk (CR 608.2h, its ruling): X is the Vampires you control as it resolves - the Champion and the Barony Vampire, not
+# the opponent's - so Bot1 draws two cards and loses 2 life.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Jet
+Barony Vampire
+Champion of Dusk
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Queen's Bay Soldier
+Island x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Queen's Bay Soldier.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Barony Vampire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Champion of Dusk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 4
+Bot2.Life = 20

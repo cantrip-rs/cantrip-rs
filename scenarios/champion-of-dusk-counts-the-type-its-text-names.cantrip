@@ -1,0 +1,39 @@
+# Champion of Dusk (CR 612.2, 400.7a): Artificial Evolution makes the spell's Vampires Constructs, in its text as in its type
+# line, so X is the Champion and two Memnites: three cards and 3 life.
+
+[Bot1 Deck]
+Black Lotus x2
+Mox Sapphire
+Memnite x2
+Champion of Dusk
+Artificial Evolution
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Champion of Dusk.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Champion of Dusk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Construct)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand.Count = 3

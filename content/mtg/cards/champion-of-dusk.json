@@ -1,0 +1,8 @@
+{
+  "name": "Champion of Dusk",
+  "manaCost": "{3}{B}{B}",
+  "type": "Creature — Vampire Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you draw X cards and you lose X life, where X is the number of Vampires you control."
+}
