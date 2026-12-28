@@ -1,0 +1,41 @@
+# "Sacrifice a Bird" is paid with a Bird its controller controls (CR 701.21a): with {W}{U} in the pool and Bot2's Judge's
+# Familiar the only Bird on the battlefield, Seaside Haven's draw is refused.
+
+[Bot1 Deck]
+Seaside Haven
+Mox Pearl
+Mox Sapphire
+Ornithopter
+Forest x15
+
+[Bot2 Deck]
+Judge's Familiar
+Island x20
+
+[Actions]
+Bot1.Hand.Seaside Haven.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Judge's Familiar.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Seaside Haven.Activate(Ability: Draw a card.; Cost: short)
+? Bot1.Mana = {W}{U}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Seaside Haven.Tapped = false
+Bot2.Battlefield.Judge's Familiar.Power = 1

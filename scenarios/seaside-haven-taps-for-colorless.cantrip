@@ -1,0 +1,15 @@
+# Seaside Haven taps for {C} as its first ability.
+[Bot1 Deck]
+Seaside Haven
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Seaside Haven.Play
+Bot1.Battlefield.Seaside Haven.Activate(Ability: {T})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Seaside Haven
