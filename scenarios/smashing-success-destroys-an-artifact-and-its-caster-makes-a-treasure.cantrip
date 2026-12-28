@@ -1,0 +1,42 @@
+# "Destroy target artifact or land. If an artifact is destroyed this way, create a Treasure token." Turn 1 Black Lotus; turn 3 the
+# Lotus (three red) and one Mountain pay {3}{R} for Smashing Success aimed at Bot2's Mox Pearl. The Mox goes to Bot2's graveyard,
+# and Bot1 (the caster) gets one untapped Treasure token.
+
+[Bot1 Deck]
+Black Lotus
+Smashing Success
+Mountain x5
+Mountain x13
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Smashing Success.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Mox Pearl
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Mox Pearl
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Types = Artifact
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Graveyard = Smashing Success; Black Lotus
