@@ -1,0 +1,42 @@
+# Hymn to Tourach makes Bot2 discard two cards, so Raiders' Wake triggers twice and Bot2 loses 4 (20 to 16). Faithless Looting then makes
+# Bot1 discard two cards: Bot1 is no opponent of its own, so nobody loses life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Raiders' Wake
+Black Lotus
+Hymn to Tourach
+Mox Ruby
+Faithless Looting
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Raiders' Wake.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hymn to Tourach.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Bot2.Hand.Count = 5
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Choose(Plains; Plains)
+
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot2.Life = 16
