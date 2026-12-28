@@ -1,0 +1,6 @@
+{
+  "name": "Lava Flow",
+  "manaCost": "{3}{R}{R}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature or land."
+}

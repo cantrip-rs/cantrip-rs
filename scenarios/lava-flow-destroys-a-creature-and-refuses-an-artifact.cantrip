@@ -1,0 +1,56 @@
+# Lava Flow {3}{R}{R} ("destroy target creature or land"): paid exactly by two Mountains ({R}{R}) and three moxen. Destroys Bot2's Llanowar Elves (a creature).
+# Refused: Bot1's own Mox Pearl (an artifact, neither creature nor land).
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Jet
+Mox Emerald
+Mox Pearl
+Lava Flow
+Island
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Lava Flow.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Hand.Lava Flow.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot2.Graveyard = Llanowar Elves
+Bot2.Battlefield = Forest; Ornithopter
+Bot1.Graveyard = Lava Flow
+Bot1.Battlefield = Mountain; Mountain; Mox Jet; Mox Emerald; Mox Pearl
