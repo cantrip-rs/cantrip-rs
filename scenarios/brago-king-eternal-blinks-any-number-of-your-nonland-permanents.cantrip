@@ -1,0 +1,72 @@
+# Brago, King Eternal: "Whenever Brago deals combat damage to a player, exile any number of target nonland permanents you control,
+# then return those cards to the battlefield under their owner's control." (CR 115.6, 603.3d, 400.7, 111.7). Turn 3: Bot2's
+# Grizzly Bears is no target yet, and none is chosen. Turn 5: with the Bears taken by Act of Treason, they, Elvish Visionary,
+# a tapped Mox Sapphire and a Goblin token are exiled: the Bears come back as Bot2's, the Visionary draws again, the Mox is
+# untapped and the token is gone.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Brago, King Eternal
+Elvish Visionary
+Dragon Fodder
+Act of Treason
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Brago, King Eternal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elvish Visionary.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Brago, King Eternal > Bot2)
+[T3 Bot1.CombatDamage]
+! Bot1.Target(Grizzly Bears)
+Bot1.Target()
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Brago, King Eternal > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Target(Grizzly Bears; Elvish Visionary; Mox Sapphire; Goblin Token#1)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield = Grizzly Bears
+Bot1.Battlefield = Brago, King Eternal; Elvish Visionary; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire; Goblin Token
+Bot1.Hand.Count = 2
