@@ -1,0 +1,38 @@
+# Piercing Light {W} deals 2 damage to Bot1's own attacking Aegis Automaton (a 0/3): 2 damage does not kill a 3-toughness creature,
+# so the Automaton survives (CR 704.5g) and Piercing Light goes to the graveyard alone. Scry 1 (CR 701.22a) then follows.
+
+[Bot1 Deck]
+Piercing Light
+Plains
+Mox Pearl
+Aegis Automaton
+Mountain x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aegis Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aegis Automaton > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Piercing Light.Cast(Bot1.Battlefield.Aegis Automaton)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+
+[Expect]
+Bot1.Graveyard = Piercing Light
+Bot1.Battlefield.Aegis Automaton.Power = 0
+? Stack.Count = 0

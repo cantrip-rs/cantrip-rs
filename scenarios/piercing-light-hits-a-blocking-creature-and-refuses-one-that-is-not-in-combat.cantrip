@@ -1,0 +1,59 @@
+# Piercing Light {W} targets an attacking or blocking creature: Bot2's Ornithopter, not blocking, is refused; its Savannah Lions
+# blocking Memnite takes 2 and dies before combat damage. Bot1 scries Swamp to the bottom.
+
+[Bot1 Deck]
+Piercing Light
+Mox Pearl
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Swamp
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Savannah Lions > Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Piercing Light.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Piercing Light.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Swamp)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Life = 20
+Bot1.Library.Top = Mountain

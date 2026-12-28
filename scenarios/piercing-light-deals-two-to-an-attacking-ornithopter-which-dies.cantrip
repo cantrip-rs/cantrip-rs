@@ -1,0 +1,32 @@
+# Piercing Light {W} deals 2 damage to Bot1's own attacking Ornithopter (a 0/2), which dies (CR 704.5g) because 2 is its toughness,
+# then Scry 1 (CR 701.22a): Bot1 keeps Island on top. The Ornithopter is an attacking creature when the spell is cast.
+
+[Bot1 Deck]
+Piercing Light
+Plains
+Ornithopter
+Mountain x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Piercing Light.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+
+[Expect]
+Bot1.Graveyard = Ornithopter; Piercing Light
+Bot1.Library.Top = Island
+? Stack.Count = 0
