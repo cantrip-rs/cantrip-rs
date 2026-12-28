@@ -1,0 +1,61 @@
+# Misleading Signpost: flashed in during Bot2's declare attackers step, its controller reselects whom Bot2's Master of Diversion
+# attacks: Bot3 rather than Bot1, never Bot2, the creature's own controller (CR 508.5, 506.3). The Master's attack trigger, waiting
+# with Bot1's Memnite as its target, then has no creature of the defending player's for a target and doesn't resolve, and the
+# creature attacks no second time, so Bot3's Memnite isn't tapped either (its rulings).
+
+[Bot1 Deck]
+Black Lotus
+Misleading Signpost
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Master of Diversion
+Island x20
+
+[Bot3 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Master of Diversion.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Master of Diversion > Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Misleading Signpost.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 2
+Bot1.Pass
+! Bot1.Target(Bot2)
+Bot1.Target(Bot3)
+? Stack.Count = 1
+? Combat.Attackers = Master of Diversion > Bot3
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Memnite.Tapped = False
+? Bot3.Battlefield.Memnite.Tapped = False
+[T5 Bot2.Main2]
+Bot1.Battlefield.Misleading Signpost.Activate
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Life = 20
+Bot3.Life = 18

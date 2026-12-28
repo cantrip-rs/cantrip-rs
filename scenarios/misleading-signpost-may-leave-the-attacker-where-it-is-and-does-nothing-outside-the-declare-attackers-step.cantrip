@@ -1,0 +1,39 @@
+# Misleading Signpost: cast in the main phase it triggers nothing (its ruling); cast in Bot1's declare attackers step, the
+# reselection is a "may", and choosing none leaves the Memnite attacking Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Misleading Signpost
+Misleading Signpost
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Misleading Signpost.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Misleading Signpost.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+? Combat.Attackers = Memnite > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
