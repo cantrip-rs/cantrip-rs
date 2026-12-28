@@ -1,0 +1,38 @@
+# Krosan Tusker cycled on turn 1 for {2}{G} (Mox Emerald's green, Mox Jet and Mox Ruby): the cycling trigger searches for a
+# basic land first (CR 701.23), finds the Forest on top of the library, and only then the cycling draw takes an Island from the
+# shuffled library. Opening hand: Krosan Tusker, three Forests and the three Moxes; the library's top card is the fourth Forest.
+# Bot2's hand of Forests is untouched.
+
+[Bot1 Deck]
+Krosan Tusker
+Mox Emerald
+Mox Jet
+Mox Ruby
+Forest x4
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Krosan Tusker.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Krosan Tusker
+Bot1.Hand = Forest; Forest; Forest; Forest; Island
+Bot1.Revealed = Forest; Krosan Tusker
+Bot2.Hand.Count = 7

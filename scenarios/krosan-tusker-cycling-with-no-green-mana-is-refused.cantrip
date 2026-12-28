@@ -1,0 +1,31 @@
+# Krosan Tusker's cycling costs {2}{G}: three mana from Mox Ruby, Mox Jet and Mox Sapphire make the generic two but no green, so
+# the cycling is refused (CR 601.2h, 602.2b). The Tusker stays in hand, nothing goes into the graveyard, and no trigger goes on
+# the stack.
+
+[Bot1 Deck]
+Krosan Tusker
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Forest x2
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Krosan Tusker.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 4
