@@ -4573,6 +4573,13 @@ pub fn this_or_another_creature_you_control_leaves_without_dying(q: &dyn Query, 
     creature_you_control_leaving_without_dying(q, me, Which::ThisOrAnother, event)
 }
 
+/// "Whenever [a] creature you control leaves the battlefield without dying" (CR 603.6c, 603.10a, 700.4): any creature you
+/// control, this permanent too while it is one. With `.once_per_batch()` it is "one or more creatures you control". Aang,
+/// Airbending Master prints it.
+pub fn creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    creature_you_control_leaving_without_dying(q, me, Which::A, event)
+}
+
 /// "Whenever another creature you control leaves the battlefield" (CR 603.6c, 603.10a), looked back on: a creature other than
 /// the source, under its controller's control as it last was on the battlefield, to whichever zone it went. Dying counts too
 /// (unlike `another_creature_you_control_leaves_without_dying`). Aang at the Crossroads and Lunarch Veteran print it.
@@ -5846,6 +5853,7 @@ pub const THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_DIES: Trigger = when_asked(EventM
 pub const ANOTHER_CREATURE_YOU_CONTROL_DIES: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_dies);
 pub const THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_WITH_COUNTERS_DIES: Trigger =
     when_asked(EventMask::ZONE_CHANGE, this_or_another_creature_you_control_with_counters_dies);
+pub const CREATURE_YOU_CONTROL_LEAVES_WITHOUT_DYING: Trigger = when_asked(EventMask::ZONE_CHANGE, creature_you_control_leaves_without_dying);
 pub const THIS_OR_ANOTHER_CREATURE_YOU_CONTROL_LEAVES_WITHOUT_DYING: Trigger =
     when_asked(EventMask::ZONE_CHANGE, this_or_another_creature_you_control_leaves_without_dying);
 pub const ANOTHER_CREATURE_YOU_CONTROL_LEAVES_WITHOUT_DYING: Trigger = when_asked(EventMask::ZONE_CHANGE, another_creature_you_control_leaves_without_dying);
