@@ -1,0 +1,40 @@
+# Gríma: Bot1 declines to cast the found Lightning Bolt, which goes to the bottom of Bot2's library with the Memnite above it (the
+# ruling of 2023-06-16), under the Swamps.
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Gríma, Saruman's Footman
+Plains x20
+
+[Bot2 Deck]
+Island x8
+Memnite
+Lightning Bolt
+Swamp x5
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gríma, Saruman's Footman.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Gríma, Saruman's Footman > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot2.Library.Count = 7
+Bot2.Library.Top = Swamp
+Exile.Count = 0
+Bot2.Life = 19

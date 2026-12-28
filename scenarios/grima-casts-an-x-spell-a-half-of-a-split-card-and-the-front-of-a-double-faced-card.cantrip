@@ -1,0 +1,71 @@
+# Gríma's free cast (rulings of 2023-06-16). Turn 3: Fireball is cast with X = 0 (CR 107.3b) and deals nothing. Turn 5: Fire // Ice is
+# found, and Bot1 casts one half, Fire (CR 709.3). Turn 7: the modal double-faced Valakut Awakening is found by its front, an instant,
+# and cast as it; its back is a land, which is not cast (CR 712.8b).
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Gríma, Saruman's Footman
+Plains x20
+
+[Bot2 Deck]
+Island x8
+Fireball
+Island
+Fire // Ice
+Island
+Valakut Awakening
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gríma, Saruman's Footman.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Gríma, Saruman's Footman > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Stack = Fireball
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot2.Graveyard = Fireball; Island
+[T5 Bot1.Main1]
+Bot1.Attack(Gríma, Saruman's Footman > Bot2)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Modes(Fire)
+Bot1.Divide(Bot2: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Attack(Gríma, Saruman's Footman > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack = Valakut Awakening
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Graveyard = Valakut Awakening; Island; Fire // Ice; Island; Fireball; Island
+Exile.Count = 0
