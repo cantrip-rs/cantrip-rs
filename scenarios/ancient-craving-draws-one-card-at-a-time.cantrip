@@ -1,0 +1,46 @@
+# Omniscience makes every spell free. Three cards are three draws, one after another (CR 121.2): Psychosis Crawler's "whenever
+# you draw a card, each opponent loses 1 life" triggers three times. Bot1 loses 3 life, Bot2 three times 1.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancient Craving
+Psychosis Crawler
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Psychosis Crawler.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancient Craving.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Psychosis Crawler; Psychosis Crawler; Psychosis Crawler)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Library.Count = 17
