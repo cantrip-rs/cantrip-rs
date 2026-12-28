@@ -457,7 +457,7 @@ pub fn hexproof_from_text(qualities: HexproofFrom) -> String {
 }
 
 /// The keywords as a card's text words them, for the ones an effect gave an object or took from it.
-const KEYWORD_WORDS: [(Keyword, &str); 91] = [
+const KEYWORD_WORDS: [(Keyword, &str); 92] = [
     (Keyword::Flying, "Flying"),
     (Keyword::Haste, "Haste"),
     (Keyword::Vigilance, "Vigilance"),
@@ -511,6 +511,7 @@ const KEYWORD_WORDS: [(Keyword, &str); 91] = [
     (Keyword::Skulk, "Skulk"),
     (Keyword::NonbasicLandwalk, "Nonbasic landwalk"),
     (Keyword::LegendaryLandwalk, "Legendary landwalk"),
+    (Keyword::ArtifactLandwalk, "Artifact landwalk"),
     (Keyword::SnowPlainswalk, "Snow plainswalk"),
     (Keyword::SnowIslandwalk, "Snow islandwalk"),
     (Keyword::SnowSwampwalk, "Snow swampwalk"),
@@ -2919,6 +2920,7 @@ mod tests {
             (Keyword::Plainswalk, "Plainswalk"), (Keyword::Islandwalk, "Islandwalk"),
             (Keyword::Swampwalk, "Swampwalk"), (Keyword::Mountainwalk, "Mountainwalk"), (Keyword::Forestwalk, "Forestwalk"),
             (Keyword::NonbasicLandwalk, "Nonbasic landwalk"), (Keyword::LegendaryLandwalk, "Legendary landwalk"),
+            (Keyword::ArtifactLandwalk, "Artifact landwalk"),
             (Keyword::SnowPlainswalk, "Snow plainswalk"), (Keyword::SnowIslandwalk, "Snow islandwalk"),
             (Keyword::SnowSwampwalk, "Snow swampwalk"), (Keyword::SnowMountainwalk, "Snow mountainwalk"),
             (Keyword::SnowForestwalk, "Snow forestwalk"), (Keyword::SnowLandwalk, "Snow landwalk"), (Keyword::Desertwalk, "Desertwalk"),

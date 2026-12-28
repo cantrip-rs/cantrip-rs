@@ -20,7 +20,7 @@ fn position(keyword: Keyword, land_type: Option<Subtype>, supertype: Supertypes,
     let land = Box::leak(Box::new(CardDef { name: "Walked land", types: TypeSet::of(&[CardType::Land]),
         subtypes: land_type.map_or(SubtypeSet::NONE, |t| SubtypeSet::NONE.with(t)), supertypes: supertype, ..CardDef::BLANK }));
     let walker = Box::leak(Box::new(CardDef { name: "Attacking walker", keywords: Keywords::of(&[keyword]), ..CREATURE }));
-    let cards = Box::leak(Box::new(CardTable::new([walker, &CREATURE, land, &SNOW, &BASIC, &LEGENDARY, &IGNORE_FOREST, &IGNORE_ALL, &LIMITED, &REFUSE, &REACHES_ELVES, &ONLY_REACH])));
+    let cards = Box::leak(Box::new(CardTable::new([walker, &CREATURE, land, &SNOW, &BASIC, &LEGENDARY, &ARTIFACT_LANDS, &IGNORE_FOREST, &IGNORE_ALL, &LIMITED, &REFUSE, &REACHES_ELVES, &ONLY_REACH])));
     let deck = vec![cards.id_of(&CREATURE); 20];
     let mut g = Game::new(cards, &Setup { decks: vec![deck; 2], ..Default::default() });
     while !g.state.agenda.is_empty() { g.state.frame_remove(0); }
@@ -178,6 +178,37 @@ fn each_snow_land_type_changes_without_losing_the_snow_restriction() {
             assert_eq!(cx(&mut g).chars(a).keywords, Keywords::of(&[new]));
         }
     }
+}
+
+fn artifacts_too(_: &dyn LayerQuery, _: ObjectId, c: &mut Chars) { c.types = c.types.with(CardType::Artifact); }
+static ARTIFACT_LANDS: CardDef = CardDef { name: "Artifact setter", types: TypeSet::of(&[CardType::Enchantment]),
+    statics: &[static_ability(Layer::Type, lands, artifacts_too, "Lands are artifacts in addition to their other types.")], ..CardDef::BLANK };
+
+/// CR 702.14c: artifact landwalk (Vectis Gloves) needs a land that is an artifact now, under the defending player's control: no
+/// other land, no artifact that is no land, and none of the attacking player's.
+#[test]
+fn artifact_landwalk_requires_the_defenders_current_artifact_land() {
+    let (mut g, a, b, land) = position(Keyword::ArtifactLandwalk, None, supertype(false, false, false), THEM);
+    assert!(blockable(&mut g, a, b), "a land that is no artifact");
+    cx(&mut g).add_effect(land, land, EffectKind::SetTypes(TypeSet::of(&[CardType::Artifact, CardType::Land])), Duration::EndOfTurn);
+    assert!(!blockable(&mut g, a, b), "an artifact land");
+    cx(&mut g).add_effect(land, land, EffectKind::Control(YOU), Duration::EndOfTurn);
+    assert!(blockable(&mut g, a, b), "only the defender's lands count");
+    let (mut g, a, b, land) = position(Keyword::ArtifactLandwalk, None, supertype(false, false, false), THEM);
+    cx(&mut g).add_effect(land, land, EffectKind::SetTypes(TypeSet::of(&[CardType::Artifact])), Duration::EndOfTurn);
+    assert!(blockable(&mut g, a, b), "an artifact that is no land");
+    // A static ability that makes lands artifacts is read through the layers, for as long as it is there.
+    let (mut g, a, b, _) = position(Keyword::ArtifactLandwalk, None, supertype(true, false, false), THEM);
+    let id = g.state.push_obj(Obj::new(g.cards.id_of(&ARTIFACT_LANDS), YOU, Zone::BATTLEFIELD));
+    g.state.zone_push(Zone::BATTLEFIELD, id);
+    g.state.see_statics();
+    assert!(!blockable(&mut g, a, b), "made an artifact by another permanent");
+    cx(&mut g).return_to_hand(&[id]);
+    assert!(blockable(&mut g, a, b), "an artifact no longer");
+    // "Loses landwalk" takes this one with the others.
+    let (mut g, a, _, _) = position(Keyword::ArtifactLandwalk, None, supertype(false, false, false), THEM);
+    cx(&mut g).add_effect(a, a, EffectKind::LoseKeywords(Keywords::LANDWALKS), Duration::EndOfTurn);
+    assert!(!cx(&mut g).chars(a).keywords.has_landwalk());
 }
 
 /// CR 612.4, 612.2: a token's landwalk names the land type of the text that made it - Chasm Skulker's Squids, made by its

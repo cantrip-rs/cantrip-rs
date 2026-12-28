@@ -147,6 +147,7 @@ fn keyword_name(k: u8) -> &'static str {
         95 => "UntapsInOthersUntapSteps",
         96 => "TrampleOverPlaneswalkers",
         97 => "MayAssignDamageAsThoughUnblocked",
+        98 => "ArtifactLandwalk",
         _ => "?",
     }
 }
