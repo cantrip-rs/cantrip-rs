@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{devotion::devotion, effects, fight, exile_and_return, exile_and_return_transformed, targets, triggers::THIS_ENTERS};
+use cantrip_mechanics::{devotion::devotion, effects, fight, exile_and_return_transformed, exile_and_return_under, targets, triggers::THIS_ENTERS};
 use cantrip_oracle as oracle;
 
 const DISCARD_HAND: Question = Question::new("DiscardHand", "discard your hand, then draw cards equal to your devotion to red?", "", "Discard and draw", "Keep your hand");
@@ -27,11 +27,12 @@ fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 
 /// "Brimstone \u{2014} Add {R}{R}{R}{R}. If Ifrit has three or more lore counters on it, exile it, then return it to the battlefield
 /// (front face up)." (CR 106.1, 715.2, 712.11): the lore counters are counted as this resolves; if Ifrit has left, he has none
-/// and is not the object to exile (CR 400.7). Chapter II has two lore counters, III three.
+/// and is not the object to exile (CR 400.7). Chapter II has two lore counters, III three. He returns under this ability's
+/// controller's control, for it names nobody else (CR 110.2a).
 fn brimstone(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.add_mana(item.controller, Mana::R, 4);
     if g.obj(item.object).counters(CounterKind::Lore) >= 3 {
-        exile_and_return(g, &[item.object])?;
+        exile_and_return_under(g, item.object, item.controller)?;
     }
     Ok(())
 }

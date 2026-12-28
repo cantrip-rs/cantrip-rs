@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{effects, exile_and_return, exile_and_return_transformed, targets};
+use cantrip_mechanics::{effects, exile_and_return_transformed, exile_and_return_under, targets};
 use cantrip_oracle as oracle;
 
 /// "Exile Jill, then return it to the battlefield transformed under its owner's control" (CR 712.11a): the owner's, whoever
@@ -11,13 +11,14 @@ fn transform(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 }
 
 /// "Tap all lands your opponents control. Exile Shiva, then return it to the battlefield (front face up)" (CR 701.26a, 712.11a):
-/// the lands are tapped as one event, then Shiva is exiled and returns as a new object, Jill, under her owner's control (CR 400.7)
-/// whose enters trigger happens again. Shiva is exiled only if she is still the permanent that chapter III triggered for.
+/// the lands are tapped as one event, then Shiva is exiled and returns as a new object, Jill (CR 400.7), under this
+/// ability's controller's control, for it names nobody else (CR 110.2a), and her enters trigger happens again.
+/// Shiva is exiled only if she is still the permanent that chapter III triggered for.
 fn cold_snap(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let opponents: Vec<PlayerId> = g.state().opponents(item.controller).collect();
     let lands: Vec<ObjectId> = opponents.into_iter().flat_map(|p| g.permanents_of(p)).filter(|&id| g.chars(id).is(CardType::Land)).collect();
     g.tap_together(&lands);
-    exile_and_return(g, &[item.object])
+    exile_and_return_under(g, item.object, item.controller)
 }
 
 pub static BACK: CardDef = CardDef {

@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::{have_flying, itself_during_your_turn, other_of_subtype_you_control};
-use cantrip_mechanics::{effects, exile_and_return, exile_and_return_transformed, lands, targets, tokens};
+use cantrip_mechanics::{effects, exile_and_return_transformed, exile_and_return_under, lands, targets, tokens};
 use cantrip_oracle as oracle;
 
 /// "Other Knights you control" (CR 613.1f), "during your turn" (CR 102.1): `other_of_subtype_you_control` for Knights, only
@@ -41,10 +41,11 @@ fn wings_of_light(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
 /// III \u{2014} Gigaflare: "Destroy target permanent. Exile Bahamut, then return it to the battlefield (front face up)." (CR 701.8,
 /// 712.11a): with its target gone the ability does not resolve at all (CR 608.2b), and Bahamut is sacrificed as a Saga whose last
 /// chapter has left the stack (CR 715.4); destroyed himself, he is no longer there to exile (CR 400.7).
+/// He returns under the control of whoever controls the ability, for it names nobody else (CR 110.2a).
 fn gigaflare(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     effects::destroy_first_target(g, item)?;
     g.end_sentence();
-    exile_and_return(g, &[item.object])
+    exile_and_return_under(g, item.object, item.controller)
 }
 
 /// Bahamut, Warden of Light, the back face: a white 5/5 Saga Dragon creature with flying (CR 715).

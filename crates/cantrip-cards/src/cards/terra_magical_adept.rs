@@ -1,6 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::triggers::THIS_ENTERS;
-use cantrip_mechanics::{choose, copy, delayed, exile_and_return, exile_and_return_transformed, library, targets};
+use cantrip_mechanics::{choose, copy, delayed, exile_and_return_transformed, exile_and_return_under, library, targets};
 use cantrip_oracle as oracle;
 
 /// "Mill five cards. Put up to one enchantment card milled this way into your hand" (CR 701.17, 701.17c): the enchantment cards
@@ -46,13 +46,13 @@ fn copy_an_enchantment(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend
 }
 
 /// IV: "Add {W}{W}, {U}{U}, {B}{B}, {R}{R}, and {G}{G}. Exile Esper Terra, then return it to the battlefield (front face up)"
-/// (CR 701.13, 712.11a): the mana first (it stays through the phase), then the exile and return as a new object; nothing returns
-/// if she has already left the battlefield.
+/// (CR 701.13, 712.11a): the mana first (it stays through the phase), then the exile and return as a new object under this
+/// ability's controller's control, for it names nobody else (CR 110.2a); nothing returns if she has already left the battlefield.
 fn add_mana_and_return(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     for mana in [Mana::W, Mana::U, Mana::B, Mana::R, Mana::G] {
         g.add_mana(item.controller, mana, 2);
     }
-    exile_and_return(g, &[item.object])
+    exile_and_return_under(g, item.object, item.controller)
 }
 
 /// Flying is a core keyword read from its characteristics.

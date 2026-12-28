@@ -1,0 +1,96 @@
+# Gigaflare's "return it to the battlefield (front face up)" says under nobody's control, so Dion enters under the control of the player whose
+# ability returns him (CR 110.2a), not his owner's. Bot2's Mind Control takes Bot1's Bahamut on turn 6, chapter III on turn 8 is Bot2's,
+# and Dion returns to Bot2, whose Knight token he makes as he enters.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Dion, Bahamut's Dominant
+Plains x10
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Black Lotus x2
+Mind Control
+Plains x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Dion, Bahamut's Dominant.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Dion, Bahamut's Dominant.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Bahamut, Warden of Light.Counters.Lore = 1
+? Bot1.Battlefield.Bahamut, Warden of Light.Keywords = Flying
+? Bot1.Battlefield.Bahamut, Warden of Light.Power = 5
+? Bot1.Battlefield.Knight Token.Power = 3
+? Bot1.Battlefield.Knight Token.Keywords = Flying
+? Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Savannah Lions.Keywords = Flying
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bahamut, Warden of Light.Counters.Lore = 2
+? Bot1.Battlefield.Knight Token.Power = 4
+? Bot1.Battlefield.Knight Token.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Savannah Lions.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Bahamut, Warden of Light.Counters.PlusOnePlusOne = (absent)
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Mind Control.Cast(Bot1.Battlefield.Bahamut, Warden of Light)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Bahamut, Warden of Light.Counters.Lore = 2
+[T8 Bot2.Main1]
+Bot2.Target(Bot1.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot1.Battlefield.Dion, Bahamut's Dominant = (absent)
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot2.Battlefield = Dion, Bahamut's Dominant; Knight Token; Plains; Savannah Lions
