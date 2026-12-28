@@ -1,0 +1,110 @@
+# Vesuvan Duplimancy: "Whenever you cast a spell that targets only a single artifact or creature you control, create a
+# token that's a copy of that artifact or creature, except it's not legendary" (CR 603.2, 608.2h, 707.9b). Turn 3: Giant
+# Growth on Bot1's Isamaru makes a token Isamaru that is not legendary, so both stay. Turn 5: one on Bot2's Memnite makes
+# nothing. Turn 7: Twiddle on Bot1's Mox Pearl copies an artifact. Turn 9: a Giant Growth on Bot1's Memnite, which Bot2
+# Bolts with the trigger on the stack, still makes a token of it as it last was. Turn 13: Twiddle on Bot1's own Island, neither
+# an artifact nor a creature, makes nothing.
+
+[Bot1 Deck]
+Vesuvan Duplimancy
+Isamaru, Hound of Konda
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Memnite
+Giant Growth
+Giant Growth
+Twiddle
+Giant Growth
+Island
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vesuvan Duplimancy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Isamaru, Hound of Konda)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Mox Pearl)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+? Stack.Count = 3
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Island)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Do nothing)
+
+[Expect]
+Bot1.Battlefield = Isamaru, Hound of Konda; Isamaru, Hound of Konda; Island; Memnite; Mox Emerald; Mox Pearl; Mox Pearl; Mox Sapphire; Vesuvan Duplimancy
+Bot2.Battlefield = Memnite; Mox Ruby
+Stack.Count = 0
