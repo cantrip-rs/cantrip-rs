@@ -1,0 +1,53 @@
+# Aven Trooper, a 1/1 flier: "{2}{W}, Discard a card: This creature gets +1/+2 until end of turn" (CR 613.4c). On turn 3
+# it becomes 2/3 and attacks; Bot2's Memnite may not block a flier (CR 702.9b), so Bot2 goes to 18. On turn 4 the Trooper
+# is 1/1 again.
+
+[Bot1 Deck]
+Aven Trooper
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Aven Trooper.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Aven Trooper.Activate
+Bot1.Choose(Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aven Trooper.Power = 2
+? Bot1.Battlefield.Aven Trooper.Toughness = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aven Trooper > Bot2)
+! Bot2.Block(Memnite > Aven Trooper)
+[T3 Bot1.Main2]
+? Bot2.Life = 18
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Aven Trooper.Power = 1
+Bot1.Battlefield.Aven Trooper.Toughness = 1
+Bot1.Graveyard = Forest; Black Lotus
