@@ -1,0 +1,37 @@
+# Nightkin Ambusher (CR 122.1i, 509.1b): the targeted opponent gets four rad counters (kept through the all-Island mill), so the
+# Ambusher cannot be blocked by them.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Nightkin Ambusher
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nightkin Ambusher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Nightkin Ambusher > Bot2)
+Bot1.Pass
+! Bot2.Block(Ornithopter > Nightkin Ambusher)
+Bot2.Pass
+
+[Expect]
+Bot2.Rad = 4
+Bot2.Life = 16
