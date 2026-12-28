@@ -1,0 +1,38 @@
+# Exiled Boggart: "When this creature dies, discard a card." Bot1 casts Exiled Boggart on turn 1 and keeps three Islands in
+# hand. On turn 2 Bot2 kills it with its own Lightning Bolt; the trigger belongs to the Boggart's controller, so Bot1 (not
+# Bot2) discards the Island it chooses, and Bot2's hand is unchanged by it. Bot1 keeps two Islands.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Exiled Boggart
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Exiled Boggart.Cast
+Bot1.Pass
+
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Exiled Boggart)
+Bot2.Pass
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Graveyard = Island; Exiled Boggart
+Bot1.Hand.Count = 2

@@ -1,0 +1,8 @@
+{
+  "name": "Exiled Boggart",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Goblin Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature dies, discard a card."
+}
