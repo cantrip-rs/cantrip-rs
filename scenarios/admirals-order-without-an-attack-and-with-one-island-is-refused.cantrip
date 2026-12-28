@@ -1,0 +1,43 @@
+# Bot1 does not attack and has one Island, so neither the {U} alternative (raid not met) nor {1}{U}{U} is payable: the counter is refused and Spectral Sailor resolves.
+
+[Bot1 Deck]
+Island
+Ornithopter
+Admiral's Order
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x5
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Admiral's Order.Cast(Stack.Spectral Sailor; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Count = 2
