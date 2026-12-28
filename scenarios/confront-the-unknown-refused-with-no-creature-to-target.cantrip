@@ -1,0 +1,23 @@
+# Confront the Unknown needs a creature target. With no creature on either battlefield Bot1 cannot cast it, even with {G} available from
+# a Mox: the spell is refused, so no investigation happens and no Clue is made.
+
+[Bot1 Deck]
+Mox Emerald
+Confront the Unknown
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Confront the Unknown.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token = (absent)
+Bot1.Hand.Count = 6

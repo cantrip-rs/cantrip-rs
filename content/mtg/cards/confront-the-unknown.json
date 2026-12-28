@@ -1,0 +1,6 @@
+{
+  "name": "Confront the Unknown",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Investigate, then target creature gets +1/+1 until end of turn for each Clue you control. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")"
+}
