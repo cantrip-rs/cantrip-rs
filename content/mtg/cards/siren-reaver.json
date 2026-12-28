@@ -1,0 +1,11 @@
+{
+  "name": "Siren Reaver",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Siren Pirate",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Raid — This spell costs {1} less to cast if you attacked this turn.\nFlying",
+  "keywords": [
+    "Flying"
+  ]
+}
