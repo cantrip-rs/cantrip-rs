@@ -1,0 +1,6 @@
+{
+  "name": "Zombie Infestation",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "Discard two cards: Create a 2/2 black Zombie creature token."
+}
