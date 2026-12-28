@@ -1,0 +1,29 @@
+# "Target Mountain" asks for the land type, not a basic land (CR 205.3i): Taiga, a Mountain Forest, is destroyed and Bot2 dealt 3.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Peak Eruption
+Mountain x20
+[Bot2 Deck]
+Taiga
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Taiga.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Peak Eruption.Cast(Bot2.Battlefield.Taiga)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 17
+Bot2.Graveyard = Taiga
+Turn = 3
