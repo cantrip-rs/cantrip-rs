@@ -1,0 +1,60 @@
+# Disorder in the Court: "Exile X target creatures, then investigate X times." (CR 608.2b). X is 2; Bot2 answers by killing its own Ornithopter. Memnite alone is exiled, and
+# Bot1 still makes two Clues. Memnite is back, tapped, at the end step.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Disorder in the Court
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Ornithopter
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Disorder in the Court.Cast(X: 2)
+Bot1.Target(Bot2.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Exile = Memnite
+? Bot1.Battlefield = Mox Pearl; Mox Sapphire; Clue Token; Clue Token
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Mox Ruby; Memnite
+Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Graveyard = Ornithopter; Shock

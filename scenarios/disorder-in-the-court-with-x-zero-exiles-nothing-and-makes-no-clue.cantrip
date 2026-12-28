@@ -1,0 +1,38 @@
+# Disorder in the Court with X = 0 ({W}{U} alone) has no targets (CR 601.2c): it resolves, exiling nothing, investigating zero times,
+# and sets up no return. Bot1's and Bot2's Ornithopters, legal for a larger X, are untouched; no Clue is made.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Disorder in the Court
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Ornithopter
+Plains x16
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Disorder in the Court.Cast(X: 0)
+Bot1.Pass
+[T3 Bot1.Main2]
+? Exile.Count = 0
+? Stack.Count = 0
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Delayed.Count = 0
+Bot1.Battlefield = Mox Sapphire; Mox Pearl; Ornithopter
+Bot2.Battlefield = Ornithopter
+Bot1.Graveyard = Disorder in the Court
