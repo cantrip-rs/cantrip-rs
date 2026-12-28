@@ -3595,7 +3595,9 @@ it on the spells it takes in. "The next spell you cast this turn can't be counte
 spell, marked as it is cast and used up (`EffectKind::NextSpellCantBeCountered`). So is "the next spell of the chosen type
 you cast this turn can be cast as though it had flash" (Progenitor's Icon): `EffectKind::NextSpellAsThoughFlash(subtype)` is a
 permission like `CastAsThoughFlash` (`static_rules::flash_effects`) until a spell of the type is cast, which uses up every one of
-them, needed or not (`cast::apply_next_spell_effects`).
+them, needed or not (`cast::apply_next_spell_effects`). "The next time target creature adapts this turn, it adapts as though it
+had no +1/+1 counters on it" (Biomancer's Familiar) is used up the same way: `EffectKind::AdaptsAsThoughNoCounters`, on the
+creature, by the next `cantrip_mechanics::adapt` (`Game::begin_to_adapt`), whether or not it had counters.
 
 A static ability may forbid some payments of the costs to cast spells and activate abilities (CR 101.2, 118.3, 601.2h, 602.2b:
 `CardDef::cost_bans`, a `CostBan` asked of the payer, what the cost is for - `CostFor::Spell`, `Ability` or `ManaAbility` - and the

@@ -5997,6 +5997,20 @@ fn draw_cards_receipted<const RECEIPT: bool>(cx: &mut Cx, player: PlayerId, coun
     cards
 }
 
+/// `permanent` adapts (CR 701.46a): whether an effect has it do so as though it had no +1/+1 counters on it, which every such effect
+/// on it does for this time and is used up by (`Game::begin_to_adapt`).
+pub fn begin_to_adapt(cx: &mut Cx, permanent: ObjectId) -> bool {
+    let about_this = |e: &ContinuousEffect| e.kind == EffectKind::AdaptsAsThoughNoCounters && e.affected == permanent;
+    if !cx.s().effects.iter().any(about_this) {
+        return false;
+    }
+    let keep: Vec<bool> = cx.s().effects.iter().map(|e| !about_this(e)).collect();
+    cx.st().effects_keep(&keep);
+    // An effect that ends changes the game with no event (CR 603.8).
+    cx.state_changed();
+    true
+}
+
 pub fn discard(cx: &mut Cx, card: ObjectId) {
     discard_together(cx, &[card]);
 }
@@ -9277,6 +9291,21 @@ mod tests {
     fn two_counters(_: &mut dyn cantrip_api::Game, entering: &mut Entering) -> Result<(), Suspend> {
         entering.counters[CounterKind::PlusOne as usize] += 2;
         Ok(())
+    }
+
+    /// "The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it" (CR 611.2a, 701.46a):
+    /// the creature's next time uses up every such effect on it, and no other creature's does.
+    #[test]
+    fn the_next_time_it_adapts_uses_up_what_was_about_it() {
+        let mut game = crate::given_words_tests::game_with(&[]);
+        let [this, other] = [0; 2].map(|_| crate::given_words_tests::put(&mut game, &crate::given_words_tests::BEAR));
+        let mut cx = crate::given_words_tests::cx(&mut game);
+        for _ in 0..2 {
+            cantrip_api::Game::add_effect(&mut cx, this, this, EffectKind::AdaptsAsThoughNoCounters, Duration::EndOfTurn);
+        }
+        assert!(!begin_to_adapt(&mut cx, other));
+        assert!(begin_to_adapt(&mut cx, this));
+        assert!(!begin_to_adapt(&mut cx, this), "both were about the same next time");
     }
 
     /// Humility's first half: "All creatures lose all abilities."

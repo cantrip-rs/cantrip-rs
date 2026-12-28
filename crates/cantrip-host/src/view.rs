@@ -2237,6 +2237,12 @@ impl<'a> Projector<'a> {
                         view.granted_abilities.push(AbilityTextView { text: format!("Attacks {whom}{} if able.", self.effect_until_text(e)), spent: false });
                         continue;
                     }
+                    // Used up by the next time it adapts (Biomancer's Familiar).
+                    EffectKind::AdaptsAsThoughNoCounters => {
+                        let text = format!("The next time it adapts{}, it adapts as though it had no +1/+1 counters on it.", self.effect_until_text(e));
+                        view.granted_abilities.push(AbilityTextView { text, spent: false });
+                        continue;
+                    }
                     EffectKind::CantActivateAbilities => "Its activated abilities can't be activated",
                     EffectKind::CantBeSacrificed => "Can't be sacrificed",
                     EffectKind::CantBeSacrificedByYou => "Can't be sacrificed by the player who gained control of it",
@@ -3161,6 +3167,12 @@ mod tests {
                 .into_iter().map(|a| a.text).collect::<Vec<_>>()
         };
         assert!(lines(&game, owner).is_empty());
+        game.state.effect_push(ContinuousEffect {
+            source: id, controller: owner, timestamp: 1, affected: id,
+            kind: EffectKind::AdaptsAsThoughNoCounters, duration: Duration::EndOfTurn, words: Words::NONE,
+        });
+        assert_eq!(lines(&game, owner), ["The next time it adapts this turn, it adapts as though it had no +1/+1 counters on it."]);
+        game.state.effects_retain(|e| e.kind != EffectKind::AdaptsAsThoughNoCounters);
         for (kind, duration) in [
             (EffectKind::RegenerationShield, Duration::EndOfTurn),
             (EffectKind::CantBeRegenerated, Duration::EndOfCombat),

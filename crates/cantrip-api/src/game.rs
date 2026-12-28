@@ -1587,6 +1587,10 @@ pub trait Game: Query {
     /// explores" (Twists and Turns) scries, once for each such effect (CR 614.5); the explore itself is the caller's
     /// (`cantrip_mechanics::explore`).
     fn would_explore(&mut self, creature: ObjectId);
+    /// `permanent` adapts now (CR 701.46a): whether it does as though it had no +1/+1 counters on it, for an effect that says so of
+    /// the next time it adapts (`EffectKind::AdaptsAsThoughNoCounters`). Each such effect is about this time, and is used up. The
+    /// adapting itself is the caller's (`cantrip_mechanics::adapt`).
+    fn begin_to_adapt(&mut self, permanent: ObjectId) -> bool;
     fn discard(&mut self, card: ObjectId);
     /// `player` cycles `card` (CR 702.29c): discards it to pay a cycling ability's cost, the discard and `Event::Cycled` one
     /// batch (`cantrip_mechanics::cycling`).

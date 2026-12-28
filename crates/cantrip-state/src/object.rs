@@ -2692,6 +2692,10 @@ pub enum EffectKind {
     /// means the object (CR 201.5). The Irencrag's "become a legendary Equipment artifact named Everflame, Heroes'
     /// Legacy".
     SetName(&'static str),
+    /// "The next time target creature adapts this turn, it adapts as though it had no +1/+1 counters on it" (CR 611.2a, 701.46a;
+    /// Biomancer's Familiar): about its `affected` object, and used up by the next time it adapts, whether or not it had any
+    /// (`Game::begin_to_adapt`). It puts on and takes off no counter itself.
+    AdaptsAsThoughNoCounters,
     /// "The next spell you cast this turn can't be countered" (CR 611.2c, 601.2, 701.5a; Mistrise Village): a rule about the
     /// effect's controller that reaches a spell that does not exist yet, so it outlives its `affected` object, which is only the
     /// source. It marks the next spell that player casts, as it is cast and before anyone has priority, and is used up by it.

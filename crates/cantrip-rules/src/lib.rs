@@ -4237,6 +4237,10 @@ impl cantrip_api::Game for Cx<'_> {
         replace::would_explore(self, creature);
     }
 
+    fn begin_to_adapt(&mut self, permanent: ObjectId) -> bool {
+        ops::begin_to_adapt(self, permanent)
+    }
+
     fn discard(&mut self, card: ObjectId) {
         ops::discard(self, card);
     }
