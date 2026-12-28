@@ -1,0 +1,6 @@
+{
+  "name": "Carpet of Flowers",
+  "manaCost": "{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each of your main phases, if you haven't added mana with this ability this turn, you may add X mana of any one color, where X is the number of Islands target opponent controls."
+}

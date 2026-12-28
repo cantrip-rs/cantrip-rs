@@ -1,0 +1,52 @@
+# Carpet of Flowers at each of Bot1's main phases: declined in the first main phase of turn 3 it triggers again in the second
+# (the intervening "if", CR 603.4), where one Island of Bot2's gives {R}. Once mana has been added on turn 5 it triggers no
+# more that turn. X is counted as it resolves: Strip Mine destroys one of Bot2's two Islands in response.
+
+[Bot1 Deck]
+Mox Emerald
+Carpet of Flowers
+Strip Mine
+Forest x20
+
+[Bot2 Deck]
+Island
+Island
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Carpet of Flowers.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island#1.Play
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Strip Mine.Play
+[T3 Bot1.Main2]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Colors(Red)
+? Bot1.Mana = {R}
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Battlefield.Strip Mine.Activate(Ability: Destroy; Bot2.Battlefield.Island#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Colors(Blue)
+? Bot1.Mana = {U}
+[T5 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Step = Main2
+Bot2.Battlefield.Count = 1
