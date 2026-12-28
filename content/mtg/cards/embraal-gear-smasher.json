@@ -1,0 +1,8 @@
+{
+  "name": "Embraal Gear-Smasher",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice an artifact: This creature deals 2 damage to each opponent."
+}
