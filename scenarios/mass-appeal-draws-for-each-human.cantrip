@@ -1,0 +1,42 @@
+# Mass Appeal {2}{U}: "Draw a card for each Human you control." Akrasan Squire and Accorder Paladin are both Humans (turn 1, paid with Mox Pearl, Plains and Mox Sapphire).
+# Turn 3 draws 2: library 27 - 7 - 1 (T3) - 2 = 17.
+
+[Bot1 Deck]
+Mass Appeal
+Akrasan Squire
+Accorder Paladin
+Mox Pearl
+Mox Sapphire
+Island
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Akrasan Squire.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Accorder Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Mass Appeal.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 17
+Bot1.Graveyard = Mass Appeal
