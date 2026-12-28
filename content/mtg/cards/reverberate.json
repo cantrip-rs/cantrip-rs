@@ -1,0 +1,6 @@
+{
+  "name": "Reverberate",
+  "manaCost": "{R}{R}",
+  "type": "Instant",
+  "oracleText": "Copy target instant or sorcery spell. You may choose new targets for the copy."
+}
