@@ -1,0 +1,49 @@
+# Omniscience makes every spell free. Artificial Evolution changes "Ally" to "Goblin" on the Loremaster, in its type line and in
+# its ability (CR 612.2). It is a Goblin and counts itself and the Goblin Piker, not Affa Protector, an Ally. Two cards.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Sea Gate Loremaster
+Artificial Evolution
+Goblin Piker
+Affa Protector
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Sea Gate Loremaster.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goblin Piker.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Affa Protector.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sea Gate Loremaster; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Ally)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 19
+Bot1.Battlefield.Sea Gate Loremaster.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 17
