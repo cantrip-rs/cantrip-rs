@@ -1,0 +1,35 @@
+# Speaker of the Heavens: "at least 7 life more than your starting life total" is 47 in a Commander game, whose starting life
+# total is 40 (CR 903.7). At 46 it can't be activated; its lifelink damage makes it 47.
+
+[Format]
+Commander
+
+[Life]
+Bot1: 46
+
+[Bot1 Deck]
+Plains
+Speaker of the Heavens
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Speaker of the Heavens.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Speaker of the Heavens.Activate
+Bot1.Attack(Speaker of the Heavens > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 47
+? Bot2.Life = 39
+Bot1.Battlefield.Speaker of the Heavens.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Angel Token.Colors = White

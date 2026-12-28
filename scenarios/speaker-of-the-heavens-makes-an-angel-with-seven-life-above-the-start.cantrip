@@ -1,0 +1,44 @@
+# Speaker of the Heavens: "{T}: Create a 4/4 white Angel creature token with flying. Activate only if you have at least 7 life
+# more than your starting life total and only as a sorcery." (CR 602.5, 103.4). At 26 life it can't be activated; its attack, for
+# which it doesn't tap, makes it 27 by lifelink, and then it can, in the main phase but not in the upkeep.
+
+[Life]
+Bot1: 26
+
+[Bot1 Deck]
+Mox Pearl
+Speaker of the Heavens
+Island x5
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Speaker of the Heavens.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Speaker of the Heavens.Activate
+Bot1.Attack(Speaker of the Heavens > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Life = 27
+? Bot2.Life = 19
+? Bot1.Battlefield.Speaker of the Heavens.Tapped = false
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Speaker of the Heavens.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Speaker of the Heavens.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Angel Token.Power = 4
+Bot1.Battlefield.Angel Token.Toughness = 4
+Bot1.Battlefield.Angel Token.Colors = White
+Bot1.Battlefield.Angel Token.Keywords = Flying
+Bot1.Battlefield.Speaker of the Heavens.Tapped = true
