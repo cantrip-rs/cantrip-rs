@@ -1,0 +1,45 @@
+# Hithlain Knots: "Tap target creature. Scry 1. Draw a card." Turn 1: Bot1 plays an Island. Turn 2: Bot2 casts Ornithopter.
+# Turn 3: Bot1 plays a Plains and casts Hithlain Knots on Ornithopter (paid with the Island and the Plains): it is tapped, the top card
+# (Island) is kept on top by the scry 1, and the draw takes it, so the top of the library is now Swamp.
+
+[Bot1 Deck]
+Hithlain Knots
+Island
+Plains
+Mountain
+Swamp
+Mountain
+Plains
+Plains
+Island
+Swamp
+Plains
+Island
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Hithlain Knots.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Battlefield.Ornithopter.Tapped = True
+Bot1.Library.Top = Swamp
