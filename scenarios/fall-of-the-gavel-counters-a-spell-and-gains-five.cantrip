@@ -1,0 +1,67 @@
+# Fall of the Gavel ({3}{W}{U}): counter target spell, gain 5 life. Bot2 has five lands by turn ten. On turn eleven Bot1
+# casts Sol Ring and Bot2 counters it with five mana (three Islands, two Plains). Bot2 goes to 25.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Sol Ring
+Plains x10
+
+[Bot2 Deck]
+Island
+Plains
+Island
+Island
+Plains
+Fall of the Gavel
+Island
+Plains x3
+Island x6
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T8 Bot2.Main1]
+Bot2.Hand.Plains.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T10 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+? Stack = Sol Ring
+Bot1.Pass
+Bot2.Hand.Fall of the Gavel.Cast(Stack.Sol Ring)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Plains.Activate
+? Stack = Fall of the Gavel; Sol Ring
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 11
+Stack.Count = 0
+Bot1.Graveyard = Sol Ring
+Bot2.Graveyard = Fall of the Gavel
+Bot2.Life = 25
+Bot1.Life = 20
