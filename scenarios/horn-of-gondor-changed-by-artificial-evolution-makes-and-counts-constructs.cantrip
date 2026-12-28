@@ -1,0 +1,47 @@
+# Horn of Gondor (CR 612.2a, 400.7a): its Humans changed to Constructs on the stack, both abilities make Construct Soldiers and the
+# second counts Constructs: the first token and a Memnite, not the Elite Vanguard, a Human.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Memnite
+Elite Vanguard
+Horn of Gondor
+Artificial Evolution
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Horn of Gondor.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Horn of Gondor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Horn of Gondor.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Construct Soldier Token; Construct Soldier Token; Construct Soldier Token; Elite Vanguard; Horn of Gondor; Memnite; Mox Pearl; Mox Sapphire
