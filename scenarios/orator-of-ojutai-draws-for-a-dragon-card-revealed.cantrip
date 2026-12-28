@@ -1,0 +1,30 @@
+# Orator of Ojutai {1}{W}, "As an additional cost to cast this spell, you may reveal a Dragon card from your hand. ... When this
+# creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, draw a card." The Dragon card in
+# Bot1's hand is revealed (a card, not a permanent): Bot1 draws.
+
+[Bot1 Deck]
+Black Lotus
+Orator of Ojutai
+Dragon Hatchling
+Plains x4
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Orator of Ojutai.Cast
+Bot1.Modes(Dragon card)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Revealed = Dragon Hatchling
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Orator of Ojutai.Keywords = Defender; Flying

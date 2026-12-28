@@ -1,0 +1,89 @@
+# Daxos, Blessed by the Sun: toughness equal to devotion to white, in every zone (in hand with a Savannah Lions out it is
+# 1, on the battlefield with the Lions 3), and 1 life for each other creature of Bot1's entering or dying. Bot2's Wrath
+# of God kills Daxos, the Lions and the Memnite together: two triggers, none for Daxos itself or Bot2's Ornithopter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Savannah Lions
+Daxos, Blessed by the Sun
+Memnite
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Wrath of God
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Daxos, Blessed by the Sun.Toughness = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daxos, Blessed by the Sun.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Daxos, Blessed by the Sun.Toughness = 3
+? Bot1.Battlefield.Daxos, Blessed by the Sun.Power = 2
+? Bot1.Life = 20
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 21
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 21
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Daxos, Blessed by the Sun; Daxos, Blessed by the Sun)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard.Daxos, Blessed by the Sun.Toughness = 0
+Stack.Count = 0

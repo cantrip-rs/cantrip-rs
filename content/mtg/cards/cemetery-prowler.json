@@ -1,0 +1,11 @@
+{
+  "name": "Cemetery Prowler",
+  "manaCost": "{1}{G}{G}",
+  "type": "Creature — Wolf",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Vigilance\nWhenever this creature enters or attacks, exile a card from a graveyard.\nSpells you cast cost {1} less to cast for each card type they share with cards exiled with this creature.",
+  "keywords": [
+    "Vigilance"
+  ]
+}

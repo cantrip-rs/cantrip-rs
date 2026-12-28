@@ -1,19 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, graveyards, history, select, triggers};
+use cantrip_mechanics::{graveyards, history, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever this creature enters or attacks, exile a card from a graveyard" (CR 603.2, 406.2): the card is chosen by its
-/// controller from any graveyard, not targeted, and exiled with this creature (CR 607.2a) for the top-of-library permission to
-/// read. With no card in a graveyard there is nothing to choose.
-fn exile_a_card_from_a_graveyard(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let you = item.controller;
-    let cards: Vec<ObjectId> = graveyards::cards_in_graveyards(g.state()).collect();
-    let Some(&card) = choose::select(g, you, item.object, Purpose::Exile, cards, select::cards(select::exactly(1)))?.first() else {
-        return Ok(());
-    };
-    g.exile_with(&[card], g.linked(item), false);
-    Ok(())
-}
 
 /// "A spell that shares a card type with a card exiled with this creature" (CR 205.2a, 607.2a): the card on top of the library
 /// shares some one card type with a card exiled with this creature, each read where it is.
@@ -32,7 +19,7 @@ static TOP_SHARING_A_TYPE: &[PlayRule] = &[PlayRule::LibraryTopSpells(shares_a_t
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
         triggers::THIS_ENTERS_OR_ATTACKS,
-        exile_a_card_from_a_graveyard,
+        graveyards::exile_a_card_from_a_graveyard_with_this,
         "Whenever this creature enters or attacks, exile a card from a graveyard.",
     )],
     // "You may look at the top card of your library any time", and "once each turn, you may cast a spell from the top of your

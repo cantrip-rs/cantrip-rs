@@ -1,0 +1,87 @@
+# Secure the Wastes makes fourteen Warriors, and Cryptolith Rite lets each be tapped for {W}. With fourteen tapped creatures and eleven {W}
+# Halo Fountain's last ability can't be paid for (CR 118.3) and is refused; the first makes a fifteenth creature. Two turns later all fifteen
+# are tapped for mana, five {W} pay, the fifteen untap, and Bot1 wins (CR 104.2b).
+
+[Bot1 Deck]
+Black Lotus x5
+Secure the Wastes
+Forest
+Forest
+Cryptolith Rite
+Halo Fountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Secure the Wastes.Cast(X: 14)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 14
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cryptolith Rite.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Hand.Halo Fountain.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+! Bot1.Battlefield.Halo Fountain.Activate(Ability: win the game; Cost: short)
+Bot1.Battlefield.Halo Fountain.Activate(Ability: Citizen)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Warrior Token.Activate(Color: White)
+Bot1.Battlefield.Citizen Token.Activate(Color: White)
+Bot1.Battlefield.Halo Fountain.Activate(Ability: win the game)
+Bot1.Pass
+? Bot1.Battlefield.Citizen Token.Tapped = false
+? Bot1.Battlefield.Warrior Token#14.Tapped = false
+? Bot1.Mana = {W}{W}{W}{W}{W}{W}{W}{W}{W}{W}
+Bot2.Pass
+
+[Expect]
+Result = Bot1 won

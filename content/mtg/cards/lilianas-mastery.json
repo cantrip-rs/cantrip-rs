@@ -1,0 +1,6 @@
+{
+  "name": "Liliana's Mastery",
+  "manaCost": "{3}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "Zombies you control get +1/+1.\nWhen this enchantment enters, create two 2/2 black Zombie creature tokens."
+}

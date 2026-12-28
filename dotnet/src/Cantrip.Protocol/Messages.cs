@@ -1924,6 +1924,13 @@ public sealed class ChooseDividedTargetsPromptMessage : PromptPayload
     [Key(7)]
     public bool Optional { get; set; }
 
+    /// <summary>
+    /// "Distribute up to that many" (CR 601.2d: Lathiel, the Bounteous Dawn): the shares, each still at least one, may add up
+    /// to less than <see cref="Total"/>.
+    /// </summary>
+    [Key(8)]
+    public bool UpTo { get; set; }
+
     /// <summary>The whole total on the first candidate, or nothing when there is no total to divide.</summary>
     public override AnswerPayload Default() => new TargetsDividedAnswer
     {
@@ -3074,6 +3081,13 @@ public sealed class PayCostsPromptMessage : PromptPayload
     /// </summary>
     [Key(38)]
     public int LoyaltyAdded { get; set; }
+
+    /// <summary>
+    /// <see cref="XMana"/> limits the whole of the mana cost, which has no X: "spend only mana of the chosen color to activate
+    /// this ability" (CR 601.2h; Throne of Eldraine), <see cref="RemainingX"/> being all that is left of it.
+    /// </summary>
+    [Key(39)]
+    public bool XManaWholeCost { get; set; }
 }
 
 /// <summary>What a payment is for, as <see cref="PayCostsPromptMessage.PaysFor"/> names it.</summary>

@@ -1,0 +1,43 @@
+# A Dragon controlled as Orator of Ojutai is cast counts even when it is gone by resolution: Bot1 Murders its own Dragon Hatchling
+# with the Orator spell on the stack and still draws.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Dragon Hatchling
+Orator of Ojutai
+Murder
+Plains x4
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Orator of Ojutai.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Dragon Hatchling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard.Dragon Hatchling.Power = 0
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Orator of Ojutai.Toughness = 4

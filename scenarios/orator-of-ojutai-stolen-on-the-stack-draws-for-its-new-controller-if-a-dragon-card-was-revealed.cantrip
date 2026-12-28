@@ -1,0 +1,55 @@
+# "If you revealed a Dragon card" asks only whether Orator of Ojutai's additional cost was paid as it was cast (CR 607.2i): Bot1 reveals
+# a Dragon Hatchling, Bot2's Invert Polarity (the flip won, the first face) takes the spell, and Bot2, the controller of the enters
+# ability (CR 603.3a), draws.
+
+[Bot1 Deck]
+Black Lotus
+Orator of Ojutai
+Dragon Hatchling
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Invert Polarity
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Orator of Ojutai.Cast
+Bot1.Modes(Dragon card)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Invert Polarity.Cast(Stack.Orator of Ojutai)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot2.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Ruby; Mox Sapphire; Orator of Ojutai
+Bot2.Hand.Count = 5
+Bot1.Hand.Count = 6

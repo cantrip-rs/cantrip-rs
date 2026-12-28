@@ -1,0 +1,70 @@
+# The Squadron Sinister: discarded to Tormenting Voice and cast from the graveyard the same turn for its mayhem cost
+# {3}{U}{R} (CR 702.187a). Other Villains you control get +2/+2 and have flying and haste - Firdoch Core, no creature, the
+# keywords. It is 5/5 itself and attacks at once. Bot2's Merciless Enforcers gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+The Squadron Sinister
+Tormenting Voice
+Black Lotus
+Merciless Enforcers
+Firdoch Core
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Merciless Enforcers
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Merciless Enforcers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Merciless Enforcers.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Tormenting Voice.Cast
+Bot1.Choose(The Squadron Sinister)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: Add; Color: Blue)
+Bot1.Graveyard.The Squadron Sinister.Cast(Ability: Mayhem)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling; Flying; Haste
+? Bot1.Battlefield.Merciless Enforcers.Power = 4
+? Bot2.Battlefield.Merciless Enforcers.Power = 2
+? Bot2.Battlefield.Merciless Enforcers.Keywords = Lifelink
+Bot1.Attack(The Squadron Sinister > Bot2; Merciless Enforcers > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.The Squadron Sinister.Power = 5
+Bot1.Battlefield.The Squadron Sinister.Toughness = 5
+Bot1.Battlefield.The Squadron Sinister.Keywords = Flying; Haste
+Bot1.Battlefield.Merciless Enforcers.Toughness = 3
+Bot2.Life = 11

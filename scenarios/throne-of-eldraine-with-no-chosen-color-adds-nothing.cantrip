@@ -1,0 +1,47 @@
+# Mirage Mirror that became a copy of Throne of Eldraine has no chosen color: its first ability adds no mana (CR 106.5).
+# (The Throne it copied goes to the legend rule.)
+
+[Bot1 Deck]
+Throne of Eldraine
+Mirage Mirror
+Mox Emerald
+Mox Ruby
+Black Lotus
+Sol Ring
+Mountain
+Mountain
+Mountain
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Throne of Eldraine.Cast
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mirage Mirror.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mirage Mirror.Activate(Bot1.Battlefield.Throne of Eldraine)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Throne of Eldraine#2)
+? Bot1.Graveyard = Throne of Eldraine; Black Lotus
+Bot1.Battlefield.Throne of Eldraine.Activate(Ability: four mana)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Throne of Eldraine.Tapped = true

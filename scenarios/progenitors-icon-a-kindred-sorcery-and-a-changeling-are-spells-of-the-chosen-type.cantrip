@@ -1,0 +1,52 @@
+# Progenitor's Icon choosing Elf. Elvish Promenade is a kindred sorcery, an Elf spell (CR 308.2): it is cast in Bot2's
+# upkeep and makes a token for each Elf, Changeling Outcast among them, itself cast the turn before as an Elf spell -
+# every creature type (CR 702.73a) - in Bot2's upkeep.
+
+[Bot1 Deck]
+Progenitor's Icon
+Mox Emerald
+Mox Jet
+Mox Ruby
+Changeling Outcast
+Elvish Promenade
+Sol Ring
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Progenitor's Icon.Cast
+Bot1.Modes(Elf)
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Changeling Outcast.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+[T6 Bot2.Upkeep]
+! Bot1.Hand.Elvish Promenade.Cast
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Elvish Promenade.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Changeling Outcast; Elf Warrior Token; Mox Emerald; Mox Jet; Mox Ruby; Progenitor's Icon; Sol Ring

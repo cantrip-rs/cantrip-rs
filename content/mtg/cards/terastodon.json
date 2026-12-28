@@ -1,0 +1,8 @@
+{
+  "name": "Terastodon",
+  "manaCost": "{6}{G}{G}",
+  "type": "Creature — Elephant",
+  "power": 9,
+  "toughness": 9,
+  "oracleText": "When this creature enters, you may destroy up to three target noncreature permanents. For each permanent put into a graveyard this way, its controller creates a 3/3 green Elephant creature token."
+}

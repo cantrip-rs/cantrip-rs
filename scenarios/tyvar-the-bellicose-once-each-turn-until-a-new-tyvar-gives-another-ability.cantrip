@@ -1,0 +1,73 @@
+# Skirk Prospector's "Sacrifice a Goblin: Add {R}" is a mana ability with no {T}: it resolves twice and the ability
+# Tyvar the Bellicose gives triggers once. Cloudshift makes Tyvar a new object, whose ability is another one and may
+# trigger again that turn (the ruling). On the next turn it triggers once more. Prospector sacrificing itself for the
+# cost is no longer there when its mana ability resolves (CR 603.10): nothing triggers.
+
+[Bot1 Deck]
+Forest
+Sol Ring
+Mox Emerald
+Mox Jet
+Tyvar the Bellicose
+Skirk Prospector
+Mox Ruby
+Dragon Fodder
+Mox Pearl
+Dragon Fodder
+Cloudshift
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tyvar the Bellicose.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skirk Prospector.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Fodder.Cast
+[T9 Bot1.Main1]
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skirk Prospector.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Goblin Token)
+? Stack.Count = 0
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cloudshift.Cast(Bot1.Battlefield.Tyvar the Bellicose)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skirk Prospector.Counters.PlusOnePlusOne = 2
+[T10 Bot2.Main1]
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Goblin Token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skirk Prospector.Counters.PlusOnePlusOne = 3
+[T11 Bot1.Main1]
+Bot1.Battlefield.Skirk Prospector.Activate(Sacrifice: Skirk Prospector)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Mana = {R}
+Stack.Count = 0
+Bot1.Graveyard = Skirk Prospector; Cloudshift; Dragon Fodder; Dragon Fodder

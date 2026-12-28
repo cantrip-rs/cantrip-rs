@@ -1,0 +1,8 @@
+{
+  "name": "Audacious Thief",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature attacks, you draw a card and you lose 1 life."
+}

@@ -1,0 +1,144 @@
+# Athreos, Shroud-Veiled: "return that card" finds the card only where it first went, whoever owns it (the rulings). Bot2's
+# Memnite with a coin dies: it returns under Bot1's control, with no coin. Banishing Light exiles Bot2's Bears with a coin:
+# it returns to Bot1, and is not returned to Bot2 when the Light leaves later. Ephemerate exiles the Memnite with a new coin and
+# returns it at once under Bot2's control: Athreos triggers and does nothing. Bot2's Ornithopter with a coin dies, and
+# Tormod's Crypt exiles the card in response: it stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Athreos, Shroud-Veiled
+Mox Ruby
+Mox Pearl
+Mox Pearl
+Lightning Bolt
+Banishing Light
+Ephemerate
+Lightning Bolt
+Disenchant
+Tormod's Crypt
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Grizzly Bears
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Athreos, Shroud-Veiled.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.End]
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Counters.Coin = (absent)
+[T5 Bot1.End]
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Banishing Light.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Grizzly Bears.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T7 Bot1.End]
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Banishing Light)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Banishing Light = (absent)
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T9 Bot1.End]
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Tormod's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Battlefield.Memnite.Counters.Coin = 1
+Bot1.Hand.Ephemerate.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Battlefield.Tormod's Crypt.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Exile.Ornithopter.Power = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears = (absent)
+Stack.Count = 0

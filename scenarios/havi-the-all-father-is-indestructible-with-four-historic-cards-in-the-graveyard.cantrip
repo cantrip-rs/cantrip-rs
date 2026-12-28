@@ -1,0 +1,59 @@
+# Havi has indestructible only while four or more historic cards (CR 700.6: artifacts, legendaries, Sagas) are in its
+# controller's graveyard: with three Black Lotuses and a Lightning Bolt there it has none, a fourth Lotus in Bot2's graveyard
+# changing nothing; the fourth in Bot1's gives it, and it survives Murder.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Lightning Bolt
+Havi, the All-Father
+Black Lotus
+Murder
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Havi, the All-Father.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Black Lotus; Black Lotus; Lightning Bolt; Black Lotus
+? Bot2.Graveyard = Black Lotus
+? Bot1.Battlefield.Havi, the All-Father.Keywords = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+? Bot1.Battlefield.Havi, the All-Father.Keywords = Indestructible
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Havi, the All-Father)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Havi, the All-Father.Power = 6
+Bot1.Graveyard.Count = 6
+Stack.Count = 0

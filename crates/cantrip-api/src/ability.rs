@@ -1134,6 +1134,21 @@ impl AbilityDef {
         AbilityDef::Activated(ActivatedDef { x_mana, ..activated(self, "only an activated ability announces an X") })
     }
 
+    /// "Spend only mana of the chosen color to activate this ability" (CR 601.2h by way of 602.2b): only mana of the colors
+    /// `colors` answers may pay the mana of its total cost (`ActivatedDef::spend_only`). For an ability that is no mana ability
+    /// and whose cost has only generic mana, as the one card that prints it has.
+    pub const fn spend_only(self, colors: fn(&dyn crate::game::Query, &Asker) -> ColorSet) -> AbilityDef {
+        let def = activated(self, "only an activated ability has a cost to spend mana on");
+        let mana = def.cost.mana;
+        let mut m = 0;
+        while m < 6 {
+            assert!(mana.symbols[m] == 0, "a cost only some mana pays has generic mana alone");
+            m += 1;
+        }
+        assert!(mana.generic > 0 && mana.x == 0 && mana.snow == 0 && !def.is_mana_ability(), "a cost only some mana pays is generic mana alone, and no mana ability's");
+        AbilityDef::Activated(ActivatedDef { spend_only: Some(colors), ..def })
+    }
+
     /// "This ability can't be copied" (CR 101.2, 707.10): an effect that would copy it while it is on the stack does nothing.
     pub const fn cant_be_copied(self) -> AbilityDef {
         AbilityDef::Activated(ActivatedDef { cant_be_copied: true, ..activated(self, "only an activated ability is marked so here") })
@@ -1260,6 +1275,11 @@ impl AbilityDef {
             AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_)
             | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => panic!("a static ability has no targets to divide among"),
         }
+    }
+
+    /// "Distribute up to [total] ... among ...": as `divide`, and less than the total may be given out (`TriggeredDef::divide_up_to`).
+    pub const fn divide_up_to(self, divide: Divide) -> AbilityDef {
+        AbilityDef::Triggered(TriggeredDef { divide: Some(divide), divide_up_to: true, ..triggered_def(self, "only a triggered ability divides up to a total") })
     }
 
     /// "That player chooses target ..." (CR 603.3d).
@@ -1398,10 +1418,15 @@ impl ModeDef {
 
 /// "Choose one —" (CR 700.2): the modes, in printed order.
 pub const fn modes(modes: &'static [ModeDef]) -> ModalDef {
-    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false, at_random_unless: None, opponent_chooses: false }
+    ModalDef { modes, min: 1, max: 1, escalate: None, repeat: false, allowed: None, when_paid: None, up_to_if: None, shared: None, pawprints: 0, at_random: false, at_random_unless: None, opponent_chooses: false, may: None }
 }
 
 impl ModalDef {
+    /// "You may choose [that many]" (CR 700.2b): a triggered ability's `ModalDef::may`, exactly that many modes or none.
+    pub const fn may(self, question: &'static Question) -> ModalDef {
+        ModalDef { may: Some(question), ..self }
+    }
+
     /// "An opponent chooses one -" (CR 700.2e): `ModalDef::opponent_chooses`. Fatal Lore, Library of Lat-Nam, Misfortune.
     pub const fn an_opponent_chooses(self) -> ModalDef {
         ModalDef { opponent_chooses: true, ..self }

@@ -1086,18 +1086,19 @@ pub fn any_mana_spenders(cx: &Cx) -> Vec<RuleText> {
     sources(cx, &[RuleList::SpendAnyMana, RuleList::SpendAsThough]).collect()
 }
 
-/// For each type of mana (as `Mana` orders them), the other types the `spenders` (from `any_mana_spenders`) let `player`
-/// spend a unit of it as though it were, for every payment (CR 609.4b, `CardDef::spend_as_though`: Sunglasses of Urza's white
-/// as though red), a bit for each `Mana`. One that satisfies another applies with it (CR 609.4a): white as though red, and
-/// red as though green, let white be spent as though green. All zero where no such rule applies - and never asked then.
-pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], player: PlayerId) -> [u8; 6] {
-    let mut extra = [0u8; 6];
+/// For each type of mana (as `Mana` orders them), the other types the `spenders` (from `any_mana_spenders`) let a unit of
+/// it be spent on the payment `spending` as though it were (CR 609.4b, `CardDef::spend_as_though`: Sunglasses of Urza's white as
+/// though red, Quicksilver Elemental's blue as though each color for its own abilities), a bit for each `Mana`. One that satisfies another applies with it (CR 609.4a): white as though red, and
+/// red as though green, let white be spent as though green. `own` is what a resolved effect lets be spent for this payment
+/// (`activating_as_though`), and applies with them. All zero where no such rule applies - and never asked then.
+pub fn spend_as_though(q: &dyn Query, spenders: &[RuleText], spending: &SpendingAsked, own: [u8; 6]) -> [u8; 6] {
+    let mut extra = own;
     for t in spenders {
         for (k, rule) in t.def.spend_as_though.iter().enumerate() {
             let asker = t.asker(q, RuleList::SpendAsThough, k);
             for mana in Mana::ALL {
                 for other in Mana::ALL.into_iter().filter(|&t| t != mana) {
-                    if rule(q, &asker, player, mana, other) {
+                    if rule(q, &asker, spending, mana, other) {
                         extra[mana as usize] |= 1 << other as u8;
                     }
                 }
@@ -1126,6 +1127,27 @@ pub const COLORLESS_AS_ANY_COLOR: [u8; 6] = [0, 0, 0, 0, 0, 0b0001_1111];
 /// may stand for in turn (CR 609.4a), so nothing more follows from the two together.
 pub fn colorless_as_any_color(as_though: [u8; 6], lets: bool) -> [u8; 6] {
     if lets { std::array::from_fn(|m| as_though[m] | COLORLESS_AS_ANY_COLOR[m]) } else { as_though }
+}
+
+/// For each type of mana, the other types a resolved effect lets `player` spend it as though it were to activate the ability
+/// `instance` of `source` (CR 609.4b, `EffectKind::SpendAsAnyColorToActivate`): any color, for an ability that effect's
+/// instruction gave `source`, also one it lost and has again (`GameState::effect_named`). All zero for every other, as in nearly
+/// every game.
+pub fn activating_as_though(cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance) -> [u8; 6] {
+    let mut extra = [0u8; 6];
+    let acquired = instance.acquisition.acquired;
+    if acquired.by != AcquiredBy::Grant {
+        return extra;
+    }
+    for e in cx.s().effects.iter().filter(|e| e.affected == source && e.controller == player) {
+        if let EffectKind::SpendAsAnyColorToActivate { mana, gained } = e.kind
+            && acquired.source == ObjectId::NONE
+            && gained == cx.s().effect_named(source, acquired).stamp
+        {
+            extra[mana as usize] |= 0b1_1111 & !(1 << mana as u8);
+        }
+    }
+    extra
 }
 
 /// What the `spenders` (from `any_mana_spenders`) let the payment `spending` be made with, as though the mana spent were of
@@ -1220,16 +1242,31 @@ pub fn tapped_power(cx: &Cx, creature: ObjectId, power: i32, permanent: ObjectId
     })
 }
 
-/// The card types `player` may cast as though they had flash (CR 307.5, 702.8): from effects that gave them that.
-pub fn flash_types(cx: &Cx, player: PlayerId) -> TypeSet {
-    flash_type_grants(cx, player).fold(TypeSet::NONE, |types, (_, t)| TypeSet(types.0 | t.0))
+/// The spells an effect lets a player cast as though they had flash (CR 307.5, 702.8, `flash_effects`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FlashSpells {
+    /// Those with one of these card types (`EffectKind::CastAsThoughFlash`).
+    OfTypes(TypeSet),
+    /// The next one with this subtype (`EffectKind::NextSpellAsThoughFlash`): the effect is gone once it has been cast.
+    NextOf(Subtype),
 }
 
-/// Each effect that lets `player` cast spells of some card types as though they had flash (CR 307.5, 702.8): its source and
-/// the types.
-pub fn flash_type_grants<'a>(cx: &'a Cx, player: PlayerId) -> impl Iterator<Item = (ObjectId, TypeSet)> + 'a {
-    cx.s().effects.iter().filter_map(move |e| match e.kind {
-        EffectKind::CastAsThoughFlash(t) if e.controller == player => Some((e.source, t)),
+impl FlashSpells {
+    /// Whether a spell with these characteristics is one of them.
+    pub fn has(self, spell: &Chars) -> bool {
+        match self {
+            FlashSpells::OfTypes(types) => spell.types.0 & types.0 != 0,
+            FlashSpells::NextOf(subtype) => spell.has_subtype(subtype),
+        }
+    }
+}
+
+/// Each resolved effect that lets `player` cast some spells as though they had flash (CR 307.5, 702.8): its source and the
+/// spells.
+pub fn flash_effects<'a>(cx: &'a Cx, player: PlayerId) -> impl Iterator<Item = (ObjectId, FlashSpells)> + 'a {
+    cx.s().effects.iter().filter(move |e| e.controller == player).filter_map(|e| match e.kind {
+        EffectKind::CastAsThoughFlash(t) => Some((e.source, FlashSpells::OfTypes(t))),
+        EffectKind::NextSpellAsThoughFlash(t) => Some((e.source, FlashSpells::NextOf(t))),
         _ => None,
     })
 }
@@ -1325,6 +1362,13 @@ pub fn instant_loyalty(cx: &Cx, player: PlayerId, planeswalker: ObjectId) -> boo
 pub fn loyalty_twice(cx: &Cx, player: PlayerId, permanent: ObjectId) -> bool {
     (cx.s().effects.iter().any(|e| e.controller == player && matches!(e.kind, EffectKind::LoyaltyTwice)) && cx.chars(permanent).is(CardType::Planeswalker))
         || lasting_rules_on(cx, cx.cards(), permanent, LastingRuleKind::LoyaltyAbilitiesTwice).any(|e| e.controller == player)
+}
+
+/// How many more times this turn effects let `player` activate loyalty abilities of `permanent`, which they control
+/// (`EffectKind::ExtraLoyaltyActivation`, CR 606.3, 611.2c): one for each such effect, of a planeswalker alone.
+pub fn extra_loyalty_activations(cx: &Cx, player: PlayerId, permanent: ObjectId) -> usize {
+    let effects = cx.s().effects.iter().filter(|e| e.controller == player && matches!(e.kind, EffectKind::ExtraLoyaltyActivation)).count();
+    if effects > 0 && cx.chars(permanent).is(CardType::Planeswalker) { effects } else { 0 }
 }
 
 /// The permanents whose cards forbid activating abilities (CR 602.5): found from the board, not the card table, and empty

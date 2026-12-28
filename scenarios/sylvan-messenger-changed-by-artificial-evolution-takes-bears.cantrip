@@ -1,0 +1,41 @@
+# Sylvan Messenger's "Elf" is a word of its text (CR 612.2, 400.7a): Artificial Evolution changes it to Bear while the spell is on
+# the stack, so the permanent takes the Grizzly Bears of the top four and leaves the Llanowar Elves.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Sylvan Messenger
+Artificial Evolution
+Island x2
+Llanowar Elves
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sylvan Messenger.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Sylvan Messenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Llanowar Elves; Island; Island)
+
+[Expect]
+Bot1.Hand = Island; Island; Grizzly Bears
+Bot1.Library.Count = 11

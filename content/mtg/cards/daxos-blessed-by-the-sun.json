@@ -1,0 +1,8 @@
+{
+  "name": "Daxos, Blessed by the Sun",
+  "manaCost": "{W}{W}",
+  "type": "Legendary Enchantment Creature — Demigod",
+  "power": 2,
+  "toughness": "*",
+  "oracleText": "Daxos's toughness is equal to your devotion to white. (Each {W} in the mana costs of permanents you control counts toward your devotion to white.)\nWhenever another creature you control enters or dies, you gain 1 life."
+}

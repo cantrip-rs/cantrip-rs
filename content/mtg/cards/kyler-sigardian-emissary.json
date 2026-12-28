@@ -1,0 +1,8 @@
+{
+  "name": "Kyler, Sigardian Emissary",
+  "manaCost": "{3}{G}{W}",
+  "type": "Legendary Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another Human you control enters, put a +1/+1 counter on Kyler.\nOther Humans you control get +1/+1 for each counter on Kyler."
+}

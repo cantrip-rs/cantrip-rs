@@ -1,0 +1,11 @@
+{
+  "name": "Interceptor, Shadow's Hound",
+  "manaCost": "{2}{B}{B}",
+  "type": "Legendary Creature — Dog",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Menace\nAssassins you control have menace.\nWhenever you attack with one or more legendary creatures, you may pay {2}{B}. If you do, return this card from your graveyard to the battlefield tapped and attacking.",
+  "keywords": [
+    "Menace"
+  ]
+}

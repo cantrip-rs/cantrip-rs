@@ -56,6 +56,17 @@ public sealed class XManaTests
     }
 
     [Fact]
+    public void A_cost_with_no_x_that_only_some_mana_pays_is_said_and_owed_whole()
+    {
+        // Throne of Eldraine's "Spend only mana of the chosen color to activate this ability" (CR 601.2h).
+        var throne = new PayCostsPromptMessage { RemainingGeneric = 3, RemainingX = 3, XMana = [ManaTypeView.White], XManaWholeCost = true };
+        Assert.Equal("white mana only", Announcement.XManaNote(throne));
+        OwedMana owed = OwedMana.Of(throne);
+        Assert.Equal([ColorView.White, ColorView.White, ColorView.White], owed.Colored);
+        Assert.Equal(0, owed.Generic);
+    }
+
+    [Fact]
     public void X_part_is_owed_as_the_mana_that_may_pay_it()
     {
         var paying = new PayCostsPromptMessage { HasX = true, RemainingGeneric = 3, RemainingX = 2, RemainingColored = [ColorView.Black], XMana = [ManaTypeView.Black] };

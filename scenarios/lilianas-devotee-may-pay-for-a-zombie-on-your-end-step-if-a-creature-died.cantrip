@@ -1,0 +1,68 @@
+# Liliana's Devotee: a creature that died before it entered counts (the ruling, 2020-06-23): at end of turn 1 Bot1 pays
+# {1}{B} for a 2/2 Zombie, 3/2 with "Zombies you control get +1/+0". Turn 3 has no death and no trigger. On turn 5 a
+# creature of Bot2's dies and Bot1 declines.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Liliana's Devotee
+Memnite
+Lightning Bolt
+Mox Jet
+Mox Pearl
+Lightning Bolt
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Liliana's Devotee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Zombie Token.Power = 3
+? Bot1.Battlefield.Zombie Token.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.End]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Liliana's Devotee.Power = 2

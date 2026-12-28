@@ -1,0 +1,55 @@
+# Under Mycosynth Lattice "players may spend mana as though it were mana of any color" (CR 609.4b), so Sol Ring's {C}{C}
+# and Mox Emerald's {G} pay Throne of Eldraine's {3} with red chosen. Every spell is colorless there, so Throne's own
+# mana casts none, Tarfire neither.
+
+[Bot1 Deck]
+Throne of Eldraine
+Mox Emerald
+Mox Ruby
+Black Lotus
+Sol Ring
+Mountain
+Mycosynth Lattice
+Mountain
+Tarfire
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Throne of Eldraine.Cast
+Bot1.Colors(Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mycosynth Lattice.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Throne of Eldraine.Activate(Ability: Draw)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Throne of Eldraine.Activate(Ability: four mana; Color: Red)
+Bot1.Hand.Tarfire.Cast(Bot2)
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {R}{R}{R}{R} (MonocoloredRedSpells)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18

@@ -1,0 +1,43 @@
+# Halo Forager's X may be 0: Bot2's Ancestral Vision (mana value 0), discarded at Bot2's cleanup, is cast from Bot2's graveyard by Bot1,
+# who draws three, and is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Halo Forager
+Swamp x20
+
+[Bot2 Deck]
+Ancestral Vision
+Island x20
+
+[Actions]
+[T2 Bot2.Cleanup]
+Bot2.Discard(Ancestral Vision)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Halo Forager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Ancestral Vision
+Bot2.Graveyard =
+Bot1.Hand.Count = 7

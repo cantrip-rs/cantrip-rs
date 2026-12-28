@@ -15,7 +15,7 @@ pub static CARD: CardDef = CardDef {
     // source is chosen as the spell resolves; it is not targeted.
     spell: spell(&[], prevention::resolve_next_time_chosen_source_would_damage_you),
     granted_preventions: &[GrantedPreventionDef {
-        then: Some(deflect),
+        then: Some(PreventionThen::IfPrevented(deflect)),
         text: "The next time a source of your choice would deal damage to you this turn, prevent that damage. If damage is prevented this way, Deflecting Palm deals that much damage to that source's controller.",
         ..prevention::FROM_CHOSEN_SOURCE
     }],

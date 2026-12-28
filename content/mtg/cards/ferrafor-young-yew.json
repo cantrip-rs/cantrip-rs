@@ -1,0 +1,8 @@
+{
+  "name": "Ferrafor, Young Yew",
+  "manaCost": "{6}{G}",
+  "type": "Legendary Creature — Treefolk Druid",
+  "power": 4,
+  "toughness": 7,
+  "oracleText": "When Ferrafor enters, create a number of 1/1 green Saproling creature tokens equal to the number of counters among creatures target player controls.\n{T}: Double the number of each kind of counter on target creature."
+}

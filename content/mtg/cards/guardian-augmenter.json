@@ -1,0 +1,11 @@
+{
+  "name": "Guardian Augmenter",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Troll Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nCommander creatures you control get +2/+2.\nCommanders you control have hexproof.",
+  "keywords": [
+    "Flash"
+  ]
+}

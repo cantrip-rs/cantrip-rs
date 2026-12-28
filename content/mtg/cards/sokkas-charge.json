@@ -1,0 +1,6 @@
+{
+  "name": "Sokka's Charge",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "During your turn, Allies you control have double strike and lifelink."
+}

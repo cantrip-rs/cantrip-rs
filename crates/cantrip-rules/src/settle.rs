@@ -875,6 +875,16 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         if eligible.len() < least.max(1) as usize || most == 0 {
             return Ok(None);
         }
+        // "You may choose two": all of them or none, asked first. With none it is removed (CR 603.3c), nothing chosen.
+        if let Some(question) = modal.may {
+            if left_the_game(cx, trigger.controller) {
+                return Ok(None);
+            }
+            let ask = RequestKind::May { source: trigger.source, purpose: Purpose::Ask(question) };
+            if cx.ask_core_in(trigger.controller, ask, false, Some(words))? != Answer::Yes {
+                return Ok(None);
+            }
+        }
         let chosen = if most == least && eligible.len() == least as usize {
             eligible
         } else if modal.at_random && !modal.at_random_unless.is_some_and(|chooses| chooses(cx, &asker)) {
@@ -931,7 +941,7 @@ fn announce_trigger_in(cx: &mut Cx, trigger: PendingTrigger, by: Option<Linked>,
         if left_the_game(cx, trigger.controller) {
             return Ok(None);
         }
-        match crate::targets::ask_divided(cx, trigger.controller, trigger.source, Some(trigger.asked()), spec, total, None, false, by, Some((trigger.ability, words)))? {
+        match crate::targets::ask_divided(cx, trigger.controller, trigger.source, Some(trigger.asked()), spec, total, def.divide_up_to, None, false, by, Some((trigger.ability, words)))? {
             crate::targets::Divided::Chosen(chosen, given) => {
                 targets = chosen;
                 shares = given;
@@ -1972,12 +1982,12 @@ pub(crate) fn activation_watched(cx: &Cx) -> bool {
         |t| t.listens.intersects(EventMask::ABILITY_ACTIVATED))
 }
 
-/// Mana taps stay history-only while this game contains no ordinary observer.
+/// Taps for mana, and the other mana abilities that resolve, stay history-only while this game contains no ordinary observer.
 /// The same conservative guard covers copies, grants, Rooms, delayed abilities
 /// and other zones, without querying every permanent's characteristics.
 pub(crate) fn mana_tap_watched(cx: &Cx) -> bool {
     event_watched(cx, &cx.cards().mana_tap_observers, &cx.cards().mana_tap_observers_elsewhere,
-        |t| !t.mana_ability && t.listens.intersects(EventMask::TAPPED_FOR_MANA))
+        TriggeredDef::observes_mana_abilities)
 }
 
 fn event_watched(cx: &Cx, here: &[bool], elsewhere: &[bool], listens: fn(&TriggeredDef) -> bool) -> bool {

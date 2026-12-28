@@ -1,0 +1,12 @@
+{
+  "name": "Angel of the Dire Hour",
+  "manaCost": "{5}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flash\nFlying\nWhen this creature enters, if you cast it from your hand, exile all attacking creatures.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

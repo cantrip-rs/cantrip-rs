@@ -1,0 +1,66 @@
+# Vampire Bats' "{B}: This creature gets +1/+0. Activate no more than twice each turn", gained twice, is two abilities, each of which may be
+# activated twice (the rulings of 2004-10-04, CR 113.2c): four times and no fifth. Blue mana pays every {B}, and the Elemental gets the
+# bonus, 3 to 7.
+
+[Bot1 Deck]
+Black Lotus
+Quicksilver Elemental
+Mox Sapphire
+Island
+Vampire Bats
+Mox Jet
+Black Lotus
+Island
+Black Lotus
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quicksilver Elemental.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Bats.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Quicksilver Elemental.Activate(Bot1.Battlefield.Vampire Bats)
+Bot1.Battlefield.Quicksilver Elemental.Activate(Bot1.Battlefield.Vampire Bats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Quicksilver Elemental.Activate(Ability: +1/+0)
+Bot1.Battlefield.Quicksilver Elemental.Activate(Ability: +1/+0)
+Bot1.Battlefield.Quicksilver Elemental.Activate(Ability: +1/+0)
+Bot1.Battlefield.Quicksilver Elemental.Activate(Ability: +1/+0)
+? Bot1.Mana = {U}
+! Bot1.Battlefield.Quicksilver Elemental.Activate(Ability: +1/+0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Quicksilver Elemental.Power = 7
+Bot1.Battlefield.Vampire Bats.Power = 0

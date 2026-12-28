@@ -29,11 +29,7 @@ fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         let to_host: Vec<ObjectId> = chosen.iter().filter(|&&(_, h)| h == host).map(|&(attachment, _)| attachment).collect();
         attaching.extend(g.timestamp_order(&to_host, NewTimestamp::Attached(host))?.into_iter().map(|attachment| (attachment, host)));
     }
-    instruction(g, |g| {
-        for (attachment, host) in attaching {
-            g.attach(attachment, host);
-        }
-    });
+    g.attach_all(&attaching);
     Ok(())
 }
 

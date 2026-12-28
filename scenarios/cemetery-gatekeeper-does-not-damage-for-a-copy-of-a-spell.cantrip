@@ -1,0 +1,53 @@
+# Cemetery Gatekeeper with a Lightning Bolt exiled: Bot2's Lightning Bolt and Fork each cost it 2 (instants), but the copy Fork makes is
+# not cast. Both copies of the Bolt hit Bot1 for 3.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Lightning Bolt
+Cemetery Gatekeeper
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Fork
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Cemetery Gatekeeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Graveyard.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Exile = Lightning Bolt
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Fork.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot1.Life = 11

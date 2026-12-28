@@ -1,0 +1,61 @@
+# Daxos under Sleight of Mind, "white" made "blue" (CR 612): its toughness is Bot1's devotion to blue, 1 for a Flying
+# Men, though Daxos's own {W}{W} counted 2 before.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Flying Men
+Daxos, Blessed by the Sun
+Sleight of Mind
+Mox Pearl
+Mox Ruby
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flying Men.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Daxos, Blessed by the Sun.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Daxos, Blessed by the Sun.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Daxos, Blessed by the Sun)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(White)
+Bot1.Colors(Blue)
+
+[Expect]
+Bot1.Battlefield.Daxos, Blessed by the Sun.Toughness = 1
+Stack.Count = 0

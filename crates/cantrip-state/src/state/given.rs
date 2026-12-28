@@ -60,6 +60,13 @@ impl GameState {
             .map_or(by, GivenAbility::name)
     }
 
+    /// The effect that gives `holder` the ability known by `name` (`named`, the other way round): the same one before it was lost and
+    /// since it is had again. For what is about an effect rather than about one time its ability was had (Grell Philosopher's
+    /// "those abilities").
+    pub fn effect_named(&self, holder: ObjectId, name: Acquired) -> Acquired {
+        self.given.iter().find(|g| g.holder == holder && g.name() == name).map_or(name, |g| g.by)
+    }
+
     /// Whether the abilities of `text` named `name` that `holder` was given are kept already.
     pub fn is_given(&self, holder: ObjectId, text: CardId, name: Acquired) -> bool {
         self.given.iter().any(|g| g.holder == holder && (g.text == text || name.by == AcquiredBy::Copy) && (g.by == name || g.name() == name))

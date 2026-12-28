@@ -1,0 +1,11 @@
+{
+  "name": "Nightpack Ambusher",
+  "manaCost": "{2}{G}{G}",
+  "type": "Creature — Wolf",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flash\nOther Wolves and Werewolves you control get +1/+1.\nAt the beginning of your end step, if you didn't cast a spell this turn, create a 2/2 green Wolf creature token.",
+  "keywords": [
+    "Flash"
+  ]
+}

@@ -1,0 +1,44 @@
+# Citizen's Crowbar gives the Citizen "{W}, {T}, Sacrifice Citizen's Crowbar: Destroy target artifact or enchantment", and Marvin,
+# Murderous Mimic has it from the Citizen. The Crowbar it names is the one that gave the Citizen the ability (CR 201.5a): Marvin taps, the
+# Crowbar is sacrificed, and Marvin and the Citizen stay.
+
+[Bot1 Deck]
+Black Lotus
+Citizen's Crowbar
+Sol Ring
+Marvin, Murderous Mimic
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Citizen's Crowbar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Marvin, Murderous Mimic.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Marvin, Murderous Mimic.Activate(Bot2.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Citizen Token; Marvin, Murderous Mimic; Plains; Sol Ring
+Bot1.Battlefield.Marvin, Murderous Mimic.Tapped = true
+Bot1.Battlefield.Citizen Token.Tapped = false
+Bot2.Battlefield = Mox Jet

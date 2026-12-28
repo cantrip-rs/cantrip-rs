@@ -1,0 +1,8 @@
+{
+  "name": "Armory Automaton",
+  "manaCost": "{3}",
+  "type": "Artifact Creature — Construct",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature enters or attacks, you may attach any number of target Equipment to it. (Control of the Equipment doesn't change.)"
+}

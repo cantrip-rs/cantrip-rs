@@ -314,7 +314,7 @@ impl StateDump {
         let attached: Vec<String> = records
             .iter()
             .filter_map(|r| match r.event {
-                Event::Attached { attachment, to } => {
+                Event::Attached { attachment, to, .. } => {
                     let to = match to {
                         Target::Player(p) => bot(p),
                         Target::Object(id) => game.name(id).to_string(),

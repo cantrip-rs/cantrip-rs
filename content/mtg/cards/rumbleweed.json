@@ -1,0 +1,13 @@
+{
+  "name": "Rumbleweed",
+  "manaCost": "{10}{G}",
+  "type": "Creature — Plant Elemental",
+  "power": 8,
+  "toughness": 8,
+  "oracleText": "This spell costs {1} less to cast for each land card in your graveyard.\nReach, vigilance, trample\nWhen this creature enters, other creatures you control get +3/+3 and gain trample until end of turn.",
+  "keywords": [
+    "Reach",
+    "Vigilance",
+    "Trample"
+  ]
+}

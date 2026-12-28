@@ -1,0 +1,8 @@
+{
+  "name": "Vindictive Vampire",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Vampire",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever another creature you control dies, this creature deals 1 damage to each opponent and you gain 1 life."
+}

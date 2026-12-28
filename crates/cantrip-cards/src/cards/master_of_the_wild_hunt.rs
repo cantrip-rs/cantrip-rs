@@ -33,6 +33,7 @@ fn hunt(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
         source: creature,
         candidates: wolves.iter().map(|&id| Target::Object(id)).collect(),
         total,
+        up_to: false,
         max_targets: 0,
         optional: true,
         trigger: Some((item.ability, item.words)),

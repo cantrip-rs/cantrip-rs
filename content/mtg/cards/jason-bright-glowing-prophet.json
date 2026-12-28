@@ -1,0 +1,8 @@
+{
+  "name": "Jason Bright, Glowing Prophet",
+  "manaCost": "{2}{U}",
+  "type": "Legendary Creature — Zombie Mutant Advisor",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Whenever a Zombie or Mutant you control dies, if its power was different from its base power, draw a card.\nCome Fly With Me — {2}, Sacrifice a creature: Put a +1/+1 counter on target creature you control. It gains flying until end of turn."
+}

@@ -1,0 +1,77 @@
+# "Other Goblin creatures you control attack each combat if able" (CR 508.1d), "At the beginning of combat on your turn, create a 1/1
+# red Goblin creature token with haste", and "Whenever this creature attacks, it gets +1/+0 until end of turn for each other attacking
+# Goblin" (CR 608.2h). On turn 1 the new token must attack though Bot1 declares nothing; the Memnite and Bot2's Raging Goblin need not.
+# On turn 3 the two tokens attack with the Rabblemaster; Bot2 bolts one in response, and the count is made on resolving (the ruling):
+# 3/2 until end of turn. A second Rabblemaster cast afterwards: on turn 5 the two force each other to attack (the ruling), the Memnite
+# again not.
+
+[Bot1 Deck]
+Black Lotus
+Goblin Rabblemaster
+Memnite
+Black Lotus
+Goblin Rabblemaster
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Raging Goblin
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Rabblemaster.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T1 Bot1.CombatDamage]
+? Combat.Attackers = Goblin Token > Bot2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+? Bot1.Life = 20
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Rabblemaster > Bot2; Goblin Token#1 > Bot2; Goblin Token#2 > Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Rabblemaster.Power = 3
+? Bot1.Battlefield.Goblin Rabblemaster.Toughness = 2
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Rabblemaster.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Goblin Rabblemaster#1.Power = 2
+[T5 Bot1.DeclareBlockers]
+? Combat.Attackers = Goblin Rabblemaster > Bot2; Goblin Rabblemaster > Bot2; Goblin Token > Bot2; Goblin Token > Bot2; Goblin Token > Bot2
+
+[Expect]
+Bot1.Battlefield.Goblin Rabblemaster#1.Keywords = (absent)
+Bot1.Battlefield.Goblin Token#1.Keywords = Haste
+Bot1.Battlefield.Goblin Token#1.Power = 1
+Bot1.Battlefield.Goblin Token#1.Colors = Red
+Bot1.Battlefield.Goblin Rabblemaster#1.Subtypes = Goblin; Warrior

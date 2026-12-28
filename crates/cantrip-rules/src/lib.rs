@@ -2041,9 +2041,17 @@ pub(crate) enum Shape {
 }
 
 /// Every answer the question of a choice made in secret takes: one option, one player, one card. No printed choice that is made
-/// in secret and then revealed asks anything else; one that did would be listed here, or a search's world would keep the answer.
-fn possible_answers(kind: &RequestKind) -> Vec<Answer> {
+/// in secret and then revealed asks anything else but a number (Wheel of Misfortune), which has too many: those listed are the
+/// ones that differ in what they do, from the least to the highest life total in the game, 255 of them at most. They are what a
+/// search's world guesses another seat's answer from (`worlds::determinize`) and nothing else: the answer itself is any the
+/// question takes, and what is listed says nothing of it. A question not listed here would leave a world the real answer.
+fn possible_answers(state: &GameState, kind: &RequestKind) -> Vec<Answer> {
     match kind {
+        RequestKind::ChooseNumber { least, most, .. } => {
+            let life = state.apnap().map(|p| state.player(p).life.max(0) as u32).max().unwrap_or(0);
+            let last = life.clamp(*least, *most).min(least + 254);
+            (*least..=last).map(Answer::Announce).collect()
+        }
         RequestKind::ChooseModes { eligible, count: 1, .. } => eligible.iter().map(|&i| Answer::Modes(vec![i])).collect(),
         RequestKind::ChoosePlayer { candidates, .. } => candidates.iter().map(|&p| Answer::Player(p)).collect(),
         RequestKind::ChooseCards { cards, rule, .. } => rule.among.as_ref().unwrap_or(cards).iter().map(|&card| Answer::Cards(vec![card])).collect(),
@@ -2631,7 +2639,7 @@ impl<'a> Cx<'a> {
     /// `ask_told` of a question published as `publishes` says.
     pub(crate) fn ask_publishing(&mut self, player: PlayerId, kind: RequestKind, publishes: Option<Publishes>) -> R<Answer> {
         let before = self.cursor;
-        let possible = (self.telling() == Some(ChoicesTold::Together)).then(|| possible_answers(&kind));
+        let possible = (self.telling() == Some(ChoicesTold::Together)).then(|| possible_answers(&self.g.state, &kind));
         let answer = self.ask_core(player, kind, false)?;
         if let Some(possible) = possible
             && self.cursor > before
@@ -3125,7 +3133,13 @@ impl<'a> Cx<'a> {
     pub(crate) fn record_batch(&mut self, events: &[Event]) -> usize {
         ops::settle_at_once(self);
         let start = self.g.log.len();
+        // Attachments that became attached in one event say so of all but the first (`Event::Attached`).
+        let mut attached = false;
         for &event in events {
+            let event = match event {
+                Event::Attached { attachment, to, .. } => Event::Attached { attachment, to, together: std::mem::replace(&mut attached, true) },
+                event => event,
+            };
             self.record_only(event);
         }
         if self.s().settle_held.get() == 0 { world::sync(self); }
@@ -4242,6 +4256,42 @@ impl cantrip_api::Game for Cx<'_> {
         replace::would_explore(self, creature);
     }
 
+    fn gains_activated_abilities_of(&mut self, source: ObjectId, receiver: ObjectId, donor: ObjectId, as_any_color: Option<Mana>, duration: Duration) {
+        let chars = self.chars(donor);
+        let givers = std::cell::OnceCell::new();
+        // Each with the object whose text it is, which its effect is from: one a text quotes names the object that text is of, though
+        // another lent it to the donor (CR 201.5a).
+        let given: Vec<(AbilityRef, ObjectId)> = chars
+            .abilities()
+            .enumerate()
+            .filter(|&(_, ability)| matches!(self.cards().ability(ability), AbilityDef::Activated(def) if !def.special_action))
+            .map(|(index, ability)| {
+                let named = if ability.is_delayed() { activate::instance_nth(self, donor, &chars, index).granter } else { ObjectId::NONE };
+                let by = || activate::granted_by(self, donor, Some(&chars), index, ability, &givers).map_or(donor, |by| by.object);
+                (ability, if named == ObjectId::NONE { by() } else { named })
+            })
+            .collect();
+        if given.is_empty() {
+            return;
+        }
+        self.instruction(
+            |cx| {
+                for (ability, of) in given {
+                    cx.begin_effect(of, receiver, EffectKind::AddAbility(ability), duration);
+                }
+                // The timestamp they took names them (`Acquired::stamp`).
+                if let (Some(mana), Some(Some(gained))) = (as_any_color, cx.g.effect_scope) {
+                    cx.begin_effect(source, receiver, EffectKind::SpendAsAnyColorToActivate { mana, gained }, duration);
+                }
+            },
+            |_| true,
+        );
+    }
+
+    fn begin_to_adapt(&mut self, permanent: ObjectId) -> bool {
+        ops::begin_to_adapt(self, permanent)
+    }
+
     fn discard(&mut self, card: ObjectId) {
         ops::discard(self, card);
     }
@@ -5147,7 +5197,11 @@ impl cantrip_api::Game for Cx<'_> {
     }
 
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool {
-        ops::attach(self, attachment, host)
+        ops::attach_all(self, &[(attachment, host)])
+    }
+
+    fn attach_all(&mut self, attaching: &[(ObjectId, ObjectId)]) -> bool {
+        ops::attach_all(self, attaching)
     }
 
     fn attach_to_player(&mut self, aura: ObjectId, player: PlayerId) -> bool {

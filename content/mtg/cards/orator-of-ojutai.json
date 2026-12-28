@@ -1,0 +1,12 @@
+{
+  "name": "Orator of Ojutai",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Bird Monk",
+  "power": 0,
+  "toughness": 4,
+  "oracleText": "As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nDefender, flying\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, draw a card.",
+  "keywords": [
+    "Defender",
+    "Flying"
+  ]
+}

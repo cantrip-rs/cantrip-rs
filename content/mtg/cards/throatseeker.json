@@ -1,0 +1,8 @@
+{
+  "name": "Throatseeker",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Ninja",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Unblocked attacking Ninjas you control have lifelink."
+}

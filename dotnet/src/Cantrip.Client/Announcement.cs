@@ -201,7 +201,8 @@ public static class Announcement
 
     /// <summary>
     /// What may be spent on X, in words, or empty where any mana may: "X: black mana only", "X: black or red mana only", "X:
-    /// colored mana only, one of each color at most".
+    /// colored mana only, one of each color at most"; or on the whole of a cost that has no X
+    /// (<see cref="PayCostsPromptMessage.XManaWholeCost"/>): "white mana only".
     /// </summary>
     public static string XManaNote(PayCostsPromptMessage prompt)
     {
@@ -214,6 +215,11 @@ public static class Announcement
         bool colored = prompt.XMana.Count == 5 && !prompt.XMana.Contains(ManaTypeView.Colorless);
         string kinds = colored && prompt.XManaOneEach ? "colored"
             : string.Join(" or ", prompt.XMana.Select(type => type.ToString().ToLowerInvariant()));
+        if (prompt.XManaWholeCost)
+        {
+            return $"{kinds} mana only";
+        }
+
         return prompt.XManaOneEach ? $"X: {kinds} mana only, one of each color at most" : $"X: {kinds} mana only";
     }
 

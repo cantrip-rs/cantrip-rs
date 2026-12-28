@@ -1,0 +1,12 @@
+{
+  "name": "Shadrix Silverquill",
+  "manaCost": "{3}{W}{B}",
+  "type": "Legendary Creature — Elder Dragon",
+  "power": 2,
+  "toughness": 5,
+  "oracleText": "Flying, double strike\nAt the beginning of combat on your turn, you may choose two. Each mode must target a different player.\n• Target player creates a 2/1 white and black Inkling creature token with flying.\n• Target player draws a card and loses 1 life.\n• Target player puts a +1/+1 counter on each creature they control.",
+  "keywords": [
+    "Flying",
+    "DoubleStrike"
+  ]
+}

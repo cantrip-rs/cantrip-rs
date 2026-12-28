@@ -1,0 +1,100 @@
+# Astor: looking at seven, Bot1 may take an Equipment or Vehicle card (not Grizzly Bears) and puts the rest on the bottom.
+# Barbed Battlegear (equip {2}) gets "equip {1}", sorcery speed, and Consulate Dreadnought (crew 6) gets "crew 1", which a
+# Memnite pays on Bot2's turn and which resolves although Astor is exiled in response (the ruling, 2022-09-09). The printed
+# equip {2} stays beside the other. Bot2's Battlegear gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Astor, Bearer of Blades
+Barbed Battlegear
+Memnite
+Mox Pearl
+Mox Ruby
+Grizzly Bears
+Forest
+Consulate Dreadnought
+Forest
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Barbed Battlegear
+Memnite
+Mox Pearl
+Swords to Plowshares
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Astor, Bearer of Blades.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Consulate Dreadnought)
+? Bot1.Hand.Count = 5
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Consulate Dreadnought.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Battlegear.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Barbed Battlegear.Activate(Ability: Equip {1})
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Barbed Battlegear.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Barbed Battlegear.Activate(Ability: Equip {1})
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Barbed Battlegear.Activate(Astor, Bearer of Blades; Ability: Equip {1})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Astor, Bearer of Blades.Power = 8
+? Bot1.Battlefield.Astor, Bearer of Blades.Toughness = 3
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Barbed Battlegear.Activate(Astor, Bearer of Blades; Ability: Equip {2})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Battlefield.Consulate Dreadnought.Activate(Ability: Crew 1)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Hand.Swords to Plowshares.Cast(Astor, Bearer of Blades)
+Bot2.Pass
+Bot1.Pass
+? Exile = Astor, Bearer of Blades
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot1.Battlefield.Consulate Dreadnought.Types = Artifact; Creature
+Bot1.Battlefield.Memnite.Tapped = true

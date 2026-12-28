@@ -1,0 +1,120 @@
+# Shelob, Dread Weaver: "Whenever a nontoken creature an opponent controls dies, exile it." Bot1's Pyroclasm kills
+# Bot2's Memnite, Ornithopter, Grizzly Bears, animated Mishra's Factory and two Goblin tokens: four triggers, none for the
+# tokens. {X}{1}{B} with X 0: neither the Bears (mana value 2) nor the Factory (0, but no creature card) is a target, and the
+# Memnite card comes onto the battlefield tapped under Bot1's control. {2}{B}, putting the Bears card, not the Factory, into its
+# owner's graveyard: two +1/+1 counters and a card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Shelob, Dread Weaver
+Pyroclasm
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Grizzly Bears
+Dragon Fodder
+Mishra's Factory
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shelob, Dread Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mishra's Factory.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: becomes a 2/2)
+Bot2.Battlefield.Mishra's Factory.Activate(Ability: {C})
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Mishra's Factory.Power = 2
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Shelob, Dread Weaver; Shelob, Dread Weaver; Shelob, Dread Weaver; Shelob, Dread Weaver)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Grizzly Bears.Power = 2
+? Bot2.Graveyard.Grizzly Bears = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Shelob, Dread Weaver.Activate(Ability: mana value X; X: 0)
+! Bot1.Target(Bot2.Exile.Grizzly Bears)
+! Bot1.Target(Bot2.Exile.Mishra's Factory)
+Bot1.Target(Bot2.Exile.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = true
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Library.Count = 17
+Bot1.Battlefield.Shelob, Dread Weaver.Activate(Ability: Put a creature card)
+! Bot1.Choose(Mishra's Factory)
+Bot1.Choose(Grizzly Bears)
+? Bot2.Graveyard.Grizzly Bears.Power = 2
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shelob, Dread Weaver.Counters.PlusOnePlusOne = 2
+Bot1.Library.Count = 16
+Stack.Count = 0

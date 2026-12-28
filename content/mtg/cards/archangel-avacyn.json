@@ -1,0 +1,26 @@
+{
+  "name": "Archangel Avacyn",
+  "manaCost": "{3}{W}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flash\nFlying, vigilance\nWhen Archangel Avacyn enters, creatures you control gain indestructible until end of turn.\nWhen a non-Angel creature you control dies, transform Archangel Avacyn at the beginning of the next upkeep.",
+  "keywords": [
+    "Flash",
+    "Flying",
+    "Vigilance"
+  ],
+  "backFace": {
+    "name": "Avacyn, the Purifier",
+    "colorIndicator": [
+      "Red"
+    ],
+    "type": "Legendary Creature — Angel",
+    "power": 6,
+    "toughness": 5,
+    "oracleText": "Flying\nWhen this creature transforms into Avacyn, the Purifier, it deals 3 damage to each other creature and each opponent.",
+    "keywords": [
+      "Flying"
+    ]
+  }
+}

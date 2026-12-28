@@ -202,7 +202,8 @@ X up to `MostAnnounced`), with the cost increases and reductions applied as the 
 choice of the targets still to come - never more than could be paid - and -1 where the engine can't say. `XMana` is what mana may be spent on X ("Spend only black mana on
 X", CR 107.3, 601.2h), empty where any may; `XManaOneEach` is Emblazoned Golem's "no more than one mana of each color", and
 `RemainingX` how much of `RemainingGeneric` is X's, which only `XMana` pays. Set for the announcement and the payment alike.
-Version 230. `PaysFor` says what the payment - the announcement of X or the cost - is for (`PaysForKinds`): `Cast`, a spell
+Version 230. `XManaWholeCost` says that a cost with no X is limited so as a whole: "spend only mana of the chosen color to activate
+this ability" (Throne of Eldraine). Version 276. `PaysFor` says what the payment - the announcement of X or the cost - is for (`PaysForKinds`): `Cast`, a spell
 being cast (CR 601.2) - by the action under way or an effect resolving, never a payment a resolving spell asks of its own;
 `Activation`, an activated ability being activated (CR 602.2), `Spell` then its source;
 `TurnFaceUp`, a face-down permanent being turned face up (CR 116.2b), `Spell` then the permanent; `SpecialAction`, another
@@ -223,6 +224,10 @@ A shield over several recipients of one source's damage (Refraction Trap, CR 615
 each recipient but the last: `Source` is then the permanent whose damage `Heading` asks about. Where several sources
 would deal a shielded recipient damage at once, how much of the chosen source's an effect takes is asked the same way, `Source`
 that source.
+
+**Dividing a total.** `ChooseDividedTargetsPromptMessage` (CR 601.2d) is answered by `TargetsDividedAnswer`: shares of at least 1
+adding up to `Total`, or no share at all where the slot is `Optional`. With `UpTo` ("distribute up to that many": Lathiel, the
+Bounteous Dawn) they may add up to less than `Total`. Version 277.
 
 **Checking a selection.** A choice of cards (`ChooseCardsPromptMessage`) and a library search (`SearchLibraryPromptMessage`)
 are judged by the question's selection rule (docs/engine-design.md, "Selection rules"), which the client cannot run: the
@@ -459,11 +464,16 @@ symbols, never a number, {X} or {S}. `SpellsNotGenericCosts` (55) is the same ma
 mana ability that would add it while nothing but generic mana is owed is marked `PaysNothing`. The pool chips read "not generic costs"
 and "spells, not generic costs". Version 275.
 
+**Mana for monocolored spells of a color.** `MonocoloredWhiteSpells` (56), `MonocoloredBlueSpells` (57), `MonocoloredBlackSpells` (58),
+`MonocoloredRedSpells` (59) and `MonocoloredGreenSpells` (60) are mana only for casting a spell that is exactly that color as it is on
+the stack (CR 106.6, 105.2a: Throne of Eldraine's "spend this mana only to cast monocolored spells of that color"), the color the one
+chosen for its source as the mana was made. The pool chip reads "monocolored green spells". Version 276.
+
 **Mana for what is colorless.** Cultivator Drone's "Spend this mana only to cast a colorless spell, activate an ability of a colorless
 permanent, or pay a cost that contains {C}" (CR 106.6, 105.2c, 107.4c) is the `ManaSpendFilterView`
-`ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (56): one word for the three, since a cost with {C} may be a colored spell's, a
+`ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (61): one word for the three, since a cost with {C} may be a colored spell's, a
 special action's or one paid as something resolves. The pool chip reads "colorless & costs with {C}". Where Piracy lets the mana
-be spent only to cast spells as well it is `ColorlessSpellsOrSpellsWithColorlessCosts` (57). Version 276.
+be spent only to cast spells as well it is `ColorlessSpellsOrSpellsWithColorlessCosts` (62). Version 278.
 
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
@@ -770,8 +780,11 @@ for Carth the Lion.
 Protocol 275 adds the mana spend filters `NotGenericCosts` (54) and `SpellsNotGenericCosts` (55; CR 106.6, 107.4b), for Jegantha, the
 Wellspring. Prior filter values are unchanged.
 
-Protocol 276 adds the mana spend filters `ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (56) and
-`ColorlessSpellsOrSpellsWithColorlessCosts` (57; CR 106.6), for Cultivator Drone. Prior filter values are unchanged.
+Protocol 276 adds the mana spend filters `MonocoloredWhiteSpells` (56) to `MonocoloredGreenSpells` (60; CR 106.6, 105.2a) and
+`XManaWholeCost` (key 39) of a decision, for Throne of Eldraine. Prior filter values are unchanged.
+
+Protocol 278 adds the mana spend filters `ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts` (61) and
+`ColorlessSpellsOrSpellsWithColorlessCosts` (62; CR 106.6), for Cultivator Drone. Prior filter values are unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),
 kept until it leaves the battlefield, beside `Monstrous`, `Solved` and `Suspected`. Its counters don't say it: they may have

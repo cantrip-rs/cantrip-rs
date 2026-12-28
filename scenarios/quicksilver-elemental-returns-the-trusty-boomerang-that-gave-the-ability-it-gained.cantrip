@@ -1,0 +1,51 @@
+# Bot2's Memnite wears Bot2's Trusty Boomerang. The ability the Boomerang gives it, gained by Quicksilver Elemental, still names the
+# Boomerang whose effect gave it (CR 201.5a): it goes back to Bot2's hand, and the Elemental stays.
+
+[Bot1 Deck]
+Black Lotus
+Quicksilver Elemental
+Mox Sapphire
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Memnite
+Mox Pearl
+Mox Ruby
+Trusty Boomerang
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Quicksilver Elemental.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Trusty Boomerang.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Trusty Boomerang.Activate(Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Quicksilver Elemental.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Quicksilver Elemental.Activate(Bot2.Battlefield.Memnite; Ability: Boomerang)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Quicksilver Elemental.Tapped = true
+Bot2.Battlefield = Memnite; Mox Pearl; Mox Ruby
+Bot2.Battlefield.Memnite.Tapped = true

@@ -1,0 +1,59 @@
+# Lathiel, the Bounteous Dawn at an opponent's end step ("each end step"). Bot1 gains 3 life on Bot2's turn and then loses 3 to Lightning Bolt:
+# all the life gained counts, not what is left of it (the ruling), so Bot1 distributes 3 counters among Bot2's creatures, 2 on the Memnite and
+# 1 on the Ornithopter. Bot2 returns the Memnite to its hand in response: its counters are lost, not given to the Ornithopter (CR 608.2b).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Lathiel, the Bounteous Dawn
+Healing Salve
+Island x14
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Memnite
+Ornithopter
+Lightning Bolt
+Unsummon
+Island x14
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Lathiel, the Bounteous Dawn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Divide(Memnite: 2; Ornithopter: 1)
+? Bot1.Life = 20
+? Stack.Count = 1
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Memnite)
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 3
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Count = 3

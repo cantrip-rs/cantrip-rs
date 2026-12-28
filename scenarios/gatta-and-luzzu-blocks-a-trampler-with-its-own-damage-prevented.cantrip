@@ -1,0 +1,33 @@
+# Gatta and Luzzu, cast as an attack is declared, chooses itself and blocks Colossal Dreadmaw. A trampler needs to assign it only lethal damage, 1
+# to a 1/1, whatever will be prevented (CR 702.19b): the other 5 are dealt to Bot1. The 1 is prevented and becomes a +1/+1 counter.
+[Bot1 Deck]
+Black Lotus
+Gatta and Luzzu
+Island x20
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Colossal Dreadmaw
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Colossal Dreadmaw.Cast
+[T4 Bot2.BeginCombat]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gatta and Luzzu.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Colossal Dreadmaw > Bot1)
+Bot1.Block(Gatta and Luzzu > Colossal Dreadmaw)
+[T4 Bot2.Main2]
+[Expect]
+Bot1.Life = 15
+Bot1.Battlefield.Gatta and Luzzu.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Gatta and Luzzu.Damage = 0
+Bot2.Battlefield.Colossal Dreadmaw.Damage = 1
+Prevented = 1 Colossal Dreadmaw > Gatta and Luzzu by Gatta and Luzzu

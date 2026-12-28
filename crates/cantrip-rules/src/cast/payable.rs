@@ -728,7 +728,10 @@ pub(crate) fn x_available(cx: &Cx, player: PlayerId, source: ObjectId, paid: &XC
         let bend = def.cost.mana.generic + n * u32::from(def.cost.mana.x);
         activation_available(cx, player, source, instance, def, bend, || plain.get_or_init(|| available(cx, player)))
     });
-    own.or_else(|| plain.into_inner()).unwrap_or_else(|| available(cx, player))
+    let a = own.or_else(|| plain.into_inner()).unwrap_or_else(|| available(cx, player));
+    let Some(def) = activated(cx, instance.ability) else { return a };
+    let payment = activation_payment(cx, source, &cx.chars(source), def, CostSymbols::of(&def.cost.mana).or_x(true));
+    a.for_activation(cx, player, source, instance, payment).unwrap_or(a)
 }
 
 /// Whether `player` could pay for the announcement `paid` with X announced as `n` (advice, CR 601.2g), by the steps the cast

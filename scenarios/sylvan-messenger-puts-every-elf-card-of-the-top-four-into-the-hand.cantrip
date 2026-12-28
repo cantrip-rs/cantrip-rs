@@ -1,0 +1,51 @@
+# Sylvan Messenger {3}{G}, "reveal the top four cards of your library. Put all Elf cards revealed this way into your hand and the rest
+# on the bottom of your library in any order." The top four are Llanowar Elves, Elvish Promenade (a Kindred Sorcery - Elf, no
+# creature), Grizzly Bears and Island: both Elf cards go to the hand, not a may; the other two go to the bottom in the order
+# chosen. The fifth card, an Elf, stays, and Bot2's Elf on top of its library stays.
+
+[Bot1 Deck]
+Sylvan Messenger
+Mox Emerald
+Mox Pearl
+Mox Jet
+Mox Ruby
+Island
+Island
+Llanowar Elves
+Elvish Promenade
+Grizzly Bears
+Island
+Llanowar Elves
+Mountain x10
+
+[Bot2 Deck]
+Island x7
+Llanowar Elves
+Island x8
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sylvan Messenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Grizzly Bears)
+
+[Expect]
+Bot1.Hand = Elvish Promenade; Island; Island; Llanowar Elves
+Bot1.Library.Top = Llanowar Elves
+Bot1.Library.Count = 13
+Bot1.Battlefield.Sylvan Messenger.Keywords = Trample
+Bot2.Library.Top = Llanowar Elves

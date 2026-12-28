@@ -738,24 +738,24 @@ pub(crate) fn answers_to_try(cards: &CardTable, kind: &RequestKind, ordered: boo
             let all = choices(eligible.len(), *count as usize, (*at_most).max(*count) as usize, *repeat, budget, &mut sets);
             Ok((sets.into_iter().map(|set| Answer::Modes(set.into_iter().map(|i| eligible[i]).collect())).collect(), all))
         }
-        RequestKind::ChooseDividedTargets { candidates, total, max_targets, optional, .. } => {
-            // Which targets get how much: a set of targets, each given a positive share (CR 601.2d).
+        RequestKind::ChooseDividedTargets { candidates, total, up_to, max_targets, optional, .. } => {
+            // Which targets get how much: a set of targets, each given a positive share (CR 601.2d), of all of the total or, with
+            // `up_to`, of any part of it.
             #[allow(clippy::too_many_arguments)]
-            fn visit(candidates: &[Target], remaining: u32, most: usize, from: usize, selected: &mut Vec<(Target, u32)>, budget: usize, out: &mut Vec<Answer>) -> bool {
-                if remaining == 0 {
+            fn visit(candidates: &[Target], remaining: u32, up_to: bool, most: usize, from: usize, selected: &mut Vec<(Target, u32)>, budget: usize, out: &mut Vec<Answer>) -> bool {
+                if remaining == 0 || (up_to && !selected.is_empty()) {
                     if out.len() >= budget {
                         return false;
                     }
                     out.push(Answer::Divided(selected.clone()));
-                    return true;
                 }
-                if selected.len() >= most {
+                if remaining == 0 || selected.len() >= most {
                     return true;
                 }
                 for (i, &candidate) in candidates.iter().enumerate().skip(from) {
                     for amount in 1..=remaining {
                         selected.push((candidate, amount));
-                        if !visit(candidates, remaining - amount, most, i + 1, selected, budget, out) {
+                        if !visit(candidates, remaining - amount, up_to, most, i + 1, selected, budget, out) {
                             return false;
                         }
                         selected.pop();
@@ -768,7 +768,7 @@ pub(crate) fn answers_to_try(cards: &CardTable, kind: &RequestKind, ordered: boo
                 out.push(Answer::Divided(Vec::new()));
             }
             let most = if *max_targets == 0 { candidates.len() } else { (*max_targets as usize).min(candidates.len()) };
-            let all = *total == 0 || visit(candidates, *total, most, 0, &mut Vec::new(), budget, &mut out);
+            let all = *total == 0 || visit(candidates, *total, *up_to, most, 0, &mut Vec::new(), budget, &mut out);
             Ok((out, all))
         }
         RequestKind::ChoosePlayer { candidates, .. } => Ok((candidates.iter().map(|&p| Answer::Player(p)).collect(), true)),

@@ -21,7 +21,7 @@ fn inklings(_: &mut dyn Game, asker: &Asker, _: ObjectId, prevented: &[Prevented
 pub static CARD: CardDef = CardDef {
     spell: spell(&[], prevent_combat_damage_to_you),
     granted_preventions: &[GrantedPreventionDef {
-        then: Some(inklings),
+        then: Some(PreventionThen::IfPrevented(inklings)),
         ..prevention::COMBAT_DAMAGE.text(
             "Prevent all combat damage that would be dealt to you this turn. For each 1 damage prevented this way, create a 2/1 white and black Inkling creature token with flying.",
         )

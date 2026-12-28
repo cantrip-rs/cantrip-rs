@@ -1,0 +1,6 @@
+{
+  "name": "Chivalric Alliance",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment",
+  "oracleText": "Whenever you attack with two or more creatures, draw a card.\n{2}, Discard a card: Create a 2/2 white and blue Knight creature token with vigilance."
+}

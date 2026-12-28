@@ -44,7 +44,7 @@ static SHIELDS: CardDef = CardDef {
     types: TypeSet::of(&[CardType::Instant]),
     granted_preventions: &[
         GrantedPreventionDef { hint: "prevent damage by what targets it", damage: "damage", of_it: None, applies: by_one_targeting_it, portion: None, then: None, gain_prevented: false, text: "" },
-        GrantedPreventionDef { hint: "prevent and strike back", damage: "damage", of_it: None, applies: any, portion: None, then: Some(strike_back), gain_prevented: false, text: "" },
+        GrantedPreventionDef { hint: "prevent and strike back", damage: "damage", of_it: None, applies: any, portion: None, then: Some(PreventionThen::IfPrevented(strike_back)), gain_prevented: false, text: "" },
     ],
     ..CardDef::BLANK
 };

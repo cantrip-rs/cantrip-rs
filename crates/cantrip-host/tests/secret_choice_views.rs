@@ -45,8 +45,25 @@ static WATCHER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+/// "{0}: Each player secretly chooses a number 0 or greater, then all players reveal those numbers."
+fn choose_numbers(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    g.choosing_in_turn(ChoicesTold::Together, &mut |g| {
+        for player in g.state().apnap().collect::<Vec<_>>() {
+            g.ask(player, RequestKind::ChooseNumber { source: item.object, least: 0, most: u32::MAX, heading: "Secretly choose a number" })?;
+        }
+        Ok(())
+    })
+}
+
+static NUMBERS: CardDef = CardDef {
+    name: "Secret View Numbers",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[ability(Cost::NONE, choose_numbers, "{0}: Each player secretly chooses a number 0 or greater, then all players reveal those numbers.")],
+    ..CardDef::BLANK
+};
+
 fn game() -> (Game, ObjectId) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &ENCHANTMENT, &WATCHER])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&FILLER, &ENCHANTMENT, &WATCHER, &NUMBERS])));
     let deck = || vec![table.id_of(&FILLER); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -90,6 +107,7 @@ fn activate(g: &mut Game, source: ObjectId, index: u8, subtype: Subtype, resolvi
             RequestKind::Priority { .. } if g.state.stack.is_empty() || !resolving => break,
             RequestKind::Priority { .. } => g.answer(r.id, r.player, Answer::Pass).expect("a legal answer"),
             RequestKind::ChooseSubtype { .. } => g.answer(r.id, r.player, Answer::Subtype(subtype)).expect("a legal answer"),
+            RequestKind::ChooseNumber { .. } => break,
             RequestKind::PayCosts { options, .. } => {
                 let pay = options.iter().find(|o| matches!(o.kind, ActionKind::ConfirmCasting | ActionKind::AssignMana)).expect("it costs nothing").clone();
                 g.answer(r.id, r.player, Answer::Act(Action::of(&pay))).expect("a legal answer");
@@ -97,6 +115,33 @@ fn activate(g: &mut Game, source: ObjectId, index: u8, subtype: Subtype, resolvi
             other => panic!("unexpected {other:?}"),
         }
     }
+}
+
+/// While another player has yet to choose, a number chosen in secret changes nothing any seat is shown, whatever it is, nor the
+/// question the next player is asked.
+#[test]
+fn a_number_chosen_in_secret_shows_nowhere_before_the_reveal() {
+    let shown = |number: u32| {
+        let (mut g, id) = game();
+        let card = g.cards.id_of(&NUMBERS);
+        g.state.update_obj(id, |o| o.card = card);
+        activate(&mut g, id, 0, Subtype::Goblin, true);
+        let r = g.pending().cloned().expect("your number");
+        assert_eq!(r.player, YOU);
+        g.answer(r.id, YOU, Answer::Announce(number)).expect("any number");
+        g.run();
+        let asked = g.pending().cloned().expect("their number");
+        assert_eq!(asked.player, THEM);
+        let names = vec!["You".to_string(), "Them".to_string()];
+        let views = [YOU, THEM].map(|viewer| {
+            let view = player_view(&g, viewer, &mut HandleSpace::new(), &names, &[false, false], &HashSet::new(), &HashSet::new(), &HashSet::new());
+            serde_json::to_string(&view).expect("a view is JSON")
+        });
+        (views, format!("{asked:?}"), g.log.len())
+    };
+    let zero = shown(0);
+    assert_eq!(zero, shown(6));
+    assert_eq!(zero, shown(u32::MAX));
 }
 
 /// The player who chose is shown the type; the other player is shown nothing of it - in no key, no value.

@@ -1,0 +1,78 @@
+# Balor attacking in a duel: each mode must target a different player (CR 700.2), so with one opponent only one mode
+# can be chosen. The damage mode deals Bot2 damage equal to the cards in Bot2's hand (7), on top of 5 combat damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Balor
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Balor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Balor)
+! Bot1.Modes(1; 3)
+Bot1.Modes(3)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 13
+
+Bot1.Pass
+Bot2.Pass
+
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 8
+Stack.Count = 0

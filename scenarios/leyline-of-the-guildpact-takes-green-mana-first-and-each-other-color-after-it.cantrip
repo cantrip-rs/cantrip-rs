@@ -1,0 +1,35 @@
+# Leyline of the Guildpact costs {G/W}{G/U}{B/G}{R/G}, which {G}{W}{U}{B} pays only with the {G} on the {R/G}. The payer picks the {G}
+# first, before anything says which symbol it is for: the {W}, {U} and {B} are still theirs to pick, and the {R} is left (CR 601.2h,
+# 107.4e).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Leyline of the Guildpact
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Leyline of the Guildpact.Cast(Spend: G, W, U, B)
+Bot1.Pass
+? Bot1.Mana = {R}
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Leyline of the Guildpact; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire

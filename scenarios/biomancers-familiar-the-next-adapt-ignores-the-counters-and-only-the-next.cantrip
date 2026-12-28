@@ -1,0 +1,60 @@
+# Biomancer's Familiar, "{T}: The next time target creature adapts this turn, it adapts as though it had no +1/+1
+# counters on it" (CR 701.46a). Hydra Trainer adapts 2 and a second time puts nothing on it. After Familiar's ability
+# its next adapt puts two more on the two it keeps, and that used the effect up: the adapt after it does nothing. Hydra
+# Trainer's {2}{G} costs {G} each time.
+
+[Bot1 Deck]
+Biomancer's Familiar
+Hydra Trainer
+Mox Emerald
+Mox Sapphire
+Black Lotus
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Biomancer's Familiar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Hydra Trainer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Biomancer's Familiar.Activate(Bot1.Battlefield.Hydra Trainer)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Hydra Trainer.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 4
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Hydra Trainer.Counters.PlusOnePlusOne = 4

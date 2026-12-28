@@ -324,6 +324,19 @@ impl More {
 }
 
 impl Available {
+    /// The same for activating the ability `instance` of `source`, where `player` may spend some mana on that ability as though it were
+    /// of another type (CR 609.4b): what a resolved effect lets for it alone (`static_rules::activating_as_though`), and a permanent's
+    /// rule for its abilities (`CardDef::spend_as_though`). `None` where nothing but what holds for every payment does.
+    pub(crate) fn for_activation(&self, cx: &Cx, player: PlayerId, source: ObjectId, instance: AbilityInstance, payment: ManaPayment) -> Option<Available> {
+        let own = static_rules::activating_as_though(cx, player, source, instance);
+        if own == [0; 6] && self.spenders.is_empty() {
+            return None;
+        }
+        let asked = SpendingAsked { player, source: Some(source), purpose: SpendingFor::Activating(payment, instance) };
+        let as_though = static_rules::spend_as_though(cx, &self.spenders, &asked, own);
+        (as_though != self.as_though).then(|| Available { as_though, guessed: Default::default(), ..self.clone() })
+    }
+
     /// The same for a cost whose symbols paid with life are announced already (`More::symbol_life`): the rest is owed in mana.
     pub(crate) fn of_mana_alone(mut self) -> Available {
         if let Some(more) = &mut self.more {
@@ -1754,7 +1767,7 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
         grantors: pay_with_grantors(cx),
         restricted,
         any: static_rules::spend_any_mana_always(cx, &spenders, player),
-        as_though: if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, player) },
+        as_though: if spenders.is_empty() { [0; 6] } else { static_rules::spend_as_though(cx, &spenders, &SpendingAsked { player, source: None, purpose: SpendingFor::Other }, [0; 6]) },
         colorless_casts: cx.g.casting.is_some_and(|c| c.colorless_as_any_color && c.player == player),
         spenders,
         linked,

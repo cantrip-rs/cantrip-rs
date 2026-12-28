@@ -260,7 +260,7 @@ pub fn create_a_token_and_may_equip_it(g: &mut dyn Game, item: &StackItem, token
 }
 
 /// "You may attach any number of Equipment you control to `creature`." "Any number" is a choice of Equipment, none included
-/// (CR 701.3a): made as the effect resolves, from the Equipment `player` controls then, and attached one after another. One
+/// (CR 701.3a): made as the effect resolves, from the Equipment `player` controls then, and attached together (`attach_together`). One
 /// that cannot be attached to the creature stays where it is (CR 701.3b). Battlefield Improvisation and Beatrix, Loyal General
 /// ask it.
 pub fn attach_any_number_of_equipment_to(g: &mut dyn Game, player: PlayerId, source: ObjectId, creature: ObjectId) -> Result<(), Suspend> {
@@ -271,15 +271,12 @@ pub fn attach_any_number_of_equipment_to(g: &mut dyn Game, player: PlayerId, sou
 }
 
 /// "Attach [those Equipment] to `host`" as one instruction (CR 701.3a): they become attached at once, so the order of their new
-/// timestamps is the rules' and their controllers' (CR 613.7m, `Game::timestamp_order`). One that cannot be attached to it stays
+/// timestamps is the rules' and their controllers' (CR 613.7m, `Game::timestamp_order`), and none keeps another off (`Game::attach_all`). One that cannot be attached to it stays
 /// where it is (CR 701.3b). Returns whether any became attached ("when one or more Equipment become attached this way").
 /// Super-Soldier Serum and Thorin, Mountain King print it of targets, Battlefield Improvisation of Equipment chosen.
 pub fn attach_together(g: &mut dyn Game, attachments: &[ObjectId], host: ObjectId) -> Result<bool, Suspend> {
-    let mut attached = false;
-    for attachment in g.timestamp_order(attachments, NewTimestamp::Attached(host))? {
-        attached |= g.attach(attachment, host);
-    }
-    Ok(attached)
+    let attaching: Vec<(ObjectId, ObjectId)> = g.timestamp_order(attachments, NewTimestamp::Attached(host))?.into_iter().map(|attachment| (attachment, host)).collect();
+    Ok(g.attach_all(&attaching))
 }
 
 /// "Create [an Equipment token]. Attach it to [this creature]" (CR 111.1, 701.3a), its name in the text being this creature: what the

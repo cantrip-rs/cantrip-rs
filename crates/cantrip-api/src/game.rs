@@ -1589,6 +1589,19 @@ pub trait Game: Query {
     /// explores" (Twists and Turns) scries, once for each such effect (CR 614.5); the explore itself is the caller's
     /// (`cantrip_mechanics::explore`).
     fn would_explore(&mut self, creature: ObjectId);
+    /// "`receiver` gains all activated abilities of `donor`" for `duration` (CR 602.1, 611.2c, 613.1f): the activated abilities `donor`
+    /// has as the effect begins, mana abilities and activated keywords among them, however it has them, but no special action (CR
+    /// 116.2). Each becomes the receiver's own, so "this permanent" in it, or its name, means the receiver (CR 201.5); one another
+    /// object's effect gave the donor still means that object where it names it (`AbilityAcquisition::granter`). Their text is the
+    /// donor's as it is now (CR 611.2c, 612.1), what later happens to the donor changes nothing, and an object with as many
+    /// abilities as it can hold has no more. `source` is the effect's; `as_any_color` is for "you may spend blue mana as though it were
+    /// mana of any color to activate those abilities" (CR 609.4b), those this gives alone: `EffectKind::SpendAsAnyColorToActivate`.
+    /// Grell Philosopher.
+    fn gains_activated_abilities_of(&mut self, source: ObjectId, receiver: ObjectId, donor: ObjectId, as_any_color: Option<Mana>, duration: Duration);
+    /// `permanent` adapts now (CR 701.46a): whether it does as though it had no +1/+1 counters on it, for an effect that says so of
+    /// the next time it adapts (`EffectKind::AdaptsAsThoughNoCounters`). Each such effect is about this time, and is used up. The
+    /// adapting itself is the caller's (`cantrip_mechanics::adapt`).
+    fn begin_to_adapt(&mut self, permanent: ObjectId) -> bool;
     fn discard(&mut self, card: ObjectId);
     /// `player` cycles `card` (CR 702.29c): discards it to pay a cycling ability's cost, the discard and `Event::Cycled` one
     /// batch (`cantrip_mechanics::cycling`).
@@ -2491,6 +2504,11 @@ pub trait Game: Query {
     /// (CR 701.3b) or already is. It becomes a new object with respect to what it is attached to (CR 701.3c, 613.7e).
     /// Returns whether it became attached (`Event::Attached`): "when one or more Equipment become attached this way".
     fn attach(&mut self, attachment: ObjectId, host: ObjectId) -> bool;
+    /// `attach` of each of `attaching`, an attachment and its host, as one instruction does it (CR 701.3a, 608.2c): at once, so whether
+    /// each may be attached is judged before any is - protection one of them gives a host keeps none of the others off it, though
+    /// it may put them off as a state-based action (CR 702.16c-d). In the order of their new timestamps, `timestamp_order`'s.
+    /// Returns whether any became attached.
+    fn attach_all(&mut self, attaching: &[(ObjectId, ObjectId)]) -> bool;
     /// Attaches an Aura on the battlefield to a player (CR 701.3a): "attach this Aura to another one of your opponents". Nothing
     /// happens if it could not enchant them (CR 701.3b) or already does. Returns whether it became attached
     /// (`Event::Attached`).

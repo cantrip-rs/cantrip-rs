@@ -1,0 +1,49 @@
+# Terastodon's ruling: the controller of a targeted permanent that is indestructible (Darksteel Citadel), or that is exiled instead of
+# put into its owner's graveyard (Rest in Peace, by its own effect), gets no Elephant.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Terastodon
+Swamp x20
+
+[Bot2 Deck]
+Rest in Peace
+Black Lotus
+Darksteel Citadel
+Swamp x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Darksteel Citadel.Play
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Rest in Peace.Cast
+Bot1.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Terastodon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Rest in Peace; Bot2.Battlefield.Darksteel Citadel)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Exile.Count = 5
+Bot1.Battlefield = Terastodon
+Bot2.Battlefield = Darksteel Citadel

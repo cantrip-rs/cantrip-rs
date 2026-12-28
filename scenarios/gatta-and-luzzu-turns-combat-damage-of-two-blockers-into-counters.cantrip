@@ -1,0 +1,54 @@
+# Gatta and Luzzu enters at instant speed (flash) with blockers declared and chooses the attacking Colossal Dreadmaw, blocked by Vampire Nighthawk
+# (deathtouch, lifelink) and Grizzly Bears. Both deal their damage at the same time: it is one event (CR 615.13), all 4 prevented and 4 +1/+1 counters
+# put on the Dreadmaw once it has been dealt (CR 615.5). Prevented damage is no damage: no lifelink, no deathtouch. The Dreadmaw, a 6/6 as it deals
+# its own damage, gives 3 to the Nighthawk and 2 to the Bears and tramples over for 1: the counters come after. Gatta and Luzzu itself isn't shielded, and an
+# opponent's creature can't be chosen.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Colossal Dreadmaw
+Gatta and Luzzu
+Island
+Island
+Island x20
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Vampire Nighthawk
+Grizzly Bears
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Colossal Dreadmaw > Bot2)
+Bot2.Block(Vampire Nighthawk > Colossal Dreadmaw; Grizzly Bears > Colossal Dreadmaw)
+[T3 Bot1.DeclareBlockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gatta and Luzzu.Cast
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Target(Bot1.Battlefield.Colossal Dreadmaw)
+Bot1.AssignDamage(Colossal Dreadmaw > Vampire Nighthawk: 3; Colossal Dreadmaw > Grizzly Bears: 2; Colossal Dreadmaw > Bot2: 1)
+[T3 Bot1.Main2]
+[Expect]
+Bot1.Battlefield.Colossal Dreadmaw.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Colossal Dreadmaw.Damage = 0
+Bot1.Battlefield.Gatta and Luzzu.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 19
+Bot2.Graveyard = Grizzly Bears; Vampire Nighthawk; Black Lotus; Black Lotus
+Prevented = 2 Vampire Nighthawk > Colossal Dreadmaw by Gatta and Luzzu; 2 Grizzly Bears > Colossal Dreadmaw by Gatta and Luzzu

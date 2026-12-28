@@ -690,10 +690,10 @@ fn every_kind_of_question_listed_before_a_concession_loses_what_left() {
     let search = RequestKind::SearchLibrary { source, library: both.clone(), rule: Box::new(Selection::new(Count::Exactly(2))), destination: SearchDestination::Hand, zones: ZoneKinds::of(&[ZoneKind::Library]) };
     let Ok(RequestKind::SearchLibrary { library, rule, .. }) = filter(search) else { panic!() };
     assert_eq!((library, rule.count), (vec![mine], Count::AsManyAsCan(2)));
-    let divided = |optional| RequestKind::ChooseDividedTargets { source, candidates: vec![Target::Object(theirs), Target::Player(P3)], total: 2, max_targets: 2, optional, trigger: None };
+    let divided = |optional| RequestKind::ChooseDividedTargets { source, candidates: vec![Target::Object(theirs), Target::Player(P3)], total: 2, up_to: false, max_targets: 2, optional, trigger: None };
     assert_eq!(cantrip_state::without_departed(s, divided(false), true).err(), Some(Answer::Cancel));
     assert_eq!(cantrip_state::without_departed(s, divided(true), true).err(), Some(Answer::Divided(Vec::new())));
-    let divided = RequestKind::ChooseDividedTargets { source, candidates: vec![Target::Object(mine), Target::Player(P3)], total: 2, max_targets: 2, optional: false, trigger: None };
+    let divided = RequestKind::ChooseDividedTargets { source, candidates: vec![Target::Object(mine), Target::Player(P3)], total: 2, up_to: false, max_targets: 2, optional: false, trigger: None };
     let Ok(RequestKind::ChooseDividedTargets { candidates, max_targets, .. }) = filter(divided) else { panic!() };
     assert_eq!((candidates, max_targets), (vec![Target::Object(mine)], 1));
     let Ok(RequestKind::ChooseStartingPlayer { candidates }) = filter(RequestKind::ChooseStartingPlayer { candidates: vec![P1, P3] }) else { panic!() };

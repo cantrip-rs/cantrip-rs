@@ -56,19 +56,22 @@ pub struct Giver {
     /// The timestamp of the entry that put it there (CR 613.7a), which orders it and names nothing.
     pub timestamp: u32,
     /// With `worded`, the words of the text the ability is printed in, where they are not its giver's: for one a donor lent, as
-    /// the donor had it when the layers lent it (`lent_words`); for one put there by a static ability an effect gave its object,
+    /// the donor had it when the layers lent it (`lent_texts`); for one put there by a static ability an effect gave its object,
     /// that static ability's (`given_text`), whose text quotes it (CR 612.3).
     pub words: WordsKey,
     pub worded: bool,
     pub static_grant: bool,
+    /// The object the ability means where its text names what gave it (CR 201.5a): `object`, but for one a donor lent, that which gave
+    /// the donor it. `ObjectId::NONE` for one lent of the donor's own text, whose names mean the object that has it (CR 201.5b).
+    pub names: ObjectId,
 }
 
 impl Giver {
-    pub const NONE: Giver = Giver { object: ObjectId::NONE, acquired: Acquired::OWN, from: ObjectId::NONE, by: Acquired::OWN, named: Acquired::OWN, timestamp: 0, words: WordsKey::PRINTED, worded: false, static_grant: false };
+    pub const NONE: Giver = Giver { object: ObjectId::NONE, acquired: Acquired::OWN, from: ObjectId::NONE, by: Acquired::OWN, named: Acquired::OWN, timestamp: 0, words: WordsKey::PRINTED, worded: false, static_grant: false, names: ObjectId::NONE };
 
     /// The giver `object`'s effect `acquired` is, applied at `timestamp`, which put the ability there.
     const fn entry(object: ObjectId, acquired: Acquired, timestamp: u32) -> Giver {
-        Giver { object, acquired, from: object, by: acquired, named: acquired, timestamp, words: WordsKey::PRINTED, worded: false, static_grant: false }
+        Giver { object, acquired, from: object, by: acquired, named: acquired, timestamp, words: WordsKey::PRINTED, worded: false, static_grant: false, names: object }
     }
 
     /// The giver of a resolved effect that gave an object an ability (`EffectKind::AddAbility`): its source, as the effect's
@@ -259,7 +262,7 @@ fn instance_by(cards: &CardTable, state: &GameState, id: ObjectId, chars: &Chars
         AbilityAcquisition {
             acquired: giver.instance(text_acquired(cards, state, id, chars, at)),
             origin: giver.by.donor,
-            granter: giver.object,
+            granter: giver.names,
             ordinal: 0,
             static_grant: giver.static_grant,
         }
@@ -405,9 +408,10 @@ fn givers_in(cx: &Ctx, id: ObjectId) -> [Giver; cantrip_state::MAX_ABILITIES] {
 /// `n`th lent is its `n`th. It is the donor's own text, or, for one the donor was itself given, the giving text
 /// (`granted_words`: Marvin, Murderous Mimic with the ability an Equipment gives another creature). One the donor has no more
 /// (a creature card's, in a graveyard where cards lose all abilities) is lent as the card prints it, in the card's own words.
-fn lent_words(view: &View, abilities: &[Option<AbilityRef>; cantrip_state::MAX_ABILITIES], lent: &[(usize, ObjectId)]) -> Vec<(usize, WordsKey)> {
-    // Nothing is looked up until a text has been changed.
-    if !view.state.text_changed {
+/// With it, the object the ability means where its text names what gave it to the donor (`Giver::names`, CR 201.5a).
+fn lent_texts(view: &View, abilities: &[Option<AbilityRef>; cantrip_state::MAX_ABILITIES], lent: &[(usize, ObjectId)]) -> Vec<(usize, WordsKey, ObjectId)> {
+    // Only an ability a text quotes names what gave it, and no words are looked up until a text has been changed.
+    if !view.state.text_changed && !lent.iter().any(|&(slot, _)| abilities[slot].is_some_and(|a| a.is_delayed())) {
         return Vec::new();
     }
     let (cards, state) = (view.cards, view.state);
@@ -418,8 +422,11 @@ fn lent_words(view: &View, abilities: &[Option<AbilityRef>; cantrip_state::MAX_A
         let nth = lent[..at].iter().filter(same).count();
         let chars = view.chars(donor);
         let its = (0..chars.abilities.len()).filter(|&s| chars.abilities[s] == Some(ability)).nth(nth);
-        let given = its.filter(|&s| !surely_its_text(cards, &chars, s)).and_then(|s| granted_words(cards, state, donor, ability, view.givers(donor)[s]));
-        out.push((slot, given.unwrap_or_else(|| cantrip_api::words(cards, state, donor)).key()));
+        let giver = its.filter(|&s| !surely_its_text(cards, &chars, s)).map(|s| view.givers(donor)[s]);
+        let words = if state.text_changed {
+            giver.and_then(|giver| granted_words(cards, state, donor, ability, giver)).unwrap_or_else(|| cantrip_api::words(cards, state, donor)).key()
+        } else { WordsKey::PRINTED };
+        out.push((slot, words, if ability.is_delayed() { giver.map_or(ObjectId::NONE, |giver| giver.names) } else { ObjectId::NONE }));
     }
     out
 }
@@ -470,9 +477,9 @@ fn watching_givers(view: &View, id: ObjectId, giver: Giver, chars: &mut Chars, f
     for &(slot, donor) in &lent {
         now[slot] = donor;
     }
-    let mut words = [WordsKey::PRINTED; cantrip_state::MAX_ABILITIES];
-    for (slot, key) in lent_words(view, &chars.abilities, &lent) {
-        words[slot] = key;
+    let mut texts = [(WordsKey::PRINTED, ObjectId::NONE); cantrip_state::MAX_ABILITIES];
+    for (slot, key, names) in lent_texts(view, &chars.abilities, &lent) {
+        texts[slot] = (key, names);
     }
     let mut after = givers;
     // An ability that left a slot and is now in another was moved (the abilities kept by "loses all abilities except mana
@@ -493,7 +500,7 @@ fn watching_givers(view: &View, id: ObjectId, giver: Giver, chars: &mut Chars, f
             // One another object lent is another acquisition than one of another donor of the same name (CR 607.5).
             None => {
                 let (by, lent) = (Acquired { donor: now[slot], ..giver.by }, now[slot] != ObjectId::NONE);
-                Giver { acquired: by, by, named: by, words: if lent { words[slot] } else { giver.words }, worded: lent || giver.worded, ..giver }
+                Giver { acquired: by, by, named: by, words: if lent { texts[slot].0 } else { giver.words }, worded: lent || giver.worded, names: if lent { texts[slot].1 } else { giver.names }, ..giver }
             }
         };
     }

@@ -1,0 +1,44 @@
+# Two prevention effects on the same damage are ordered by the creature's controller (CR 616.1). Bot1's Gatta and Luzzu chooses itself, and Bot1 puts
+# Healing Salve's shield of 3 on it too. At the first Lightning Bolt the Salve applies first: it prevents all 3, and no damage is left to put counters
+# for. At the second Bolt only Gatta and Luzzu's own effect is left: 3 counters, a 4/4 with no damage.
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Gatta and Luzzu
+Healing Salve
+Island x20
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Gatta and Luzzu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gatta and Luzzu)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Bot1.Battlefield.Gatta and Luzzu)
+Bot1.Replace(Healing Salve)
+? Bot1.Battlefield.Gatta and Luzzu.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gatta and Luzzu)
+[T2 Bot2.Main2]
+[Expect]
+Bot1.Battlefield.Gatta and Luzzu.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Gatta and Luzzu.Damage = 0
+Prevented = 3 Lightning Bolt > Gatta and Luzzu by Healing Salve; 3 Lightning Bolt > Gatta and Luzzu by Gatta and Luzzu

@@ -1,0 +1,53 @@
+# Both Goblin sentences and its token are words (CR 612.2): after Artificial Evolution turns Goblin into Elf, the Llanowar Elves must
+# attack, the token made is an Elf, and an attacking Rabblemaster gets +1/+0 for each other attacking Elf; a Raging Goblin that attacks
+# with them counts for nothing. On turn 3 the two Elf tokens attack though Bot1 declares nothing; the Raging Goblin stays home.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Goblin Rabblemaster
+Llanowar Elves
+Raging Goblin
+Artificial Evolution
+Mox Emerald
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Rabblemaster.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Goblin Rabblemaster)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.CombatDamage]
+? Combat.Attackers = Elf Token > Bot2; Elf Token > Bot2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Rabblemaster > Bot2; Raging Goblin > Bot2; Llanowar Elves > Bot2; Elf Token#1 > Bot2; Elf Token#2 > Bot2; Elf Token#3 > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goblin Rabblemaster.Power = 6
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Elf Token#1.Subtypes = Elf
+Bot1.Battlefield.Raging Goblin.Power = 1
+Bot2.Life = 6

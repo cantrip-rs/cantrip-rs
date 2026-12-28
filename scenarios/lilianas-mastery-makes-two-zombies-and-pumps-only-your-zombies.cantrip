@@ -1,0 +1,45 @@
+# Liliana's Mastery: two 2/2 black Zombie tokens as it enters, and "Zombies you control get +1/+1" (layer 7c): Bot1's tokens are
+# 3/3, its Grizzly Bears and Bot2's Gutter Skulk are not pumped. Cast for exactly {3}{B}{B}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Liliana's Mastery
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Gutter Skulk
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Liliana's Mastery.Cast
+? Bot1.Mana =
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Gutter Skulk.Cast
+
+[Expect]
+Bot1.Battlefield.Zombie Token#1.Power = 3
+Bot1.Battlefield.Zombie Token#1.Toughness = 3
+Bot1.Battlefield.Zombie Token#2.Power = 3
+Bot1.Battlefield.Zombie Token#1.Colors = Black
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Gutter Skulk.Power = 2
+Bot2.Battlefield.Gutter Skulk.Toughness = 2

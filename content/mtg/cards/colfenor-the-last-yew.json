@@ -1,0 +1,12 @@
+{
+  "name": "Colfenor, the Last Yew",
+  "manaCost": "{3}{W}{B}{G}",
+  "type": "Legendary Creature — Treefolk Shaman",
+  "power": 3,
+  "toughness": 7,
+  "oracleText": "Reach, vigilance\nWhenever Colfenor or another creature you control dies, return up to one other target creature card with lesser toughness from your graveyard to your hand.",
+  "keywords": [
+    "Reach",
+    "Vigilance"
+  ]
+}

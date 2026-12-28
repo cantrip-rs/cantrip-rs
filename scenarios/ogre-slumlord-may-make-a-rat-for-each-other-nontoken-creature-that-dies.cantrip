@@ -1,0 +1,65 @@
+# Ogre Slumlord: another nontoken creature dying - either player's - lets you make a 1/1 black Rat or not; a token Rat
+# dying does nothing. Rats you control have deathtouch, Muck Rats too (the ruling, 2013-01-24); Bot2's Muck Rats do not.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ogre Slumlord
+Muck Rats
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Muck Rats
+Grizzly Bears
+Elvish Warrior
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ogre Slumlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Muck Rats.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Muck Rats.Cast
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Muck Rats.Keywords = Deathtouch
+? Bot2.Battlefield.Muck Rats.Keywords = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt#1.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Rat Token.Keywords = Deathtouch
+Bot1.Hand.Lightning Bolt#1.Cast(Bot2.Battlefield.Muck Rats)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Lightning Bolt.Cast(Rat Token)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot2.Graveyard.Count = 3

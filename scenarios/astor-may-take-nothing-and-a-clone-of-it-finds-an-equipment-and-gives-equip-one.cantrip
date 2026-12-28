@@ -1,0 +1,62 @@
+# Astor's "you may reveal an Equipment or Vehicle card": declined, with Bonesplitter among the seven; all seven go to the
+# bottom and nothing reaches the hand. A Clone of Astor (the legend rule takes the first) looks at seven more, finds Barbed
+# Battlegear, equip {2}, and gives it equip {1}.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Astor, Bearer of Blades
+Mox Pearl
+Mox Sapphire
+Clone
+Black Lotus
+Bonesplitter
+Grizzly Bears
+Island x5
+Black Lotus
+Barbed Battlegear
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Astor, Bearer of Blades.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Hand.Count = 4
+? Bot1.Library.Top = Black Lotus
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Astor, Bearer of Blades#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Barbed Battlegear)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Barbed Battlegear.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Barbed Battlegear.Activate(Astor, Bearer of Blades; Ability: Equip {1})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Astor, Bearer of Blades.Power = 8
+Bot1.Graveyard = Black Lotus; Astor, Bearer of Blades; Black Lotus; Black Lotus

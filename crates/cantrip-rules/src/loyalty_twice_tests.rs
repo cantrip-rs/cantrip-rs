@@ -1,5 +1,6 @@
 //! CR 606.3, 611.2c: `EffectKind::LoyaltyTwice`, "you may activate the loyalty abilities of planeswalkers you control twice this
-//! turn rather than only once" (Urza Assembles the Titans), on test-only cards.
+//! turn rather than only once" (Urza Assembles the Titans), and `EffectKind::ExtraLoyaltyActivation`, one more time for each
+//! planeswalker you control (The Chain Veil), on test-only cards.
 use super::*;
 use crate::actions::priority_options;
 use crate::activate::activate;
@@ -144,6 +145,51 @@ fn additional_activations_are_counted_on_top_of_the_two() {
     grant(&mut g, YOU, id);
     cantrip_api::Game::allow_extra_loyalty_activations(&mut cx(&mut g), id, 2);
     assert_eq!(activations(&mut g, id), 4);
+}
+
+fn grant_one_more(g: &mut RulesGame, player: PlayerId, source: ObjectId) {
+    cantrip_api::Game::add_player_effect(&mut cx(g), player, source, EffectKind::ExtraLoyaltyActivation, Duration::EndOfTurn);
+}
+
+/// `EffectKind::ExtraLoyaltyActivation` (The Chain Veil's rulings): each adds one activation of each planeswalker its controller has,
+/// those activated before it and those that arrive later alike, and of no other permanent and no other player's.
+#[test]
+fn each_additional_activation_adds_up_for_every_planeswalker_of_its_controller() {
+    let mut g = board();
+    let (first, creature) = (walker(&mut g), permanent(&mut g, &NO_WALKER));
+    assert_eq!(activations(&mut g, first), 1);
+    grant_one_more(&mut g, YOU, first);
+    assert_eq!(activations(&mut g, first), 1, "one more than the one used before");
+    grant_one_more(&mut g, YOU, first);
+    assert_eq!(activations(&mut g, first), 1, "and one more");
+    let later = walker(&mut g);
+    assert_eq!(activations(&mut g, later), 3);
+    assert_eq!(activations(&mut g, creature), 1, "no planeswalker");
+    let mut g = board();
+    let id = walker(&mut g);
+    grant_one_more(&mut g, THEM, id);
+    assert_eq!(activations(&mut g, id), 1, "an opponent's");
+}
+
+/// On top of "twice rather than only once" and of what one permanent is allowed.
+#[test]
+fn additional_activations_of_every_planeswalker_are_on_top_of_the_others() {
+    let mut g = board();
+    let id = walker(&mut g);
+    grant(&mut g, YOU, id);
+    grant_one_more(&mut g, YOU, id);
+    cantrip_api::Game::allow_extra_loyalty_activations(&mut cx(&mut g), id, 1);
+    assert_eq!(activations(&mut g, id), 4);
+}
+
+/// The timing of loyalty abilities still holds (The Chain Veil's ruling, CR 606.3).
+#[test]
+fn an_additional_activation_keeps_to_sorcery_timing() {
+    let mut g = board();
+    let id = walker(&mut g);
+    grant_one_more(&mut g, YOU, id);
+    g.state.update_turn(|t| t.set_step(Step::End));
+    assert_eq!(activations(&mut g, id), 0);
 }
 
 /// `LastingRuleKind::LoyaltyAbilitiesTwice`: of the one permanent it names, for the player whose effect it is, and twice at most

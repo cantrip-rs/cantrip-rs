@@ -1,0 +1,94 @@
+# Hei Bai {3}{G}, "reveal cards from the top of your library until you reveal a Shrine card. You may put that card onto the
+# battlefield. Then shuffle." The Plains above Sanctum of Tranquil Light is revealed too; the Shrine is put onto the battlefield
+# and the rest shuffled ([Shuffles] Reverse). Later "{W}{U}{B}{R}{G}, {T}: For each legendary enchantment you control, create a
+# 1/1 colorless Spirit": with Sanctum of Tranquil Light and Sanctum of Fruitful Harvest that is two (Hei Bai, a legendary
+# creature, the nonlegendary Glorious Anthem and Bot2's own Sanctum of Tranquil Light don't count). A Spirit can't block Bot2's
+# Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Hei Bai, Forest Guardian
+Plains
+Plains
+Plains
+Sanctum of Tranquil Light
+Glorious Anthem
+Black Lotus
+Sanctum of Fruitful Harvest
+
+[Bot2 Deck]
+Memnite
+Sanctum of Tranquil Light
+Plains x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Hei Bai, Forest Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Sanctum of Tranquil Light.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Sanctum of Tranquil Light.Cast
+Bot1.Pass
+? Bot2.Battlefield = Memnite; Plains; Sanctum of Tranquil Light
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sanctum of Fruitful Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Colors(Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Hei Bai, Forest Guardian.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token#1.Power = 2
+? Bot1.Battlefield.Spirit Token#2.Types = Creature
+? Bot1.Battlefield.Spirit Token#2.Colors = (absent)
+? Bot1.Battlefield.Count = 10
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T8 Bot2.DeclareBlockers]
+! Bot1.Block(Spirit Token#1 > Memnite)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Revealed = Plains; Plains; Plains; Sanctum of Tranquil Light
+Bot1.Shuffles = 1

@@ -1,0 +1,79 @@
+# Shelob pays with the Memnite card she exiled while Bot1's Leyline of the Void exiles what would go to Bot2's graveyard: the
+# cost is paid, so she gets two +1/+1 counters and Bot1 draws, but the card in exile is a new object, no longer exiled with
+# her (the ruling), and can't pay again or be targeted.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Shelob, Dread Weaver
+Lightning Bolt
+Leyline of the Void
+Island x15
+
+[Bot2 Deck]
+Memnite
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shelob, Dread Weaver.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Exile.Memnite.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Leyline of the Void.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Shelob, Dread Weaver.Activate(Ability: Put a creature card)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shelob, Dread Weaver.Counters.PlusOnePlusOne = 2
+? Bot1.Library.Count = 12
+? Bot2.Exile.Memnite.Power = 1
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Shelob, Dread Weaver.Activate(Ability: Put a creature card; Cost: short)
+! Bot1.Battlefield.Shelob, Dread Weaver.Activate(Ability: mana value X)
+
+[Expect]
+Bot2.Exile.Memnite.Power = 1
+Bot2.Graveyard.Memnite = (absent)
+Stack.Count = 0

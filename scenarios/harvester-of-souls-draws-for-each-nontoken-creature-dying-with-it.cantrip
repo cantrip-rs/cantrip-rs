@@ -1,0 +1,71 @@
+# Harvester of Souls: "Whenever another nontoken creature dies, you may draw a card." Bot2's Wrath of God kills Harvester,
+# Bot1's Memnite, Bot2's Memnite and Bot1's two Goblin tokens at once: two triggers, for the other nontoken creatures
+# of either player (the ruling), none for the tokens or Harvester itself. Bot1 draws for one and declines the other.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Harvester of Souls
+Memnite
+Dragon Fodder
+Mox Pearl
+Island x15
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Wrath of God
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Harvester of Souls.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harvester of Souls.Keywords = Deathtouch
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Triggers(Harvester of Souls; Harvester of Souls)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Hand.Count = 2
+Stack.Count = 0

@@ -1,0 +1,54 @@
+# "The next spell of the chosen type you cast this turn" is the next one, whether or not it needed flash: after
+# Progenitor's Icon's ability Llanowar Elves is cast in the main phase, as any creature is, and Elvish Mystic can't be
+# cast in the end step. On turn 7 a Goblin is cast after the ability: it is no spell of the type and uses nothing up,
+# and Elvish Mystic is cast in the end step.
+
+[Bot1 Deck]
+Progenitor's Icon
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Elvish Mystic
+Skirk Prospector
+Forest
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Progenitor's Icon.Cast
+Bot1.Modes(Elf)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T5 Bot1.End]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Elvish Mystic.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skirk Prospector.Cast
+[T7 Bot1.End]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Elvish Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Elvish Mystic; Forest; Llanowar Elves; Mox Emerald; Mox Jet; Mox Ruby; Progenitor's Icon; Skirk Prospector

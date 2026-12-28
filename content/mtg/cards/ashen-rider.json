@@ -1,0 +1,11 @@
+{
+  "name": "Ashen Rider",
+  "manaCost": "{4}{W}{W}{B}{B}",
+  "type": "Creature — Archon",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen this creature enters or dies, exile target permanent.",
+  "keywords": [
+    "Flying"
+  ]
+}

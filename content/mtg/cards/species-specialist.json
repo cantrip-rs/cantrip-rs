@@ -1,0 +1,8 @@
+{
+  "name": "Species Specialist",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "As this creature enters, choose a creature type.\nWhenever a creature of the chosen type dies, you may draw a card."
+}

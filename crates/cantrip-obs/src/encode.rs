@@ -687,6 +687,7 @@ pub fn ask_numbers(kind: &AskKind) -> (usize, [u32; 6]) {
             total,
             max_targets,
             optional,
+            up_to,
         } => (
             15,
             [
@@ -695,7 +696,7 @@ pub fn ask_numbers(kind: &AskKind) -> (usize, [u32; 6]) {
                 b(*optional),
                 l(candidates.len()),
                 *total as u32,
-                0,
+                b(*up_to),
             ],
         ),
         K::DeclareAttackers {

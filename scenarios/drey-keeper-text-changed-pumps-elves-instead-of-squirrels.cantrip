@@ -1,0 +1,48 @@
+# Artificial Evolution changes "Squirrel" to "Elf" in Drey Keeper's text (CR 612.1): its ability then pumps the Elf Druid
+# Drey Keeper itself and not the Squirrel tokens it made.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Drey Keeper
+Black Lotus
+Mox Sapphire
+Artificial Evolution
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drey Keeper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Drey Keeper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Squirrel)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Drey Keeper.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Drey Keeper.Power = 3
+Bot1.Battlefield.Drey Keeper.Keywords = Menace
+Bot1.Battlefield.Squirrel Token#1.Power = 1
+Bot1.Battlefield.Squirrel Token#1.Keywords = (absent)

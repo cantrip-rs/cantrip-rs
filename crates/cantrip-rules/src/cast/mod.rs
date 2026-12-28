@@ -55,10 +55,13 @@ use crate::targets::{
 /// this spell as it is cast, before anyone has priority, and is used up; two before one spell both apply to it. So is each cost
 /// change that says "the next ... spell" (`LastingCostChange::next`) this spell is one of: its cost was determined with them
 /// (CR 601.2f), and they end with the cast (Don & Raph, Hard Science). So is each alternative cost a resolved spell or ability
-/// gave the next spell (`EffectKind::SpellAlternative`) this spell is one of, offered to it while it was cast (World War Hulk).
-fn apply_next_spell_effects(cx: &mut Cx, player: PlayerId, spell: ObjectId) {
+/// gave the next spell (`EffectKind::SpellAlternative`) this spell is one of, offered to it while it was cast (World War Hulk). So is
+/// each permission to cast the next spell of a type as though it had flash (`EffectKind::NextSpellAsThoughFlash`), whether or not
+/// the cast needed it (Progenitor's Icon).
+pub(crate) fn apply_next_spell_effects(cx: &mut Cx, player: PlayerId, spell: ObjectId) {
     let uncounterable = |e: &cantrip_state::ContinuousEffect| e.kind == EffectKind::NextSpellCantBeCountered && e.controller == player;
-    let costs_next = |e: &cantrip_state::ContinuousEffect| match e.kind {
+    let used_up = |e: &cantrip_state::ContinuousEffect| match e.kind {
+        EffectKind::NextSpellAsThoughFlash(subtype) => e.controller == player && cx.chars(spell).has_subtype(subtype),
         EffectKind::SpellCostChange { card, index, player: whose, .. } => {
             whose == player && cx.card(card).lasting_cost_changes[index as usize].next.is_some_and(|next| next(&*cx, spell))
         }
@@ -71,14 +74,14 @@ fn apply_next_spell_effects(cx: &mut Cx, player: PlayerId, spell: ObjectId) {
         }
         _ => false,
     };
-    if !cx.s().effects.iter().any(|e| uncounterable(e) || costs_next(e)) {
+    if !cx.s().effects.iter().any(|e| uncounterable(e) || used_up(e)) {
         return;
     }
-    let (counter, cost): (Vec<bool>, Vec<bool>) = cx.s().effects.iter().map(|e| (uncounterable(e), costs_next(e))).unzip();
+    let (counter, used): (Vec<bool>, Vec<bool>) = cx.s().effects.iter().map(|e| (uncounterable(e), used_up(e))).unzip();
     if counter.iter().any(|&b| b) {
         cx.st().update_obj(spell, |o| o.marks.cant_be_countered = true);
     }
-    let keep: Vec<bool> = counter.iter().zip(&cost).map(|(a, b)| !a && !b).collect();
+    let keep: Vec<bool> = counter.iter().zip(&used).map(|(a, b)| !a && !b).collect();
     let effects_before = cx.s().effects.len();
     cx.st().effects_keep(&keep);
     // An effect that ends changes the game with no event (CR 603.8).

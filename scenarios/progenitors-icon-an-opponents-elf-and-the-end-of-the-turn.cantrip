@@ -1,0 +1,53 @@
+# Bot2 has an Elf too: Progenitor's Icon says "you cast", so on Bot2's turn Bot2's Llanowar Elves uses nothing up and
+# Bot1 still casts its own in the end step. On turn 6 the ability resolves and no Elf is cast; on turn 8 that effect is
+# over (CR 514.2) and Elvish Mystic can't be cast.
+
+[Bot1 Deck]
+Progenitor's Icon
+Mox Emerald
+Mox Jet
+Mox Ruby
+Llanowar Elves
+Elvish Mystic
+Island x12
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Progenitor's Icon.Cast
+Bot1.Modes(Elf)
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot2.Hand.Llanowar Elves.Cast(Mana: short)
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+[T4 Bot2.End]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+[T6 Bot2.Upkeep]
+Bot1.Battlefield.Progenitor's Icon.Activate(Ability: flash)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Elvish Mystic.Cast
+
+[Expect]
+Turn = 8
+Bot1.Mana = {G}

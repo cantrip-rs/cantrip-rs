@@ -1,0 +1,82 @@
+# Interceptor: in the graveyard, attacking with two legendary creatures triggers it once; {2}{B} is paid as it resolves and
+# it enters tapped and attacking a player of your choice (Bot3, not where the legends go; the ruling, 2025-06-06). Its
+# Menace and "Assassins you control have menace" reach Firdoch Core, not the legends.
+# On the battlefield, attacking with it - legendary itself - triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Interceptor, Shadow's Hound
+Lightning Bolt
+Isamaru, Hound of Konda
+Rograkh, Son of Rohgahh
+Firdoch Core
+Black Lotus
+Mox Pearl
+Mox Jet
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Interceptor, Shadow's Hound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Interceptor, Shadow's Hound.Keywords = Menace
+Bot1.Hand.Lightning Bolt.Cast(Interceptor, Shadow's Hound)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Graveyard.Count = 4
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Rograkh, Son of Rohgahh.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Attack(Isamaru, Hound of Konda > Bot2; Rograkh, Son of Rohgahh > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Firdoch Core.Activate(Ability: Add; Color: Green)
+Bot1.PayCost
+Bot1.Target(Bot3)
+? Bot1.Battlefield.Interceptor, Shadow's Hound.Tapped = true
+? Bot1.Battlefield.Interceptor, Shadow's Hound.Keywords = Menace
+? Bot1.Battlefield.Firdoch Core.Keywords = Changeling; Menace
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+[T10 Bot1.Main1]
+Bot1.Attack(Interceptor, Shadow's Hound > Bot2)
+? Stack.Count = 0
+[T10 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot2.Life = 14
+Bot3.Life = 16

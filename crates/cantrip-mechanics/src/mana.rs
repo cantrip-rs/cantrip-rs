@@ -477,8 +477,8 @@ fn you_tap_for_mana(q: &dyn Query, source: ObjectId, event: &Event, kind: CardTy
     }
 }
 
-/// "As this Aura enters, choose a color" (CR 614.12a), kept on the permanent (CR 607.2d). Shimmerwilds Growth and Utopia Sprawl
-/// print it.
+/// "As this Aura enters, choose a color" (CR 614.12a), kept on the permanent (CR 607.2d). Shimmerwilds Growth, Utopia Sprawl and,
+/// no Aura, Throne of Eldraine print it.
 pub fn aura_enters_choosing_a_color(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
     entering.chosen_color = Some(crate::choose_color_for(g, entering.controller, entering.object, ColorUse::Benefit)?);
     Ok(())

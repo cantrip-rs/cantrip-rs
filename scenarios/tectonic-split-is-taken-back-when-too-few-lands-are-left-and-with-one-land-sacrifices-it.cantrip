@@ -1,0 +1,39 @@
+# Tectonic Split with one land owes that land. Crystal Vein sacrificed for {C}{C} while paying leaves none: the cast can't be paid and is
+# taken back with the mana (CR 601.2h, 734.1). Paid with a Black Lotus instead, the Vein is there to be sacrificed.
+
+[Bot1 Deck]
+Crystal Vein
+Black Lotus
+Black Lotus
+Mox Emerald
+Tectonic Split
+Grizzly Bears
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Crystal Vein.Play
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Tectonic Split.Cast
+Bot1.Battlefield.Crystal Vein.Activate(Ability: Sacrifice)
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Battlefield.Crystal Vein.Tapped = false
+? Bot1.Hand.Count = 3
+Bot1.Hand.Tectonic Split.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Tectonic Split
+Bot1.Graveyard.Count = 3

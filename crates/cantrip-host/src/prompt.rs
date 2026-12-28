@@ -1382,6 +1382,8 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 x_mana: if remaining.x_mana.is_any() { Vec::new() } else { x_mana_view(remaining.x_mana) },
                 x_mana_one_each: remaining.x_mana.one_each,
                 remaining_x: wire(remaining.x_part()),
+                // An activation cost with no {X} that only some mana may pay (`ManaCost::paid_only_with`).
+                x_mana_whole_cost: !*announcing && !remaining.x_mana.is_any() && remaining.x == 0 && !game.state.obj(*source).zone.is(ZoneKind::Stack),
                 sacrifice_reduces: sacrifices.map_or(0, |(each, _)| i32::from(each)),
                 most_announced: wire(*most),
                 least_announced: wire(*least),
@@ -1916,7 +1918,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 .collect(),
             onto: onto.map_or(ViewHandle::NONE, |o| handles.handle(o)),
         }),
-        RequestKind::ChooseDividedTargets { source, candidates, total, max_targets, optional, trigger } => {
+        RequestKind::ChooseDividedTargets { source, candidates, total, up_to, max_targets, optional, trigger } => {
             let source_handle = source_handle(game, handles, *source);
             // What divides, in its own words, so the division reads as damage or as counters: the spell being cast or the
             // ability being activated, each on the stack as it is announced (CR 601.2a, 602.2a): the spell in the words its
@@ -1943,6 +1945,7 @@ pub fn prompt(game: &Game, request: &Request, handles: &mut HandleSpace) -> Resu
                 total: wire(*total),
                 max_targets: wire(*max_targets),
                 optional: *optional,
+                up_to: *up_to,
             })
         }
         RequestKind::DeclareAttackers { eligible, players, planeswalkers, battles, requirements, costs, can_pay, can_pay_total } => {

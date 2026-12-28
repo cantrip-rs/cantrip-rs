@@ -1,0 +1,8 @@
+{
+  "name": "Elder Arthur Maxson",
+  "manaCost": "{1}{W}{B}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "Creature tokens you control have training. (Whenever a creature token you control attacks with another creature with greater power, put a +1/+1 counter on that token.)\nBlind Betrayal — Sacrifice another creature: Elder Arthur Maxson gains indestructible until end of turn."
+}

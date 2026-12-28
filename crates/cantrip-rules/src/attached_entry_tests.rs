@@ -242,7 +242,7 @@ fn an_aura_enters_attached_to_the_host_named_though_another_is_legal() {
     assert!(g.state.obj(aura).zone.is(ZoneKind::Battlefield));
     assert_eq!(g.state.obj(aura).attached_to, Some(named));
     assert_ne!(g.state.obj(aura).attached_to, Some(first));
-    assert!(g.log.iter().any(|r| matches!(r.event, Event::Attached { attachment, to: Target::Object(host) } if attachment == aura && host == named)));
+    assert!(g.log.iter().any(|r| matches!(r.event, Event::Attached { attachment, to: Target::Object(host), .. } if attachment == aura && host == named)));
 }
 
 /// A land is no creature, so "enchant creature" does not allow it: the Aura stays in the graveyard, a card that did not move
@@ -559,7 +559,7 @@ fn an_aura_on_a_player_is_attached_to_another() {
     assert!(cantrip_api::Game::attach_to_player(&mut cx(&mut g), aura, YOU));
     assert_eq!((g.state.obj(aura).attached_to, g.state.obj(aura).attached_player), (None, Some(YOU)));
     assert!(g.state.obj(aura).timestamp > before);
-    assert!(matches!(g.log.iter().last().map(|r| r.event), Some(Event::Attached { attachment, to: Target::Player(YOU) }) if attachment == aura));
+    assert!(matches!(g.log.iter().last().map(|r| r.event), Some(Event::Attached { attachment, to: Target::Player(YOU), .. }) if attachment == aura));
 
     g.state.update_player(OPPONENT, |p| p.lost = true);
     assert!(!cantrip_api::Game::attach_to_player(&mut cx(&mut g), aura, OPPONENT), "they left the game");

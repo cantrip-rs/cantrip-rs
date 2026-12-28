@@ -81,7 +81,7 @@ pub struct Frame {
 }
 
 /// A choice made in secret and not revealed yet (`Frame::secret`): its place among the run's answers, who made it, and every
-/// answer it could have been, which is all another player knows of it.
+/// answer it could have been, which is all another player knows of it (of a number, those worth guessing: it has no real bound).
 #[derive(Clone, Debug)]
 pub struct SecretChoice {
     pub at: u32,
@@ -794,12 +794,14 @@ pub enum RequestKind {
     RemoveCounters { source: ObjectId, pools: Vec<CounterPool>, total: u32, up_to: bool, onto: Option<ObjectId> },
     /// The targets of a slot that divides a total among them, and each one's share (CR 601.2d): "distribute two +1/+1
     /// counters among up to two target creatures". At most `max_targets` of `candidates` (any number when 0), each with a
-    /// share of at least 1, adding up to `total`; none at all when the slot is `optional`.
+    /// share of at least 1, adding up to `total` - or, with `up_to`, to no more than it ("distribute up to that many +1/+1
+    /// counters among any number of other target creatures": Lathiel, the Bounteous Dawn) - and none at all when the slot is
+    /// `optional`.
     ///
     /// `trigger` is the triggered ability that divides, with the words its text has as it is put on the stack (CR 603.3,
     /// 113.7a), for a request that asks before the ability is on the stack (CR 603.3d): what a client reads to say what is
     /// divided. None for a spell or an activated ability, which is on the stack as it is announced (CR 601.2a, 602.2a).
-    ChooseDividedTargets { source: ObjectId, candidates: Vec<Target>, total: u32, max_targets: u32, optional: bool, trigger: Option<(AbilityRef, Words)> },
+    ChooseDividedTargets { source: ObjectId, candidates: Vec<Target>, total: u32, up_to: bool, max_targets: u32, optional: bool, trigger: Option<(AbilityRef, Words)> },
     /// Declare attackers (CR 508.1): any of `eligible`, each at one of `players`; `requirements` are the requirements on
     /// the declaration (CR 508.1d), counted and judged by `AttackRules::judge`.
     /// Who attacks what (CR 508.1): each attacker names a player, a planeswalker a defending player controls, or a battle a defending player protects (`battles`,

@@ -1,0 +1,64 @@
+# Throatseeker: "Unblocked attacking Ninjas you control have lifelink." Before blockers no one has it (the ruling,
+# 2019-06-14). Throatseeker (3/2) is unblocked and gains 3; Inkrise Infiltrator (1/2) is blocked, and stays without lifelink
+# after its blocker is bolted away (CR 509.1h). Muck Rats attacks too and is no Ninja. After combat no one has it.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Throatseeker
+Inkrise Infiltrator
+Muck Rats
+Lightning Bolt
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Storm Crow
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Throatseeker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Inkrise Infiltrator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Muck Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Storm Crow.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Attack(Throatseeker > Bot2; Inkrise Infiltrator > Bot2; Muck Rats > Bot2)
+? Bot1.Battlefield.Throatseeker.Keywords = (absent)
+? Bot1.Battlefield.Inkrise Infiltrator.Keywords = Flying
+Bot2.Block(Storm Crow > Inkrise Infiltrator)
+? Bot1.Battlefield.Throatseeker.Keywords = Lifelink
+? Bot1.Battlefield.Inkrise Infiltrator.Keywords = Flying
+? Bot1.Battlefield.Muck Rats.Keywords = (absent)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Storm Crow)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Count = 2
+? Bot1.Battlefield.Inkrise Infiltrator.Keywords = Flying
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 16
+Bot1.Battlefield.Throatseeker.Keywords = (absent)
