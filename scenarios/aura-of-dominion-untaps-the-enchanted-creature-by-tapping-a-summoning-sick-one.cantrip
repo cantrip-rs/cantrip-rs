@@ -1,0 +1,46 @@
+# Aura of Dominion: "{1}, Tap an untapped creature you control: Untap enchanted creature." The attacking Grizzly Bears are tapped;
+# Bot1 pays {1} and taps a Memnite cast this turn (no {T} symbol, CR 302.6), and the Bears untap.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Mox Pearl
+Grizzly Bears
+Aura of Dominion
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Plains x22
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Aura of Dominion.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+? Bot1.Battlefield.Grizzly Bears.Tapped = true
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Aura of Dominion.Activate(Tap: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot1.Battlefield.Memnite.Tapped = true

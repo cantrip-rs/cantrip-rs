@@ -1,0 +1,53 @@
+# Aura of Dominion: with its enchanted Grizzly Bears tapped by attacking, Bot1 has no untapped creature of its own, and Bot2's
+# untapped Memnite can't pay ("a creature you control"). Later the untapped Bears pay the cost themselves, and are untapped
+# again as the ability resolves.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Black Lotus
+Mox Pearl
+Grizzly Bears
+Aura of Dominion
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x21
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Aura of Dominion.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+! Bot1.Battlefield.Aura of Dominion.Activate(Cost: short)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Aura of Dominion.Activate(Tap: Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false

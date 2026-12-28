@@ -1,0 +1,6 @@
+{
+  "name": "Aura of Dominion",
+  "manaCost": "{U}{U}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\n{1}, Tap an untapped creature you control: Untap enchanted creature."
+}
