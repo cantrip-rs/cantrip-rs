@@ -1,0 +1,33 @@
+# Decree of Justice costs {X}{X}{2}{W}{W}; its least cost, for X = 0, is {2}{W}{W} (four mana). On turn 3 Bot1 has only Black Lotus
+# (three white) and has played no land: three mana, one short. The cast is refused and the sorcery stays in hand. (The refusal is
+# read at X = 0, the least X, which is how the scenario harness reads whether a spell with {X} looks payable.)
+
+[Bot1 Deck]
+Decree of Justice
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Decree of Justice.Cast(X: 0; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Hand.Count = 7
