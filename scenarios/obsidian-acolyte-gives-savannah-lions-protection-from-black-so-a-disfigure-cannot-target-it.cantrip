@@ -1,0 +1,56 @@
+# Obsidian Acolyte's {W} gives Savannah Lions protection from black on turn 5, so Bot2's black Disfigure cannot target it.
+# Lions is untapped and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Plains
+Obsidian Acolyte
+Savannah Lions
+Island x4
+Plains
+Plains
+Island x20
+[Bot2 Deck]
+Swamp
+Disfigure
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Obsidian Acolyte.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+! Bot1.Battlefield.Obsidian Acolyte.Activate(Bot1.Battlefield.Plains#3)
+Bot1.Battlefield.Obsidian Acolyte.Activate(Savannah Lions)
+Bot1.Battlefield.Plains#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Savannah Lions)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Savannah Lions.Tapped = false
+Bot1.Battlefield.Obsidian Acolyte.Power = 1
