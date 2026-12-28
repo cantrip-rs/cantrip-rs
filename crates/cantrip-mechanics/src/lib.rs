@@ -297,7 +297,7 @@ pub fn creature_types_among_non_borg(q: &dyn Query, source: ObjectId, player: Pl
 /// "The greatest number of creatures you control that have a creature type in common" (CR 205.3m, 702.73a): each creature type is
 /// counted among the creatures `player` controls that have it as they are now, a changeling (every creature type) in each, and the
 /// largest count wins (the ruling of 2025-11-14: always the greatest number possible). A creature that shares with no other is a
-/// group of one; none means 0. White Lotus Tile and Basalt Ravager print it.
+/// group of one; none means 0. White Lotus Tile and Basalt Ravager print it; Littjara Kinseekers asks whether it is three or more.
 pub fn greatest_number_sharing_a_creature_type(q: &dyn Query, player: PlayerId) -> u32 {
     let creatures: Vec<SubtypeSet> =
         q.permanents_of(player).into_iter().filter(|&id| q.chars(id).is(CardType::Creature)).map(|id| q.chars(id).subtypes).collect();
@@ -1574,6 +1574,13 @@ pub fn nonbasic_lands_controlled(q: &dyn Query, player: PlayerId) -> usize {
 pub fn an_opponent_controls_more_lands(q: &dyn Query, asker: &Asker) -> bool {
     let ours = lands_you_control(q, asker.controller);
     q.state().opponents(asker.controller).any(|opponent| lands_you_control(q, opponent) > ours)
+}
+
+/// "Activate only if an opponent controls at least N more lands than you" (CR 602.5b, 109.4): one opponent alone has them, so two
+/// opponents with one more land each are not enough for two. Lands are read through the layers. Isolated Watchtower (two) prints it.
+pub fn an_opponent_controls_at_least_n_more_lands<const N: usize>(q: &dyn Query, asker: &Asker) -> bool {
+    let ours = lands_you_control(q, asker.controller);
+    q.state().opponents(asker.controller).any(|opponent| lands_you_control(q, opponent) >= ours + N)
 }
 
 /// "If you control N or more lands" / "Activate only if you control N or more lands": the asker's controller controls at

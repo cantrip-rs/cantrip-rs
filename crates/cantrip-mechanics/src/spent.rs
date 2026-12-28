@@ -37,8 +37,14 @@ pub fn sacrifice_this_unless_spent<const M: u8>(g: &mut dyn Game, item: &StackIt
 /// creature put onto the battlefield without being cast has had no mana spent, so it enters with none. Magmablood Archaic,
 /// Wildgrowth Archaic and Rancorous Archaic print it.
 pub fn enters_with_a_plus_one_counter_for_each_color_spent(g: &mut dyn Game, entering: &mut Entering) -> Result<(), Suspend> {
+    enters_with_a_counter_for_each_color_spent(g, entering, CounterKind::PlusOne)
+}
+
+/// Converge (CR 207.2c): "This [permanent] enters with a [kind] counter on it for each color of mana spent to cast it", as
+/// `enters_with_a_plus_one_counter_for_each_color_spent` puts +1/+1 counters. Prism Array (crystal) prints it.
+pub fn enters_with_a_counter_for_each_color_spent(g: &mut dyn Game, entering: &mut Entering, kind: CounterKind) -> Result<(), Suspend> {
     let colors = crate::sunburst::colors_spent(g, entering.object) as i32;
-    entering.counters[CounterKind::PlusOne as usize] += colors;
+    entering.counters[kind as usize] += colors;
     Ok(())
 }
 
