@@ -1,0 +1,31 @@
+# Marble Diamond: "This artifact enters tapped. {T}: Add {W}." Cast for {2} off two Moxen on turn 1, it arrives tapped, so its ability
+# can't be activated that turn (CR 614.1d); on turn 3 it has untapped and adds one {W}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Marble Diamond
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Marble Diamond.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Marble Diamond.Tapped = True
+! Bot1.Battlefield.Marble Diamond.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Marble Diamond.Activate
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Marble Diamond.Tapped = True
