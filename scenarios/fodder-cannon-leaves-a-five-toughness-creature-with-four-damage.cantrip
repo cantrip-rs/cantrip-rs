@@ -1,0 +1,50 @@
+# Fodder Cannon deals 4 damage, not 5: Bot2's Canyon Crab (0/5) survives with 4 damage. Bot1 sacrifices its Memnite on turn 3, when Mountain,
+# Mox Ruby, Mox Pearl and an Island pay {4}. Bot2 casts Canyon Crab on turn 2 with an Island and Mox Pearl.
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mountain
+Fodder Cannon
+Memnite
+Island x20
+[Bot2 Deck]
+Mox Pearl
+Canyon Crab
+Island x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Fodder Cannon.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Canyon Crab.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Fodder Cannon.Activate(Bot2.Battlefield.Canyon Crab)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Battlefield.Canyon Crab.Damage = 4
+Bot1.Graveyard = Memnite; Black Lotus
