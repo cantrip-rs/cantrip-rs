@@ -1,0 +1,50 @@
+# Mob Rule's first mode takes every creature with power 4 or greater: Bot2's Air Elemental (4, exactly the limit) and Shivan
+# Dragon (5), and not Hill Giant (3). The Elemental and the Giant attacked on turn 4: the Elemental is untapped and has haste,
+# the Giant stays tapped with Bot2. On turn 6 both are Bot2's again, without haste (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mob Rule
+Island x23
+
+[Bot2 Deck]
+Omniscience
+Air Elemental
+Shivan Dragon
+Hill Giant
+Island x23
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Air Elemental.Cast(Ability: Without paying)
+Bot2.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Air Elemental > Bot1; Hill Giant > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Air Elemental.Tapped = true
+Bot1.Hand.Mob Rule.Cast(Ability: Without paying)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Omniscience; Air Elemental; Shivan Dragon
+? Bot1.Battlefield.Air Elemental.Tapped = false
+? Bot1.Battlefield.Air Elemental.Keywords = Flying; Haste
+? Bot1.Battlefield.Shivan Dragon.Keywords = Flying; Haste
+? Bot2.Battlefield.Hill Giant.Tapped = true
+[T6 Bot2.Main1]
+? Bot2.Battlefield.Air Elemental.Keywords = Flying
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Omniscience
+Bot2.Battlefield = Omniscience; Air Elemental; Shivan Dragon; Hill Giant
