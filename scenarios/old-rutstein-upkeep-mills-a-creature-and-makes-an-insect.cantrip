@@ -1,0 +1,48 @@
+# Old Rutstein's enters trigger mills a Forest (a Treasure) on turn 3. On turn 5 its upkeep trigger mills Grizzly Bears (a creature),
+# so the upkeep trigger makes an Insect token. Both triggers fire, one Treasure from the enters and one Insect from the upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Old Rutstein
+Island
+Island
+Island
+Island
+Island
+Forest
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Old Rutstein.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Old Rutstein.Power = 1
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Insect Token.Token = true
+Bot1.Battlefield.Insect Token#2 = (absent)
+Bot1.Battlefield.Blood Token = (absent)
+Bot1.Graveyard.Count = 3
+Bot1.Life = 20

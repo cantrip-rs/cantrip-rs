@@ -1,0 +1,34 @@
+# Dryad Arbor is a land card and a creature card, so milling it makes a Treasure and an Insect, but no Blood.
+
+[Bot1 Deck]
+Gleemox x3
+Old Rutstein
+Island x3
+Dryad Arbor
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Old Rutstein.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Dryad Arbor
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Insect Token.Power = 1
+Bot1.Battlefield.Insect Token.Toughness = 1
+Bot1.Battlefield.Insect Token.Colors = Green
+Bot1.Battlefield.Blood Token = (absent)
+Bot1.Battlefield.Treasure Token#2 = (absent)
