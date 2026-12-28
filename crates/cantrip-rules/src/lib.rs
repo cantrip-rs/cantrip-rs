@@ -2036,9 +2036,17 @@ pub(crate) enum Shape {
 }
 
 /// Every answer the question of a choice made in secret takes: one option, one player, one card. No printed choice that is made
-/// in secret and then revealed asks anything else; one that did would be listed here, or a search's world would keep the answer.
-fn possible_answers(kind: &RequestKind) -> Vec<Answer> {
+/// in secret and then revealed asks anything else but a number (Wheel of Misfortune), which has too many: those listed are the
+/// ones that differ in what they do, from the least to the highest life total in the game, 255 of them at most. They are what a
+/// search's world guesses another seat's answer from (`worlds::determinize`) and nothing else: the answer itself is any the
+/// question takes, and what is listed says nothing of it. A question not listed here would leave a world the real answer.
+fn possible_answers(state: &GameState, kind: &RequestKind) -> Vec<Answer> {
     match kind {
+        RequestKind::ChooseNumber { least, most, .. } => {
+            let life = state.apnap().map(|p| state.player(p).life.max(0) as u32).max().unwrap_or(0);
+            let last = life.clamp(*least, *most).min(least + 254);
+            (*least..=last).map(Answer::Announce).collect()
+        }
         RequestKind::ChooseModes { eligible, count: 1, .. } => eligible.iter().map(|&i| Answer::Modes(vec![i])).collect(),
         RequestKind::ChoosePlayer { candidates, .. } => candidates.iter().map(|&p| Answer::Player(p)).collect(),
         RequestKind::ChooseCards { cards, rule, .. } => rule.among.as_ref().unwrap_or(cards).iter().map(|&card| Answer::Cards(vec![card])).collect(),
@@ -2626,7 +2634,7 @@ impl<'a> Cx<'a> {
     /// `ask_told` of a question published as `publishes` says.
     pub(crate) fn ask_publishing(&mut self, player: PlayerId, kind: RequestKind, publishes: Option<Publishes>) -> R<Answer> {
         let before = self.cursor;
-        let possible = (self.telling() == Some(ChoicesTold::Together)).then(|| possible_answers(&kind));
+        let possible = (self.telling() == Some(ChoicesTold::Together)).then(|| possible_answers(&self.g.state, &kind));
         let answer = self.ask_core(player, kind, false)?;
         if let Some(possible) = possible
             && self.cursor > before

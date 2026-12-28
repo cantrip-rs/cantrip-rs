@@ -805,11 +805,14 @@ pub fn option_as_enters(g: &mut dyn Game, entering: &mut Entering, def: &'static
 
 /// "Choose a number between `least` and `most`" (CR 107.1, 614.12a): endpoints are included, and the choice is asked even
 /// when only one value is legal. `heading` is the card's named ability or instruction. Expel the Interlopers and Nyota
-/// Uhura, Communications print this choice.
+/// Uhura, Communications print this choice. A player who leaves the game as an "each player" step asks them chooses none, and
+/// nobody does in their place (CR 800.4a): `least` is returned, which a card that compares the numbers leaves out with them
+/// (Wheel of Misfortune).
 pub fn number(g: &mut dyn Game, player: PlayerId, source: ObjectId, least: u32, most: u32, heading: &'static str) -> Result<u32, Suspend> {
     assert!(least <= most, "a number choice must have an inclusive nonempty range");
     match g.ask(player, RequestKind::ChooseNumber { source, least, most, heading })? {
         Answer::Announce(value) => Ok(value),
+        Answer::Pass => Ok(least),
         _ => unreachable!("the core validates answers to ChooseNumber"),
     }
 }

@@ -1683,7 +1683,8 @@ event. Of a card that may stay hidden, neither its own replacement effect nor a 
 (`replace::effects_chosen`). Votes cast in secret and
 then revealed are kept by `choosing_in_turn` itself (`ChoicesTold::Together`) and recorded together once the last is cast; while
 one is still to be cast the waiting frame says which of its answers are secret (`Frame::secret`), and a search's world for a seat
-that may not know one is dealt another of its possible answers (`worlds::determinize`). The core asks through `Cx::ask_told`. The host tells such a
+that may not know one is dealt another of its possible answers (`worlds::determinize`). A number chosen so (Wheel of Misfortune)
+has no bound worth listing, so a world guesses it among those up to the highest life total (`possible_answers`), whatever it is. The core asks through `Cx::ask_told`. The host tells such a
 record ahead of the rest of the event (`Session::told_choices`), and one made again as it was, once a concession has the event worked out again, is not told twice.
 
 Damage uses that same life preparation and application within the existing `ops::DamageBatch`, with the four phases

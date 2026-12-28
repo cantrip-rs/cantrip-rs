@@ -81,7 +81,7 @@ pub struct Frame {
 }
 
 /// A choice made in secret and not revealed yet (`Frame::secret`): its place among the run's answers, who made it, and every
-/// answer it could have been, which is all another player knows of it.
+/// answer it could have been, which is all another player knows of it (of a number, those worth guessing: it has no real bound).
 #[derive(Clone, Debug)]
 pub struct SecretChoice {
     pub at: u32,

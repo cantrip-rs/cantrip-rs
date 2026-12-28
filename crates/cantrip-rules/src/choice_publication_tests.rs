@@ -176,6 +176,25 @@ fn each_player_secretly_votes_for_a_player(g: &mut dyn cantrip_api::Game, item: 
     each_player_sacrifices(g, item)
 }
 
+/// "Each player secretly chooses a number 0 or greater, then all players reveal those numbers. Each player loses 1 life for each
+/// player who chose a number greater than theirs."
+fn each_player_reveals_a_number(g: &mut dyn cantrip_api::Game, item: &StackItem) -> Result<(), Suspend> {
+    let mut numbers = Vec::new();
+    g.choosing_in_turn(ChoicesTold::Together, &mut |g| {
+        for p in g.state().apnap().collect::<Vec<_>>() {
+            if g.still_in_game(p) {
+                let ask = RequestKind::ChooseNumber { source: item.object, least: 0, most: u32::MAX, heading: "Secretly choose a number" };
+                let Answer::Announce(n) = g.ask(p, ask)? else { unreachable!("a number") };
+                numbers.push((p, n));
+            }
+        }
+        Ok(())
+    })?;
+    let losses: Vec<_> = numbers.iter().map(|&(p, n)| (p, numbers.iter().filter(|&&(_, other)| other > n).count() as i32)).collect();
+    g.lose_life_together(&losses);
+    Ok(())
+}
+
 const SACRIFICE: u8 = 0;
 const DISCARD: u8 = 1;
 const MAY: u8 = 2;
@@ -187,6 +206,7 @@ const YOU_SACRIFICE: u8 = 7;
 const SECRET_NUMBERS: u8 = 8;
 const SECRET_VOTES: u8 = 9;
 const TOP_OR_BOTTOM: u8 = 10;
+const REVEALED_NUMBERS: u8 = 11;
 
 static SOURCE: CardDef = CardDef {
     name: "Choice Publication Test Source",
@@ -203,6 +223,7 @@ static SOURCE: CardDef = CardDef {
         ability(cost("{0}"), each_player_secretly_chooses_a_number, "{0}: Each player secretly chooses a number from 0 to 3. Then those numbers are revealed, and each player loses that much life."),
         ability(cost("{0}"), each_player_secretly_votes_for_a_player, "{0}: Each player secretly votes for a player, then those votes are revealed. Each player loses 1 life for each vote they got. Then each player sacrifices a creature of their choice."),
         ability(cost("{0}"), each_player_puts_their_creatures_on_top_or_bottom, "{0}: Each player puts each creature they control on their choice of the top or bottom of their library."),
+        ability(cost("{0}"), each_player_reveals_a_number, "{0}: Each player secretly chooses a number 0 or greater, then all players reveal those numbers. Each player loses 1 life for each player who chose a number greater than theirs."),
     ],
     ..CardDef::BLANK
 };
@@ -600,6 +621,55 @@ fn a_search_is_told_which_votes_are_secret_and_can_play_others() {
     vote(&mut g, THIRD, YOU);
     assert_eq!(votes(&g), vec![(YOU, THEM), (THEM, THEM), (THIRD, YOU)]);
     assert!(secret(&g).is_empty(), "revealed: no longer secret");
+}
+
+/// Numbers chosen in secret and then revealed, any 32-bit number: nothing says one was chosen until the last is, undone and
+/// redone too, and then all are told. What a search's world may guess one to be is the same whatever it is, and a world given
+/// another plays on with that one.
+#[test]
+fn numbers_chosen_in_secret_are_revealed_together_and_guessed_without_the_real_one() {
+    let numbers = |g: &Game| -> Vec<(PlayerId, u32)> {
+        chose(g).into_iter().filter_map(|(by, _, choice, _)| if let ChoiceMade::Number(n) = choice { Some((by, n)) } else { None }).collect()
+    };
+    let choose = |g: &mut Game, by: PlayerId, n: u32| {
+        let r = next(g);
+        assert!(matches!(r.kind, RequestKind::ChooseNumber { .. }) && r.player == by);
+        g.answer(r.id, by, Answer::Announce(n)).expect("any number");
+    };
+    let mut guesses = Vec::new();
+    for first in [0, 7, u32::MAX] {
+        let Position { mut g, source, .. } = position_of(3);
+        g.state.update_player(THIRD, |p| p.life = 30);
+        activate_and_resolve(&mut g, source, REVEALED_NUMBERS);
+        let (start, before) = (g.at, g.log.len());
+        choose(&mut g, YOU, first);
+        next(&mut g);
+        assert_eq!(g.log.len(), before, "nothing says a number was chosen");
+        let secret = g.state.agenda.last().expect("a run").secret.to_vec();
+        assert_eq!(secret.iter().map(|c| (c.at, c.player)).collect::<Vec<_>>(), [(0, YOU)]);
+        guesses.push(secret[0].possible.clone());
+
+        let mut world = g.fork_for_search();
+        world.state.guess_secret_choice(0, &Answer::Announce(9));
+        world.ask_again();
+        choose(&mut world, THEM, 8);
+        choose(&mut world, THIRD, 8);
+        world.run();
+        assert_eq!(numbers(&world), [(YOU, 9), (THEM, 8), (THIRD, 8)]);
+
+        choose(&mut g, THEM, 5);
+        let asked = g.at;
+        choose(&mut g, THIRD, 6);
+        g.run();
+        assert_eq!(numbers(&g), [(YOU, first), (THEM, 5), (THIRD, 6)]);
+        g.goto(asked);
+        assert!(chose(&g).is_empty());
+        g.goto(start);
+        choose(&mut g, YOU, 1);
+        next(&mut g);
+        assert!(chose(&g).is_empty());
+    }
+    assert!(guesses.iter().all(|g| *g == (0..=30).map(Answer::Announce).collect::<Vec<_>>()), "up to the highest life total");
 }
 
 /// A choice is a record of what the players know, never an event anything triggers on (CR 101.4b is no game action).
