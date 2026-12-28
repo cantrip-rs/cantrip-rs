@@ -1,0 +1,61 @@
+# Aerial Predation ({2}{G}, an instant) is cast by Bot1 on T5 with three Forests. The refused target is Bot2's Memnite, which has no
+# flying. Bot2's Ornithopter has flying and is destroyed; Bot1 gains 2 life (22).
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Aerial Predation
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Ornithopter
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+! Bot1.Hand.Aerial Predation.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Aerial Predation.Cast(Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Life = 22
+Bot1.Battlefield = Forest; Forest; Forest
+Bot2.Battlefield = Forest; Forest; Memnite
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Aerial Predation
