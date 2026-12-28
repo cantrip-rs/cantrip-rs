@@ -1,0 +1,36 @@
+# Flame Rift ({1}{R}): "deals 4 damage to each player." Mox Ruby (R) and Mox Sapphire pay the two mana. Both players go from 20 to 16.
+# Bot2's Ornithopter (0/2) is not a player and is not damaged: it stays on the battlefield with no damage marked.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Flame Rift
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flame Rift.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 16
+Bot2.Life = 16
+Bot2.Battlefield = Ornithopter
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Graveyard = Flame Rift
