@@ -1,0 +1,52 @@
+# Midnight Crusader Shuttle, crewed by Hill Giant (crew 2), attacks and Bot2 faces the villainous choice (CR 701.55a). It has
+# the creature taken: Bot1, not Bot2, chooses which, Shivan Dragon and not Grizzly Bears. It is tapped and attacking Bot2
+# although it came under Bot1's control this turn (CR 508.4): 3 and 5 damage, Bot2 goes to 12. On turn 4 the Dragon is Bot2's
+# again.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Midnight Crusader Shuttle
+Hill Giant
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Shivan Dragon
+Grizzly Bears
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Midnight Crusader Shuttle.Cast(Ability: Without paying)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Shivan Dragon.Cast(Ability: Without paying)
+Bot2.Hand.Grizzly Bears.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Midnight Crusader Shuttle.Activate(Ability: Crew)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Midnight Crusader Shuttle > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(That player gains control of a creature you control, and it attacks you)
+Bot1.Choose(Shivan Dragon)
+? Bot1.Battlefield.Shivan Dragon.Tapped = true
+? Bot1.Battlefield.Shivan Dragon.Keywords = Flying
+? Combat.Attackers = Midnight Crusader Shuttle > Bot2; Shivan Dragon > Bot2
+[T3 Bot1.Main2]
+? Bot2.Life = 12
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot1.Battlefield = Omniscience; Midnight Crusader Shuttle; Hill Giant
+Bot2.Battlefield = Omniscience; Grizzly Bears; Shivan Dragon

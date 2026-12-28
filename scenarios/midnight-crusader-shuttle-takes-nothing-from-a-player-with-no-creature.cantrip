@@ -1,0 +1,48 @@
+# A player with no creature may still choose either half (CR 701.55b: an impossible option may be chosen): Bot2 has a creature
+# taken, there is none, and only the Shuttle deals damage. Crew 2 (CR 702.122a): Memnite's power 1 is too little, Grizzly Bears'
+# power 2 alone is enough.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Midnight Crusader Shuttle
+Memnite
+Grizzly Bears
+Island x21
+
+[Bot2 Deck]
+Omniscience
+Island x26
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Midnight Crusader Shuttle.Cast(Ability: Without paying)
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Midnight Crusader Shuttle.Activate(Ability: Crew; Cost: short)
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Midnight Crusader Shuttle.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+Bot1.Attack(Midnight Crusader Shuttle > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(That player gains control of a creature you control, and it attacks you)
+? Combat.Attackers = Midnight Crusader Shuttle > Bot2
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 17
+Bot2.Battlefield = Omniscience
