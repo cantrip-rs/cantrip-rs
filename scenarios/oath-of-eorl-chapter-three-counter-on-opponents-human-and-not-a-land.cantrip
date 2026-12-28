@@ -1,0 +1,97 @@
+# Oath of Eorl cast on T9 by Bot1 with five lands, the same opening as the main Oath of Eorl scenario. Bot2 casts Benalish Hero (a
+# Human Soldier) on T2. Chapter III (T13) is answered with Bot2's Benalish Hero, an opponent's Human: the indestructible counter goes
+# on it, not on one of Bot1's Human tokens, and Bot1 becomes the monarch. A Mountain is not a Human, so it is refused as the target.
+# Bot1 opening hand: Mountain, Plains, Plains, Mountain, Forest, Oath of Eorl, Plains.
+# Bot2 opening hand: Plains, Benalish Hero, Forest x5.
+
+[Bot1 Deck]
+Mountain
+Plains
+Plains
+Mountain
+Forest
+Oath of Eorl
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains
+Benalish Hero
+Forest x5
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Benalish Hero.Cast
+Bot2.Battlefield.Plains.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Oath of Eorl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oath of Eorl.Counters.Lore = 1
+[T10 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T11 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oath of Eorl.Counters.Lore = 2
+[T12 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T13 Bot1.Main1]
+! Bot1.Target(Bot1.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Benalish Hero)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Benalish Hero.Counters.Indestructible = 1
+? Bot1.Battlefield.Human Soldier Token#1.Counters.Indestructible = (absent)
+? Monarch = Bot1
+? Bot1.Battlefield.Oath of Eorl = (absent)
+
+[Expect]
+Bot2.Battlefield.Benalish Hero.Counters.Indestructible = 1
+Bot1.Battlefield.Human Soldier Token#1.Counters.Indestructible = (absent)
+Monarch = Bot1
+Bot1.Graveyard = Oath of Eorl
