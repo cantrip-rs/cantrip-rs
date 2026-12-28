@@ -1,0 +1,66 @@
+# Lonis, Cryptozoologist: "you MAY put" (CR 608.2d): with X as 2 Bot1 can't take both and takes neither Memnite nor Grizzly Bears, and both go to the bottom of Bot2's library. On turn 5
+# Bot1 activates it with X as 0 (CR 107.3a): Lonis taps, nothing is sacrificed and nothing more is revealed.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Lonis, Cryptozoologist
+Memnite
+Ornithopter
+Shield Sphere
+Island x20
+
+[Bot2 Deck]
+Island x8
+Memnite
+Grizzly Bears
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Lonis, Cryptozoologist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lonis, Cryptozoologist.Activate(Bot2; X: 2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Choose()
+? Bot1.Battlefield = Mox Emerald; Mox Sapphire; Lonis, Cryptozoologist; Memnite; Ornithopter; Shield Sphere; Clue Token
+? Bot2.Library.Count = 23
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 8
+[T5 Bot1.Main1]
+Bot1.Battlefield.Lonis, Cryptozoologist.Activate(Bot2; X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Lonis, Cryptozoologist.Tapped = true
+
+[Expect]
+Bot2.Revealed = Grizzly Bears; Memnite
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Mox Emerald; Mox Sapphire; Lonis, Cryptozoologist; Memnite; Ornithopter; Shield Sphere; Clue Token

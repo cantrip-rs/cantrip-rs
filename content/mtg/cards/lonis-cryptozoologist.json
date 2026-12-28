@@ -1,0 +1,8 @@
+{
+  "name": "Lonis, Cryptozoologist",
+  "manaCost": "{G}{U}",
+  "type": "Legendary Creature — Snake Elf Scout",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Whenever another nontoken creature you control enters, investigate.\n{T}, Sacrifice X Clues: Target opponent reveals the top X cards of their library. You may put a nonland permanent card with mana value X or less from among them onto the battlefield under your control. That player puts the rest on the bottom of their library in a random order."
+}
