@@ -1,0 +1,18 @@
+# Chaplain's Blessing {W}, sorcery: "You gain 5 life." A sorcery is cast only in its controller's main phase with an empty stack (CR 307.1): with an untapped Plains on the battlefield, the cast on Bot2's turn is refused, and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Plains
+Chaplain's Blessing
+Plains x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+! Bot1.Hand.Chaplain's Blessing.Cast
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
