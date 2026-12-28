@@ -1,0 +1,64 @@
+# Nick Valentine, Private Eye: "can't be blocked except by artifact creatures" (CR 509.1b). Bot2's Grizzly Bears is a green
+# creature that is not an artifact, so it is refused as Nick's blocker; Bot2's Ornithopter (a colorless artifact creature, 0/2
+# flying) may block. Nick's 2 damage kills the Ornithopter, which is Bot2's, so Nick's dies trigger does not look at it and
+# Bot1 is asked nothing. Bot2 takes no combat damage. Nick is cast on turn 3 with Black Lotus (3 blue) for {2}{U}.
+
+[Bot1 Deck]
+Island x5
+Black Lotus
+Nick Valentine, Private Eye
+Island x14
+
+[Bot2 Deck]
+Forest
+Forest
+Ornithopter
+Grizzly Bears
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Nick Valentine, Private Eye.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nick Valentine, Private Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nick Valentine, Private Eye.Power = 2
+? Bot1.Battlefield.Nick Valentine, Private Eye.Toughness = 2
+? Bot1.Battlefield.Nick Valentine, Private Eye.Types = Artifact; Creature
+? Bot1.Battlefield.Nick Valentine, Private Eye.Subtypes = Detective; Synth
+? Bot1.Battlefield.Nick Valentine, Private Eye.Supertypes = Legendary
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nick Valentine, Private Eye > Bot2)
+[T5 Bot1.DeclareBlockers]
+! Bot2.Block(Grizzly Bears > Nick Valentine, Private Eye)
+Bot2.Block(Ornithopter > Nick Valentine, Private Eye)
+[T5 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Island; Island; Nick Valentine, Private Eye

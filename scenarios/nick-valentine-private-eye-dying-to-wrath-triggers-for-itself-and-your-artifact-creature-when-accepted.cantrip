@@ -1,0 +1,86 @@
+# Nick Valentine, Private Eye: "Whenever Nick Valentine or another artifact creature you control dies, you may investigate." Wrath
+# of God on turn 5 destroys Nick and Bot1's Ornithopter at once, and also Bot1's Thraben Inspector (not an artifact, so no
+# trigger), and Bot2's Ornithopter and Grizzly Bears (not Bot1's, so no trigger). The dies trigger looks back (CR 603.10a), so
+# Nick triggers twice: once for itself and once for Bot1's Ornithopter. Both are accepted, so two Clues come from them, and
+# Thraben's own investigate (turn 3) adds a third Clue. Black Lotus is sacrificed for mana; the Moxen only tap.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Pearl
+Ornithopter
+Thraben Inspector
+Nick Valentine, Private Eye
+Black Lotus
+Island
+Wrath of God
+Island x20
+
+[Bot2 Deck]
+Forest
+Forest
+Ornithopter
+Grizzly Bears
+Island x3
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Nick Valentine, Private Eye.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Nick Valentine, Private Eye; Nick Valentine, Private Eye)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Clue Token; Clue Token; Clue Token; Island; Mox Pearl; Mox Sapphire; Plains
+Bot1.Graveyard = Wrath of God; Nick Valentine, Private Eye; Thraben Inspector; Ornithopter; Black Lotus
+Bot2.Graveyard.Count = 2
+Bot1.Life = 20
