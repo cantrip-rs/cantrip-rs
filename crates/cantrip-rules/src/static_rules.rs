@@ -1727,9 +1727,10 @@ fn any_static<R: Copy + 'static>(q: &dyn Query, cards: &CardTable, kind: RuleLis
 }
 
 /// Whether `player` doesn't lose the game for `reason` (CR 104.3, 704.5a-c): a static ability says so (`CardDef::loss_rules`:
-/// Platinum Angel's "you can't lose the game", Phyrexian Unlife's "you don't lose the game for having 0 or less life").
+/// Platinum Angel's "you can't lose the game", Phyrexian Unlife's "you don't lose the game for having 0 or less life"), one a permanent was given among them (`AbilityDef::GameEnd`).
 pub fn doesnt_lose(q: &dyn Query, cards: &'static CardTable, player: PlayerId, reason: LossReason) -> bool {
     any_static(q, cards, RuleList::LossRules, |d| d.loss_rules, |rule, asker| rule(q, asker, player, reason))
+        || any_given_game_end(q, cards, |end, q, asker| (end.loses)(q, asker, player, reason))
 }
 
 /// Every miracle ability a card in its owner's hand has (CR 702.94a): its own first, then those the permanents on the
@@ -1804,9 +1805,11 @@ pub fn rerolls(g: &dyn cantrip_api::Game, cards: &'static CardTable, player: Pla
     found.into_inner()
 }
 
-/// Whether `player` can't win the game (CR 104.2b): Platinum Angel's "your opponents can't win the game" (`CardDef::win_rules`).
+/// Whether `player` can't win the game (CR 104.2b): Platinum Angel's "your opponents can't win the game" (`CardDef::win_rules`),
+/// or one a permanent was given (`AbilityDef::GameEnd`).
 pub fn cant_win(q: &dyn Query, cards: &'static CardTable, player: PlayerId) -> bool {
     any_static(q, cards, RuleList::WinRules, |d| d.win_rules, |rule, asker| rule(q, asker, player))
+        || any_given_game_end(q, cards, |end, q, asker| (end.wins)(q, asker, player))
 }
 
 /// Whether damage dealt to `player` now is dealt as though its source had infect (CR 702.90b): Phyrexian Unlife's
@@ -2182,22 +2185,29 @@ pub fn cant_be_regenerated(q: &dyn Query, cards: &'static CardTable, id: ObjectI
         // A granted ability has the holder as its source, and the layer-6
         // result decides whether it survived a later loss of abilities. Do not
         // reject all grants merely because the holder lost its printed ones.
-        || q.state().battlefield().iter().any(|&source| {
-            let chars = q.chars(source);
-            chars.abilities.iter().enumerate().filter_map(|(slot, a)| a.filter(|a| a.is_delayed()).map(|a| (slot, a))).any(|(slot, ability)| {
-                match cards.ability(ability) {
-                    AbilityDef::RegenerationBan(ban) => {
-                        // In the words of the text that gave it (CR 612.3).
-                        let text = granted_text(q, cards, source, &chars, slot);
-                        let instance = AbilityInstance { ability, acquisition: crate::layers::instance(cards, q.state(), q.events(), source, &chars, slot) };
-                        (ban.rule)(&Given::worded(q, text), &StaticAsker::of(q, Asker::ability(source, q.controller(source), instance, None)), id)
-                    }
-                    _ => false,
-                }
-            })
-        })
+        || any_given(q, cards, |a| if let AbilityDef::RegenerationBan(ban) = a { Some(ban) } else { None }, |ban, q, asker| (ban.rule)(q, asker, id))
 }
 
+/// Whether a permanent has among its abilities one it was given of the kind `of` finds (CR 613.1f) that says `test`, asked with the
+/// permanent as its source and its controller as "you", in the words of the text that gave it (CR 612.3).
+fn any_given<D: 'static>(q: &dyn Query, cards: &CardTable, of: impl Fn(&'static AbilityDef) -> Option<&'static D>, test: impl Fn(&'static D, &dyn Query, &Asker) -> bool) -> bool {
+    q.state().battlefield().iter().any(|&source| {
+        let chars = q.chars(source);
+        chars.abilities.iter().enumerate().filter_map(|(slot, a)| a.filter(|a| a.is_delayed()).map(|a| (slot, a))).any(|(slot, ability)| {
+            of(cards.ability(ability)).is_some_and(|def| {
+                let text = granted_text(q, cards, source, &chars, slot);
+                let instance = AbilityInstance { ability, acquisition: crate::layers::instance(cards, q.state(), q.events(), source, &chars, slot) };
+                test(def, &Given::worded(q, text), &StaticAsker::of(q, Asker::ability(source, q.controller(source), instance, None)))
+            })
+        })
+    })
+}
+
+/// `any_given`, of the rules about losing and winning the game (`AbilityDef::GameEnd`), looked for only while one could be there.
+fn any_given_game_end(q: &dyn Query, cards: &CardTable, test: impl Fn(&GameEndDef, &dyn Query, &Asker) -> bool) -> bool {
+    crate::layers::game_end_given_possible(cards, q.state())
+        && any_given(q, cards, |a| if let AbilityDef::GameEnd(end) = a { Some(end) } else { None }, test)
+}
 
 /// What a function of the ability in `slot` of `chars`, `id`'s characteristics now, reads of `id`'s words where an effect gave
 /// the ability (`resolve::Given::text`, CR 612.3): the words of the text that gave it. None, at no cost while no text has been

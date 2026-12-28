@@ -2369,10 +2369,12 @@ look at the board, and finds nothing due when the moves have done it. Nothing ru
 
 A player loses to the state-based actions of CR 704.5a-c through `ops::loses_to_state_based_actions`, which leaves out each
 way a static ability says the player doesn't lose (`CardDef::loss_rules`: Platinum Angel's "you can't lose the game",
-Phyrexian Unlife's "you don't lose the game for having 0 or less life"); a draw from an empty library is forgotten with the
+Phyrexian Unlife's "you don't lose the game for having 0 or less life"; or one an effect gave an object, `AbilityDef::GameEnd` of
+the giver's `delayed` list, read off the object's abilities so that losing them ends it: the Angel's of The Book of Exalted
+Deeds, looked for only where some effect gives one, `static_rules::any_given_game_end`); a draw from an empty library is forgotten with the
 check that saw it (704.5b: "since the last time state-based actions were checked"). An effect that says a player loses
 (`lose_game`, 104.3e) is stopped the same way, and one that says a player wins (`win_game`, 104.2b) does nothing for a player
-who can't win (`CardDef::win_rules`) or who has an opponent who can't lose. A concession is the host's and is never stopped
+who can't win (`CardDef::win_rules`, `AbilityDef::GameEnd`) or who has an opponent who can't lose. A concession is the host's and is never stopped
 (104.3a). Every loss records `Event::GameLost` with its `LossReason`, and a draw `Event::GameDrawn` with its `DrawReason`,
 which the host tells each seat (`PlayerLostEvent`, `GameEndedEvent.DrawReason`).
 

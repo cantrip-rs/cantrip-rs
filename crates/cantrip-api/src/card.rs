@@ -2205,6 +2205,12 @@ pub enum AbilityDef {
     /// granting card's `delayed` table. It functions while the holder has this
     /// ability, just as a printed `CardDef::regeneration_bans` rule does.
     RegenerationBan(RegenerationBanDef),
+    /// "You can't lose the game and your opponents can't win the game" as an ability an object is given (CR 104.2b, 104.3, 613.1f):
+    /// a static ability of the kind a card prints in its `loss_rules` and `win_rules`, one of a card's `delayed` list
+    /// (`granted_game_end_rule`), given with `EffectKind::AddAbility` or by a static ability. It functions while a permanent has it
+    /// among its abilities, that permanent its source and its controller the rules' "you", so a later "loses all abilities" takes it
+    /// and one older leaves it (CR 613.7).
+    GameEnd(GameEndDef),
     /// An ability of this creature allowing additional attackers to be blocked (CR 509.1a).
     /// Unlike a rule another permanent imposes, this is lost and copied as an ability.
     BlockAllowance(BlockAllowanceDef),
@@ -2323,6 +2329,15 @@ pub struct RegenerationBanDef {
     pub text: &'static str,
 }
 
+/// "You can't lose the game and your opponents can't win the game" as an ability an object is given (`AbilityDef::GameEnd`): one
+/// ability, its two parts asked as a printed `CardDef::loss_rules` and `CardDef::win_rules` entry are.
+#[derive(Clone, Copy)]
+pub struct GameEndDef {
+    pub loses: LossRule,
+    pub wins: WinRule,
+    pub text: &'static str,
+}
+
 /// A rule that makes abilities trigger again, as an ability an object is given (`AbilityDef::TriggersAgain`): the rule, asked as a
 /// printed `CardDef::additional_triggers` entry is, and the quoted text that gives it.
 #[derive(Clone, Copy)]
@@ -2370,6 +2385,7 @@ impl AbilityDef {
             AbilityDef::Static(s) => s.text,
             AbilityDef::PlayRule(p) => p.text,
             AbilityDef::RegenerationBan(ban) => ban.text,
+            AbilityDef::GameEnd(end) => end.text,
             AbilityDef::BlockAllowance(allowance) => allowance.text,
             AbilityDef::BandsWithOthers(bands) => bands.text,
             AbilityDef::Absorb(absorb) => absorb.text,
@@ -3823,6 +3839,7 @@ const fn ability_text(def: &AbilityDef) -> &'static str {
         AbilityDef::Static(s) => s.text,
         AbilityDef::PlayRule(p) => p.text,
         AbilityDef::RegenerationBan(ban) => ban.text,
+        AbilityDef::GameEnd(end) => end.text,
         AbilityDef::BlockAllowance(allowance) => allowance.text,
         AbilityDef::BandsWithOthers(bands) => bands.text,
         AbilityDef::Absorb(absorb) => absorb.text,
@@ -6312,6 +6329,8 @@ pub struct CardTable {
     /// any does: what objects were given is looked for only when one might have been.
     pub grants_additional_triggers: Vec<bool>,
     pub any_granted_additional_triggers: bool,
+    /// Which cards list a rule about losing and winning to give (`AbilityDef::GameEnd` in `delayed`), as `grants_absorb` does.
+    pub grants_game_end: Vec<bool>,
     /// Which cards list a way of casting cards to give (`AbilityDef::GrantedWay` in `delayed`), and whether any does: what
     /// objects were given is looked for only when one might have been.
     pub grants_ways: Vec<bool>,
@@ -7058,7 +7077,7 @@ impl CardTable {
                 "{}: absorb is given from the battlefield",
                 card.name
             );
-            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_))), "{}: a printed replacement or prevention effect is in its replacements or preventions, and a printed convoke, delve, improvise or assist in its pay_with", card.name);
+            assert!(!card.abilities.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_) | AbilityDef::GameEnd(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_))), "{}: a printed rule about losing and winning is in its loss_rules and win_rules, a printed replacement or prevention effect is in its replacements or preventions, and a printed convoke, delve, improvise or assist in its pay_with", card.name);
             // "Choose one at random" is built for a triggered ability's one mode (`ModalDef::at_random`).
             let random = |m: Option<&ModalDef>| m.is_some_and(|m| m.at_random);
             assert!(
@@ -7237,6 +7256,7 @@ impl CardTable {
         let any_granted_play_rules = grants_play_rules.iter().any(|&g| g);
         let grants_additional_triggers: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::TriggersAgain(_)))).collect();
         let any_granted_additional_triggers = grants_additional_triggers.iter().any(|&g| g);
+        let grants_game_end: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::GameEnd(_)))).collect();
         let grants_ways: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::GrantedWay(_)))).collect();
         let any_granted_ways = grants_ways.iter().any(|&g| g);
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
@@ -7452,6 +7472,7 @@ impl CardTable {
             any_granted_play_rules,
             grants_additional_triggers,
             any_granted_additional_triggers,
+            grants_game_end,
             grants_ways,
             any_granted_ways,
             grants_absorb,
@@ -8053,7 +8074,7 @@ impl CardTable {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.modal,
             AbilityDef::Triggered(t) => t.modal,
-            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => None,
+            AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => None,
         }
     }
 
@@ -8072,7 +8093,7 @@ impl CardTable {
     pub fn cost_choice_of(&self, ability: AbilityRef) -> &'static [ExtraCost] {
         match self.ability(ability) {
             AbilityDef::Activated(a) => a.cost_choice,
-            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => &[],
+            AbilityDef::Triggered(_) | AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => &[],
         }
     }
 

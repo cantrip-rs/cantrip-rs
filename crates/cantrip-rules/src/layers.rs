@@ -3820,6 +3820,12 @@ pub(crate) fn trigger_rules_given_possible(cards: &CardTable, state: &GameState)
     cards.any_granted_additional_triggers && given_possible(cards, state, |c| cards.grants_additional_triggers[c.0 as usize], |a| matches!(a, AbilityDef::TriggersAgain(_)))
 }
 
+/// Whether an object could now have a rule about losing and winning it was given (`AbilityDef::GameEnd`, CR 104.2b, 104.3, 613.1f). The
+/// guard of `static_rules::doesnt_lose` and `cant_win`'s look at what each permanent has: with none, only printed rules are read.
+pub(crate) fn game_end_given_possible(cards: &CardTable, state: &GameState) -> bool {
+    given_possible(cards, state, |c| cards.grants_game_end[c.0 as usize], |a| matches!(a, AbilityDef::GameEnd(_)))
+}
+
 /// Whether an object could now have a way of casting cards it was given (`AbilityDef::GrantedWay`, CR 613.1f). The guard of
 /// `permissions::granted_ways_of`'s look at what each permanent has: with none, only printed ways are read.
 pub(crate) fn ways_given_possible(cards: &CardTable, state: &GameState) -> bool {
