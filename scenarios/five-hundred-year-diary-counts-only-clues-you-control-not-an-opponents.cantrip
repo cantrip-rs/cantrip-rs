@@ -1,0 +1,56 @@
+# Five Hundred Year Diary: "{T}: Add {U} for each Clue you control" counts Clues its controller controls (CR 106.4, 205.3), never an
+# opponent's. Bot2 makes two Clues (Thraben Inspector on turns 2 and 4). Bot1's Diary, which counts only itself, taps for one {U} on turn 5;
+# a count that took Bot2's Clues too would give {U}{U}{U}.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Five Hundred Year Diary
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Thraben Inspector
+Thraben Inspector
+Plains
+Plains
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Five Hundred Year Diary.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#2.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Five Hundred Year Diary.Activate(Ability: Add)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Five Hundred Year Diary.Tapped = true
+Bot2.Battlefield = Clue Token; Clue Token; Plains; Plains; Thraben Inspector; Thraben Inspector
+Bot1.Mana = {U}

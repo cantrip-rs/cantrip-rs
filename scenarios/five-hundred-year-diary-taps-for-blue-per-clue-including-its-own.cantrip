@@ -1,0 +1,48 @@
+# Five Hundred Year Diary: with a Clue of its controller's own, the count is two: Bot1's Thraben Inspector makes a Clue on turn 1, and
+# the Diary, cast on turn 3, counts itself too. Turn 5 it untaps and taps for {U}{U}; the Clue token is not sacrificed.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Five Hundred Year Diary
+Thraben Inspector
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Five Hundred Year Diary.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Five Hundred Year Diary.Activate(Ability: Add)
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Bot1.Battlefield = Clue Token; Five Hundred Year Diary; Island; Island; Mox Jet; Mox Pearl; Mox Sapphire; Thraben Inspector
+Bot1.Battlefield.Five Hundred Year Diary.Tapped = true
+Bot1.Mana = {U}{U}
