@@ -1269,9 +1269,12 @@ fn mana_units_spent_on(records: &[Record], end: usize, source: ObjectId) -> Vec<
     records_spent_on(records, end, source).flat_map(|(mana, kinds)| Mana::ALL.map(|m| (m, mana.get(m), kinds.has(SourceKind::Snow)))).collect()
 }
 
-/// The payments `mana_spent_on` reads, the latest first: the mana of each and the kinds of what made it.
+/// The payments `mana_spent_on` reads, the latest first: the mana of each and the kinds of what made it. What was paid to turn
+/// `source` face up or to unlock one of its doors was spent on a special action (CR 116.2b, 116.2m), no part of a later activation.
 fn records_spent_on(records: &[Record], end: usize, source: ObjectId) -> impl Iterator<Item = (ManaTally, SourceKinds)> + '_ {
-    let ours = records[..end].iter().rev().take_while(|r| !matches!(r.event, Event::AbilityActivated { .. } | Event::Resolved { .. }));
+    let ours = records[..end].iter().rev().take_while(|r| {
+        !matches!(r.event, Event::AbilityActivated { .. } | Event::Resolved { .. } | Event::TurnedFaceUp { .. } | Event::DoorUnlocked { .. })
+    });
     ours.filter_map(move |r| match r.event {
         Event::ManaSpent { on, cast: false, mana, kinds, .. } if on == source => Some((mana, kinds)),
         _ => None,

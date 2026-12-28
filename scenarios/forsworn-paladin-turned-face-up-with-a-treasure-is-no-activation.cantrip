@@ -1,0 +1,44 @@
+# Forsworn Paladin, manifested by Soul Summons, is turned face up for its mana cost {B} with a Treasure's mana. That is a special
+# action and no part of any activation (CR 116.2b, 701.40b), so its own ability, activated next and paid with {R}{R}{R} and the
+# {B} of a Mox Jet, had no mana from a Treasure spent on it (CR 602.2b): Memnite gets +2/+0 and no deathtouch.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Soul Summons
+Memnite
+Mox Jet
+Black Lotus
+Strike It Rich
+Forsworn Paladin
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Soul Summons.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDownName = Forsworn Paladin
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Battlefield.Treasure Token.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.#1.Activate(Spend: B Treasure)
+? Bot1.Battlefield.Forsworn Paladin.Power = 1
+Bot1.Battlefield.Forsworn Paladin.Activate(Memnite; Ability: #2; Spend: R, R, B)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
