@@ -1,0 +1,8 @@
+{
+  "name": "Bog Witch",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human Spellshaper",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{B}, {T}, Discard a card: Add {B}{B}{B}."
+}
