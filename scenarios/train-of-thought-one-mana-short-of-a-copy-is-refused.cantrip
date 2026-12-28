@@ -1,0 +1,38 @@
+# Train of Thought with three mana: Mox Sapphire, Mox Jet and the Island pay {1}{U} for the spell and leave nothing for the
+# replicate payment {1}{U}. The kicked cast is short and is cancelled (CR 702.56a). The spell is then cast unkicked: one
+# card is drawn, and no copy exists.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Mox Jet
+Train of Thought
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Train of Thought.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Train of Thought.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Train of Thought
+Stack.Count = 0
