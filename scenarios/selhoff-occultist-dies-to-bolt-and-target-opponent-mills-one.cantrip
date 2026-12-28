@@ -1,0 +1,56 @@
+# Selhoff Occultist: "Whenever this creature or another creature dies, target player mills a card." Four Moxen; the Occultist is cast
+# on turn 1 for three of them. On turn 3 Bot1 draws an Island and Lightning Bolt (paid by Mox Ruby) kills the Occultist itself. Its
+# own death trigger targets Bot2, which mills one card of its twelve. Bot1 mills nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Selhoff Occultist
+Lightning Bolt
+Island
+Swamp
+Plains
+Forest
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Selhoff Occultist.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 8
+? Bot1.Battlefield.Selhoff Occultist.Tapped = false
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Selhoff Occultist)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 8
+Bot2.Library.Count = 11
+Bot1.Graveyard.Count = 2
+Result = InProgress
