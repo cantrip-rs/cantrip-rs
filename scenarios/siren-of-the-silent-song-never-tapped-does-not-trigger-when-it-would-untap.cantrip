@@ -1,0 +1,42 @@
+# Siren of the Silent Song: the Inspired trigger needs a becomes-untapped event (CR 603.2, 701.26). The Siren is cast on turn 3 and never
+# attacks, so it is never tapped; the untap step of turn 7 leaves it untapped, nothing goes on the stack and Bot2 keeps its seven cards.
+
+[Bot1 Deck]
+Mox Jet
+Siren of the Silent Song
+Island
+Swamp x4
+Swamp x6
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Siren of the Silent Song.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Upkeep]
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Siren of the Silent Song.Keywords = Flying

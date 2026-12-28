@@ -1,0 +1,11 @@
+{
+  "name": "Siren of the Silent Song",
+  "manaCost": "{1}{U}{B}",
+  "type": "Creature — Zombie Siren",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nInspired — Whenever this creature becomes untapped, each opponent discards a card, then each opponent mills a card.",
+  "keywords": [
+    "Flying"
+  ]
+}
