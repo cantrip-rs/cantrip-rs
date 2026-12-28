@@ -1,0 +1,63 @@
+# Mistform Sliver becomes a Leviathan, an Octopus and a Serpent in turn, and each time Krothuss makes two copies of it. The type it
+# was given isn't copied (CR 707.2): the tokens are Illusion Slivers.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Black Lotus
+Runo Stromkirk
+Mistform Sliver
+Island
+Island
+Colossal Dreadmaw
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Life]
+Bot2: 60
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Runo Stromkirk.Cast
+Bot1.Hand.Mistform Sliver.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mistform Sliver.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Leviathan)
+Bot1.Attack(Krothuss, Lord of the Deep; Mistform Sliver)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Count = 6
+? Bot1.Battlefield.Mistform Sliver#3.Subtypes = Illusion; Sliver
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mistform Sliver#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Octopus)
+Bot1.Attack(Krothuss, Lord of the Deep; Mistform Sliver#1)
+[T5 Bot1.Main2]
+? Bot1.Battlefield.Count = 8
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mistform Sliver#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Serpent)
+Bot1.Attack(Krothuss, Lord of the Deep; Mistform Sliver#1)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 10
