@@ -1,0 +1,42 @@
+# Jade Orb of Dragonkind with "Dragon" changed to "Bear" by Artificial Evolution (CR 612.1): its mana now gives the counter
+# and hexproof to Grizzly Bears.
+[Bot1 Deck]
+Black Lotus
+Jade Orb of Dragonkind
+Mox Sapphire
+Artificial Evolution
+Mox Emerald
+Grizzly Bears
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Jade Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Jade Orb of Dragonkind)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Dragon)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Jade Orb of Dragonkind.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof

@@ -1,0 +1,62 @@
+# Jade Orb of Dragonkind: "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, it enters with an
+# additional +1/+1 counter on it and gains hexproof until your next turn." The Dragon Whelp has one counter and hexproof as
+# it enters (its ruling), the opponent can't target it on their turn, and on your next turn it is gone. The Orb's mana spent
+# on Grizzly Bears does nothing.
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Jade Orb of Dragonkind
+Black Lotus
+Dragon Whelp
+Grizzly Bears
+Forest x20
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Forest x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Jade Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Jade Orb of Dragonkind.Activate
+Bot1.Hand.Dragon Whelp.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Whelp.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Dragon Whelp.Keywords = Flying; Hexproof
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragon Whelp)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dragon Whelp.Keywords = Flying
+Bot1.Battlefield.Jade Orb of Dragonkind.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Dragon Whelp.Power = 3

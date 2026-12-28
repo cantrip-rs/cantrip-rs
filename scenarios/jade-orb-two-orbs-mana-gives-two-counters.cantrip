@@ -1,0 +1,55 @@
+# Jade Orb of Dragonkind's ruling: {G} from two Orbs spent on one Dragon creature spell triggers each, so it enters with two
+# +1/+1 counters. On turn 3 an Orb's mana is spent on Nameless Inversion, a Dragon (changeling) but no creature: nothing triggers.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Jade Orb of Dragonkind
+Jade Orb of Dragonkind
+Black Lotus
+Dragon Whelp
+Nameless Inversion
+Mox Jet
+Forest x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Jade Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Jade Orb of Dragonkind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Battlefield.Jade Orb of Dragonkind.Activate
+Bot1.Battlefield.Jade Orb of Dragonkind.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jade Orb of Dragonkind#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nameless Inversion.Cast(Bot1.Battlefield.Dragon Whelp)
+? Bot1.Mana =
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Dragon Whelp.Counters.PlusOnePlusOne = 2
