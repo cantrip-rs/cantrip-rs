@@ -1,0 +1,33 @@
+# No attack this turn, so raid is not met and War-Name Aspirant enters as a plain 2/1 with no counter.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+War-Name Aspirant
+Mountain
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.War-Name Aspirant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.War-Name Aspirant.Power = 2
+Bot1.Battlefield.War-Name Aspirant.Counters.PlusOnePlusOne = (absent)

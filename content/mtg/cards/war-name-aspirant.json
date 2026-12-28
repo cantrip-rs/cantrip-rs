@@ -1,0 +1,8 @@
+{
+  "name": "War-Name Aspirant",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Human Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Raid — This creature enters with a +1/+1 counter on it if you attacked this turn.\nThis creature can't be blocked by creatures with power 1 or less."
+}
