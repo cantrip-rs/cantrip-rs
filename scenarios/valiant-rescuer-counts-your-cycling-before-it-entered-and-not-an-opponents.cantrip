@@ -1,0 +1,45 @@
+# "For the first time each turn" is of the turn, not of Valiant Rescuer: on turn 1 Bot1 cycles a Street Wraith before casting
+# it, so the next one makes nothing. On turn 2 Bot2 cycles first, but Bot1's cycling after it is the first of Bot1's: one
+# Human Soldier.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Valiant Rescuer
+Street Wraith x3
+Plains x20
+
+[Bot2 Deck]
+Street Wraith
+Plains x20
+
+[Actions]
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Valiant Rescuer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Human Soldier Token = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Street Wraith.Activate(Ability: Cycling)
+Bot2.Pass
+Bot1.Hand.Street Wraith.Activate(Ability: Cycling)
+? Stack.Count = 3
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 14
+Bot2.Life = 18
+Bot1.Battlefield.Human Soldier Token.Token = true
+Bot1.Battlefield.Human Soldier Token#2 = (absent)
