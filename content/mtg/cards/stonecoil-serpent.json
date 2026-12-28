@@ -1,0 +1,12 @@
+{
+  "name": "Stonecoil Serpent",
+  "manaCost": "{X}",
+  "type": "Artifact Creature — Snake",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Reach, trample, protection from multicolored\nThis creature enters with X +1/+1 counters on it.",
+  "keywords": [
+    "Reach",
+    "Trample"
+  ]
+}

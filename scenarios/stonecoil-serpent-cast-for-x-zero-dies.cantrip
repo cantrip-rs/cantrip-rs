@@ -1,0 +1,17 @@
+# Stonecoil Serpent: with X = 0 it enters with no counters and is put into the graveyard as a 0/0 (CR 704.5f).
+
+[Bot1 Deck]
+Stonecoil Serpent
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Stonecoil Serpent.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Stonecoil Serpent
