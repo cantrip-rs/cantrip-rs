@@ -1,0 +1,49 @@
+# Absorb needs {W}{U}{U}. Bot2 has only Islands by turn seven, so no white source: Absorb is not castable against Bot1's
+# Sol Ring, and Bot2 stays at 20 life.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Sol Ring
+Plains
+Plains
+Mountain x10
+
+[Bot2 Deck]
+Island
+Island
+Island
+Absorb
+Island
+Island
+Island
+Plains x5
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Sol Ring.Cast
+? Stack = Sol Ring
+Bot1.Pass
+! Bot2.Hand.Absorb.Cast(Stack.Sol Ring; Mana: short)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot2.Life = 20

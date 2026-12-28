@@ -1,0 +1,6 @@
+{
+  "name": "Absorb",
+  "manaCost": "{W}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. You gain 3 life."
+}
