@@ -1,0 +1,39 @@
+# Archghoul of Thraben with no card in the library: the trigger looks at nothing, asks nothing, and the game goes on
+# (CR 401.2: there is no top card).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Archghoul of Thraben
+Lightning Bolt
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Archghoul of Thraben.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Archghoul of Thraben)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Bot1.Library.Count = 0
+Bot1.Hand.Count = 3
