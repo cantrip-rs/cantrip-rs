@@ -1,0 +1,56 @@
+# Bot2 has Necropotence and skips the draw step of turn 4, so no draw is replaced that turn. "This turn" is over on turn 5: all
+# three cards of Bot2's Ancestral Recall are drawn.
+
+[Variant]
+Bot1: hand 6; maximum 30
+Bot2: hand 6; maximum 30
+
+[Bot1 Deck]
+Gleemox x5
+Urabrask, Heretic Praetor
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Necropotence
+Ancestral Recall
+Mountain
+Swamp
+Plains
+Forest
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Urabrask, Heretic Praetor.Cast
+[T2 Bot2.Main1]
+? Exile = Mountain
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Necropotence.Cast
+[T4 Bot2.Main1]
+? Bot2.Hand = Ancestral Recall
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 5
+Bot2.Hand = Swamp; Plains; Forest
