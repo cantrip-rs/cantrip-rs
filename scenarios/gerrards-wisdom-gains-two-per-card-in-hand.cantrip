@@ -1,0 +1,41 @@
+# Gerrard's Wisdom ({2}{W}{W}): gain 2 life for each card in your hand. The spell has left the hand when it resolves.
+# On turn seven Bot1 has four Plains played and five cards in hand (two Mountains from the opening hand plus three
+# draws), so it gains 10 and goes to 30.
+
+[Bot1 Deck]
+Plains
+Plains
+Plains
+Plains
+Gerrard's Wisdom
+Mountain
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Island x13
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Gerrard's Wisdom.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Graveyard = Gerrard's Wisdom
+Bot1.Life = 30
