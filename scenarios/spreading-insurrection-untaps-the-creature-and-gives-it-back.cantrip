@@ -1,0 +1,52 @@
+# Spreading Insurrection {4}{R} on Bot2's Memnite, still tapped from its attack on turn 4: it untaps, has haste and is
+# Bot1's until end of turn. On turn 6 it is Bot2's again, without haste. Bot1's own Ornithopter is refused: "a creature
+# you don't control".
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Mox Emerald
+Ornithopter
+Spreading Insurrection
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Memnite.Tapped = true
+! Bot1.Hand.Spreading Insurrection.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Hand.Spreading Insurrection.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Memnite.Keywords = Haste
+[T6 Bot2.Main1]
+
+[Expect]
+Turn = 6
+Bot1.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Life = 19
