@@ -1,0 +1,44 @@
+# Horrifying Revelation: "Target player discards a card, then mills a card." Cast on turn 1 with Mox Jet's black mana, targeting Bot2.
+# Bot2 discards one Island and mills one of its thirteen cards; its turn-2 draw leaves 11. Graveyard: 2 (discard and mill).
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Horrifying Revelation
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horrifying Revelation.Cast(Bot2)
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 7
+
+[Expect]
+Bot1.Library.Count = 7
+Bot2.Library.Count = 11
+Bot2.Graveyard.Count = 2
+Result = InProgress

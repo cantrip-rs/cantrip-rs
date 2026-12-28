@@ -1,0 +1,6 @@
+{
+  "name": "Horrifying Revelation",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards a card, then mills a card."
+}
