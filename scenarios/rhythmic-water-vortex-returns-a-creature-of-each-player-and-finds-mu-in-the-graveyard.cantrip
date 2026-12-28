@@ -1,0 +1,75 @@
+# Rhythmic Water Vortex returns one creature of each player to its owner's hand; Bot2's other creature stays. With the spell on the stack
+# Bot1 activates Lion's Eye Diamond, which discards the hand, Mu Yanling with it. Bot1 searches only the graveyard: an Island there is
+# refused, Mu Yanling is found and revealed, and the library is neither searched nor shuffled (CR 701.23, 701.24), so it keeps its order.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Rhythmic Water Vortex
+Memnite
+Lion's Eye Diamond
+Mu Yanling
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rhythmic Water Vortex.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+? Bot1.Mana =
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Mu Yanling)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Hand = Ornithopter; Plains; Plains; Plains; Plains; Plains; Plains
+Bot2.Battlefield.Phyrexian Walker.Toughness = 3
+Bot1.Battlefield.Count = 2
+Bot1.Hand = Memnite; Mu Yanling
+Bot1.Revealed = Mu Yanling
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest

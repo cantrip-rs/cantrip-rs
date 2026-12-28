@@ -1,0 +1,75 @@
+# Rhythmic Water Vortex: a player and three creatures are refused; two of Bot2's creatures go to Bot2's hand and Bot1's Memnite stays. Mu
+# Yanling, Celestial Wind has another name and is refused (CR 201.2a). The search has no "may". Bot1 searches both zones: an Island is
+# refused, Mu Yanling is taken from the library and revealed, and the library is shuffled (CR 701.23, 701.24): Reverse turns it over, so the
+# Forest at the bottom is on top.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Island
+Rhythmic Water Vortex
+Memnite
+Swamp
+Swamp
+Island
+Mu Yanling, Celestial Wind
+Mu Yanling
+Island
+Forest
+
+[Bot2 Deck]
+Ornithopter
+Phyrexian Walker
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rhythmic Water Vortex.Cast
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Phyrexian Walker; Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Ornithopter; Bot2.Battlefield.Phyrexian Walker)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Island)
+! Bot1.Search(Mu Yanling, Celestial Wind)
+Bot1.Search(Mu Yanling)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Hand = Ornithopter; Phyrexian Walker; Plains; Plains; Plains; Plains; Plains; Plains
+Bot2.Hand.Count = 8
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Revealed = Mu Yanling
+Bot1.Shuffles = 1
+Bot1.Library.Count = 3
+Bot1.Library.Top = Forest
