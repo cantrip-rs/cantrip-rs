@@ -1,0 +1,95 @@
+# Jason Bright: the two powers are compared as they last were on the battlefield. Disfigure (-2/-2) kills Bot2's Walking
+# Corpse: not Bot1's, no draw. It kills Bot1's, whose power was 0 and base power 2: Bot1 draws. Diminish makes Bot1's other
+# Corpse's base power 1 (the ruling): sacrificed as a 1/1, its power was its base power, though not the printed 2, and
+# nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Jason Bright, Glowing Prophet
+Walking Corpse
+Walking Corpse
+Disfigure
+Disfigure
+Black Lotus
+Ashnod's Altar
+Diminish
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Walking Corpse
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jason Bright, Glowing Prophet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot2.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Walking Corpse.Power = 2
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Bot1.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Black Lotus
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Diminish.Cast(Bot1.Battlefield.Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Power = 1
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Walking Corpse)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard.Walking Corpse#2.Power = 2
