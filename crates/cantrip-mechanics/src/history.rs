@@ -816,12 +816,18 @@ pub fn creatures_died_this_turn(q: &dyn Query, under: Option<PlayerId>) -> usize
 /// `matching` accepts: a creature judged as it last existed on the battlefield (CR 608.2h), so a "non-Zombie creature died" is one
 /// that was not a Zombie as it left. Undead Sprinter asks whether there was one.
 pub fn creatures_died_this_turn_that(q: &dyn Query, under: Option<PlayerId>, matching: impl Fn(&LastKnown) -> bool) -> usize {
-    q.history()
+    creatures_died_in(q.history(), q.state(), under, matching)
+}
+
+/// `creatures_died_this_turn_that` from the history and the state, for a static ability's condition, which reads them through the
+/// layers' view (CR 611.3a): Gimli, Mournful Avenger's "as long as two or more creatures died under your control this turn".
+pub fn creatures_died_in(history: History<'_>, state: &GameState, under: Option<PlayerId>, matching: impl Fn(&LastKnown) -> bool) -> usize {
+    history
         .select(EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).to(ZoneKind::Graveyard).this_turn())
         .filter(|r| {
             matches!(r.event, Event::ZoneChange { old, .. }
-                if q.state().last_known(old).is_some_and(|l| l.types.has(CardType::Creature) && matching(l))
-                    && under.is_none_or(|p| q.obj(old).controller == p))
+                if state.last_known(old).is_some_and(|l| l.types.has(CardType::Creature) && matching(l))
+                    && under.is_none_or(|p| state.obj(old).controller == p))
         })
         .count()
 }
