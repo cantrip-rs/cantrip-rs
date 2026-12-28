@@ -1,0 +1,80 @@
+# Oona, Queen of the Fae: "{X}{U/B}: Choose a color. Target opponent exiles the top X cards of their library..." X = 3 paid with
+# a hybrid {B}: a Counterspell, a Shadowmage Infiltrator (blue and black, counts) and a Memnite (colorless) are exiled, two
+# blue cards, two blue and black 1/1 Faerie Rogues with flying. The color is
+# chosen before any card is exiled. Then X = 0: nothing is exiled and no token made. Then X = 3 with two cards left: both are
+# exiled, and Grizzly Bears makes one for green.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Oona, Queen of the Fae
+Forest x20
+
+[Bot2 Deck]
+Forest x7
+Forest
+Counterspell
+Shadowmage Infiltrator
+Memnite
+Forest x2
+Grizzly Bears
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Oona, Queen of the Fae.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Oona, Queen of the Fae.Activate(Bot2; X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Exile.Count = 0
+Bot1.Colors(Blue)
+? Exile = Memnite; Shadowmage Infiltrator; Counterspell
+? Bot1.Battlefield.Faerie Rogue Token#2.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Oona, Queen of the Fae.Activate(Bot2; X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Exile.Count = 3
+? Bot1.Battlefield.Count = 8
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Oona, Queen of the Fae.Activate(Bot2; X: 3)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Green)
+
+[Expect]
+Turn = 5
+Bot2.Library.Count = 0
+Exile.Count = 5
+Bot1.Battlefield.Count = 9
+Bot1.Battlefield.Faerie Rogue Token#1.Colors = Black; Blue
+Bot1.Battlefield.Faerie Rogue Token#2.Keywords = Flying
+Bot1.Battlefield.Oona, Queen of the Fae.Keywords = Flying

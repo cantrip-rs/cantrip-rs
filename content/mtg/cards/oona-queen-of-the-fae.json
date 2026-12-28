@@ -1,0 +1,11 @@
+{
+  "name": "Oona, Queen of the Fae",
+  "manaCost": "{3}{U/B}{U/B}{U/B}",
+  "type": "Legendary Creature — Faerie Wizard",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\n{X}{U/B}: Choose a color. Target opponent exiles the top X cards of their library. For each card of the chosen color exiled this way, create a 1/1 blue and black Faerie Rogue creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
