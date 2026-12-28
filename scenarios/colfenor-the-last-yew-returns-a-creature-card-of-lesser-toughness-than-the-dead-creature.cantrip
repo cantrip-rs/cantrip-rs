@@ -1,0 +1,116 @@
+# Colfenor, the Last Yew: "Whenever Colfenor or another creature you control dies, return up to one other target creature
+# card with lesser toughness from your graveyard to your hand." Ashnod's Altar sacrifices: an Ornithopter (toughness 2)
+# finds nothing lesser; a Phyrexian Walker (3) may not take itself and returns the Ornithopter; a Memnite pumped to 4 by
+# Giant Growth, judged as it last was, could return the Walker and Bot1 chooses no target; Colfenor (7) dying returns
+# the Walker.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Ashnod's Altar
+Colfenor, the Last Yew
+Ornithopter
+Phyrexian Walker
+Memnite
+Mox Emerald
+Giant Growth
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Colfenor, the Last Yew.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Ornithopter)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Phyrexian Walker)
+! Bot1.Target(Phyrexian Walker)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Ornithopter.Power = 0
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Colfenor, the Last Yew)
+! Bot1.Target(Colfenor, the Last Yew)
+Bot1.Target(Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Phyrexian Walker.Power = 0
+Bot1.Graveyard.Memnite.Power = 1
+Stack.Count = 0
