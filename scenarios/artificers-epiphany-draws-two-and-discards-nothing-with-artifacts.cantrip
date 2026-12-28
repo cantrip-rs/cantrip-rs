@@ -1,0 +1,34 @@
+# "Draw two cards. If you control no artifacts, discard a card" (CR 121.1): Bot1 controls three Moxen, which are
+# artifacts, so it keeps the Swamp and the Forest it draws and discards nothing.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Artificer's Epiphany
+Island
+Island
+Island
+Swamp
+Forest
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Artificer's Epiphany.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Swamp; Forest
+Bot1.Graveyard = Artificer's Epiphany
