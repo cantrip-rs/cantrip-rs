@@ -1,0 +1,6 @@
+{
+  "name": "Valorous Charge",
+  "manaCost": "{1}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "White creatures get +2/+0 until end of turn."
+}
