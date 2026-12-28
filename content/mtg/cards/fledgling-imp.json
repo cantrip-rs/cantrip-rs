@@ -1,0 +1,8 @@
+{
+  "name": "Fledgling Imp",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Imp",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{B}, Discard a card: This creature gains flying until end of turn."
+}
