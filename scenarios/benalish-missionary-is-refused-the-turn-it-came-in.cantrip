@@ -1,0 +1,55 @@
+# Benalish Missionary's {T} cost needs it under Bot1's control since the start of Bot1's most recent turn (CR 302.6). Bot1 casts it on turn 5,
+# so on turn 6 its {T} cannot be paid, though {W} (Plains#2, untapped) and {1} (Island) are: the activation naming the blocked Llanowar Elves
+# is refused, and the Elves' 1 damage kills the blocking 1/1 Missionary.
+
+[Bot1 Deck]
+Plains x2
+Island
+Benalish Missionary
+Island x10
+[Bot2 Deck]
+Forest x2
+Llanowar Elves
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Hand.Benalish Missionary.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Benalish Missionary > Llanowar Elves)
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Benalish Missionary.Activate(Llanowar Elves; Cost: short)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main2]
+? Bot1.Graveyard = Benalish Missionary
+
+[Expect]
+Bot1.Graveyard = Benalish Missionary

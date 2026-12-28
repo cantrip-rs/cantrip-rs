@@ -1,0 +1,8 @@
+{
+  "name": "Benalish Missionary",
+  "manaCost": "{W}",
+  "type": "Creature — Human Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{W}, {T}: Prevent all combat damage that would be dealt by target blocked creature this turn."
+}
