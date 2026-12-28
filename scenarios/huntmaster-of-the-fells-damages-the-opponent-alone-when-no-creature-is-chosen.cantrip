@@ -1,0 +1,29 @@
+# "Up to one target creature": Ravager of the Fells deals 2 damage to Bot2, and Memnite, not chosen, is dealt none.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Huntmaster of the Fells
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Huntmaster of the Fells.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Target()
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Ravager of the Fells.Transformed = true
