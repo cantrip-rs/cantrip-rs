@@ -1,0 +1,6 @@
+{
+  "name": "Primeval Light",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all enchantments target player controls."
+}

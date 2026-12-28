@@ -1,0 +1,71 @@
+# Primeval Light ({3}{G}) targets Bot2 and destroys every enchantment that player controls (CR 701.8a): Bot2's Ashes of the Abhorrent
+# goes. Bot1's Ashes of the Abhorrent is not controlled by the target and stays.
+
+[Bot1 Deck]
+Plains
+Forest
+Ashes of the Abhorrent
+Primeval Light
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Plains
+Ashes of the Abhorrent
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate(Ability: {W})
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Hand.Ashes of the Abhorrent.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Plains.Activate(Ability: {W})
+Bot2.Battlefield.Forest.Activate(Ability: {G})
+Bot2.Hand.Ashes of the Abhorrent.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate(Ability: {W})
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+Bot1.Hand.Primeval Light.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Ashes of the Abhorrent; Forest; Forest; Forest; Plains
+Bot1.Graveyard = Primeval Light
+Bot2.Battlefield = Forest; Forest; Plains
+Bot2.Graveyard = Ashes of the Abhorrent
