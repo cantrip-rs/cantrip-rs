@@ -1,0 +1,54 @@
+# Jodah's Avenger's {0} ability gives shadow on turn 5 (CR 702.28, 611.2a) and, a new activation on turn 9, vigilance (CR 702.20).
+# On turn 9 the 3/3 attacks Bot2 unblocked for 3 (20 to 17) and is still untapped afterwards, because vigilance does not tap it;
+# the shadow from turn 5 has ended at cleanup (CR 514.2).
+
+[Bot1 Deck]
+Jodah's Avenger
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jodah's Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jodah's Avenger.Activate
+Bot1.Pass
+Bot1.Modes(Shadow)
+? Bot1.Battlefield.Jodah's Avenger.Keywords = Shadow
+[T5 Bot1.End]
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Jodah's Avenger.Activate
+Bot1.Pass
+Bot1.Modes(Vigilance)
+? Bot1.Battlefield.Jodah's Avenger.Keywords = Vigilance
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Jodah's Avenger > Bot2)
+[T9 Bot1.End]
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Jodah's Avenger.Tapped = false

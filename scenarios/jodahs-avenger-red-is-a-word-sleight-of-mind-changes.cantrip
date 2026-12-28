@@ -1,0 +1,44 @@
+# Jodah's Avenger: the "red" of "protection from red" is a color word of its text (CR 612.2). Sleight of Mind changes it to blue, so that choice gives
+# protection from blue.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Jodah's Avenger
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Jodah's Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Jodah's Avenger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Jodah's Avenger.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Protection from blue)
+
+[Expect]
+Bot1.Battlefield.Jodah's Avenger.ProtectionFrom = Blue
+Bot1.Battlefield.Jodah's Avenger.Power = 3
