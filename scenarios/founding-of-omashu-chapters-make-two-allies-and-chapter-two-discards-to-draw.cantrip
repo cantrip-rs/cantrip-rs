@@ -1,0 +1,79 @@
+# Founding of Omashu: cast on T5 with three Mountains, chapter I makes two 1/1 Ally tokens for Bot1. On T7 chapter II asks Bot1, who
+# accepts: a Plains goes to the graveyard and one is drawn, so the hand stays at six. Chapter III on T9 gives Bot1's two Allies +1/+0
+# until end of turn (2/1 each) but not Bot2's Llanowar Elves (1/1), and on T11 the Allies are back to 1/1. The Saga is sacrificed
+# after III, so the graveyard holds the discarded Plains and the Saga. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Founding of Omashu
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Founding of Omashu.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Founding of Omashu.Counters.Lore = 1
+? Bot1.Battlefield.Ally Token#1.Power = 1
+? Bot1.Battlefield.Ally Token#2.Power = 1
+? Bot1.Battlefield.Count = 6
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Founding of Omashu.Counters.Lore = 2
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard.Count = 1
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Founding of Omashu = (absent)
+? Bot1.Battlefield.Ally Token#1.Power = 2
+? Bot1.Battlefield.Ally Token#1.Toughness = 1
+? Bot1.Battlefield.Ally Token#2.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+[T11 Bot1.Main1]
+? Bot1.Battlefield.Ally Token#1.Power = 1
+? Bot1.Battlefield.Ally Token#2.Power = 1
+
+[Expect]
+Bot1.Battlefield.Founding of Omashu = (absent)
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Ally Token#1.Toughness = 1
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Stack.Count = 0

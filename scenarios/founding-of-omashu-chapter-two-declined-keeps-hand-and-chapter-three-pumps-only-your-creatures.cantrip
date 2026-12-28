@@ -1,0 +1,73 @@
+# Founding of Omashu: the same T5 cast, but on T7 Bot1 declines chapter II's discard. Nothing leaves the hand (six cards before and
+# after), and the graveyard stays empty until the Saga is sacrificed after III on T9. Chapter III makes Bot1's two Allies 2/1 and
+# leaves Bot2's Llanowar Elves a 1/1. In a two-player game Bot1 has the odd turns.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Founding of Omashu
+Plains
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Founding of Omashu.Cast
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ally Token#1.Power = 1
+? Bot1.Battlefield.Ally Token#2.Power = 1
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Founding of Omashu.Counters.Lore = 2
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard.Count = 0
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Founding of Omashu = (absent)
+? Bot1.Battlefield.Ally Token#1.Power = 2
+? Bot1.Battlefield.Ally Token#1.Toughness = 1
+? Bot1.Battlefield.Ally Token#2.Power = 2
+? Bot2.Battlefield.Llanowar Elves.Power = 1
+? Bot2.Battlefield.Llanowar Elves.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Founding of Omashu = (absent)
+Bot1.Graveyard = Founding of Omashu
+Bot1.Battlefield.Ally Token#2.Power = 2
+Bot2.Battlefield.Llanowar Elves.Power = 1
+Stack.Count = 0
