@@ -1,0 +1,6 @@
+{
+  "name": "Caltrops",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever a creature attacks, this artifact deals 1 damage to it."
+}
