@@ -1,0 +1,8 @@
+{
+  "name": "Eloise, Nephalia Sleuth",
+  "manaCost": "{3}{U}{B}",
+  "type": "Legendary Creature — Human Rogue",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever another creature you control dies, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a token, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)"
+}

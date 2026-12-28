@@ -1,0 +1,60 @@
+# Eloise, Nephalia Sleuth: "Whenever you sacrifice a token, surveil 1" is any token, not only a Clue (the ruling), and no
+# card. On turn 3 Ashnod's Altar sacrifices Memnite, a card: Eloise only investigates. Then it sacrifices a Goblin token from
+# Dragon Fodder: Eloise investigates and surveils.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Eloise, Nephalia Sleuth
+Ashnod's Altar
+Memnite
+Dragon Fodder
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Eloise, Nephalia Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ashnod's Altar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Memnite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token.Token = true
+? Bot1.Battlefield.Clue Token#2 = (absent)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ashnod's Altar.Activate(Sacrifice: Goblin Token)
+Bot1.Triggers(surveil; investigate)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clue Token#2.Token = true
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Arrange( | Island)
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#3 = (absent)
+Bot1.Graveyard = Island; Dragon Fodder; Memnite; Black Lotus; Black Lotus; Black Lotus
