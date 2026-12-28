@@ -1,0 +1,11 @@
+{
+  "name": "Plague Belcher",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Zombie Beast",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Menace\nWhen this creature enters, put two -1/-1 counters on target creature you control.\nWhenever another Zombie you control dies, each opponent loses 1 life.",
+  "keywords": [
+    "Menace"
+  ]
+}
