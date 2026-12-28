@@ -1,0 +1,6 @@
+{
+  "name": "Ghostly Visit",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target nonblack creature."
+}
