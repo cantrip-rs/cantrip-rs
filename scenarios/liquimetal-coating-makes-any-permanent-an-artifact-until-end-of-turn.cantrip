@@ -1,0 +1,58 @@
+# Liquimetal Coating: "{T}: Target permanent becomes an artifact in addition to its other types until end of turn" (CR 205.1b,
+# 613.1d). An artifact may be targeted (the ruling); a creature of the other player keeps its type and color (the ruling); and
+# the effect ends with the turn. A Forest made an artifact is still a Forest and taps for {G}.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Liquimetal Coating
+Forest x4
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Sapphire
+Grizzly Bears
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Liquimetal Coating.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Liquimetal Coating.Activate(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mox Ruby.Types = Artifact
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Liquimetal Coating.Activate(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+? Bot2.Battlefield.Grizzly Bears.Types = Creature; Artifact
+? Bot2.Battlefield.Grizzly Bears.Colors = Green
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Types = Creature
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Liquimetal Coating.Activate(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+? Turn = 5
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Forest.Types = Land; Artifact
+Bot1.Battlefield.Forest.Subtypes = Forest
+Bot1.Battlefield.Liquimetal Coating.Tapped = true
