@@ -1,0 +1,37 @@
+# Mind Knives: "Target opponent discards a card at random" (CR 701.9b). Bot2 holds seven cards, and face 3 of a die of
+# seven sides picks the third, Mountain. Bot2 chooses nothing.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mind Knives
+Swamp x20
+
+[Bot2 Deck]
+Island
+Forest
+Mountain
+Plains
+Swamp
+Island
+Island
+Island x13
+
+[Dice]
+3
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mind Knives.Cast(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand = Island; Forest; Plains; Swamp; Island; Island
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard = Mind Knives

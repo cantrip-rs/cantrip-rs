@@ -1,0 +1,6 @@
+{
+  "name": "Mind Knives",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent discards a card at random."
+}

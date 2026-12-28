@@ -1,0 +1,27 @@
+# Mind Knives targets an opponent (CR 115.1). With {B}{W} in the pool, enough for its {1}{B}, the cast on Bot1 itself is
+# refused.
+
+[Bot1 Deck]
+Mind Knives
+Mox Jet
+Mox Pearl
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Mind Knives.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot1.Graveyard.Count = 0
