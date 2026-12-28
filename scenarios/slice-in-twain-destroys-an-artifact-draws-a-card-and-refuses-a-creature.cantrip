@@ -1,0 +1,71 @@
+# Slice in Twain ({2}{G}{G}) is cast by Bot1 on T7 with four Forests. The refused target is Bot2's Grizzly Bears, which is neither an artifact
+# nor an enchantment. The accepted target is Bot2's Memnite; Bot1 then draws a card. Bot1 starts with 7 cards and ends at 6.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Slice in Twain
+Plains
+Plains
+Forest x20
+
+[Bot2 Deck]
+Forest
+Memnite
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate(Ability: {G})
+Bot1.Battlefield.Forest#2.Activate(Ability: {G})
+Bot1.Battlefield.Forest#3.Activate(Ability: {G})
+Bot1.Battlefield.Forest#4.Activate(Ability: {G})
+! Bot1.Hand.Slice in Twain.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Hand.Slice in Twain.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 7
+Bot1.Battlefield = Forest; Forest; Forest; Forest
+Bot1.Graveyard = Slice in Twain
+Bot1.Hand.Count = 6
+Bot2.Battlefield = Forest; Forest; Forest; Grizzly Bears
+Bot2.Graveyard = Memnite

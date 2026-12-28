@@ -1,0 +1,6 @@
+{
+  "name": "Slice in Twain",
+  "manaCost": "{2}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment.\nDraw a card."
+}
