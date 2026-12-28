@@ -1,0 +1,23 @@
+# It enters tapped and chooses a color other than blue; it then adds blue or that color.
+
+[Bot1 Deck]
+Thriving Isle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Thriving Isle.Play
+! Bot1.Colors(Blue)
+Bot1.Colors(Red)
+? Bot1.Battlefield.Thriving Isle.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Thriving Isle.Activate(Color: Red)
+? Bot1.Mana = {R}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Thriving Isle.Activate(Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Thriving Isle.Tapped = true
