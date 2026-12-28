@@ -1,0 +1,8 @@
+{
+  "name": "Rowan's Stalwarts",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Human Knight",
+  "power": 5,
+  "toughness": 2,
+  "oracleText": "When this creature enters, you may search your library and/or graveyard for a card named Rowan, Fearless Sparkmage, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
