@@ -1,0 +1,63 @@
+# Stomp and Howl: "Destroy target artifact and target enchantment." The first target refuses Bot2's Pacifism and the second
+# refuses Bot2's Ornithopter; each has two legal targets beside the refused one.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 11; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Stomp and Howl
+Forest x20
+
+[Bot2 Deck]
+Gleemox x6
+Pacifism
+Wild Growth
+Island
+Ornithopter
+Darksteel Ingot
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Hand.Stomp and Howl.Cast
+! Bot1.Target(Bot2.Battlefield.Pacifism)
+Bot1.Target(Bot2.Battlefield.Gleemox#1)
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Bot2.Battlefield.Wild Growth)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Wild Growth; Gleemox
