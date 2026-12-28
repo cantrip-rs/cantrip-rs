@@ -182,6 +182,11 @@ pub struct CastTerms {
     /// card rather than paying its mana cost" (The Infamous Cruelclaw). It is the one alternative cost of the cast (CR 118.9a),
     /// its X is 0 (CR 107.3b) and additional costs are paid as usual (CR 118.8); a cast it cannot pay for is not made.
     pub discard: u8,
+    /// Energy paid as the cost rather than the mana cost (CR 118.9, 107.14): "you may cast that card by paying an amount of {E}
+    /// equal to its mana value rather than paying its mana cost" (Amped Raptor), none of it for a mana value of 0. It is the
+    /// one alternative cost of the cast as `discard` is (CR 118.9a): its X is 0 (CR 107.3b), additional costs are paid as usual
+    /// (CR 118.8), and a cast its caster has too little energy for is not made (CR 118.3).
+    pub energy: Option<u32>,
     /// The generic mana of `instead` is a waterbend cost (CR 701.67a-b, 118.9): an untapped artifact or creature may be tapped
     /// for each of it, and paying it is a waterbend (CR 701.67c). Hama, the Bloodbender's "by waterbending {X} rather than
     /// paying its mana cost".

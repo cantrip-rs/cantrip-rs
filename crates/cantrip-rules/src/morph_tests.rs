@@ -1085,10 +1085,13 @@ fn a_land_on_top_of_the_library_is_offered_as_what_each_permission_allows() {
 fn a_cast_as_an_effect_resolves_has_the_face_down_way_apart_and_only_for_the_cards_own_costs() {
     let free = CastTerms { instead: Some(ManaCost::ZERO), ..CastTerms::default() };
     let discarding = CastTerms { discard: 1, ..CastTerms::default() };
+    let energy = CastTerms { energy: Some(0), ..CastTerms::default() };
     for (def, terms, mana, expected) in [
         (&CAVERN, CastTerms::default(), 0, &[(1, 0)][..]),
         (&CAVERN, free, 0, &[][..]),
         (&CAVERN, discarding, 0, &[][..]),
+        (&CAVERN, energy, 0, &[][..]),
+        (&SKYWARDEN, energy, 0, &[(0, 5)][..]),
         (&FILLER, CastTerms::default(), 0, &[][..]),
         (&SKYWARDEN, CastTerms::default(), 0, &[(0, 5), (1, 0)][..]),
         (&SKYWARDEN, free, 0, &[(0, 5)][..]),
