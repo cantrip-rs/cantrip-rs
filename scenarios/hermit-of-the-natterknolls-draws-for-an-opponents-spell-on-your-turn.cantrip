@@ -1,0 +1,56 @@
+# One card for a spell an opponent casts during your turn; a spell of your own and one cast on the opponent's own turn draw nothing
+# (CR 603.2). The Shock cast on your turn is countered and draws all the same.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Ruby
+Hermit of the Natterknolls
+Memnite
+Mox Sapphire
+Island
+Counterspell
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shock
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hermit of the Natterknolls.Cast
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 3
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 4
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+? Bot1.Hand.Count = 2
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Counterspell.Cast(Stack.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand.Count = 2
+Bot2.Graveyard = Shock; Shock
