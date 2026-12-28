@@ -1,0 +1,48 @@
+# Aurochs Herd, {5}{G} 4/4 trample: "When this creature enters, you may search your library for an Aurochs card, reveal it, put it
+# into your hand, then shuffle." Turn 1 Bot1 casts four Moxen and plays a Forest; turn 3 Bot1 plays an Island and pays six mana for the Herd.
+# A Forest card is refused (it is not an Aurochs); the Aurochs in the library is found, revealed and shuffled in.
+
+[Bot1 Deck]
+Aurochs Herd
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Forest
+Island
+Forest
+Aurochs
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aurochs Herd.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Forest)
+Bot1.Search(Aurochs)
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Mox Pearl; Mox Sapphire; Mox Jet; Island; Aurochs Herd
+Bot1.Hand = Forest; Aurochs
+Bot1.Revealed = Aurochs
+Bot1.Library.Count = 20
+Bot1.Shuffles = 1
+Bot2.Shuffles = 0

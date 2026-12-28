@@ -1,0 +1,11 @@
+{
+  "name": "Aurochs Herd",
+  "manaCost": "{5}{G}",
+  "type": "Creature — Aurochs",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen this creature enters, you may search your library for an Aurochs card, reveal it, put it into your hand, then shuffle.\nWhenever this creature attacks, it gets +1/+0 until end of turn for each other attacking Aurochs.",
+  "keywords": [
+    "Trample"
+  ]
+}
