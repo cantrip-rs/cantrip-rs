@@ -1,0 +1,12 @@
+{
+  "name": "Motivated Pony",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Horse",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample, haste\nWhenever this creature attacks, attacking creatures get +1/+1 until end of turn. If a Food entered the battlefield under your control this turn, untap those creatures and they get an additional +2/+2 until end of turn.",
+  "keywords": [
+    "Trample",
+    "Haste"
+  ]
+}

@@ -1,0 +1,81 @@
+# Motivated Pony (trample, haste): attacking creatures get +1/+1. Turn 1 with no Food: the Pony is a 4/4 and stays
+# tapped. Bot1 then casts a Gingerbrute, a Food creature; on turn 3 that was last turn's, so the Pony and the Memnite get
+# +1/+1 only. On turn 5 a second Gingerbrute entered that turn, and it still did once it is dead: both attackers untap and get +3/+3 in all, while the
+# Gingerbrute that stays home gets nothing.
+
+[Variant]
+Bot1: hand 9; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Motivated Pony
+Memnite
+Gingerbrute
+Gingerbrute
+Mox Ruby
+Lightning Bolt
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot2: 30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Motivated Pony.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Motivated Pony > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Motivated Pony.Power = 4
+? Bot1.Battlefield.Motivated Pony.Tapped = true
+[T1 Bot1.Main2]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gingerbrute.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Motivated Pony > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Motivated Pony.Power = 4
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gingerbrute.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Gingerbrute#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 4
+Bot1.Attack(Motivated Pony > Bot2; Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Motivated Pony.Power = 6
+? Bot1.Battlefield.Motivated Pony.Toughness = 6
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Motivated Pony.Tapped = false
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Gingerbrute.Power = 1
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Motivated Pony.Power = 3
