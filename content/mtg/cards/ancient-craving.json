@@ -1,0 +1,6 @@
+{
+  "name": "Ancient Craving",
+  "manaCost": "{3}{B}",
+  "type": "Sorcery",
+  "oracleText": "You draw three cards and you lose 3 life."
+}
