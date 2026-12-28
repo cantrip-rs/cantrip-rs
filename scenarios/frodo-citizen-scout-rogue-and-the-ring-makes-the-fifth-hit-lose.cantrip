@@ -1,0 +1,74 @@
+# Frodo, Sauron's Bane. The {B}{B}{B} ability does nothing while he is a Citizen (ruling of 2023-06-16). {W/B}{W/B} makes him a
+# Halfling Scout, 2/3 with lifelink (Citizen is gone); {B}{B}{B} then makes him a Halfling Rogue, keeping 2/3 and lifelink, and {W/B}{W/B} then does nothing. Each hit
+# with fewer than four temptations tempts Bot1 (turns 5, 7, 9, 11); the fifth (turn 13) makes Bot2 lose the game.
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Jet
+Mox Jet
+Frodo, Sauron's Bane
+Plains x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frodo, Sauron's Bane.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Frodo, Sauron's Bane.Activate(Ability: {B}{B}{B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frodo, Sauron's Bane.Subtypes = Citizen; Halfling
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Frodo, Sauron's Bane.Activate(Ability: {W/B}{W/B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frodo, Sauron's Bane.Subtypes = Halfling; Scout
+? Bot1.Battlefield.Frodo, Sauron's Bane.Power = 2
+? Bot1.Battlefield.Frodo, Sauron's Bane.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Frodo, Sauron's Bane.Activate(Ability: {B}{B}{B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frodo, Sauron's Bane.Subtypes = Halfling; Rogue
+? Bot1.Battlefield.Frodo, Sauron's Bane.Power = 2
+? Bot1.Battlefield.Frodo, Sauron's Bane.Keywords = Lifelink
+Bot1.Attack(Frodo, Sauron's Bane > Bot2)
+[T7 Bot1.Main1]
+Bot1.Attack(Frodo, Sauron's Bane > Bot2)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Frodo, Sauron's Bane.Activate(Ability: {W/B}{W/B})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Frodo, Sauron's Bane.Subtypes = Halfling; Rogue
+Bot1.Attack(Frodo, Sauron's Bane > Bot2)
+[T11 Bot1.Main1]
+Bot1.Attack(Frodo, Sauron's Bane > Bot2)
+[T13 Bot1.Main1]
+? Bot2.Life = 12
+Bot1.Attack(Frodo, Sauron's Bane > Bot2)
+[T13 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Status = Lost
+Bot2.LostTo = Effect
