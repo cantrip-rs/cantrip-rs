@@ -1,0 +1,51 @@
+# Hunters' Feast ({3}{G}, sorcery): "Any number of target players each gain 6 life." Here Bot1 chooses just one target, Bot2. Only Bot2
+# gains 6 (26). Bot1 and Bot3 stay at 20.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Forest
+Hunters' Feast
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Hunters' Feast.Cast
+Bot1.Target(Bot2)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 26
+Bot3.Life = 20
+Stack.Count = 0
