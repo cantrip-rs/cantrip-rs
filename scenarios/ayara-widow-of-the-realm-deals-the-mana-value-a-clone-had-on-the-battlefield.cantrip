@@ -1,0 +1,52 @@
+# X is the sacrificed permanent's mana value as it last was on the battlefield (CR 608.2h): Clone, a copy of Walking Corpse, had 2, not
+# the 4 it has in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Ayara, Widow of the Realm
+Mox Sapphire
+Sol Ring
+Clone
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Walking Corpse
+Swamp x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ayara, Widow of the Realm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Walking Corpse.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Walking Corpse)
+Bot1.Battlefield.Ayara, Widow of the Realm.Activate(Bot2; Ability: Sacrifice; Sacrifice: Walking Corpse)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot1.Graveyard = Clone; Black Lotus

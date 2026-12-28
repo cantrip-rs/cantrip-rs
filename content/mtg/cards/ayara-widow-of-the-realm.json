@@ -1,0 +1,19 @@
+{
+  "name": "Ayara, Widow of the Realm",
+  "manaCost": "{1}{B}{B}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{T}, Sacrifice another creature or artifact: Ayara deals X damage to target opponent or battle and you gain X life, where X is the sacrificed permanent's mana value.\n{5}{R/P}: Transform Ayara. Activate only as a sorcery. ({R/P} can be paid with either {R} or 2 life.)",
+  "backFace": {
+    "name": "Ayara, Furnace Queen",
+    "colorIndicator": [
+      "Black",
+      "Red"
+    ],
+    "type": "Legendary Creature — Phyrexian Elf Noble",
+    "power": 4,
+    "toughness": 4,
+    "oracleText": "At the beginning of combat on your turn, return up to one target artifact or creature card from your graveyard to the battlefield. It gains haste. Exile it at the beginning of the next end step."
+  }
+}

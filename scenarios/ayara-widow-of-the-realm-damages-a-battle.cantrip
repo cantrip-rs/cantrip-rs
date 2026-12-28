@@ -1,0 +1,42 @@
+# "Target opponent or battle": the sacrificed Sol Ring's mana value of 1 takes one defense counter off Invasion of Zendikar, and its
+# controller gains 1 life. Ayara's controller is no legal target, nor is Mox Emerald.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Sol Ring
+Ayara, Widow of the Realm
+Invasion of Zendikar
+Mox Emerald
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Ayara, Widow of the Realm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Invasion of Zendikar.Cast
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Invasion of Zendikar.Counters.Defense = 3
+! Bot1.Battlefield.Ayara, Widow of the Realm.Activate(Bot1; Ability: Sacrifice)
+! Bot1.Battlefield.Ayara, Widow of the Realm.Activate(Bot1.Battlefield.Mox Emerald; Ability: Sacrifice)
+Bot1.Battlefield.Ayara, Widow of the Realm.Activate(Bot1.Battlefield.Invasion of Zendikar; Ability: Sacrifice; Sacrifice: Sol Ring)
+[T3 Bot1.End]
+
+[Expect]
+Bot1.Battlefield.Invasion of Zendikar.Counters.Defense = 2
+Bot1.Life = 21
+Bot2.Life = 20
