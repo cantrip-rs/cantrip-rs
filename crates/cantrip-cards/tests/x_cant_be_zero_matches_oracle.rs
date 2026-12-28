@@ -7,7 +7,8 @@
 //!   the X of its mana cost, where the mana cost has an {X}: the card's own flag;
 //! - "Kicker {X}. X can't be 0." governs the kicker's X: the card's own flag, and its kicker has an {X};
 //! - an activated ability's line ("{X}{G}: ... X can't be 0.") governs that ability's X: the ability whose text says it
-//!   has the flag, and its activation cost has an {X} in mana; a suspend cost's X ("Suspend X-{X}{W}{W}. X can't be 0.") is
+//!   has the flag, and its activation cost has an {X} in mana, or takes X objects as one part of it ("Sacrifice X artifacts: ...
+//!   X can't be 0.", Ruthless Technomancer: `measured`); a suspend cost's X ("Suspend X-{X}{W}{W}. X can't be 0.") is
 //!   read the same way, suspend being a special action the card lists among its abilities - and the card has its own flag
 //!   too, for the X of that cost where the card is cast for it (The Face of Boe, CR 118.9);
 //! - a modal activated ability ("{X}, Remove X +1/+1 counters from Marath: Choose one -" and its modes) announces one X for the
@@ -20,7 +21,7 @@
 //! - any other X the sentence governs has no flag yet, and a card that prints one fails here until one is built for it:
 //!   the X of a mode of a spell or of a triggered ability ("• Put X +1/+1 counters ... X can't be 0."), the {X}
 //!   in the mana of one way of casting it only ("If you cast this spell this way, X can't be 0."),
-//!   an activation cost's X that is not mana ("Sacrifice X artifacts: ... X can't be 0.", Ruthless Technomancer).
+//!   an activation cost's X that is neither mana nor a number of permanents sacrificed ("Pay X life: ... X can't be 0.").
 //!
 //! The other way round, no card and no ability declares the flag without saying the words.
 
@@ -33,7 +34,7 @@ enum Governs {
     ManaCost,
     /// The X of its kicker.
     Kicker,
-    /// The X of an activated ability's mana cost.
+    /// The X of an activated ability's cost: in its mana, or the number of permanents it sacrifices.
     Ability,
     /// The X of one way of casting it, which is no mana of its cost.
     Way,
@@ -102,7 +103,8 @@ fn governs(line: &str, mana_x: bool) -> Governs {
     }
     // An activated ability's line: its cost before ": " (not a quoted ability another object gets).
     if let Some(colon) = line.find(": ").filter(|&colon| !line[..colon].contains('"')) {
-        return if line[..colon].contains("{x}") { Governs::Ability } else { Governs::Uncovered };
+        let cost = &line[..colon];
+        return if cost.contains("{x}") || cost.split(", ").any(|part| part.starts_with("sacrifice x ")) { Governs::Ability } else { Governs::Uncovered };
     }
     if mana_x { Governs::ManaCost } else { Governs::Uncovered }
 }
@@ -143,8 +145,8 @@ fn x_cant_be_zero_is_declared_exactly_where_the_oracle_text_says_it() {
             if a.x_cant_be_zero != says_it {
                 wrong.push(format!("{}: the ability \"{}\" has x_cant_be_zero {}, its text {}", card.name, a.text, a.x_cant_be_zero, if says_it { "says it" } else { "doesn't" }));
             }
-            if a.x_cant_be_zero && a.cost.mana.x == 0 {
-                wrong.push(format!("{}: the ability \"{}\" can't have X 0 with no {{X}} in its cost", card.name, a.text));
+            if a.x_cant_be_zero && a.cost.mana.x == 0 && !a.cost.parts.iter().any(|part| part.x) {
+                wrong.push(format!("{}: the ability \"{}\" can't have X 0 with no X in its cost", card.name, a.text));
             }
         }
         if abilities_saying != lines_for_abilities {
@@ -182,7 +184,11 @@ fn each_x_cant_be_zero_line_is_read_as_the_x_it_governs() {
         ("Suspend X\u{2014}{X}{W}{W}. X can't be 0.", false, Governs::Ability),
         ("Flashback\u{2014}{3}{R}, Remove X loyalty counters from among planeswalkers you control. If you cast this spell this way, X can't be 0.", true, Governs::Way),
         ("Flashback {X}{R}. If you cast this spell this way, X can't be 0.", true, Governs::Uncovered),
-        ("{2}{B}, Sacrifice X artifacts: Return target creature card with power X or less from your graveyard to the battlefield. X can't be 0.", false, Governs::Uncovered),
+        ("{2}{B}, Sacrifice X artifacts: Return target creature card with power X or less from your graveyard to the battlefield. X can't be 0.", false, Governs::Ability),
+        ("Sacrifice X artifacts: Draw a card. X can't be 0.", false, Governs::Ability),
+        // An X of the cost that is no number of permanents, and one only the effect has.
+        ("{2}{B}, Pay X life: Draw X cards. X can't be 0.", false, Governs::Uncovered),
+        ("{2}{B}, Sacrifice an artifact: Draw X cards. X can't be 0.", false, Governs::Uncovered),
         ("Draw X cards. X can't be 0.", false, Governs::Uncovered),
     ] {
         assert_eq!(governs(&lines(line)[0], mana_x), governs_x, "{line}");
