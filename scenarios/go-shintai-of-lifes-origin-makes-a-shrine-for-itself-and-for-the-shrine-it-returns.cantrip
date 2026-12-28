@@ -1,0 +1,82 @@
+# Go-Shintai entering makes a Shrine token, and the token, though a Shrine entering, makes none (nontoken). On turn 7, free of
+# summoning sickness, {W}{U}{B}{R}{G} and {T} returns the Shrine card Go-Shintai of Lost Wisdom (Grizzly Bears, no enchantment
+# card, is refused), and it entering makes a second token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Emerald
+Go-Shintai of Life's Origin
+Entomb
+Entomb
+Black Lotus
+Go-Shintai of Lost Wisdom
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Go-Shintai of Life's Origin.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Go-Shintai of Life's Origin; Mox Emerald; Shrine Token
+? Bot1.Battlefield.Go-Shintai of Life's Origin.Types = Enchantment; Creature
+? Bot1.Battlefield.Go-Shintai of Life's Origin.Subtypes = Shrine
+? Bot1.Battlefield.Go-Shintai of Life's Origin.Power = 3
+? Bot1.Battlefield.Go-Shintai of Life's Origin.Toughness = 4
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Go-Shintai of Lost Wisdom)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Grizzly Bears)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Go-Shintai of Life's Origin.Activate(Bot1.Graveyard.Grizzly Bears)
+Bot1.Battlefield.Go-Shintai of Life's Origin.Activate(Bot1.Graveyard.Go-Shintai of Lost Wisdom)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Go-Shintai of Life's Origin.Tapped = true
+Bot1.Battlefield.Shrine Token#1.Power = 1
+Bot1.Battlefield.Shrine Token#1.Toughness = 1
+Bot1.Battlefield.Shrine Token#1.Types = Enchantment; Creature
+Bot1.Battlefield.Shrine Token#1.Subtypes = Shrine
+Bot1.Battlefield = Go-Shintai of Life's Origin; Go-Shintai of Lost Wisdom; Mox Emerald; Mox Jet; Mox Pearl; Mox Ruby; Mox Sapphire; Shrine Token; Shrine Token

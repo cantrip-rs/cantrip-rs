@@ -1,0 +1,39 @@
+# A token copy of Go-Shintai triggers its own ability as it enters (the ruling), though the first Go-Shintai, watching for another
+# nontoken Shrine, does not trigger for it: one more Shrine token. The legend rule then leaves one Go-Shintai (CR 704.5j).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Go-Shintai of Life's Origin
+Cackling Counterpart
+Swamp x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Go-Shintai of Life's Origin.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield = Go-Shintai of Life's Origin; Mox Emerald; Shrine Token
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cackling Counterpart.Cast(Bot1.Battlefield.Go-Shintai of Life's Origin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Go-Shintai of Life's Origin#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Go-Shintai of Life's Origin; Mox Emerald; Shrine Token; Shrine Token
