@@ -1,0 +1,6 @@
+{
+  "name": "Dromoka's Command",
+  "manaCost": "{G}{W}",
+  "type": "Instant",
+  "oracleText": "Choose two —\n• Prevent all damage target instant or sorcery spell would deal this turn.\n• Target player sacrifices an enchantment of their choice.\n• Put a +1/+1 counter on target creature.\n• Target creature you control fights target creature you don't control."
+}

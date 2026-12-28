@@ -1,0 +1,82 @@
+# Dromoka's Command (CR 701.21a, 615.1), first and second modes: Bot2's Lightning Bolt aimed at Bot1 is prevented, and Bot2
+# sacrifices the enchantment of its choice out of two. The modes are two
+# different ones, each with a legal target (with no spell on the stack the first can't be chosen), and a player with no enchantment
+# may be the second's target (the rulings).
+
+[Bot1 Deck]
+Dromoka's Command
+Dromoka's Command
+Mox Emerald
+Mox Pearl
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Gleemox x3
+Lightning Bolt
+Glorious Anthem
+Crusade
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Hand.Crusade.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dromoka's Command.Cast
+! Bot1.Modes(1; 1)
+Bot1.Modes(Prevent; sacrifices)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Crusade)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dromoka's Command.Cast
+! Bot1.Modes(Prevent; counter)
+Bot1.Modes(sacrifices; counter)
+Bot1.Target(Bot1)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Glorious Anthem.Types = Enchantment
+Bot2.Graveyard = Lightning Bolt; Crusade

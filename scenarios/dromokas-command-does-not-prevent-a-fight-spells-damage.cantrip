@@ -1,0 +1,66 @@
+# A spell that makes creatures fight is not the source of their damage (the ruling): Bot2's Bushwhack, its damage prevented, still
+# has Hill Giant and Grizzly Bears fight. Dromoka's Command's other mode puts a counter on Bot1's Bears first, making it 3/3, so
+# both die.
+
+[Bot1 Deck]
+Dromoka's Command
+Mox Emerald
+Mox Pearl
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Hill Giant
+Bushwhack
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Bushwhack.Cast
+Bot2.Modes(fights)
+Bot2.Target(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dromoka's Command.Cast
+Bot1.Modes(Prevent; counter)
+Bot1.Target(Stack.Bushwhack)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Graveyard = Hill Giant; Bushwhack; Black Lotus
+Bot1.Graveyard = Grizzly Bears; Dromoka's Command; Black Lotus

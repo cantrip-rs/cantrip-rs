@@ -1,0 +1,54 @@
+# Dromoka's Command, third and fourth modes, done in printed order (CR 608.2c, the ruling): the counter makes Grizzly Bears 3/3
+# before it fights Hill Giant (3/3), so both die; fighting first would leave the Giant alive.
+
+[Bot1 Deck]
+Dromoka's Command
+Mox Emerald
+Mox Pearl
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dromoka's Command.Cast
+Bot1.Modes(3; 4)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Grizzly Bears; Dromoka's Command; Black Lotus
+Bot2.Graveyard = Hill Giant; Black Lotus
