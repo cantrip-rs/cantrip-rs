@@ -1,0 +1,55 @@
+# Ashaya makes Bot1's nontoken creatures Forest lands, so Harvester Druid's "any color that a land you control could produce"
+# counts Radha. What Radha could produce includes the {R}{R} its attack trigger would add if it resolved now (CR 106.7), though
+# that is no mana ability (CR 605.1b): the Druid adds {R}, and white, which no land of Bot1's could produce, is refused.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Black Lotus
+Black Lotus
+Radha, Heir to Keld
+Harvester Druid
+Ashaya, Soul of the Wild
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Radha, Heir to Keld.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Harvester Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ashaya, Soul of the Wild.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Radha, Heir to Keld.Types = Creature; Land
+? Bot1.Mana =
+! Bot1.Battlefield.Harvester Druid.Activate(Ability: Add one mana of any color; Color: White)
+Bot1.Battlefield.Harvester Druid.Activate(Ability: Add one mana of any color; Color: Red)
+? Bot1.Mana = {R}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Harvester Druid.Tapped = true
