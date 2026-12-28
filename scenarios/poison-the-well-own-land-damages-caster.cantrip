@@ -1,0 +1,24 @@
+# Poison the Well aimed at Bot1's own Island: the land is destroyed and the 2 damage goes to Bot1, its controller (CR 608.2h).
+# Bot1 goes from 20 to 18; Bot2 stays at 20.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Poison the Well
+Island x20
+[Bot2 Deck]
+Forest x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Poison the Well.Cast(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
