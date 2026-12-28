@@ -1,0 +1,51 @@
+# It enters tapped. "Activate only if you control two or more black permanents": one is not enough, and an opponent's black
+# creature does not count. Each opponent loses 1 life.
+
+[Bot1 Deck]
+Leechridden Swamp
+Mox Jet
+Mox Jet
+Typhoid Rats
+Typhoid Rats
+Swamp x20
+
+[Bot2 Deck]
+Typhoid Rats
+Mox Jet
+Swamp x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Leechridden Swamp.Play
+? Bot1.Battlefield.Leechridden Swamp.Tapped = true
+? Bot1.Battlefield.Leechridden Swamp.Subtypes = Swamp
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Typhoid Rats.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#1.Activate
+! Bot1.Battlefield.Leechridden Swamp.Activate(Ability: loses)
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Leechridden Swamp.Activate(Ability: loses)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
