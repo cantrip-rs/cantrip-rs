@@ -1,6 +1,7 @@
 //! Affinity (CR 702.41a): affinity for artifacts (Emry, Lurker of the Loch and Thoughtcast, and Sami, Wildcat Captain's spells you cast) and for a basic land type
 //! (Sapling Nursery's Forests), a creature type (Scales of Shale's Lizards), creatures (Witherbloom, the Balancer) and
-//! artifact creatures (Borg Cube, Urza, Chief Artificer), outlaws (Hellspur Brute) and planeswalkers (Tomik, Wielder of Law).
+//! artifact creatures (Borg Cube, Urza, Chief Artificer), outlaws (Hellspur Brute), planeswalkers (Tomik, Wielder of Law) and Auras
+//! (the enchantment spells of Pearl-Ear, Imperial Advisor's controller).
 
 use cantrip_api::*;
 
@@ -72,6 +73,18 @@ pub fn instants_and_sorceries_you_cast_have_affinity_for_creatures(q: &dyn Query
         return CostDelta::NONE;
     }
     for_creatures(q, source, player, costed, &[])
+}
+
+/// "Enchantment spells you cast have affinity for Auras" (CR 702.41a, 702.41b, 604.1): a static ability of the source, asked as
+/// each spell is cast; only its controller's enchantment spells, one reduction for each source (two of them reduce twice, CR
+/// 702.41b), {1} for each Aura that player controls as it is cast, whatever it is attached to and whoever controls that; the
+/// generic part only (CR 118.7a). Pearl-Ear, Imperial Advisor prints it, as a cost change in `CardDef::cost_changes`.
+pub fn enchantment_spells_you_cast_have_affinity_for_auras(q: &dyn Query, source: ObjectId, player: PlayerId, costed: Costed, _: &[Target]) -> CostDelta {
+    let Costed::Spell(spell) = costed else { return CostDelta::NONE };
+    if player != q.controller(source) || !q.chars(spell).is(CardType::Enchantment) {
+        return CostDelta::NONE;
+    }
+    less_for_each_permanent(q, player, |id| q.chars(id).has_subtype(Subtype::Aura))
 }
 
 /// "Affinity for outlaws" (CR 702.41a, 700.12): this spell costs {1} less to cast for each outlaw its caster controls, as it is
