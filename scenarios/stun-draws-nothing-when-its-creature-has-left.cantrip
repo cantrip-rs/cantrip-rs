@@ -1,0 +1,41 @@
+# Omniscience makes every spell free. Bot1 aims Stun at its own Memnite, a legal target, and returns the Memnite to hand in
+# response: the only target is illegal, so the spell does nothing and no card is drawn (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Stun
+Memnite
+Unsummon
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stun.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack = Stun
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Memnite
+Bot1.Library.Count = 20

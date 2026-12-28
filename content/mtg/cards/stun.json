@@ -1,0 +1,6 @@
+{
+  "name": "Stun",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature can't block this turn.\nDraw a card."
+}
