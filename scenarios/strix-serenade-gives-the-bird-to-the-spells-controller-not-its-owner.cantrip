@@ -1,0 +1,47 @@
+# Bot2 casts Grizzly Bears, Bot1 takes control of the spell with Aethersnatch, and Bot2 counters it with Strix Serenade: the
+# spell's controller is Bot1, so the Bird is Bot1's, and the Bears goes to its owner Bot2's graveyard (CR 608.2h, 701.6a).
+
+[Bot1 Deck]
+Aethersnatch
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Strix Serenade
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Aethersnatch.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Strix Serenade.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Bird Token.Power = 2
+Bot2.Battlefield.Bird Token = (absent)
+Bot2.Graveyard = Strix Serenade; Grizzly Bears

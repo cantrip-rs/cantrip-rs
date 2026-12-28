@@ -1,0 +1,51 @@
+# Frenzied Baloth can't be countered: Strix Serenade resolves, Bot2 gets the Bird and the Baloth still enters (the card's
+# ruling). Then Bot2's Black Lotus: Bot1 answers its own Strix Serenade on the Lotus with Counterspell on the Lotus, so Strix
+# Serenade has no legal target and gives no second Bird (CR 608.2b).
+
+[Bot1 Deck]
+Strix Serenade
+Strix Serenade
+Counterspell
+Mox Sapphire
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Frenzied Baloth
+Grizzly Bears
+Black Lotus
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Frenzied Baloth.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Strix Serenade.Cast(Stack.Frenzied Baloth)
+Bot1.Pass
+Bot2.Pass
+? Stack = Frenzied Baloth
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Strix Serenade.Cast(Stack.Black Lotus)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Counterspell.Cast(Stack.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Frenzied Baloth.Power = 3
+Bot2.Battlefield.Bird Token.Power = 2
+Bot2.Battlefield.Count = 2
+Bot2.Graveyard = Black Lotus; Black Lotus

@@ -1,0 +1,70 @@
+# Strix Serenade is not offered against Glorious Anthem (an enchantment spell), then counters a Sol Ring, a Grizzly Bears and
+# a Jace Beleren, and each time Bot2, the spell's controller, gets a 2/2 blue Bird with flying (CR 701.6a, 111.2), 3/3 under
+# that Anthem.
+# Strix Serenade {U}: Instant - Counter target artifact, creature, or planeswalker spell. Its controller creates a 2/2 blue
+# Bird creature token with flying.
+
+[Bot1 Deck]
+Strix Serenade
+Strix Serenade
+Strix Serenade
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Glorious Anthem
+Sol Ring
+Grizzly Bears
+Black Lotus
+Jace Beleren
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+! Bot1.Hand.Strix Serenade.Cast
+Bot2.Pass
+Bot2.Hand.Sol Ring.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Strix Serenade.Cast(Stack.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Strix Serenade.Cast(Stack.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Jace Beleren.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Strix Serenade.Cast(Stack.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Bird Token#1.Power = 3
+Bot2.Battlefield.Bird Token#1.Toughness = 3
+Bot2.Battlefield.Bird Token#1.Colors = Blue
+Bot2.Battlefield.Bird Token#1.Keywords = Flying
+Bot2.Battlefield.Bird Token#3.Power = 3
+Bot2.Battlefield.Glorious Anthem.Tapped = false
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot1.Battlefield.Bird Token = (absent)
