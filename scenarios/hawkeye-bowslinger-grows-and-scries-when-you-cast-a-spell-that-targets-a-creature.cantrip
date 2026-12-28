@@ -1,0 +1,70 @@
+# Hawkeye, Bowslinger: "Whenever you cast a spell that targets a creature, put a +1/+1 counter on Hawkeye. Scry 1." Hawkeye is cast
+# on turn 1 with the three Moxen. Turn 3: Lightning Bolt at Bot1's own Ornithopter triggers it - a counter and a scry (the Island on
+# top goes to the bottom). Turn 5: Lightning Bolt at Bot2's Ornithopter also triggers it (any controller's creature), one more counter
+# and a scry (the Swamp on top stays on top).
+
+[Bot1 Deck]
+Hawkeye, Bowslinger
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Ornithopter
+Lightning Bolt
+Mountain
+Plains
+Island
+Lightning Bolt
+Swamp
+Plains
+Island
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hawkeye, Bowslinger.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hawkeye, Bowslinger.Counters.PlusOnePlusOne = 1
+? Bot1.Library = Lightning Bolt; Swamp; Plains; Island; Island
+? Bot1.Mana =
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp | )
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Library = Swamp; Plains; Island; Island
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Hawkeye, Bowslinger.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Hawkeye, Bowslinger.Keywords = Reach; Vigilance

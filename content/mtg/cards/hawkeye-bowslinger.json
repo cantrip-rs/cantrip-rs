@@ -1,0 +1,12 @@
+{
+  "name": "Hawkeye, Bowslinger",
+  "manaCost": "{2}{W}",
+  "type": "Legendary Creature — Human Archer Hero",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Reach, vigilance\nWhenever you cast a spell that targets a creature, put a +1/+1 counter on Hawkeye. Scry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+  "keywords": [
+    "Reach",
+    "Vigilance"
+  ]
+}

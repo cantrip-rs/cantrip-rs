@@ -1,0 +1,43 @@
+# Hawkeye, Bowslinger triggers on spells "you cast": Bot2's Shock at Hawkeye himself is alone on the stack, gives no counter and asks
+# Bot1 for no scry.
+
+[Bot1 Deck]
+Hawkeye, Bowslinger
+Black Lotus
+Plains
+Plains
+Plains
+Plains
+Plains
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Hawkeye, Bowslinger.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Hawkeye, Bowslinger)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot1.Battlefield.Hawkeye, Bowslinger.Damage = 2
+Bot1.Battlefield.Hawkeye, Bowslinger.Counters.PlusOnePlusOne = (absent)
+Bot1.Library.Top = Mountain
