@@ -1,0 +1,60 @@
+# Reclaiming Vines: "Destroy target artifact, enchantment, or land." Bot2's Ornithopter, an artifact, is destroyed; its
+# Llanowar Elves, none of the three, is refused.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 10; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Reclaiming Vines
+Forest x20
+
+[Bot2 Deck]
+Gleemox x6
+Llanowar Elves
+Island
+Wild Growth
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Wild Growth.Cast(Bot2.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+! Bot1.Hand.Reclaiming Vines.Cast(Bot2.Battlefield.Llanowar Elves)
+Bot1.Hand.Reclaiming Vines.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard = Reclaiming Vines

@@ -1,0 +1,6 @@
+{
+  "name": "Reclaiming Vines",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact, enchantment, or land."
+}
