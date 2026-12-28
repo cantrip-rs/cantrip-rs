@@ -1,0 +1,41 @@
+# Blistering Dieflyn's {B/R} ability cannot be paid with blue mana (CR 602.2b, 118.3): on turn 3 the only source is an Island, tapped into the pool, and the
+# activation is refused with Mana: short. A Mountain is then played and tapped, and the Dieflyn is 1/1 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Blistering Dieflyn
+Island
+Mountain
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Blistering Dieflyn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Blistering Dieflyn.Activate(Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Blistering Dieflyn.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blistering Dieflyn.Power = 1
+
+[Expect]
+Bot1.Battlefield.Blistering Dieflyn.Power = 1
+Bot1.Battlefield.Blistering Dieflyn.Toughness = 1
