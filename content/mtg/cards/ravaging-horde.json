@@ -1,0 +1,8 @@
+{
+  "name": "Ravaging Horde",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, destroy target land."
+}
