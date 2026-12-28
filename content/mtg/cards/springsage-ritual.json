@@ -1,0 +1,6 @@
+{
+  "name": "Springsage Ritual",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target artifact or enchantment. You gain 4 life."
+}
