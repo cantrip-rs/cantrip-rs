@@ -1,0 +1,11 @@
+{
+  "name": "Ethereal Elk",
+  "manaCost": "{3}{G}{G}",
+  "type": "Creature — Elk Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Trample\nWhen this creature enters, you may search your library and/or graveyard for a card named Vivien, Nature's Avenger, reveal it, and put it into your hand. If you search your library this way, shuffle.",
+  "keywords": [
+    "Trample"
+  ]
+}
