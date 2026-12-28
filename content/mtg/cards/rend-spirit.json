@@ -1,0 +1,6 @@
+{
+  "name": "Rend Spirit",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target Spirit."
+}

@@ -1,0 +1,40 @@
+# Rend Spirit ({2}{B}, "Destroy target Spirit."): "Spirit" alone means any permanent with that type, creature or not (CR 109.2). Firdoch Core, a
+# kindred artifact with changeling, is a Spirit but no creature, and is destroyed. Refused: Bot2's Mox Jet, an artifact with no Spirit type.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Pearl
+Rend Spirit
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Firdoch Core
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Firdoch Core.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Rend Spirit.Cast(Bot2.Battlefield.Mox Jet)
+Bot1.Hand.Rend Spirit.Cast(Bot2.Battlefield.Firdoch Core)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot2.Graveyard = Firdoch Core; Black Lotus
+Bot2.Battlefield = Mox Jet
+Bot1.Graveyard = Rend Spirit
