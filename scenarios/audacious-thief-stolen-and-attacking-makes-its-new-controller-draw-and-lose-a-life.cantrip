@@ -1,0 +1,45 @@
+# "Whenever this creature attacks, you draw a card and you lose 1 life" (CR 508.1m, 121.1, 119.3): "you" is the controller. Bot2 takes
+# Bot1's Thief with Act of Treason and attacks Bot1 with it: Bot2 draws one card and loses 1 life, and Bot1 takes its 2 power and
+# draws and loses nothing of its own.
+
+[Bot1 Deck]
+Black Lotus
+Audacious Thief
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Audacious Thief.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Audacious Thief)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 6
+? Bot2.Life = 20
+Bot2.Attack(Audacious Thief > Bot1)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 7
+? Bot2.Life = 19
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 19
+Bot2.Battlefield.Audacious Thief.Power = 2
+Bot2.Battlefield.Audacious Thief.Toughness = 2
+Bot2.Battlefield.Audacious Thief.Subtypes = Human; Rogue
+Bot2.Battlefield.Audacious Thief.Colors = Black
