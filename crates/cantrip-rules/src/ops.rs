@@ -2146,11 +2146,14 @@ enum CopyEntry {
     Own(Enters),
     /// Another permanent's static ability (`CardDef::enter_as_copy_rules`), and what it has it enter as a copy of.
     Rule(crate::static_rules::CopyEntryRule, ObjectId),
+    /// A resolved spell's or ability's "the next time" (`EffectKind::NextEnterAsCopies`), and what it has it enter as a copy of.
+    Next(cantrip_state::ContinuousEffect, CardId, ObjectId),
 }
 
 /// CR 616.1c, 616.1f: the replacements that have it enter as a copy apply first, one after another, until none is left: that of
-/// the text it would have, and those of other permanents' static abilities ("Creatures you control enter as a copy of this
-/// creature": Essence of the Wild), its controller choosing which is next while there are several (CR 616.1, `next_copy_entry`).
+/// the text it would have, those of other permanents' static abilities ("Creatures you control enter as a copy of this
+/// creature": Essence of the Wild), and those a resolved spell or ability made for the next entry (Mystic Reflection), its controller
+/// choosing which is next while there are several (CR 616.1, `next_copy_entry`).
 ///
 /// The text's own is its face's (Clone's, `CardDef::enters_as_copy`), the face that would be up as nothing has turned it over
 /// yet, or its copy's, where it is made as one (a token copy of a Clone) - and then that of what it has become a copy of (CR
@@ -2159,7 +2162,7 @@ enum CopyEntry {
 /// already copied: what has had its one opportunity (CR 614.5) is gone with the text it was part of. One that makes no copy -
 /// declined, with nothing to copy, or not a copy effect at all (Primal Clay's) - has had it, and its text is still there.
 ///
-/// A static ability's applies once (CR 614.5), and only where it does to the permanent as it then would exist: a Clever
+/// A static ability's or a resolved effect's applies once (CR 614.5), and only where it does to the permanent as it then would exist: a Clever
 /// Impersonator that already enters as a copy of an artifact is no creature entering.
 ///
 /// False once a static ability keeps it from entering as what it has become (`entry_forbidden`): nothing more modifies its entry
@@ -2167,12 +2170,27 @@ enum CopyEntry {
 fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bool> {
     let face = cx.cards().face(cx.s().obj(entering.object).card, entering.transformed);
     let rules = crate::static_rules::copy_entry_possible(cx);
+    let next = cx.s().effects.iter().any(|e| matches!(e.kind, EffectKind::NextEnterAsCopies { .. }));
     let mut applied: Vec<crate::static_rules::CopyEntryRule> = Vec::new();
+    // What an attempt that came to nothing noted of it is no part of this one.
+    let object = entering.object;
+    cx.g.next_copies.retain(|&(id, _)| id != object);
     let mut own_had_its_turn = false;
     loop {
         let own = cx.cards().get(entering_card(cx, entering)).enters_as_copy.filter(|_| !own_had_its_turn);
         let own = own.filter(|_| !lost_as_it_enters(cx, entering, may_lose)).map(CopyEntry::Own);
         let mut found: Vec<CopyEntry> = own.into_iter().collect();
+        if next {
+            let would = as_it_would_exist(cx, entering).chars;
+            if would.is(CardType::Creature) || would.is(CardType::Planeswalker) {
+                found.extend(cx.s().effects.iter().filter_map(|e| match e.kind {
+                    EffectKind::NextEnterAsCopies { card, original } if !cx.g.next_copies.contains(&(object, e.timestamp)) => {
+                        Some(CopyEntry::Next(*e, card, original))
+                    }
+                    _ => None,
+                }));
+            }
+        }
         if rules {
             let would = as_it_would_exist(cx, entering);
             let outer = cx.entering.replace(would);
@@ -2197,6 +2215,11 @@ fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bo
                 own_had_its_turn = false;
                 entering.enter_as_copy_of(original, cantrip_api::Query::copiable_values(&*cx, original), CopyAlso::NONE);
             }
+            CopyEntry::Next(effect, _, original) => {
+                cx.g.next_copies.push((object, effect.timestamp));
+                own_had_its_turn = false;
+                entering.enter_as_copy_of(original, cantrip_api::Query::copiable_values(&*cx, original), CopyAlso::NONE);
+            }
         }
         // The abilities it gained by the copy effect have the X they define, or 0 (CR 107.3j, an exception to 107.3i): not the X its
         // spell was cast with. Its copy effect's own X has been read by now (Altered Ego's counters, `CopyAlso::counters`).
@@ -2212,11 +2235,11 @@ fn enter_as_copies(cx: &mut Cx, entering: &mut Entering, may_lose: bool) -> R<bo
 }
 
 /// The one of `found` applied next: its controller chooses where there are several (CR 616.1, 616.1c). Those of static abilities
-/// that give the same copiable values are one choice, as each does the same whichever of them comes first.
+/// and resolved effects that give the same copiable values are one choice, as each does the same whichever of them comes first.
 fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<Option<CopyEntry>> {
     let values = |entry: &CopyEntry| match *entry {
         CopyEntry::Own(_) => None,
-        CopyEntry::Rule(_, original) => Some(cantrip_api::Query::copiable_values(&*cx, original)),
+        CopyEntry::Rule(_, original) | CopyEntry::Next(_, _, original) => Some(cantrip_api::Query::copiable_values(&*cx, original)),
     };
     let mut offered: Vec<CopyEntry> = Vec::with_capacity(found.len());
     for entry in found {
@@ -2231,10 +2254,30 @@ fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<O
     let of = |entry: &CopyEntry| match *entry {
         CopyEntry::Own(_) => (entering.object, entering_card(cx, entering)),
         CopyEntry::Rule(rule, _) => (rule.source, rule.card),
+        CopyEntry::Next(effect, card, _) => (effect.source, card),
     };
     let texts: Vec<(ObjectId, CardId, &'static str)> =
         offered.iter().map(of).map(|(id, card)| (id, card, replace::enters_hint(cx.cards().get(card)))).collect();
-    let words: Vec<Words> = texts.iter().map(|&(id, _, _)| cantrip_api::Query::words(&*cx, id)).collect();
+    // Two of the same card differ in the creature chosen for each (Mystic Reflection): the choice says which.
+    let hints = offered
+        .iter()
+        .zip(&texts)
+        .map(|(entry, &(_, _, hint))| match *entry {
+            CopyEntry::Next(_, _, original) => match cx.chars(original).name {
+                "" => format!("{hint} (Chosen: a creature with no name)").into(),
+                name => format!("{hint} (Chosen: {name})").into(),
+            },
+            _ => hint.into(),
+        })
+        .collect();
+    // A resolved effect's are those it was made with (CR 611.2c).
+    let words: Vec<Words> = offered
+        .iter()
+        .map(|entry| match entry {
+            CopyEntry::Next(effect, ..) => effect.words,
+            _ => cantrip_api::Query::words(&*cx, of(entry).0),
+        })
+        .collect();
     let hint_words: Vec<Option<(CardId, Words)>> = if words.iter().any(|w| !w.is_printed()) {
         texts.iter().zip(&words).map(|(&(_, card, _), &w)| (!w.is_printed()).then_some((card, w))).collect()
     } else {
@@ -2244,7 +2287,7 @@ fn next_copy_entry(cx: &mut Cx, entering: &Entering, found: &[CopyEntry]) -> R<O
         subject: Some(entering.object),
         life: None,
         sources: texts.iter().map(|&(id, _, _)| id).collect(),
-        hints: texts.iter().map(|&(_, _, hint)| hint.into()).collect(),
+        hints,
         hint_words,
         damage: None,
         turn: false, part: None,
@@ -2278,6 +2321,21 @@ fn in_entry_text(cx: &mut Cx, entering: &mut Entering, replacement: Enters) -> R
     }
     let words = cantrip_api::words_for_entry(cx.cards(), cx.s(), entering);
     Ok(cx.as_ability(entering.object, words, |cx| replacement(cx, entering))?)
+}
+
+/// The lasting "the next time ... enter as copies" effects that applied to `object`'s entry (`Game::next_copies`) are used up as it
+/// arrives (CR 611.2c, 614.5): all that enter with it have been worked out by then, before any of them arrived. The entry is the
+/// event that settles the game after them. An arrival only judged (`Arrival::Judged`) uses up nothing: the note has to last until its
+/// entry is worked out.
+fn next_copies_used(cx: &mut Cx, object: ObjectId) {
+    if cx.g.next_copies.is_empty() {
+        return;
+    }
+    let (used, left): (Vec<_>, Vec<_>) = std::mem::take(&mut cx.g.next_copies).into_iter().partition(|&(id, _)| id == object);
+    cx.g.next_copies = left;
+    if !used.is_empty() {
+        cx.st().effects_retain(|e| !matches!(e.kind, EffectKind::NextEnterAsCopies { .. }) || !used.iter().any(|&(_, t)| t == e.timestamp));
+    }
 }
 
 /// Applies a copy replacement to the entry (CR 616.1c, `CardDef::enters_as_copy`), noting the counters it gives it
@@ -2884,6 +2942,9 @@ fn arrive(cx: &mut Cx, entering: &Entering, arrival: Arrival, stamp: u32, told: 
     } = entering;
     #[cfg(test)]
     one_arrival_tests::judge_beforehand(cx, entering, arrival);
+    if arrival != Arrival::Judged {
+        next_copies_used(cx, object);
+    }
     let was = cx.s().obj(object).clone();
     let spell = cantrip_api::enters_as_spell(cx.s(), object);
     let mut new = Obj::new(was.card, was.owner, Zone::BATTLEFIELD);

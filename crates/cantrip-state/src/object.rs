@@ -2714,6 +2714,14 @@ pub enum EffectKind {
     /// read (`Query::replacement_player`): Lightning, Army of One's "that player", whom each of its effects is about. `None`
     /// for every other replacement effect.
     ReplacementRule { card: CardId, index: u8, value: u32, player: Option<PlayerId> },
+    /// "The next time one or more creatures or planeswalkers enter this turn, they enter as copies of the chosen creature" (CR
+    /// 611.2c, 614.1c, 616.1c, 707.5; Mystic Reflection): a copy replacement effect of the entries that come, whoever's they are,
+    /// made by a spell or ability of `card`. `original` is the chosen creature, whose copiable values are read as they enter - as it
+    /// last existed, if it has left (CR 608.2h). It applies to every creature and planeswalker that enters in the first event in which
+    /// any does (`ops::enter_as_copies`), and is used up by it. About no object, so it outlives its `affected` object, which is only the
+    /// source. It is in the core because `CardDef::enter_as_copy_rules` is: a permanent is judged as it would exist before the
+    /// other replacements of its entry are looked for.
+    NextEnterAsCopies { card: CardId, original: ObjectId },
     /// "You may play lands and cast spells from your graveyard" (CR 305.1, 601.3) for the effect's controller. About the
     /// player, and outlives its `affected` object, which is only the source.
     PlayFromGraveyard,
@@ -2945,6 +2953,7 @@ impl EffectKind {
                 | EffectKind::CantCastSpellsFrom(..)
                 | EffectKind::PlayerCantActivate(_)
                 | EffectKind::ReplacementRule { .. }
+                | EffectKind::NextEnterAsCopies { .. }
                 | EffectKind::CreaturesAssignDamageByToughness
                 | EffectKind::PlayFromGraveyard
                 | EffectKind::CastFromGraveyard

@@ -1067,6 +1067,15 @@ impl<'a> Projector<'a> {
                 let text = instead.text;
                 summary.pending_effects.push(if p == self.viewer { format!("{name}: {text}") } else { format!("Their {name}'s effect: {text}") });
             }
+            // "The next time one or more creatures or planeswalkers enter this turn, they enter as copies of the chosen creature" (CR
+            // 616.1c: Mystic Reflection): about no object, named for the card that made it and the creature it copies.
+            if let EffectKind::NextEnterAsCopies { card, original } = e.kind {
+                let name = game.cards.get(card).name;
+                let copied = Some(self.game.name(original)).filter(|n| !n.is_empty()).unwrap_or("a creature with no name");
+                let whose = if p == self.viewer { name.to_string() } else { format!("Their {name}'s effect") };
+                let until = self.until_text(e.duration);
+                summary.pending_effects.push(format!("{whose}: The next time one or more creatures or planeswalkers enter{until}, they enter as copies of {copied}."));
+            }
             // "You choose which creatures block this combat and how those creatures block" (CR 509.1: Melee): about no object,
             // said beside the life total of the player who chooses, named for the card that made it; or "how those creatures
             // block" of the creatures the player's opponents control (Brutal Hordechief).
