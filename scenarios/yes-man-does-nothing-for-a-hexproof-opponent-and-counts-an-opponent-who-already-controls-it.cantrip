@@ -1,0 +1,73 @@
+# Turn 3: Bot2 gives itself hexproof with Dawn's Truce in response, so the target is illegal: Bot1 keeps Yes Man and draws
+# nothing (the 2024 ruling, CR 608.2b). Turn 5: Bot1 untaps Yes Man with Twiddle in response and activates it again. The second
+# activation gives it to Bot2; as the first resolves Bot2 gains control of it again, so each draws two and adds a counter (CR
+# 603.12; the rulings of Captivating Glance and Bazaar Trader).
+
+[Bot1 Deck]
+Black Lotus
+Yes Man, Personal Securitron
+Mox Sapphire
+Twiddle
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Dawn's Truce
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yes Man, Personal Securitron.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 5
+Bot1.Battlefield.Yes Man, Personal Securitron.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dawn's Truce.Cast
+Bot2.Decline
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Yes Man, Personal Securitron.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Yes Man, Personal Securitron.Activate(Bot2)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Twiddle.Cast(Bot1.Battlefield.Yes Man, Personal Securitron)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+Bot1.Battlefield.Yes Man, Personal Securitron.Activate(Bot2)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 7
+? Bot2.Battlefield.Yes Man, Personal Securitron.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 9
+Bot2.Battlefield.Yes Man, Personal Securitron.Counters.Quest = 2

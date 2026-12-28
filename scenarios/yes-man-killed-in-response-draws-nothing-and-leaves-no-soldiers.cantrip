@@ -1,0 +1,39 @@
+# Yes Man is bolted in response to its ability: no control change, so nothing is drawn, and it leaves with no quest counters,
+# so its owner gets no Soldier (the 2024 ruling, CR 603.12).
+
+[Bot1 Deck]
+Black Lotus
+Yes Man, Personal Securitron
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yes Man, Personal Securitron.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Battlefield.Yes Man, Personal Securitron.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Yes Man, Personal Securitron)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Battlefield.Count = 0
+Bot2.Battlefield = Mox Ruby
