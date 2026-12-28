@@ -1,0 +1,60 @@
+# Hawkeye, Bowslinger: "Whenever you cast a spell that targets a creature". Ornithopter is an artifact creature, so scenarios
+# with Ornithopter cannot tell a creature from an artifact. Turn 3: Savannah Lions (not an artifact) is cast with a Plains, then Lightning Bolt
+# at it triggers Hawkeye - a counter, and a scry (the Island on top goes to the bottom).
+
+[Bot1 Deck]
+Hawkeye, Bowslinger
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Savannah Lions
+Lightning Bolt
+Mountain
+Plains
+Island
+Lightning Bolt
+Swamp
+Plains
+Island
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hawkeye, Bowslinger.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hawkeye, Bowslinger.Counters.PlusOnePlusOne = 1
+? Bot1.Library = Lightning Bolt; Swamp; Plains; Island; Island
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Hawkeye, Bowslinger.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hawkeye, Bowslinger.Keywords = Reach; Vigilance

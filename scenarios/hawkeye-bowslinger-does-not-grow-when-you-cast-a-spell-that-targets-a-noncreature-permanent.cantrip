@@ -1,0 +1,53 @@
+# Hawkeye, Bowslinger: "Whenever you cast a spell that targets a creature". Turn 3: Disenchant (which targets an artifact or an
+# enchantment) at Bot1's own Mox Pearl - a noncreature permanent - does not trigger it: Hawkeye stays a 3/3 with no counter, and the
+# top card of the library is not scried.
+
+[Bot1 Deck]
+Hawkeye, Bowslinger
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Disenchant
+Mountain
+Island
+Plains
+Swamp
+Island
+Island
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hawkeye, Bowslinger.Cast
+Bot1.Pass
+? Bot1.Mana =
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hawkeye, Bowslinger.Power = 3
+? Bot1.Library.Top = Swamp
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Hawkeye, Bowslinger.Power = 3
+Bot1.Battlefield.Hawkeye, Bowslinger.Keywords = Reach; Vigilance
