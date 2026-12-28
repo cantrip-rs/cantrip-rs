@@ -1,0 +1,6 @@
+{
+  "name": "Memory Drain",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Scry 2."
+}
