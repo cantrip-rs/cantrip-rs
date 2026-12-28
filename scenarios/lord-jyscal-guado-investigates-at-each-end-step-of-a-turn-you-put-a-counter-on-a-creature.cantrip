@@ -1,0 +1,79 @@
+# Lord Jyscal Guado: "At the beginning of each end step, if you put a counter on a creature this turn, investigate." (CR 603.4, 513.1). On
+# turn 1 Bot1 puts two +1/+1 counters on Lord Jyscal one at a time: one Clue at that end step. On Bot2's turn 2 Bot1 puts one on Bot2's
+# Memnite, any creature: one more at Bot2's end step. On turns 3 and 4 nobody puts any: no more Clues.
+# It attacks on turn 5 and Memnite, without flying, can't block it (CR 702.9b).
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Lord Jyscal Guado
+Hunger of the Howlpack
+Hunger of the Howlpack
+Hunger of the Howlpack
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lord Jyscal Guado.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Lord Jyscal Guado)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Lord Jyscal Guado)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Emerald; Mox Emerald; Lord Jyscal Guado; Clue Token
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.End]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Lord Jyscal Guado > Bot2)
+! Bot2.Block(Memnite > Lord Jyscal Guado)
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Lord Jyscal Guado.Counters.PlusOnePlusOne = 2
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield = Mox Emerald; Mox Emerald; Mox Emerald; Lord Jyscal Guado; Clue Token; Clue Token

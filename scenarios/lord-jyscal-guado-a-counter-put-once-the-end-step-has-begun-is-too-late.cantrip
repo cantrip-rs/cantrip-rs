@@ -1,0 +1,38 @@
+# Lord Jyscal Guado (ruling 2025-06-06): "Once your end step begins, it's too late to put a counter on a creature in order to cause this
+# ability to trigger" (CR 603.4). Bot1 puts one on Lord Jyscal in its own end step: no Clue then, and none at Bot2's end step, a new turn.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Lord Jyscal Guado
+Hunger of the Howlpack
+Island x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lord Jyscal Guado.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+? Stack.Count = 0
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Lord Jyscal Guado)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Lord Jyscal Guado.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield = Mox Emerald; Lord Jyscal Guado

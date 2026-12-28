@@ -1,0 +1,65 @@
+# Lord Jyscal Guado: "if YOU put a counter on a CREATURE this turn" (CR 603.4). On turn 1 Bot1 puts a charge counter on Coalition Relic, no
+# creature; on turn 2 Bot2 puts a +1/+1 counter on Lord Jyscal himself. Neither end step has a trigger. On turn 3 Bot1 puts one on him: a Clue.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Lord Jyscal Guado
+Coalition Relic
+Hunger of the Howlpack
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Hunger of the Howlpack
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Lord Jyscal Guado.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Coalition Relic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Coalition Relic.Activate(Ability: charge counter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Coalition Relic.Counters.Charge = 1
+[T1 Bot1.End]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Lord Jyscal Guado)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Bot1.Battlefield.Lord Jyscal Guado.Counters.PlusOnePlusOne = 1
+? Stack.Count = 0
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hunger of the Howlpack.Cast(Bot1.Battlefield.Lord Jyscal Guado)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Lord Jyscal Guado.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Clue Token.Subtypes = Clue
