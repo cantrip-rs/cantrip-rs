@@ -1,0 +1,53 @@
+# Vanquish {2}{W} ("target blocking creature"): on turn 3 Bot1's Ornithopter attacks and Bot2 declares no block, so it deals 0 damage (Ornithopter has power 0).
+# On turn 5 Bot1 tries Vanquish in its main phase: Bot2's Llanowar Elves and Bot2's Ornithopter are untapped creatures that are not blocking, so both are refused.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Mox Emerald
+Vanquish
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Vanquish.Cast(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Hand.Vanquish.Cast(Bot2.Battlefield.Ornithopter)
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield = Forest; Llanowar Elves; Ornithopter
+Bot1.Battlefield = Plains; Mox Sapphire; Mox Emerald; Ornithopter
