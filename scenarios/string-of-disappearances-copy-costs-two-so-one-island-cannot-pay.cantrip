@@ -1,0 +1,41 @@
+# String of Disappearances: Bot1 casts it at Bot2's Ornithopter on turn 3. The Ornithopter returns to Bot2's hand. Bot2, its controller,
+# has only one Island, one mana, and the {U}{U} payment is short, so Bot2 declines and no copy is made (CR 118.12, 707.10).
+
+[Bot1 Deck]
+Island
+Island
+Ornithopter
+String of Disappearances
+Island x20
+
+[Bot2 Deck]
+Island
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.String of Disappearances.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Island.Activate
+! Bot2.PayCost(Mana: short)
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard = String of Disappearances
