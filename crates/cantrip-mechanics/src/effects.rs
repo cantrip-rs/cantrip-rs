@@ -8528,6 +8528,15 @@ pub fn other_attacking_creatures_get_until_end_of_turn<const P: i32, const T: i3
     Ok(())
 }
 
+/// "It gets +1/+0 until end of turn for each other attacking [subtype]" (CR 608.2h, 611.2c): the other creatures with the subtype
+/// attacking as the ability resolves, counted then. Aurochs and Aurochs Herd print it.
+pub fn source_gets_plus_one_for_each_other_attacking_subtype(g: &mut dyn Game, item: &StackItem, subtype: Subtype) -> Result<(), Suspend> {
+    let word = g.words(item.object).subtype(subtype);
+    let count = g.state().attackers.iter().filter(|a| a.id != item.object && g.chars(a.id).has_subtype(word)).count() as i32;
+    crate::pump(g, item.object, item.object, count, 0);
+    Ok(())
+}
+
 /// "Attacking creatures [that `wanted`] gain [keywords] until end of turn" (CR 611.2c, 702): the creatures attacking as
 /// `source`'s spell or ability resolves that `wanted` accepts, whoever controls them, in one instruction; none that attack or
 /// come to qualify later. Iron Man, Armored Avenger's "other attacking modified creatures gain flying" prints it.
