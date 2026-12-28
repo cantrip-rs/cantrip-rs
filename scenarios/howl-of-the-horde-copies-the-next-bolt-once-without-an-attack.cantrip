@@ -1,0 +1,54 @@
+# Howl of the Horde ({2}{R}): Bot1 casts it on turn 1 with Mountain, Mox Sapphire and Mox Pearl, having attacked with nothing, so only the
+# first clause applies. Lightning Bolt cast the same turn (Mox Ruby pays {R}) is copied once (CR 603.7b, 707.10c); the copy is aimed at Bot1
+# and deals 3 to Bot1, then the original deals 3 to Bot2. No raid, so no second copy (Raid, CR 207.2c, 508.1).
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Sapphire
+Mox Pearl
+Howl of the Horde
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Howl of the Horde.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
