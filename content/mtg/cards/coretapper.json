@@ -1,0 +1,8 @@
+{
+  "name": "Coretapper",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Put a charge counter on target artifact.\nSacrifice this creature: Put two charge counters on target artifact."
+}
