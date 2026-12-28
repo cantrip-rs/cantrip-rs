@@ -1,0 +1,6 @@
+{
+  "name": "Ritual of Soot",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures with mana value 3 or less."
+}
