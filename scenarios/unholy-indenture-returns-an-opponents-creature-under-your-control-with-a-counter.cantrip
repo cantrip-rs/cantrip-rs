@@ -1,0 +1,43 @@
+# Unholy Indenture: "When enchanted creature dies, return that card to the battlefield under your control with a +1/+1
+# counter on it." Bot1 enchants Bot2's Grizzly Bears and Bolts it: the Bears returns under Bot1's control, a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Unholy Indenture
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Unholy Indenture.Cast(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot2.Graveyard =
+Bot1.Graveyard = Unholy Indenture; Lightning Bolt; Black Lotus
