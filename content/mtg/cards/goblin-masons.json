@@ -1,0 +1,8 @@
+{
+  "name": "Goblin Masons",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Goblin",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature dies, destroy target Wall."
+}
