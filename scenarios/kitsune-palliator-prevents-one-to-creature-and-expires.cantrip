@@ -1,0 +1,74 @@
+# Kitsune Palliator's shield on turn 7 covers Bot1's Pegasus Courser (1/3): Bot2's Lightning Bolt deals 3, 1 is prevented, so the
+# Courser survives with 2 damage. On turn 8 the shield has ended at turn 7's cleanup, so a Bolt to Bot1's face deals the full 3.
+
+[Bot1 Deck]
+Plains x2
+Pegasus Courser
+Kitsune Palliator
+Plains x3
+Plains x20
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x4
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Kitsune Palliator.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Pegasus Courser.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kitsune Palliator.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pegasus Courser)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Pegasus Courser.Damage = 2
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Pegasus Courser.Damage = 0

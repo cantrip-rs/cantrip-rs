@@ -1,0 +1,59 @@
+# Kitsune Palliator: "each creature" is each creature on the battlefield as the ability resolves (CR 615.11). On turn 3 one Ornithopter (0/2)
+# is there and one is cast afterwards. Shock deals 2 to each: the first takes 1 and lives, the second takes 2 and dies.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Kitsune Palliator
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Shock
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Kitsune Palliator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Kitsune Palliator.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter#1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter#1.Damage = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter#2)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Ornithopter.Damage = 1
