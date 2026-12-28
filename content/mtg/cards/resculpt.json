@@ -1,0 +1,6 @@
+{
+  "name": "Resculpt",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Exile target artifact or creature. Its controller creates a 4/4 blue and red Elemental creature token."
+}

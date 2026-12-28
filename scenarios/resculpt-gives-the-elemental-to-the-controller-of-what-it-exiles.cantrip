@@ -1,0 +1,68 @@
+# Resculpt (CR 608.2h): Bot2's Grizzly Bears, stolen with Act of Treason, is exiled and its controller, Bot1, gets the 4/4 blue and
+# red Elemental. The second exiles an artifact that is no creature, Bot2's Mox Ruby, and Bot2 gets one. The third's target, Bot2's
+# Black Lotus, is sacrificed in response, so it does nothing (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Act of Treason
+Resculpt
+Resculpt
+Resculpt
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Mox Ruby
+Island x15
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Resculpt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 4
+? Bot1.Battlefield.Elemental Token.Toughness = 4
+? Bot1.Battlefield.Elemental Token.Colors = Blue; Red
+? Bot2.Battlefield.Elemental Token = (absent)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Resculpt.Cast(Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Resculpt.Cast(Bot2.Battlefield.Black Lotus)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Grizzly Bears; Mox Ruby
+Bot1.Battlefield = Elemental Token; Mox Sapphire
+Bot2.Battlefield = Elemental Token
