@@ -1,0 +1,50 @@
+# Tireless Tribe with an empty hand: its discard cost cannot be paid, so the sixth activation is refused (CR 602.2b, 118.3). The five
+# Forests are discarded on turn 1 one at a time, so the Tribe is a 1/21 at the end of the turn.
+
+[Bot1 Deck]
+Plains
+Tireless Tribe
+Forest
+Forest
+Forest
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tireless Tribe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tireless Tribe.Activate
+Bot1.Choose(Forest)
+Bot1.Battlefield.Tireless Tribe.Activate
+Bot1.Choose(Forest)
+Bot1.Battlefield.Tireless Tribe.Activate
+Bot1.Choose(Forest)
+Bot1.Battlefield.Tireless Tribe.Activate
+Bot1.Choose(Forest)
+Bot1.Battlefield.Tireless Tribe.Activate
+Bot1.Choose(Forest)
+! Bot1.Battlefield.Tireless Tribe.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tireless Tribe.Toughness = 21
+? Bot1.Hand.Count = 0
+
+[Expect]
+Bot1.Battlefield.Tireless Tribe.Toughness = 21
+Bot1.Graveyard = Forest; Forest; Forest; Forest; Forest

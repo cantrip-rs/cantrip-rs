@@ -1,0 +1,44 @@
+# Tireless Tribe: "Discard a card: This creature gets +0/+4 until end of turn." (CR 602.2b, 611.2a): two discards on turn 1 give it +0/+8, so
+# it is a 1/9 with three cards left in hand. Each discard is paid on its own activation (CR 118.3). On turn 3 it is a 1/1 again.
+
+[Bot1 Deck]
+Plains
+Tireless Tribe
+Forest
+Forest
+Forest
+Forest
+Forest
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Tireless Tribe.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tireless Tribe.Activate
+Bot1.Choose(Forest)
+Bot1.Battlefield.Tireless Tribe.Activate
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tireless Tribe.Toughness = 9
+? Bot1.Battlefield.Tireless Tribe.Power = 1
+? Bot1.Hand.Count = 3
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tireless Tribe.Toughness = 1
+
+[Expect]
+Bot1.Battlefield.Tireless Tribe.Power = 1
+Bot1.Battlefield.Tireless Tribe.Toughness = 1
+Bot1.Graveyard = Forest; Forest
