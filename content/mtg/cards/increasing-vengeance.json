@@ -1,0 +1,6 @@
+{
+  "name": "Increasing Vengeance",
+  "manaCost": "{R}{R}",
+  "type": "Instant",
+  "oracleText": "Copy target instant or sorcery spell you control. If this spell was cast from a graveyard, copy that spell twice instead. You may choose new targets for the copies.\nFlashback {3}{R}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)"
+}

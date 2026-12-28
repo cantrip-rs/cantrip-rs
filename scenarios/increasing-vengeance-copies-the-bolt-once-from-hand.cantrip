@@ -1,0 +1,50 @@
+# Increasing Vengeance cast from hand (CR 601.2) in response to Lightning Bolt that Bot1 cast at Bot2. It is not cast from a graveyard,
+# so it copies the Bolt once (CR 707.10c); Bot1 aims the copy at itself (Bot1 takes 3, 20 to 17). The original Bolt then deals 3 to Bot2
+# (20 to 17). Both players end at 17.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Increasing Vengeance
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Increasing Vengeance.Cast(Stack.Lightning Bolt)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Life = 17
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Graveyard = Lightning Bolt; Increasing Vengeance
