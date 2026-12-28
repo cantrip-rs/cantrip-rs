@@ -1,0 +1,54 @@
+# Trained Pronghorn ({1}{W}, 1/1; "Discard a card: Prevent all damage that would be dealt to this creature this turn." CR 615.1).
+# On turn 4 Savannah Lions attacks, Bot1 blocks it with the Pronghorn and discards an Island: the Lions' 2 damage to the Pronghorn is
+# prevented, so it survives, while its 1 damage kills the Lions (toughness 1). The discarded card is the Island, the newest in hand.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Trained Pronghorn
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Trained Pronghorn.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Trained Pronghorn > Savannah Lions)
+Bot1.Battlefield.Trained Pronghorn.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.EndCombat]
+? Bot1.Battlefield.Trained Pronghorn.Damage = 0
+? Bot2.Graveyard = Savannah Lions
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Island
+
+[Expect]
+Bot1.Battlefield.Trained Pronghorn.Power = 1
+Bot1.Life = 20
+Bot1.Graveyard = Island
+Bot2.Graveyard = Savannah Lions
