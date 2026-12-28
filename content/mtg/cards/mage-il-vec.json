@@ -1,0 +1,8 @@
+{
+  "name": "Mage il-Vec",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}, Discard a card at random: This creature deals 1 damage to any target."
+}
