@@ -1,0 +1,33 @@
+# A library of two cards, neither a land: both are looked at (CR 609.3), one goes into the hand and the other stays in the
+# library.
+
+[Bot1 Deck]
+Planar Genesis
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Island
+Island
+Shock
+Grizzly Bears
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Planar Genesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Hand = Grizzly Bears; Island; Island; Island; Island
+Bot1.Library = Shock

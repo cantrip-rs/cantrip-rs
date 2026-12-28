@@ -1,0 +1,41 @@
+# Planar Genesis looks at the top four (Hill Giant, Forest, Shock, Grizzly Bears); the Forest enters tapped, the hand gets
+# nothing, and the other three go to the bottom of the library. Bot2's own Forest stays where it is (CR 401.4, 701.20).
+# Planar Genesis {G}{U}: Instant - Look at the top four cards of your library. You may put a land card from among them onto
+# the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library
+# in a random order.
+
+[Bot1 Deck]
+Planar Genesis
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Island
+Island
+Hill Giant
+Forest
+Shock
+Grizzly Bears
+Mountain
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Planar Genesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 4
+Bot1.Graveyard = Planar Genesis
+Bot2.Battlefield.Forest = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Planar Genesis",
+  "manaCost": "{G}{U}",
+  "type": "Instant",
+  "oracleText": "Look at the top four cards of your library. You may put a land card from among them onto the battlefield tapped. If you don't, put a card from among them into your hand. Put the rest on the bottom of your library in a random order."
+}

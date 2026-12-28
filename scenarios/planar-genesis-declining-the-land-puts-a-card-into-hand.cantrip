@@ -1,0 +1,38 @@
+# A land is among the four but Bot1 declines it: "if you don't" then makes Bot1 put a card into hand, any card, and it may not
+# decline that (CR 118.12).
+
+[Bot1 Deck]
+Planar Genesis
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Island
+Island
+Hill Giant
+Forest
+Shock
+Grizzly Bears
+Mountain
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Planar Genesis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+! Bot1.Choose()
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Forest = (absent)
+Bot1.Hand = Hill Giant; Island; Island; Island; Island
+Bot1.Library.Count = 4

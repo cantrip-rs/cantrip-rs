@@ -1,0 +1,29 @@
+# The whole deck is in hand, so Planar Genesis looks at no cards: nothing is asked or moved, and nothing is drawn (CR 609.3).
+
+[Bot1 Deck]
+Planar Genesis
+Mox Emerald
+Mox Sapphire
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Planar Genesis.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island
+Bot1.Graveyard = Planar Genesis
+Stack.Count = 0
