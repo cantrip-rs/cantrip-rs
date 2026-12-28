@@ -1,0 +1,57 @@
+# Celestial Mantle: "Enchanted creature gets +3/+3. Whenever enchanted creature deals combat damage to a player, double its
+# controller's life total." Bot2 has taken Bot1's Memnite with Control Magic; Bot1 enchants it, a 4/4, and it attacks Bot1. With
+# the ability on the stack, Bot1 Unsummons it: Bot2, who controlled it as it left (the 2009-10-01 ruling), and not its owner
+# Bot1, still goes from 20 to 40.
+
+[Bot1 Deck]
+Memnite
+Black Lotus
+Black Lotus
+Celestial Mantle
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Control Magic.Cast(Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Celestial Mantle.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Toughness = 4
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.CombatDamage]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite = (absent)
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 16
+Bot2.Life = 40
