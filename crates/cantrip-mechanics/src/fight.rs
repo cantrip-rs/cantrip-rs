@@ -170,6 +170,16 @@ pub fn pump_first_target_then_it_bites_second(g: &mut dyn Game, item: &StackItem
     targets_bite(g, item, 0, 1);
 }
 
+/// "Each [creature] deals damage to itself equal to its power" (CR 120.3, 608.2c, 608.2h): each of `creatures` is the source
+/// and the recipient of its own damage, so its own abilities (lifelink, deathtouch) count and protection from itself prevents
+/// it; every power is read before any damage is dealt and all of it is dealt at once (CR 101.4). A power of 0 or less deals
+/// none (CR 107.1b, 120.8). The Akroan War (each tapped creature) and Wave of Reckoning print it.
+pub fn each_damages_itself(g: &mut dyn Game, creatures: &[ObjectId]) {
+    let hits: Vec<(ObjectId, Target, u32)> =
+        creatures.iter().map(|&id| (id, Target::Object(id), damage_equal_to_power(g, id))).filter(|&(_, _, n)| n > 0).collect();
+    g.damage_together(&hits);
+}
+
 /// "[Creature] deals damage equal to its power to [target]" (CR 120.3, 609.7, 120.8): one-sided, the creature being the
 /// source of the damage, so its abilities (lifelink, deathtouch) and colors count. Its power is read now, as the spell or
 /// ability resolves (CR 608.2c); a creature with no power deals none. Hard-Hitting Question and Archdruid's Charm print it.
