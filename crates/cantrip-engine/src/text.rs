@@ -437,6 +437,7 @@ mod tests {
             "Kastral, the Windcrested | Whenever one or more Birds you control deal combat damage to a player, choose one | rules text",
             "Lightning Crafter | Champion a Goblin or Shaman | rules text",
             "Lizard, Connors's Curse | Lizard Formula | label",
+            "Midnight Crusader Shuttle | Whenever this Vehicle attacks, defending player faces a villainous choice | rules text",
             "Mirrodin Besieged | Phyrexian | label",
             "Mirrodin Besieged | \u{2022} Phyrexian | label",
             "Mistbind Clique | Champion a Faerie | rules text",
