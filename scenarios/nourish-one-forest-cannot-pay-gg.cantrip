@@ -1,0 +1,19 @@
+# Nourish {G}{G}: with one Forest tapped for its {G}, the cast cannot be paid, so Nourish stays in hand and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Forest
+Nourish
+Forest x20
+
+[Bot2 Deck]
+Plains x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Hand.Nourish.Cast(Mana: short)
+
+[Expect]
+Bot1.Life = 20
