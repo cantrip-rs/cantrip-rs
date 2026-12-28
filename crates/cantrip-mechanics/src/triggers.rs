@@ -2580,6 +2580,29 @@ pub const fn ward_sacrifice_a_creature(text: &'static str) -> AbilityDef {
         .ward()
 }
 
+/// What ward's "sacrifice a permanent with mana value 1 or greater" asks the player whose spell or ability targeted.
+static WARD_SACRIFICE_MANA_VALUE: WardWords = ward_words! {
+    verb: "SacrificeValuedUnlessCountered", pay: "Sacrifice a permanent with mana value 1 or greater", yes: "Sacrifice one", amount: 0,
+};
+
+/// "A permanent with mana value 1 or greater" (CR 202.3): a land, a token that isn't a copy and a face-down permanent have
+/// mana value 0 (the rulings of Ulamog's Dreadsire).
+fn mana_value_1_or_greater(q: &dyn Query, _: &Asker, id: ObjectId) -> bool {
+    q.mana_value(id) >= 1
+}
+
+fn ward_sacrifice_mana_value_effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    ward_sacrifice_among(g, item, 1, mana_value_1_or_greater, &WARD_SACRIFICE_MANA_VALUE)
+}
+
+/// Ward--Sacrifice a permanent with mana value 1 or greater (CR 702.21a, 118.12): "Whenever this becomes the target of a
+/// spell or ability an opponent controls, counter it unless that player sacrifices a permanent with mana value 1 or
+/// greater." Ulamog's Dreadsire prints it.
+pub const fn ward_sacrifice_a_permanent_with_mana_value_1_or_greater(text: &'static str) -> AbilityDef {
+    triggered(when(EventMask::BECAME_TARGET, ward_matches), ward_sacrifice_mana_value_effect, text)
+        .ward()
+}
+
 /// What ward's "sacrifice a legendary artifact or legendary creature" asks the player whose spell or ability targeted.
 static WARD_SACRIFICE_LEGENDARY_ARTIFACT_OR_CREATURE: WardWords = ward_words! {
     verb: "SacrificeLegendaryUnlessCountered", pay: "Sacrifice a legendary artifact or legendary creature", yes: "Sacrifice one", amount: 0,

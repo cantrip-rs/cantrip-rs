@@ -29,6 +29,7 @@ static WARDED: CardDef = CardDef {
         triggers::ward_sacrifice_a_food("Ward--Sacrifice a Food."),
         triggers::ward_sacrifice_a_creature("Ward--Sacrifice a creature."),
         triggers::ward_sacrifice_a_legendary_artifact_or_legendary_creature("Ward--Sacrifice a legendary artifact or legendary creature."),
+        triggers::ward_sacrifice_a_permanent_with_mana_value_1_or_greater("Ward--Sacrifice a permanent with mana value 1 or greater."),
     ],
     ..CardDef::BLANK
 };
@@ -174,7 +175,7 @@ struct Form {
     payment: bool,
 }
 
-const FORMS: [Form; 11] = [
+const FORMS: [Form; 12] = [
     Form { ward: 0, verb: "Countered", pay: "collect evidence", countered_no: "Let it be countered", payment: true },
     Form { ward: 1, verb: "DiscardUnlessCountered", pay: "Discard a card", countered_no: "Let it be countered", payment: false },
     Form { ward: 2, verb: "DiscardAtRandomUnlessCountered", pay: "Discard a card at random", countered_no: "Let it be countered", payment: false },
@@ -189,6 +190,13 @@ const FORMS: [Form; 11] = [
         ward: 10,
         verb: "SacrificeLegendaryUnlessCountered",
         pay: "Sacrifice a legendary artifact or legendary creature",
+        countered_no: "Let it be countered",
+        payment: false,
+    },
+    Form {
+        ward: 11,
+        verb: "SacrificeValuedUnlessCountered",
+        pay: "Sacrifice a permanent with mana value 1 or greater",
         countered_no: "Let it be countered",
         payment: false,
     },
