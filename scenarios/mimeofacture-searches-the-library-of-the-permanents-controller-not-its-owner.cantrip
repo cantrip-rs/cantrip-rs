@@ -1,0 +1,60 @@
+# "Search that player's library": the player who controls the target permanent, not its owner. Bot2 has taken Bot1's Memnite with
+# Control Magic; Bot1 targets it, searches Bot2's library, puts Bot2's Memnite onto the battlefield under its control (CR 110.2a), and
+# Bot2 shuffles. The Memnite in Bot1's own library stays there.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Memnite
+Mimeofacture
+Island x3
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Control Magic
+Island x7
+Memnite
+Island x7
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Memnite)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mimeofacture.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana =
+Bot1.Search(Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Ruby; Memnite
+Bot2.Battlefield = Island; Mox Sapphire; Mox Jet; Mox Ruby; Control Magic; Memnite
+Bot2.Library.Count = 11
+Bot2.Shuffles = 1
+Bot1.Library.Count = 12
+Bot1.Shuffles = 0
