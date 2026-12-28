@@ -1,0 +1,40 @@
+# In response to chapter I (T1), Bot1 destroys its only target, Mox Ruby: the whole chapter doesn't resolve, so the Ring doesn't tempt Bot1 (CR 608.2b).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mox Pearl
+Scroll of Isildur
+Disenchant
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Mox Ruby)
+Bot1.Hand.Mox Pearl.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Scroll of Isildur.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Mox Ruby)
+Bot1.Hand.Disenchant.Cast(Bot2.Battlefield.Mox Ruby; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scroll of Isildur.Counters.Lore = 1
+? Bot1.RingTempted = (absent)
+? Stack.Count = 0
