@@ -600,6 +600,29 @@ pub fn you_sacrificed_a_permanent_this_turn(q: &dyn Query, asker: &Asker) -> boo
     permanents_sacrificed_this_turn(q, asker.controller) > 0
 }
 
+/// "If you sacrificed three or more Clues this turn" (CR 603.4, 701.21a): the `condition` of a triggered ability, asked as it would
+/// trigger and again as it resolves. Each is judged as it last was on the battlefield (CR 603.10a, 608.2h), so a token that has since
+/// stopped existing counts. Briarbridge Patrol and Havengul Laboratory print it.
+pub fn you_sacrificed_three_clues_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    let state = q.state();
+    q.history()
+        .select(EventQuery::kind(EventMask::ZONE_CHANGE).from(ZoneKind::Battlefield).this_turn())
+        .filter_map(|r| crate::triggers::sacrificed(&r.event))
+        .filter(|&old| state.last_known(old).is_some_and(|l| l.controller == asker.controller && l.subtypes.has(Subtype::Clue)))
+        .count()
+        >= 3
+}
+
+/// "If you put a counter on a creature this turn" (CR 603.4, 122.6): the `condition` of a triggered ability, asked as it would trigger
+/// and again as it resolves. The ability's controller put a counter this turn on something that was a creature permanent as the
+/// counter was put (CR 109.2; the event's card types, empty for a card in another zone), so a creature that has since stopped being one
+/// still counts and a permanent that has since become one does not. Lasting Tarfire and Lord Jyscal Guado print it.
+pub fn you_put_a_counter_on_a_creature_this_turn(q: &dyn Query, asker: &Asker) -> bool {
+    q.history().select(EventQuery::kind(EventMask::COUNTERS).this_turn()).any(|r| {
+        matches!(r.event, Event::CountersPut { by, types, .. } if by == asker.controller && types.has(CardType::Creature))
+    })
+}
+
 /// The void condition: "a nonland permanent left the battlefield this turn or a spell was warped this turn". Void is an
 /// ability word (CR 207.2c) with no rules of its own; only its second clause has a rule, CR 702.185c: a spell was warped when
 /// it was cast for its warp cost. Any player's permanent counts, a token too, judged as it was as it left the battlefield (CR 608.2h). Elegy Acolyte, Plasma Bolt and
@@ -1378,4 +1401,32 @@ pub fn creature_cards_put_into_graveyards_this_turn(q: &dyn Query, owner: Option
                 if owner.is_none_or(|p| to == Zone::graveyard(p)) && !q.obj(new).token && q.chars(new).is(CardType::Creature))
         })
         .count()
+}
+
+/// "The [permanent] put onto the battlefield with this [permanent]" (CR 607.2c), asked by an ability linked to `by`: what each
+/// resolution of the linked ability, the one at `index` among the text's abilities (of the same text, acquired the same way, CR
+/// 607.5), put there, as the objects they became. Each of them is that permanent, where the ability triggered twice or was copied (CR
+/// 607.3). Diabolic Servitude and Havengul Mystery print it.
+pub fn put_onto_battlefield_with(q: &dyn Query, by: Linked, index: u8) -> Vec<ObjectId> {
+    let puts = |ability: AbilityRef| ability.index == index && q.linked_card(ability.card) == by.text;
+    let history = q.history();
+    let (mut put, mut resolving) = (Vec::new(), Vec::new());
+    for r in history.all() {
+        match (r.cause, r.event) {
+            (Cause::Ability { source, ability, .. }, Event::ZoneChange { new, to, .. })
+                if source == by.object && puts(ability) && to.is(ZoneKind::Battlefield) =>
+            {
+                resolving.push(new);
+            }
+            (_, Event::Resolved { source, ability, .. }) if source == by.object && puts(ability) => {
+                // The end of that resolution, which says which instance of the ability it was.
+                if history.instance_of(r).acquired == by.acquired {
+                    put.append(&mut resolving);
+                }
+                resolving.clear();
+            }
+            _ => {}
+        }
+    }
+    put
 }
