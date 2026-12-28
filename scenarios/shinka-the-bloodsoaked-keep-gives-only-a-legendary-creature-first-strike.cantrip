@@ -1,0 +1,41 @@
+# With only a Memnite there is no target, {R} in the pool notwithstanding. Isamaru is legendary: {R}, {T} gives it first strike
+# until end of turn.
+
+[Bot1 Deck]
+Shinka, the Bloodsoaked Keep
+Mox Ruby
+Mox Pearl
+Memnite
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Shinka, the Bloodsoaked Keep.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Shinka, the Bloodsoaked Keep.Activate(Ability: first strike)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Shinka, the Bloodsoaked Keep.Activate(Isamaru, Hound of Konda; Ability: first strike)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = FirstStrike
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = (absent)
+Bot1.Battlefield.Shinka, the Bloodsoaked Keep.Activate(Ability: Add)
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Shinka, the Bloodsoaked Keep.Supertypes = Legendary
+Bot1.Battlefield.Shinka, the Bloodsoaked Keep.Types = Land
