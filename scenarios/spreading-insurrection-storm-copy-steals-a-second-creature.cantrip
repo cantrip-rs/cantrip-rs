@@ -1,0 +1,62 @@
+# Spreading Insurrection storm (CR 702.40a): on turn 5 Bot1 casts Mox Jet first, so Spreading Insurrection has one copy. The original
+# steals Bot2's Memnite#1 and the copy steals Memnite#2. Both are untapped with haste and attack for 2 (20 -> 18). Without the copy
+# only one would attack and Bot2 would be at 19.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mox Ruby
+Mox Pearl
+Spreading Insurrection
+Mox Jet
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Mountain
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Spreading Insurrection.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite#2)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
