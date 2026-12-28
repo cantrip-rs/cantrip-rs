@@ -1,0 +1,28 @@
+# Wrench Mind: "Target player discards two cards unless they discard an artifact card" (CR 118.12a). Bot2 holds no
+# artifact card and discards two Islands.
+
+[Bot1 Deck]
+Mox Jet
+Wrench Mind
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Wrench Mind.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Discard two cards)
+Bot2.Choose(Island; Island)
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
+Bot1.Hand.Count = 4

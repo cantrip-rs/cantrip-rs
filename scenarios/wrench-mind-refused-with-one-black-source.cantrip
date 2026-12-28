@@ -1,0 +1,24 @@
+# Wrench Mind costs {B}{B}. Mox Jet and an Island make two mana, enough in number, but only one is black: the cast can't
+# be paid.
+
+[Bot1 Deck]
+Mox Jet
+Island
+Wrench Mind
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Wrench Mind.Cast(Bot2; Mana: short)
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
+Bot1.Graveyard.Count = 0

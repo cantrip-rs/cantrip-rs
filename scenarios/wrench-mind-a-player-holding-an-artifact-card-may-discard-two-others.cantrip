@@ -1,0 +1,30 @@
+# Wrench Mind leaves the choice to the target: Bot2 holds Mox Pearl, an artifact card, but keeps it and discards Forest
+# and Mountain.
+
+[Bot1 Deck]
+Mox Jet
+Wrench Mind
+Swamp
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Forest
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Wrench Mind.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Discard two cards)
+Bot2.Choose(Forest; Mountain)
+
+[Expect]
+Turn = 1
+Bot2.Hand = Mox Pearl; Island; Island; Island; Island
+Bot2.Graveyard.Count = 2

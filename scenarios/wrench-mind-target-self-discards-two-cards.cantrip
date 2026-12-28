@@ -1,0 +1,28 @@
+# Wrench Mind's target may be its caster. Bot1 holds no artifact card, as its Mox Jet is on the battlefield, and discards
+# two of its four Islands.
+
+[Bot1 Deck]
+Mox Jet
+Wrench Mind
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+[T1 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Wrench Mind.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard two cards)
+Bot1.Choose(Island; Island)
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 3
+Bot2.Hand.Count = 7
