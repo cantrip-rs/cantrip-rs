@@ -488,6 +488,10 @@ const INERT: &[(&str, &str)] = &[
         "its effect gives the keywords of the cards used to craft it, read through the view (`LayerQuery::chars`), a link no synthetic state makes",
     ),
     (
+        "The Third Doctor",
+        "its effect counts noncreature tokens its controller controls, and the synthetic boards hold none; its scenarios show the +1/+1 for each such token, and none for a creature token or an opponent's token",
+    ),
+    (
         "Strata Scythe",
         "its effect counts the lands with the name of the card exiled with it, a link no synthetic state makes; its scenarios show +1/+1 for each such land of every player",
     ),
