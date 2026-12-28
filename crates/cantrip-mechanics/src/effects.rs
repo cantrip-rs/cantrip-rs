@@ -6934,6 +6934,21 @@ pub fn plus_one_counters_on_this_that_gains_until_end_of_turn<const COUNTERS: i3
     Ok(())
 }
 
+/// "Whenever one or more [creatures] ... attack, they gain [keywords] until end of turn" (CR 603.2c, 611.2c): "they" are the
+/// creatures that set the `once_per_batch` ability off, those still on the battlefield as it resolves, whoever controls them then,
+/// and whatever they have become. `KEYWORDS` is a `Keywords` as `u128`. Angelic Guardian and Tyvar the Bellicose print it.
+pub fn they_gain_until_end_of_turn<const KEYWORDS: u128>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let they = g.event_objects(item).to_vec();
+    instruction(g, |g| {
+        for creature in they {
+            if g.is_on_battlefield(creature) {
+                g.add_effect(item.object, creature, EffectKind::AddKeywords(Keywords(KEYWORDS)), Duration::EndOfTurn);
+            }
+        }
+    });
+    Ok(())
+}
+
 /// "`target` gains [a keyword] until end of turn" (CR 611.2a): a layer 6 keyword for the rest of the turn, from the effect's
 /// source. Creeping Tar Pit, Immolation Shaman and Kappa Cannoneer print it inside a longer instruction ("can't be blocked
 /// this turn", "gains menace"); the `this_gains_*` below are the abilities that only give it.
