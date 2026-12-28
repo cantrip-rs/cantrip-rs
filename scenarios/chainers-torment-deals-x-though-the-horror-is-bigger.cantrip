@@ -1,0 +1,44 @@
+# Bot1 has 24 life as chapter III (T5) resolves, so X is 12. Bad Moon makes the Horror 13/13 as it enters, but the damage it deals to Bot1
+# is still X (the ruling): Bot1 is at 12.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Bad Moon
+Chainer's Torment
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Bad Moon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chainer's Torment.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+? Bot1.Life = 24
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nightmare Horror Token.Power = 13
+? Bot1.Life = 12
+? Bot2.Life = 16
+? Stack.Count = 0

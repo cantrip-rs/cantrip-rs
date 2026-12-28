@@ -1,0 +1,47 @@
+# Doubling Season makes chapter III (T5) create two Horrors, and each of them deals X damage, 12, to Bot1 (the ruling). Bot1 goes from 24 to
+# 0 life and doesn't lose the game because it controls Platinum Angel. Doubling Season came down after chapters I and II, so they came one by one.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Platinum Angel
+Doubling Season
+Chainer's Torment
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot1.Hand.Platinum Angel.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Chainer's Torment.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Doubling Season.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 0
+? Bot1.Battlefield.Nightmare Horror Token#2.Power = 12
+? Bot2.Life = 16

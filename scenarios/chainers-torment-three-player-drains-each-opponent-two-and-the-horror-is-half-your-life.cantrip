@@ -1,0 +1,87 @@
+# Chainer's Torment in a three-player game. Bot1 casts it on T10 with four Swamps. Chapters I (T10) and II (T13) each deal 2 to Bot2
+# and to Bot3 and gain Bot1 2: Bot1 is at 24 when chapter III (T16) reads it. X is 12, so Bot1 makes a 12/12 Nightmare Horror and takes
+# 12 from it, leaving Bot1 at 12. Bot2 and Bot3 each stay at 16 after chapter II, so only the Saga's drains touch them.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Chainer's Torment
+Swamp
+Swamp
+Forest
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Chainer's Torment.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+? Bot3.Life = 18
+? Bot1.Life = 22
+? Bot1.Battlefield.Chainer's Torment.Counters.Lore = 1
+[T13 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 16
+? Bot3.Life = 16
+? Bot1.Life = 24
+? Bot1.Battlefield.Chainer's Torment.Counters.Lore = 2
+[T16 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Nightmare Horror Token.Power = 12
+? Bot1.Battlefield.Nightmare Horror Token.Toughness = 12
+? Bot1.Life = 12
+
+[Expect]
+Bot1.Battlefield.Chainer's Torment = (absent)
+Bot1.Graveyard = Chainer's Torment
+Bot1.Battlefield.Nightmare Horror Token.Power = 12
+Bot1.Battlefield.Nightmare Horror Token.Toughness = 12
+Bot1.Life = 12
+Bot2.Life = 16
+Bot3.Life = 16
+Stack.Count = 0
