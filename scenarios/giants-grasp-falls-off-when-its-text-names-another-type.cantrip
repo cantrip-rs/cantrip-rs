@@ -1,0 +1,45 @@
+# Artificial Evolution changes Giant to Elf in Giant's Grasp: it reads "Enchant Elf you control" and Hill Giant is none, so the
+# Aura goes to its owner's graveyard (CR 612.2, 704.5m) and the Shivan Dragon it took goes back to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Giant's Grasp
+Artificial Evolution
+Island x21
+
+[Bot2 Deck]
+Omniscience
+Shivan Dragon
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Shivan Dragon.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.Giant's Grasp.Cast(Bot1.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Shivan Dragon)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Shivan Dragon.Power = 5
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Giant's Grasp; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Giant)
+Bot1.Modes(Elf)
+
+[Expect]
+Bot1.Battlefield = Omniscience; Hill Giant
+Bot2.Battlefield = Omniscience; Shivan Dragon

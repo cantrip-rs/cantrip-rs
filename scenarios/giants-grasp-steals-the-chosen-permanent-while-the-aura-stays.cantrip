@@ -1,0 +1,61 @@
+# Giant's Grasp enchants Bot1's Highland Giant. Its enters trigger gains control of Bot2's Phyrexian Walker (a nonland permanent) for as
+# long as the Aura remains on the battlefield (CR 303.4, 603.1, 611.2b). Bot2's Memnite and Islands stay with Bot2.
+
+[Bot1 Deck]
+Highland Giant
+Giant's Grasp
+Memnite
+Mountain x2
+Island x2
+Island x8
+Mountain x8
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Highland Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Giant's Grasp.Cast(Bot1.Battlefield.Highland Giant)
+Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield = Mountain; Island; Island; Memnite; Mountain; Highland Giant; Island; Giant's Grasp; Phyrexian Walker
+Bot2.Battlefield = Memnite; Island; Island
