@@ -1,0 +1,48 @@
+# Goldmane Griffin: Bot1 casts it off Black Lotus (white) and two Moxen, then searches its library and graveyard. Ajani, Inspiring Leader is on top
+# of the library, so it is found there and put into the hand, and the library is shuffled (CR 701.23, 701.24). The shuffle turns the library
+# over (Reverse), so the Forest at its bottom is on top afterwards. Island is refused: only a card named Ajani, Inspiring Leader may be taken.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Goldmane Griffin
+Island
+Island
+Island
+Ajani, Inspiring Leader
+Island x8
+Forest
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Goldmane Griffin.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Ajani, Inspiring Leader
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Ajani, Inspiring Leader)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Ajani, Inspiring Leader; Island; Island; Island
+Bot1.Battlefield.Goldmane Griffin.Power = 3
+Bot1.Library.Count = 9
+Bot1.Library.Top = Forest
+Bot1.Revealed = Ajani, Inspiring Leader
+Bot1.Shuffles = 1
