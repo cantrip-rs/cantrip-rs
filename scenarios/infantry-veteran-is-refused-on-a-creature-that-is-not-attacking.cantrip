@@ -1,0 +1,45 @@
+# Infantry Veteran's target must be an attacking creature (CR 115.1). On turn 4 Bot2's Memnite and Raging Goblin attack and Bot2's Ornithopter stays home. The
+# Veteran is refused the Ornithopter and Bot1's own Ornithopter, and may take the Memnite, an opponent's creature, which is 2/2 and deals 2.
+
+[Bot1 Deck]
+Mox Pearl
+Infantry Veteran
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Raging Goblin
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Infantry Veteran.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite; Raging Goblin)
+Bot2.Pass
+! Bot1.Battlefield.Infantry Veteran.Activate(Target: Bot2.Battlefield.Ornithopter)
+! Bot1.Battlefield.Infantry Veteran.Activate(Target: Bot1.Battlefield.Ornithopter)
+Bot1.Battlefield.Infantry Veteran.Activate(Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 2
+? Bot2.Battlefield.Memnite.Toughness = 2
+? Bot2.Battlefield.Raging Goblin.Power = 1
+[T4 Bot2.Main2]
+? Bot1.Life = 17
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Memnite.Toughness = 1
