@@ -1,0 +1,6 @@
+{
+  "name": "Extinguish All Hope",
+  "manaCost": "{4}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all nonenchantment creatures."
+}
