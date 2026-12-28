@@ -1,0 +1,87 @@
+# Steel of the Godhead, three of them: on Azorius Guildmage (white and blue) both bonuses, +2/+2, lifelink and can't be blocked
+# (the ruling of 2008-05-01); on a white Savannah Lions +1/+1 and lifelink, blockable; on a blue Merfolk of the Pearl Trident
+# +1/+1 and unblockable, no lifelink.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Azorius Guildmage
+Steel of the Godhead
+Steel of the Godhead
+Savannah Lions
+Merfolk of the Pearl Trident
+Steel of the Godhead
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x21
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Azorius Guildmage.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Steel of the Godhead.Cast(Azorius Guildmage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steel of the Godhead.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steel of the Godhead.Cast(Merfolk of the Pearl Trident)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azorius Guildmage.Power = 4
+? Bot1.Battlefield.Azorius Guildmage.Toughness = 4
+? Bot1.Battlefield.Azorius Guildmage.Keywords = Lifelink
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Savannah Lions.Toughness = 2
+? Bot1.Battlefield.Savannah Lions.Keywords = Lifelink
+? Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 2
+? Bot1.Battlefield.Merfolk of the Pearl Trident.Keywords = (absent)
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Azorius Guildmage; Savannah Lions; Merfolk of the Pearl Trident)
+! Bot2.Block(Memnite > Azorius Guildmage)
+! Bot2.Block(Memnite > Merfolk of the Pearl Trident)
+Bot2.Block(Memnite > Savannah Lions)
+[T9 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 27

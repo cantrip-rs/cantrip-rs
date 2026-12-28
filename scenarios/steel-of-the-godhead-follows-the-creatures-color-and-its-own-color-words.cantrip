@@ -1,0 +1,71 @@
+# Steel of the Godhead reads the creature's color as it is now (CR 613.1e) and its own color words (CR 612.2). On white Savannah Lions
+# it gives lifelink; Thoughtlace makes them blue, so they lose the lifelink, stay 3/2 and Bot2's Memnite can't block them. Mind Bend
+# then changes "blue" to "red" in the Steel: the blue Lions get nothing, and the Memnite blocks them.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Savannah Lions
+Steel of the Godhead
+Thoughtlace
+Mind Bend
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Plains x21
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Steel of the Godhead.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Keywords = Lifelink
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thoughtlace.Cast(Bot1.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Savannah Lions.Colors = Blue
+? Bot1.Battlefield.Savannah Lions.Keywords = (absent)
+? Bot1.Battlefield.Savannah Lions.Power = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions)
+! Bot2.Block(Memnite > Savannah Lions)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mind Bend.Cast(Bot1.Battlefield.Steel of the Godhead)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Replace a color word)
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+? Bot1.Battlefield.Savannah Lions.Power = 2
+? Bot1.Battlefield.Savannah Lions.Toughness = 1
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions)
+Bot2.Block(Memnite > Savannah Lions)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Battlefield.Memnite = (absent)
