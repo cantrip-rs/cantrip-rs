@@ -1,0 +1,97 @@
+# Myr Turbine: "{T}: Create a 1/1 colorless Myr artifact creature token" and "{T}, Tap five untapped Myr you control: Search
+# your library for a Myr creature card..." A changeling is a Myr, a Myr that came this turn may be tapped (the ruling), the
+# opponent's Myr is not "you control", and neither Grizzly Bears nor
+# Firdoch Core (a Myr, no creature) is a Myr creature card. The second search finds nothing (CR 701.23b) and still shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Myr Turbine
+Iron Myr
+Gold Myr
+Silver Myr
+Woodland Changeling
+Forest x4
+Grizzly Bears
+Firdoch Core
+Myr Retriever
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Iron Myr
+Forest x4
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Myr Turbine.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Myr Turbine.Activate(Ability: Create)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Iron Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Iron Myr.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Gold Myr.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Silver Myr.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Myr Turbine.Activate(Ability: Search; Cost: short)
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Myr Turbine.Activate(Ability: Search)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Grizzly Bears)
+! Bot1.Search(Firdoch Core)
+Bot1.Search(Myr Retriever)
+? Turn = 9
+? Bot1.Battlefield.Myr Retriever.Tapped = false
+? Bot1.Battlefield.Myr Turbine.Tapped = true
+? Bot1.Battlefield.Woodland Changeling.Tapped = true
+? Bot1.Battlefield.Myr Token.Tapped = true
+? Bot2.Battlefield.Iron Myr.Tapped = false
+? Bot1.Shuffles = 1
+[T11 Bot1.Main1]
+Bot1.Battlefield.Myr Turbine.Activate(Ability: Search)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+
+[Expect]
+Turn = 11
+Bot1.Shuffles = 2
+Bot1.Battlefield.Count = 12

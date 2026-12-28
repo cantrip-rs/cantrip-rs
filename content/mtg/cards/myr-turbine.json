@@ -1,0 +1,6 @@
+{
+  "name": "Myr Turbine",
+  "manaCost": "{5}",
+  "type": "Artifact",
+  "oracleText": "{T}: Create a 1/1 colorless Myr artifact creature token.\n{T}, Tap five untapped Myr you control: Search your library for a Myr creature card, put it onto the battlefield, then shuffle."
+}
