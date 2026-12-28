@@ -1,0 +1,6 @@
+{
+  "name": "Of Herbs and Stewed Rabbit",
+  "manaCost": "{2}{W}",
+  "type": "Enchantment — Saga",
+  "oracleText": "(As this Saga enters and after your draw step, add a lore counter. Sacrifice after III.)\nI — Put a +1/+1 counter on up to one target creature. Create a Food token.\nII — Draw a card. Create a Food token.\nIII — Create a 1/1 white Halfling creature token for each Food you control."
+}

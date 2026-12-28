@@ -1,0 +1,49 @@
+# In response to chapter I (T1) Bot1 returns its only target, Llanowar Elves, to hand: the chapter doesn't resolve, so no Food is created (CR 608.2b). Chapter II (T3) makes the only Food.
+# Chapter III (T5) makes one Halfling, though Bot2's Gingerbrute is a Food too.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Llanowar Elves
+Of Herbs and Stewed Rabbit
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Gingerbrute
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Gingerbrute)
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Of Herbs and Stewed Rabbit.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Llanowar Elves)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Llanowar Elves; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Of Herbs and Stewed Rabbit; Omniscience
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Of Herbs and Stewed Rabbit; Omniscience
+? Bot1.Hand.Count = 4
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Halfling Token; Omniscience
+? Bot1.Battlefield.Halfling Token.Colors = White
