@@ -1,0 +1,42 @@
+# Loyal Warhound with equal lands: Bot1 plays a Plains on turn 1 and Bot2 an Island on turn 2, so no opponent controls more lands than Bot1
+# and the intervening "if" is false. Nothing is searched, nothing enters from the library, and the library is not shuffled.
+
+[Bot1 Deck]
+Loyal Warhound
+Mox Pearl
+Mox Sapphire
+Plains
+Swamp
+Mountain
+Island x21
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Loyal Warhound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Loyal Warhound; Mox Pearl; Mox Sapphire; Plains
+Bot1.Battlefield.Plains.Tapped = false
+Bot1.Hand = Island; Island; Mountain; Swamp
+Bot1.Library.Count = 19
+Bot1.Shuffles = 0
+Stack.Count = 0
