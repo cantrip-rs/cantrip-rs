@@ -1,0 +1,36 @@
+# The creature type New Blood replaces is any one, even a type not in the creature's text (its ruling): Bot1 names Goblin for
+# Llanowar Elves, which changes hands and stays an Elf Druid.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Vampire Interloper
+New Blood
+Island x22
+
+[Bot2 Deck]
+Omniscience
+Llanowar Elves
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Vampire Interloper.Cast(Ability: Without paying)
+[T2 Bot2.Main1]
+Bot2.Hand.Llanowar Elves.Cast(Ability: Without paying)
+[T3 Bot1.Main1]
+Bot1.Hand.New Blood.Cast(Bot2.Battlefield.Llanowar Elves; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves.Subtypes = Druid; Elf
+Bot2.Battlefield = Omniscience
