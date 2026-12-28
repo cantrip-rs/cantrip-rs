@@ -1,0 +1,80 @@
+# G'raha Tia, Scion Reborn: a noncreature spell lets Bot1 pay life equal to its mana value for a Hero with that many +1/+1
+# counters, only once each turn. Declining (Mox Emerald, Sol Ring) does not use it up. On turn 5 Stream of Life with X = 2
+# has mana value 3 (the ruling) and is paid for; the Mox cast after it, the same turn, does not trigger. On turn 7 it
+# triggers again, and paying 0 life for a Mox makes a 1/1 Hero. A creature spell (Memnite) never triggers it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+G'raha Tia, Scion Reborn
+Sol Ring
+Island
+Stream of Life
+Mox Emerald
+Mox Ruby
+Mox Jet
+Memnite
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.G'raha Tia, Scion Reborn.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Stream of Life.Cast(Bot1; X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Life = 17
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+? Stack.Count = 1
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Hero Token#1.Power = 4
+Bot1.Battlefield.Hero Token#1.Toughness = 4
+Bot1.Battlefield.Hero Token#1.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Hero Token#2.Power = 1
+Bot1.Battlefield.G'raha Tia, Scion Reborn.Keywords = Lifelink

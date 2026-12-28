@@ -1,0 +1,44 @@
+# G'raha Tia: two triggers can wait at once. With Ancestral Recall's on the stack, Dark Ritual is cast; its trigger resolves
+# first and 1 life is paid. "Do this only once each turn": Recall's trigger then asks nothing and makes no second Hero.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+G'raha Tia, Scion Reborn
+Ancestral Recall
+Dark Ritual
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.G'raha Tia, Scion Reborn.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Life = 19
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Hero Token.Power = 2

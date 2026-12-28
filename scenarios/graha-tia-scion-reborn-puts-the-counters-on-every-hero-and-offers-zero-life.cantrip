@@ -1,0 +1,54 @@
+# G'raha Tia under Doubling Season: Sol Ring (mana value 1) paid with 1 life makes two Hero tokens, each with the counter
+# (doubled: two). On turn 5 the trigger is back, and paying 0 life for a Mox (mana value 0) is still offered and makes two
+# more 1/1 Heroes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Doubling Season
+G'raha Tia, Scion Reborn
+Sol Ring
+Mox Ruby
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Doubling Season.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.G'raha Tia, Scion Reborn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Hero Token#1.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Hero Token#2.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Hero Token#3.Power = 1
+Bot1.Battlefield.Hero Token#4.Power = 1
