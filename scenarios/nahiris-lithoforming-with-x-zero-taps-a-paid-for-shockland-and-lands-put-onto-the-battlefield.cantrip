@@ -1,0 +1,43 @@
+# Nahiri's Lithoforming with X 0: no card is drawn and no additional land may be played, but Bot1's lands still enter tapped this
+# turn. Steam Vents enters tapped though its own effect is applied first and the 2 life paid (the 2020-09-25 ruling), and so do
+# the lands Harrow puts onto the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Nahiri's Lithoforming
+Steam Vents
+Harrow
+Island
+Island
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Nahiri's Lithoforming.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Hand.Steam Vents.Play
+Bot1.Replace(Steam Vents)
+Bot1.Accept
+? Bot1.Life = 18
+? Bot1.Battlefield.Steam Vents.Tapped = true
+! Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Harrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest; Forest)
+
+[Expect]
+Bot1.Battlefield.Forest#1.Tapped = true
+Bot1.Battlefield.Forest#2.Tapped = true
