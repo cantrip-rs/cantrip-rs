@@ -1,0 +1,86 @@
+# "You may sacrifice a creature" (CR 701.21a): Bot1 declines on T5, so nothing is sacrificed, no reflexive trigger is created (CR 603.12),
+# and Bot2 is not asked for a target and takes no damage. Chapter II (T7) still makes each player discard. Chapter III (T9) has no
+# creature card in Bot1's graveyard, so it has no legal target and returns nothing; Llanowar Elves stays on the battlefield as a 1/1.
+# The Saga is sacrificed after III.
+# Bot1 opening hand: Forest, Swamp, Mountain, Llanowar Elves, Kardur's Vicious Return, Plains, Plains.
+
+[Bot1 Deck]
+Forest
+Swamp
+Mountain
+Llanowar Elves
+Kardur's Vicious Return
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Kardur's Vicious Return.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+? Bot2.Life = 20
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Choose(Plains)
+Bot2.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kardur's Vicious Return.Counters.Lore = 2
+? Bot1.Graveyard = Plains
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kardur's Vicious Return = (absent)
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+? Bot1.Graveyard = Kardur's Vicious Return; Plains
+? Bot2.Life = 20
+
+[Expect]
+Bot1.Battlefield.Kardur's Vicious Return = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Graveyard = Kardur's Vicious Return; Plains
+Bot2.Life = 20
