@@ -1,0 +1,71 @@
+# Undead Augur (CR 603.10a): Wrath of God takes the Augur, another Zombie of its controller's and an opponent's Zombie at once. It
+# triggers for itself and for its own Zombie (the ruling), not for the opponent's: two cards and 2 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Undead Augur
+Diregraf Ghoul
+Mox Pearl
+Mox Sapphire
+Plains
+Wrath of God
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Swamp
+Diregraf Ghoul
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undead Augur.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wrath of God.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Undead Augur = (absent)

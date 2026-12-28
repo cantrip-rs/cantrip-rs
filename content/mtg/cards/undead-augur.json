@@ -1,0 +1,8 @@
+{
+  "name": "Undead Augur",
+  "manaCost": "{B}{B}",
+  "type": "Creature — Zombie Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature or another Zombie you control dies, you draw a card and lose 1 life."
+}
