@@ -1,0 +1,6 @@
+{
+  "name": "Andúril, Flame of the West",
+  "manaCost": "{3}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Equipped creature gets +3/+1.\nWhenever equipped creature attacks, create two tapped 1/1 white Spirit creature tokens with flying. If that creature is legendary, instead create two of those tokens that are tapped and attacking.\nEquip {2}"
+}

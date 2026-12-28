@@ -1,0 +1,58 @@
+# Bot2 takes Bot1's equipped Isamaru with Act of Treason and attacks with it: Andúril's controller, Bot1, gets two tapped
+# Spirits, not attacking, legendary though the creature is (the ruling of 2023-06-16).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Isamaru, Hound of Konda
+Andúril, Flame of the West
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Andúril, Flame of the West.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Andúril, Flame of the West.Activate(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.DeclareAttackers]
+Bot2.Attack(Isamaru, Hound of Konda > Bot1)
+Bot2.Pass
+Bot1.Pass
+? Combat.Attackers.Count = 1
+? Bot1.Battlefield.Spirit Token#2.Tapped = true
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 15
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#3 = (absent)
