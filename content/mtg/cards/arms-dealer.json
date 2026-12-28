@@ -1,0 +1,8 @@
+{
+  "name": "Arms Dealer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Goblin Rogue",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{1}{R}, Sacrifice a Goblin: This creature deals 4 damage to target creature."
+}
