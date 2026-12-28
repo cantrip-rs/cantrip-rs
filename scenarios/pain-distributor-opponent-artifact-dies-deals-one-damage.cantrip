@@ -1,0 +1,53 @@
+# "Whenever an artifact an opponent controls is put into a graveyard from the battlefield, this creature deals 1 damage to that player."
+# Turn 2 Bot2 casts Ornithopter for {0}. Turn 5 Bot1 casts Pain Distributor. Turn 7 Bot1 casts Pyroclasm (2 damage to each creature):
+# Bot2's Ornithopter (0/2) dies, so Bot2 takes 1 damage and goes to 19, while Pain Distributor (2/3) survives.
+# The expectations check only that damage; the Treasure from Pain Distributor's first-spell ability is not checked here.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mountain
+Mountain
+Pain Distributor
+Pyroclasm
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Pain Distributor.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mountain#3.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield.Ornithopter = (absent)
