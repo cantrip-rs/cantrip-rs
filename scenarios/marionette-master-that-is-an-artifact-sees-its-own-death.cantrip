@@ -1,0 +1,36 @@
+# Liquimetal Torque makes Marionette Master (1/3, fabricate declined) an artifact, and Lightning Bolt kills it. It is an artifact Bot1
+# controlled put into a graveyard from the battlefield, so its own ability triggers, for its last known power, 1 (20 to 19).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Liquimetal Torque
+Marionette Master
+Mox Ruby
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Liquimetal Torque.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Marionette Master.Cast
+Bot1.Decline
+Bot1.Battlefield.Liquimetal Torque.Activate(Ability: Target; Bot1.Battlefield.Marionette Master)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Marionette Master)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Marionette Master = (absent)
+Bot1.Battlefield.Servo Token#3.Power = 1
+Bot2.Life = 19
