@@ -1,0 +1,6 @@
+{
+  "name": "Collective Unconscious",
+  "manaCost": "{4}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Draw a card for each creature you control."
+}

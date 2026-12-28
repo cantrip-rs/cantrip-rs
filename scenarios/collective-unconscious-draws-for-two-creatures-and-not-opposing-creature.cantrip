@@ -1,0 +1,52 @@
+# Collective Unconscious with two Memnites of Bot1's in play and Bot2's Memnite not counted: draw 2.
+# Library 27 - 7 - 1 (T3) - 1 (T5) - 2 = 16.
+
+[Bot1 Deck]
+Collective Unconscious
+Mox Emerald
+Mox Jet
+Mox Sapphire
+Memnite
+Memnite
+Forest
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Collective Unconscious.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 16
+Bot1.Graveyard = Collective Unconscious
