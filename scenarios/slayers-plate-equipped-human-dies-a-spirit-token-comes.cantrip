@@ -1,0 +1,80 @@
+# Slayer's Plate (+4/+2, equip {3}, "Whenever equipped creature dies, if it was a Human, create a 1/1 white Spirit with flying"): turn 1
+# Bot1 casts Accorder Paladin (a Human Knight) and the Plate with five Moxes. Turn 3 Bot1 equips the Paladin (7/3) and Lightning Bolt kills
+# it: a Human, so a 1/1 flying Spirit token comes.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Slayer's Plate
+Accorder Paladin
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Accorder Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Slayer's Plate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Slayer's Plate.Activate(Bot1.Battlefield.Accorder Paladin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Accorder Paladin.Power = 7
+? Bot1.Battlefield.Accorder Paladin.Toughness = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Accorder Paladin)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Accorder Paladin; Lightning Bolt
+? Bot1.Battlefield.Spirit Token.Power = 1
+? Bot1.Battlefield.Spirit Token.Toughness = 1
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+
+[Expect]
+Bot1.Graveyard = Accorder Paladin; Lightning Bolt
+Bot1.Battlefield.Spirit Token.Power = 1
+Bot1.Battlefield.Spirit Token.Toughness = 1
+Bot1.Battlefield.Spirit Token.Keywords = Flying
+Bot1.Battlefield.Slayer's Plate.Types = Artifact
