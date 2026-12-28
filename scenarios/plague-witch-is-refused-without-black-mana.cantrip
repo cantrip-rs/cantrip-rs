@@ -1,0 +1,27 @@
+# Plague Witch: "{B}, {T}, Discard a card". On turn 3 the Witch may tap and Bot1 has cards to discard, but its one mana is
+# red: the ability can't be paid.
+
+[Bot1 Deck]
+Plague Witch
+Black Lotus
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Plague Witch.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Plague Witch.Activate(Bot1.Battlefield.Plague Witch; Mana: short)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Plague Witch.Tapped = false
+Bot1.Hand.Count = 5

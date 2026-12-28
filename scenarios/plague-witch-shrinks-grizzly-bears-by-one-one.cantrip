@@ -1,0 +1,48 @@
+# Plague Witch: "Target creature gets -1/-1 until end of turn" (CR 613.4c). On turn 3 Bot2's 2/2 Grizzly Bears is 1/1, and
+# on turn 4 it is 2/2 again.
+
+[Bot1 Deck]
+Plague Witch
+Mox Jet
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Plague Witch.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plague Witch.Activate(Bot2.Battlefield.Grizzly Bears)
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+
+? Turn = 3
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+[T4 Bot2.Main1]
+
+[Expect]
+Turn = 4
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot2.Graveyard.Count = 0
