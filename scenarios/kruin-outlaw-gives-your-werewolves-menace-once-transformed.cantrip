@@ -1,0 +1,50 @@
+# Terror of Kruin Pass has double strike and gives menace to the Werewolves you control, itself among them (CR 702.111b): one blocker
+# can't block it. Your Memnite isn't a Werewolf and the opponent's Flameheart Werewolf isn't yours; neither gets menace.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Jet
+Mountain
+Kruin Outlaw
+Memnite
+Mountain x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Kessig Forgemaster
+Ornithopter
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kruin Outlaw.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Kruin Outlaw.Keywords = FirstStrike
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Kessig Forgemaster.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Terror of Kruin Pass.Keywords = DoubleStrike; Menace
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+? Bot2.Battlefield.Flameheart Werewolf.Keywords = (absent)
+Bot1.Attack(Terror of Kruin Pass > Bot2)
+[T5 Bot1.Blockers]
+! Bot2.Block(Ornithopter > Terror of Kruin Pass)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
