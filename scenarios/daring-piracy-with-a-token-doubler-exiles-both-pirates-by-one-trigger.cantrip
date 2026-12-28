@@ -1,0 +1,42 @@
+# With Parallel Lives, Daring Piracy makes two Pirates and one delayed triggered ability, which exiles both of them (CR 603.7, 603.7b).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Parallel Lives
+Daring Piracy
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Parallel Lives.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Daring Piracy.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Pirate Token#2.Power = 1
+[T1 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Pirate Token = (absent)

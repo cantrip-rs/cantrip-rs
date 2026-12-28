@@ -17,11 +17,11 @@ pub static PIRATE_RED_MENACE_HASTE: CardDef = CardDef {
 
 /// "At the beginning of combat on your turn, create a 1/1 red Pirate creature token with menace and haste." (CR 603.1, 111.1):
 /// the token is made under the ability's controller. The next sentence, "Exile it at the beginning of the next end step" (CR
-/// 603.7), is set up about this token alone, so a later permanent is not exiled (CR 400.7).
+/// 603.7), is set up about what this made alone, one trigger for all of it, so a later permanent is not exiled (CR 400.7).
 fn create_a_pirate(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let made = tokens::create(g, item.controller, &PIRATE_RED_MENACE_HASTE, 1)?;
-    for token in made {
-        delayed::at_next_end_step(g, item, 0, Target::Object(token));
+    if !made.is_empty() {
+        delayed::at_next_end_step_about(g, item, 0, &made);
     }
     Ok(())
 }

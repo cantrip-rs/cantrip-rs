@@ -7,13 +7,12 @@ const EXILE_THAT_TOKEN_AT_END_OF_COMBAT: AbilityDef = delayed_trigger(delayed::e
 
 /// "Create a token that's a copy of another target attacking creature and that's tapped and attacking" (CR 707.2, 508.4): the
 /// copiable values of the target as the ability resolves, tapped and attacking; its controller chooses what it attacks as it
-/// enters (`create_token_copies_attacking`). Then the token is exiled at end of combat (`delayed::at_end_of_combat`).
+/// enters (`create_token_copies_attacking`). Then the token is exiled at end of combat (`delayed::at_end_of_combat_about`),
+/// and so is every one a token doubler makes, by the one ability (the 2014-11-24 ruling).
 fn copy_another_attacker(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(original) = targets::object(g, item, 0) else { return Ok(()) };
     let tokens = g.create_token_copies_attacking(g.copiable_values(original), item.controller, 1, true, None)?;
-    for token in tokens {
-        delayed::at_end_of_combat(g, item, 1, Target::Object(token));
-    }
+    delayed::at_end_of_combat_about(g, item, 1, &tokens);
     Ok(())
 }
 
