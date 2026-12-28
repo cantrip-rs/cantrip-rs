@@ -1,0 +1,75 @@
+# Bot1 chooses Elf as Extinction ({4}{B}) resolves (CR 608.2d). Bot1's Llanowar Elves, Bot1's Woodland Changeling, which is
+# every creature type (CR 702.73a), and Bot2's Llanowar Elves are destroyed. Bot1's Memnite and Bot2's Goblin Piker are no Elves
+# and survive.
+
+[Variant]
+Bot1: hand 12; maximum 30
+
+[Bot1 Deck]
+Mox Emerald
+Mox Emerald
+Mox Emerald
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Llanowar Elves
+Woodland Changeling
+Memnite
+Extinction
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Llanowar Elves
+Goblin Piker
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Woodland Changeling.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Goblin Piker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Jet#3.Activate
+Bot1.Battlefield.Mox Jet#4.Activate
+Bot1.Battlefield.Mox Jet#5.Activate
+Bot1.Hand.Extinction.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Memnite; Mox Emerald; Mox Emerald; Mox Emerald; Mox Jet; Mox Jet; Mox Jet; Mox Jet; Mox Jet
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Goblin Piker; Mox Emerald; Mox Ruby; Mox Ruby
+Bot2.Graveyard = Llanowar Elves
