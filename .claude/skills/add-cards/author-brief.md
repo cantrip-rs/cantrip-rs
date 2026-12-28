@@ -23,6 +23,8 @@ decisions reviewers keep finding unshown.
    Then `cargo test --profile cards -p cantrip-cards` once on the final commit: its checks read every card (half a minute).
    If its text has a spaced dash (an ability word, a named mode, a tier's cost), also `cargo test --profile cards -p cantrip-engine --lib text::tests`: a label
    that names a type or color, or a cost, is added to that test's list.
+   A change to an existing shared function that asks the state something also runs the `cantrip-rules` unit tests that name that
+   function (`cargo test --profile cards -p cantrip-rules --lib <module>`): a scenario may not show what it broke.
 5. One commit, `Card: CARD`, ending `Closes #N` and `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`; a
    `Mechanics:` commit before it if shared code changed, holding that alone (`git show --stat` on each). No push. Then `card-issues.py log N committed --commit <sha>`
    and leave the worktree.
@@ -190,6 +192,8 @@ with a break that makes that line fail - a line, not a scenario of its own. Skip
   at most could fire: two wait off the stack for their order. A refusal has exactly one reason
   to fail. A bare refusal of a question (`! Bot1.Target`) proves nothing; check the state instead. Nor does a refused {T}
   ability on a creature that came that turn: ask on its controller's next turn.
+  A `[Tn ...]` header that names an earlier turn than the one the line is played on makes the check run before triggers go on
+  the stack: the count is then right whatever the card does. Compare the header with the turn.
 - A shared function chosen among siblings (may / must, damage / loss of life, each opponent / each player) is broken to
   the sibling, and a declaration your model card has and yours lacks (`.sorcery_speed()`) is broken by adding it. The
   decision your design rests on is the first break you make. A sibling trigger must carry the same subject and data, or
