@@ -1,0 +1,51 @@
+# Murderous Spoils refuses the black Drudge Skeletons (CR 115.1) and targets Darksteel Colossus, which is indestructible (CR
+# 702.12b). The Equipment attached to it changes hands all the same: Bonesplitter is Bot1's, stays attached to the Colossus,
+# which is Bot2's and still a 13/11, and is Bot1's on turn 6 too (CR 611.2a).
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Murderous Spoils
+Island x23
+
+[Bot2 Deck]
+Omniscience
+Darksteel Colossus
+Drudge Skeletons
+Bonesplitter
+Leonin Scimitar
+Island x22
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Darksteel Colossus.Cast(Ability: Without paying)
+Bot2.Hand.Drudge Skeletons.Cast(Ability: Without paying)
+Bot2.Hand.Bonesplitter.Cast(Ability: Without paying)
+Bot2.Hand.Leonin Scimitar.Cast(Ability: Without paying)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Bonesplitter.Activate(Bot2.Battlefield.Darksteel Colossus; Ability: Equip)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Murderous Spoils.Cast(Bot2.Battlefield.Drudge Skeletons; Ability: Without paying)
+Bot1.Hand.Murderous Spoils.Cast(Bot2.Battlefield.Darksteel Colossus; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Darksteel Colossus
+? Bot2.Battlefield.Darksteel Colossus.Power = 13
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Bonesplitter.AttachedTo = Darksteel Colossus
+
+[Expect]
+Turn = 6
+Bot1.Battlefield = Omniscience; Bonesplitter
+Bot2.Battlefield = Omniscience; Island; Darksteel Colossus; Drudge Skeletons; Leonin Scimitar
