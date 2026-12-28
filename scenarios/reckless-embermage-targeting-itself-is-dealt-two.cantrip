@@ -1,0 +1,33 @@
+# Reckless Embermage may be its own target: 1 damage as the target and 1 as itself, 2 in all, and the 2/2 dies.
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x6
+Reckless Embermage
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Reckless Embermage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Reckless Embermage.Activate(Bot1.Battlefield.Reckless Embermage)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot1.Graveyard = Reckless Embermage

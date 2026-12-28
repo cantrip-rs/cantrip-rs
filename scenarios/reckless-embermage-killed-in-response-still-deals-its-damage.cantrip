@@ -1,0 +1,44 @@
+# Bot2 answers Reckless Embermage's ability with Lightning Bolt. The Embermage is dead as the ability resolves, and is still the source of
+# the 1 damage to Bot2, as it last existed (CR 113.7a).
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x6
+Reckless Embermage
+Mountain x20
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Reckless Embermage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Reckless Embermage.Activate(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Reckless Embermage)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Reckless Embermage = (absent)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 19
+Turn = 3

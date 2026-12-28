@@ -1,0 +1,8 @@
+{
+  "name": "Reckless Embermage",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{1}{R}: This creature deals 1 damage to any target and 1 damage to itself."
+}
