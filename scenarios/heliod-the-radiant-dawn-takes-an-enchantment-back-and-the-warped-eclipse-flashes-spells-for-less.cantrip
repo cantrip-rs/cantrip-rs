@@ -1,0 +1,71 @@
+# Heliod returns Pacifism from the graveyard. Transformed with 2 life for {U/P}, he lets his controller cast spells in Bot2's turn, for
+# {1} less for each of the three cards Bot2 has drawn: Darksteel Ingot for nothing, Pacifism for {W}, the colored part left (CR 601.2f).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Heliod, the Radiant Dawn
+Mox Jet
+Entomb
+Darksteel Ingot
+Swamp
+Sol Ring
+Swamp x5
+Pacifism
+Swamp x5
+
+[Bot2 Deck]
+Black Lotus
+Divination
+Memnite
+Forest x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Pacifism)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Heliod, the Radiant Dawn.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+? Bot1.Hand = Darksteel Ingot; Pacifism
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Heliod, the Radiant Dawn.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Swamp.Activate
+[T3 Bot1.Main2]
+? Bot1.Life = 18
+? Bot1.Battlefield.Heliod, the Warped Eclipse.Toughness = 6
+! Bot1.Hand.Darksteel Ingot.Cast(Mana: short)
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Divination.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Darksteel Ingot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pacifism.Cast(Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Darksteel Ingot.Tapped = false
+Bot1.Battlefield.Pacifism.AttachedTo = Memnite
