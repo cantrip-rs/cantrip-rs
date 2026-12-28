@@ -1,0 +1,43 @@
+# Sprouting Vines storm (CR 702.40a): on turn 5 Bot1 casts Mox Sapphire first, so Sprouting Vines has one copy. The copy and the original
+# each search for a basic land, so two Islands reach hand. Without the copy the hand would hold five cards, not six.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Sprouting Vines
+Island
+Island
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Sprouting Vines.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Search(Island)
+
+[Expect]
+Bot1.Shuffles = 2
+Stack.Count = 0
+Bot1.Graveyard.Count = 1
+Bot1.Battlefield.Count = 4
+Bot1.Hand.Count = 6
