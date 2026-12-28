@@ -1,0 +1,71 @@
+# Swordsman's Steel: Equip {3} on turn 3 is refused one mana short: Infiltration Lens (cast for {1}, equipped to Memnite for {1}) spends two of
+# the four moxes, so only two sources remain. Then the Plains drawn on turn 3 is played and Equip {3} is paid onto Memnite.
+# Two Equipment (the Steel and the Lens): Memnite is 1/1 +2/+2 per Equipment = 5/5.
+# The enters-trigger on turn 1 drew one card (the Steel was the only Equipment then), so it drew the first Plains.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Swordsman's Steel
+Infiltration Lens
+Memnite
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Swordsman's Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Infiltration Lens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Infiltration Lens.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Swordsman's Steel.Activate(Ability: Equip {3}; Memnite; Mana: short)
+? Bot1.Battlefield.Swordsman's Steel.AttachedTo = (absent)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swordsman's Steel.Activate(Ability: Equip {3}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swordsman's Steel.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 5
+? Bot1.Battlefield.Memnite.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Swordsman's Steel.AttachedTo = Memnite
+Bot1.Battlefield.Infiltration Lens.AttachedTo = Memnite
+Bot1.Life = 20
+Bot2.Life = 20
