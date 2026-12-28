@@ -1,0 +1,46 @@
+# Naya Sojourners cycling {2}{G}: on turn 3 Bot1 casts Grizzly Bears with two Forests; on turn 5 it taps its three Forests and
+# cycles the card. The cycle trigger's only creature is the Bears; Bot1 accepts, so the Bears is 3/3 with a +1/+1 counter.
+
+[Bot1 Deck]
+Forest x3
+Grizzly Bears
+Naya Sojourners
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Naya Sojourners.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Naya Sojourners
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Count = 4

@@ -1,0 +1,46 @@
+# Naya Sojourners cycling {2}{G} as in its accepted scenario, but Bot1 declines the cycle trigger: the Bears stays 2/2 and the card
+# is discarded.
+
+[Bot1 Deck]
+Forest x3
+Grizzly Bears
+Naya Sojourners
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Naya Sojourners.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Naya Sojourners
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Count = 4
