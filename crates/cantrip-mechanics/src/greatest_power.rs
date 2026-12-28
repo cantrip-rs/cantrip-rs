@@ -82,6 +82,15 @@ pub fn sacrifice_one_with_the_greatest_power(g: &mut dyn Game, source: ObjectId,
     Ok(g.sacrifice_each(&doomed))
 }
 
+/// "You gain life equal to the greatest power among creatures you control" (CR 119.3, 608.2h) as an ability's whole effect: read as
+/// the ability resolves. With no creature, or only ones of negative power, the amount is 0 (CR 107.1b). Huatli, Warrior Poet and
+/// Arni Slays the Troll print it.
+pub fn gain_that_much_life(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let greatest = among_creatures_you_control(g, item.controller);
+    g.gain_life(item.controller, greatest.max(0));
+    Ok(())
+}
+
 /// "Creatures you control gain trample and get +X/+X until end of turn, where X is the greatest power among creatures you
 /// control" as a spell's or ability's whole effect. The creatures are the ones on the battlefield as it resolves and no creature
 /// that enters later (CR 611.2c); X is worked out once, then (CR 608.2h); a negative greatest power gives +0/+0 (CR 107.1b).
