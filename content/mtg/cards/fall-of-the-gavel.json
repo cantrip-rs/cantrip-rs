@@ -1,0 +1,6 @@
+{
+  "name": "Fall of the Gavel",
+  "manaCost": "{3}{W}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. You gain 5 life."
+}
