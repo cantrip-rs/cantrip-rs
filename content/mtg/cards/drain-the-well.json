@@ -1,0 +1,6 @@
+{
+  "name": "Drain the Well",
+  "manaCost": "{2}{B/G}{B/G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target land. You gain 2 life."
+}
