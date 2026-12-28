@@ -1,0 +1,48 @@
+# Eshki, Temur's Roar (CR 608.2h, 122.1): Swords to Plowshares exiles her in response to her trigger for a Colossal Dreadmaw.
+# No counter is put anywhere, the card is drawn, and she deals damage equal to the 2 power she last had, not the spell's 6.
+
+[Bot1 Deck]
+Eshki, Temur's Roar
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Black Lotus
+Colossal Dreadmaw
+Black Lotus
+Forest x10
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Eshki, Temur's Roar.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Colossal Dreadmaw.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Eshki, Temur's Roar)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Eshki, Temur's Roar
+Bot2.Life = 18
+Bot1.Hand.Count = 2
