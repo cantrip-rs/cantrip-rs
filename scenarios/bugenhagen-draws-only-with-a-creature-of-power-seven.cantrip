@@ -1,0 +1,81 @@
+# Bugenhagen, Wise Elder: reach, "{T}: Add one mana of any color", and at your upkeep, if you control a creature with power
+# 7 or greater, draw a card. Turn 3 with Craw Wurm (power 6), the opponent with a
+# Kalakscion (power 7): no trigger. Turn 5 with Kalakscion (power 7): one extra card.
+# Turn 7 Kalakscion is exiled in response: the "if" is asked again as it resolves (its ruling) and nothing is drawn.
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Bugenhagen, Wise Elder
+Craw Wurm
+Kalakscion, Hunger Tyrant
+Swords to Plowshares
+Mox Pearl
+Forest x20
+[Bot2 Deck]
+Black Lotus
+Kalakscion, Hunger Tyrant
+Forest x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Bugenhagen, Wise Elder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Kalakscion, Hunger Tyrant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Bot2.Battlefield.Kalakscion, Hunger Tyrant.Power = 7
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Bugenhagen, Wise Elder.Activate(Color: B)
+? Bot1.Mana = {B}
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Kalakscion, Hunger Tyrant.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Kalakscion, Hunger Tyrant)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+[Expect]
+Bot1.Battlefield.Bugenhagen, Wise Elder.Keywords = Reach
+Exile = Kalakscion, Hunger Tyrant
