@@ -1,0 +1,47 @@
+# The sacrifice ability has no target while only Bot1 has a creature, and is refused on Bot2's turn with the Deadlands untapped, its
+# mana there and a Walker to target (sorcery timing). On turn 3 a second Deadlands pays 1 life for {B}, and the first, offered both
+# Deserts, sacrifices itself (the 2017-07-14 ruling) to put two -1/-1 counters on Bot2's Phyrexian Walker.
+
+[Bot1 Deck]
+Ifnir Deadlands
+Ifnir Deadlands
+Black Lotus
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Ifnir Deadlands.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Ifnir Deadlands.Activate(Ability: Sacrifice)
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot1.Battlefield.Ifnir Deadlands.Activate(Ability: Sacrifice)
+? Turn = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Ifnir Deadlands.Play
+Bot1.Battlefield.Ifnir Deadlands#2.Activate(Ability: Pay)
+? Bot1.Mana = {B}
+? Bot1.Life = 19
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Ifnir Deadlands#1.Activate(Phyrexian Walker; Ability: Sacrifice; Sacrifice: Ifnir Deadlands#1)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Phyrexian Walker.Counters.MinusOneMinusOne = 2
+Bot2.Battlefield.Phyrexian Walker.Toughness = 1
+Bot1.Graveyard = Ifnir Deadlands; Black Lotus
+Bot1.Battlefield = Ifnir Deadlands; Memnite; Mox Jet
+Bot1.Battlefield.Memnite.Power = 1
