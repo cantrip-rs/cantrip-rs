@@ -1,0 +1,35 @@
+# Bloody Betrayal costs {2}{R} (CR 601.2f): with two Mountains it is refused, so nothing is stolen and no Blood token is made. On
+# turn 5, with a third Mountain, it is cast on Bot2's Memnite and Bot1 gets the Blood token.
+
+[Bot1 Deck]
+Mountain x3
+Bloody Betrayal
+Mountain x16
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Hand.Bloody Betrayal.Cast(Bot2.Battlefield.Memnite; Mana: short)
+? Bot1.Battlefield.Blood Token = (absent)
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bloody Betrayal.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Tapped = false
+? Bot1.Battlefield.Blood Token.Subtypes = Blood
+? Bot1.Mana = 
+
+[Expect]
+Bot1.Battlefield = Mountain; Mountain; Mountain; Blood Token; Memnite
+Bot1.Graveyard = Bloody Betrayal
