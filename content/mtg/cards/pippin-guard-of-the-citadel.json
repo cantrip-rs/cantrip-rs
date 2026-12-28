@@ -1,0 +1,11 @@
+{
+  "name": "Pippin, Guard of the Citadel",
+  "manaCost": "{W}{U}",
+  "type": "Legendary Creature — Halfling Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Vigilance, ward {1}\n{T}: Another target creature you control gains protection from the card type of your choice until end of turn. (It can't be blocked, targeted, dealt damage, enchanted, or equipped by anything of that type.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}

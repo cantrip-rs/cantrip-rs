@@ -1,0 +1,57 @@
+# Pippin, Guard of the Citadel: "Ward {1}" (CR 702.21a). Turn 2: Bot2 targets Pippin with Lightning Bolt using its only Mountain,
+# so it cannot pay the {1} ward cost: the Bolt is countered and Pippin lives. Turn 4: Bot2 has two Mountains, so after the second
+# Bolt it can pay exactly {1} (Bot2.PayCost): the Bolt resolves and kills the 2/2. A ward of {2} would have countered it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Pippin, Guard of the Citadel
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Pippin, Guard of the Citadel.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pippin, Guard of the Citadel)
+! Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot2.Graveyard = Lightning Bolt
+? Bot1.Battlefield.Pippin, Guard of the Citadel.Toughness = 2
+[T2 Bot2.Main2]
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Pippin, Guard of the Citadel)
+Bot2.PayCost
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard = Pippin, Guard of the Citadel
+Bot1.Battlefield.Pippin, Guard of the Citadel = (absent)
