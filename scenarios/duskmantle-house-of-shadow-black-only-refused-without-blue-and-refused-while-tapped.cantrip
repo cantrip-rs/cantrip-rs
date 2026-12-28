@@ -1,0 +1,28 @@
+# With {B}{B} in the pool and no blue source Duskmantle's mill ability is refused for its color. With Mox Sapphire's {U} as well
+# the mana is there, but Duskmantle has tapped for {C}, so the ability is refused for its {T}.
+
+[Bot1 Deck]
+Mox Jet x2
+Mox Sapphire
+Duskmantle, House of Shadow
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Duskmantle, House of Shadow.Play
+Bot1.Hand.Mox Jet#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+? Bot1.Mana = {B}{B}
+! Bot1.Battlefield.Duskmantle, House of Shadow.Activate(Ability: Target player mills a card; Bot2; Cost: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Duskmantle, House of Shadow.Activate(Ability: Add {C})
+! Bot1.Battlefield.Duskmantle, House of Shadow.Activate(Ability: Target player mills a card; Bot2; Cost: short)
+
+[Expect]
+Bot2.Library.Count = 13
+Bot2.Graveyard.Count = 0
