@@ -87,11 +87,12 @@ fn your_upkeep(q: &dyn Query, source: ObjectId, event: &Event) -> Option<Fired> 
 /// then not paying does nothing (CR 701.21a). `question` is what the payer is asked. A cost paid, {0} by saying so (CR 118.5), is told
 /// (`Event::EchoPaid`), for `THIS_ECHO_COST_IS_PAID`. A static ability of a permanent of theirs may let them pay {0} rather than
 /// it (`Game::echo_for_nothing`, CR 118.9), which is paying the echo cost: they choose as the ability resolves whether to
-/// (Thick-Skinned Goblin's ruling).
+/// (Thick-Skinned Goblin's ruling), for a permanent they control then, or as it left the battlefield, and not for one taken.
 pub fn resolve(g: &mut dyn Game, item: &StackItem, cost: Cost, question: &'static Question) -> Result<(), Suspend> {
     let this = item.object;
     let asker = g.item_asker(item, item.controller);
-    let for_nothing = g.echo_for_nothing(item.controller) && g.may_pay(asker, this, Cost::NONE, &PAY_NOTHING)?;
+    let theirs = g.controller(this) == item.controller;
+    let for_nothing = theirs && g.echo_for_nothing(item.controller) && g.may_pay(asker, this, Cost::NONE, &PAY_NOTHING)?;
     if for_nothing || g.may_pay(asker, this, cost, question)? {
         g.echo_paid(this, item.controller);
     } else {
