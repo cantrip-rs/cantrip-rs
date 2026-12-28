@@ -1,0 +1,6 @@
+{
+  "name": "White Sun's Zenith",
+  "manaCost": "{X}{W}{W}{W}",
+  "type": "Instant",
+  "oracleText": "Create X 2/2 white Cat creature tokens. Shuffle White Sun's Zenith into its owner's library."
+}
