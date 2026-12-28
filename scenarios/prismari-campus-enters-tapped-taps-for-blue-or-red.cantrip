@@ -1,0 +1,27 @@
+# Prismari Campus enters tapped, so it cannot tap on turn 1. On turn 3 it taps for {U}; the {R} tap is shown by prismari-campus-taps-for-red-on-turn-three.
+[Bot1 Deck]
+Prismari Campus
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Plains
+Mountain
+Forest
+Swamp
+Island x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Prismari Campus.Play
+? Bot1.Battlefield.Prismari Campus.Tapped = true
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Prismari Campus.Activate(Ability: Add; Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Battlefield.Mox Sapphire.Activate
+[Expect]
+Bot1.Battlefield.Prismari Campus.Tapped = true

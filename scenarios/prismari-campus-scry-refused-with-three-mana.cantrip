@@ -1,0 +1,25 @@
+# Prismari Campus's "{4}, {T}: Scry 1." is refused when only three Moxen can pay, because the {4} is not met.
+[Bot1 Deck]
+Prismari Campus
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Plains
+Mountain
+Forest
+Swamp
+Island x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Prismari Campus.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Prismari Campus.Activate(Ability: Scry; Mana: short)
+[Expect]
+Bot1.Battlefield.Prismari Campus.Tapped = false
