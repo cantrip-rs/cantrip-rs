@@ -1,0 +1,11 @@
+{
+  "name": "Kingpin, Wilson Fisk",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Creature — Human Villain",
+  "power": 3,
+  "toughness": 6,
+  "oracleText": "Menace\nWhenever you sacrifice Kingpin or another creature, create two Treasure tokens. This ability triggers only once each turn. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "keywords": [
+    "Menace"
+  ]
+}

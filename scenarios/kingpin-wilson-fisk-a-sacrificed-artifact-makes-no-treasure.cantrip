@@ -1,0 +1,30 @@
+# "Whenever you sacrifice Kingpin or another creature": Black Lotus, sacrificed for its own mana, is no creature, so nothing triggers.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Kingpin, Wilson Fisk
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Kingpin, Wilson Fisk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Black Lotus
+Bot1.Battlefield.Treasure Token = (absent)
