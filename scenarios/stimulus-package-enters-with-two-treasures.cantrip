@@ -1,0 +1,36 @@
+# "When this enchantment enters, create two Treasure tokens." Four sources (Mountain, Mox Emerald, Mox Ruby, Mox Pearl) pay the
+# {2}{R}{G} cost on turn 1. The two Treasures enter together, untapped, and there is no third one.
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Stimulus Package
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stimulus Package.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token#1.Token = true
+Bot1.Battlefield.Treasure Token#2.Token = true
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot1.Battlefield.Treasure Token#1.Tapped = false
+Bot1.Battlefield.Treasure Token#2.Tapped = false

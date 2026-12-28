@@ -1,0 +1,48 @@
+# "Sacrifice a Treasure: Create a 1/1 green and white Citizen creature token." Turn 3: the first sacrifice makes one Citizen and
+# leaves one Treasure; the second makes a second Citizen and leaves none. With no Treasure left a further activation is refused,
+# and it makes no Citizen. (Same board as the enters scenario.)
+
+[Bot1 Deck]
+Mountain
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Stimulus Package
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Stimulus Package.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Stimulus Package.Activate(Ability: Sacrifice a Treasure)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citizen Token.Token = true
+? Bot1.Battlefield.Treasure Token#2 = (absent)
+Bot1.Battlefield.Stimulus Package.Activate(Ability: Sacrifice a Treasure)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Treasure Token = (absent)
+! Bot1.Battlefield.Stimulus Package.Activate(Ability: Sacrifice a Treasure; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Citizen Token#1.Types = Creature
+Bot1.Battlefield.Citizen Token#1.Subtypes = Citizen
+Bot1.Battlefield.Citizen Token#2.Token = true
+Bot1.Battlefield.Citizen Token#3 = (absent)
+Bot1.Battlefield.Treasure Token = (absent)
