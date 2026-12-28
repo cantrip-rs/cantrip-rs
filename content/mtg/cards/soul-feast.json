@@ -1,0 +1,6 @@
+{
+  "name": "Soul Feast",
+  "manaCost": "{3}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player loses 4 life and you gain 4 life."
+}
