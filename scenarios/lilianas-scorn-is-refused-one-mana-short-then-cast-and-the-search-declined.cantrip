@@ -1,0 +1,49 @@
+# Liliana's Scorn ({3}{B}{B}) is refused with 4 mana, one too few, then cast with exactly 5. A land is not a legal target. Bot1 declines the
+# "may": nothing is searched, and Liliana, Death Mage stays on top of the library, which is not shuffled (CR 701.23, 701.24).
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Liliana's Scorn
+Memnite
+Plains
+Plains
+Liliana, Death Mage
+Island
+Forest
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Liliana's Scorn.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Liliana's Scorn.Cast(Bot1.Battlefield.Swamp)
+Bot1.Hand.Liliana's Scorn.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Liliana's Scorn; Memnite; Black Lotus
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
+Bot1.Library = Liliana, Death Mage; Island; Forest

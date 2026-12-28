@@ -1,0 +1,67 @@
+# Liliana's Scorn may target Bot1's own Memnite. With the spell on the stack Bot1 activates Lion's Eye Diamond, which discards the hand,
+# Liliana, Death Mage with it. Bot1 accepts the "may" and searches only the graveyard: an Island there is refused, Liliana, Death Mage is
+# found and revealed, and the library is neither searched nor shuffled (CR 701.23, 701.24), so it keeps its order.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Swamp
+Liliana's Scorn
+Memnite
+Lion's Eye Diamond
+Liliana, Death Mage
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Liliana's Scorn.Cast(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Liliana, Death Mage)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Count = 2
+Bot1.Hand = Liliana, Death Mage
+Bot1.Revealed = Liliana, Death Mage
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest
