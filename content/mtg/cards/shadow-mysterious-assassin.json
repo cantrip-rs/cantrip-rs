@@ -1,0 +1,11 @@
+{
+  "name": "Shadow, Mysterious Assassin",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Creature — Human Assassin",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Deathtouch\nThrow — Whenever Shadow deals combat damage to a player, you may sacrifice another nonland permanent. If you do, draw two cards and each opponent loses life equal to the mana value of the sacrificed permanent.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}

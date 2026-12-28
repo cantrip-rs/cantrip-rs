@@ -1,0 +1,90 @@
+# Shadow, Mysterious Assassin, in three players. Bot1's Clone enters as a copy of Memnite. Turn 4: Shadow hits Bot2; a Swamp and
+# Shadow herself can't be sacrificed; Bot1 sacrifices the Clone, whose mana value as it last existed was 0 (CR 608.2h), not Clone's
+# 4: two cards and no life. Turn 7: Bot1 sacrifices Hill Giant: two cards and each opponent loses 4. Turn 10: declined.
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Shadow, Mysterious Assassin
+Clone
+Swamp
+Memnite
+Hill Giant
+Mox Ruby
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shadow, Mysterious Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Accept
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Hand.Swamp.Play
+Bot1.Attack(Shadow, Mysterious Assassin > Bot2)
+[T4 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Choose(Bot1.Battlefield.Swamp)
+! Bot1.Choose(Bot1.Battlefield.Shadow, Mysterious Assassin)
+Bot1.Choose(Bot1.Battlefield.Memnite#2)
+? Bot2.Life = 17
+? Bot3.Life = 20
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Shadow, Mysterious Assassin > Bot2)
+[T7 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Bot1.Battlefield.Hill Giant)
+? Bot2.Life = 10
+? Bot3.Life = 16
+[T10 Bot1.Main1]
+Bot1.Attack(Shadow, Mysterious Assassin > Bot2)
+[T10 Bot1.CombatDamage]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose()
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 7
+Bot3.Life = 16
+Bot1.Graveyard.Count = 2

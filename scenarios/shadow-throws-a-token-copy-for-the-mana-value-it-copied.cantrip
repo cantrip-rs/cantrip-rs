@@ -1,0 +1,54 @@
+# Shadow, Mysterious Assassin: the sacrificed permanent is a token, which ceases to exist (CR 111.7). Fated Infatuation makes a
+# token copy of Grizzly Bears; Shadow hits Bot2 and Bot1 sacrifices the token: two cards, and Bot2 loses 2, the mana value it had as
+# a copy (CR 202.3, 608.2h).
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Emerald
+Shadow, Mysterious Assassin
+Grizzly Bears
+Fated Infatuation
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Shadow, Mysterious Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Fated Infatuation.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Grizzly Bears; Grizzly Bears; Mox Emerald; Mox Jet; Shadow, Mysterious Assassin
+[T3 Bot1.Main1]
+Bot1.Attack(Shadow, Mysterious Assassin > Bot2)
+[T3 Bot1.CombatDamage]
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Grizzly Bears#2)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot2.Life = 15
+Bot1.Battlefield = Grizzly Bears; Mox Emerald; Mox Jet; Shadow, Mysterious Assassin
+Bot1.Graveyard = Fated Infatuation; Black Lotus; Black Lotus
