@@ -1,0 +1,6 @@
+{
+  "name": "Wand of Orcus",
+  "manaCost": "{2}{B}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Whenever equipped creature attacks or blocks, it and Zombies you control gain deathtouch until end of turn.\nWhenever equipped creature deals combat damage to a player, create that many 2/2 black Zombie creature tokens.\nEquip {3}"
+}
