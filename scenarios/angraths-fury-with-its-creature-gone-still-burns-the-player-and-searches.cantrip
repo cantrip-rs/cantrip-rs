@@ -1,0 +1,66 @@
+# Bot2 kills its own Memnite, the creature Angrath's Fury targets, with Lightning Bolt in response. The player is still a legal target, so
+# the spell resolves (CR 608.2b): Bot2 takes 3 damage, and Bot1 may search (Scryfall ruling). Angrath, Minotaur Pirate is taken from the
+# library, which is shuffled.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Angrath's Fury
+Plains
+Plains
+Plains
+Island
+Angrath, Minotaur Pirate
+Forest
+
+[Bot2 Deck]
+Memnite
+Mountain
+Lightning Bolt
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Angrath's Fury.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+Bot1.Search(Angrath, Minotaur Pirate)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Revealed = Angrath, Minotaur Pirate
+Bot1.Shuffles = 1

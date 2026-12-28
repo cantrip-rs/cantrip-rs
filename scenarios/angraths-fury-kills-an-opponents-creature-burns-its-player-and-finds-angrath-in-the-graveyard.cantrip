@@ -1,0 +1,71 @@
+# Angrath's Fury destroys Bot2's Memnite and deals 3 damage to Bot2. With the spell on the stack Bot1 activates Lion's Eye Diamond, which
+# discards the hand, Angrath, Minotaur Pirate with it. Bot1 accepts the "may" and searches only the graveyard: an Island there is refused,
+# Angrath, Minotaur Pirate is found and revealed, and the library is neither searched nor shuffled (CR 701.23, 701.24), so it keeps its
+# order.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Angrath's Fury
+Lion's Eye Diamond
+Angrath, Minotaur Pirate
+Swamp
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Angrath's Fury.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot2)
+? Bot1.Mana =
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Angrath, Minotaur Pirate)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Life = 17
+Bot1.Hand = Angrath, Minotaur Pirate
+Bot1.Revealed = Angrath, Minotaur Pirate
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest

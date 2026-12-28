@@ -1,0 +1,80 @@
+# Angrath's Fury destroys Bot2's Memnite and deals 3 damage to Bot2's planeswalker Chandra, Torch of Defiance, which goes from loyalty 4 to
+# 1 (CR 120.3c). A player and a planeswalker are refused as the creature, a land as the second target. Bot1 accepts the "may" and searches
+# both zones: an Island is refused, Angrath, Minotaur Pirate is taken from the library and revealed, and the library is shuffled (CR 701.23,
+# 701.24): Reverse turns it over, so the Forest at the bottom is on top.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mountain
+Angrath's Fury
+Swamp
+Swamp
+Swamp
+Island
+Island
+Angrath, Minotaur Pirate
+Island
+Forest
+
+[Bot2 Deck]
+Memnite
+Mountain
+Black Lotus
+Chandra, Torch of Defiance
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Chandra, Torch of Defiance.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Angrath's Fury.Cast
+! Bot1.Target(Bot2)
+! Bot1.Target(Bot2.Battlefield.Chandra, Torch of Defiance)
+Bot1.Target(Bot2.Battlefield.Memnite)
+! Bot1.Target(Bot2.Battlefield.Mountain)
+Bot1.Target(Bot2.Battlefield.Chandra, Torch of Defiance)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Accept
+! Bot1.Search(Island)
+Bot1.Search(Angrath, Minotaur Pirate)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite; Black Lotus
+Bot2.Battlefield.Chandra, Torch of Defiance.Counters.Loyalty = 1
+Bot2.Life = 20
+Bot1.Revealed = Angrath, Minotaur Pirate
+Bot1.Shuffles = 1
+Bot1.Library.Count = 3
+Bot1.Library.Top = Forest
