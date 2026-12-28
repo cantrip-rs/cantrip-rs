@@ -1,0 +1,57 @@
+# The Cabbage Merchant: "Whenever a creature deals combat damage to you, sacrifice a Food token" (CR 510.2, 701.21a). Bot2's
+# Lotus Petal makes Bot1 a Food on turn 2. On turn 4 Bot2's Llanowar Elves, a 1/1, attacks Bot1 unblocked and deals one
+# damage: Bot1 sacrifices its only Food. Bot1 is at 19 life.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+The Cabbage Merchant
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Lotus Petal
+Forest
+Llanowar Elves
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Cabbage Merchant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Food Token; Forest; The Cabbage Merchant
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+? Bot1.Battlefield = Forest; The Cabbage Merchant
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Forest; The Cabbage Merchant

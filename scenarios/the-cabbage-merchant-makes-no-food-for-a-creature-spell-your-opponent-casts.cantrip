@@ -1,0 +1,43 @@
+# The Cabbage Merchant's Food is made "whenever an opponent casts a noncreature spell" (CR 603.2): Bot2's Llanowar Elves is a
+# creature spell, so the cast does not trigger it and Bot1 gets no Food. Bot2's Elves resolves as a creature on the battlefield.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+The Cabbage Merchant
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Lotus Petal
+Forest
+Llanowar Elves
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Cabbage Merchant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Forest; Llanowar Elves
+? Bot1.Battlefield = Forest; The Cabbage Merchant
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Forest; The Cabbage Merchant
+Bot2.Battlefield = Forest; Llanowar Elves
