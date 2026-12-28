@@ -1,0 +1,50 @@
+# Hermes, Overseer of Elpis: "Whenever you attack with one or more Birds, scry 2." Turn 5: Hermes attacks alone, with no Bird on the
+# battlefield, so nothing is scried - the library keeps Plains, Island, Island on top, and Bot2 takes 2 from Hermes.
+
+[Bot1 Deck]
+Hermes, Overseer of Elpis
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Jet
+Island
+Lightning Bolt
+Mountain
+Swamp
+Plains
+Island
+Island
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hermes, Overseer of Elpis.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Hermes, Overseer of Elpis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+? Bot1.Library = Plains; Island; Island
+
+[Expect]
+Bot2.Life = 18
+Bot1.Library = Plains; Island; Island

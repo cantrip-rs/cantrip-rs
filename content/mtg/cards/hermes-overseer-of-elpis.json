@@ -1,0 +1,8 @@
+{
+  "name": "Hermes, Overseer of Elpis",
+  "manaCost": "{3}{U}",
+  "type": "Legendary Creature — Elder Wizard",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever you cast a noncreature spell, create a 1/1 blue Bird creature token with flying and vigilance.\nWhenever you attack with one or more Birds, scry 2."
+}
