@@ -1,0 +1,44 @@
+# "You may sacrifice another creature you control. If you do, create a number of Treasure tokens equal to that creature's power."
+# Memnite wearing Bonesplitter last had power 3 (CR 608.2h), so three untapped Treasures. The Technomancer itself is refused, and so
+# are two creatures.
+
+[Bot1 Deck]
+Black Lotus x2
+Ruthless Technomancer
+Memnite
+Bonesplitter
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bonesplitter.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ruthless Technomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ruthless Technomancer)
+! Bot1.Choose(Memnite; Ornithopter)
+Bot1.Choose(Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Treasure Token#3.Tapped = false
+Bot1.Battlefield.Treasure Token#4 = (absent)

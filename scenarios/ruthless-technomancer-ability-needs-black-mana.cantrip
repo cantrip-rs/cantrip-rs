@@ -1,0 +1,36 @@
+# The ability costs {2}{B}. With only blue and red mana it is refused, though a creature card with power 1 and an artifact to sacrifice
+# are there.
+
+[Bot1 Deck]
+Black Lotus x2
+Gleemox
+Ruthless Technomancer
+Memnite
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Ruthless Technomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Bot1.Battlefield.Treasure Token.Token = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+! Bot1.Battlefield.Ruthless Technomancer.Activate(X: 1; Mana: short)
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Gleemox.Tapped = true
