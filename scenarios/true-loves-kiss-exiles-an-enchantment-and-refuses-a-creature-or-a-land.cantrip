@@ -1,0 +1,41 @@
+# Omniscience makes every spell free. "Target artifact or enchantment": Bot2's Propaganda is exiled and the card drawn. A
+# creature that is no artifact and a land are refused, though legal targets are there.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+True Love's Kiss
+Grizzly Bears
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Propaganda
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Propaganda)
+Bot1.Hand.Island.Play
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.True Love's Kiss.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+! Bot1.Hand.True Love's Kiss.Cast(Bot1.Battlefield.Island; Ability: Without paying)
+Bot1.Hand.True Love's Kiss.Cast(Bot2.Battlefield.Propaganda; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Propaganda
+Bot2.Battlefield.Count = 0
+Bot1.Library.Count = 19
