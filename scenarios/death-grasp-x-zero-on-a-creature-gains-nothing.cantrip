@@ -1,0 +1,35 @@
+# Death Grasp with X = 0 ({W}{B}) on Bot2's Ornithopter: 0 damage and 0 life. Bot1's life stays at 20 and the Ornithopter takes nothing.
+
+[Bot1 Deck]
+Death Grasp
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mountain
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Death Grasp.Cast(Bot2.Battlefield.Ornithopter; X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot1.Graveyard = Death Grasp
