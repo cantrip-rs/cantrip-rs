@@ -2733,6 +2733,20 @@ pub static BLUE_BIRD_1_1: CardDef = CardDef {
     ..token!(Bird)
 };
 
+/// The 1/2 blue Bird creature token with flying named Storm Crow (CR 111.4). Murmuration and Attempted Murder create it.
+pub static STORM_CROW: CardDef = CardDef {
+    name: "Storm Crow",
+    has_cost: false,
+    colors: Some(ColorSet::of(Color::Blue)),
+    types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Bird]),
+    power: Some(1),
+    toughness: Some(2),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    text: "Flying",
+    ..CardDef::BLANK
+};
+
 /// The 2/2 black Bird creature token with flying. Rendmaw, Creaking Nest makes it; it shares its name with the 1/1 white
 /// [`BIRD`] and the 2/2 blue [`BLUE_BIRD`].
 pub static BLACK_BIRD: CardDef = CardDef {
