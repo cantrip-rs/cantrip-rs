@@ -1,0 +1,48 @@
+# "{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn." On turn 1 Bot1 casts the exiled
+# Memnite. On turn 3 it exiles Ornithopter and does not cast it; on turn 5 that is refused.
+
+[Bot1 Deck]
+Gleemox x5
+Scion of Opulence
+Island
+Memnite
+Island
+Ornithopter
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Scion of Opulence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Scion of Opulence.Activate(Sacrifice: Gleemox#1; Sacrifice: Gleemox#2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Scion of Opulence.Activate(Sacrifice: Gleemox#1; Sacrifice: Gleemox#2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Ornithopter
+[T5 Bot1.Main1]
+! Bot1.Exile.Ornithopter.Cast
+
+[Expect]
+Exile = Ornithopter
+Bot1.Battlefield.Gleemox#2 = (absent)

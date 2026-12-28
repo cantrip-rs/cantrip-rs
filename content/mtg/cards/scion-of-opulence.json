@@ -1,0 +1,8 @@
+{
+  "name": "Scion of Opulence",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Vampire Noble",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever this creature or another nontoken Vampire you control dies, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\n{R}, Sacrifice two artifacts: Exile the top card of your library. You may play that card this turn."
+}
