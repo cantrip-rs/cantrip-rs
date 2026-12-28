@@ -1,0 +1,48 @@
+# Armed with Proof: when it leaves, the Clues are no longer Equipment, and one attached to a creature becomes unattached (CR
+# 301.5c, 704.5n; the ruling). Bot1 equips Memnite, 3/1, on turn 1; on turn 2 Bot2's Disenchant destroys Armed with Proof, and
+# Memnite is 1/1 beside two plain Clues.
+
+[Bot1 Deck]
+Black Lotus
+Armed with Proof
+Memnite
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Armed with Proof.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Clue Token#1.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Armed with Proof)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Clue Token#1.AttachedTo = (absent)
+Bot1.Battlefield.Clue Token#1.Subtypes = Clue
+Bot1.Battlefield.Clue Token#2.Subtypes = Clue

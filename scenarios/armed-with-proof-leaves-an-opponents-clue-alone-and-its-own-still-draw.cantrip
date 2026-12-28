@@ -1,0 +1,47 @@
+# Armed with Proof: "Clues you control": Bot2's Clue from Thraben Inspector stays a plain Clue. Bot1's Clues are Equipment in
+# addition to their other types (CR 205.1b), so one of them can still be sacrificed for {2} to draw a card (CR 111.10f).
+
+[Bot1 Deck]
+Black Lotus
+Armed with Proof
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Plains
+Thraben Inspector
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Armed with Proof.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Thraben Inspector.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Clue Token#1.Activate(Ability: Draw a card)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot2.Battlefield.Clue Token.Subtypes = Clue
+Bot1.Battlefield.Clue Token.Subtypes = Clue; Equipment
+Bot1.Battlefield.Clue Token.Types = Artifact
+Bot1.Battlefield.Clue Token#2 = (absent)
