@@ -1,0 +1,72 @@
+# Dawnstrider's ability costs {G} (CR 602.2b): on turn 5 Bot1 spends both Forests on two Llanowar Elves, so on turn 6 only an untapped
+# Island is left and the ability is refused for want of green mana. Bot2's Llanowar Elves attacks and nothing prevents its 1 combat
+# damage: Bot1 goes to 19. Dawnstrider stays untapped.
+
+[Bot1 Deck]
+Forest
+Island
+Dawnstrider
+Forest
+Llanowar Elves
+Llanowar Elves
+Island
+Island x20
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Mountain
+Lightning Bolt
+Forest
+Island
+Island
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Dawnstrider.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot2.Pass
+! Bot1.Battlefield.Dawnstrider.Activate(Mana: short)
+? Bot1.Battlefield.Forest#1.Tapped = true
+? Bot1.Battlefield.Forest#2.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Dawnstrider.Tapped = false
