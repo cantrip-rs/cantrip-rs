@@ -1,0 +1,49 @@
+# Contractual Safeguard ({2}{W}) cast in Bot1's main phase: addendum puts a shield counter on a creature Bot1 chooses, Memnite, and
+# that very counter may be the one chosen: each other creature Bot1 controls gets a shield counter. Bot2's Memnite, refused as a
+# choice, gets none.
+
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 1; maximum 30
+
+[Bot1 Deck]
+Gleemox x3
+Contractual Safeguard
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Contractual Safeguard.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Contractual Safeguard.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Memnite.Counters.Shield = 1
+Bot1.Battlefield.Ornithopter.Counters.Shield = 1
+Bot1.Battlefield.Phyrexian Walker.Counters.Shield = 1
+Bot2.Battlefield.Memnite.Counters.Shield = (absent)
