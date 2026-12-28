@@ -1,0 +1,68 @@
+# Steelbane Hydra, X = 2: "{2}{G}, Remove a +1/+1 counter from this creature: Destroy target artifact or enchantment." The
+# first activation destroys Bot2's Lunatic Pandora and leaves one counter. The second takes the last counter as its cost, so
+# the Hydra is a 0/0 that dies before the ability resolves, and the ability destroys Bot2's Bad Moon all the same (CR 602.2b,
+# 704.5f, 113.7a).
+
+[Bot1 Deck]
+Steelbane Hydra
+Black Lotus
+Mox Emerald
+Black Lotus
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Lunatic Pandora
+Bad Moon
+Black Lotus
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Bad Moon.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lunatic Pandora.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Steelbane Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Steelbane Hydra.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Steelbane Hydra.Activate(Lunatic Pandora)
+? Bot1.Battlefield.Steelbane Hydra.Counters.PlusOnePlusOne = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Lunatic Pandora.Colors.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Steelbane Hydra.Activate(Bad Moon)
+? Stack.Count = 1
+? Bot1.Battlefield.Steelbane Hydra = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Bad Moon.Colors = Black
+Bot1.Graveyard.Steelbane Hydra.Colors = Green
