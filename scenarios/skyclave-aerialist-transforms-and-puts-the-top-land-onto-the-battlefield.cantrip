@@ -1,0 +1,53 @@
+# Transformed as a sorcery with 2 life for {G/P} (CR 107.4f), Skyclave Invader looks at the top card: a land, put onto the battlefield
+# untapped, which isn't playing it: the turn's land drop is still there.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Skyclave Aerialist
+Sol Ring
+Island
+Forest
+Forest
+Mountain
+Forest
+Swamp
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skyclave Aerialist.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Skyclave Aerialist.Activate
+? Bot1.Battlefield.Skyclave Aerialist.Keywords = Flying
+[T5 Bot1.Main1]
+Bot1.Battlefield.Skyclave Aerialist.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Forest.Play
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield = Forest; Island; Mountain; Mox Sapphire; Skyclave Invader; Sol Ring; Swamp
+Bot1.Battlefield.Swamp.Tapped = false
+Bot1.Battlefield.Skyclave Invader.Power = 2
+Bot1.Battlefield.Skyclave Invader.Toughness = 4
+Bot1.Battlefield.Skyclave Invader.Colors = Blue; Green
+Bot1.Battlefield.Skyclave Invader.ManaValue = 2

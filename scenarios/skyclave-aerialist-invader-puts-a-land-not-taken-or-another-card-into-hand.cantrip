@@ -1,0 +1,61 @@
+# The land may be left: then it goes to its controller's hand, as Lightning Bolt, no land, does for the other Skyclave Invader.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Skyclave Aerialist
+Sol Ring
+Mana Vault
+Skyclave Aerialist
+Island
+Island
+Island
+Forest
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Skyclave Aerialist.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Skyclave Aerialist.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mana Vault.Cast
+Bot1.Battlefield.Skyclave Aerialist.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Mana Vault.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Hand = Forest; Island
+Bot1.Battlefield.Skyclave Aerialist.Activate
+Bot1.Modes(1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Hand = Forest; Island; Lightning Bolt
+Bot1.Life = 16
+Bot1.Battlefield = Island; Island; Island; Mana Vault; Mox Sapphire; Skyclave Invader; Skyclave Invader; Sol Ring
