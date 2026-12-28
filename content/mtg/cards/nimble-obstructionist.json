@@ -1,0 +1,12 @@
+{
+  "name": "Nimble Obstructionist",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Bird Wizard",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Flash\nFlying\nCycling {2}{U} ({2}{U}, Discard this card: Draw a card.)\nWhen you cycle this card, counter target activated or triggered ability you don't control.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

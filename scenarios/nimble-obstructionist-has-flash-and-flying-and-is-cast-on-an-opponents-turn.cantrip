@@ -1,0 +1,40 @@
+# Nimble Obstructionist has flash (CR 702.8a) and flying (CR 702.9a): on Bot2's turn 4 Bot1 casts it at instant speed for {2}{U}, with
+# Island, Mox Sapphire and Mox Ruby tapped for mana, and it resolves as a 3/1 with flash and flying.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Nimble Obstructionist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Nimble Obstructionist.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nimble Obstructionist.Power = 3
+Bot1.Battlefield.Nimble Obstructionist.Toughness = 1
+Bot1.Battlefield.Nimble Obstructionist.Keywords = Flash; Flying
