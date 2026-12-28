@@ -1,0 +1,64 @@
+# The first mode gives Grizzly Bears +3/+3 until end of turn (5/5 then, 2/2 after); the third returns Bot2's Hill Giant to its
+# owner's hand (CR 514.2).
+# Simic Charm {G}{U}: Instant - Choose one: target creature gets +3/+3 until end of turn; or permanents you control gain
+# hexproof until end of turn; or return target creature to its owner's hand.
+
+[Bot1 Deck]
+Simic Charm
+Simic Charm
+Grizzly Bears
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Black Lotus
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Simic Charm.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 5
+? Bot1.Battlefield.Grizzly Bears.Toughness = 5
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Simic Charm.Cast
+Bot1.Modes(3)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Black Lotus
+Bot2.Battlefield.Hill Giant = (absent)

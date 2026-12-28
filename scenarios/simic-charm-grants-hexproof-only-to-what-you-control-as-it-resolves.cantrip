@@ -1,0 +1,57 @@
+# The second mode: Bot1's permanents get hexproof and Bot2's don't, so Bot2 can't Shock the Grizzly Bears; Ornithopter, which
+# enters after the Charm resolved, gets none and is Shocked (the card's ruling, CR 611.2c). It ends with the turn.
+
+[Bot1 Deck]
+Simic Charm
+Grizzly Bears
+Ornithopter
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Shock
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Simic Charm.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Keywords = Hexproof
+? Bot1.Battlefield.Mox Emerald.Keywords = Hexproof
+? Bot2.Battlefield.Mox Ruby.Keywords = (absent)
+? Bot1.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Turn = 3
+[T4 Bot2.Main1]
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
