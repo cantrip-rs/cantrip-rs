@@ -1,17 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, mana};
+use cantrip_mechanics::{effects, mana, triggers};
 use cantrip_oracle as oracle;
-
-/// "Whenever you cast a creature spell with mana value 4 or greater" (CR 603.2, 601.2i, 202.3): a creature spell its controller
-/// casts, with the mana value it has on the stack - the X chosen for it counts (CR 202.3e).
-fn you_cast_a_creature_spell_with_mana_value_4_or_greater(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::SpellCast { spell, player, .. } if *player == me.controller && q.chars(*spell).is(CardType::Creature) && q.mana_value(*spell) >= 4 => {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
-}
 
 /// "You draw a card, gain 1 life, and put a +1/+1 counter on Helga" (CR 121.1, 119.1, 122.1, 608.2c): in that order; the counter
 /// goes on only while Helga is still the permanent that triggered (CR 400.7).
@@ -23,7 +12,7 @@ fn draw_gain_and_grow(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend>
 pub static CARD: CardDef = CardDef {
     abilities: &[
         triggered(
-            when_asked(EventMask::SPELL_CAST, you_cast_a_creature_spell_with_mana_value_4_or_greater),
+            when_asked(EventMask::SPELL_CAST, triggers::you_cast_a_creature_spell_with_mana_value_at_least::<4>),
             draw_gain_and_grow,
             "Whenever you cast a creature spell with mana value 4 or greater, you draw a card, gain 1 life, and put a +1/+1 counter on Helga.",
         ),

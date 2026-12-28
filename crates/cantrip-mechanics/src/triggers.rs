@@ -1303,6 +1303,13 @@ pub fn sacrificed(event: &Event) -> Option<ObjectId> {
     }
 }
 
+/// "Whenever you sacrifice a nontoken permanent" (CR 701.21a, 603.10a, 111.7): judged as it was as it left, one sacrificed as a cost
+/// and this permanent itself counting. One trigger for each permanent (CR 603.2c). Evendo Brushrazer and Skittering Precursor print it.
+pub fn you_sacrifice_a_nontoken_permanent(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    let old = sacrificed_by(q, me.controller, event)?;
+    if q.obj(old).token { None } else { Fired::PLAIN }
+}
+
 /// "Whenever an opponent sacrifices [a permanent of a type]" (CR 701.21a, 603.10a): a permanent of the card type `kind` that a
 /// sacrifice moved from the battlefield under an opponent's control, read as it was when it left, so one sacrificed as a cost
 /// counts. One trigger for each permanent, however many are sacrificed together (CR 603.2c). The trigger is about that opponent
@@ -2855,6 +2862,17 @@ pub fn you_cast_a_spell_about_it(_: &dyn Query, me: &Asker, event: &Event) -> Op
 pub fn you_cast_a_spell_with_mana_value_at_least<const N: u32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
     match event {
         Event::SpellCast { spell, player, .. } if *player == me.controller && q.mana_value(*spell) >= N => Fired::PLAIN,
+        _ => None,
+    }
+}
+
+/// "Whenever you cast a creature spell with mana value N or greater" (CR 603.2, 601.2i, 202.3): the spell above, which must be a
+/// creature spell as well. Helga, Skittish Seer prints it with 4, Kozilek's Unsealing and Path of Annihilation with 7.
+pub fn you_cast_a_creature_spell_with_mana_value_at_least<const N: u32>(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::SpellCast { spell, player, .. } if *player == me.controller && q.chars(*spell).is(CardType::Creature) && q.mana_value(*spell) >= N => {
+            Fired::PLAIN
+        }
         _ => None,
     }
 }
