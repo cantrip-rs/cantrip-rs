@@ -1,0 +1,70 @@
+# Akiri's {W} ability: as it resolves Bot1 chooses an Equipment on a creature it controls. The Memnite wearing two keeps
+# the other (the 2020-09-25 ruling), is tapped and is indestructible until end of turn; a Lightning Bolt then doesn't
+# destroy it. A second activation, on turn 7, chooses nothing and nothing happens.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Akiri, Fearless Voyager
+Bonesplitter
+Bonesplitter
+Memnite
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Akiri, Fearless Voyager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter#1.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter#2.Activate(Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Akiri, Fearless Voyager.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bonesplitter#1)
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+? Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 3
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Akiri, Fearless Voyager.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Battlefield = Akiri, Fearless Voyager; Bonesplitter; Bonesplitter; Memnite; Mox Pearl; Mox Ruby
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Tapped = false

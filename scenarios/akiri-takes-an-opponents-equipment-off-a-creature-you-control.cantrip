@@ -1,0 +1,81 @@
+# Bot1 takes Bot2's Memnite, which wears Bot2's Bonesplitter, and attacks with it: an equipped creature whoever controls the
+# Equipment (CR 301.5a), so Akiri draws a card. Akiri's {W} may unattach that Bonesplitter - an Equipment on a creature Bot1
+# controls - and not the Leonin Scimitar on Bot2's Ornithopter. The Memnite is already tapped and just gains
+# indestructible (the 2020-09-25 ruling).
+
+[Variant]
+Bot1: hand 8; maximum 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Pearl
+Akiri, Fearless Voyager
+Act of Treason
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Memnite
+Ornithopter
+Bonesplitter
+Leonin Scimitar
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Akiri, Fearless Voyager.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Bonesplitter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Leonin Scimitar.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Bonesplitter.Activate(Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Leonin Scimitar.Activate(Ornithopter)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Attack(Memnite > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 4
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Akiri, Fearless Voyager.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Leonin Scimitar)
+Bot1.Choose(Bonesplitter)
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Memnite.Keywords = Haste; Indestructible
+? Bot2.Battlefield.Ornithopter.Power = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Battlefield = Bonesplitter; Leonin Scimitar; Ornithopter

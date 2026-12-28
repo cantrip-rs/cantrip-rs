@@ -1,0 +1,98 @@
+# Three players. Akiri and two Memnites get a Bonesplitter each, and on turn 7 Akiri and one Memnite attack Bot2 and the
+# other Memnite attacks Bot3: one card for each player attacked (the 2020-09-25 ruling), so two. On turn 10 an equipped
+# Memnite attacks Bot2's planeswalker and nothing triggers (the 2023-07-28 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Akiri, Fearless Voyager
+Bonesplitter
+Bonesplitter
+Bonesplitter
+Memnite
+Memnite
+Sol Ring
+Plains x30
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Akiri, Fearless Voyager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Bonesplitter#1.Activate(Akiri, Fearless Voyager)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Bonesplitter#2.Activate(Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Bonesplitter#3.Activate(Memnite#2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Attack(Akiri, Fearless Voyager > Bot2; Memnite#1 > Bot2; Memnite#2 > Bot3)
+Bot1.Triggers(Akiri, Fearless Voyager; Akiri, Fearless Voyager)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Jace Beleren)
+? Stack.Count = 0
+[T10 Bot1.Main2]
+
+[Expect]
+Turn = 10
