@@ -1,0 +1,44 @@
+# Disciple of Deceit attacks on turn 3 and untaps on turn 5. As the trigger resolves Bot1 may discard a nonland card: Swamp is refused, Grizzly
+# Bears (mana value 2) goes. The search takes a card of mana value 2 only: Elvish Mystic (1) and Colossal Dreadmaw (6) are refused, and so are two
+# cards; one Black Knight (2) is revealed and put into the hand (CR 701.9a, 701.23, 202.3).
+
+[Bot1 Deck]
+Gleemox x2
+Disciple of Deceit
+Grizzly Bears
+Swamp x3
+Swamp
+Elvish Mystic
+Colossal Dreadmaw
+Black Knight x2
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Disciple of Deceit.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Disciple of Deceit > Bot2)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Swamp)
+Bot1.Choose(Grizzly Bears)
+! Bot1.Search(Elvish Mystic)
+! Bot1.Search(Colossal Dreadmaw)
+! Bot1.Search(Black Knight#1; Black Knight#2)
+Bot1.Search(Black Knight)
+? Bot1.Revealed = Black Knight
+? Stack.Count = 0
+? Bot1.Hand = Swamp; Swamp; Swamp; Swamp; Black Knight
+
+[Expect]
+Turn = 5
+Bot1.Graveyard = Grizzly Bears
+Bot1.Library.Count = 9

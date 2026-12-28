@@ -1,0 +1,35 @@
+# Disciple of Deceit: the discard is a "may" (CR 608.2d). Bot1 chooses no card, so nothing is discarded, no search follows ("if you do") and the
+# library is not shuffled: Elvish Mystic, its top card, is the card drawn on turn 5.
+
+[Bot1 Deck]
+Gleemox x2
+Disciple of Deceit
+Grizzly Bears
+Swamp x3
+Swamp
+Elvish Mystic
+Black Knight
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Disciple of Deceit.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Disciple of Deceit > Bot2)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Grizzly Bears; Swamp; Swamp; Swamp; Swamp; Elvish Mystic

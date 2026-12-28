@@ -1,0 +1,8 @@
+{
+  "name": "Disciple of Deceit",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, you may discard a nonland card. If you do, search your library for a card with the same mana value as that card, reveal it, put it into your hand, then shuffle."
+}
