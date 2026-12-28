@@ -1,0 +1,30 @@
+# Embraal Gear-Smasher ({2}{R}): "{T}, Sacrifice an artifact: This creature deals 2 damage to each opponent." Black Lotus (red) pays the
+# cast on turn 1; Memnite (an artifact creature) is sacrificed on turn 3. Bot2 goes from 20 to 18.
+[Bot1 Deck]
+Black Lotus
+Mountain
+Embraal Gear-Smasher
+Memnite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Embraal Gear-Smasher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Embraal Gear-Smasher.Activate
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Memnite; Black Lotus

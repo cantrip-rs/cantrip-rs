@@ -1,0 +1,23 @@
+# Embraal Gear-Smasher's cost sacrifices an artifact. Bot1 has no artifact on turn 3, so the ability cannot be activated: Bot2 stays at 20.
+[Bot1 Deck]
+Black Lotus
+Mountain
+Embraal Gear-Smasher
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Embraal Gear-Smasher.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Embraal Gear-Smasher.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 20
