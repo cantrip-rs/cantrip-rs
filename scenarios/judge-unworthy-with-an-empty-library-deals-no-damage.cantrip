@@ -1,0 +1,28 @@
+# Judge Unworthy's scry 3 has nothing to look at with an empty library, so the reveal finds no card and deals no damage: the one-toughness Savannah Lions survives.
+[Bot1 Deck]
+Plains
+Plains
+Judge Unworthy
+Island x5
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x6
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Hand.Judge Unworthy.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+[Expect]
+Bot2.Graveyard =
+Bot2.Battlefield.Savannah Lions.Toughness = 1
+Bot1.Library.Count = 0

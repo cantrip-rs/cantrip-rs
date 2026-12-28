@@ -1,0 +1,31 @@
+# Judge Unworthy, cast on Bot2's attacking Savannah Lions, scries 3 (the Hill Giant stays on top) and reveals it; Hill Giant's mana value 4 is dealt to the Lions, which dies.
+[Bot1 Deck]
+Plains
+Plains
+Judge Unworthy
+Island x4
+Shock
+Hill Giant
+Island x10
+[Bot2 Deck]
+Plains
+Savannah Lions
+Plains x6
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Battlefield.Plains.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Hand.Judge Unworthy.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Arrange(Hill Giant | Island; Island)
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Library.Top = Hill Giant

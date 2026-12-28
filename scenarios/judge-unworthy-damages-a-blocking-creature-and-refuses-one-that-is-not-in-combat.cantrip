@@ -1,0 +1,65 @@
+# Judge Unworthy targets an attacking or blocking creature: Bot2's idle Ornithopter is refused, its Savannah Lions blocking Memnite is
+# accepted. Bot1 leaves Grizzly Bears (mana value 2) on top, and the 2 damage kills the Lions before combat damage, so Memnite survives.
+
+[Bot1 Deck]
+Judge Unworthy
+Mox Pearl
+Mox Jet
+Memnite
+Plains
+Plains
+Plains
+Plains
+Swamp
+Grizzly Bears
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Savannah Lions > Memnite)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Judge Unworthy.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Hand.Judge Unworthy.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Grizzly Bears | Swamp; Mountain)
+? Bot1.Revealed = Grizzly Bears
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Graveyard = Savannah Lions
+Bot1.Battlefield.Memnite.Damage = 0
+Bot2.Life = 20
+Bot1.Library.Top = Grizzly Bears
