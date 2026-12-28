@@ -1,0 +1,56 @@
+# A shadow counter gives shadow (CR 122.1b) and Wraith "in addition" for as long as the creature has one, through a second
+# counter; Vampire Hexmage removes all counters and both end. The land enters tapped; {3}{B} is paid with the Lotus and a Jet.
+
+[Bot1 Deck]
+Minas Morgul, Dark Fortress
+Black Lotus
+Mox Jet
+Vampire Hexmage
+Black Lotus
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Minas Morgul, Dark Fortress.Play
+? Bot1.Battlefield.Minas Morgul, Dark Fortress.Tapped = true
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Minas Morgul, Dark Fortress.Activate(Ability: shadow; Target: Bot2.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Shadow = 1
+? Bot2.Battlefield.Memnite.Keywords = Shadow
+? Bot2.Battlefield.Memnite.Subtypes = Construct; Wraith
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Minas Morgul, Dark Fortress.Activate(Ability: shadow; Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.Shadow = 2
+? Bot2.Battlefield.Memnite.Subtypes = Construct; Wraith
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Vampire Hexmage.Cast
+Bot1.Battlefield.Minas Morgul, Dark Fortress.Activate(Ability: Add)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Vampire Hexmage.Activate(Target: Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Subtypes = Construct
+Bot2.Battlefield.Memnite.Keywords = (absent)

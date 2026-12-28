@@ -1,0 +1,5 @@
+{
+  "name": "Minas Morgul, Dark Fortress",
+  "type": "Legendary Land",
+  "oracleText": "Minas Morgul enters tapped.\n{T}: Add {B}.\n{3}{B}, {T}: Put a shadow counter on target creature. For as long as that creature has a shadow counter on it, it's a Wraith in addition to its other types. (A creature with shadow can block or be blocked by only creatures with shadow.)"
+}
