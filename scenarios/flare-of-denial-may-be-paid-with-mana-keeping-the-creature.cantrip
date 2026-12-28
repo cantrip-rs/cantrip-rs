@@ -1,0 +1,38 @@
+# The alternative cost is a "may": with {1}{U}{U} in the pool and a Merfolk that could be sacrificed, Bot1 pays the mana
+# cost instead and keeps the Merfolk, countering Bot2's Grizzly Bears.
+
+[Bot1 Deck]
+Flare of Denial
+Merfolk of the Pearl Trident
+Mox Sapphire
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Grizzly Bears
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Flare of Denial.Cast(Stack.Grizzly Bears; Ability: #1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Merfolk of the Pearl Trident.Power = 1
+Bot2.Graveyard = Grizzly Bears; Black Lotus
+Bot1.Graveyard = Flare of Denial; Black Lotus

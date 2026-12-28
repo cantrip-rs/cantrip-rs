@@ -1,0 +1,63 @@
+# Flare of Denial's alternative cost. Bot1's Savannah Lions (white) and the blue Bird token its own Strix Serenade made can't
+# be sacrificed for it, so with no untapped mana it isn't offered against Shock. After Merfolk of the Pearl Trident enters,
+# Flare of Denial is cast by sacrificing it: the Lions and the Bird stay, and the Shock is countered (CR 118.9, 111.1).
+# Flare of Denial {1}{U}{U}: Instant - You may sacrifice a nontoken blue creature rather than pay this spell's mana cost.
+# Counter target spell.
+
+[Bot1 Deck]
+Flare of Denial
+Savannah Lions
+Strix Serenade
+Ornithopter
+Merfolk of the Pearl Trident
+Mox Pearl
+Mox Sapphire
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Shock
+Shock
+Mox Ruby
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Strix Serenade.Cast(Stack.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+! Bot1.Hand.Flare of Denial.Cast(Ability: Sacrifice; Cost: short)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Merfolk of the Pearl Trident.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot1.Hand.Flare of Denial.Cast(Stack.Shock; Ability: Sacrifice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Merfolk of the Pearl Trident = (absent)
+Bot1.Battlefield.Bird Token.Power = 2
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard = Shock; Shock
