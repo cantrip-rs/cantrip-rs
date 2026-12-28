@@ -1,0 +1,51 @@
+# Dwarven Recruiter {2}{R}, "search your library for any number of Dwarf cards, reveal them, then shuffle and put those cards on top in
+# any order." Two Dwarf cards are found and put on top in the order chosen after the shuffle ([Shuffles] Reverse turns the rest
+# around), a Llanowar Elves is not offered, and Bot2's library, with a Dwarf on top, is not searched.
+
+[Bot1 Deck]
+Dwarven Recruiter
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mountain x3
+Llanowar Elves
+Axgard Artisan
+Mountain
+Axgard Braggart
+Island x2
+
+[Bot2 Deck]
+Island x7
+Axgard Braggart
+Island x8
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dwarven Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Llanowar Elves)
+Bot1.Search(Axgard Artisan; Axgard Braggart)
+Bot1.Arrange(Axgard Braggart; Axgard Artisan)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Axgard Braggart; Axgard Artisan; Island; Island; Mountain; Llanowar Elves
+Bot1.Revealed = Axgard Artisan; Axgard Braggart
+Bot1.Searches = 1
+Bot1.Shuffles = 1
+Bot2.Searches = 0
+Bot2.Shuffles = 0

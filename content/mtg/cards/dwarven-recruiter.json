@@ -1,0 +1,8 @@
+{
+  "name": "Dwarven Recruiter",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Dwarf",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "When this creature enters, search your library for any number of Dwarf cards, reveal them, then shuffle and put those cards on top in any order."
+}

@@ -1,0 +1,32 @@
+# Dwarven Recruiter's "any number" includes none: Bot1 takes no Dwarf and the library is still shuffled.
+
+[Bot1 Deck]
+Dwarven Recruiter
+Black Lotus
+Mountain x5
+Axgard Artisan
+Llanowar Elves
+
+[Bot2 Deck]
+Island x20
+
+[Shuffles]
+Reverse
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dwarven Recruiter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Search()
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Library = Llanowar Elves; Axgard Artisan
+Bot1.Shuffles = 1
+Bot1.Searches = 1
+Bot1.Revealed = (absent)
