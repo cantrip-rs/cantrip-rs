@@ -1,0 +1,57 @@
+# Each upkeep mills a card; with the third creature card in the graveyard it transforms. Deathbonnet Hulk grows for a creature card
+# exiled from any graveyard, not for Shock, and its controller may exile none.
+
+[Bot1 Deck]
+Forest
+Deathbonnet Sprout
+Forest
+Forest
+Forest
+Forest
+Forest
+Memnite
+Forest
+Ornithopter
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Mountain
+Shock
+Mountain x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Deathbonnet Sprout.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+[T5 Bot1.Main1]
+? Bot1.Graveyard = Ornithopter; Memnite
+? Bot1.Battlefield.Deathbonnet Sprout.Power = 1
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Deathbonnet Hulk.Power = 3
+[T9 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Choose(Grizzly Bears)
+? Bot1.Battlefield.Deathbonnet Hulk.Counters.PlusOnePlusOne = 1
+[T11 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+? Bot2.Graveyard = Mountain; Mountain; Mountain
+[T13 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T13 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Deathbonnet Hulk.Power = 4
+Bot1.Battlefield.Deathbonnet Hulk.Toughness = 4
+Bot1.Graveyard = Forest; Forest; Forest; Ornithopter; Memnite

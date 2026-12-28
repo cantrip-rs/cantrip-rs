@@ -1,0 +1,18 @@
+{
+  "name": "Deathbonnet Sprout",
+  "manaCost": "{G}",
+  "type": "Creature — Fungus",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "At the beginning of your upkeep, mill a card. Then if there are three or more creature cards in your graveyard, transform this creature. (To mill a card, put the top card of your library into your graveyard.)",
+  "backFace": {
+    "name": "Deathbonnet Hulk",
+    "colorIndicator": [
+      "Green"
+    ],
+    "type": "Creature — Fungus Horror",
+    "power": 3,
+    "toughness": 3,
+    "oracleText": "At the beginning of your upkeep, you may exile a card from a graveyard. If a creature card was exiled this way, put a +1/+1 counter on this creature."
+  }
+}
