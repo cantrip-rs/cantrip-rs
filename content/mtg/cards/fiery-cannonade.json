@@ -1,0 +1,6 @@
+{
+  "name": "Fiery Cannonade",
+  "manaCost": "{2}{R}",
+  "type": "Instant",
+  "oracleText": "Fiery Cannonade deals 2 damage to each non-Pirate creature."
+}
