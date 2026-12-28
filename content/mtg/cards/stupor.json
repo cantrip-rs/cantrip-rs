@@ -1,0 +1,6 @@
+{
+  "name": "Stupor",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent discards a card at random, then discards a card."
+}
