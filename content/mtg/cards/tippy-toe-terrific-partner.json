@@ -1,0 +1,8 @@
+{
+  "name": "Tippy-Toe, Terrific Partner",
+  "manaCost": "{3}{G}",
+  "type": "Legendary Creature — Squirrel Hero",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "If you would create one or more tokens, instead create those tokens plus an additional Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nAt the beginning of your end step, if you gained life this turn, draw a card."
+}
