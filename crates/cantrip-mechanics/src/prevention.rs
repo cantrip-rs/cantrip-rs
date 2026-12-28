@@ -620,6 +620,16 @@ pub const ALL_DAMAGE_TO_THIS: PreventionDef = PreventionDef {
     then: None,
 };
 
+/// "Until end of turn, this creature loses 'Prevent all damage that would be dealt to this creature.'" (CR 113.10, 611.2a, 613.1f): the
+/// prevention its card lists first in its `preventions`, and no other ability of the source (`EffectKind::LosePrevention`). Glittering
+/// Lion and Glittering Lynx print it.
+pub fn this_loses_its_first_prevention_until_end_of_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    if is_live(g, item.object) {
+        g.add_effect(item.object, item.object, EffectKind::LosePrevention { card: item.ability.card, index: 0 }, Duration::EndOfTurn);
+    }
+    Ok(())
+}
+
 /// "Prevent all damage that would be dealt to you" (CR 615.1) as a `CardDef::preventions` entry: the damage dealt to the permanent's
 /// controller, from any source, combat damage or not. Glacial Chasm and Solitary Confinement print it.
 pub const ALL_DAMAGE_TO_YOU: PreventionDef = PreventionDef {
