@@ -1,0 +1,35 @@
+# Fateful Absence on your own creature (CR 701.8, 701.16a, 608.2h): Bot1 casts Ornithopter on turn 1, then on turn 3 destroys it with
+# Fateful Absence. Its controller is Bot1, so Bot1 investigates and Bot2 makes no Clue.
+
+[Bot1 Deck]
+Fateful Absence
+Mox Pearl
+Mox Jet
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fateful Absence.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Ornithopter = (absent)
+Bot2.Battlefield.Clue Token = (absent)
