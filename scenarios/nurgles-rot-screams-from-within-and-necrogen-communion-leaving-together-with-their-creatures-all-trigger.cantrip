@@ -1,0 +1,86 @@
+# Nevinyrral's Disk destroys three Auras and the creatures they enchant at once. Each Aura's "when enchanted creature dies" looks back
+# (CR 603.10a) and triggers, and each finds the card it needs (CR 400.7e, 400.7f): Necrogen Communion returns Bot1's Memnite, Nurgle's
+# Rot returns to Bot1's hand and makes the Plaguebearer, and Screams from Within returns onto the Plaguebearer.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Nevinyrral's Disk
+Necrogen Communion
+Nurgle's Rot
+Memnite
+Black Lotus
+Screams from Within
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Mox Emerald
+Mox Jet
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nevinyrral's Disk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Necrogen Communion.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Nurgle's Rot.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Screams from Within.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Nevinyrral's Disk.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Screams from Within; Nurgle's Rot; Necrogen Communion)
+? Bot1.Battlefield =
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Plaguebearer of Nurgle)
+
+[Expect]
+Bot1.Hand.Nurgle's Rot.Colors = Black
+Bot1.Battlefield = Memnite; Plaguebearer of Nurgle; Screams from Within
+Bot1.Battlefield.Screams from Within.AttachedTo = Plaguebearer of Nurgle
+Bot2.Battlefield =
