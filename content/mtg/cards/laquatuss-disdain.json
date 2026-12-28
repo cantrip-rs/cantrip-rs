@@ -1,0 +1,6 @@
+{
+  "name": "Laquatus's Disdain",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell cast from a graveyard.\nDraw a card."
+}
