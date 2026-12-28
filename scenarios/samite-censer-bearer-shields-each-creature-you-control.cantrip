@@ -1,0 +1,71 @@
+# Samite Censer-Bearer ({W}, sacrifice): "Prevent the next 1 damage that would be dealt to each creature you control this turn."
+# Both Steel Walls Bot1 controls get a shield of 1 when the ability resolves on Bot2's turn 4; the Censer itself is sacrificed
+# as the cost. Bot2's Lightning Bolt at each Wall deals 2 instead of 3 (3 - 1). Bot2's Bolts are the only damage.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Steel Wall
+Steel Wall
+Samite Censer-Bearer
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Samite Censer-Bearer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Steel Wall#1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Samite Censer-Bearer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Steel Wall#1.Damage = 2
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Steel Wall#2)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Steel Wall#2.Damage = 2
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard = Samite Censer-Bearer
+Bot1.Battlefield.Steel Wall#1.Damage = 0
+Bot1.Battlefield.Steel Wall#2.Damage = 0
