@@ -1,0 +1,38 @@
+# Sunlance ({W}): 3 damage to a nonwhite creature. Turn 2: Bot2 casts Mother of Runes (white 1/1) and Monastery Swiftspear (red 1/2).
+# Turn 3: with {W} from Mox Pearl in the pool, Sunlance is refused at the white Mother of Runes, then kills the red
+# Swiftspear. Mother of Runes survives.
+
+[Bot1 Deck]
+Mox Pearl
+Sunlance
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mountain
+Mother of Runes
+Monastery Swiftspear
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mother of Runes.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Sunlance.Cast(Bot2.Battlefield.Mother of Runes)
+Bot1.Hand.Sunlance.Cast(Bot2.Battlefield.Monastery Swiftspear)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Monastery Swiftspear
+Bot2.Battlefield = Mox Pearl; Mountain; Mother of Runes
+Bot2.Battlefield.Mother of Runes.Damage = 0
+Bot1.Graveyard = Sunlance
