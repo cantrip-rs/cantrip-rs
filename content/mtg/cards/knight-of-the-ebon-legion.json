@@ -1,0 +1,8 @@
+{
+  "name": "Knight of the Ebon Legion",
+  "manaCost": "{B}",
+  "type": "Creature — Vampire Knight",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{2}{B}: This creature gets +3/+3 and gains deathtouch until end of turn.\nAt the beginning of your end step, if a player lost 4 or more life this turn, put a +1/+1 counter on this creature. (Damage causes loss of life.)"
+}

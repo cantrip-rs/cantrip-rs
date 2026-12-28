@@ -1,0 +1,45 @@
+# Knight of the Ebon Legion: {2}{B} gives +3/+3 and deathtouch until end of turn. Bot1 itself loses 2 to a Shock before the
+# Knight is there and pays 2 for Blood Crypt: 4 in all, so its end step puts a counter on the Knight (its 2019-07-12 rulings);
+# the pump is gone on turn 2.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mox Ruby
+Knight of the Ebon Legion
+Shock
+Blood Crypt
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Knight of the Ebon Legion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Knight of the Ebon Legion.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Knight of the Ebon Legion.Power = 4
+? Bot1.Battlefield.Knight of the Ebon Legion.Toughness = 5
+? Bot1.Battlefield.Knight of the Ebon Legion.Keywords = Deathtouch
+Bot1.Hand.Blood Crypt.Play
+Bot1.Accept
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 16
+Bot1.Battlefield.Knight of the Ebon Legion.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Knight of the Ebon Legion.Power = 2
+Bot1.Battlefield.Knight of the Ebon Legion.Toughness = 3
+Bot1.Battlefield.Knight of the Ebon Legion.Keywords = (absent)
