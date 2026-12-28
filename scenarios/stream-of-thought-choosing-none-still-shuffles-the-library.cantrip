@@ -1,0 +1,38 @@
+# "You shuffle up to four cards from your graveyard into your library": Bot1 chooses none of the four cards its own mill put in
+# the graveyard (CR 608.2d). They all stay there, and the library is still shuffled (CR 701.24a). It holds 14 - 4 = 10.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Stream of Thought
+Stream of Thought
+Island
+Island
+Forest
+Swamp
+Mountain
+Plains
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stream of Thought.Cast(Bot1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+Bot1.Choose()
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard.Count = 5
+Bot1.Library.Count = 10
+Bot1.Shuffles = 1

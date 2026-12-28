@@ -1,0 +1,48 @@
+# Stream of Thought: "Target player mills four cards" (CR 701.17a). Bot2 draws on turn 2 and holds eight cards at cleanup, so it discards
+# one (CR 514.1): its graveyard has 1 card and its library 13. Cast on turn 3 at Bot2, the mill of four takes its top four cards: 5 in
+# the graveyard, 9 in the library, 7 in hand. Bot1 has no card to choose (CR 608.2d), and the spell lands in Bot1's graveyard. The library is
+# still shuffled (CR 701.24a).
+
+[Bot1 Deck]
+Island
+Island
+Island
+Stream of Thought
+Stream of Thought
+Island
+Island
+Island
+Forest
+Swamp
+Mountain
+Plains
+Island
+Island x10
+
+[Bot2 Deck]
+Island x7
+Swamp
+Mountain
+Plains
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Stream of Thought.Cast(Bot2)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+[T3 Bot1.Main2]
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard.Count = 5
+Bot2.Library.Count = 9
+Bot2.Hand.Count = 7
+Bot1.Graveyard = Stream of Thought
+Bot1.Graveyard.Count = 1
+Bot1.Shuffles = 1
