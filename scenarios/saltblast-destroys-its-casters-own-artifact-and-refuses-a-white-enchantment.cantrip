@@ -1,0 +1,47 @@
+# Saltblast ({3}{W}{W}, "Destroy target nonwhite permanent.") takes any permanent, not only a creature: Bot1 destroys its own colorless
+# Mox Jet, tapped to pay for the spell. Refused: Bot2's Seal of Cleansing, a white enchantment.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Saltblast
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Seal of Cleansing
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Seal of Cleansing.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Saltblast.Cast(Bot2.Battlefield.Seal of Cleansing)
+Bot1.Hand.Saltblast.Cast(Bot1.Battlefield.Mox Jet)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Turn = 3
+
+[Expect]
+Bot1.Graveyard = Saltblast; Mox Jet
+Bot1.Battlefield = Plains; Mox Pearl; Mox Emerald; Mox Sapphire
+Bot2.Battlefield = Mox Pearl; Mox Jet; Seal of Cleansing
