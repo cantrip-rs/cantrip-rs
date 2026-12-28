@@ -1,0 +1,8 @@
+{
+  "name": "Bladestitched Skaab",
+  "manaCost": "{U}{B}",
+  "type": "Creature — Zombie Soldier",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Other Zombies you control get +1/+0."
+}
