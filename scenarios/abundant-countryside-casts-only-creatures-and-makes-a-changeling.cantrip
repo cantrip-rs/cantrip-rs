@@ -1,0 +1,46 @@
+# Its colored mana casts a creature spell and nothing else; {6}, {T} makes a 1/1 colorless Shapeshifter with changeling.
+
+[Bot1 Deck]
+Abundant Countryside
+Shock
+Raging Goblin
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Abundant Countryside.Play
+! Bot1.Hand.Shock.Cast(Bot2; Mana: short)
+Bot1.Battlefield.Abundant Countryside.Activate(Ability: any color; Color: Red)
+? Bot1.Mana = {R} (CreatureSpells)
+! Bot1.Hand.Shock.Cast(Bot2; Mana: short)
+Bot1.Hand.Raging Goblin.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+! Bot1.Battlefield.Abundant Countryside.Activate(Ability: Create; Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Abundant Countryside.Activate(Ability: Create)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shapeshifter Token.Power = 1
+Bot1.Battlefield.Shapeshifter Token.Toughness = 1
+Bot1.Battlefield.Shapeshifter Token.Colors = (absent)
+Bot1.Battlefield.Shapeshifter Token.Keywords = Changeling
