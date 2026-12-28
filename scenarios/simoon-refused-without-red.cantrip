@@ -1,0 +1,28 @@
+# Simoon ({R}{G}) needs red. Bot1 has 3 other sources untapped, enough mana in number, and the cast is refused.
+
+[Bot1 Deck]
+Simoon
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Ornithopter x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Simoon.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
