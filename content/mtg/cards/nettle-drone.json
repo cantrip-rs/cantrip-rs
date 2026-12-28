@@ -1,0 +1,8 @@
+{
+  "name": "Nettle Drone",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Devoid (This card has no color.)\n{T}: This creature deals 1 damage to each opponent.\nWhenever you cast a colorless spell, untap this creature."
+}
