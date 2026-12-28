@@ -1,0 +1,45 @@
+# Healing Salve gains Bot1 life while Oathsworn Vampire is in its hand; One with Nothing then discards the Vampire, and it is
+# cast from the graveyard all the same (the ruling, 2018-01-19).
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Healing Salve
+One with Nothing
+Oathsworn Vampire
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Oathsworn Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Oathsworn Vampire.Tapped = true

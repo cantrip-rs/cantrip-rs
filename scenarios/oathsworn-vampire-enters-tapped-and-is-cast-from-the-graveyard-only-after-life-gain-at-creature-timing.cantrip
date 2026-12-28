@@ -1,0 +1,70 @@
+# Oathsworn Vampire enters tapped. One with Nothing puts a second one into the graveyard, where it can't be cast until its
+# owner has gained life this turn (Healing Salve), and then only at a creature's timing: life gained during Bot2's turn
+# doesn't let it be cast then. From the graveyard it enters tapped too.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Oathsworn Vampire
+One with Nothing
+Island
+Island
+Oathsworn Vampire
+Healing Salve
+Healing Salve
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Oathsworn Vampire.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Oathsworn Vampire.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Oathsworn Vampire.Cast
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot2.Pass
+! Bot1.Graveyard.Oathsworn Vampire.Cast
+[T7 Bot1.Main1]
+! Bot1.Graveyard.Oathsworn Vampire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Graveyard.Oathsworn Vampire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot1.Battlefield.Oathsworn Vampire#1.Tapped = false
+Bot1.Battlefield.Oathsworn Vampire#2.Tapped = true
