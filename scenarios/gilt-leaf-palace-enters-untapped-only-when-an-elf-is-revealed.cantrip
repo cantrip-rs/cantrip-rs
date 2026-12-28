@@ -1,0 +1,26 @@
+# Revealing an Elf card (CR 701.20a) lets it enter untapped and tap for {B} at once; declining leaves the second tapped.
+
+[Bot1 Deck]
+Gilt-Leaf Palace
+Gilt-Leaf Palace
+Llanowar Elves
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gilt-Leaf Palace.Play
+Bot1.Accept
+Bot1.Choose(Llanowar Elves)
+? Bot1.Battlefield.Gilt-Leaf Palace.Tapped = false
+Bot1.Battlefield.Gilt-Leaf Palace.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T3 Bot1.Main1]
+Bot1.Hand.Gilt-Leaf Palace.Play
+Bot1.Decline
+? Bot1.Battlefield.Gilt-Leaf Palace#2.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Gilt-Leaf Palace#2.Tapped = true
+Bot1.Battlefield.Gilt-Leaf Palace#1.Tapped = false
