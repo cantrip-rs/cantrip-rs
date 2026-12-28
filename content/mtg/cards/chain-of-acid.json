@@ -1,0 +1,6 @@
+{
+  "name": "Chain of Acid",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target noncreature permanent. Then that permanent's controller may copy this spell and may choose a new target for that copy."
+}

@@ -1,0 +1,45 @@
+# Same board as the copy scenario, but Bot2 declines the copy: the Mox Sapphire is destroyed and nothing else happens.
+# Bot1's Mox Ruby stays on the battlefield and the stack is empty at the end of turn 3.
+
+[Bot1 Deck]
+Forest
+Mox Ruby
+Mox Jet
+Mox Pearl
+Chain of Acid
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Chain of Acid.Cast(Bot2.Battlefield.Mox Sapphire)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield.Mox Sapphire = (absent)
+Bot2.Graveyard = Mox Sapphire
+Bot1.Battlefield = Forest; Mox Ruby; Mox Jet; Mox Pearl
+Bot1.Graveyard = Chain of Acid
