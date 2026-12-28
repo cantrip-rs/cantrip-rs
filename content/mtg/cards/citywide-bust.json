@@ -1,0 +1,6 @@
+{
+  "name": "Citywide Bust",
+  "manaCost": "{1}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures with toughness 4 or greater."
+}
