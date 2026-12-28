@@ -1,0 +1,6 @@
+{
+  "name": "Bramblecrush",
+  "manaCost": "{2}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target noncreature permanent."
+}
