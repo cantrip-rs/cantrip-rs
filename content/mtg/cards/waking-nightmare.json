@@ -1,0 +1,6 @@
+{
+  "name": "Waking Nightmare",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery — Arcane",
+  "oracleText": "Target player discards two cards."
+}
