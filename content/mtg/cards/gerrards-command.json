@@ -1,0 +1,6 @@
+{
+  "name": "Gerrard's Command",
+  "manaCost": "{G}{W}",
+  "type": "Instant",
+  "oracleText": "Untap target creature. It gets +3/+3 until end of turn."
+}
