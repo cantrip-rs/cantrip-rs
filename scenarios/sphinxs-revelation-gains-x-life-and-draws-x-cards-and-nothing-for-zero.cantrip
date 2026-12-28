@@ -1,0 +1,43 @@
+# Sphinx's Revelation with X 3: 3 life and three cards. A second with X 0 does nothing but resolve.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Sphinx's Revelation
+Sphinx's Revelation
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Sphinx's Revelation.Cast(X: 3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Bot1.Hand.Count = 4
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Sphinx's Revelation.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 5

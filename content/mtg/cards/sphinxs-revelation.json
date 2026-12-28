@@ -1,0 +1,6 @@
+{
+  "name": "Sphinx's Revelation",
+  "manaCost": "{X}{W}{U}{U}",
+  "type": "Instant",
+  "oracleText": "You gain X life and draw X cards."
+}
