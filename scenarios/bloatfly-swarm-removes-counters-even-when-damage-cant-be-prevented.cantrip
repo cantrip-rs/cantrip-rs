@@ -1,0 +1,53 @@
+# The ruling and CR 615.12: with Skullcrack (damage can't be prevented) the Bolt's 3 damage is dealt, and 3 counters still come off and
+# each player gets 3 rad counters. The Swarm is then a 2/2 with 3 damage and dies. Flying shown: Bot2's Memnite can't block it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Bloatfly Swarm
+Skullcrack
+Lightning Bolt
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloatfly Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloatfly Swarm > Bot2)
+! Bot2.Block(Memnite > Bloatfly Swarm)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skullcrack.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bloatfly Swarm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloatfly Swarm = (absent)
+Bot1.Graveyard.Count = 4
+Bot1.Rad = 3
+Bot2.Rad = 3

@@ -1,0 +1,45 @@
+# Bloatfly Swarm enters with five +1/+1 counters; a Lightning Bolt's 3 damage is prevented, 3 counters come off and each player gets
+# 3 rad counters. Next turn a second Bolt deals 3 to it with 2 counters left: only 2 come off and each player gets 2 more, and the
+# 0/0 dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Bloatfly Swarm
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bloatfly Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bloatfly Swarm)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloatfly Swarm.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Bloatfly Swarm.Damage = 0
+? Bot1.Rad = 3
+? Bot2.Rad = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bloatfly Swarm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bloatfly Swarm = (absent)
+Bot1.Rad = 5
+Bot2.Rad = 5

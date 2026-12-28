@@ -1,0 +1,11 @@
+{
+  "name": "Bloatfly Swarm",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Insect Mutant",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flying\nThis creature enters with five +1/+1 counters on it.\nIf damage would be dealt to this creature while it has a +1/+1 counter on it, prevent that damage, remove that many +1/+1 counters from it, then give each player a rad counter for each +1/+1 counter removed this way.",
+  "keywords": [
+    "Flying"
+  ]
+}

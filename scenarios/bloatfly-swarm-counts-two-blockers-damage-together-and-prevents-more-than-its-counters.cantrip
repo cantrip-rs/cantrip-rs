@@ -1,0 +1,82 @@
+# Bloatfly Swarm: Healer's Hawk (1) and Dusk Imp (2) block it: three damage at once, all prevented, three counters off and three rad counters
+# for each player. Then, with Giant Growth and two counters left, a Bolt's 3 damage is all prevented though only two counters come off, and
+# each player gets two rad counters more. With no counter on it the next Bolt's damage is dealt, and the 3/3 dies.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Emerald
+Bloatfly Swarm
+Lightning Bolt
+Lightning Bolt
+Giant Growth
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Healer's Hawk
+Dusk Imp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bloatfly Swarm.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healer's Hawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Dusk Imp.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Bloatfly Swarm > Bot2)
+Bot2.Block(Healer's Hawk > Bloatfly Swarm; Dusk Imp > Bloatfly Swarm)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Bloatfly Swarm.Counters.PlusOnePlusOne = 2
+? Bot1.Battlefield.Bloatfly Swarm.Damage = 0
+? Bot1.Rad = 3
+? Bot2.Rad = 3
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bloatfly Swarm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bloatfly Swarm)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bloatfly Swarm.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Bloatfly Swarm.Damage = 0
+? Bot1.Battlefield.Bloatfly Swarm.Toughness = 3
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Bloatfly Swarm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Bloatfly Swarm = (absent)
+Bot1.Rad = 5
+Bot2.Rad = 5
