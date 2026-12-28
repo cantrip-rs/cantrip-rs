@@ -1,0 +1,82 @@
+# Experiment One ({G}, 1/1): evolve (CR 702.100a) adds a counter for Grizzly Bears and one for Hill Giant, not for Memnite. "Remove
+# two +1/+1 counters from this creature: Regenerate it" is refused with one counter and paid with two; the shield saves it from
+# Murder.
+
+[Variant]
+Bot1: hand 16; maximum 30
+Bot2: hand 4; maximum 30
+
+[Bot1 Deck]
+Gleemox x12
+Experiment One
+Memnite
+Grizzly Bears
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Murder
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Experiment One.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Experiment One.Counters.PlusOnePlusOne = 1
+! Bot1.Battlefield.Experiment One.Activate(Cost: short)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Experiment One.Counters.PlusOnePlusOne = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Battlefield.Gleemox.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Experiment One)
+Bot2.Pass
+Bot1.Battlefield.Experiment One.Activate
+? Bot1.Battlefield.Experiment One.Counters.PlusOnePlusOne = (absent)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 2
+Bot2.Graveyard = Murder
+Bot1.Battlefield.Experiment One.Tapped = true
+Bot1.Battlefield.Experiment One.Power = 1
