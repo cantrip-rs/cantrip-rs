@@ -1,0 +1,6 @@
+{
+  "name": "Turn to Dust",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target Equipment. Add {G}."
+}

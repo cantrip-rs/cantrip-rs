@@ -1,0 +1,43 @@
+# Turn to Dust ({G}, "Destroy target Equipment. Add {G}."): Bot2 destroys its own targeted Basilisk Collar with Disenchant in response.
+# The only target is illegal, so the spell does not resolve and adds no mana (CR 608.2b).
+
+[Bot1 Deck]
+Forest
+Turn to Dust
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Basilisk Collar
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Basilisk Collar.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Turn to Dust.Cast(Bot2.Battlefield.Basilisk Collar)
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot2.Battlefield.Basilisk Collar)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Step = Main1
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Turn to Dust
+Bot2.Graveyard = Disenchant; Basilisk Collar
