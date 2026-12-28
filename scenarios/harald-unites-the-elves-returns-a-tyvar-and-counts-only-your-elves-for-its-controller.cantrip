@@ -1,0 +1,66 @@
+# Chapter I (T1) mills Tyvar, Jubilant Brawler, Grizzly Bears and Island: Grizzly Bears, no Elf, is refused, and Tyvar is put onto the
+# battlefield. Chapter II (T3) puts a counter on Bot1's Elvish Mystic only, not on Bot1's Hill Giant nor on Bot2's Elvish Warrior.
+# Chapter III (T5): Elvish Mystic and Hill Giant attack, and only the Elf triggers. On T7 the Mystic attacks again and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Elvish Mystic
+Hill Giant
+Harald Unites the Elves
+Island
+Tyvar, Jubilant Brawler
+Grizzly Bears
+Island
+Island x20
+
+[Bot2 Deck]
+Elvish Warrior
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Elvish Warrior)
+Bot1.Hand.Elvish Mystic.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Harald Unites the Elves.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Tyvar, Jubilant Brawler)
+? Bot1.Battlefield.Tyvar, Jubilant Brawler.Counters.Loyalty = 3
+? Bot1.Battlefield.Tyvar, Jubilant Brawler.Tapped = false
+? Bot1.Graveyard = Island; Grizzly Bears; Show and Tell; Black Lotus
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elvish Mystic.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = (absent)
+? Bot2.Battlefield.Elvish Warrior.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Elvish Mystic > Bot2; Hill Giant > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Elvish Warrior.Power = 1
+? Bot2.Battlefield.Elvish Warrior.Toughness = 2
+[T7 Bot1.Main1]
+? Bot2.Battlefield.Elvish Warrior.Power = 2
+Bot1.Attack(Elvish Mystic > Bot2)
+? Stack.Count = 0

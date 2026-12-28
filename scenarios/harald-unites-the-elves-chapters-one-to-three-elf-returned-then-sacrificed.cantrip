@@ -1,0 +1,116 @@
+# Harald Unites the Elves cast on T5 by Bot1 with three lands and Llanowar Elves (cast T3). Chapter I (T5) mills three cards: the
+# Elvish Mystic is third from the top, so it is milled and Bot1 chooses it from the graveyard to put onto the battlefield.
+# Chapter II (T7) puts a +1/+1 counter on each Elf Bot1 controls (Llanowar Elves and Elvish Mystic). Chapter III (T9) makes
+# Llanowar Elves' attack trigger the delayed ability; it gives Bot2's Grizzly Bears -1/-1. The Saga is sacrificed after III.
+# Bot1 opening hand: Forest, Forest, Swamp, Llanowar Elves, Harald Unites the Elves, Plains, Forest.
+
+[Bot1 Deck]
+Forest
+Forest
+Swamp
+Llanowar Elves
+Harald Unites the Elves
+Plains
+Forest
+Plains
+Plains
+Elvish Mystic
+Island
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Harald Unites the Elves.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Llanowar Elves.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Elvish Mystic)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harald Unites the Elves.Counters.Lore = 1
+? Bot1.Battlefield.Elvish Mystic.Power = 1
+? Bot1.Graveyard = Plains; Island
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harald Unites the Elves.Counters.Lore = 2
+? Bot1.Battlefield.Elvish Mystic.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Harald Unites the Elves = (absent)
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 1
+? Bot2.Battlefield.Grizzly Bears.Toughness = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Harald Unites the Elves = (absent)
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Elvish Mystic.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Grizzly Bears.Power = 1
