@@ -1,0 +1,6 @@
+{
+  "name": "Hour of Revelation",
+  "manaCost": "{3}{W}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "This spell costs {3} less to cast if there are ten or more nonland permanents on the battlefield.\nDestroy all nonland permanents."
+}
