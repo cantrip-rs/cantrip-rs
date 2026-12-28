@@ -1,0 +1,42 @@
+# Creeping Crystal Coating has flash (Oracle): Bot1 casts it during Bot2's turn 2 on its own Llanowar Elves, paying with the Forest
+# and the two Moxen that stayed untapped since turn 1 (Mox Emerald paid for the Elves). The Elves then attacks on turn 3 and
+# makes one Food token; it is a 1/4.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Forest
+Llanowar Elves
+Creeping Crystal Coating
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Creeping Crystal Coating.Cast(Bot1.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Llanowar Elves > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Llanowar Elves.Toughness = 4
+? Bot1.Battlefield.Llanowar Elves.Power = 1
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Forest; Mox Emerald; Mox Jet; Mox Pearl; Llanowar Elves; Creeping Crystal Coating; Food Token
