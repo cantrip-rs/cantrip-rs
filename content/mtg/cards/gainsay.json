@@ -1,0 +1,6 @@
+{
+  "name": "Gainsay",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target blue spell."
+}
