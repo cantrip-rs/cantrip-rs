@@ -1,0 +1,48 @@
+# Serene Sleuth and Shiny Impetus ("Enchanted creature gets +2/+2 and is goaded"): Bot2's Aura goads Bot1's Memnite by a static ability, so it
+# is a goaded creature at each of Bot1's combats, one Clue each time. The static ability goes on applying after Sleuth's ability resolves
+# (CR 611.3a), so Memnite is still goaded by Bot2 then.
+
+[Bot1 Deck]
+Black Lotus
+Serene Sleuth
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Shiny Impetus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Serene Sleuth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shiny Impetus.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Serene Sleuth; Memnite; Clue Token; Clue Token
+? Bot1.Battlefield.Memnite.GoadedBy = Bot2
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.GoadedBy = Bot2
+Bot1.Battlefield = Serene Sleuth; Memnite; Clue Token; Clue Token; Clue Token
