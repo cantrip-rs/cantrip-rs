@@ -1,0 +1,85 @@
+# From the Rubble's controller chooses Vampire. At their end step it returns a creature card of that type with a finality
+# counter: Woodland Changeling is every type and returns, Grizzly Bears is no target. Lightning Bolt then exiles it instead
+# (CR 122.1h). Barony Vampire returns at the next end step of its controller's, not at Bot2's; at the one after no
+# creature card of the type is left (Firdoch Core, every type, is no creature card), so nothing is put on the stack (CR 603.3d).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Buried Alive
+From the Rubble
+Lightning Bolt
+Entomb
+Island
+Grizzly Bears
+Woodland Changeling
+Barony Vampire
+Firdoch Core
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Shuffles]
+Keep
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Woodland Changeling; Barony Vampire)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.From the Rubble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+[Bot1.End]
+! Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Target(Bot1.Graveyard.Woodland Changeling)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Woodland Changeling.Counters.Finality = 1
+[T2 Bot2.End]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Woodland Changeling)
+Bot1.Pass
+Bot2.Pass
+? Exile = Woodland Changeling
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Barony Vampire.Counters.Finality = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Firdoch Core)
+? Bot1.Graveyard.Firdoch Core.Colors =
+[T5 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Exile = Woodland Changeling
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard.Grizzly Bears.Power = 2

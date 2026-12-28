@@ -1,0 +1,65 @@
+# Bot2 destroys From the Rubble with Disenchant while its end step trigger is on the stack: the trigger still uses the type
+# chosen for it (CR 608.2h), Vampire, and returns Barony Vampire with a finality counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Mox Ruby
+Buried Alive
+From the Rubble
+Island
+Island
+Barony Vampire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Disenchant
+Island x20
+
+[Shuffles]
+Keep
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Barony Vampire)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.From the Rubble.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.From the Rubble)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.From the Rubble.Colors = White
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Barony Vampire.Counters.Finality = 1
+Bot1.Battlefield.From the Rubble = (absent)
