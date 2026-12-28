@@ -1,0 +1,64 @@
+# Inquisitor Greyfax's Unquestionable Wisdom gives other creatures +1/+0 and vigilance: Novice Inspector (1/2) is a 2/2 and attacks
+# on turn 9 for two without tapping. Greyfax, not an "other" creature, stays 3/3 and attacks with its own vigilance for three: Bot2 goes
+# from 20 to 15 and both attackers are untapped.
+[Bot1 Deck]
+Plains
+Novice Inspector
+Island
+Swamp
+Inquisitor Greyfax
+Forest
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Novice Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Inquisitor Greyfax.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Novice Inspector > Bot2; Inquisitor Greyfax > Bot2)
+[T9 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Novice Inspector.Power = 2
+Bot1.Battlefield.Novice Inspector.Toughness = 2
+Bot1.Battlefield.Novice Inspector.Tapped = false
+Bot1.Battlefield.Inquisitor Greyfax.Power = 3
+Bot1.Battlefield.Inquisitor Greyfax.Tapped = false
