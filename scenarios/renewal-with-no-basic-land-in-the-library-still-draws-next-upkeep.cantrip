@@ -1,0 +1,41 @@
+# Renewal searches for a basic land card (CR 701.23). The library holds only nonbasic lands, so Tropical Island is refused, the search finds nothing and
+# nothing enters, but the draw at the next turn's upkeep is still scheduled and happens (CR 603.7).
+
+[Bot1 Deck]
+Forest
+Renewal
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Island
+Plains
+Tropical Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Renewal.Cast
+! Bot1.Search(Tropical Island)
+Bot1.Search()
+[T2 Bot2.Main1]
+? Bot1.Hand.Count = 3
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Pearl; Mox Sapphire
+Bot1.Graveyard = Renewal; Forest
+Bot1.Library.Count = 4
+Bot1.Shuffles = 1
