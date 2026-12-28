@@ -1,0 +1,82 @@
+# Forced March with X = 1 ({1}{B}{B}{B}) destroys every creature with mana value 1 or less (CR 701.8a, 202.3): Bot1's Memnite (0) and
+# Nezumi Shadow-Watcher (1) and Bot2's Ornithopter (0) die. Grizzly Bears (mana value 2) on both sides survives.
+
+[Bot1 Deck]
+Swamp
+Memnite
+Nezumi Shadow-Watcher
+Grizzly Bears
+Forced March
+Swamp
+Swamp
+Forest x20
+
+[Bot2 Deck]
+Ornithopter
+Forest
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Hand.Nezumi Shadow-Watcher.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate(Ability: {G})
+Bot2.Battlefield.Forest#2.Activate(Ability: {G})
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#2.Activate(Ability: {B})
+Bot1.Battlefield.Swamp#3.Activate(Ability: {B})
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Hand.Forced March.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Bot1.Battlefield = Forest; Grizzly Bears; Swamp; Swamp; Swamp
+Bot1.Graveyard.Count = 3
+Bot2.Battlefield = Forest; Forest; Forest; Forest; Grizzly Bears
+Bot2.Graveyard = Ornithopter

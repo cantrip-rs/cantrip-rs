@@ -1,0 +1,6 @@
+{
+  "name": "Forced March",
+  "manaCost": "{X}{B}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all creatures with mana value X or less."
+}
