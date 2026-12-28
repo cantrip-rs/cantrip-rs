@@ -329,6 +329,14 @@ pub fn is_enchanted_or_equipped(q: &dyn Query, permanent: ObjectId) -> bool {
     })
 }
 
+/// "An equipped creature [dies]" (CR 301.5a, 603.10a): `is_enchanted_or_equipped` of Equipment alone. Asked by a look-back ability,
+/// `q` is the game as it was just before the event, so Equipment that left together with the creature counts, and Equipment that
+/// stayed behind does too, which `is_equipped`, reading the battlefield as it is now, does not see. Stone Haven Outfitter and Rhuk,
+/// Hexgold Nabber print it.
+pub fn was_equipped(q: &dyn Query, permanent: ObjectId) -> bool {
+    attachments_of(q, permanent).any(|id| q.chars(id).has_subtype(Subtype::Equipment))
+}
+
 /// The permanents attached to `permanent`, whoever controls them, of the battlefield as `q` has it: a look-back ability's `q`
 /// (CR 603.10a) has those just before the event, which `GameState::battlefield` does not.
 pub(crate) fn attachments_of<'a>(q: &'a dyn Query, permanent: ObjectId) -> impl Iterator<Item = ObjectId> + 'a {
