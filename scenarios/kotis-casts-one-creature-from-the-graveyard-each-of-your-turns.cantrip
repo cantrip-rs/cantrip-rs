@@ -1,0 +1,82 @@
+# Kotis: once during each of Bot1's turns a creature is cast from the graveyard, exiling three other cards, and Kotis gets two
+# counters. A second Ornithopter is refused the same turn, Black Lotus (no creature) on turn 3, and Ambush Viper (flash) on
+# Bot2's turn with mana and cards to spare.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Black Lotus
+Kotis, Sibsig Champion
+Tome Scour
+Tome Scour
+Memnite
+Ornithopter
+Ornithopter
+Ambush Viper
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Kotis, Sibsig Champion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Graveyard.Memnite.Cast(Ability: Once during each)
+Bot1.Choose(Tome Scour; Tome Scour; Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kotis, Sibsig Champion.Counters.PlusOnePlusOne = 2
+! Bot1.Graveyard.Ornithopter.Cast(Ability: Once during each)
+[T3 Bot1.Main1]
+! Bot1.Graveyard.Black Lotus.Cast(Ability: Once during each)
+Bot1.Graveyard.Ornithopter.Cast(Ability: Once during each)
+Bot1.Choose(Forest; Forest; Forest)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Ornithopter.Cast(Ability: Once during each)
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Graveyard.Ambush Viper.Cast(Ability: Once during each)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.Ambush Viper.Cast(Ability: Once during each)
+Bot1.Choose(Forest; Forest; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kotis, Sibsig Champion.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ambush Viper.Power = 2
+Bot1.Graveyard = Black Lotus
+Exile.Count = 9

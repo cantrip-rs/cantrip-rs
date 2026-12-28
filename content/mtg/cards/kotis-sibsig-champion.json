@@ -1,0 +1,8 @@
+{
+  "name": "Kotis, Sibsig Champion",
+  "manaCost": "{B}{G}{U}",
+  "type": "Legendary Creature — Zombie Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Once during each of your turns, you may cast a creature spell from your graveyard by exiling three other cards from your graveyard in addition to paying its other costs.\nWhenever one or more creatures you control enter, if one or more of them entered from a graveyard or was cast from a graveyard, put two +1/+1 counters on Kotis."
+}

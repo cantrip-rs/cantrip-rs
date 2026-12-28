@@ -1,0 +1,36 @@
+# Kotis returned by Reanimate is a creature Bot1 controls that entered from a graveyard: two counters on it (CR 603.6a).
+# Memnite then can't be cast: Careful Study and Reanimate are only two other cards, and Memnite itself can't be exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Careful Study
+Kotis, Sibsig Champion
+Reanimate
+Memnite
+Forest
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Kotis, Sibsig Champion; Memnite)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reanimate.Cast(Bot1.Graveyard.Kotis, Sibsig Champion)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.Memnite.Cast(Cost: short)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Kotis, Sibsig Champion.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Kotis, Sibsig Champion.Power = 5
