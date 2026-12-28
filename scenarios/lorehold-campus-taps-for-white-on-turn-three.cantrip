@@ -1,0 +1,27 @@
+# Lorehold Campus taps for {W} on turn three (the other colour it adds); the mana pool then holds {W}.
+[Bot1 Deck]
+Lorehold Campus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Plains
+Mountain
+Forest
+Swamp
+Island x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Lorehold Campus.Play
+? Bot1.Battlefield.Lorehold Campus.Tapped = true
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Lorehold Campus.Activate(Ability: Add; Color: White)
+? Bot1.Mana = {W}
+Bot1.Battlefield.Mox Pearl.Activate
+[Expect]
+Bot1.Battlefield.Lorehold Campus.Tapped = true

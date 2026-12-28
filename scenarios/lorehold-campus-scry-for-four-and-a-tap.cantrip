@@ -1,0 +1,30 @@
+# Lorehold Campus's "{4}, {T}: Scry 1." is paid by four Moxen and the Campus's own tap. The Swamp on top of the library is put on the bottom, leaving the Island on top.
+[Bot1 Deck]
+Lorehold Campus
+Mox Ruby
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Plains
+Mountain
+Forest
+Swamp
+Island x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Lorehold Campus.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Lorehold Campus.Activate(Ability: Scry)
+Bot1.Arrange( | Swamp)
+[Expect]
+Bot1.Library.Top = Island
+Bot1.Battlefield.Lorehold Campus.Tapped = true
