@@ -1,0 +1,53 @@
+# Zegana: Bot2's Arcbound Worker has a counter but isn't Bot1's, and Zegana has none as she enters, so nothing is drawn. Adapt 4
+# (CR 701.46a) then puts four counters on her, giving her trample and not the Worker.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Zegana, Utopian Speaker
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Mox Ruby
+Arcbound Worker
+Forest x12
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Arcbound Worker.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Zegana, Utopian Speaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Zegana, Utopian Speaker.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Zegana, Utopian Speaker.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Zegana, Utopian Speaker.Power = 8
+Bot1.Battlefield.Zegana, Utopian Speaker.Keywords = Trample
+Bot2.Battlefield.Arcbound Worker.Keywords = (absent)

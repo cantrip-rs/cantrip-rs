@@ -1,0 +1,38 @@
+# Zegana: Arcbound Worker (a +1/+1 counter) is another creature Bot1 controls, so Zegana entering draws a card (CR 603.4);
+# the Worker has trample from "each creature you control with a +1/+1 counter on it".
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Arcbound Worker
+Zegana, Utopian Speaker
+Forest
+Forest
+Grizzly Bears
+Forest x10
+
+[Bot2 Deck]
+Forest x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Arcbound Worker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Zegana, Utopian Speaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Arcbound Worker.Keywords = Trample
+Bot1.Battlefield.Zegana, Utopian Speaker.Keywords = (absent)
