@@ -1,0 +1,41 @@
+# "Whenever another nontoken creature you control leaves the battlefield, put a +1/+1 counter on Tokka & Rahzar and create a Treasure token."
+# Turn 1 Tokka is cast with Mox Jet's mana used for a Blood Pet. On turn 3 Mox Jet pays for nothing, and Blood Pet is sacrificed
+# (its mana ability), a nontoken creature you control dying. Tokka gets one +1/+1 counter (power 4) and one untapped Treasure.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Mountain
+Blood Pet
+Tokka & Rahzar, Unsupervised
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Hand.Tokka & Rahzar, Unsupervised.Cast
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Blood Pet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tokka & Rahzar, Unsupervised.Power = 4
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot1.Battlefield.Blood Pet = (absent)

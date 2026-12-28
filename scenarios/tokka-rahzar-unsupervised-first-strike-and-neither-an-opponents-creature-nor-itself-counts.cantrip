@@ -1,0 +1,50 @@
+# First strike: Hill Giant (3/3) blocks and dies before it deals damage, so Tokka & Rahzar (3/3) live. Bot2's creature is not one "you
+# control", and Tokka & Rahzar returned to hand are not "another": no Treasure.
+
+[Bot1 Deck]
+Gleemox x4
+Tokka & Rahzar, Unsupervised
+Unsummon
+Island x25
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Tokka & Rahzar, Unsupervised.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Attackers]
+Bot1.Attack(Tokka & Rahzar, Unsupervised > Bot2)
+Bot2.Block(Hill Giant > Tokka & Rahzar, Unsupervised)
+[T3 Bot1.Main2]
+? Bot2.Graveyard = Hill Giant
+? Bot1.Battlefield.Tokka & Rahzar, Unsupervised.Power = 3
+? Bot1.Battlefield.Tokka & Rahzar, Unsupervised.Damage = 0
+? Bot1.Battlefield.Treasure Token = (absent)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsummon.Cast(Tokka & Rahzar, Unsupervised)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Tokka & Rahzar, Unsupervised = (absent)
+Bot1.Battlefield.Treasure Token = (absent)
