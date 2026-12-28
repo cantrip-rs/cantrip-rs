@@ -1,0 +1,97 @@
+# Tergrid, God of Fright: "Whenever an opponent sacrifices a nontoken permanent or discards a permanent card, you may put that
+# card from a graveyard onto the battlefield under your control." (CR 603.10a, 701.21a, 701.9a). Bot2's Grizzly Bears, sacrificed
+# to Diabolic Edict, and its Glorious Anthem, discarded to Duress, are put onto the battlefield under Bot1's control (the Anthem
+# pumps Bot1's creatures). The discarded Lightning Bolt (no permanent card) and a sacrificed Goblin token trigger nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Tergrid, God of Fright
+Duress
+Duress
+Diabolic Edict
+Black Lotus
+Diabolic Edict
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Glorious Anthem
+Lightning Bolt
+Grizzly Bears
+Dragon Fodder
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tergrid, God of Fright.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Diabolic Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot2.Graveyard = Black Lotus
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Glorious Anthem)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Lightning Bolt)
+? Stack.Count = 0
+? Bot2.Graveyard = Lightning Bolt; Black Lotus
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Diabolic Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Goblin Token)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Goblin Token.Power = 1

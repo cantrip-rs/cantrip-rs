@@ -1,0 +1,49 @@
+# Tergrid, God of Fright: "you may put that card from a graveyard onto the battlefield". Leyline of the Void exiles what Bot2
+# discards: a permanent card was discarded, so the ability triggers, but the card is in no graveyard and Bot1 is offered nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Tergrid, God of Fright
+Leyline of the Void
+Duress
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Accept
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tergrid, God of Fright.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Duress.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Sol Ring)
+? Exile = Sol Ring
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+
+[Expect]
+Exile = Sol Ring

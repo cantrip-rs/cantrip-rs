@@ -1,0 +1,74 @@
+# Tergrid's Lantern, the back face of Tergrid, God of Fright: "{T}: Target player loses 3 life unless they sacrifice a nonland
+# permanent of their choice or discard a card. {3}{B}: Untap Tergrid's Lantern." (CR 712.3, 608.2d). Cast as the back face.
+# First Bot2 takes the 3 life; untapped, it discards a card; next turn it sacrifices its Memnite. With no nonland
+# permanent or no card in hand, that choice isn't offered (the ruling). Bot1, itself a player to target, may discard.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Pearl
+Tergrid, God of Fright
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Memnite
+Island
+Island
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tergrid, God of Fright.Cast(Ability: back face)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Tergrid's Lantern.Activate(Bot2; Ability: loses 3)
+Bot1.Pass
+Bot2.Pass
+! Bot2.Modes(Sacrifice a nonland permanent)
+Bot2.Modes(Lose 3 life)
+? Bot2.Life = 17
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Tergrid's Lantern.Activate(Ability: Untap)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tergrid's Lantern.Tapped = false
+Bot1.Battlefield.Tergrid's Lantern.Activate(Bot2; Ability: loses 3)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Discard a card)
+Bot2.Choose(Island)
+? Bot2.Graveyard = Island
+? Bot2.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tergrid's Lantern.Activate(Bot2; Ability: loses 3)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(Sacrifice a nonland permanent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Tergrid's Lantern.Activate(Bot1; Ability: loses 3)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Discard a card)
+Bot1.Choose(Swamp)
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Swamp; Black Lotus; Black Lotus
+Bot2.Graveyard = Memnite; Island
+Bot2.Battlefield.Count = 1
+Bot2.Life = 17

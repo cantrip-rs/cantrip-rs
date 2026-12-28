@@ -1,0 +1,88 @@
+# Tergrid, God of Fright: "Whenever an opponent sacrifices a nontoken permanent" is about who sacrificed it, not whose card it is:
+# Bot2 takes Bot1's Memnite with Act of Treason and sacrifices it to Goblin Bombardment, and Bot1 puts it back from its own
+# graveyard. With Innocent Blood both sacrifice at once: Tergrid, leaving the battlefield too, still triggers for Bot2's Ornithopter
+# (CR 603.10a) and not for itself.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Tergrid, God of Fright
+Memnite
+Innocent Blood
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Act of Treason
+Goblin Bombardment
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tergrid, God of Fright.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+Bot2.Hand.Goblin Bombardment.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Goblin Bombardment.Activate(Bot1; Sacrifice: Memnite)
+? Bot1.Graveyard = Memnite; Black Lotus
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Memnite.Tapped = false
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Tergrid, God of Fright)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Graveyard = Innocent Blood; Tergrid, God of Fright; Black Lotus
+Bot2.Graveyard = Black Lotus; Act of Treason; Black Lotus

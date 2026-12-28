@@ -1,0 +1,97 @@
+# Tergrid, God of Fright: "Whenever an opponent sacrifices a nontoken permanent or discards a permanent card, you may put that
+# card from a graveyard onto the battlefield under your control" (CR 603.2c, 400.7, 303.4f). Two cards discarded together
+# trigger it twice. Bot2 answers with Tormod's Crypt, sacrificed as a cost: that trigger resolves before the Crypt's ability (the
+# ruling), and Bot1 has the Crypt; then Bot2's graveyard is exiled and Bot1 is offered nothing for the Ornithopter and the Island.
+# Later a discarded Island and Pacifism are both put onto the battlefield, Pacifism on a creature Bot1 chooses, with no target.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Tergrid, God of Fright
+Swamp x3
+Swamp x10
+
+[Bot2 Deck]
+Mox Ruby
+Memnite
+Tormod's Crypt
+Faithless Looting
+Faithless Looting
+Ornithopter
+Island
+Pacifism
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tergrid, God of Fright.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Tergrid, God of Fright.Keywords = Menace
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Ornithopter; Island)
+Bot1.Triggers(Tergrid, God of Fright; Tergrid, God of Fright)
+? Stack.Count = 2
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot2)
+? Stack.Count = 4
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Tormod's Crypt.Tapped = false
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 0
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Faithless Looting.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Pacifism; Island)
+Bot1.Triggers(Tergrid, God of Fright; Tergrid, God of Fright)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Memnite)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Pacifism.AttachedTo = Memnite
+Bot1.Battlefield.Island.Tapped = false
+Bot2.Graveyard = Faithless Looting

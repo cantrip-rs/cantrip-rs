@@ -1,0 +1,41 @@
+# Tergrid, God of Fright: "Whenever an opponent sacrifices a nontoken permanent or discards a permanent card" - its controller's
+# own discard is not an opponent's. Bot1 Thoughtseizes itself, discarding a Memnite: no trigger, and it stays in the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Pearl
+Tergrid, God of Fright
+Black Lotus
+Thoughtseize
+Memnite
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tergrid, God of Fright.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Thoughtseize.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Thoughtseize; Memnite; Black Lotus; Black Lotus
+Bot1.Life = 18

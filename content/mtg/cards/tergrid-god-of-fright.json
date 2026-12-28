@@ -1,0 +1,17 @@
+{
+  "name": "Tergrid, God of Fright",
+  "manaCost": "{3}{B}{B}",
+  "type": "Legendary Creature — God",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Menace\nWhenever an opponent sacrifices a nontoken permanent or discards a permanent card, you may put that card from a graveyard onto the battlefield under your control.",
+  "keywords": [
+    "Menace"
+  ],
+  "backFace": {
+    "name": "Tergrid's Lantern",
+    "manaCost": "{3}{B}",
+    "type": "Legendary Artifact",
+    "oracleText": "{T}: Target player loses 3 life unless they sacrifice a nonland permanent of their choice or discard a card.\n{3}{B}: Untap Tergrid's Lantern."
+  }
+}
