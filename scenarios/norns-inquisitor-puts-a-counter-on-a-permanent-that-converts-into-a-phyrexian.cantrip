@@ -1,0 +1,66 @@
+# "Transforms into a Phyrexian" is met by a permanent that converts too (CR 701.27f). Under Arcane Adaptation, Phyrexian chosen, Bot1's
+# second spell of turn 3 converts Goldbug into Goldbug, Scrappy Scout, a Vehicle that living metal makes a creature on Bot1's turn and so a
+# Phyrexian: Norn's Inquisitor puts a +1/+1 counter on it (1/3 to 2/4).
+
+[Variant]
+Bot1: hand 10; maximum 16
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Goldbug, Humanity's Ally
+Black Lotus x2
+Arcane Adaptation
+Norn's Inquisitor
+Memnite x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Goldbug, Humanity's Ally.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcane Adaptation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Phyrexian)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Norn's Inquisitor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Goldbug, Humanity's Ally.Transformed = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Goldbug, Scrappy Scout.Transformed = true
+Bot1.Battlefield.Goldbug, Scrappy Scout.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Goldbug, Scrappy Scout.Power = 2
+Bot1.Battlefield.Goldbug, Scrappy Scout.Toughness = 4
