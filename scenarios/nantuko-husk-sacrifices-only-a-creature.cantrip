@@ -1,0 +1,31 @@
+# Nantuko Husk sacrifices a creature and nothing else (CR 701.21a): beside an Ornithopter, Bot1's Swamp is refused for the cost.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Nantuko Husk
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nantuko Husk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nantuko Husk.Activate
+! Bot1.Choose(Swamp)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nantuko Husk.Power = 4
+Bot1.Battlefield.Nantuko Husk.Toughness = 4
+Bot1.Graveyard = Ornithopter; Black Lotus

@@ -1,0 +1,45 @@
+# Nantuko Husk: "Sacrifice a creature: This creature gets +2/+2 until end of turn." Turn 1: Mountain pays for Goblin Sledder and Black Lotus (black)
+# pays {2}{B} for the Husk. The Husk sacrifices the Sledder, so it is 4/4 until end of turn (CR 701.21a, 611.2a). On turn 3 it is a 2/2.
+
+[Bot1 Deck]
+Mountain
+Goblin Sledder
+Black Lotus
+Nantuko Husk
+Mountain
+Mountain
+Plains
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Goblin Sledder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nantuko Husk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Nantuko Husk.Activate(Sacrifice: Goblin Sledder)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nantuko Husk.Power = 4
+? Bot1.Battlefield.Nantuko Husk.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Nantuko Husk.Power = 2
+
+[Expect]
+Bot1.Battlefield.Nantuko Husk.Power = 2
+Bot1.Battlefield.Nantuko Husk.Toughness = 2
+Bot1.Graveyard = Goblin Sledder; Black Lotus
