@@ -1,0 +1,23 @@
+# It enters tapped, its enters trigger makes a 0/1 green Plant (CR 111.1), and it taps for {G} on a later turn.
+
+[Bot1 Deck]
+Khalni Garden
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Khalni Garden.Play
+? Bot1.Battlefield.Khalni Garden.Tapped = true
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Khalni Garden.Activate
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Battlefield.Khalni Garden.Types = Land
+Bot1.Battlefield.Plant Token.Power = 0
+Bot1.Battlefield.Plant Token.Toughness = 1
+Bot1.Battlefield.Plant Token.Colors = Green
