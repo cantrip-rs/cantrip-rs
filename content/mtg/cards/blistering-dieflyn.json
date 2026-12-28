@@ -1,0 +1,11 @@
+{
+  "name": "Blistering Dieflyn",
+  "manaCost": "{3}{R}",
+  "type": "Creature — Imp",
+  "power": 0,
+  "toughness": 1,
+  "oracleText": "Flying\n{B/R}: This creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
