@@ -11,7 +11,7 @@ use cantrip_oracle as oracle;
 fn draw_then_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let greatest = greatest_power::among_creatures_you_control(g, item.controller);
     g.draw(item.controller, u32::try_from(greatest).unwrap_or(0));
-    choose::may_cast_from_hand_free(g, item.controller, item.object, "", |_, _, way| way.mana_value <= 5)
+    choose::may_cast_from_hand_free_mana_value_at_most(g, item.controller, item.object, 5)
 }
 
 pub static CARD: CardDef = CardDef { spell: spell(&[], draw_then_cast), ..oracle::RISHKARS_EXPERTISE };

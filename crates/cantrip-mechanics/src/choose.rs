@@ -601,6 +601,13 @@ pub fn may_cast_from_hand_free(
     may_cast_from_hand_free_spell(g, player, source, kind, fits).map(|_| ())
 }
 
+/// "You may cast a spell with mana value `max` or less from your hand without paying its mana cost" (CR 118.9, 202.3, 608.2g): the
+/// free cast of `may_cast_from_hand_free`, for any card whose mana value (as the way it would be cast judges it) is `max` or less.
+/// Kari Zev's Expertise (2), Coveted Prize (4), Rishkar's Expertise (5) and Marvo, Deep Operative (8) print it.
+pub fn may_cast_from_hand_free_mana_value_at_most(g: &mut dyn Game, player: PlayerId, source: ObjectId, max: u32) -> Result<(), Suspend> {
+    may_cast_from_hand_free(g, player, source, "", |_, _, way| way.mana_value <= max)
+}
+
 /// "You may cast an instant or sorcery spell from your hand without paying its mana cost" (CR 118.9, 601.2b, 608.2g) as an effect
 /// callback: `may_cast_from_hand_free` for a way to cast the card as an instant or sorcery. Wildfire Eternal and Oracle of Bones
 /// print it.

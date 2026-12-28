@@ -8,7 +8,7 @@ use cantrip_oracle as oracle;
 fn search_then_maybe_cast_free(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     library::search_for_a_card_to_hand(g, item)?;
     if party::full(g, item.controller) {
-        choose::may_cast_from_hand_free(g, item.controller, item.object, "", |_, _, way| way.mana_value <= 4)?;
+        choose::may_cast_from_hand_free_mana_value_at_most(g, item.controller, item.object, 4)?;
     }
     Ok(())
 }

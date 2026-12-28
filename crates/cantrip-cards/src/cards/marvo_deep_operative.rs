@@ -15,7 +15,7 @@ fn clash_with_the_defender(g: &mut dyn Game, item: &StackItem) -> Result<(), Sus
 /// 608.2g, 118.9): the card drawn may be the one cast. The mana value is the spell's as it would be cast, an X being 0 (CR 107.3b).
 fn draw_then_cast(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     g.draw(item.controller, 1);
-    choose::may_cast_from_hand_free(g, item.controller, item.object, "", |_, _, way| way.mana_value <= 8)
+    choose::may_cast_from_hand_free_mana_value_at_most(g, item.controller, item.object, 8)
 }
 
 pub static CARD: CardDef = CardDef {
