@@ -1,0 +1,77 @@
+# Sigil of Valor ({2}, equip {1}) on Grizzly Bears, attacking alone beside three other creatures. A Bolt on one of them in
+# response leaves two, so the Bears get +2/+2 (not +3/+3: counted as it resolves), and Bot2's Shock on another after it
+# resolves does not shrink them. Bot2's Memnite never counts. Two attackers on the next turn trigger nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Grizzly Bears
+Memnite
+Ornithopter
+Sigil of Valor
+Memnite
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sigil of Valor.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Sigil of Valor.Activate(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Grizzly Bears.Toughness = 4
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 4
+? Bot1.Battlefield.Ornithopter = (absent)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 16
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears; Memnite > Bot2)
+? Stack.Count = 0
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Grizzly Bears.Power = 2
