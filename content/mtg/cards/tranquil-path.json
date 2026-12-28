@@ -1,0 +1,6 @@
+{
+  "name": "Tranquil Path",
+  "manaCost": "{4}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy all enchantments.\nDraw a card."
+}
