@@ -1,0 +1,13 @@
+{
+  "name": "Smaug the Impenetrable",
+  "manaCost": "{5}{B}{R}",
+  "type": "Legendary Creature — Dragon",
+  "power": 8,
+  "toughness": 7,
+  "oracleText": "Flying, indestructible, haste\nWhenever Smaug is dealt noncombat damage, create that many Treasure tokens.",
+  "keywords": [
+    "Flying",
+    "Indestructible",
+    "Haste"
+  ]
+}
