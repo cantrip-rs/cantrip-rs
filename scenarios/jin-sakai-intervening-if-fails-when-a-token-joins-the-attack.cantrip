@@ -1,0 +1,47 @@
+# Jin Sakai's "if no other creatures are attacking that player" is asked again as it resolves (CR 603.4): Skyknight Vanguard's
+# attack puts its Soldier attacking the same player first (put on the stack above Jin's), so Jin's ability does nothing.
+
+[Bot1 Deck]
+Jin Sakai, Ghost of Tsushima
+Skyknight Vanguard
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jin Sakai, Ghost of Tsushima.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skyknight Vanguard.Cast
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skyknight Vanguard > Bot2)
+Bot1.Triggers(Jin Sakai, Ghost of Tsushima; Skyknight Vanguard)
+Bot1.Modes(Standoff)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Skyknight Vanguard.Keywords = Flying
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18

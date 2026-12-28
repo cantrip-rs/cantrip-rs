@@ -1,0 +1,8 @@
+{
+  "name": "Jin Sakai, Ghost of Tsushima",
+  "manaCost": "{1}{W}{U}{B}",
+  "type": "Legendary Creature — Human Samurai",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Whenever Jin Sakai deals combat damage to a player, draw a card.\nWhenever a creature you control attacks a player, if no other creatures are attacking that player, choose one —\n• Standoff — It gains double strike until end of turn.\n• Ghost — It can't be blocked this turn."
+}

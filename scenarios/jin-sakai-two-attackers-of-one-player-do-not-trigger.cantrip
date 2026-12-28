@@ -1,0 +1,56 @@
+# Jin Sakai (CR 508.3a): two creatures attacking one player are each not the only one attacking them, so nothing triggers. With
+# Memnite attacking that player's planeswalker instead, Jin is the only one attacking the player and triggers; Memnite, attacking no
+# player, doesn't.
+
+[Bot1 Deck]
+Jin Sakai, Ghost of Tsushima
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Memnite
+Island x20
+
+[Bot2 Deck]
+Dack Fayden
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Jin Sakai, Ghost of Tsushima.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dack Fayden.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Jin Sakai, Ghost of Tsushima; Memnite > Bot2)
+? Stack.Count = 0
+Bot1.Pass
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Jin Sakai, Ghost of Tsushima > Bot2; Memnite > Dack Fayden)
+Bot1.Modes(Standoff)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jin Sakai, Ghost of Tsushima.Keywords = DoubleStrike
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 13
