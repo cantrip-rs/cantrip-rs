@@ -1971,6 +1971,27 @@ pub fn create_black_green_insects<const COUNT: u32>(g: &mut dyn Game, item: &Sta
     Ok(())
 }
 
+/// The 1/1 black Insect creature token with flying (CR 111.4): black alone, not the black and green one. Xira, the Golden Sting
+/// and Eumidian Hatchery make it.
+pub static BLACK_FLYING_INSECT: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::Black)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    keywords: Keywords::of(&[Keyword::Flying]),
+    ..token!(Insect)
+};
+
+/// The 1/1 white and black Human Cleric creature token (CR 111.4). Westvale Abbey and Westvale Cult Leader (Hanweir Militia
+/// Captain's back) make it.
+pub static WHITE_BLACK_HUMAN_CLERIC: CardDef = CardDef {
+    colors: Some(ColorSet(ColorSet::of(Color::White).0 | ColorSet::of(Color::Black).0)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..token!(Human Cleric)
+};
+
 /// The 4/4 white Angel creature token with flying and vigilance. Resplendent Angel and Parhelion II make it.
 pub static ANGEL: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),
