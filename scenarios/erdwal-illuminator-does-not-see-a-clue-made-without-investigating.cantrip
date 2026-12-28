@@ -1,0 +1,43 @@
+# Erdwal Illuminator: Sokka's Sword Training says "Create a Clue token", which is not investigating (CR 701.16a): the
+# Illuminator does not trigger, and Thraben Inspector's investigation later in the same turn is still the first, so it does.
+# One Clue, then two more.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Erdwal Illuminator
+Sokka's Sword Training
+Thraben Inspector
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Erdwal Illuminator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sokka's Sword Training.Cast(Bot1.Battlefield.Erdwal Illuminator)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Clue Token.Token = true
+? Bot1.Battlefield.Clue Token#2 = (absent)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#3.Token = true
+Bot1.Battlefield.Clue Token#4 = (absent)

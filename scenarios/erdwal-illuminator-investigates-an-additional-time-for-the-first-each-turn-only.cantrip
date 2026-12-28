@@ -1,0 +1,65 @@
+# Erdwal Illuminator: "Whenever you investigate for the first time each turn, investigate an additional time" (CR 701.16a,
+# 603.2). Turn 3: the first Thraben Inspector investigates and the Illuminator adds one, two Clues; the additional
+# investigation is no first one and adds nothing, and neither does the second Inspector's: three Clues. Turn 5 is another
+# turn: the third Inspector gives two more, five in all. The Illuminator is a 1/3 flyer (CR 702.9).
+
+[Bot1 Deck]
+Black Lotus
+Erdwal Illuminator
+Mox Pearl
+Plains
+Thraben Inspector
+Thraben Inspector
+Thraben Inspector
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Erdwal Illuminator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Clue Token#2.Token = true
+? Bot1.Battlefield.Clue Token#3 = (absent)
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Clue Token#3.Token = true
+? Bot1.Battlefield.Clue Token#4 = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#5.Token = true
+Bot1.Battlefield.Clue Token#6 = (absent)
+Bot2.Battlefield.Clue Token = (absent)
+Bot1.Battlefield.Erdwal Illuminator.Keywords = Flying
+Bot1.Battlefield.Erdwal Illuminator.Power = 1
+Bot1.Battlefield.Erdwal Illuminator.Toughness = 3
