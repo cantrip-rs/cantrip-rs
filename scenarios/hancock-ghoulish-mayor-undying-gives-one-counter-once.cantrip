@@ -1,0 +1,48 @@
+# Hancock dies with no +1/+1 counter and returns with one: Walking Corpse gets +1/+1. Dying again with it, he stays dead and
+# the Corpse is 2/2.
+
+[Bot1 Deck]
+Gleemox x3
+Black Lotus
+Hancock, Ghoulish Mayor
+Walking Corpse
+Lightning Bolt
+Lightning Bolt
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Hancock, Ghoulish Mayor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Hancock, Ghoulish Mayor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Corpse.Power = 3
+? Bot1.Battlefield.Hancock, Ghoulish Mayor.Power = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Hancock, Ghoulish Mayor)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hancock, Ghoulish Mayor = (absent)
+Bot1.Battlefield.Walking Corpse.Power = 2
