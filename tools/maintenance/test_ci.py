@@ -326,6 +326,18 @@ class CiTest(unittest.TestCase):
         self.assertEqual([1], asked)
         self.assertEqual(["first", "Card: Alpha"], self.landed_subjects())
 
+    def test_a_change_of_a_batch_is_dropped_only_when_no_loop_runs_it(self):
+        a = self.change("Alpha", {"cards/alpha.txt": "alpha"}, 11)
+        with self.ci.locked() as state:
+            state["batch"] = {"id": "b1", "items": [a], "stage": "tests"}
+        with open(self.ci.loop_path, "w", encoding="utf-8") as f:
+            f.write('{"pid": -1, "since": "now"}')
+        with self.assertRaises(ci.Refused):
+            self.ci.drop(a, "no")
+        os.utime(self.ci.loop_path, (0, 0))  # a loop killed mid-batch
+        self.ci.drop(a, "part of another change now")
+        self.assertEqual([], self.refs("ready"))
+
     def test_a_second_loop_is_refused(self):
         with open(self.ci.loop_path, "w", encoding="utf-8") as f:
             f.write('{"pid": -1, "since": "now"}')

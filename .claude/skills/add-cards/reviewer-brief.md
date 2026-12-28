@@ -14,7 +14,7 @@ beside it (what the author was told to show), and the parts of `SKILL.md` that `
   more. Do not ask for corner cases the engine handles for every card.
 - **Run once on the final HEAD:** `cargo test --profile cards -p cantrip-cards` (output to `.agent-scratch\`; read the
   `test result` lines). It checks every card's declarations against its Oracle text and a card can pass its scenarios
-  and still fail there.
+  and still fail there. Also `cargo test --profile cards -p cantrip-engine --lib text::tests` if a card's text has a spaced dash.
 - **Fix yourself what changes no code** (an expectation, a scenario, a citation, a comment), break-tested and folded into
   the Card commit. A finding that changes code is reported, not fixed: file and line, the rule, the game that shows it.
   A rules question the CR and rulings do not settle goes to the judge (the `judge` skill, which you call yourself); one the

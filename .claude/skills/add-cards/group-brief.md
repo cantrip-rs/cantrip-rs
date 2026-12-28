@@ -18,7 +18,9 @@ Working in a group saves the reading, the builds and the search for prior art; i
 5. A ruling or decision that the group's cards have in common through one shared function is shown once, on one card, not on each.
 6. One commit per card, `Card: CARD`, made as soon as its checks pass (`card-check.py run "CARD" scenarios lint citations dupes
    coverage layers`), its message ending `Part of #N`. A change to shared code is a `Mechanics:` commit of its own before the first card that uses it.
-7. At the end, once: `cargo test --profile cards -p cantrip-cards`, the scenarios of older cards whose shared code changed, and
+7. At the end, once: `cargo test --profile cards -p cantrip-cards`; `cargo test --profile cards -p cantrip-engine --lib text::tests` if a card's text has a spaced
+   dash (an ability word, a named mode, a tier's cost: a label that names a type or color, or a cost, is added to that test's list);
+   the scenarios of older cards whose shared code changed; and
    `cargo check --profile checked --workspace --tests` if any shared code changed. Then `card-issues.py log N committed --commit <sha>`.
 
 **Report**, short: the commit range; one line per card (its scenarios, anything not shown); cards left out and exactly

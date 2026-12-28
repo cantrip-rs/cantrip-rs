@@ -569,7 +569,7 @@ class Ci:
             entry = state["queue"].pop(change, None) or state["ejected"].pop(change, None)
             if not entry:
                 raise Refused(f"no queued or ejected change {change} (ci.py status)")
-            if state["batch"] and change in state["batch"]["items"]:
+            if state["batch"] and change in state["batch"]["items"] and self.loop_alive():  # not one a killed loop left
                 raise Refused(f"{change} is in the batch running now; drop it once the batch is over")
         for kind in ("ready", "ejected"):
             git(self.common, "update-ref", "-d", f"refs/ci/{kind}/{change}", check=False)
