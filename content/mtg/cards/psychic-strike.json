@@ -1,0 +1,6 @@
+{
+  "name": "Psychic Strike",
+  "manaCost": "{1}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Its controller mills two cards."
+}
