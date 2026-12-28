@@ -1,0 +1,65 @@
+# Dovin's Dismissal: "up to one target" allows none; the only creature, Bot2's untapped Memnite, would not be legal, and the search still
+# happens. With the spell on the stack Bot1 activates Lion's Eye Diamond, which discards the hand, Dovin, Architect of Law with it. Bot1
+# accepts the "may" and searches only the graveyard: an Island there is refused, Dovin, Architect of Law is found and revealed, and the
+# library is neither searched nor shuffled (CR 701.23, 701.24), so it keeps its order.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Island
+Dovin's Dismissal
+Lion's Eye Diamond
+Dovin, Architect of Law
+Swamp
+Swamp
+Island
+Island
+Plains
+Swamp
+Forest
+
+[Bot2 Deck]
+Memnite
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lion's Eye Diamond.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dovin's Dismissal.Cast
+? Bot1.Mana =
+Bot1.Battlefield.Lion's Eye Diamond.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+! Bot1.Choose(Island)
+Bot1.Choose(Dovin, Architect of Law)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Memnite.Tapped = false
+Bot2.Library.Top = Plains
+Bot1.Hand = Dovin, Architect of Law
+Bot1.Revealed = Dovin, Architect of Law
+Bot1.Shuffles = 0
+Bot1.Library = Island; Plains; Swamp; Forest
