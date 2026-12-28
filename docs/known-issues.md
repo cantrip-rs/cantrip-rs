@@ -118,6 +118,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-192](#ki-192-the-naive-guess-of-what-looks-payable-misses-some-one-step-cost-facts) | The naive guess of what looks payable misses some one-step cost facts | Pri-2 | Open |
 | [KI-193](#ki-193-the-scenario-runner-loops-for-ever-when-its-default-answer-picks-a-card-that-cant-be-cast) | The scenario runner loops for ever when its default answer picks a card that can't be cast | Pri-2 | Open |
 | [KI-194](#ki-194-the-client-no-longer-shows-which-tokens-dance-of-many-made) | The client no longer shows which tokens Dance of Many made | Pri-2 | Open |
+| [KI-198](#ki-198-a-replicate-cost-is-asked-about-as-a-kick-or-as-squad) | A replicate cost is asked about as a kick, or as squad | Pri-2 | Open |
 | [KI-195](#ki-195-a-question-about-putting-more-than-255-counters-says-255) | A question about putting more than 255 counters says 255 | Pri-3 | Open |
 | [KI-197](#ki-197-a-freely-chosen-amount-of-damage-is-at-most-10000000) | A freely chosen amount of damage is at most 10,000,000 | Pri-3 | Won't fix: beyond practical scale |
 | [KI-198](#ki-198-nihiloors-question-doesnt-say-which-opponent-the-creature-is-tapped-for) | Nihiloor's question doesn't say which opponent the creature is tapped for | Pri-2 | Open |
@@ -1544,3 +1545,15 @@ three bytes, which a cost copied with every judgement of a payment has room for.
 generic mana, which only that mana can't pay. Play cannot reach it: a cost's colored symbols are those printed on the card and on the
 additional costs announced for it, each with an object or an announcement of its own, and a player would need 16 million mana that
 can't pay generic costs to notice.
+
+### KI-198: A replicate cost is asked about as a kick, or as squad
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | host (`crates/cantrip-host/src/prompt.rs`), client (`dotnet/src/Cantrip.Client/Announcement.cs`, `MainPage.Prompts.cs`), language model player (`Decisions.cs`) | 2026-12-28, reviewing Reiterating Bolt (#5042) |
+
+**Notes.** Replicate is a `CardDef::kicker` paid any number of times, and `PayCostsPromptMessage` names only kicker, buyback and squad.
+The page asks "Kick Pyromatics?" for a mana replicate cost. `Squad` is set for every cost with more than mana in it, so Reiterating
+Bolt (Replicate - Pay {E}{E}{E}) is asked "Pay squad for Reiterating Bolt?". The cost shown, the limit and what is paid are right. The
+fix sends the name of the optional cost, read from the face being cast, in place of the `Squad` flag (a new protocol version), and
+the page and the language model player word every question with it: "Pay replicate for Pyromatics?". Display only.
