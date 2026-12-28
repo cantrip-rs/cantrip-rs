@@ -1,0 +1,46 @@
+# Mystic Redaction with three players: "each opponent mills two cards". Bot1's Inquisition of Kozilek makes Bot1 discard Shock, so Bot2
+# and Bot3 each mill two; Bot1 mills none.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mystic Redaction
+Inquisition of Kozilek
+Shock
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mystic Redaction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Inquisition of Kozilek.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Graveyard = Inquisition of Kozilek; Shock; Black Lotus
+Bot2.Graveyard.Count = 2
+Bot3.Graveyard.Count = 2

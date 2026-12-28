@@ -1,0 +1,29 @@
+# Mystic Redaction's discard trigger: Bot1's own Inquisition of Kozilek makes Bot1 discard Shock, so each opponent mills two cards from Bot2's library.
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mystic Redaction
+Swamp
+Inquisition of Kozilek
+Shock
+Island x12
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mystic Redaction.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Inquisition of Kozilek.Cast(Bot1)
+Bot1.Battlefield.Swamp.Activate
+[Expect]
+Bot2.Graveyard.Count = 2
+Bot1.Hand.Shock = (absent)

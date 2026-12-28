@@ -1,0 +1,33 @@
+# Mystic Redaction triggers "whenever you discard a card": Bot2 discards Shock to Bot1's Inquisition of Kozilek and nothing is milled.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Mystic Redaction
+Inquisition of Kozilek
+Island x20
+
+[Bot2 Deck]
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mystic Redaction.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Inquisition of Kozilek.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot2.Graveyard = Shock

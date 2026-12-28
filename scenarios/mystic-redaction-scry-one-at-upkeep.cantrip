@@ -1,0 +1,27 @@
+# Mystic Redaction's upkeep trigger scries one: the Forest on top goes to the bottom, so at the end of the upkeep (before the draw step) the Mountain is on top.
+[Bot1 Deck]
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Mystic Redaction
+Island x3
+Forest
+Mountain
+Island x10
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mystic Redaction.Cast
+[T3 Bot1.Upkeep]
+Bot1.Arrange( | Forest)
+[Expect]
+Bot1.Library.Top = Mountain
