@@ -1,7 +1,8 @@
 //! Static abilities that have other permanents enter as a copy (`CardDef::enter_as_copy_rules`, CR 614.1c, 616.1c, 707.5), over
 //! test cards shaped like Essence of the Wild's "Creatures you control enter as a copy of this creature": which entries it
 //! applies to, judged as they would exist on the battlefield (CR 614.12) - tokens and face-down permanents among them - and that
-//! what the permanent becomes is judged in its turn (CR 614.17d). The scenarios show the order its controller chooses.
+//! what the permanent becomes is judged in its turn (CR 614.17d) - and a resolved spell's effect of the kind on the next creatures
+//! to enter (`EffectKind::NextEnterAsCopies`). The scenarios show the order its controller chooses.
 
 use crate::ops;
 use crate::{Cx, Game, Setup};
@@ -33,6 +34,7 @@ static BEAR: CardDef = CardDef {
 static RELIC: CardDef = CardDef { name: "Copy Entry Test Relic", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
 /// The values of a permanent put onto the battlefield face down (CR 708.2a).
 static FACE_DOWN: CardDef = CardDef { name: "", face_down: true, has_cost: false, ..BEAR };
+static TITAN: CardDef = CardDef { name: "Copy Entry Test Titan", power: Some(9), toughness: Some(9), ..BEAR };
 /// A land creature with the ability, which nothing can enter as under the Worms.
 static GROVE: CardDef = CardDef { name: "Copy Entry Test Grove", types: TypeSet::of(&[CardType::Land, CardType::Creature]), ..ESSENCE };
 
@@ -50,7 +52,7 @@ static WORMS: CardDef = CardDef {
 
 /// P0's precombat main phase with `there` on P0's battlefield.
 fn game(there: &[&'static CardDef]) -> (Game, &'static CardTable) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&ESSENCE, &BEAR, &RELIC, &FACE_DOWN, &GROVE, &WORMS])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&ESSENCE, &BEAR, &RELIC, &FACE_DOWN, &GROVE, &WORMS, &TITAN])));
     let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     game.state.update_turn(|t| {
         t.active = P0;
@@ -133,4 +135,62 @@ fn one_that_would_be_a_land_stays_where_lands_cant_enter() {
     let (mut game, table) = game(&[&GROVE, &WORMS]);
     let mut cx = cx(&mut game);
     assert_eq!(entered(&mut cx, &BEAR, table, P0), None);
+}
+
+/// "The next time one or more creatures or planeswalkers enter this turn, they enter as copies of [`original`]" (CR 616.1c), made by
+/// P0.
+fn next_time(cx: &mut Cx, table: &CardTable, original: ObjectId) {
+    let kind = EffectKind::NextEnterAsCopies { card: table.id_of(&BEAR), original };
+    cantrip_api::Game::add_player_effect(cx, P0, original, kind, Duration::EndOfTurn);
+}
+
+fn waiting(cx: &Cx) -> usize {
+    cx.s().effects.iter().filter(|e| matches!(e.kind, EffectKind::NextEnterAsCopies { .. })).count()
+}
+
+/// The next creature to enter, an opponent's too, is the copy, and uses the effect up; what is no creature before it is neither
+/// copied nor uses it up (CR 614.12).
+#[test]
+fn the_next_creature_to_enter_is_the_copy_and_no_other() {
+    let (mut game, table) = game(&[&TITAN]);
+    let original = game.state.battlefield()[0];
+    let mut cx = cx(&mut game);
+    next_time(&mut cx, table, original);
+    assert_eq!((entered(&mut cx, &RELIC, table, P0), waiting(&cx)), (Some(0), 1));
+    assert_eq!((entered(&mut cx, &BEAR, table, P1), waiting(&cx)), (Some(9), 0));
+    assert_eq!(entered(&mut cx, &BEAR, table, P0), Some(2));
+}
+
+/// All the creatures that enter at one time are, cards and tokens (CR 614.12, 616.1c).
+#[test]
+fn all_that_enter_together_are_the_copy() {
+    let (mut game, table) = game(&[&TITAN]);
+    let original = game.state.battlefield()[0];
+    let hand = [&BEAR, &RELIC, &BEAR].map(|def| put(&mut game, table, def, Zone::hand(P0), P0));
+    let mut cx = cx(&mut game);
+    next_time(&mut cx, table, original);
+    ops::put_onto_battlefield(&mut cx, &hand.map(|id| (id, P0, false)), ZoneReason::Other).expect("nothing is asked");
+    let powers = |cx: &Cx, ids: &[ObjectId]| ids.iter().map(|&id| cx.chars(id).power).collect::<Vec<_>>();
+    let new = hand.map(|id| cx.s().obj(id).became.expect("it entered"));
+    assert_eq!((powers(&cx, &new), waiting(&cx)), (vec![Some(9), None, Some(9)], 0));
+    next_time(&mut cx, table, original);
+    let tokens = ops::create_token_copies(&mut cx, Copiable::of(table.id_of(&BEAR)), P1, 2).expect("nothing is asked");
+    assert_eq!((powers(&cx, &tokens), waiting(&cx)), (vec![Some(9), Some(9)], 0));
+}
+
+/// Two of them both apply to the next creature, and both are used up (CR 616.1f); an entry that doesn't happen uses up neither (CR
+/// 614.17c).
+#[test]
+fn two_are_used_up_together_and_neither_by_an_entry_that_fails() {
+    let (mut game, table) = game(&[&TITAN, &WORMS]);
+    let titan = game.state.battlefield()[0];
+    // P1's, so that its own ability is about none of P0's creatures.
+    let grove = put(&mut game, table, &GROVE, Zone::BATTLEFIELD, P1);
+    let mut cx = cx(&mut game);
+    next_time(&mut cx, table, grove);
+    assert_eq!((entered(&mut cx, &BEAR, table, P0), waiting(&cx)), (None, 1));
+    cx.st().effects_retain(|_| false);
+    next_time(&mut cx, table, titan);
+    next_time(&mut cx, table, titan);
+    assert_eq!((entered(&mut cx, &BEAR, table, P0), waiting(&cx)), (Some(9), 0));
 }

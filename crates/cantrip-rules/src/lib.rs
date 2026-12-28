@@ -666,6 +666,10 @@ pub struct Game {
     /// While permanents that enter together are worked out: what their devour abilities sacrifice so far, all of it sacrificed at the
     /// same time once each has chosen (`ops::devours_together`; Mycoloth's ruling, 2008-10-01). Bookkeeping of a call, not of the game.
     pub(crate) devouring: Option<Vec<ObjectId>>,
+    /// Which lasting "the next time ... enter as copies" effects (`EffectKind::NextEnterAsCopies`, by timestamp) have applied to an
+    /// object whose entry is worked out: they are used up once it arrives (`ops::next_copies_used`), so that they apply to all
+    /// that enter with it, and are not where it doesn't enter after all. Bookkeeping of a call, not of the game.
+    pub(crate) next_copies: Vec<(ObjectId, u32)>,
     /// The current mana activation's X, scoped across nested activations and reset before suspension returns.
     pub(crate) mana_activation_x: Option<u32>,
     /// The "when that mana is spent" delayed ability the mana ability being activated gives the mana it produces
@@ -881,7 +885,7 @@ impl Clone for Game {
             history_end: self.history_end,
             check: StateCheck::NONE,
             spells_as_cast: Default::default(),
-            own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
+            own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
             effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
@@ -905,7 +909,7 @@ impl Game {
             check: StateCheck::NONE,
             spells_as_cast: Default::default(),
             own_text: self.own_text.clone(), producible_path: Default::default(), hypothetical_chance: None,
-            effect_words: self.effect_words.clone(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
+            effect_words: self.effect_words.clone(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(),
             takeback: Default::default(),
             effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: self.flashback_cast.clone(), asking_anew: None, one_event: OneEvent::NONE,
         }
@@ -925,6 +929,7 @@ impl Game {
         self.effect_words.set(effect_words);
         self.afterward = None;
         self.devouring = None;
+        self.next_copies.clear();
         self.mana_activation_x = None;
         self.mana_rider = 0;
         self.mana_interval = None;
@@ -1128,7 +1133,7 @@ impl Game {
             t.priority = chooser;
         });
 
-        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
+        let mut game = Game { state, log: Vec::new(), tree: tree::Tree::new(), at: tree::NodeId::ROOT, cards, verify: false, max_events: MAX_GAME_EVENTS, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE };
         // CR 103.2b: the companion chosen as the deck was built is revealed once the starting player is known, if the starting
         // deck - the library as dealt - fulfils its condition; one that doesn't is a sideboard card, and nothing is said of it.
         for (p, id) in companions {
@@ -1642,7 +1647,7 @@ impl Game {
         let state = self.state.clone_with_journal_from(floor);
         let root = self.tree.next();
         let tree = tree::Tree::rooted(root, (state.mark(), self.log.len()));
-        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
+        Game { state, log: self.log.clone(), tree, at: root, cards: self.cards, verify: self.verify, max_events: self.max_events, history_end: None, check: StateCheck::NONE, spells_as_cast: Default::default(), own_text: Default::default(), producible_path: Default::default(), hypothetical_chance: None, effect_words: Default::default(), afterward: None, devouring: None, next_copies: Vec::new(), mana_activation_x: None, mana_rider: 0, mana_interval: None, activation: None, declaring: Vec::new(), takeback: Default::default(), effect_scope: None, choices_announced: None, at_once: false, choices_waiting: Vec::new(), casting: None, cast_changes: Default::default(), flashback_cast: Default::default(), asking_anew: None, one_event: OneEvent::NONE }
     }
 
     /// Gives the game's generator another seed (`GameState::reseed`): a fork for search that must not shuffle or roll

@@ -293,6 +293,10 @@ pub fn damage_sources(q: &dyn Query) -> Vec<ObjectId> {
         if let EffectKind::Replacement { to: Target::Object(id), .. } = e.kind {
             add(id);
         }
+        // The chosen creature the next ones enter as copies of (Mystic Reflection).
+        if let EffectKind::NextEnterAsCopies { original, .. } = e.kind {
+            add(original);
+        }
         let (about_it, names_source) = match e.kind {
             EffectKind::Replacement { card, index, .. } => (true, q.names_its_source(Waiting::Replacement(card, index))),
             // About a player: its `affected` object is only its source.
