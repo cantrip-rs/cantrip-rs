@@ -1,0 +1,12 @@
+{
+  "name": "Tor Wauki the Younger",
+  "manaCost": "{3}{B}{R}",
+  "type": "Legendary Creature — Human Archer",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Reach, lifelink\nIf another source you control would deal noncombat damage to a permanent or player, it deals that much damage plus 1 to that permanent or player instead.\nWhenever you cast an instant or sorcery spell, Tor Wauki deals 2 damage to any target.",
+  "keywords": [
+    "Reach",
+    "Lifelink"
+  ]
+}
