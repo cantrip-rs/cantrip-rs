@@ -1,0 +1,38 @@
+# "{3}{R}, {T}, Exile three cards from your graveyard: Create two Treasure tokens." On turn 3 the graveyard holds three cards (three
+# Black Lotuses sacrificed), but only three mana is available: the second Lotus's mana empties in main phase 1, and in main phase 2 only
+# the third Lotus's three mana is floating (no land is played). {3}{R} is four mana, so Mines of Moria cannot be activated.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mines of Moria
+Mountain x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mines of Moria.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main2]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Mines of Moria.Activate(Ability: Exile three; Cost: short)
+
+[Expect]
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Treasure Token = (absent)
