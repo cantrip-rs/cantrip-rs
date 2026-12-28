@@ -1,0 +1,39 @@
+# "A basic land card or a Desert card": Ancient Den, a land that is neither, is refused, and a basic Forest enters untapped.
+
+[Bot1 Deck]
+Shefet Monitor
+Mox Emerald
+Mox Jet
+Mox Ruby
+Mox Pearl
+Island x2
+Forest
+Ancient Den
+Island x10
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Shefet Monitor.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Ancient Den)
+Bot1.Search(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = false
+Bot1.Shuffles = 1

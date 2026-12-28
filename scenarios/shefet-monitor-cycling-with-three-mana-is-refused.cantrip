@@ -1,0 +1,29 @@
+# Shefet Monitor's cycling costs {3}{G}: three Moxes (Mox Emerald, Mox Jet and Mox Ruby) make three mana, one short of the four
+# the cost needs, so the cycling is refused (CR 601.2h, 602.2b). The Monitor stays in hand and no trigger goes on the stack.
+
+[Bot1 Deck]
+Shefet Monitor
+Mox Emerald
+Mox Jet
+Mox Ruby
+Forest x4
+Island x10
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Shefet Monitor.Activate(Ability: Cycling; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 0
+Bot1.Hand.Count = 4
