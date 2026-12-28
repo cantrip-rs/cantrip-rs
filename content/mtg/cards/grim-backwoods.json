@@ -1,0 +1,5 @@
+{
+  "name": "Grim Backwoods",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}{B}{G}, {T}, Sacrifice a creature: Draw a card."
+}
