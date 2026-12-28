@@ -1,0 +1,5 @@
+{
+  "name": "Eumidian Hatchery",
+  "type": "Land",
+  "oracleText": "{T}, Pay 1 life: Add {B}. Put a hatchling counter on this land.\nWhen this land is put into a graveyard from the battlefield, for each hatchling counter on it, create a 1/1 black Insect creature token with flying."
+}

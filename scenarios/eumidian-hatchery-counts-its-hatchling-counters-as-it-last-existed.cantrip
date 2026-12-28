@@ -1,0 +1,36 @@
+# {T}, pay 1 life: add {B} and a hatchling counter, a mana ability, so it is done at once. Sacrificed to Zuran Orb after two
+# taps, it makes two black flying Insects.
+
+[Bot1 Deck]
+Eumidian Hatchery
+Zuran Orb
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Eumidian Hatchery.Play
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Pass
+Bot1.Battlefield.Eumidian Hatchery.Activate
+? Stack.Count = 0
+? Bot1.Mana = {B}
+? Bot1.Life = 19
+? Bot1.Battlefield.Eumidian Hatchery.Counters.Hatchling = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Eumidian Hatchery.Activate
+? Bot1.Battlefield.Eumidian Hatchery.Counters.Hatchling = 2
+Bot1.Battlefield.Zuran Orb.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Eumidian Hatchery
+Bot1.Battlefield.Insect Token#1.Keywords = Flying
+Bot1.Battlefield.Insect Token#1.Colors = Black
+Bot1.Battlefield.Insect Token#2.Power = 1
+Bot1.Battlefield.Insect Token#3 = (absent)
+Bot1.Life = 20
