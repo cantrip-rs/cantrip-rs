@@ -1,0 +1,55 @@
+# Perilous Voyage targets Bot2's Magus of the Moon (mana value 3). Bot2 pays for it with Black Lotus. Magus returns to Bot2's hand and
+# no scry happens: the refusal `! Bot1.Arrange` asserts no placement question is asked (CR 608.2h: mana value 3 is not 2 or less).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Sapphire
+Perilous Voyage
+Island
+Plains
+Mountain
+Swamp
+Forest
+Lightning Bolt
+Counterspell
+Plains x12
+
+[Bot2 Deck]
+Black Lotus
+Magus of the Moon
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Magus of the Moon.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Perilous Voyage.Cast(Bot2.Battlefield.Magus of the Moon)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Perilous Voyage
+Bot1.Library.Top = Lightning Bolt
+Bot2.Graveyard = Black Lotus
+Bot2.Hand.Count = 7
