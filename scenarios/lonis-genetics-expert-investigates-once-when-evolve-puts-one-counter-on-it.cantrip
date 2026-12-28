@@ -1,0 +1,51 @@
+# Lonis, Genetics Expert: evolve (CR 702.100a) puts one +1/+1 counter on Lonis when Grizzly Bears (2/2) enters beside the 1/2 Lonis,
+# and "Whenever one or more +1/+1 counters are put on Lonis, investigate that many times" (CR 122.6, 603.2c, 701.16a) makes one Clue.
+# Turn 1: Bot1 casts Lonis with three Moxen ({1}{G/U}{G/U}: Emerald G, Sapphire U, Jet generic). Turn 3: Bot1 plays Forest and casts
+# Grizzly Bears ({1}{G}), so Lonis is 2/3 and there is one Clue.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Lonis, Genetics Expert
+Grizzly Bears
+Forest
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Lonis, Genetics Expert.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+# Bears enters: evolve's counter goes on Lonis, and Lonis's trigger investigates once.
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token#2 = (absent)
+Bot1.Battlefield.Lonis, Genetics Expert.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Lonis, Genetics Expert.Power = 2
+Bot1.Battlefield.Lonis, Genetics Expert.Toughness = 3
+Bot1.Battlefield.Clue Token.Types = Artifact
