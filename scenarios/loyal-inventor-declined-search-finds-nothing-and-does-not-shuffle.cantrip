@@ -1,0 +1,41 @@
+# Loyal Inventor's search is "you may" (CR 603.5, 701.23): with Bile-Vial Boggart in play Bot1 declines, so nothing is found and the library
+# is not shuffled. The library keeps all twenty-one cards: Sol Ring and twenty Forests.
+
+[Bot1 Deck]
+Swamp
+Bile-Vial Boggart
+Black Lotus
+Loyal Inventor
+Island
+Forest
+Plains
+Sol Ring
+Forest x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile-Vial Boggart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Loyal Inventor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield = Bile-Vial Boggart; Loyal Inventor; Swamp
+Bot1.Hand = Forest; Island; Plains
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 21
+Bot1.Shuffles = 0
+Stack.Count = 0

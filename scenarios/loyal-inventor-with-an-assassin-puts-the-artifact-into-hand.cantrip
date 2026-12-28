@@ -1,0 +1,46 @@
+# Loyal Inventor (Vigilance; "When this creature enters, you may search your library for an artifact card, reveal it, then shuffle. Put that
+# card into your hand if you control an Assassin. Otherwise, put that card on top of your library."). Bile-Vial Boggart (a Goblin Assassin) is
+# cast first, so Bot1 controls an Assassin when the Inventor's trigger resolves. Bot1 accepts; Sol Ring is found and goes into hand.
+
+[Bot1 Deck]
+Swamp
+Bile-Vial Boggart
+Black Lotus
+Loyal Inventor
+Island
+Forest
+Plains
+Sol Ring
+Forest x20
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bile-Vial Boggart.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Loyal Inventor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+! Bot1.Search(Forest)
+Bot1.Search(Sol Ring)
+
+[Expect]
+Bot1.Battlefield = Bile-Vial Boggart; Loyal Inventor; Swamp
+Bot1.Battlefield.Loyal Inventor.Keywords = Vigilance
+Bot1.Hand = Forest; Island; Plains; Sol Ring
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 20
+Bot1.Revealed = Sol Ring
+Stack.Count = 0
+Bot1.Shuffles = 1
