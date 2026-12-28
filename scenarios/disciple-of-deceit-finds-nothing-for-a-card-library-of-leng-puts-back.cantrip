@@ -1,0 +1,43 @@
+# Disciple of Deceit with Library of Leng: Bot1 discards Grizzly Bears and puts it on top of the library unrevealed, so its characteristics are
+# undefined (CR 701.9c) and no card has the same mana value: neither Black Knight nor the Bears can be found. The library is still searched.
+
+[Bot1 Deck]
+Gleemox x3
+Disciple of Deceit
+Library of Leng
+Grizzly Bears
+Swamp
+Swamp
+Black Knight
+Island x6
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Disciple of Deceit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Library of Leng.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Disciple of Deceit > Bot2)
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+Bot1.Accept
+! Bot1.Search(Black Knight)
+Bot1.Search()
+? Stack.Count = 0
+
+[Expect]
+Turn = 5
+Bot1.Graveyard.Count = 0
+Bot1.Hand = Swamp; Swamp
+Bot1.Library.Count = 8
