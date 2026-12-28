@@ -1,0 +1,6 @@
+{
+  "name": "Tezzeret's Ambition",
+  "manaCost": "{3}{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Draw three cards. If you control no artifacts, discard a card."
+}
