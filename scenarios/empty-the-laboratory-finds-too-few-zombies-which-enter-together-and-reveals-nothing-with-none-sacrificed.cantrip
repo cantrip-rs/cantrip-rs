@@ -1,0 +1,51 @@
+# Empty the Laboratory. With X 1 and no Zombie to sacrifice nothing is revealed: Grim Guardian stays on top. With X 3 three
+# Universal Automatons are sacrificed, and the whole library holds only two Zombie creature cards, both Grim Guardians: they enter
+# together, so each Guardian's constellation sees both of them (the 2021-09-24 ruling), four triggers and 4 life. The three Islands
+# stay in the library.
+
+[Variant]
+Bot1: hand 9
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Universal Automaton
+Universal Automaton
+Universal Automaton
+Empty the Laboratory
+Empty the Laboratory
+Grim Guardian
+Island
+Grim Guardian
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Empty the Laboratory.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Top = Grim Guardian
+? Bot1.Library.Count = 5
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Empty the Laboratory.Cast(X: 3)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Grim Guardian; Grim Guardian
+Bot1.Library = Island; Island; Island
+Bot2.Life = 16

@@ -1,0 +1,46 @@
+# Artificial Evolution changes Zombie to Goblin in Empty the Laboratory's text (CR 612.1): with X 1 the Goblin Piker is
+# sacrificed, and the reveal passes a Zombie card and stops at a Goblin creature card.
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Goblin Piker
+Empty the Laboratory
+Island
+Black Lotus
+Artificial Evolution
+Island
+Walking Corpse
+Goblin Piker
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Goblin Piker.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Empty the Laboratory.Cast(X: 1)
+Bot1.Hand.Artificial Evolution.Cast(Empty the Laboratory)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Battlefield.Goblin Piker.SummoningSick = true
+Bot1.Library.Count = 21
+Bot1.Library.Top = Island
