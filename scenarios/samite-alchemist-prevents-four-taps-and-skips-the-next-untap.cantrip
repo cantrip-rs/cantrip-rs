@@ -1,0 +1,62 @@
+# Samite Alchemist ({W}{W}, {T}): "Prevent the next 4 damage ... to target creature you control. Tap that creature. It doesn't untap during your next untap step." (CR 615.7, 502.3). On turn 5 two Lightning Bolts hit the 0/4 Steel Wall: 4 of their 6 damage is prevented, so the Wall takes exactly 2 (a shield of 3 would leave 3, a shield of 5 would leave 1). The Wall is tapped, stays tapped through Bot1's next untap step (turn 7) and untaps on turn 9.
+
+[Bot1 Deck]
+Samite Alchemist
+Steel Wall
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Pearl#3.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Samite Alchemist.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Samite Alchemist.Activate(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Steel Wall.Damage = 2
+? Bot1.Battlefield.Samite Alchemist.Tapped = true
+? Bot1.Battlefield.Steel Wall.Tapped = true
+[T7 Bot1.Main1]
+? Bot1.Battlefield.Steel Wall.Tapped = true
+[T9 Bot1.Main1]
+? Bot1.Battlefield.Steel Wall.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Tapped = false

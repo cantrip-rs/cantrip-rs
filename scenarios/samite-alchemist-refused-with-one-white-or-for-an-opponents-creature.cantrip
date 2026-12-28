@@ -1,0 +1,63 @@
+# Samite Alchemist ({W}{W}, {T}; "target creature you control"): on turn 5 Bot1 has one white source (Mox Pearl), so the ability is refused, and it is refused for the opponent's Steel Wall and for a player (not a creature you control). Casting the second Mox Pearl from hand makes the {W}{W} payable: the same activation for Bot1's own Steel Wall is then allowed and taps the Alchemist (CR 601.2f, 602.2b, 115.1).
+
+[Bot1 Deck]
+Samite Alchemist
+Steel Wall
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Island
+Mox Pearl
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Steel Wall
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Steel Wall.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Samite Alchemist.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Samite Alchemist.Activate(Bot1.Battlefield.Steel Wall; Cost: short)
+! Bot1.Battlefield.Samite Alchemist.Activate(Bot2.Battlefield.Steel Wall)
+! Bot1.Battlefield.Samite Alchemist.Activate(Bot2)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl#2.Activate
+! Bot1.Battlefield.Samite Alchemist.Activate(Bot2.Battlefield.Steel Wall)
+Bot1.Battlefield.Samite Alchemist.Activate(Bot1.Battlefield.Steel Wall)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Samite Alchemist.Tapped = true
+? Bot1.Battlefield.Steel Wall.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Steel Wall.Tapped = true
