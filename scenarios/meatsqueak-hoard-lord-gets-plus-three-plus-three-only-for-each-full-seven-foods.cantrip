@@ -1,0 +1,73 @@
+# Oko makes one Food a turn. At six Foods Meatsqueak is still 2/3, its Squirrel pump counting only whole sevens; the seventh Food
+# makes it 5/6 (CR 613.4c, layer 7c, 111.10b).
+
+[Bot1 Deck]
+Meatsqueak, Hoard Lord
+Oko, Thief of Crowns
+Mox Jet
+Mox Pearl
+Forest
+Island
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Meatsqueak, Hoard Lord.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Oko, Thief of Crowns.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Meatsqueak, Hoard Lord.Power = 2
+? Bot1.Battlefield.Meatsqueak, Hoard Lord.Toughness = 3
+[T15 Bot1.Main1]
+Bot1.Battlefield.Oko, Thief of Crowns.Activate(Ability: Food)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Meatsqueak, Hoard Lord.Power = 5
+? Bot1.Battlefield.Meatsqueak, Hoard Lord.Toughness = 6
+
+[Expect]
+Bot1.Battlefield = Meatsqueak, Hoard Lord; Oko, Thief of Crowns; Mox Jet; Mox Pearl; Forest; Island; Food Token; Food Token; Food Token; Food Token; Food Token; Food Token; Food Token
+Bot1.Battlefield.Meatsqueak, Hoard Lord.Power = 5
+Bot1.Battlefield.Meatsqueak, Hoard Lord.Toughness = 6
