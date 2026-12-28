@@ -2843,6 +2843,16 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
     // Once somebody has left: the creatures whose damage was assigned before, and that damage.
     let mut announced: Vec<ObjectId> = Vec::new();
     let mut assigned: Vec<(ObjectId, Target, u32)> = Vec::new();
+    // What the attackers assign now: what was assigned before somebody left, and the rest as it is divided so far.
+    let attackers_assign = |cx: &Cx, assigned: &[(ObjectId, Target, u32)], announced: &[ObjectId], chosen: &[(ObjectId, Option<ObjectId>, u32)]| {
+        let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| live(cx.s(), a.id) && !announced.contains(&a.id)).collect();
+        let mut all = assigned.to_vec();
+        all.extend(combat_assignments(cx, &attacking, &[], chosen));
+        all
+    };
+    // What goes past planeswalkers, once the active player has announced it: with the rest of theirs, before any other player
+    // announces anything (CR 510.1).
+    let mut past: Option<Vec<PastPlaneswalker>> = None;
     while !divisions.is_empty()
         && let Some(player) = cx.s().apnap().find(|p| divisions.iter().any(|(by, d)| by == p && !divided.contains(&d.source)))
     {
@@ -2858,6 +2868,12 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
             assigned.extend(combat_assignments(cx, &attacking, &blocking, &chosen));
             announced.extend(attacking.iter().map(|a| a.id).chain(blocking));
             cx.concessions_here();
+            divisions = divisions_now(cx);
+            continue;
+        }
+        if past.is_none() && player != cx.s().turn.active {
+            let theirs = attackers_assign(cx, &assigned, &announced, &chosen);
+            past = Some(past_planeswalkers(cx, attackers, &theirs)?);
             divisions = divisions_now(cx);
             continue;
         }
@@ -2881,15 +2897,19 @@ fn assign_combat_damage(cx: &mut Cx, attackers: &[Attacker], blockers: &[ObjectI
             chosen.extend(shares);
         }
     }
-    if announced.is_empty() {
-        let mut assigned = combat_assignments(cx, attackers, blockers, &chosen);
-        past_planeswalkers(cx, attackers, &mut assigned)?;
-        return Ok(assigned);
-    }
+    let past = match past {
+        Some(past) => past,
+        None => {
+            let theirs = attackers_assign(cx, &assigned, &announced, &chosen);
+            past_planeswalkers(cx, attackers, &theirs)?
+        }
+    };
     let attacking: Vec<Attacker> = attackers.iter().copied().filter(|a| live(cx.s(), a.id) && !announced.contains(&a.id)).collect();
     let blocking: Vec<ObjectId> = blockers.iter().copied().filter(|&b| live(cx.s(), b) && !announced.contains(&b)).collect();
     assigned.extend(combat_assignments(cx, &attacking, &blocking, &chosen));
-    past_planeswalkers(cx, attackers, &mut assigned)?;
+    for past in past {
+        past.moved(&mut assigned);
+    }
     Ok(assigned)
 }
 
@@ -2904,8 +2924,10 @@ fn tramples(cx: &Cx, attacker: ObjectId) -> bool {
 /// that planeswalker's loyalty - the damage other creatures assign it in this step counted, no change to what will be dealt
 /// counted - goes to the planeswalker's controller as far as the creature's controller chooses. Asked once every attacker's
 /// damage is assigned, of one such creature after another. A planeswalker creature blocking its own attacker must be left what
-/// is lethal to it too.
-fn past_planeswalkers(cx: &mut Cx, attackers: &[Attacker], assigned: &mut Vec<(ObjectId, Target, u32)>) -> R<()> {
+/// is lethal to it too, and every other blocker have been assigned what is lethal to it before any goes past.
+fn past_planeswalkers(cx: &mut Cx, attackers: &[Attacker], assigned: &[(ObjectId, Target, u32)]) -> R<Vec<PastPlaneswalker>> {
+    let mut assigned = assigned.to_vec();
+    let mut chosen = Vec::new();
     for a in attackers {
         let Target::Object(planeswalker) = a.target else { continue };
         if !live(cx.s(), a.id)
@@ -2916,31 +2938,57 @@ fn past_planeswalkers(cx: &mut Cx, attackers: &[Attacker], assigned: &mut Vec<(O
             continue;
         }
         let mut keeps = cx.s().obj(planeswalker).counters(CounterKind::Loyalty).max(0) as u32;
-        if blockers_of(cx, a.id).contains(&planeswalker) {
-            keeps = keeps.max(lethal_for(cx, a.id, &[planeswalker])[0]);
-        }
-        let to_it = |source: Option<ObjectId>| -> u32 {
-            assigned.iter().filter(|s| s.1 == a.target && source.is_none_or(|id| s.0 == id)).map(|s| s.2).sum()
+        let to = |target: Target, source: Option<ObjectId>| -> u32 {
+            assigned.iter().filter(|s| s.1 == target && source.is_none_or(|id| s.0 == id)).map(|s| s.2).sum()
         };
+        let to_it = |source| to(a.target, source);
+        // Only a planeswalker that blocks its attacker is assigned damage while another blocker may lack lethal damage: any
+        // other is assigned none before (`attacker_division`).
+        let blockers = blockers_of(cx, a.id);
+        if a.blocked && blockers.contains(&planeswalker) {
+            let lethal = lethal_for(cx, a.id, &blockers);
+            let spared = |(&b, &lethal): (&ObjectId, &u32)| b != planeswalker && to(Target::Object(b), None) < lethal;
+            if crate::banding::controls_assignment(cx, &blockers) || blockers.iter().zip(&lethal).any(spared) {
+                continue;
+            }
+            keeps = keeps.max(blockers.iter().zip(&lethal).find(|&(&b, _)| b == planeswalker).map_or(0, |(_, &lethal)| lethal));
+        }
         let most = to_it(Some(a.id)).min(to_it(None).saturating_sub(keeps));
         if most == 0 {
             continue;
         }
         let (by, to) = (cx.s().obj(a.id).controller, cx.s().obj(planeswalker).controller);
         let ask = RequestKind::ChooseNumber { source: a.id, least: 0, most, heading: TRAMPLE_PAST };
-        let Some(Answer::Announce(mut past)) = cx.ask_rule(by, ask)? else { continue };
-        if past == 0 {
-            continue;
-        }
-        assigned.push((a.id, Target::Player(to), past));
-        for share in assigned.iter_mut().filter(|s| s.0 == a.id && s.1 == a.target) {
-            let taken = share.2.min(past);
+        let Some(Answer::Announce(amount)) = cx.ask_rule(by, ask)? else { continue };
+        let past = PastPlaneswalker { source: a.id, planeswalker, to, amount };
+        past.moved(&mut assigned);
+        chosen.push(past);
+    }
+    Ok(chosen)
+}
+
+/// `amount` of the damage `source` assigns `planeswalker` goes to that planeswalker's controller, `to`, instead (CR 702.19c).
+struct PastPlaneswalker {
+    source: ObjectId,
+    planeswalker: ObjectId,
+    to: PlayerId,
+    amount: u32,
+}
+
+impl PastPlaneswalker {
+    /// Moves it in `assigned`: no more than the planeswalker is still assigned, which is none once it left with its controller.
+    fn moved(&self, assigned: &mut Vec<(ObjectId, Target, u32)>) {
+        let mut left = self.amount;
+        for share in assigned.iter_mut().filter(|s| s.0 == self.source && s.1 == Target::Object(self.planeswalker)) {
+            let taken = share.2.min(left);
             share.2 -= taken;
-            past -= taken;
+            left -= taken;
+        }
+        if self.amount > left {
+            assigned.push((self.source, Target::Player(self.to), self.amount - left));
         }
         assigned.retain(|s| s.2 > 0);
     }
-    Ok(())
 }
 
 /// The question `past_planeswalkers` asks.

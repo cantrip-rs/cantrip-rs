@@ -62,6 +62,13 @@ static PAST: CardDef = CardDef {
 };
 static TRAMPLER: CardDef = CardDef { name: "Assignment Test Trampler", keywords: Keywords::of(&[Keyword::Trample]), ..PAST };
 static WALKER: CardDef = CardDef { name: "Assignment Test Walker", types: TypeSet::of(&[CardType::Planeswalker]), ..CardDef::BLANK };
+static WALKING_CREATURE: CardDef = CardDef {
+    name: "Assignment Test Walking Creature",
+    types: TypeSet::of(&[CardType::Planeswalker, CardType::Creature]),
+    power: Some(1),
+    toughness: Some(1),
+    ..CardDef::BLANK
+};
 static BATTLE: CardDef = CardDef { name: "Assignment Test Battle", types: TypeSet::of(&[CardType::Battle]), ..CardDef::BLANK };
 
 fn cx(game: &mut Game) -> Cx<'_> {
@@ -69,7 +76,7 @@ fn cx(game: &mut Game) -> Cx<'_> {
 }
 
 fn table(cards: &[(&'static CardDef, PlayerId)]) -> (Game, Vec<ObjectId>) {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&NEGATIVE, &ABSOLUTE, &TOUGHNESS, &UNBLOCKED, &LETHAL_BY_POWER, &PAST, &TRAMPLER, &WALKER, &BATTLE])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&NEGATIVE, &ABSOLUTE, &TOUGHNESS, &UNBLOCKED, &LETHAL_BY_POWER, &PAST, &TRAMPLER, &WALKER, &WALKING_CREATURE, &BATTLE])));
     let mut game = Game::new(table, &crate::Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     let ids = cards.iter().map(|&(def, owner)| {
         let id = game.state.push_obj(Obj::new(table.id_of(def), owner, Zone::BATTLEFIELD));
@@ -830,7 +837,8 @@ fn attack_a_permanent(attacker: &'static CardDef, attacked: &'static CardDef, bl
     let (mut game, ids) = table(&cards);
     let kind = if attacked.is(CardType::Battle) { CounterKind::Defense } else { CounterKind::Loyalty };
     crate::counters::put(&mut cx(&mut game), ids[1], kind, loyalty, THEM, crate::counters::How::Effect);
-    game.state.set_attackers(vec![Attacker { blocked: blocker.is_some(), ..Attacker::new(ids[0], Target::Object(ids[1]), THEM, attacked.types) }]);
+    let attacked_chars = cx(&mut game).chars(ids[1]);
+    game.state.set_attackers(vec![Attacker { blocked: blocker.is_some(), ..Attacker::new(ids[0], Target::Object(ids[1]), THEM, crate::ops::attackable_types(&attacked_chars)) }]);
     if let Some((power, toughness)) = blocker {
         let card = game.cards.id_of(&NEGATIVE);
         game.state.update_obj(ids[2], |o| o.copy = Some(Copiable::of(card).sized(power, toughness)));
@@ -892,6 +900,47 @@ fn trample_over_planeswalkers_counts_other_attackers_damage() {
     assert_eq!(asked.iter().map(|(_, kind)| most_past(kind)).collect::<Vec<_>>(), [Some(2)]);
     assert_eq!(game.state.player(THEM).life, 18);
     assert_eq!(game.state.obj(ids[1]).counters(CounterKind::Loyalty), 0);
+}
+
+/// CR 510.1, 101.4: the active player announces all of their attackers' damage, what goes past a planeswalker included, before the
+/// defending player divides a blocker's among the creatures it blocks.
+#[test]
+fn what_goes_past_a_planeswalker_is_announced_before_the_defending_player_divides() {
+    let (mut game, ids) = table(&[(&PAST, ME), (&WALKER, THEM), (&NEGATIVE, ME), (&NEGATIVE, ME), (&NEGATIVE, THEM)]);
+    crate::counters::put(&mut cx(&mut game), ids[1], CounterKind::Loyalty, 2, THEM, crate::counters::How::Effect);
+    let card = game.cards.id_of(&NEGATIVE);
+    for &id in &ids[2..] {
+        game.state.update_obj(id, |o| o.copy = Some(Copiable::of(card).sized(2, 4)));
+    }
+    let at_them = |id| Attacker { blocked: true, ..Attacker::new(id, Target::Player(THEM), THEM, TypeSet::NONE) };
+    let at_it = Attacker::new(ids[0], Target::Object(ids[1]), THEM, WALKER.types);
+    game.state.set_attackers(vec![at_it, at_them(ids[2]), at_them(ids[3])]);
+    game.state.set_blocks(ids[2..4].iter().map(|&attacker| Block { blocker: ids[4], attacker, first_strike: false }).collect());
+    game.state.update_turn(|t| t.set_step(Step::CombatDamage));
+    let shares = Answer::Shares(vec![(ids[4], Some(ids[2]), 1), (ids[4], Some(ids[3]), 1)]);
+    let asked = deal_answering(&mut game, &[Answer::Announce(5), shares]);
+    assert_eq!(asked.iter().map(|(player, kind)| (*player, most_past(kind))).collect::<Vec<_>>(), [(ME, Some(5)), (THEM, None)]);
+    assert_eq!(game.state.player(THEM).life, 15);
+    assert_eq!([ids[2], ids[3], ids[4]].map(|id| game.state.obj(id).damage), [1, 1, 4]);
+}
+
+/// CR 702.19c: a planeswalker that is a creature blocks its own attacker with another creature: nothing goes past it while that
+/// other blocker is not assigned lethal damage.
+#[test]
+fn trample_over_planeswalkers_goes_past_a_blocking_planeswalker_only_with_every_blocker_dealt_lethal() {
+    for (to_other, most) in [(0, None), (3, Some(2))] {
+        let (mut game, ids) = attack_a_permanent(&PAST, &WALKING_CREATURE, Some((3, 3)), 2);
+        let blocks = [ids[1], ids[2]].map(|blocker| Block { blocker, attacker: ids[0], first_strike: false });
+        game.state.set_blocks(blocks.to_vec());
+        let mut shares = vec![(ids[0], Some(ids[1]), 7 - to_other), (ids[0], Some(ids[2]), to_other)];
+        shares.retain(|share| share.2 > 0);
+        let shares = Answer::Shares(shares);
+        let mut answers = vec![shares];
+        answers.extend(most.map(Answer::Announce));
+        let asked = deal_answering(&mut game, &answers);
+        assert_eq!(asked[1..].iter().map(|(_, kind)| most_past(kind)).collect::<Vec<_>>(), most.map(Some).into_iter().collect::<Vec<_>>());
+        assert_eq!(game.state.player(THEM).life, 20 - most.unwrap_or(0) as i32);
+    }
 }
 
 /// CR 702.19e: the planeswalker gone from combat, all of the damage is its controller's to be dealt, and nothing is asked - with
