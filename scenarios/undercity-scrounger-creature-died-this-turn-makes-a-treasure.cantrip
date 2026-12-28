@@ -1,0 +1,46 @@
+# "{T}: Create a Treasure token. Activate only if a creature died this turn."
+# Turn 1 Bot1 casts Ornithopter for {0} and casts Undercity Scrounger with Black Lotus. Turn 3 Bot1 plays a Mountain and casts Pyroclasm
+# with Swamp and Mountain: Ornithopter (0/2) dies and the Scrounger (1/4) survives. A creature died this turn, so the Scrounger taps for
+# one Treasure token and Ornithopter is gone.
+
+[Bot1 Deck]
+Black Lotus
+Undercity Scrounger
+Ornithopter
+Mountain
+Mountain
+Pyroclasm
+Swamp x17
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Undercity Scrounger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Undercity Scrounger.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Undercity Scrounger.Tapped = true
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Graveyard.Count = 3

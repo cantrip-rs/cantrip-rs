@@ -1,0 +1,8 @@
+{
+  "name": "Undercity Scrounger",
+  "manaCost": "{2}{B}",
+  "type": "Artifact Creature — Human Rogue",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "{T}: Create a Treasure token. Activate only if a creature died this turn. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}
