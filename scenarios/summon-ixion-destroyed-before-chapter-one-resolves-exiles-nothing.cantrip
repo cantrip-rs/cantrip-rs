@@ -1,0 +1,44 @@
+# CR 610.3b and the ruling: Ixion leaves the battlefield (Disenchant in response) before its first chapter ability resolves, so
+# nothing is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Summon: Ixion
+Island x20
+
+[Bot2 Deck]
+Plains
+Mox Pearl
+Memnite
+Disenchant
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Summon: Ixion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Summon: Ixion)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile =
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Graveyard = Summon: Ixion; Black Lotus

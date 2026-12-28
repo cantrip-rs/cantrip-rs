@@ -1,0 +1,57 @@
+# Summon: Ixion's chapter I exiles a creature an opponent controls (Bot2's Memnite, not Bot2's Ornithopter nor yours) until Ixion
+# leaves. Chapter II puts a counter on each of up to two of your creatures (Ixion and your Memnite) and you gain 2 life; chapter
+# III is given no targets and still gains 2. Then Ixion is sacrificed and the Memnite returns, a new object under its owner's
+# control. Ixion has first strike.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Summon: Ixion
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Summon: Ixion.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Battlefield.Summon: Ixion.Keywords = FirstStrike
+[T5 Bot1.Main1]
+! Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Target(Summon: Ixion; Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Battlefield.Summon: Ixion.Power = 4
+[T7 Bot1.Main1]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Graveyard = Summon: Ixion; Black Lotus
+Bot2.Battlefield.Memnite.Power = 1
+Exile =
