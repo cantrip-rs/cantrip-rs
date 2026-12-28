@@ -1,0 +1,44 @@
+# Urborg Phantom "can't block" (CR 509.1b): on turn 4 Savannah Lions attacks Bot1, and the untapped Phantom (it did not attack on turn 3)
+# could otherwise block it. Bot1's block is refused, so no blocker is declared and the Lions' 2 damage is dealt: Bot1 goes to 18.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Ruby
+Urborg Phantom
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Urborg Phantom.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+[T4 Bot2.DeclareBlockers]
+! Bot1.Block(Urborg Phantom > Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.EndCombat]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18

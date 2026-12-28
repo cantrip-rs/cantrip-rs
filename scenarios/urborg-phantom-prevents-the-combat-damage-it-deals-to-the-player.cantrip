@@ -1,0 +1,48 @@
+# Urborg Phantom's prevention covers the damage dealt BY it too (CR 615.1): on turn 3 Bot1 attacks Bot2 with the Phantom, which is not
+# blocked (Bot2 has no creature). Bot1 pays {U} with its Island during the declare attackers step, so the Phantom's 3 combat damage to Bot2
+# is prevented: Bot2 stays at 20. This checks "dealt by it", which a shield on damage to the Phantom alone would not.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Ruby
+Urborg Phantom
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Urborg Phantom.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Urborg Phantom > Bot2)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Urborg Phantom.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.EndCombat]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Urborg Phantom.Damage = 0
