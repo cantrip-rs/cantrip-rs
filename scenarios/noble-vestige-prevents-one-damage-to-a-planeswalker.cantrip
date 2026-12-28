@@ -1,0 +1,54 @@
+# Noble Vestige: "target player or planeswalker". On turn 4 Bot1 answers Shock at its Jace Beleren (loyalty 3) with the Vestige's ability: 1 of the 2
+# damage is prevented and Jace keeps 2 loyalty.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Mox Sapphire
+Mox Sapphire
+Noble Vestige
+Jace Beleren
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Noble Vestige.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Jace Beleren)
+Bot2.Pass
+Bot1.Battlefield.Noble Vestige.Activate(Bot1.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
