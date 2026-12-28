@@ -1,0 +1,42 @@
+# Prosper, Tome-Bound has deathtouch. At the beginning of its controller's end step it exiles the top card of the library, and until the
+# end of the controller's next turn that card may be played. Bot1 casts Prosper on turn 3 with Black Lotus (black) and Mountain (red),
+# which pays {2}{B}{R}. The end-step exile on turn 3 takes an Island (card 9), leaving Memnite in the library. On turn 5 Bot1 plays the
+# exiled Island, which makes a Treasure (Pact Boon). Memnite stays in the library, so the exile is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Prosper, Tome-Bound
+Island x6
+Memnite
+Island x14
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Prosper, Tome-Bound.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Exile.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Prosper, Tome-Bound.Keywords = Deathtouch
+Bot1.Battlefield.Treasure Token.Token = true
+Exile.Count = 0

@@ -1,0 +1,39 @@
+# Prosper, Tome-Bound's end-step exile takes Memnite (card 9 of Bot1's library) on turn 3. Bot1 casts Memnite from exile on turn 5 for
+# its {0} cost, and casting a card from exile makes a Treasure (Pact Boon). The exile is empty afterwards.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Prosper, Tome-Bound
+Island x5
+Memnite
+Island x15
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Prosper, Tome-Bound.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Token = true
+Exile.Count = 0

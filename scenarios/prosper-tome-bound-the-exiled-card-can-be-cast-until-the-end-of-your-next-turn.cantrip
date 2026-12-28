@@ -1,0 +1,50 @@
+# Mystic Arcanum exiles Spectral Sailor on turn 1. "Until the end of your next turn": Bot1 casts it with flash in the end step of turn
+# 3, and Pact Boon makes a Treasure. The Mountain played from the hand made none.
+
+[Bot1 Deck]
+Gleemox x4
+Prosper, Tome-Bound
+Mountain
+Island
+Spectral Sailor
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Prosper, Tome-Bound.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+? Stack.Count = 0
+? Bot1.Battlefield.Treasure Token = (absent)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Exile = Spectral Sailor
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Exile.Spectral Sailor.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Island
+Bot1.Battlefield.Spectral Sailor.Power = 1
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token#2 = (absent)
