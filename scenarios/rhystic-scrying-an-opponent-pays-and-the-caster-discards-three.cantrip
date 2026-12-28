@@ -1,0 +1,49 @@
+# Rhystic Scrying: Bot1 declines and Bot2, asked after it, pays the {2}. Bot1, the spell's controller, discards three
+# cards; Bot2 discards none.
+
+[Bot1 Deck]
+Rhystic Scrying
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Forest
+Swamp
+Plains
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rhystic Scrying.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Decline
+Bot2.PayCost
+Bot1.Choose(Forest; Swamp; Plains)
+
+[Expect]
+Turn = 3
+Bot1.Hand = Island; Island; Island
+Bot1.Graveyard.Count = 4
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 6
