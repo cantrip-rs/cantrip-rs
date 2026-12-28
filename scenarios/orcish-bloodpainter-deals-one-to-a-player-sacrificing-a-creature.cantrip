@@ -1,0 +1,30 @@
+# Orcish Bloodpainter ({2}{R}): "{T}, Sacrifice a creature: This creature deals 1 damage to any target." Black Lotus (red) pays the
+# cast on turn 1, with a Memnite to sacrifice. On turn 3 Bot2 goes from 20 to 19 and Bot1's Memnite is sacrificed.
+[Bot1 Deck]
+Black Lotus
+Mountain
+Orcish Bloodpainter
+Memnite
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Orcish Bloodpainter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Orcish Bloodpainter.Activate(Bot2)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot2.Life = 19
+Bot1.Graveyard = Memnite; Black Lotus
