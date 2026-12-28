@@ -1,0 +1,75 @@
+# Angel of Salvation ({6}{W}{W}, 5/5) convoked by Memnite and Ornithopter for {2}. As it enters 5 is divided: 1 for Memnite, 3 for
+# Bot1, 1 for Ornithopter, not 6 in all and not 0 for one. Pyroclasm's 2 to each creature: 1 of it is prevented on Memnite (1/1,
+# dies) and on Ornithopter (0/2, lives), none on the Angel. Lightning Bolt's 3 to Bot1 is prevented, and the next Shock is dealt.
+
+[Variant]
+Bot1: hand 16; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Angel of Salvation
+Memnite
+Ornithopter
+Pyroclasm
+Lightning Bolt
+Shock
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Angel of Salvation.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Angel of Salvation.Cast(Convoke: Memnite, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Memnite.Tapped = true
+! Bot1.Divide(Memnite: 3; Bot1: 3)
+Bot1.Divide(Memnite: 1; Bot1: 3; Ornithopter: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Pyroclasm.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Ornithopter.Damage = 1
+? Bot1.Battlefield.Angel of Salvation.Damage = 2
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel of Salvation.Keywords = Flash; Flying
+
+[Expect]
+Turn = 1
+Bot1.Life = 18
+Bot1.Battlefield.Angel of Salvation.Keywords = Flash; Flying

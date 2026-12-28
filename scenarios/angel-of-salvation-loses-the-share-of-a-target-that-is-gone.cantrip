@@ -1,0 +1,69 @@
+# Flashed in during Bot2's turn, the Angel's 5 is divided 2 to Bot1 and 3 to Memnite. Memnite dies to Bot2's Shock in response: its
+# 3 is lost, not moved, so of Lightning Bolt's 3 at Bot1 only 2 is prevented. On the next turn nothing is left of the effect.
+
+[Variant]
+Bot1: hand 11; maximum 30
+Bot2: hand 6; maximum 30
+
+[Bot1 Deck]
+Gleemox x8
+Angel of Salvation
+Memnite
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Shock
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Angel of Salvation.Cast(Convoke: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Divide(Bot1: 2; Memnite: 3)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Memnite
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 19
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 17
+Prevented = 2 Lightning Bolt > Bot1 by Angel of Salvation
