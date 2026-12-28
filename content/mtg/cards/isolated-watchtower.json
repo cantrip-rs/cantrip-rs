@@ -1,0 +1,5 @@
+{
+  "name": "Isolated Watchtower",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: Scry 1, then you may reveal the top card of your library. If a basic land card is revealed this way, put it onto the battlefield tapped. Activate only if an opponent controls at least two more lands than you."
+}

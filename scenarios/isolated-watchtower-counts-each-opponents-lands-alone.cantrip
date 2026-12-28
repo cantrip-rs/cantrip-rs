@@ -1,0 +1,62 @@
+# Isolated Watchtower with three players: "an opponent controls at least two more lands than you" looks at one opponent at a time. On
+# turn 7 Bot1 has one land and Bot2 and Bot3 two each, one more each, so the ability is refused. On turn 10 Bot3 has three, two more
+# than Bot1, and Bot2 still two: it can be activated.
+
+[Bot1 Deck]
+Isolated Watchtower
+Mox Pearl
+Mox Jet
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Forest
+Mountain
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Isolated Watchtower.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T5 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Isolated Watchtower.Activate(Ability: Scry)
+[T9 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T10 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Isolated Watchtower.Activate(Ability: Scry)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Arrange(Forest | )
+Bot1.Accept
+
+[Expect]
+Turn = 10
+Stack.Count = 0
+Bot1.Battlefield.Forest.Tapped = true
