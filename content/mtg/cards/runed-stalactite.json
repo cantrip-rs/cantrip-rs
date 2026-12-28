@@ -1,0 +1,6 @@
+{
+  "name": "Runed Stalactite",
+  "manaCost": "{1}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1 and is every creature type.\nEquip {2}"
+}
