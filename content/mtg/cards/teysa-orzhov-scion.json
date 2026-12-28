@@ -1,0 +1,8 @@
+{
+  "name": "Teysa, Orzhov Scion",
+  "manaCost": "{1}{W}{B}",
+  "type": "Legendary Creature — Human Advisor",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Sacrifice three white creatures: Exile target creature.\nWhenever another black creature you control dies, create a 1/1 white Spirit creature token with flying."
+}

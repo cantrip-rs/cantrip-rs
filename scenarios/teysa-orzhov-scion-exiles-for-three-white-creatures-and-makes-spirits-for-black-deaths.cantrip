@@ -1,0 +1,106 @@
+# Teysa, Orzhov Scion: another black creature of its controller dying makes a 1/1 white flying Spirit; an opponent's black
+# creature makes none. Sacrificing three white creatures - an artifact creature refused - exiles a creature: the Spirit, Devoted Hero
+# and the white and black Tithe Drinker, whose death makes a new Spirit (the ruling), the others' none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Teysa, Orzhov Scion
+Mox Pearl
+Devoted Hero
+Diregraf Ghoul
+Memnite
+Lightning Bolt
+Mox Ruby
+Lightning Bolt
+Tithe Drinker
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Diregraf Ghoul
+Mox Emerald
+Llanowar Elves
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Teysa, Orzhov Scion.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Devoted Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Diregraf Ghoul.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Diregraf Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Spirit Token.Keywords = Flying
+? Bot1.Battlefield.Spirit Token.Colors = White
+? Bot1.Battlefield.Spirit Token.Power = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Diregraf Ghoul)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tithe Drinker.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Teysa, Orzhov Scion.Activate(Bot2.Battlefield.Llanowar Elves)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Spirit Token; Devoted Hero; Tithe Drinker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Memnite; Mox Jet; Mox Pearl; Mox Ruby; Spirit Token; Teysa, Orzhov Scion
+Exile = Llanowar Elves
+Bot2.Battlefield.Spirit Token = (absent)
