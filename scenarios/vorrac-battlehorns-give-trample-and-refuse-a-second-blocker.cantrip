@@ -1,0 +1,51 @@
+# Vorrac Battlehorns ({2}) equipped for {1} on Grizzly Bears, paid exactly by five Moxes: the Bears have trample and can't be
+# blocked by both Memnites together (CR 509.1b); blocked by one, 1 of the 2 damage is lethal and 1 tramples over.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Grizzly Bears
+Vorrac Battlehorns
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Vorrac Battlehorns.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Vorrac Battlehorns.Activate(Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite#1.Cast
+Bot2.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Memnite#1 > Grizzly Bears; Memnite#2 > Grizzly Bears)
+Bot2.Block(Memnite#1 > Grizzly Bears)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Graveyard = Memnite
