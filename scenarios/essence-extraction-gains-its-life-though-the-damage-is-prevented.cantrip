@@ -1,0 +1,48 @@
+# Essence Extraction: "and you gain 3 life" does not ask that the damage was dealt. Healing Salve prevents all 3, Hill Giant is dealt
+# nothing, and Bot1 still gains 3.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Essence Extraction
+Swamp x20
+[Bot2 Deck]
+Gleemox x5
+Hill Giant
+Healing Salve
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Essence Extraction.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#5.Activate(Color: White)
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(Prevent the next 3 damage)
+Bot2.Target(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Battlefield.Hill Giant.Damage = 0
+Turn = 3

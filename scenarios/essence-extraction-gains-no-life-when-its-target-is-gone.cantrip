@@ -1,0 +1,38 @@
+# Essence Extraction targets Memnite, which Bot2 returns to hand with Unsummon. The only target is illegal, so the spell does not resolve
+# (CR 608.2b) and Bot1 gains no life.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Essence Extraction
+Swamp x20
+[Bot2 Deck]
+Gleemox
+Memnite
+Unsummon
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Hand.Essence Extraction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Graveyard = Essence Extraction
+Turn = 3

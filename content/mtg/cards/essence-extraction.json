@@ -1,0 +1,6 @@
+{
+  "name": "Essence Extraction",
+  "manaCost": "{1}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Essence Extraction deals 3 damage to target creature and you gain 3 life."
+}

@@ -1,0 +1,30 @@
+# Essence Extraction targets a creature only (CR 115.1): Bot2 is refused, and with the same mana Bot2's Memnite is a legal target.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x3
+Essence Extraction
+Swamp x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+! Bot1.Hand.Essence Extraction.Cast(Bot2)
+Bot1.Hand.Essence Extraction.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 20
+Bot2.Graveyard = Memnite
+Turn = 3
