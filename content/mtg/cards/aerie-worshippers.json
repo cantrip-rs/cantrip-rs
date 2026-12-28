@@ -1,0 +1,8 @@
+{
+  "name": "Aerie Worshippers",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Inspired — Whenever this creature becomes untapped, you may pay {2}{U}. If you do, create a 2/2 blue Bird enchantment creature token with flying."
+}
