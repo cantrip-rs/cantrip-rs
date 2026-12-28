@@ -1,0 +1,49 @@
+# Llanowar Tribe ({G}{G}{G}, 3/3): "{T}: Add {G}{G}{G}." (CR 605.1a). Three Forests pay its cost on turn 5, so it is summoning sick
+# (CR 302.6) and its {T} ability is refused that turn (CR 602.5a). On turn 7 it adds exactly {G}{G}{G}, and it is tapped after that, so a
+# second activation is refused.
+
+[Bot1 Deck]
+Llanowar Tribe
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Tribe.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Llanowar Tribe.Activate(Ability: {T})
+[T7 Bot1.Main1]
+Bot1.Battlefield.Llanowar Tribe.Activate(Ability: {T})
+? Bot1.Mana = {G}{G}{G}
+? Bot1.Battlefield.Llanowar Tribe.Tapped = true
+! Bot1.Battlefield.Llanowar Tribe.Activate(Ability: {T})
+? Bot1.Mana = {G}{G}{G}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Battlefield.Llanowar Tribe.Tapped = true
+Bot1.Battlefield.Llanowar Tribe.Power = 3
+Bot1.Battlefield.Llanowar Tribe.Toughness = 3
+Bot1.Battlefield.Llanowar Tribe.Types = Creature
+Bot1.Battlefield.Llanowar Tribe.Subtypes = Druid; Elf
+Bot1.Battlefield.Llanowar Tribe.Colors = Green
