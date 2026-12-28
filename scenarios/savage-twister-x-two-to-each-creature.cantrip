@@ -1,0 +1,49 @@
+# Savage Twister ({X}{R}{G}, X = 2 = four mana): deals 2 damage to each creature, both sides. Bot1's Ornithopter (0/2), Bot2's
+# Monastery Swiftspear (1/2) and Bot2's Ornithopter (0/2) all die. Four moxen pay R, G and two generic (Ruby, Emerald, Sapphire, Jet).
+# Bot1's Phyrexian Walker (0/3) survives with exactly 2 damage.
+
+[Bot1 Deck]
+Savage Twister
+Mox Ruby
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Phyrexian Walker
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Savage Twister.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield = Mountain
+Bot2.Graveyard = Monastery Swiftspear; Ornithopter
+Bot1.Graveyard = Ornithopter; Savage Twister
+Bot1.Battlefield.Phyrexian Walker.Damage = 2
