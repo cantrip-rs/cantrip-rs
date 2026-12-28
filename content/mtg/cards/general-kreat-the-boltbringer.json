@@ -1,0 +1,8 @@
+{
+  "name": "General Kreat, the Boltbringer",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Goblin Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever one or more Goblins you control attack, create a 1/1 red Goblin creature token that's tapped and attacking.\nWhenever another creature you control enters, General Kreat deals 1 damage to each opponent."
+}
