@@ -1,0 +1,21 @@
+# A library of two cards: both are looked at and ordered (CR 609.3).
+
+[Bot1 Deck]
+Halimar Depths
+Island x6
+Plains
+Swamp
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Halimar Depths.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Swamp; Plains)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Island; Island; Swamp
+Bot1.Library = Plains
