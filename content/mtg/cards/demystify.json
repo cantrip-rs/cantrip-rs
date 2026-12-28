@@ -1,0 +1,6 @@
+{
+  "name": "Demystify",
+  "manaCost": "{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target enchantment."
+}
