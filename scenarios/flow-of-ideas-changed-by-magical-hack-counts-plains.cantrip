@@ -1,0 +1,39 @@
+# Omniscience makes every spell free. Magical Hack changes "Island" to "Plains" on the stack (CR 612.1, 612.2). Bot1 controls a
+# Plains and no Island, and draws one card.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Flow of Ideas
+Magical Hack
+Plains
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Plains.Play
+Bot1.Hand.Flow of Ideas.Cast(Ability: Without paying)
+Bot1.Hand.Magical Hack.Cast(Stack.Flow of Ideas; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Island)
+Bot1.Modes(Plains)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 19
