@@ -1,0 +1,40 @@
+# Spireside Infiltrator triggers whenever it becomes tapped, not only as it attacks (CR 603.2e): here Springleaf Drum's cost taps it on
+# the turn it came. With three players Bot2 and Bot3 are dealt 1 each.
+[Variant]
+Bot1: hand 7; maximum 30
+Bot2: hand 7; maximum 30
+Bot3: hand 7; maximum 30
+[Bot1 Deck]
+Gleemox x4
+Spireside Infiltrator
+Springleaf Drum
+Mountain x20
+[Bot2 Deck]
+Island x20
+[Bot3 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Spireside Infiltrator.Cast
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Springleaf Drum.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Springleaf Drum.Activate(Color: Red)
+? Bot1.Battlefield.Spireside Infiltrator.Tapped = true
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[Expect]
+Turn = 1
+Bot1.Life = 20
+Bot2.Life = 19
+Bot3.Life = 19
