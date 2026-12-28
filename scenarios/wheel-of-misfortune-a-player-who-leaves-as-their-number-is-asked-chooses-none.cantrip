@@ -1,0 +1,26 @@
+# Bot2 concedes as Wheel of Misfortune asks it for a number (CR 104.3a): it chooses none, and nobody does in its place (CR 800.4a). Of the two
+# numbers revealed, Bot1's 5 is the highest and Bot3's 3 the lowest: Bot1 is dealt 5, discards its hand and draws seven, and Bot3 keeps its hand.
+[Bot1 Deck]
+Black Lotus
+Wheel of Misfortune
+Island x20
+[Bot2 Deck]
+Mountain x30
+[Bot3 Deck]
+Forest x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Misfortune.Cast
+Bot1.Number(5)
+Bot2.Concede
+Bot3.Number(3)
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Life = 15
+Bot1.Hand.Count = 7
+Bot1.Chose = 5
+Bot2.Chose.Count = 0
+Bot3.Chose = 3
+Bot3.Life = 20
+Bot3.Graveyard =

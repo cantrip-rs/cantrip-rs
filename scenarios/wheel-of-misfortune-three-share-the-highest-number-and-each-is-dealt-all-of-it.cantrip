@@ -1,0 +1,31 @@
+# Wheel of Misfortune's ruling: Bot1 chooses 4 and each of the others 7. How many chose the highest number doesn't change the damage: 7 to each of
+# the three, who also discard their hands and draw seven cards. Bot1 is dealt nothing and keeps the hand.
+[Bot1 Deck]
+Black Lotus
+Wheel of Misfortune
+Island x20
+[Bot2 Deck]
+Mountain x30
+[Bot3 Deck]
+Forest x30
+[Bot4 Deck]
+Swamp x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Misfortune.Cast
+Bot1.Number(4)
+Bot2.Number(7)
+Bot3.Number(7)
+Bot4.Number(7)
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 13
+Bot3.Life = 13
+Bot4.Life = 13
+Bot1.Hand.Count = 6
+Bot2.Graveyard.Count = 7
+Bot3.Graveyard.Count = 7
+Bot4.Graveyard.Count = 7
+Bot4.Hand.Count = 7

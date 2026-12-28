@@ -1,0 +1,30 @@
+# Players may concede while the numbers are still secret (CR 104.3a). Bot1 chooses 5, Bot2 9 and Bot3 0; as Bot4 is asked, Bot2 and Bot3 leave the
+# game. Bot4 chooses 3. Only the 5 and the 3 are revealed, by the players still in the game: 5 is the highest and 3 the lowest. Bot1 is dealt 5,
+# discards its hand and draws seven; Bot4 is dealt nothing and keeps its hand.
+[Bot1 Deck]
+Black Lotus
+Wheel of Misfortune
+Island x20
+[Bot2 Deck]
+Mountain x30
+[Bot3 Deck]
+Forest x30
+[Bot4 Deck]
+Swamp x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Misfortune.Cast
+Bot1.Number(5)
+Bot2.Number(9)
+Bot3.Number(0)
+Bot2.Concede
+Bot3.Concede
+Bot4.Number(3)
+[T1 Bot1.Main2]
+[Expect]
+Bot1.Life = 15
+Bot1.Hand.Count = 7
+Bot4.Life = 20
+Bot4.Hand.Count = 7
+Bot4.Graveyard =
