@@ -2,31 +2,36 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// "When this enchantment enters, create a token that's a copy of target nontoken creature." The token is remembered by this
-/// ability (CR 607.2c) for the linked abilities below: an ability a copy or grant effect gave the object later is not linked to
-/// it (CR 607.5).
+/// "When this enchantment enters, create a token that's a copy of target nontoken creature."
 fn create_token_thats_copy_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let Some(original) = targets::object(g, item, 0) else { return Ok(()) };
-    let made = g.create_token_copies(original, item.controller, 1)?;
-    if let Some(&token) = made.first() {
-        let by = g.linked(item);
-        g.remember_chosen_object(by, token);
-    }
+    g.create_token_copies(original, item.controller, 1)?;
     Ok(())
 }
 
-/// When this enchantment leaves, exile the token it made (CR 607.2c): the one remembered, if it is still on the battlefield.
+/// "The token" of the two abilities linked to the one that creates it (CR 607.1, 607.2c): each token that ability created, asked
+/// of the history, wherever it is now. A token doubler, a copy of the ability or a Squirrel of Chatterfang's makes them several,
+/// and what is said of the token is said of each (Anointed Procession's 2017-04-18 and Chatterfang's 2021-06-18 rulings). An
+/// ability a copy or grant effect gave the object later is not linked to it (CR 607.5).
+fn the_token(q: &dyn Query, by: Linked) -> Vec<ObjectId> {
+    q.history().tokens_created_by(by, AbilityRef { card: q.card_id(&CARD), index: 0 }).collect()
+}
+
+/// "When this enchantment leaves the battlefield, exile the token": those still on the battlefield, together.
 fn exile_token(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let by = g.linked(item);
-    let token: Vec<ObjectId> = g.state().chosen_object(by).filter(|&id| targets::permanent(g, id)).into_iter().collect();
-    g.exile_all(&token);
+    let tokens: Vec<ObjectId> = the_token(g, g.linked(item)).into_iter().filter(|&id| targets::permanent(g, id)).collect();
+    g.exile_all(&tokens);
     Ok(())
 }
 
-/// "When the token leaves the battlefield" (CR 603.6c, 603.10a): the token this ability's linked ability made, as it last existed.
+/// "When the token leaves the battlefield" (CR 603.6c, 603.10a): for each of the tokens (`the_token`), as it leaves.
 fn when_token_leaves_battlefield(q: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
     match event {
-        Event::ZoneChange { old, from, .. } if from.is(ZoneKind::Battlefield) && q.state().chosen_object(q.linked_to(asker)) == Some(*old) => Fired::PLAIN,
+        Event::ZoneChange { old, from, .. }
+            if from.is(ZoneKind::Battlefield) && q.obj(*old).token && the_token(q, q.linked_to(asker)).contains(old) =>
+        {
+            Fired::PLAIN
+        }
         _ => None,
     }
 }
