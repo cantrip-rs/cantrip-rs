@@ -1,0 +1,53 @@
+# Angel of the Dire Hour {5}{W}{W}, flash: "When this creature enters, if you cast it from your hand, exile all attacking
+# creatures." Cast during Bot2's declare-attackers step, it exiles both attacking Memnites; Bot2's Phyrexian Walker, which did not
+# attack, and Bot1's own Memnite stay.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Memnite
+Angel of the Dire Hour
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Phyrexian Walker
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Angel of the Dire Hour.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Exile = Memnite; Memnite
+Bot2.Battlefield.Phyrexian Walker.Power = 0
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Angel of the Dire Hour.Keywords = Flash; Flying
+Bot1.Life = 20
