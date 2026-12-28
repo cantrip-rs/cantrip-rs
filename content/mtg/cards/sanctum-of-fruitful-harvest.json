@@ -1,0 +1,6 @@
+{
+  "name": "Sanctum of Fruitful Harvest",
+  "manaCost": "{2}{G}",
+  "type": "Legendary Enchantment — Shrine",
+  "oracleText": "At the beginning of your first main phase, add X mana of any one color, where X is the number of Shrines you control."
+}

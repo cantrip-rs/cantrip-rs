@@ -1,0 +1,44 @@
+# Sanctum of Fruitful Harvest: "At the beginning of your first main phase, add X mana of any one color, where X is the number
+# of Shrines you control." Your two Shrines count (the Sanctum among them), the opponent's none; the ability uses the stack
+# (it is no mana ability, CR 605.1b). It does nothing on the opponent's turn or in your second main phase.
+[Bot1 Deck]
+Black Lotus
+Sanctum of Fruitful Harvest
+Northern Air Temple
+Mox Jet
+Forest x20
+[Bot2 Deck]
+Northern Air Temple
+Swamp x20
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Sanctum of Fruitful Harvest.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Northern Air Temple.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+? Stack.Count = 0
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Northern Air Temple.Cast
+[T3 Bot1.Main1]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+? Bot1.Mana = {U}{U}
+[T3 Bot1.Main2]
+? Stack.Count = 0
+[Expect]
+Bot1.Mana =
