@@ -1,0 +1,6 @@
+{
+  "name": "Roots of Wisdom",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Mill three cards, then return a land card or Elf card from your graveyard to your hand. If you can't, draw a card. (To mill a card, put the top card of your library into your graveyard.)"
+}

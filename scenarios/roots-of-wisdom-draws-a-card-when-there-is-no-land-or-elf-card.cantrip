@@ -1,0 +1,28 @@
+# Roots of Wisdom: three Grizzly Bears are milled and no card can be returned, so Bot1 draws a card instead.
+
+[Bot1 Deck]
+Roots of Wisdom
+Mox Emerald
+Mox Sapphire
+Island x4
+Grizzly Bears x3
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Roots of Wisdom.Cast
+Bot1.Pass
+
+[Expect]
+Bot1.Hand.Forest.Colors =
+Bot1.Graveyard.Count = 4
+Bot1.Library.Count = 20

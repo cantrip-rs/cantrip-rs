@@ -1,0 +1,50 @@
+# Roots of Wisdom (CR 701.17a, 608.2d): mills three, then a land or Elf card of your graveyard must be returned, the milled
+# Llanowar Elves here; Grizzly Bears is neither. A second Roots mills three Bears and must return the Forest already there (the
+# rulings), drawing nothing.
+
+[Bot1 Deck]
+Roots of Wisdom
+Roots of Wisdom
+Mox Emerald
+Mox Emerald
+Mox Sapphire
+Mox Sapphire
+Island
+Llanowar Elves
+Grizzly Bears
+Forest
+Grizzly Bears x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Hand.Roots of Wisdom#1.Cast
+? Bot1.Mana =
+Bot1.Pass
+! Bot1.Choose()
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Llanowar Elves)
+? Bot1.Library.Count = 23
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Roots of Wisdom.Cast
+Bot1.Pass
+! Bot1.Choose()
+Bot1.Choose(Forest)
+
+[Expect]
+Bot1.Hand = Forest; Island; Llanowar Elves
+Bot1.Library.Count = 20
+Bot1.Graveyard.Count = 6
