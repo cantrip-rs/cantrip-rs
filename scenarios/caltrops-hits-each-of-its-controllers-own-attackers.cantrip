@@ -1,0 +1,38 @@
+# Caltrops ({3}): "Whenever a creature attacks" is any player's creature, and each attacker is dealt 1 by its own trigger. Bot1 controls Caltrops
+# and attacks with two Ornithopters (0/2): each is dealt 1. Bot2's Ornithopter does not attack and is dealt nothing.
+
+[Bot1 Deck]
+Caltrops
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ornithopter
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Caltrops.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter#1 > Bot2; Ornithopter#2 > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Ornithopter#1.Damage = 1
+Bot1.Battlefield.Ornithopter#2.Damage = 1
+Bot2.Battlefield.Ornithopter.Damage = 0
+Bot2.Life = 20
