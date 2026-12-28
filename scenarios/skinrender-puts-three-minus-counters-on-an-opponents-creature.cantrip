@@ -1,0 +1,51 @@
+# Skinrender's trigger puts exactly three -1/-1 counters on the chosen creature, an opponent's here (Serra Angel, 4/4 to 1/1).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Skinrender
+Island x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Mox Pearl
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skinrender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Serra Angel.Counters.MinusOneMinusOne = 3
+Bot2.Battlefield.Serra Angel.Power = 1
+Bot2.Battlefield.Serra Angel.Toughness = 1
+Bot1.Battlefield.Skinrender.Power = 3

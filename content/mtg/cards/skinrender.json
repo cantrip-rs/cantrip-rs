@@ -1,0 +1,8 @@
+{
+  "name": "Skinrender",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Phyrexian Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, put three -1/-1 counters on target creature."
+}

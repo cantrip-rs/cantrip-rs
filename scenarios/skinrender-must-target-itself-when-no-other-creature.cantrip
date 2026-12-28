@@ -1,0 +1,27 @@
+# Skinrender with no other creature must target itself (ruling, CR 603.3d): three -1/-1 counters on a 3/3 kill it (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Skinrender
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Skinrender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Skinrender = (absent)
+Bot1.Graveyard = Skinrender; Black Lotus
