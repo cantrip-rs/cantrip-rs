@@ -1,0 +1,60 @@
+# Six-Sided Die three times, rolling 4, 5 and 6: -4/-4 leaves a Leatherback Baloth (4/5) 0/1, five destroys the second and six
+# exiles the third.
+
+[Dice]
+4; 5; 6
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Six-Sided Die
+Six-Sided Die
+Six-Sided Die
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Leatherback Baloth
+Leatherback Baloth
+Leatherback Baloth
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Six-Sided Die.Cast(Leatherback Baloth#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth#1.Power = 0
+? Bot2.Battlefield.Leatherback Baloth#1.Toughness = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Six-Sided Die.Cast(Leatherback Baloth#2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Six-Sided Die.Cast(Leatherback Baloth#2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard = Leatherback Baloth; Black Lotus; Black Lotus; Black Lotus
+Exile = Leatherback Baloth

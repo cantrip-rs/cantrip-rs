@@ -1,0 +1,41 @@
+# Six-Sided Die rolls a 6 and Xenosquirrels makes it 7, a result on no row of the table (CR 706.3b): the Leatherback Baloth is
+# neither exiled nor changed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Xenosquirrels
+Six-Sided Die
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Leatherback Baloth
+Island x20
+
+[Dice]
+6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Xenosquirrels.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Six-Sided Die.Cast(Leatherback Baloth)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Remove a +1/+1 counter to make it 7)
+
+[Expect]
+Bot1.DiceRolled = d6: 7 (natural 6)
+Bot2.Battlefield.Leatherback Baloth.Power = 4
+Bot2.Battlefield.Leatherback Baloth.Toughness = 5
+Exile.Count = 0

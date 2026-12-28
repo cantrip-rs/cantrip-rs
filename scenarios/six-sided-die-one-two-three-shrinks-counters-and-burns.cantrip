@@ -1,0 +1,66 @@
+# Six-Sided Die three times, rolling 1, 2 and 3, each at a Leatherback Baloth (4/5). One: base toughness 1, so it is 4/1. Two:
+# two -1/-1 counters, so 2/3. Three: 3 damage to it and Bot1 gains 3 life. The third is cast on Bot2's turn.
+
+[Dice]
+1; 2; 3
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Six-Sided Die
+Six-Sided Die
+Six-Sided Die
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Leatherback Baloth
+Leatherback Baloth
+Leatherback Baloth
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Leatherback Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Six-Sided Die.Cast(Leatherback Baloth#1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth#1.Toughness = 1
+? Bot2.Battlefield.Leatherback Baloth#1.Power = 4
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Six-Sided Die.Cast(Leatherback Baloth#2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Leatherback Baloth#2.Counters.MinusOneMinusOne = 2
+? Bot2.Battlefield.Leatherback Baloth#2.Power = 2
+Bot1.Hand.Black Lotus.Cast
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Six-Sided Die.Cast(Leatherback Baloth#3)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Leatherback Baloth#3.Damage = 3
+Bot2.Battlefield.Leatherback Baloth#1.Toughness = 5
+Bot2.Battlefield.Leatherback Baloth#2.Toughness = 3
+Bot1.Life = 23
+Bot1.DiceRolled = d6: 1; d6: 2; d6: 3
