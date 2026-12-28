@@ -1,0 +1,66 @@
+# Reya's upkeep trigger targets a creature card in Bot1's graveyard as it goes on the stack (Bot2's Gray Ogre is no target), and the
+# return is a "may" asked as it resolves (CR 603.5): declined on turn 5, taken on turn 7 (CR 110.2a).
+
+[Bot1 Deck]
+Reya Dawnbringer
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Entomb
+Swamp
+Grizzly Bears
+Swamp x20
+
+[Bot2 Deck]
+Mox Jet
+Entomb
+Island x6
+Gray Ogre
+Island x27
+
+[Actions]
+? Bot1.Hand.Reya Dawnbringer.Subtypes = Angel
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot1.Search(Grizzly Bears)
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Entomb.Cast
+Bot2.Pass
+Bot2.Search(Gray Ogre)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Reya Dawnbringer.Cast
+? Bot1.Mana =
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot1.Decline
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Grizzly Bears = (absent)
+[T7 Bot1.Upkeep]
+Bot1.Pass
+Bot1.Accept
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Grizzly Bears; Mox Jet; Reya Dawnbringer
+Bot1.Battlefield.Reya Dawnbringer.Power = 4
+Bot1.Battlefield.Reya Dawnbringer.Toughness = 6
+Bot1.Battlefield.Reya Dawnbringer.Keywords = Flying
+Bot2.Graveyard.Gray Ogre.Power = 2
