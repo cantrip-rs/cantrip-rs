@@ -1,0 +1,66 @@
+# "Whenever a creature an opponent controls dies, create a Treasure token."
+# Bot2 casts Walking Corpse on turn 2. Bot1 casts Revel in Riches on turn 3 with its five mana sources (Swamp, Swamp, Mox Jet,
+# Mox Pearl, Mox Ruby). On turn 5 Bot1 lightning-bolts Bot2's Walking Corpse, which dies, so Revel makes one untapped Treasure.
+
+[Bot1 Deck]
+Swamp
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Revel in Riches
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Walking Corpse
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Revel in Riches.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Walking Corpse)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token.Token = true
+Bot1.Battlefield.Treasure Token.Tapped = false
+Bot2.Battlefield.Walking Corpse = (absent)
+Bot2.Graveyard = Walking Corpse
+Bot1.Graveyard = Lightning Bolt
