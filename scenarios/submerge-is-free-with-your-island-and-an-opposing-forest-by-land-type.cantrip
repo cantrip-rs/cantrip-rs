@@ -1,0 +1,39 @@
+# Submerge is cast without its mana cost when an opponent controls a Forest and you control an Island, read as land types: Bot2's
+# Tropical Island is a Forest and Bot1's Tundra an Island. Before Bot1 has the Tundra the free way isn't there, though Bot2 has
+# its Forest. The creature goes on top of its owner's library.
+
+[Bot1 Deck]
+Submerge
+Tundra
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Tropical Island
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Tropical Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Submerge.Cast(Mana: short)
+Bot1.Hand.Tundra.Play
+Bot1.Hand.Submerge.Cast(Grizzly Bears; Ability: Without)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Library.Top = Grizzly Bears
+Bot1.Battlefield.Tundra.Tapped = false
+Bot1.Graveyard = Submerge
