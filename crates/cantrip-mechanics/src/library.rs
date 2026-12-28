@@ -42,6 +42,17 @@ pub fn search(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source: Obj
     search_with(g, searcher, owner, source, destination, rule, &[])
 }
 
+/// "Search your library for [rule], exile them, then shuffle" (CR 701.23a, 701.13a, 701.24a): the cards found are exiled together,
+/// and the library is shuffled even when none is found. Mana Severance (any number of land cards), Manipulate Fate (three cards) and
+/// Selective Memory (any number of nonland cards) print it.
+pub fn search_exile_and_shuffle(g: &mut dyn Game, item: &StackItem, rule: Selection) -> Result<(), Suspend> {
+    let you = item.controller;
+    let found = search(g, you, you, item.object, SearchDestination::Exile, rule)?;
+    g.exile_all(&found);
+    g.shuffle(you);
+    Ok(())
+}
+
 /// `search`, the cards of the zones `also` (`owner`'s, CR 701.23a: one instruction searches one player's zones) shown with
 /// the library's and chosen from with them: a search of other zones in the same instruction, such as the searcher's own
 /// hand (`search_zone_and_or_library`) or another player's graveyard and hand
