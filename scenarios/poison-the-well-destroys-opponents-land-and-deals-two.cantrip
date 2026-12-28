@@ -1,0 +1,26 @@
+# Poison the Well ({2}{B/R}{B/R}): "Destroy target land. Poison the Well deals 2 damage to that land's controller." Black Lotus (black) and Mox Jet pay four.
+# Bot2's Forest is destroyed and Bot2 goes from 20 to 18 (CR 608.2h).
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Poison the Well
+Island x20
+[Bot2 Deck]
+Forest
+Island x20
+[Actions]
+Bot2.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Poison the Well.Cast(Bot2.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot2.Battlefield.Forest = (absent)
