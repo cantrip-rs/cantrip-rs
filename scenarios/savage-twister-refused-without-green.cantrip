@@ -1,0 +1,45 @@
+# Savage Twister ({X}{R}{G}) needs green. Bot1 has Mox Ruby, Mox Jet, Mox Sapphire and Mox Pearl (no green source), and no land in hand
+# or drawn by turn 3, so even X: 1 is refused with the mana short. The Twister stays in hand; Bot2 takes no damage.
+
+[Bot1 Deck]
+Savage Twister
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Mox Pearl
+Ornithopter x4
+Island x20
+
+[Bot2 Deck]
+Mountain
+Monastery Swiftspear
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Monastery Swiftspear.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Savage Twister.Cast(X: 1; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot2.Battlefield.Monastery Swiftspear.Damage = 0
+Bot1.Hand = Ornithopter; Ornithopter; Savage Twister
