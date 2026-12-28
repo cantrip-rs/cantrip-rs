@@ -1,0 +1,56 @@
+# Omniscience makes every spell free. All came this turn. The cost has no {T} symbol, so even a summoning-sick Wizard may be
+# tapped for it (CR 302.6), Azami herself too. Bot1's Memnite is no Wizard and Bot2's Fugitive Wizard is not Bot1's: both are
+# refused. With both Wizards tapped the ability can't be activated.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Azami, Lady of Scrolls
+Fugitive Wizard
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Fugitive Wizard
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Fugitive Wizard)
+Bot1.Hand.Azami, Lady of Scrolls.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Fugitive Wizard.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Azami, Lady of Scrolls.Activate
+! Bot1.Choose(Bot1.Battlefield.Memnite)
+! Bot1.Choose(Bot2.Battlefield.Fugitive Wizard)
+Bot1.Choose(Azami, Lady of Scrolls)
+? Bot1.Battlefield.Azami, Lady of Scrolls.Tapped = true
+? Bot1.Library.Count = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Library.Count = 19
+Bot1.Battlefield.Azami, Lady of Scrolls.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Azami, Lady of Scrolls.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Fugitive Wizard.Tapped = true
+Bot1.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Fugitive Wizard.Tapped = false
+Bot1.Library.Count = 18
