@@ -1,0 +1,35 @@
+# Humble the Brute: "creature with power 4 or greater" does not take Hill Giant, whose power is 3 (CR 115.1): with {4}{W}
+# floating the cast is not offered.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Humble the Brute
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Hill Giant
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+? Bot1.Mana = {W}{W}{W}{W}{W}{W}
+! Bot1.Hand.Humble the Brute.Cast
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Clue Token = (absent)

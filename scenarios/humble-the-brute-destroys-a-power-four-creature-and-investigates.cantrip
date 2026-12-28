@@ -1,0 +1,41 @@
+# Humble the Brute (CR 701.8, 701.16a): "Destroy target creature with power 4 or greater. Investigate." Bot1 pays {4}{W} with Black Lotus
+# (white), Mox Pearl and Mox Jet on turn 3. Afterburner Expert (power 4) is destroyed and Bot1 makes one Clue.
+
+[Bot1 Deck]
+Humble the Brute
+Black Lotus
+Mox Pearl
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Afterburner Expert
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Afterburner Expert.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Humble the Brute.Cast(Bot2.Battlefield.Afterburner Expert)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Clue Token.Token = true
+Bot2.Battlefield.Afterburner Expert = (absent)
