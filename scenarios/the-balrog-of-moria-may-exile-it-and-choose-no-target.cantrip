@@ -1,0 +1,45 @@
+# "For each opponent, exile up to one target creature that player controls": Bot1 exiles The Balrog but chooses no target, and Bot2's
+# Memnite stays.
+
+[Bot1 Deck]
+Black Lotus x2
+Gleemox x2
+The Balrog of Moria
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Murder
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.The Balrog of Moria.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Murder.Cast(The Balrog of Moria)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Target()
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = The Balrog of Moria
+Bot2.Battlefield.Memnite.Power = 1

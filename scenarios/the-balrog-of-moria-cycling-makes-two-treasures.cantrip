@@ -1,0 +1,41 @@
+# The Balrog of Moria {4}{B}{B}{R}, 8/8: "Cycling {3}{R}" and "When you cycle this card, create two Treasure tokens." Bot1 has four moxen (Jet, Pearl,
+# Sapphire, Ruby) for {3}{R}: Ruby supplies the red. Cycling discards the Balrog into the graveyard (it is not a death, so no exile trigger) and the
+# cycle trigger makes two Treasures; Bot1 also draws one card from the library. The Balrog's cycling needs its own {R}, so the Ruby activates first.
+
+[Bot1 Deck]
+The Balrog of Moria
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Balrog of Moria.Activate(Ability: Cycling)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Treasure Token#1.Token = true
+Bot1.Battlefield.Treasure Token#2.Token = true
+Bot1.Battlefield.Treasure Token#3 = (absent)
+Bot1.Graveyard = The Balrog of Moria
+Exile.Count = 0
+Bot2.Life = 20
