@@ -1,0 +1,8 @@
+{
+  "name": "Treefolk Healer",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Treefolk Cleric",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{2}{W}, {T}: Prevent the next 2 damage that would be dealt to any target this turn."
+}

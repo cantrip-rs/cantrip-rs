@@ -1,0 +1,61 @@
+# Treefolk Healer's shield is the next 2 damage only (CR 615.7): on turn 4, Bot1 pays {2}{W} and taps the Healer targeting Bot1 during
+# the declare attackers step. Bot2 then casts Lightning Bolt at Bot1 (3 damage): 2 is prevented and 1 is dealt, so Bot1 goes to 19. The
+# unblocked Savannah Lions then deal their 2 damage, which the spent shield no longer prevents: Bot1 ends at 17.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Treefolk Healer
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Ruby
+Savannah Lions
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Treefolk Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Treefolk Healer.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.EndCombat]
+? Bot1.Life = 17
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Lightning Bolt

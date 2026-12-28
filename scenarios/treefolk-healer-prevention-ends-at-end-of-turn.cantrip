@@ -1,0 +1,61 @@
+# Treefolk Healer's shield is "this turn" (CR 611.2a, 615.7): on its own turn 3 Bot1 activates it targeting itself, then tries a second
+# activation with six mana: refused, because the cost includes {T} and the Healer is tapped (CR 602.2b, 602.5). On turn 4 Savannah
+# Lions attacks unblocked (the Healer is tapped), and the shield has ended, so all 2 damage is dealt: Bot1 goes to 18.
+
+[Bot1 Deck]
+Forest
+Mox Pearl
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Treefolk Healer
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Treefolk Healer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Treefolk Healer.Activate(Bot1)
+! Bot1.Battlefield.Treefolk Healer.Activate(Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Savannah Lions > Bot1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.EndCombat]
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
