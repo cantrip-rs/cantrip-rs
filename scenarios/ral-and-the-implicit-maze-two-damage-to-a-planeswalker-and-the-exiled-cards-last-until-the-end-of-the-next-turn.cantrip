@@ -1,0 +1,78 @@
+# Three players. Chapter I (T1) deals 2 damage to Bot2's Hill Giant, which lives, and to Bot3's Grist, the Hunger Tide (3 to 1), a creature card while it is not on the battlefield. Chapter II (T4): Bot1
+# discards Opt and exiles Elvish Mystic and Lightning Bolt. On T7, Bot1's next turn, Lightning Bolt can still be cast; on T10 Elvish Mystic no
+# longer can. Chapter III (T7) makes the Weird, a 2/2 with mana value 3: the Bolt puts a counter on it, and Llanowar Elves, a creature spell,
+# does not.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ral and the Implicit Maze
+Opt
+Llanowar Elves
+Mountain
+Island
+Island
+Elvish Mystic
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Hill Giant
+Forest x20
+
+[Bot3 Deck]
+Grist, the Hunger Tide
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Hill Giant)
+Bot3.Choose(Grist, the Hunger Tide)
+Bot1.Hand.Ral and the Implicit Maze.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Battlefield.Hill Giant.Damage = 2
+? Bot3.Battlefield.Grist, the Hunger Tide.Counters.Loyalty = 1
+[T4 Bot1.Main1]
+Bot1.Choose(Opt)
+? Exile = Elvish Mystic; Lightning Bolt
+[T7 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Spellgorger Weird.Power = 2
+? Bot1.Battlefield.Spellgorger Weird.ManaValue = 3
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Spellgorger Weird.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Llanowar Elves.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main1]
+? Exile = Elvish Mystic
+! Bot1.Exile.Elvish Mystic.Cast
+? Bot2.Life = 17
+? Bot1.Battlefield.Spellgorger Weird.Power = 3
