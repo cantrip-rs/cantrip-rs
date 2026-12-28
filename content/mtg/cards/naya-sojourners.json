@@ -1,0 +1,8 @@
+{
+  "name": "Naya Sojourners",
+  "manaCost": "{2}{R}{G}{W}",
+  "type": "Creature — Elf Shaman",
+  "power": 5,
+  "toughness": 3,
+  "oracleText": "When you cycle this card and when this creature dies, you may put a +1/+1 counter on target creature.\nCycling {2}{G} ({2}{G}, Discard this card: Draw a card.)"
+}
