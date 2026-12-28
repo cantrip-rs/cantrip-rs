@@ -1,0 +1,40 @@
+# The Zombies are counted as the trigger resolves (CR 608.2h): Bot1's Zombie Cannibal is there as Gempalm Polluter is cycled,
+# and Shock kills it in response, so Bot2 loses no life.
+
+[Bot1 Deck]
+Gleemox x4
+Zombie Cannibal
+Gempalm Polluter
+Shock
+Island x25
+
+[Bot2 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Zombie Cannibal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Gempalm Polluter.Activate(Ability: Cycling)
+Bot1.Target(Bot2)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Zombie Cannibal)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard.Count = 3
