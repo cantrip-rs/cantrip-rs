@@ -1,4 +1,5 @@
 use cantrip_api::*;
+use cantrip_mechanics::permanents_with_subtype_on_the_battlefield;
 use cantrip_oracle as oracle;
 
 /// "Add {R} for each Goblin on the battlefield." (CR 106.4, 109.2, 205.3m): one {R} for each Goblin every player controls,
@@ -7,7 +8,7 @@ use cantrip_oracle as oracle;
 /// through its words (CR 612.2), so a text change that rewrites it changes what is counted.
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let goblin = g.words(item.object).subtype(Subtype::Goblin);
-    let goblins = g.state().battlefield().iter().filter(|&&id| g.chars(id).has_subtype(goblin)).count();
+    let goblins = permanents_with_subtype_on_the_battlefield(g, goblin);
     g.add_mana(item.controller, Mana::R, goblins as u32);
     Ok(())
 }
