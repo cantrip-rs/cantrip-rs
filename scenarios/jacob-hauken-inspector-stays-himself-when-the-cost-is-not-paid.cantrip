@@ -1,0 +1,36 @@
+# "You may pay": declined, the card stays exiled face down and Jacob Hauken doesn't transform; he gives no leave to play it.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Jacob Hauken, Inspector
+Sol Ring
+Black Lotus
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jacob Hauken, Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Jacob Hauken, Inspector.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Decline
+! Bot1.Exile.Memnite.Cast
+
+[Expect]
+Bot1.Battlefield.Jacob Hauken, Inspector.Tapped = true
+Exile.Count = 1

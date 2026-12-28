@@ -1,0 +1,53 @@
+# With Hauken's Insight destroyed its controller may no longer play Colossal Dreadmaw, exiled with it (CR 607.2a, the ruling), but may
+# still look at it for as long as it remains exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Jacob Hauken, Inspector
+Sol Ring
+Black Lotus
+Colossal Dreadmaw
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Forest
+Naturalize
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jacob Hauken, Inspector.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Jacob Hauken, Inspector.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Colossal Dreadmaw)
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.PayCost
+? Bot1.Battlefield.Hauken's Insight.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Naturalize.Cast(Hauken's Insight)
+[T5 Bot1.Main1]
+! Bot1.Exile.Colossal Dreadmaw.Cast
+
+[Expect]
+Bot1.Sees.Bot1.FaceDownExile = Colossal Dreadmaw
+Bot1.Graveyard = Jacob Hauken, Inspector; Black Lotus
