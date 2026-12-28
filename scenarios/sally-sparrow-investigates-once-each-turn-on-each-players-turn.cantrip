@@ -1,0 +1,86 @@
+# Sally Sparrow (CR 603.6c, 603.10a, 701.16a): "This ability triggers only once each turn." On Bot2's turn 4 two Lightning Bolts
+# (paid from one Black Lotus) kill two of Bot1's Memnites, one leaving after the other: one Clue, the second leaving sees nothing more that
+# turn. On Bot1's own turn 5 Bot2's Bolt kills a third Memnite, and the limit has reset: a second Clue. Both players' turns count.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Sally Sparrow
+Memnite
+Mox Sapphire
+Island
+Island
+Memnite
+Memnite
+Island x20
+[Bot2 Deck]
+Mountain
+Mountain
+Black Lotus
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sally Sparrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sally Sparrow.Power = 2
+? Bot1.Battlefield.Memnite#1.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Clue Token.Token = true
+? Bot1.Battlefield.Clue Token#1 = (absent)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sally Sparrow.Power = 2
+Bot1.Battlefield.Clue Token#1.Token = true
+Bot1.Battlefield.Clue Token#2.Token = true
+Bot1.Battlefield.Clue Token#3 = (absent)
+Bot1.Battlefield.Memnite = (absent)

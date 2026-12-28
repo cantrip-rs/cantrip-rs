@@ -1,0 +1,61 @@
+# Sally Sparrow (CR 603.6c, 603.10a, 701.16a): "other" and "you control". Bot2's Wrath of God destroys Sally, which is the only creature of
+# Bot1's, together with Bot2's own Memnite. Sally's own leaving is not an "other creature you control" leaving, and Bot2's creature is not
+# Bot1's, so no Clue. The positive control for Sally's trigger is the Wrath scenario beside this one.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Sally Sparrow
+Island
+Mox Sapphire
+Island
+Island
+Island x20
+[Bot2 Deck]
+Plains
+Black Lotus
+Wrath of God
+Memnite
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sally Sparrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sally Sparrow.Power = 2
+? Bot2.Battlefield.Memnite.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sally Sparrow = (absent)
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Clue Token = (absent)

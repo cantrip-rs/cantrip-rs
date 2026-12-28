@@ -1,0 +1,66 @@
+# Sally Sparrow (CR 603.6c, 603.10a, 701.16a): Bot2's Wrath of God destroys Sally and both of Bot1's Memnites in one event. Sally's
+# own look-back still sees the two others leave, and "once each turn" makes that one Clue, not two. The Clue is the positive control.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Sally Sparrow
+Memnite
+Mox Sapphire
+Island
+Island
+Memnite
+Island x20
+[Bot2 Deck]
+Plains
+Black Lotus
+Wrath of God
+Island
+Island
+Island
+Island
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sally Sparrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sally Sparrow.Power = 2
+? Bot1.Battlefield.Memnite#1.Power = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sally Sparrow = (absent)
+Bot1.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Memnite#1 = (absent)
+Bot1.Battlefield.Clue Token.Token = true
+Bot1.Battlefield.Clue Token#1 = (absent)

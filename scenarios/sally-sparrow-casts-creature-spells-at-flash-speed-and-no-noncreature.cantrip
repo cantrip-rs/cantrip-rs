@@ -1,0 +1,63 @@
+# Sally Sparrow (CR 702.8a, 601.3): "You may cast creature spells as though they had flash." Sally is cast on Bot1's turn 3 (Black Lotus
+# white plus an Island). On Bot2's turn 4 Bot1 casts Ornithopter, a creature, at instant speed (turn and active player checked right
+# after: it must still be turn 4, Bot2's turn); Mox Sapphire, a noncreature artifact, is refused there. On Bot1's turn 3, with Sally on
+# the battlefield and Bot1's Memnite on the stack, Bot2's Memnite (a creature Bot2 holds) is refused: the flash is for the controller's
+# own creature spells only. Memnite on Bot1's own turn 3 is the other answer to "may": cast at sorcery speed, still accepted.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Sally Sparrow
+Memnite
+Ornithopter
+Mox Sapphire
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Sally Sparrow.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sally Sparrow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+! Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sally Sparrow.Power = 2
+[T4 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+? Turn = 4
+? ActivePlayer = Bot2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Power = 0
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Sally Sparrow.Power = 2
+Bot1.Battlefield.Sally Sparrow.Toughness = 3
+Bot1.Battlefield.Sally Sparrow.Types = Creature
+Bot1.Battlefield.Sally Sparrow.Subtypes = Detective; Human
+Bot1.Battlefield.Sally Sparrow.Supertypes = Legendary
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Ornithopter.Power = 0
