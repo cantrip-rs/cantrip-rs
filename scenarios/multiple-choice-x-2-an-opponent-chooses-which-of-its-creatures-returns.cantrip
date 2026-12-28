@@ -1,0 +1,55 @@
+# Multiple Choice with X = 2: "you may choose a player. They return a creature they control to its owner's hand." Bot1 chooses Bot2, and
+# Bot2, not Bot1, picks Memnite over Ornithopter.
+
+[Bot1 Deck]
+Multiple Choice
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Plains
+Plains
+Plains
+Plains
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Multiple Choice.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.ChoosePlayer(Bot2)
+Bot2.Choose(Bot2.Battlefield.Memnite)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Battlefield = Ornithopter
+Bot2.Hand.Count = 7
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Sapphire
+Bot1.Library.Top = Swamp

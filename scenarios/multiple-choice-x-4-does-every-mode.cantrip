@@ -1,0 +1,51 @@
+# Multiple Choice with X = 4 (cost {4}{U}): all three modes in order. Scry 1 (Mountain to the bottom) then draw a Plains; Bot1
+# chooses itself and returns its Ornithopter to hand; then a 4/4 blue and red Elemental is created. Turn 1 casts three Moxes and
+# the Ornithopter for nothing; turn 3 has two Islands and three Moxes for the five mana.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Ornithopter
+Multiple Choice
+Plains
+Mountain
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Multiple Choice.Cast(X: 4)
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange( | Mountain)
+Bot1.Accept
+Bot1.ChoosePlayer(Bot1)
+Bot1.Choose(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 3
+Bot1.Library.Top = Plains
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Elemental Token.Power = 4
+Bot1.Battlefield.Elemental Token.Toughness = 4

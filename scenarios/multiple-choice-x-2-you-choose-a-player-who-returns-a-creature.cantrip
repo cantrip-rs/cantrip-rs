@@ -1,0 +1,41 @@
+# Multiple Choice with X = 2 (cost {2}{U}): Bot1 chooses itself as the player, and Bot1 returns its Ornithopter to hand. No scry or
+# draw happens (that is the X = 1 mode), and no token is made. Ornithopter and Mox Sapphire are cast on turn 1 for nothing; turn 3 has
+# two Islands and the Mox for the three mana.
+
+[Bot1 Deck]
+Island
+Island
+Mox Sapphire
+Ornithopter
+Multiple Choice
+Island
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Multiple Choice.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.ChoosePlayer(Bot1)
+Bot1.Choose(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Count = 4
+Bot1.Battlefield.Count = 3
