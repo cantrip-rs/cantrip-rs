@@ -1,0 +1,48 @@
+# Vault 12 with Artificial Evolution changing "Mutant" to "Bear" (CR 612.2): chapter II makes Zombie Bears, and chapter III
+# reaches Grizzly Bears, a Bear alone.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Emerald
+Vault 12: The Necropolis
+Artificial Evolution
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vault 12: The Necropolis.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Vault 12: The Necropolis)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Mutant)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Zombie Bear Token#6.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Zombie Bear Token#6.Subtypes = Bear; Zombie

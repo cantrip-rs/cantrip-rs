@@ -1,0 +1,70 @@
+# Vault 12: chapter I gives each player three rad counters. Bot2 mills a nonland card on turn 2 and drops to two, so chapter II
+# makes five Zombie Mutants (3 + 2, its 2024-03-08 ruling). Chapter III puts two counters on each of them, though they are both,
+# and on Bot1's Walking Corpse, a Zombie alone; none on the Bears or on Bot2's Walking Corpse.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Emerald
+Vault 12: The Necropolis
+Grizzly Bears
+Mox Jet
+Walking Corpse
+Forest x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Walking Corpse
+Forest
+Forest
+Forest
+Forest
+Forest
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vault 12: The Necropolis.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Walking Corpse.Power = 4
+Bot2.Battlefield.Walking Corpse.Power = 2
+Bot2.Rad = 2
+Bot1.Battlefield.Zombie Mutant Token#5.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Zombie Mutant Token#5.Power = 4
+Bot1.Battlefield.Zombie Mutant Token#6 = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
