@@ -1,0 +1,11 @@
+{
+  "name": "Molten Primordial",
+  "manaCost": "{5}{R}{R}",
+  "type": "Creature — Avatar",
+  "power": 6,
+  "toughness": 4,
+  "oracleText": "Haste\nWhen this creature enters, for each opponent, gain control of up to one target creature that player controls until end of turn. Untap those creatures. They gain haste until end of turn.",
+  "keywords": [
+    "Haste"
+  ]
+}
