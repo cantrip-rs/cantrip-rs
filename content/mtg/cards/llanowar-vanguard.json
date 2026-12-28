@@ -1,0 +1,8 @@
+{
+  "name": "Llanowar Vanguard",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Dryad",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: This creature gets +0/+4 until end of turn."
+}
