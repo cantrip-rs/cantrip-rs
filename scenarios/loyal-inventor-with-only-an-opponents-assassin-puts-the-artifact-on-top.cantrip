@@ -1,0 +1,60 @@
+# Loyal Inventor's "if you control an Assassin" reads Bot1's own permanents only. Bot2 casts Bile-Vial Boggart (a Goblin Assassin) on turn 2;
+# Bot1 has no Assassin when the Inventor enters on turn 3, so Sol Ring (the artifact Bot1 finds) goes on top of Bot1's library, not into
+# hand. Bot1 draws Forest on turn 3 and Sol Ring on turn 5.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Loyal Inventor
+Forest
+Plains
+Swamp
+Island
+Forest
+Sol Ring
+Forest x20
+
+[Bot2 Deck]
+Swamp
+Bile-Vial Boggart
+Island
+Island
+Island
+Island
+Island
+Island x18
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Bile-Vial Boggart.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Loyal Inventor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Search(Sol Ring)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield = Island; Loyal Inventor
+Bot1.Hand = Forest; Forest; Island; Plains; Sol Ring; Swamp
+Bot1.Graveyard = Black Lotus
+Bot1.Library.Count = 20
+Bot1.Revealed = Sol Ring
+Bot2.Battlefield = Bile-Vial Boggart; Swamp
+Bot1.Shuffles = 1
