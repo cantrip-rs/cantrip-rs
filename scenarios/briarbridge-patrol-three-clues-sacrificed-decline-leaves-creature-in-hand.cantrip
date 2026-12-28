@@ -1,0 +1,106 @@
+# Briarbridge Patrol, "At the beginning of each end step, if you sacrificed three or more Clues this turn, you may put a creature card from your hand onto the battlefield." (CR 603.2, 603.4, 603.5, 701.9). Bot1 makes three Clues on turns 1 and 3 (Thraben Inspectors), casts Briarbridge Patrol on turn 5 with four Moxen, and on turn 7 has six mana (four Moxen plus two Plains) to sacrifice Clues. Each sacrifice draws a card; the third card drawn is Grizzly Bears, the only creature in hand at the end step.
+# Decline: the same three sacrifices; Bot1 declines, so Grizzly Bears stays in hand and is not on the battlefield.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Thraben Inspector
+Thraben Inspector
+Thraben Inspector
+Mox Emerald
+Plains
+Briarbridge Patrol
+Plains
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x21
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thraben Inspector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Briarbridge Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Clue Token#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Clue Token#2.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Clue Token.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 8
+Bot1.Life = 20
+Bot2.Life = 20
+? Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Battlefield.Briarbridge Patrol.Power = 3

@@ -1,0 +1,69 @@
+# Briarbridge Patrol: "whenever THIS creature deals damage" and "three or more CLUES" (CR 603.2, 603.4). Memnite and the Patrol attack; Bot2's Ornithopter blocks Memnite, so
+# only Memnite deals damage to a creature: no Clue. Bot1 then sacrifices three artifacts that are no Clues to Atog: no offer at the end step.
+
+[Bot1 Deck]
+Mox Emerald
+Black Lotus
+Black Lotus
+Briarbridge Patrol
+Atog
+Memnite
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Briarbridge Patrol.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Atog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Briarbridge Patrol; Memnite#1 > Bot2)
+Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Ornithopter.Damage = 1
+? Bot2.Life = 17
+? Bot1.Battlefield = Mox Emerald; Briarbridge Patrol; Atog; Memnite; Memnite
+Bot1.Battlefield.Atog.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Atog.Activate(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Atog.Activate(Sacrifice: Mox Emerald)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Briarbridge Patrol; Atog
+[T3 Bot1.End]
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand = Grizzly Bears
