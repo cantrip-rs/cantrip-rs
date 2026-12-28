@@ -1,0 +1,69 @@
+# Elspeth's Devotee: Wheel of Fortune ({2}{R}, paid with Jet, Sapphire and Ruby) makes Bot1 discard Elspeth, Undaunted Hero into its graveyard.
+# Bot1 plays a Plains and casts Elspeth's Devotee ({2}{W}{W}) from Black Lotus (white, WWW) and the Plains. Bot1 answers "Graveyard only", so the
+# library is not searched and not shuffled (CR 701.23, 701.24): Elspeth is found in the graveyard and put into the hand, and the library keeps its order.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Elspeth, Undaunted Hero
+Wheel of Fortune
+Elspeth's Devotee
+Plains
+Island x4
+Swamp
+Swamp
+Forest x2
+Mountain
+Plains
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wheel of Fortune.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elspeth's Devotee.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+Bot1.Choose(Elspeth, Undaunted Hero)
+? Bot1.Hand.Count = 6
+? Bot1.Graveyard = Black Lotus; Wheel of Fortune
+? Bot1.Library = Swamp; Forest; Forest; Mountain; Plains
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Elspeth, Undaunted Hero; Island; Island; Island; Island; Swamp
+Bot1.Battlefield.Elspeth's Devotee.Power = 3
+Bot1.Graveyard = Black Lotus; Wheel of Fortune
+Bot1.Library = Swamp; Forest; Forest; Mountain; Plains
+Bot1.Revealed = Elspeth, Undaunted Hero
+Bot1.Shuffles = 0

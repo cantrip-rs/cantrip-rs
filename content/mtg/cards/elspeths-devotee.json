@@ -1,0 +1,8 @@
+{
+  "name": "Elspeth's Devotee",
+  "manaCost": "{2}{W}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature enters, you may search your library and/or graveyard for a card named Elspeth, Undaunted Hero, reveal it, and put it into your hand. If you search your library this way, shuffle."
+}
