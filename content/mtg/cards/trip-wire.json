@@ -1,0 +1,6 @@
+{
+  "name": "Trip Wire",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target creature with horsemanship."
+}
