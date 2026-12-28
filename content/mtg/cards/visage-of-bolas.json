@@ -1,0 +1,6 @@
+{
+  "name": "Visage of Bolas",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, you may search your library and/or graveyard for a card named Nicol Bolas, the Deceiver, reveal it, and put it into your hand. If you search your library this way, shuffle.\n{T}: Add {U}, {B}, or {R}."
+}

@@ -1,0 +1,46 @@
+# Visage of Bolas: it is cast and enters, and Bot1 declines the "may" when the enters trigger resolves. Nothing is searched, so the
+# library is not shuffled (CR 701.23, 701.24): Nicol Bolas, the Deceiver stays on top and Bot1 takes no card into its hand.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Visage of Bolas
+Island
+Plains
+Forest
+Swamp
+Nicol Bolas, the Deceiver
+Island x4
+Mountain
+Plains
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Visage of Bolas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Forest; Island; Plains; Swamp
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 7
+Bot1.Library.Top = Nicol Bolas, the Deceiver
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0

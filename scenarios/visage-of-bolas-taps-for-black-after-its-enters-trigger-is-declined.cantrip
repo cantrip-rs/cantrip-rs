@@ -1,0 +1,42 @@
+# Visage of Bolas: Bot1 casts Visage of Bolas ({4}) from Black Lotus (blue) and Mox Pearl, declines the may, and then taps Visage for black mana.
+# The ability adds {B} (CR 605.1a, 106.1): the pool holds exactly one black mana, and the Visage is then tapped.
+
+[Shuffles]
+Reverse
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Visage of Bolas
+Island
+Plains
+Forest
+Swamp
+Island x7
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Visage of Bolas.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Battlefield.Visage of Bolas.Activate(Color: Black)
+? Bot1.Mana = {B}
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Count = 4
+Bot1.Revealed = (absent)
+Bot1.Shuffles = 0
