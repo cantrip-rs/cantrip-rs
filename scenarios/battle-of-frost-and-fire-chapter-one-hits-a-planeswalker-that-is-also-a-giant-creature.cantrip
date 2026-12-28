@@ -1,0 +1,54 @@
+# "Each non-Giant creature and each planeswalker": a planeswalker that is also a Giant creature is still a planeswalker. Mycosynth Lattice
+# makes every permanent an artifact, March of the Machines makes each noncreature one a creature with power and toughness equal to its mana
+# value, and Arcane Adaptation makes Bot1's creatures Giants. Chapter I on turn 3 leaves Omniscience, a Giant creature only, undamaged, and
+# deals 4 damage to Gideon Jura: 6 loyalty becomes 2, and the 5/5 survives.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Mycosynth Lattice
+March of the Machines
+Arcane Adaptation
+Gideon Jura
+Battle of Frost and Fire
+Island x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot1.Hand.Gideon Jura.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Arcane Adaptation.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Giant)
+Bot1.Hand.Mycosynth Lattice.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.March of the Machines.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon Jura.Counters.Loyalty = 6
+? Bot1.Battlefield.Gideon Jura.Toughness = 5
+[T3 Bot1.Main1]
+Bot1.Hand.Battle of Frost and Fire.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Gideon Jura.Counters.Loyalty = 2
+? Bot1.Battlefield.Gideon Jura.Damage = 4
+? Bot1.Battlefield.Omniscience.Damage = 0
+? Bot1.Battlefield.Battle of Frost and Fire.Counters.Lore = 1
+? Stack.Count = 0
