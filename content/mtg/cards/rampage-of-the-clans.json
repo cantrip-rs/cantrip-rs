@@ -1,0 +1,6 @@
+{
+  "name": "Rampage of the Clans",
+  "manaCost": "{3}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy all artifacts and enchantments. For each permanent destroyed this way, its controller creates a 3/3 green Centaur creature token."
+}

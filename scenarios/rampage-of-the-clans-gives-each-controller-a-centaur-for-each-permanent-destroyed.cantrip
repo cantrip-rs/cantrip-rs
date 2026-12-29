@@ -1,0 +1,70 @@
+# Rampage of the Clans (CR 701.8a, 608.2h): Bot1 Donates its Mox Ruby to Bot2, so Bot1's four Moxen and Bot2's three, Glorious
+# Anthem and Bident of Thassa (an artifact enchantment, destroyed once) die together; Darksteel Myr is indestructible and buys
+# no token. Bot1 gets four 3/3 Centaurs and Bot2 five - the donated Ruby counts for its controller, not its owner.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Rampage of the Clans
+Donate
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Black Lotus
+Black Lotus
+Glorious Anthem
+Bident of Thassa
+Darksteel Myr
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Donate.Cast()
+Bot1.Target(Bot2)
+Bot1.Target(Bot1.Battlefield.Mox Ruby)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Bident of Thassa.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Rampage of the Clans.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Centaur Token#1.Power = 3
+Bot2.Battlefield.Count = 6
+Bot2.Battlefield.Centaur Token#4.Power = 3
+Bot2.Battlefield.Darksteel Myr.Power = 0
