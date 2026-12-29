@@ -1,0 +1,65 @@
+# Arcades, the Strategist (CR 603.6a, 510.1a, 702.3b): a creature you control with defender draws you a card as it enters,
+# can attack as though it didn't have defender and assigns combat damage equal to its toughness. Wall of Wood (0/3) enters:
+# one card. Grizzly Bears (no defender) draws nothing, Bot2's Wall of Wood draws nobody anything. Turn 5: the Wall (0/3)
+# attacks and deals 3; the Bears (2/2) deals its power, 2.
+
+[Bot1 Deck]
+Arcades, the Strategist
+Black Lotus
+Black Lotus
+Forest
+Wall of Wood
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest
+Wall of Wood
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Arcades, the Strategist.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Arcades, the Strategist.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Wood.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Wall of Wood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Attack(Wall of Wood > Bot2; Grizzly Bears > Bot2)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 15
+Bot1.Battlefield.Wall of Wood.Power = 0
+Bot1.Battlefield.Arcades, the Strategist.Keywords = Flying; Vigilance
+Bot1.Battlefield.Arcades, the Strategist.Subtypes = Dragon; Elder

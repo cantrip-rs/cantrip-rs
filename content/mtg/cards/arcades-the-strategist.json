@@ -1,0 +1,12 @@
+{
+  "name": "Arcades, the Strategist",
+  "manaCost": "{1}{G}{W}{U}",
+  "type": "Legendary Creature — Elder Dragon",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Flying, vigilance\nWhenever a creature you control with defender enters, draw a card.\nEach creature you control with defender assigns combat damage equal to its toughness rather than its power and can attack as though it didn't have defender.",
+  "keywords": [
+    "Flying",
+    "Vigilance"
+  ]
+}
