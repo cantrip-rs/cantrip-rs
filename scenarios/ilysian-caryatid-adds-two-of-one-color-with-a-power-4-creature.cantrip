@@ -1,0 +1,44 @@
+# With a power 3 Hill Giant the Caryatid adds one mana; once Alpine Grizzly (power 4) is out it adds two of one color, asked as the
+# ability resolves.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Ilysian Caryatid
+Hill Giant
+Alpine Grizzly
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ilysian Caryatid.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ilysian Caryatid.Activate(Color: Blue)
+? Bot1.Mana = {U}
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Alpine Grizzly.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ilysian Caryatid.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Bot1.Battlefield.Ilysian Caryatid.Tapped = true
+Bot1.Battlefield.Ilysian Caryatid.Types = Creature
+Bot1.Battlefield.Ilysian Caryatid.Subtypes = Plant
+Bot1.Battlefield.Ilysian Caryatid.Power = 1
+Bot1.Battlefield.Ilysian Caryatid.Toughness = 1

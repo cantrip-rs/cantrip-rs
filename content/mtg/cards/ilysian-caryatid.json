@@ -1,0 +1,8 @@
+{
+  "name": "Ilysian Caryatid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Plant",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add one mana of any color. If you control a creature with power 4 or greater, add two mana of any one color instead."
+}
