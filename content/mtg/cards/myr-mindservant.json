@@ -1,0 +1,8 @@
+{
+  "name": "Myr Mindservant",
+  "manaCost": "{1}",
+  "type": "Artifact Creature — Myr",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}, {T}: Shuffle your library."
+}
