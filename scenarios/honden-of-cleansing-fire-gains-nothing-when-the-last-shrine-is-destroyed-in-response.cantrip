@@ -1,0 +1,36 @@
+# The Shrines are counted as the ability resolves (CR 608.2h): Bot2 destroys Bot1's only Shrine with Disenchant while the
+# upkeep trigger is on the stack, and Bot1 gains nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Honden of Cleansing Fire
+Island x14
+
+[Bot2 Deck]
+Mox Pearl
+Mox Sapphire
+Disenchant
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Honden of Cleansing Fire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Honden of Cleansing Fire)
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot1.Life = 20
+Bot1.Graveyard = Honden of Cleansing Fire; Black Lotus
