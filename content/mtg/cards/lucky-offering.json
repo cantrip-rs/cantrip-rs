@@ -1,0 +1,6 @@
+{
+  "name": "Lucky Offering",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target artifact with mana value 3 or less. You gain 3 life."
+}
