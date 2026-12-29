@@ -1,0 +1,86 @@
+# Victim of Night: "Destroy target non-Vampire, non-Werewolf, non-Zombie creature." On turn 2 Bot2 casts Viscera Seer (a black Vampire Wizard) and
+# Savannah Lions. On turn 4 it casts Weaver of Blossoms (a green Human Werewolf). On turn 5 Bot1 pays {B}{B} with Swamp and Mox Jet, is
+# refused on the Vampire and on the Werewolf, and destroys the Lions. CR 105.2, 205.3, 601.2c.
+
+[Bot1 Deck]
+Victim of Night
+Swamp
+Mox Jet
+Swamp x20
+
+[Bot2 Deck]
+Viscera Seer
+Mox Jet
+Mox Emerald
+Savannah Lions
+Weaver of Blossoms
+Plains
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Viscera Seer.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Weaver of Blossoms.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Victim of Night.Cast(Bot2.Battlefield.Viscera Seer)
+! Bot1.Hand.Victim of Night.Cast(Bot2.Battlefield.Weaver of Blossoms)
+Bot1.Hand.Victim of Night.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Savannah Lions
+Bot1.Graveyard = Victim of Night
+Bot2.Battlefield.Count = 6

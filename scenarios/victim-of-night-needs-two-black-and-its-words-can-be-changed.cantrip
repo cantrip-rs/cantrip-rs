@@ -1,0 +1,46 @@
+# Victim of Night ({B}{B}): two mana with one black is refused. Bot2 then answers it with Artificial Evolution,
+# Zombie to Cat, so that it says "non-Vampire, non-Werewolf, non-Cat"; Bot2's Savannah Lions, a Cat, is no longer a
+# legal target, and the spell does nothing (CR 612.1, 608.2b).
+
+[Bot1 Deck]
+Victim of Night
+Mox Pearl
+Mox Jet
+Swamp
+Island x20
+
+[Bot2 Deck]
+Savannah Lions
+Mox Pearl
+Mox Sapphire
+Artificial Evolution
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Victim of Night.Cast(Bot2.Battlefield.Savannah Lions; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Victim of Night.Cast(Bot2.Battlefield.Savannah Lions)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Artificial Evolution.Cast(Stack.Victim of Night)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Zombie)
+Bot2.Modes(Cat)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Savannah Lions.Power = 2
+Bot1.Graveyard = Victim of Night
