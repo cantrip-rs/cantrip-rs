@@ -1,0 +1,36 @@
+# Artificial Evolution changes "Wizard" to "Goblin" in Stream of Unconsciousness on the stack: Bot1 controls Raging Goblin, its target, and
+# draws a card. Hand: 7 - 6 cards + 1 = 2.
+
+[Bot1 Deck]
+Gleemox x3
+Raging Goblin
+Stream of Unconsciousness
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Stream of Unconsciousness.Cast(Bot1.Battlefield.Raging Goblin)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Stream of Unconsciousness)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wizard)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Raging Goblin.Power = -3
+
+[Expect]
+Turn = 1
+Bot1.Hand.Count = 2
