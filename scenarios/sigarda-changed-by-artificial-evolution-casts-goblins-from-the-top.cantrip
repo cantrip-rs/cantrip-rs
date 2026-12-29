@@ -1,0 +1,53 @@
+# Sigarda's "Human" is a word of its text (CR 612.2): changed to Goblin, a Goblin on top of the library is cast from there
+# and a Human after it is not, with its {W} untapped.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Sigarda, Font of Blessings
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Artificial Evolution
+Goblin Cratermaker
+Elite Vanguard
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sigarda, Font of Blessings.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Sigarda, Font of Blessings)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Goblin)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Library.Goblin Cratermaker.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Top = Elite Vanguard
+! Bot1.Library.Elite Vanguard.Cast
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Goblin Cratermaker.Power = 2

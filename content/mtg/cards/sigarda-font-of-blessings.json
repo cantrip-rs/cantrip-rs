@@ -1,0 +1,11 @@
+{
+  "name": "Sigarda, Font of Blessings",
+  "manaCost": "{2}{G}{W}",
+  "type": "Legendary Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nOther permanents you control have hexproof.\nYou may look at the top card of your library any time.\nYou may cast Angel spells and Human spells from the top of your library.",
+  "keywords": [
+    "Flying"
+  ]
+}
