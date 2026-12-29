@@ -1,0 +1,13 @@
+{
+  "name": "Nighthawk Scavenger",
+  "manaCost": "{1}{B}{B}",
+  "type": "Creature — Vampire Rogue",
+  "power": "1+*",
+  "toughness": 3,
+  "oracleText": "Flying, deathtouch, lifelink\nNighthawk Scavenger's power is equal to 1 plus the number of card types among cards in your opponents' graveyards.",
+  "keywords": [
+    "Flying",
+    "Deathtouch",
+    "Lifelink"
+  ]
+}

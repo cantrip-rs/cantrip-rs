@@ -1,0 +1,57 @@
+# Nighthawk Scavenger: power 1 plus the card types among cards in your opponents' graveyards together, each counted once, in every
+# zone. Power 1 in hand with every graveyard empty; still 1 with only Bot1's own Black Lotus (artifact) in a graveyard. Bot2's
+# Bolt puts an instant and an artifact in Bot2's: 3. Bot3's Bolt kills Bot2's Grizzly Bears: instant and artifact are counted once
+# over both graveyards, and creature is added: 4.
+
+[Bot1 Deck]
+Black Lotus
+Nighthawk Scavenger
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Lightning Bolt
+Grizzly Bears
+Forest x20
+
+[Bot3 Deck]
+Black Lotus
+Lightning Bolt
+Forest x20
+
+[Actions]
+? Bot1.Hand.Nighthawk Scavenger.Power = 1
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Nighthawk Scavenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Nighthawk Scavenger.Power = 1
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Nighthawk Scavenger.Power = 3
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Nighthawk Scavenger.Power = 4
+Bot1.Battlefield.Nighthawk Scavenger.Toughness = 3
+Bot1.Battlefield.Nighthawk Scavenger.Keywords = Deathtouch; Flying; Lifelink
