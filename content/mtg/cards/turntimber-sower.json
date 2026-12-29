@@ -1,0 +1,8 @@
+{
+  "name": "Turntimber Sower",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Druid",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever one or more land cards are put into your graveyard from anywhere, create a 0/1 green Plant creature token.\n{G}, Sacrifice three creatures: Return target land card from your graveyard to your hand."
+}

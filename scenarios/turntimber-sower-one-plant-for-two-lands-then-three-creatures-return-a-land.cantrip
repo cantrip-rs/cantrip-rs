@@ -1,0 +1,59 @@
+# Millstone puts two land cards into Bot1's graveyard at once: one trigger, one Plant (CR 603.2c). Then Sower, Memnite and
+# the Plant are sacrificed to return the Forest.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Sol Ring
+Turntimber Sower
+Millstone
+Memnite
+Plains
+Forest
+Island
+Plains x20
+
+[Bot2 Deck]
+Plains x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Sower.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Millstone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Millstone.Activate(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield = Memnite; Millstone; Mox Emerald; Mox Ruby; Plant Token; Sol Ring; Turntimber Sower
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Turntimber Sower.Activate(Bot1.Graveyard.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Millstone; Mox Emerald; Mox Ruby; Sol Ring
+Bot1.Graveyard.Count = 4
+Stack.Count = 0
