@@ -1,0 +1,81 @@
+# Young Deathclaws: a Grizzly Bears card in your graveyard scavenges for {1}{G} and puts two +1/+1 counters on your
+# creature; a Memnite card for {0}, one counter; a Dryad Arbor card, with no mana cost, cannot (CR 702.97a, 202.1b); the
+# opponent's Grizzly Bears card has no scavenge.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Emerald
+Young Deathclaws
+Dryad Arbor
+Memnite
+Grizzly Bears
+Island x25
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Young Deathclaws.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Dryad Arbor.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dryad Arbor)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+! Bot2.Graveyard.Grizzly Bears.Activate
+[T5 Bot1.Main1]
+! Bot1.Graveyard.Dryad Arbor.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Graveyard.Grizzly Bears.Activate(Young Deathclaws)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Young Deathclaws.Counters.PlusOnePlusOne = 2
+Bot1.Graveyard.Memnite.Activate(Young Deathclaws)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Young Deathclaws.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Young Deathclaws.Power = 7
+Exile = Grizzly Bears; Memnite
+Bot1.Graveyard.Count = 2
