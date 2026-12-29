@@ -1,0 +1,33 @@
+# Bot1 declines, so its library is not shuffled. On turn 3 Maximus attacks into Memnite, and three of its four damage tramples over.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Maximus, Knight Apparent
+Vulshok Morningstar
+Lightning Greaves
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Maximus, Knight Apparent.Cast
+Bot1.Decline
+? Bot1.Shuffles = 0
+? Bot1.Hand = Island; Island; Lightning Greaves; Vulshok Morningstar
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Maximus, Knight Apparent > Bot2)
+Bot2.Block(Memnite > Maximus, Knight Apparent)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Graveyard = Memnite

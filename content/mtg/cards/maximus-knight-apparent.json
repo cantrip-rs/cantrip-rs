@@ -1,0 +1,11 @@
+{
+  "name": "Maximus, Knight Apparent",
+  "manaCost": "{3}{R}",
+  "type": "Legendary Creature — Human Knight",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nWhen Maximus enters, you may search your library for an Equipment card with mana value 2, reveal it, put it into your hand, then shuffle.\n{1}, Sacrifice an artifact: You get {E}{E} (two energy counters).",
+  "keywords": [
+    "Trample"
+  ]
+}
