@@ -1,0 +1,59 @@
+# Pteramander {U} (1/1 flying). "{7}{U}: Adapt 4" costs {1} less for each instant and sorcery card in your graveyard (CR 601.2f).
+# Divination in the graveyard makes it cost seven: refused with six Islands on turn 11, paid exactly with seven on turn 13 (CR 701.46a).
+
+[Bot1 Deck]
+Pteramander
+Divination
+Island x5
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pteramander.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Battlefield.Pteramander.Activate(Ability: Adapt; Mana: short)
+? Bot1.Battlefield.Pteramander.Counters.PlusOnePlusOne = (absent)
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Pteramander.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Pteramander.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Pteramander.Power = 5
+Bot1.Battlefield.Pteramander.Toughness = 5
+Bot1.Graveyard = Divination
+Bot1.Battlefield.Pteramander.Keywords = Flying

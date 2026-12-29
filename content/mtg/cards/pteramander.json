@@ -1,0 +1,11 @@
+{
+  "name": "Pteramander",
+  "manaCost": "{U}",
+  "type": "Creature — Salamander Drake",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\n{7}{U}: Adapt 4. This ability costs {1} less to activate for each instant and sorcery card in your graveyard. (If this creature has no +1/+1 counters on it, put four +1/+1 counters on it.)",
+  "keywords": [
+    "Flying"
+  ]
+}

@@ -1,0 +1,60 @@
+# Pteramander {U} (1/1 flying Salamander Drake). Its "{7}{U}: Adapt 4" costs {1} less for each instant or sorcery card in your
+# graveyard (CR 601.2f). Lightning Bolt goes to the graveyard on turn 3, so the adapt costs seven. On turn 13, with seven lands
+# (six Islands and a Mountain), it is paid exactly and puts four counters on it. A reduction that ignored instants would cost
+# eight, and seven lands would be refused.
+
+[Bot1 Deck]
+Pteramander
+Lightning Bolt
+Island
+Mountain
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pteramander.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Pteramander.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Pteramander.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Pteramander.Power = 5
+Bot1.Battlefield.Pteramander.Toughness = 5
+Bot1.Battlefield.Pteramander.Keywords = Flying
+Bot1.Graveyard = Lightning Bolt
