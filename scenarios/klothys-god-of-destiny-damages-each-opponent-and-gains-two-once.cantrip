@@ -1,0 +1,38 @@
+# Klothys, God of Destiny in a game of three: a nonland card exiled means "you gain 2 life and Klothys deals 2 damage to
+# each opponent". Bot2 and Bot3 each take 2, and Bot1 gains 2 life, not 2 for each.
+
+[Bot1 Deck]
+Black Lotus
+Mountain
+Klothys, God of Destiny
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Klothys, God of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Target(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Exile = Black Lotus

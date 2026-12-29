@@ -1,0 +1,82 @@
+# Klothys, God of Destiny is not a creature while Bot1's devotion to red and green is below seven (CR 700.5, 613.1d). Mox Ruby,
+# Mox Emerald and Mountain pay for Klothys on turn one: devotion 2 (its {R} and {G}). Two Llanowar Elves on turn three and two more
+# on turn five make 6: still an Enchantment. One more Elves on turn seven makes 7, and Klothys is a 4/5 creature. No card is in a
+# graveyard, so its first-main trigger has no target and is never on the stack.
+
+[Bot1 Deck]
+Mountain
+Forest
+Mox Ruby
+Mox Emerald
+Klothys, God of Destiny
+Llanowar Elves
+Llanowar Elves
+Llanowar Elves
+Llanowar Elves
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Klothys, God of Destiny.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Klothys, God of Destiny.Types = Enchantment
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Klothys, God of Destiny.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Klothys, God of Destiny.Types = Enchantment
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Klothys, God of Destiny.Types = Enchantment; Creature
+
+[Expect]
+Bot1.Battlefield.Klothys, God of Destiny.Types = Enchantment; Creature
+Bot1.Battlefield.Klothys, God of Destiny.Power = 4
+Bot1.Battlefield.Klothys, God of Destiny.Toughness = 5
+Bot1.Battlefield.Klothys, God of Destiny.Keywords = Indestructible
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0
