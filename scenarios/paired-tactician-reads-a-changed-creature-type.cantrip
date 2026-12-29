@@ -1,0 +1,48 @@
+# Paired Tactician whose word Warrior Artificial Evolution has made Bear (CR 612.2): attacking with Battershield Warrior does not trigger
+# it, attacking with Grizzly Bears does.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Paired Tactician
+Grizzly Bears
+Battershield Warrior
+Artificial Evolution
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Paired Tactician.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battershield Warrior.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Paired Tactician; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Warrior)
+Bot1.Modes(Bear)
+[T3 Bot1.Main1]
+Bot1.Attack(Paired Tactician > Bot2; Battershield Warrior > Bot2)
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Attack(Paired Tactician > Bot2; Grizzly Bears > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Paired Tactician.Counters.PlusOnePlusOne = 1
+Stack.Count = 0
