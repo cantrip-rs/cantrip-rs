@@ -1,0 +1,57 @@
+# Defiant Salvager ({2}{B}, 2/2) is cast on turn 5. Scute Mob ({G}) is cast on turn 7. On turn 9 (sorcery speed) Bot1 sacrifices the
+# Scute Mob to put a +1/+1 counter on the Salvager: it becomes a 3/3 and the Scute Mob is in the graveyard.
+
+[Bot1 Deck]
+Forest
+Swamp x3
+Defiant Salvager
+Scute Mob
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Defiant Salvager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Defiant Salvager.Activate(Sacrifice: Scute Mob)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Defiant Salvager.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Defiant Salvager.Power = 3
+Bot1.Graveyard = Scute Mob
+Stack.Count = 0

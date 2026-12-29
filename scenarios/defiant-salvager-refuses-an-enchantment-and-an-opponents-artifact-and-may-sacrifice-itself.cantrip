@@ -1,0 +1,42 @@
+# Defiant Salvager's cost takes neither Bot1's Omniscience (no artifact or creature) nor Bot2's Memnite. It does take the Salvager itself,
+# whose ability then has nothing to put the counter on.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Defiant Salvager
+Memnite
+Island
+Island
+Island x20
+[Bot2 Deck]
+Memnite
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Defiant Salvager.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Defiant Salvager.Activate
+! Bot1.Choose(Bot1.Battlefield.Omniscience)
+! Bot1.Choose(Bot2.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Defiant Salvager)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Defiant Salvager = (absent)
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0

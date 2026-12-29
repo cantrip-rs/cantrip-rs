@@ -1,0 +1,58 @@
+# Defiant Salvager is cast on turn 5 and Scute Mob on turn 7. On turn 10 (Bot2's turn) Bot1 tries to sacrifice the Scute Mob for a counter: the
+# ability is sorcery speed, so it is refused. Salvager stays a 2/2 and the Scute Mob stays on the battlefield.
+
+[Bot1 Deck]
+Forest
+Swamp x3
+Defiant Salvager
+Scute Mob
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Defiant Salvager.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T10 Bot2.Main1]
+Bot2.Pass
+! Bot1.Battlefield.Defiant Salvager.Activate(Sacrifice: Scute Mob)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Defiant Salvager.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Defiant Salvager.Power = 2
+Bot1.Battlefield.Scute Mob.Power = 1
+Stack.Count = 0
