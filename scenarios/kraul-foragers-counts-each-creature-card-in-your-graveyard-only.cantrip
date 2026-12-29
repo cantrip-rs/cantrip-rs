@@ -1,0 +1,54 @@
+# Kraul Foragers cast by Bot1 on turn 3. Bot1's graveyard holds two Memnites (killed by Forked Bolt), so undergrowth gains 2 (20 -> 22). Forked
+# Bolt, Lightning Bolt and Black Lotus there are not creature cards, and the Memnite in Bot2's graveyard is not Bot1's.
+
+[Bot1 Deck]
+Mountain
+Forest
+Memnite x2
+Forked Bolt
+Black Lotus
+Kraul Foragers
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Mountain
+Memnite
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Forked Bolt.Cast
+Bot1.Divide(Memnite#1: 1; Memnite#2: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Memnite; Forked Bolt
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Memnite)
+[T3 Bot1.Main1]
+? Bot2.Graveyard = Memnite; Lightning Bolt
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kraul Foragers.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot1.Battlefield.Kraul Foragers.Power = 4
+Bot1.Battlefield.Kraul Foragers.Toughness = 4

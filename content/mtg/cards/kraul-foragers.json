@@ -1,0 +1,8 @@
+{
+  "name": "Kraul Foragers",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Insect Scout",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Undergrowth — When this creature enters, you gain 1 life for each creature card in your graveyard."
+}
