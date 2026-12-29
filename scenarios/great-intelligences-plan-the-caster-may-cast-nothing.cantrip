@@ -1,0 +1,37 @@
+# Great Intelligence's Plan: Bot2 lets Bot1 cast a spell for free, and Bot1 may decline: Memnite and Hill Giant stay in its hand.
+
+[Bot1 Deck]
+Gleemox x6
+Great Intelligence's Plan
+Hill Giant
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Black)
+Bot1.Hand.Great Intelligence's Plan.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Modes(2)
+Bot1.Choose()
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Count = 6
+Bot1.Hand.Count = 3
+Bot2.Hand.Count = 7
