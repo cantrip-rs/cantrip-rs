@@ -1,0 +1,8 @@
+{
+  "name": "Davvol, Evincar of Rath",
+  "manaCost": "{2}{B}{G}",
+  "type": "Legendary Creature — Phyrexian Noble",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another creature you control enters, you lose 1 life and add {B}."
+}
