@@ -1,0 +1,8 @@
+{
+  "name": "Skanos Dragonheart",
+  "manaCost": "{4}{G}",
+  "type": "Legendary Creature — Dragon Ranger",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever Skanos Dragonheart attacks, it gets +X/+X until end of turn, where X is the greatest power among other Dragons you control and Dragon cards in your graveyard.\nChoose a Background (You can have a Background as a second commander.)"
+}

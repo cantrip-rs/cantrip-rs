@@ -1,0 +1,87 @@
+# "It gets +X/+X until end of turn, where X is the greatest power among other Dragons you control and Dragon cards in your
+# graveyard." With none but itself it stays 4/4 though Bot2 has a Dragon; with only the Dragon Whelp (2) in Bot1's graveyard it is
+# 6/6; with Shivan Dragon (5) on the battlefield too it is 9/9.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Skanos Dragonheart
+Lightning Bolt
+Dragon Whelp
+Shivan Dragon
+Black Lotus
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Shivan Dragon
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Skanos Dragonheart.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Skanos Dragonheart > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skanos Dragonheart.Power = 4
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Dragon Whelp.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Dragon Whelp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Whelp = (absent)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Skanos Dragonheart > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skanos Dragonheart.Power = 6
+? Bot1.Battlefield.Skanos Dragonheart.Toughness = 6
+[T7 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Shivan Dragon.Cast
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Skanos Dragonheart > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Skanos Dragonheart.Power = 9
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Skanos Dragonheart.Power = 4
