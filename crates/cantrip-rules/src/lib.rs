@@ -286,6 +286,8 @@ mod each_opponent_target_tests;
 #[cfg(test)]
 mod divided_activation_tests;
 #[cfg(test)]
+mod random_target_tests;
+#[cfg(test)]
 mod waterbend_x_tests;
 #[cfg(test)]
 mod x_and_kicks_tests;

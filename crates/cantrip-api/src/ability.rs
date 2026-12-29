@@ -1392,8 +1392,9 @@ impl TargetSpec {
         TargetSpec { opponent_chooses: true, ..self }
     }
 
-    /// "Target [thing] chosen at random" (CR 115.1, 603.3d): the same slot of a triggered ability, its one target chosen by the
-    /// game (`TargetSpec::at_random`). Scab-Clan Giant's "target creature an opponent controls chosen at random".
+    /// "Target [thing] chosen at random" (CR 115.1, 602.2b, 603.3d): the same slot of a triggered or activated ability, its
+    /// one target chosen by the game (`TargetSpec::at_random`). Scab-Clan Giant's "target creature an opponent controls chosen at
+    /// random" and Goblin Test Pilot's "any target chosen at random".
     pub const fn chosen_at_random(self) -> TargetSpec {
         TargetSpec { at_random: true, ..self }
     }
