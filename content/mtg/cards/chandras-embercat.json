@@ -1,0 +1,8 @@
+{
+  "name": "Chandra's Embercat",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Elemental Cat",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Add {R}. Spend this mana only to cast an Elemental spell or a Chandra planeswalker spell."
+}
