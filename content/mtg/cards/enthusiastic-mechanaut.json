@@ -1,0 +1,11 @@
+{
+  "name": "Enthusiastic Mechanaut",
+  "manaCost": "{U}{R}",
+  "type": "Artifact Creature — Goblin Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flying\nArtifact spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Flying"
+  ]
+}

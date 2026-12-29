@@ -1,0 +1,78 @@
+# Enthusiastic Mechanaut (CR 601.2f, 118.7a): a flying 2/2 whose controller's artifact spells cost {1} less. Turn 1: Mox
+# Sapphire and Mox Ruby pay {U}{R} for it, and Mind Stone ({2}) is then paid with one Mox. The black Walking Corpse ({1}{B}) is
+# not reduced: two Moxen, nothing left (cast on turn 5). Turn 2: Bot2's Mind Stone costs it the whole {2}. Turn 5: Bot2's
+# Grizzly Bears can't block the flying Mechanaut (CR 509.1b, 702.9b).
+
+[Bot1 Deck]
+Enthusiastic Mechanaut
+Mox Sapphire
+Mox Ruby
+Mind Stone
+Mox Jet
+Mox Pearl
+Walking Corpse
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Jet
+Mind Stone
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Enthusiastic Mechanaut.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mind Stone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Mind Stone.Cast
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Walking Corpse.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Enthusiastic Mechanaut > Bot2)
+! Bot2.Block(Grizzly Bears > Enthusiastic Mechanaut)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Enthusiastic Mechanaut.Types = Artifact; Creature
+Bot1.Battlefield.Enthusiastic Mechanaut.Subtypes = Artificer; Goblin
+Bot1.Battlefield.Enthusiastic Mechanaut.Power = 2
+Bot1.Battlefield.Mind Stone.Tapped = false
+Bot2.Life = 18
