@@ -1,0 +1,67 @@
+# Deadly Tempest (CR 701.8a): all creatures die and each player loses life for those they controlled. Bot1 controls two
+# Memnites and Bot2's Grizzly Bears (taken with Act of Treason), so Bot1 loses 3; Bot2 controls one Memnite and an
+# indestructible Darksteel Myr, which is not destroyed (the card's ruling), so Bot2 loses 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Mox Pearl
+Memnite
+Memnite
+Act of Treason
+Deadly Tempest
+Mountain x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Sapphire
+Memnite
+Grizzly Bears
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Deadly Tempest.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 19
+Bot2.Battlefield.Darksteel Myr.Power = 0
+Bot1.Battlefield.Count = 3
