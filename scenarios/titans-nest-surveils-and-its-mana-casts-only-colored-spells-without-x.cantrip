@@ -1,0 +1,64 @@
+# Titans' Nest, {1}{B}{G}{U}: each of Bot1's upkeeps surveils 1 (the Memnite into the graveyard, then the Forest kept on top),
+# and Bot2's does not. Exiling a card from Bot1's graveyard, with no tap and any number of times, adds {C} that casts no colorless
+# spell (Sol Ring) and none with {X} in its mana cost, though X be 0 (Drain Life, {X}{1}{B}, the Swamp giving the {B}).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Jet
+Black Lotus
+Titans' Nest
+Sol Ring
+Drain Life
+Memnite
+Swamp
+Forest
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Titans' Nest.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Titans' Nest.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Upkeep]
+Bot1.Arrange( | Memnite)
+[T3 Bot1.Main1]
+? Bot1.Graveyard = Memnite; Black Lotus
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+[T3 Bot1.Main2]
+Bot1.Battlefield.Titans' Nest.Activate
+Bot1.Choose(Black Lotus)
+? Stack.Count = 0
+? Bot1.Mana = {C} (ColoredSpellsWithoutX)
+! Bot1.Hand.Sol Ring.Cast(Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Drain Life.Cast(Mana: short)
+Bot1.Battlefield.Titans' Nest.Activate
+Bot1.Choose(Memnite)
+? Exile = Black Lotus; Memnite
+! Bot1.Battlefield.Titans' Nest.Activate
+[T5 Bot1.Upkeep]
+Bot1.Arrange(Forest | )
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Titans' Nest.Types = Enchantment
+Bot1.Hand = Sol Ring; Drain Life; Forest
+Bot1.Graveyard.Count = 0

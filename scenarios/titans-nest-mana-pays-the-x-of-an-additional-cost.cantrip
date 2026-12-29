@@ -1,0 +1,43 @@
+# Titans' Nest's {C} casts "a spell that's one or more colors without {X} in its mana cost": the {X} of Thieving Skydiver's kicker
+# is an additional cost's (the 2020-04-17 ruling), so two of it pay the {1} of {1}{U} and X = 1, and the Island the {U}.
+
+[Bot1 Deck]
+Black Lotus
+Lotus Petal
+Mox Sapphire
+Titans' Nest
+Island
+Thieving Skydiver
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Lotus Petal.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Lotus Petal.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Titans' Nest.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+Bot1.Battlefield.Titans' Nest.Activate
+Bot1.Choose(Black Lotus)
+Bot1.Battlefield.Titans' Nest.Activate
+Bot1.Choose(Lotus Petal)
+? Bot1.Mana = {C}{C} (ColoredSpellsWithoutX)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thieving Skydiver.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Stack = Thieving Skydiver
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Thieving Skydiver.Power = 2
+Exile = Black Lotus; Lotus Petal

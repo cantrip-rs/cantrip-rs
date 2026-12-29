@@ -1,0 +1,6 @@
+{
+  "name": "Titans' Nest",
+  "manaCost": "{1}{B}{G}{U}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\nExile a card from your graveyard: Add {C}. Spend this mana only to cast a spell that's one or more colors without {X} in its mana cost."
+}
