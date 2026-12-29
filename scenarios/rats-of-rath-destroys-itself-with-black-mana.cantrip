@@ -1,0 +1,43 @@
+# Rats of Rath: "{B}: Destroy target artifact, creature, or land you control." The Rats are a creature that is not an artifact, and they target
+# themselves with {B} from Mox Jet on turn three. Only an artifact, creature or land you control is a legal target (CR 602.2, 115.1, 701.8a),
+# so a creature that is not an artifact must be destroyed by the ability.
+
+[Bot1 Deck]
+Rats of Rath
+Mox Jet
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rats of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Rats of Rath.Activate(Bot1.Battlefield.Rats of Rath)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield = Mox Jet; Mox Pearl
+Bot1.Graveyard = Rats of Rath
+Bot2.Battlefield.Count = 0
