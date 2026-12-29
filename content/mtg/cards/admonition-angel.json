@@ -1,0 +1,11 @@
+{
+  "name": "Admonition Angel",
+  "manaCost": "{3}{W}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Flying\nLandfall — Whenever a land you control enters, you may exile target nonland permanent other than this creature.\nWhen this creature leaves the battlefield, return all cards exiled with it to the battlefield under their owners' control.",
+  "keywords": [
+    "Flying"
+  ]
+}
