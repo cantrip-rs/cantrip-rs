@@ -1,0 +1,47 @@
+# "Counter target spell. Its controller loses 3 life and you gain 3 life." (CR 701.6a, 119.3): Bot1 casts Punish Ignorance on turn 4
+# against the Lightning Bolt Bot2 aims at Bot1. The Bolt is countered, Bot2 (its controller) drops to 17, and Bot1 rises to 23.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Punish Ignorance
+Island
+Island x25
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Punish Ignorance.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 17
+Bot1.Graveyard = Punish Ignorance
+Bot2.Graveyard = Lightning Bolt

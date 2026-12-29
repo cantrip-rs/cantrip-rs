@@ -1,0 +1,6 @@
+{
+  "name": "Punish Ignorance",
+  "manaCost": "{W}{U}{U}{B}",
+  "type": "Instant",
+  "oracleText": "Counter target spell. Its controller loses 3 life and you gain 3 life."
+}
