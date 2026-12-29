@@ -6071,6 +6071,13 @@ impl CardDef {
         self.kicker.is_some() || matches!(self.optional_cost, Some(OptionalCost { kicker: true, .. }))
     }
 
+    /// Whether the card prints a kicker ability (CR 702.33a), multikicker being one (CR 702.33c). Its text says so, not its costs: buyback,
+    /// offspring, squad, replicate and a waterbend option are `CardDef::kicker`s too, and paying none of them is kicking the spell (CR
+    /// 702.33d).
+    pub fn prints_kicker(&self) -> bool {
+        self.text.lines().any(|line| line.starts_with("Kicker") || line.starts_with("Multikicker"))
+    }
+
     /// The keywords the card prints: those it lists, morph or disguise where it prints a way of that keyword (CR 702.37a,
     /// 702.168a; `WayKind::Morph`, `Megamorph`, `Disguise`), which the way holds the cost of, and suspend where it prints one
     /// (CR 702.62a; `suspend`, which holds its number and cost),

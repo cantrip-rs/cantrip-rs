@@ -211,6 +211,7 @@ fn mana_for_colorless_things_pays_colorless_spells_abilities_of_colorless_perman
         card: ObjectId::NONE,
         flashback: false,
         face_down: false,
+        kicked: false,
         symbols,
     };
     let ability = |colors, on_battlefield, symbols| ManaPayment::Ability {
@@ -220,6 +221,7 @@ fn mana_for_colorless_things_pays_colorless_spells_abilities_of_colorless_perman
         on_battlefield,
         equip: false,
         class_level: false,
+        power_up: false,
         symbols,
     };
     for (payment, any, spells) in [

@@ -480,6 +480,19 @@ pub enum ManaSpendFilterView {
     /// a legendary creature spell" (CR 106.6; The Ringhart Crest). No subtype beside it is a chosen type never chosen: the second
     /// half alone.
     SubtypeCreatureSpellsOrLegendaryCreatureSpells,
+    /// Only to cast kicked spells: "spend this mana only to cast kicked spells" (CR 106.6, 702.33d; Elfhame Druid).
+    KickedSpells,
+    /// Only to cast an instant or sorcery spell or a kicked spell (Volshe Tideturner).
+    InstantOrSorcerySpellsOrKickedSpells,
+    /// Only to cast spells of two or more colors: "spend this mana only to cast a multicolored spell" (CR 105.2b; Pillar of the Paruns).
+    MulticoloredSpells,
+    /// Only to activate power-up abilities, whatever has them (Quinjet Technician).
+    PowerUpAbilities,
+    /// Anything but casting spells: "this mana can't be spent to cast spells" (Thran Turbine).
+    NotSpells,
+    /// Only to cast colorless spells or to activate abilities of any source: "spend this mana only to cast a colorless spell or to
+    /// activate an ability" (Sage of the Unknowable).
+    ColorlessSpellsOrAnyAbility,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

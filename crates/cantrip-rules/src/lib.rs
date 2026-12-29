@@ -376,6 +376,8 @@ mod instant_sorcery_entering_tests;
 #[cfg(test)]
 mod flashback_cost_tests;
 #[cfg(test)]
+mod kicked_mana_tests;
+#[cfg(test)]
 mod instructing_tests;
 #[cfg(test)]
 mod search_once_tests;

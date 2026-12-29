@@ -98,5 +98,5 @@ pub fn spell_was_kicked(q: &dyn Query, spell: ObjectId) -> bool {
 /// Whether `id` prints a kicker ability on the face its card shows, or was cast as (CR 702.33a), multikicker being one (CR 702.33c):
 /// "card with a kicker ability". Murasa Sproutling prints it, and `spell_was_kicked` asks it of a spell.
 pub fn prints_a_kicker(q: &dyn Query, id: ObjectId) -> bool {
-    q.card(q.card_table().current(q.obj(id))).text.lines().any(|line| line.starts_with("Kicker") || line.starts_with("Multikicker"))
+    q.card(q.card_table().current(q.obj(id))).prints_kicker()
 }
