@@ -1194,16 +1194,16 @@ fn put_land_onto_battlefield(g: &mut dyn Game, card: ObjectId, tapped: bool) -> 
 /// library, `None` when the library is empty and nothing is looked at; one that was not put anywhere is still there. Mobile
 /// Homestead prints it as it is; `look_at_top_land_onto_battlefield_else_hand` adds the card going to the hand.
 pub fn look_at_top_may_put_land_onto_battlefield(g: &mut dyn Game, item: &StackItem, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
-    look_at_top_may_put_onto_battlefield(g, item, CardType::Land, Purpose::Optional, tapped)
+    look_at_top_may_put_onto_battlefield(g, item, |c| c.is(CardType::Land), Purpose::Optional, tapped)
 }
 
-/// `look_at_top_may_put_land_onto_battlefield` for a card of the type `kind`, asked as `purpose`.
-fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, kind: CardType, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
+/// `look_at_top_may_put_land_onto_battlefield` for a card `wanted` says qualifies, asked as `purpose`.
+fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, wanted: impl Fn(&Chars) -> bool, purpose: Purpose, tapped: bool) -> Result<Option<ObjectId>, Suspend> {
     let looked = top_of_library(g, item.controller, 1);
     g.look_at(item.controller, &looked);
     g.end_sentence();
     let Some(&top) = looked.first() else { return Ok(None) };
-    if crate::effects::ask_may(g, item.controller, item.object, purpose)? && g.chars(top).is(kind) {
+    if crate::effects::ask_may(g, item.controller, item.object, purpose)? && wanted(&g.chars(top)) {
         g.put_onto_battlefield(top, item.controller, tapped)?;
     }
     g.end_sentence();
@@ -1218,11 +1218,24 @@ fn look_at_top_may_put_onto_battlefield(g: &mut dyn Game, item: &StackItem, kind
 /// (Grafdigger's Cage), which nobody put anywhere. An empty library does nothing. Believe (Reason // Believe) prints it of a
 /// creature card, and `look_at_top_land_onto_battlefield_else_hand`'s cards of a land.
 pub fn look_at_top_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, kind: CardType, purpose: Purpose, tapped: bool) -> Result<(), Suspend> {
-    if let Some(top) = look_at_top_may_put_onto_battlefield(g, item, kind, purpose, tapped)? {
-        // A card that left the library is a new object, which this does not name (CR 400.7).
+    let looked = look_at_top_may_put_onto_battlefield(g, item, |c| c.is(kind), purpose, tapped)?;
+    looked_at_card_into_hand(g, looked);
+    Ok(())
+}
+
+/// `look_at_top_onto_battlefield_else_hand` of a permanent card (CR 110.4a). N'Yami-Class Mother Ship prints it.
+pub fn look_at_top_permanent_onto_battlefield_else_hand(g: &mut dyn Game, item: &StackItem, purpose: Purpose, tapped: bool) -> Result<(), Suspend> {
+    let looked = look_at_top_may_put_onto_battlefield(g, item, crate::targets::is_permanent_card, purpose, tapped)?;
+    looked_at_card_into_hand(g, looked);
+    Ok(())
+}
+
+/// The card looked at, if it is still in the library, into its owner's hand: one that left it is a new object, which this does not
+/// name (CR 400.7).
+fn looked_at_card_into_hand(g: &mut dyn Game, looked: Option<ObjectId>) {
+    if let Some(top) = looked {
         g.return_to_hand(&[top]);
     }
-    Ok(())
 }
 
 /// `look_at_top_onto_battlefield_else_hand` of a land card. Risen Reef and Fecund Greenshell (tapped) and Wickerfolk Thresher
