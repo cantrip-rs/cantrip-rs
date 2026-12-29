@@ -11,7 +11,7 @@ fn opponents_cant_cast_during_combat(q: &dyn Query, asker: &Asker, caster: Playe
 /// opponents who have since left the game counts too.
 fn convert_for_mana(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     if convert::may_convert_self(g, item)? {
-        let lost: u32 = g.state().opponents_ever(item.controller).map(|p| g.history().life_lost(p)).sum();
+        let lost: u32 = history::life_lost_by_opponents_this_turn(g.state(), g.history(), item.controller);
         g.add_mana(item.controller, Mana::C, lost);
     }
     Ok(())

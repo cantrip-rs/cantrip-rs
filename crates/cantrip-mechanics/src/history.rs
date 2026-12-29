@@ -820,6 +820,14 @@ pub fn itself_while_it_entered_this_turn(view: &dyn LayerQuery, source: ObjectId
     source == affected && this_entered_this_turn(view, source)
 }
 
+/// "The life your opponents have lost this turn" (CR 119.3): every point each of `player`'s opponents has lost, whatever they
+/// gained, one who has left the game since included (CR 800.4i). Bloodsoaked Insight, Neheb, the Eternal, Megatron, Tyrant,
+/// Florian, Voldaren Scion and Abaddon the Despoiler ask it.
+/// Asked with the state and the history, which a static ability has too (`LayerQuery`, Abaddon's).
+pub fn life_lost_by_opponents_this_turn(state: &GameState, history: History<'_>, player: PlayerId) -> u32 {
+    state.opponents_ever(player).map(|p| history.life_lost(p)).sum()
+}
+
 /// How many of `player`'s opponents have lost life this turn (spectacle's "an opponent lost life this turn", Drill
 /// Bit; Kaito, Bane of Nightmares counts them), one who has left the game since included (CR 800.4i; Kaito's ruling).
 pub fn opponents_who_lost_life_this_turn(q: &dyn Query, player: PlayerId) -> usize {

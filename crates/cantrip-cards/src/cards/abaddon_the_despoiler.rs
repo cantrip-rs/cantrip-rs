@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{obj_cast_from_your_hand, statics, triggers};
+use cantrip_mechanics::{history, obj_cast_from_your_hand, statics, triggers};
 use cantrip_oracle as oracle;
 
 /// "During your turn, spells you cast from your hand with mana value X or less ... where X is the total amount of life your
@@ -12,7 +12,7 @@ fn cheap_enough_spell_you_cast_from_your_hand_on_your_turn(view: &dyn LayerQuery
     s.turn.active == you
         && obj_cast_from_your_hand(s.obj(affected), you)
         && statics::spell_you_cast(view, source, affected)
-        && view.mana_value(affected, chars) <= s.opponents_ever(you).map(|p| view.history().life_lost(p)).sum::<u32>()
+        && view.mana_value(affected, chars) <= history::life_lost_by_opponents_this_turn(s, view.history(), you)
 }
 
 pub static CARD: CardDef = CardDef {

@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, library, select, top_of_library, triggers};
+use cantrip_mechanics::{choose, history, library, select, top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 /// "Look at the top X cards of your library, where X is the total amount of life your opponents lost this turn. Exile one of those cards
@@ -9,7 +9,7 @@ use cantrip_oracle as oracle;
 /// reach exile may be played.
 fn look_at_top_x_exile_one_to_play(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let you = item.controller;
-    let lost: u32 = g.state().opponents_ever(you).map(|p| g.history().life_lost(p)).sum();
+    let lost: u32 = history::life_lost_by_opponents_this_turn(g.state(), g.history(), you);
     let looked = top_of_library(g, you, lost as usize);
     g.look_at(you, &looked);
     let chosen = choose::select(g, you, item.object, Purpose::Exile, looked.clone(), select::cards(select::exactly(1)))?;
