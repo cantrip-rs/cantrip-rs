@@ -1,0 +1,5 @@
+{
+  "name": "Axgard Armory",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\n{T}: Add {W}.\n{1}{R}{R}{W}, {T}, Sacrifice this land: Search your library for an Aura card and/or an Equipment card, reveal them, put them into your hand, then shuffle."
+}
