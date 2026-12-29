@@ -1,0 +1,38 @@
+# Gray Ogre (2/2) attacks and takes 3 from Razorgrass Ambush. The other copy is played as Razorgrass Field, paying 3 life so it
+# enters untapped, and adds {W} at once.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Razorgrass Ambush
+Razorgrass Ambush
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Forest x20
+
+[Actions]
+Bot1.Hand.Razorgrass Ambush.Play(Ability: back face)
+Bot1.Accept
+? Bot1.Life = 17
+? Bot1.Battlefield.Razorgrass Field.Tapped = false
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Gray Ogre > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Razorgrass Field.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Razorgrass Ambush.Cast(Gray Ogre)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Graveyard = Gray Ogre; Black Lotus
+Bot1.Life = 17

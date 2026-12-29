@@ -1,0 +1,12 @@
+{
+  "name": "Razorgrass Ambush",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Razorgrass Ambush deals 3 damage to target attacking or blocking creature.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Razorgrass Field",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {W}."
+  }
+}
