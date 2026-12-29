@@ -67,6 +67,11 @@ pub fn devotion_in_layers(q: &dyn LayerQuery, player: PlayerId, colors: ColorSet
         .sum()
 }
 
+/// The colors a text that names `COLORS`, a bit set of `Color`s, names with the words it has now (CR 612.2).
+fn named<const COLORS: u8>(words: Words) -> ColorSet {
+    ColorSet(COLORS).iter().fold(ColorSet::NONE, |set, color| set.with(words.color(color)))
+}
+
 /// "As long as your devotion to [`COLORS`] is less than `N`, [this] isn't a creature" (CR 700.5, 613.1d): the source alone,
 /// while its controller's devotion to the colors - a bit set of `Color`s, `1 << Color::Red as u8`, two for a two-color God -
 /// is below `N`, each color word read through the source's text (CR 612). It is asked whenever characteristics are worked
@@ -75,9 +80,7 @@ fn devotion_below<const COLORS: u8, const N: u32>(q: &dyn LayerQuery, source: Ob
     if source != affected {
         return false;
     }
-    let words = q.words(source);
-    let colors = ColorSet(COLORS).iter().fold(ColorSet::NONE, |set, color| set.with(words.color(color)));
-    devotion_in_layers(q, q.controller(source), colors) < N
+    devotion_in_layers(q, q.controller(source), named::<COLORS>(q.words(source))) < N
 }
 
 /// "As long as your devotion to [`COLORS`] is less than `N`, [this] isn't a creature." (CR 700.5, 613.1d, layer 4): it
@@ -88,4 +91,12 @@ fn devotion_below<const COLORS: u8, const N: u32>(q: &dyn LayerQuery, source: Ob
 /// (Athreos, God of Passage: white and black, seven).
 pub const fn not_a_creature_below<const COLORS: u8, const N: u32>(text: &'static str) -> StaticDef {
     static_ability(Layer::Type, devotion_below::<COLORS, N>, not_a_creature, text)
+}
+
+/// "This spell costs {X} less to cast, where X is your devotion to [`COLORS`]" (CR 601.2f, 118.7a, 700.5): X is counted as the
+/// total cost is determined, from the permanents the caster controls (the spell itself is not one of them), each color word read
+/// through the spell's text (CR 612). It takes off generic mana alone. `COLORS` is a bit set of `Color`s, `1 << Color::Black as u8` for
+/// black. Marshmist Titan and Drag to the Underworld (black) and Daybreak Chimera (white) print it.
+pub fn less_by_devotion_to<const COLORS: u8>(q: &dyn Query, spell: ObjectId, player: PlayerId, _: Costed, _: &[Target]) -> CostDelta {
+    CostDelta::less(devotion_to_colors(q, player, named::<COLORS>(q.words(spell))))
 }
