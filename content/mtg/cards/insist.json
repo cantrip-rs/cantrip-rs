@@ -1,0 +1,6 @@
+{
+  "name": "Insist",
+  "manaCost": "{G}",
+  "type": "Sorcery",
+  "oracleText": "The next creature spell you cast this turn can't be countered.\nDraw a card."
+}
