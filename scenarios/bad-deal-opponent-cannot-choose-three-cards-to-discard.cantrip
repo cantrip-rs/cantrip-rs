@@ -1,0 +1,47 @@
+# Bad Deal's "each opponent discards two cards": with the same turn-1 setup, Bot2 cannot choose three cards for the discard (the
+# choice is refused), and once it names two the spell finishes; Bot2 keeps the other five.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Pearl
+Bad Deal
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Mountain
+Forest
+Plains
+Island
+Swamp
+Mountain
+Island
+Mountain x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bad Deal.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot2.Choose(Mountain; Forest; Plains)
+Bot2.Choose(Mountain; Forest)
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2

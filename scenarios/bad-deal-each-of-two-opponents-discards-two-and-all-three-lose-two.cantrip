@@ -1,0 +1,42 @@
+# Bad Deal with three players: "each opponent" is Bot2 and Bot3, who choose in turn order (CR 101.4) and discard together, so Bot2's cards
+# are still in hand as Bot3 chooses. Each of the three players loses 2 life.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Mox Jet
+Mox Pearl
+Bad Deal
+Island x30
+
+[Bot2 Deck]
+Mountain x30
+
+[Bot3 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Bad Deal.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Mountain; Mountain)
+? Bot2.Hand.Count = 7
+Bot3.Choose(Forest; Forest)
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
+Bot3.Life = 18
+Bot2.Graveyard = Mountain; Mountain
+Bot3.Graveyard = Forest; Forest
+Bot2.Hand.Count = 5
+Bot3.Hand.Count = 5
