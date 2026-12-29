@@ -1,0 +1,42 @@
+# Fight to the Death, ruling: a creature that blocked stays a blocking creature though the attacker it blocked has
+# left combat (CR 509.1g). Bot1 returns Bot2's attacking Memnite to its hand, and its own Ornithopter, still
+# blocking, is destroyed.
+
+[Bot1 Deck]
+Fight to the Death
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Unsummon
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.DeclareBlockers]
+Bot1.Block(Ornithopter > Memnite)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fight to the Death.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Fight to the Death; Ornithopter; Unsummon
+Bot2.Graveyard.Count = 0
