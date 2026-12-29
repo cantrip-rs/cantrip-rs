@@ -1,0 +1,36 @@
+# Silundi Vision looks at the top six, Grizzly Bears can't be taken and Lightning Bolt is revealed into the hand; the other five
+# go to the bottom. The second copy is played as Silundi Isle, which enters tapped and adds {U} from the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Silundi Vision
+Silundi Vision
+Island x4
+Lightning Bolt
+Grizzly Bears
+Forest
+Forest
+Forest
+Forest
+Mountain x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Silundi Vision.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Lightning Bolt)
+Bot1.Hand.Silundi Vision.Play(Ability: back face)
+? Bot1.Battlefield.Silundi Isle.Tapped = true
+[T3 Bot1.Main1]
+Bot1.Battlefield.Silundi Isle.Activate
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Hand = Island; Island; Island; Island; Lightning Bolt; Mountain
+Bot1.Library.Count = 14

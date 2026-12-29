@@ -1,0 +1,23 @@
+# The "may" declined: Lightning Bolt is among the six and is not taken; all six go to the bottom.
+
+[Bot1 Deck]
+Black Lotus
+Silundi Vision
+Island x5
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Silundi Vision.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+
+[Expect]
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 11
