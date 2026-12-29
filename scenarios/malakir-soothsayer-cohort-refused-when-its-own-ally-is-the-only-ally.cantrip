@@ -1,0 +1,36 @@
+# Malakir Soothsayer: Cohort taps "an untapped Ally you control" other than the Soothsayer, since its own {T} already taps it. With no other Ally
+# on the battlefield, Malakir is the only Ally, and the activation is refused: no life is lost, nothing is drawn, Malakir stays untapped.
+
+[Bot1 Deck]
+Malakir Soothsayer
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Malakir Soothsayer.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Malakir Soothsayer.Activate(Ability: Cohort; Cost: short)
+? Bot1.Battlefield.Malakir Soothsayer.Tapped = false
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Malakir Soothsayer.Tapped = false

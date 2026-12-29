@@ -1,0 +1,44 @@
+# Malakir Soothsayer: "Cohort — {T}, Tap an untapped Ally you control: You draw a card and you lose 1 life." Turn 1 Bot1 casts four Moxes (cost
+# nothing), plays a Swamp and casts Malakir for {4}{B} from the five mana. Turn 3 Bot1 casts Cliffside Lookout, an Ally, for {W} from Mox Pearl, then
+# activates Cohort: Malakir taps itself and taps the Lookout, which is the other Ally. Bot1 draws (hand: Swamp, Swamp) and loses 1 life.
+
+[Bot1 Deck]
+Malakir Soothsayer
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Swamp
+Cliffside Lookout
+Swamp x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Malakir Soothsayer.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cliffside Lookout.Cast
+? Bot1.Battlefield.Malakir Soothsayer.Tapped = false
+Bot1.Battlefield.Malakir Soothsayer.Activate(Ability: Cohort)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Life = 19
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Malakir Soothsayer.Tapped = true
+Bot1.Battlefield.Cliffside Lookout.Tapped = true
