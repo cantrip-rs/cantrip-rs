@@ -1,0 +1,8 @@
+{
+  "name": "Cursed Wombat",
+  "manaCost": "{B}{G}",
+  "type": "Creature — Nightmare Wombat",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "{2}{B}{G}: Adapt 2. (If this creature has no +1/+1 counters on it, put two +1/+1 counters on it.)\nPermanents you control have \"Whenever one or more +1/+1 counters are put on this permanent, put an additional +1/+1 counter on it. This ability triggers only once each turn.\""
+}

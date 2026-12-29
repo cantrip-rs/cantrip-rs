@@ -1,0 +1,85 @@
+# Cursed Wombat: a permanent that enters with a +1/+1 counter has had one put on it (CR 122.6), so Servant of the Scale gets a second. Sol
+# Ring, made a creature by Animate Artifact, gets one from Battlegrowth and one more; no longer a creature on turn 3, it gets
+# one from Karn's Bastion's proliferate and the ability adds another: four.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Cursed Wombat
+Servant of the Scale
+Sol Ring
+Animate Artifact
+Battlegrowth
+Disenchant
+Karn's Bastion
+Black Lotus
+Mox Jet
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Cursed Wombat.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Servant of the Scale.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Animate Artifact.Cast(Bot1.Battlefield.Sol Ring; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Sol Ring; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = 2
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Animate Artifact; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sol Ring.Types = Artifact
+[T3 Bot1.Main1]
+Bot1.Hand.Karn's Bastion.Play
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Jet.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Karn's Bastion.Activate(Ability: Proliferate)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Sol Ring)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Servant of the Scale.Counters.PlusOnePlusOne = 2

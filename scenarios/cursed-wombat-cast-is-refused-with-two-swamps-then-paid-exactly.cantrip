@@ -1,0 +1,31 @@
+# Cursed Wombat {B}{G}: two Swamps give only black, so the cast is refused (CR 601.2h). With a Forest added on turn 5, it is paid exactly
+# (B from a Swamp, G from the Forest). Without counters it is still a 2/3.
+
+[Bot1 Deck]
+Cursed Wombat
+Swamp x3
+Forest x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Hand.Cursed Wombat.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cursed Wombat.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Cursed Wombat.Power = 2
+Bot1.Battlefield.Cursed Wombat.Toughness = 3
+Bot1.Hand.Count = 5
