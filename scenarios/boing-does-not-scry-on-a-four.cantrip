@@ -1,0 +1,44 @@
+# Boing! {1}{U} returns Bot2's Grizzly Bears to its owner's hand and rolls a six-sided die (CR 400.3, 706.2). The die shows 4, the lowest
+# result above 3, so Bot1 is asked for no scry (CR 701.22).
+
+[Bot1 Deck]
+Island
+Boing!
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Dice]
+4
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Boing!.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange
+? Bot1.DiceRolled = d6: 4
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Boing!
+Bot2.Hand.Grizzly Bears.Colors = Green
