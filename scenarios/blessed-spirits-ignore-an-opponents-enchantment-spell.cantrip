@@ -1,0 +1,33 @@
+# Blessed Spirits: "Whenever you cast an enchantment spell". Bot2 casts Ajani's Welcome on turn 2; only the Welcome is on the stack, and the
+# Spirits stay a 2/2.
+
+[Bot1 Deck]
+Black Lotus
+Blessed Spirits
+Island x20
+
+[Bot2 Deck]
+Plains
+Ajani's Welcome
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Blessed Spirits.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ajani's Welcome.Cast
+? Stack.Count = 1
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Blessed Spirits.Power = 2
+Bot1.Battlefield.Blessed Spirits.Toughness = 2
+Bot1.Battlefield.Blessed Spirits.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ajani's Welcome.Tapped = false
