@@ -533,6 +533,9 @@ several objects in turn names the one it is asking about as `Subject` (no handle
 each of those permanents, choose a different opponent", verb `GainControlOf`, the permanent the chosen opponent gains
 control of. A client captions it with the subject's name, "The player you choose gains control of [Subject]". Version 216.
 
+Reverse the Sands ("Redistribute any number of players' life totals") asks one `ChoosePlayerPromptMessage` for each old life total, verb
+`Get the life total of`, with that total as `Amount`: the player chosen gets it. A client captions it with the number. No protocol change.
+
 **Counters moved, not removed.** A `RemoveCountersPromptMessage` whose counters are moved onto a permanent rather than
 removed names that permanent as `Onto` (no handle, and left out of the JSON, for a removal): Resourceful Defense's "move any
 number of counters from target permanent you control onto a second target permanent you control" (CR 122.5). The choice and

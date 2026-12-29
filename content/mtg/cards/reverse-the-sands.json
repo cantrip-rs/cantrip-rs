@@ -1,0 +1,6 @@
+{
+  "name": "Reverse the Sands",
+  "manaCost": "{6}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Redistribute any number of players' life totals. (Each of those players gets one life total back.)"
+}

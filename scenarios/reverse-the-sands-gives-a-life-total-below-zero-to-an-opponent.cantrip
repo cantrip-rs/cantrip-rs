@@ -1,0 +1,61 @@
+# Reverse the Sands: Bot1, at 1 life, controls Platinum Angel ("You can't lose the game") and goes to -1 with Ancient Tomb. It gives its -1 to
+# Bot2, which loses the game (CR 704.5a), and takes Bot2's 20. Bot3's 12 can go only to Bot3.
+
+[Life]
+Bot1: 1
+Bot2: 20
+Bot3: 12
+
+[Bot1 Deck]
+Gleemox x6
+Platinum Angel
+Gleemox
+Reverse the Sands
+Ancient Tomb
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Blue)
+Bot1.Hand.Platinum Angel.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Ancient Tomb.Play
+Bot1.Battlefield.Ancient Tomb.Activate
+? Bot1.Life = -1
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Reverse the Sands.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.ChoosePlayer(Bot2)
+Bot1.ChoosePlayer(Bot1)
+
+[Expect]
+Turn = 7
+Bot1.Life = 20
+Bot2.Life = -1
+Bot2.LostTo = Life
+Bot3.Life = 12

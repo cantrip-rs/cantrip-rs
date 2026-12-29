@@ -123,6 +123,7 @@ own judgement is pri-3: the engine is right, and the bot only plays less well.
 | [KI-197](#ki-197-a-freely-chosen-amount-of-damage-is-at-most-10000000) | A freely chosen amount of damage is at most 10,000,000 | Pri-3 | Won't fix: beyond practical scale |
 | [KI-198](#ki-198-nihiloors-question-doesnt-say-which-opponent-the-creature-is-tapped-for) | Nihiloor's question doesn't say which opponent the creature is tapped for | Pri-2 | Open |
 | [KI-200](#ki-200-a-spell-that-chooses-x-modes-is-announced-with-an-x-of-at-most-255) | A spell that chooses X modes is announced with an X of at most 255 | Pri-3 | Won't fix: beyond practical scale |
+| [KI-201](#ki-201-reverse-the-sands-shows-a-life-total-below-zero-as-0) | Reverse the Sands shows a life total below zero as 0 | Pri-2 | Open |
 
 ## Issues
 
@@ -1570,3 +1571,13 @@ the page and the language model player word every question with it: "Pay replica
 **Notes.** The modes chosen are kept as a count for each mode, eight bits for each of at most four, so "Choose X. You may choose the same
 mode more than once." can choose one mode 255 times and no more. An X above 255 is not offered and is refused, never cut down. Doomsday
 Confluence ({X}{X}{B}) needs 513 mana for an X of 256, and the player would then choose 256 modes by hand.
+
+### KI-201: Reverse the Sands shows a life total below zero as 0
+
+| Priority | Status | Area | Found |
+| --- | --- | --- | --- |
+| Pri-2 | Open | engine (`RequestKind::ChoosePlayer`), host protocol, client | 2026-12-29, reviewing Reverse the Sands (#5157) |
+
+**Notes.** The question "Get the life total of" carries the total as the player choice's `amount`, which can't be negative. A player kept in
+the game below zero life (Platinum Angel) has its total asked about as 0. The total given is the right one. The fix makes the amount
+signed, or sends the player whose total it is (a new protocol version). Display only.

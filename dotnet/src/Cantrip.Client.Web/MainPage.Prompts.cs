@@ -1607,6 +1607,8 @@ public sealed partial class MainPage
             "ChooseRevealedCard" => $"makes the choice {source} leaves to an opponent",
             "GainControl" => "gains control of this artifact",
             "GainControlOf" => $"gains control of {subject}",
+            // Reverse the Sands: one old life total at a time goes to a player (CR 119.5).
+            "Get the life total of" => $"gets the life total of {prompt.Amount}",
             "SeparatePiles" => $"separates the {(prompt.Amount == 1 ? "revealed card" : $"{prompt.Amount} revealed cards")} into two piles",
             // A spell or ability that leaves a target to an opponent of the controller's choosing, with more than one opponent to
             // leave it to (CR 601.7a, 602.3a): the one chosen picks it. A spell being cast is on the stack (CR 601.2a); an
