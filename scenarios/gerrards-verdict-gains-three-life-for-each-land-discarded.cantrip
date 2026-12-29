@@ -1,0 +1,33 @@
+# Gerrard's Verdict: target player discards two cards, and you gain 3 life for each land card discarded this way (CR 701.9a).
+# Bot2 chooses two lands (Plains and Mountain) to discard, so Bot1 gains 6 life.
+[Bot1 Deck]
+Mox Pearl
+Swamp
+Gerrard's Verdict
+Swamp x20
+
+[Bot2 Deck]
+Plains
+Mountain
+Forest
+Island
+Grizzly Bears
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Gerrard's Verdict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains; Mountain)
+
+[Expect]
+Bot1.Life = 26
+Bot1.Graveyard = Gerrard's Verdict
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 5

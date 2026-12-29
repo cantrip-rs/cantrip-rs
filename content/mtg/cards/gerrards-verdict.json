@@ -1,0 +1,6 @@
+{
+  "name": "Gerrard's Verdict",
+  "manaCost": "{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards two cards. You gain 3 life for each land card discarded this way."
+}
