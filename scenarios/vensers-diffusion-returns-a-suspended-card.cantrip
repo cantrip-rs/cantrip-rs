@@ -1,0 +1,46 @@
+# Venser's Diffusion on a suspended card (CR 702.62b): Bot2's Ancestral Vision, in exile with time counters, returns to Bot2's hand. A card
+# that is merely in exile, the Memnite Swords to Plowshares exiled, is refused.
+
+[Bot1 Deck]
+Gleemox x4
+Swords to Plowshares
+Venser's Diffusion
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Ancestral Vision
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Ancestral Vision.Suspend
+? Bot2.Exile.Ancestral Vision.Counters.Time = 4
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Venser's Diffusion.Cast(Target: Bot2.Exile.Memnite)
+Bot1.Hand.Venser's Diffusion.Cast(Bot2.Exile.Ancestral Vision)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot2.Hand.Ancestral Vision.Colors = Blue
+Exile = Memnite
