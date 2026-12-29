@@ -1,0 +1,50 @@
+# Calciform Pools (CR 605.1a, 106.1b): two counters are stored. Its mana ability has no {T}, so while the land is tapped from
+# storing the second one, {1} from Mox Sapphire removes both and adds {W}{U}, never red. Next turn {C} from the land itself
+# pays {1} to remove none, which adds nothing.
+
+[Bot1 Deck]
+Calciform Pools
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Calciform Pools.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Calciform Pools.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Calciform Pools.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Calciform Pools.Counters.Storage = 2
+? Bot1.Battlefield.Calciform Pools.Tapped = true
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Calciform Pools.Activate(Ability: Remove; X: 2)
+Bot1.Choose(Confirm X)
+! Bot1.Colors(Red)
+Bot1.Colors(White; Blue)
+? Bot1.Mana = {W}{U}
+? Bot1.Battlefield.Calciform Pools.Counters.Storage = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Calciform Pools.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Battlefield.Calciform Pools.Activate(Ability: Remove; X: 0)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Calciform Pools.Tapped = true
