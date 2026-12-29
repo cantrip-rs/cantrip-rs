@@ -1,0 +1,6 @@
+{
+  "name": "Collar the Culprit",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with toughness 4 or greater."
+}
