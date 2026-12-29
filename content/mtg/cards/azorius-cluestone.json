@@ -1,0 +1,6 @@
+{
+  "name": "Azorius Cluestone",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {W} or {U}.\n{W}{U}, {T}, Sacrifice this artifact: Draw a card."
+}
