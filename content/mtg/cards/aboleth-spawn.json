@@ -1,0 +1,11 @@
+{
+  "name": "Aboleth Spawn",
+  "manaCost": "{2}{U}",
+  "type": "Creature — Fish Horror",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "Flash\nWard {2}\nProbing Telepathy — Whenever a creature entering under an opponent's control causes a triggered ability of that creature to trigger, you may copy that ability. You may choose new targets for the copy.",
+  "keywords": [
+    "Flash"
+  ]
+}
