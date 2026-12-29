@@ -1,0 +1,41 @@
+# Honored Heirloom's "{2}, {T}: Exile target card from a graveyard." (CR 602.2, 115.1): each player has a Black Lotus in the
+# graveyard. On turn 3 one Forest is one mana, too little for {2}, and the ability is refused; with a second Forest it exiles
+# Bot2's Lotus and leaves Bot1's.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Honored Heirloom
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Honored Heirloom.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Honored Heirloom.Activate(Ability: Exile target card from a graveyard; Bot2.Graveyard.Black Lotus; Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Honored Heirloom.Activate(Ability: Exile target card from a graveyard; Bot2.Graveyard.Black Lotus)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Black Lotus
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Honored Heirloom.Tapped = true
