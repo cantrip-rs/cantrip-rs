@@ -1,0 +1,53 @@
+# Aeromunculus {1}{G}{U} (2/3 flying): "{2}{G}{U}: Adapt 1." Cast on turn 5 with Forest, Forest and Island. On turn 9 the Island
+# is tapped and its blue is emptied from the pool by a phase change, so four untapped Forests remain: the adapt is refused
+# (it needs blue, CR 107.4), though four Forests would pay a {2}{G}{G} cost. On turn 11 it is paid exactly with three Forests
+# and the Island, giving one counter (CR 701.46a): a 3/4 with flying.
+
+[Bot1 Deck]
+Aeromunculus
+Forest x4
+Island x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aeromunculus.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.DeclareAttackers]
+! Bot1.Battlefield.Aeromunculus.Activate(Ability: Adapt; Mana: short)
+? Bot1.Battlefield.Aeromunculus.Counters.PlusOnePlusOne = (absent)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Aeromunculus.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Aeromunculus.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Aeromunculus.Power = 3
+Bot1.Battlefield.Aeromunculus.Toughness = 4
+Bot1.Battlefield.Aeromunculus.Keywords = Flying
