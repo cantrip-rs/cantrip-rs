@@ -1,0 +1,6 @@
+{
+  "name": "Insidious Dreams",
+  "manaCost": "{3}{B}",
+  "type": "Instant",
+  "oracleText": "As an additional cost to cast this spell, discard X cards.\nSearch your library for X cards, then shuffle and put those cards on top in any order."
+}

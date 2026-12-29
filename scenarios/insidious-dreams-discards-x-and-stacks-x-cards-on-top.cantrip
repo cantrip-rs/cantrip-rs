@@ -1,0 +1,36 @@
+# Insidious Dreams (CR 601.2b, 701.24b): X is 2, two chosen cards are discarded to cast it, then Bot1 searches for two cards,
+# shuffles and puts them on top in the order it chose, unrevealed.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Insidious Dreams
+Grizzly Bears
+Memnite
+Island
+Island
+Island
+Forest
+Serra Angel
+Island x5
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Insidious Dreams.Cast(X: 2)
+Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Serra Angel; Forest)
+Bot1.Arrange(Serra Angel; Forest)
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Revealed = (absent)
+Bot1.Hand = Island; Island; Serra Angel
+Bot1.Graveyard = Insidious Dreams; Memnite; Grizzly Bears; Black Lotus

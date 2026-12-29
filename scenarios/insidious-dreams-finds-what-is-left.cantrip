@@ -1,0 +1,29 @@
+# Insidious Dreams with X of 2 and one card left in the library (CR 701.23d): Bot1 finds that one.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Insidious Dreams
+Memnite
+Island
+Island
+Island
+Serra Angel
+
+[Bot2 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Insidious Dreams.Cast(X: 2)
+Bot1.Choose(Memnite; Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Serra Angel)
+
+[Expect]
+Bot1.Library.Count = 1
+Bot1.Graveyard = Insidious Dreams; Island; Memnite; Black Lotus
