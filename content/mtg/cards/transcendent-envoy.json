@@ -1,0 +1,11 @@
+{
+  "name": "Transcendent Envoy",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment Creature — Griffin",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Flying\nAura spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Flying"
+  ]
+}
