@@ -1,0 +1,6 @@
+{
+  "name": "Orzhov Locket",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {W} or {B}.\n{W/B}{W/B}{W/B}{W/B}, {T}, Sacrifice this artifact: Draw two cards."
+}
