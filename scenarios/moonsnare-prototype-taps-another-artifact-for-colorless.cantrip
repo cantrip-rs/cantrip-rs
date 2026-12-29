@@ -1,0 +1,26 @@
+# The mana ability taps the Prototype and another untapped artifact or creature you control for {C} (CR 605.1a, 118.3): Mox
+# Emerald is the one tapped. With no other artifact or creature to tap, the ability cannot be activated (the refusal).
+
+[Bot1 Deck]
+Island
+Moonsnare Prototype
+Mox Emerald
+Island x20
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Moonsnare Prototype.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Moonsnare Prototype.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Moonsnare Prototype.Activate(Tap: Mox Emerald)
+? Bot1.Mana = {C}
+[Expect]
+Bot1.Battlefield.Mox Emerald.Tapped = true
+Bot1.Battlefield.Moonsnare Prototype.Tapped = true
