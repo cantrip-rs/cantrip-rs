@@ -1297,6 +1297,14 @@ pub fn plus_one_counter_on_each_creature_you_control(g: &mut dyn Game, item: &St
     counter_on_each_creature_you_control::<{ CounterKind::PlusOne as usize }>(g, item)
 }
 
+/// "Put two +1/+1 counters on each creature you control" as a spell's or ability's whole effect (CR 122.1, 608.2): on the creatures its
+/// controller controls as it resolves, all at once (`counters_on_creatures_you_control`). Strength of the Pack, Germination Practicum, Leatherhead,
+/// Iron Gator and Hollowhenge Huntmaster print it.
+pub fn two_plus_one_counters_on_each_creature_you_control(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    counters_on_creatures_you_control(g, item.controller, CounterKind::PlusOne, 2);
+    Ok(())
+}
+
 /// "Put a +1/+1 counter on each colorless creature you control" as a spell's or ability's whole effect (CR 105.2c, 122.1, 608.2): on the
 /// creatures its controller controls as it resolves that have no color then, a devoid or a face-down one among them (CR 708.2), all at
 /// once (CR 101.4). Titans' Vanguard and Vannifar, Evolved Enigma (a mode) print it.
