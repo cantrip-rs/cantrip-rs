@@ -1,0 +1,51 @@
+# Paired Tactician (2W, 3/2 Human Warrior): "Whenever this creature and at least one other Warrior attack, put a +1/+1 counter on this creature."
+# Turn 1 Plains; turn 3 Plains; turn 5 Plains and Battershield Warrior (2W, a Human Warrior, 2/2). Turn 7 Plains and Paired Tactician.
+# Turn 9 both attack: the Tactician gets a counter (4/3). Bot2 takes 2 + 4 = 6 (20 -> 14).
+
+[Bot1 Deck]
+Plains
+Battershield Warrior
+Paired Tactician
+Plains
+Plains
+Plains
+Plains
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Battershield Warrior.Cast
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Paired Tactician.Cast
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Attack(Battershield Warrior > Bot2; Paired Tactician > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Paired Tactician.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Paired Tactician.Power = 4
+Bot2.Life = 14
+Bot1.Battlefield.Battershield Warrior.Power = 2

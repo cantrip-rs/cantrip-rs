@@ -1,0 +1,8 @@
+{
+  "name": "Paired Tactician",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Warrior",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Whenever this creature and at least one other Warrior attack, put a +1/+1 counter on this creature."
+}
