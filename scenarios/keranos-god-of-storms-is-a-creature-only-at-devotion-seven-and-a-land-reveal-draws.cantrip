@@ -1,0 +1,88 @@
+# Keranos, God of Storms is not a creature while Bot1's devotion to blue and red is below seven (CR 700.5, 613.1d). Keranos
+# {3}{U}{R} gives 2 on turn 3 (Black Lotus for blue, an Island and a Mountain). On turn 5 the first draw is an Island: it is revealed,
+# so it draws a Spectral Sailor, and two Sailors ({U} each) take the devotion to 4. On turn 7 the first draw is an Island again, it
+# draws another Sailor, and two more Sailors give 6: Keranos is still an Enchantment with no power. The third Sailor makes 7, and
+# Keranos is a 6/5 creature.
+
+[Bot1 Deck]
+Mountain
+Island
+Black Lotus
+Keranos, God of Storms
+Spectral Sailor
+Spectral Sailor
+Spectral Sailor
+Island
+Island
+Spectral Sailor
+Island
+Spectral Sailor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Keranos, God of Storms.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Keranos, God of Storms.Types = Enchantment
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Keranos, God of Storms.Types = Enchantment
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Draw]
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Keranos, God of Storms.Types = Enchantment
+Bot1.Battlefield.Island#3.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Keranos, God of Storms.Types = Enchantment; Creature
+Bot1.Battlefield.Keranos, God of Storms.Power = 6
+Bot1.Battlefield.Keranos, God of Storms.Toughness = 5
+Bot1.Battlefield.Count = 10
+Bot1.Battlefield.Keranos, God of Storms.Keywords = Indestructible
+Bot2.Life = 20

@@ -1,0 +1,53 @@
+# Keranos, God of Storms: "Whenever you reveal a nonland card this way, Keranos deals 3 damage to any target." On turn 5 the first draw
+# is a Spectral Sailor (nonland), revealed as it is drawn; the trigger takes Bot2 as its target, and Bot2 goes from 20 to 17. Keranos
+# is an Enchantment at devotion 2 throughout (it is not a creature, so the damage comes from the trigger, not from combat).
+
+[Bot1 Deck]
+Mountain
+Island
+Black Lotus
+Keranos, God of Storms
+Spectral Sailor
+Spectral Sailor
+Spectral Sailor
+Island
+Spectral Sailor
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Keranos, God of Storms.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Draw]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 17
+[T5 Bot1.Main1]
+? Bot2.Life = 17
+
+[Expect]
+Bot2.Life = 17
+Bot1.Life = 20
+Stack.Count = 0
+Bot1.Revealed = Spectral Sailor
+Bot1.Battlefield.Keranos, God of Storms.Types = Enchantment
