@@ -1,0 +1,36 @@
+# Forget (UU) is cast on turn 1 with Black Lotus (three blue) and targets Bot2. Bot2 chooses two cards from a hand of seven
+# (Plains and Forest), discards them, and then draws two cards, as many as were discarded this way (CR 701.9a, 121.1).
+# Bot2's hand stays at seven; Bot2's graveyard holds the two discards.
+
+[Bot1 Deck]
+Black Lotus
+Forget
+Island x30
+
+[Bot2 Deck]
+Plains
+Forest
+Mountain
+Swamp
+Island
+Island
+Island
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forget.Cast(Target: Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains; Forest)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 2
+Bot1.Graveyard.Count = 2

@@ -1,0 +1,32 @@
+# Forget draws "as many cards as they discarded this way", not two (CR 608.2c): Bot1, targeting itself, has one card left in hand, an
+# Island, discards it and draws one card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Emerald
+Forget
+Island
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Forget.Cast(Target: Bot1)
+? Bot1.Hand = Island
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Library.Count = 9
+Bot1.Graveyard = Forget; Island; Black Lotus

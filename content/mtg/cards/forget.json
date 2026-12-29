@@ -1,0 +1,6 @@
+{
+  "name": "Forget",
+  "manaCost": "{U}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards two cards, then draws as many cards as they discarded this way."
+}
