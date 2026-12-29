@@ -1,0 +1,31 @@
+# Channel {X}{U} with X = 0 costs only {U}: Mox Sapphire pays it and no target is asked for. The Drifter is discarded and the
+# Memnite gains nothing (CR 107.3, 601.2c).
+
+[Bot1 Deck]
+Mox Sapphire
+Ghost-Lit Drifter
+Memnite
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ghost-Lit Drifter.Activate(X: 0)
+Bot1.Battlefield.Mox Sapphire.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard = Ghost-Lit Drifter
+Stack.Count = 0

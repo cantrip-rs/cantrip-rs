@@ -1,0 +1,53 @@
+# {2}{U}: Another target creature gains flying until end of turn. Three Moxen pay exactly three on turn 3 and the Memnite, a
+# different creature, gains flying; the pool is empty afterwards, and on turn 4 the flying is gone (CR 702.9b, 611.2a).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Ghost-Lit Drifter
+Memnite
+Plains x20
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ghost-Lit Drifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Ghost-Lit Drifter.Activate(Bot1.Battlefield.Ghost-Lit Drifter)
+Bot1.Battlefield.Ghost-Lit Drifter.Activate(Bot1.Battlefield.Memnite)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Ghost-Lit Drifter.Keywords = Flying
+Bot1.Battlefield.Ghost-Lit Drifter.Power = 2
+Stack.Count = 0
