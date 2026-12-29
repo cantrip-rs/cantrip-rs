@@ -1,0 +1,67 @@
+# Aetherstorm Roc gives one energy as it enters and one for Memnite, none for Mox Ruby or Bot2's creatures. On turn 3 it attacks; its target can't
+# be Bot1's own Memnite. Bot1 pays {E}{E}: a +1/+1 counter on the Roc and Gray Ogre is tapped, Grizzly Bears not. Grizzly Bears can't block the 4/4
+# flier, which deals 4 damage.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Aetherstorm Roc
+Memnite
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Gray Ogre
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aetherstorm Roc.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Energy = 2
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherstorm Roc > Bot2)
+! Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Target(Bot2.Battlefield.Gray Ogre)
+Bot1.Accept
+? Bot1.Energy = 0
+? Bot2.Battlefield.Gray Ogre.Tapped = true
+? Bot2.Battlefield.Grizzly Bears.Tapped = false
+? Bot1.Battlefield.Aetherstorm Roc.Counters.PlusOnePlusOne = 1
+! Bot2.Block(Grizzly Bears > Aetherstorm Roc)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Aetherstorm Roc.Power = 4

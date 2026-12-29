@@ -1,0 +1,39 @@
+# "Tap up to one target creature": Bot1 chooses none and pays all the same, so only the counter is put on (CR 115.6).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Aetherstorm Roc
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aetherstorm Roc.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherstorm Roc > Bot2)
+Bot1.Target()
+Bot1.Accept
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Battlefield.Gray Ogre.Tapped = false
+Bot2.Battlefield.Memnite.Tapped = false
+Bot1.Battlefield.Aetherstorm Roc.Counters.PlusOnePlusOne = 1
+Bot2.Life = 16

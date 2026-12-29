@@ -1,0 +1,42 @@
+# In a three-player game the Roc attacks Bot3: "creature defending player controls" is one of Bot3's, not Bot2's (CR 508.5).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Aetherstorm Roc
+Memnite
+Island x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aetherstorm Roc.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Aetherstorm Roc > Bot3)
+! Bot1.Target(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Target(Bot3.Battlefield.Ornithopter)
+Bot1.Accept
+[T4 Bot1.Main2]
+
+[Expect]
+Bot3.Battlefield.Ornithopter.Tapped = true
+Bot3.Battlefield.Memnite.Tapped = false
+Bot2.Battlefield.Phyrexian Walker.Tapped = false
+Bot3.Life = 16
