@@ -1,0 +1,6 @@
+{
+  "name": "Revoke Existence",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Exile target artifact or enchantment."
+}
