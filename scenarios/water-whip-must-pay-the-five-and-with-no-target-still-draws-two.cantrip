@@ -1,0 +1,51 @@
+# Water Whip: the waterbend {5} is mandatory, so {U}{U} alone doesn't cast it. Mana may pay all five, "up to two" targets may be none
+# with a creature there to choose, and the two cards are drawn all the same.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Water Whip
+Island
+Island
+Island
+Island
+Black Lotus
+Black Lotus
+Island x10
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Island#1.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Water Whip.Cast(Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Water Whip.Cast
+Bot1.Target()
+? Bot1.Mana =
+? Bot1.Hand.Count = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot2.Battlefield.Memnite.Power = 1
