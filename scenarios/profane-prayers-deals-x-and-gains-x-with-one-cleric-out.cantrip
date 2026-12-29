@@ -1,0 +1,49 @@
+# Profane Prayers ({2}{B}{B}) cast by Bot1 on turn 7 at Bot2. Bot1's Skyclave Cleric (a Cleric) is the only Cleric on the battlefield, so X is 1:
+# Bot2 takes 1 (20 -> 19) and Bot1 gains 1 on top of the 2 from the Cleric's enter trigger (20 -> 22 -> 23).
+
+[Bot1 Deck]
+Swamp x2
+Plains
+Skyclave Cleric
+Profane Prayers
+Island x2
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Skyclave Cleric.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Profane Prayers.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Bot1.Life = 23
+
+[Expect]
+Turn = 7
+Bot1.Life = 23
+Bot2.Life = 19

@@ -1,0 +1,6 @@
+{
+  "name": "Profane Prayers",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Profane Prayers deals X damage to any target and you gain X life, where X is the number of Clerics on the battlefield."
+}
