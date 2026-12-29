@@ -1,0 +1,6 @@
+{
+  "name": "Vicious Rumors",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Vicious Rumors deals 1 damage to each opponent. Each opponent discards a card, then mills a card. You gain 1 life."
+}
