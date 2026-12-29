@@ -1,0 +1,70 @@
+# Silent Assassin can name your own blocking creature. On turn 6 Bot1's Drudge Skeletons block and Bot1 names them;
+# before the delayed trigger resolves Bot1 pays {B} to regenerate them, and they are tapped instead of destroyed (CR
+# 701.19a). On turn 8 they block again, are named again, and are destroyed.
+
+[Bot1 Deck]
+Silent Assassin
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Drudge Skeletons
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silent Assassin.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Drudge Skeletons.Cast
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+[T6 Bot2.DeclareBlockers]
+Bot1.Block(Drudge Skeletons > Phyrexian Walker)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Silent Assassin.Activate(Bot1.Battlefield.Drudge Skeletons)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Drudge Skeletons.Activate
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main2]
+? Bot1.Battlefield.Drudge Skeletons.Tapped = true
+? Bot1.Graveyard.Count = 0
+[T8 Bot2.DeclareAttackers]
+Bot2.Attack(Phyrexian Walker > Bot1)
+[T8 Bot2.DeclareBlockers]
+Bot1.Block(Drudge Skeletons > Phyrexian Walker)
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Silent Assassin.Activate(Bot1.Battlefield.Drudge Skeletons)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard = Drudge Skeletons
+Bot2.Battlefield.Phyrexian Walker.Tapped = true
