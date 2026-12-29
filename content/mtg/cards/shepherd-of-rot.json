@@ -1,0 +1,8 @@
+{
+  "name": "Shepherd of Rot",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zombie Cleric",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Each player loses 1 life for each Zombie on the battlefield."
+}

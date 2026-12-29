@@ -1,0 +1,48 @@
+# Shepherd of Rot's ability: every Zombie on the battlefield is counted (the Shepherd, Bot1's Walking Corpse, Bot2's Scathe
+# Zombies - three; Bot2's Grizzly Bears is none), and each player loses that much life (CR 119.3).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Shepherd of Rot
+Walking Corpse
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Scathe Zombies
+Grizzly Bears
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shepherd of Rot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Scathe Zombies.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shepherd of Rot.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 17
+Bot1.Battlefield.Shepherd of Rot.Tapped = true

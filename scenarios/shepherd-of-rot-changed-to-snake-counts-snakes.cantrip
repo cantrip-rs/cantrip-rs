@@ -1,0 +1,49 @@
+# Artificial Evolution on Shepherd of Rot changes Zombie to Snake (CR 612.2): its ability counts Snakes. The Shepherd is then a
+# Snake Cleric, so it and Bot2's Ambush Viper make two; Bot1's Walking Corpse, a Zombie still, is not counted.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Shepherd of Rot
+Walking Corpse
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Ambush Viper
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Shepherd of Rot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Walking Corpse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Shepherd of Rot)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Snake)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Ambush Viper.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Shepherd of Rot.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 18
