@@ -1,0 +1,6 @@
+{
+  "name": "Turf War",
+  "manaCost": "{4}{R}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, for each player, put a contested counter on target land that player controls.\nWhenever a creature deals combat damage to a player, if that player controls one or more lands with contested counters on them, that creature's controller gains control of one of those lands of their choice and untaps it."
+}

@@ -1,0 +1,67 @@
+# Turf War triggers on combat damage only, and only if the player dealt it controls a land with a contested counter (CR 603.4).
+# Mogg Fanatic's ability deals Bot2 1 damage: no trigger, though Bot2's Forest is contested. Memnite's combat damage takes the
+# Forest. On turn 5 Bot2 has only an uncontested Forest and the Memnite's damage triggers nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Mountain
+Turf War
+Memnite
+Gleemox
+Mogg Fanatic
+Island x30
+
+[Bot2 Deck]
+Forest x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Turf War.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Forest.Counters.Contested = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Mogg Fanatic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mogg Fanatic.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T5 Bot1.CombatDamage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Forest.Counters.Contested = 1
+? Bot2.Battlefield = Forest
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T7 Bot1.CombatDamage]
+? Bot2.Life = 17
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Forest
