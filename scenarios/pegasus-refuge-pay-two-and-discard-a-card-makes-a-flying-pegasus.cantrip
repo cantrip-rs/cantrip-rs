@@ -1,0 +1,47 @@
+# Pegasus Refuge cast on turn 1 for Black Lotus (three white), Mox Pearl (white) and {3}{W}. Its ability, {2} and discard a card,
+# is paid with Mox Sapphire and Plains, discarding an Island; the 1/1 white Pegasus token with flying is the new permanent.
+
+[Bot1 Deck]
+Black Lotus
+Pegasus Refuge
+Mox Pearl
+Mox Sapphire
+Plains
+Island
+Island
+Plains x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Pegasus Refuge.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Pegasus Refuge.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pegasus Token.Power = 1
+Bot1.Battlefield.Pegasus Token.Toughness = 1
+Bot1.Hand.Count = 1
+Bot1.Graveyard = Island; Black Lotus
+Stack.Count = 0

@@ -1,0 +1,6 @@
+{
+  "name": "Pegasus Refuge",
+  "manaCost": "{3}{W}",
+  "type": "Enchantment",
+  "oracleText": "{2}, Discard a card: Create a 1/1 white Pegasus creature token with flying."
+}
