@@ -1,0 +1,8 @@
+{
+  "name": "Ghost-Lit Stalker",
+  "manaCost": "{B}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{4}{B}, {T}: Target player discards two cards. Activate only as a sorcery.\nChannel — {5}{B}{B}, Discard this card: Target player discards four cards. Activate only as a sorcery."
+}
