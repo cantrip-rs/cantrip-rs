@@ -1,0 +1,32 @@
+# Ruling on Smother: "A token has a mana value of 0, unless it is copying something else." The Faerie Rogue token made by Bot2's
+# Bitterblossom in turn 4's upkeep is destroyed on turn 5.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Smother
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Bitterblossom
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Bitterblossom.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+? Bot2.Battlefield.Count = 2
+Bot1.Hand.Smother.Cast(Bot2.Battlefield.Faerie Rogue Token)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Bitterblossom
+Turn = 5

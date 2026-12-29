@@ -1,0 +1,43 @@
+# Smother: "Destroy target creature with mana value 3 or less." Bot2's Abyssal Harvester has mana value 3 and is destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Smother
+Island x30
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Abyssal Harvester
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Abyssal Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Smother.Cast(Bot2.Battlefield.Abyssal Harvester)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Abyssal Harvester = (absent)
+Bot2.Graveyard = Abyssal Harvester
+Turn = 3
