@@ -1,0 +1,43 @@
+# Casting of Bones enchants Ornithopter. Bot1 then casts Lightning Bolt at it (Mox Ruby pays {R}); the Ornithopter dies (CR 704.5g), so the
+# "when enchanted creature dies" trigger fires (CR 603.10a). Bot1 draws Plains, Island and Island and discards the Plains, keeping two Islands.
+# The Aura and Bolt go to the graveyard with the Ornithopter.
+
+[Bot1 Deck]
+Casting of Bones
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Mox Ruby
+Ornithopter
+Lightning Bolt
+Plains
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Casting of Bones.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Plains)
+
+[Expect]
+Bot1.Graveyard.Count = 4
+Bot1.Hand = Island; Island
+Bot1.Library.Count = 9
