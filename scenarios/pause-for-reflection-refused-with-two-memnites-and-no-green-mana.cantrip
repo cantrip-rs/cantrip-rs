@@ -1,0 +1,31 @@
+# Pause for Reflection ({2}{G}, convoke): two Memnites pay the generic but nothing green is in the pool, so the {G} cannot be paid
+# (CR 702.51a). The cast is refused and the Memnites stay untapped.
+
+[Bot1 Deck]
+Memnite
+Memnite
+Pause for Reflection
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Pause for Reflection.Cast(Convoke: Memnite#1, Memnite#2; Mana: short)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite#1.Tapped = false
+Bot1.Battlefield.Memnite#2.Tapped = false
