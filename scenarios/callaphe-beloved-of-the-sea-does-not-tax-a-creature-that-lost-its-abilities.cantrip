@@ -1,0 +1,59 @@
+# Callaphe, Beloved of the Sea gives creatures and enchantments Bot1 controls "Spells your opponents cast that target this
+# permanent cost {1} more to cast." Bot2's Turn to Frog on Spectral Sailor costs the {1} more, and then the Sailor has
+# lost all abilities, that one too (CR 613.1f, 613.7): Disfigure at it costs {B}. Disfigure at Callaphe, which has it still
+# and is then the only creature, costs {1}{B} and is refused with a Mox alone to tap.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Callaphe, Beloved of the Sea
+Spectral Sailor
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Turn to Frog
+Swamp
+Disfigure
+Disfigure
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callaphe, Beloved of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Turn to Frog.Cast(Bot1.Battlefield.Spectral Sailor)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Spectral Sailor)
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Callaphe, Beloved of the Sea; Mana: short)
+
+[Expect]
+Bot1.Battlefield.Spectral Sailor = (absent)
+Bot2.Graveyard.Count = 3

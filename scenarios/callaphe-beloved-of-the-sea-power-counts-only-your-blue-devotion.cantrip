@@ -1,0 +1,45 @@
+# Callaphe, Beloved of the Sea: Black Lotus pays its {1}{U}{U} on turn 1, so its power is 2 (devotion to blue: its own two symbols).
+# Spectral Sailor ({U}) makes it 3 on turn 3. Bot2's own Spectral Sailor is blue but not Bot1's, so it does not count: Callaphe stays 3.
+# Toughness is its printed 3 throughout.
+
+[Bot1 Deck]
+Black Lotus
+Callaphe, Beloved of the Sea
+Spectral Sailor
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Spectral Sailor
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Callaphe, Beloved of the Sea.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Spectral Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 3
+
+[Expect]
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Power = 3
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Toughness = 3
+Bot1.Battlefield.Callaphe, Beloved of the Sea.Types = Enchantment; Creature
+Bot2.Battlefield.Spectral Sailor.Power = 1
