@@ -1,0 +1,38 @@
+# Bot1 has Heron of Hope and Boon Reflection and gains 2 life from Radiant Fountain. Bot1, the affected player, lets
+# the Heron apply first (CR 616.1): 2 + 1 is 3, doubled to 6. Bot1 has 26 life.
+
+[Bot1 Deck]
+Black Lotus x3
+Heron of Hope
+Boon Reflection
+Radiant Fountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Heron of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Boon Reflection.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Radiant Fountain.Play
+Bot1.Replace(Heron of Hope)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 26
