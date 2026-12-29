@@ -1,0 +1,55 @@
+# Mirror of Galadriel's cost is {1} less for each legendary creature its activator controls: two of Bot1's (Isamaru and
+# Yoshimaru) make it {3}; Bot2's Isamaru, Bot1's Memnite and the legendary Mirror itself count for nothing. {3} pays it exactly. It scries 1 (the card goes to the bottom) and then draws.
+
+[Bot1 Deck]
+Black Lotus
+Mirror of Galadriel
+Isamaru, Hound of Konda
+Yoshimaru, Ever Faithful
+Black Lotus
+Black Lotus
+Mox Pearl
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Isamaru, Hound of Konda
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mirror of Galadriel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Yoshimaru, Ever Faithful.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Isamaru, Hound of Konda.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mirror of Galadriel.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(| Plains)
+
+[Expect]
+Bot1.Battlefield.Mirror of Galadriel.Tapped = true
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 19

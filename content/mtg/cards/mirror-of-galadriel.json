@@ -1,0 +1,6 @@
+{
+  "name": "Mirror of Galadriel",
+  "manaCost": "{2}",
+  "type": "Legendary Artifact",
+  "oracleText": "{5}, {T}: Scry 1, then draw a card. This ability costs {1} less to activate for each legendary creature you control."
+}
