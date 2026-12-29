@@ -1,0 +1,29 @@
+# Premature Burial: "Destroy target nonblack creature that entered since your last turn ended." On turn 1 Bot1 has ended no turn yet,
+# so its Ornithopter, which entered this turn, can be destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Ornithopter
+Premature Burial
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Premature Burial.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Premature Burial; Ornithopter
+Turn = 1

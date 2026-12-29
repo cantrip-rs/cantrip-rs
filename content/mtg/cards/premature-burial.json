@@ -1,0 +1,6 @@
+{
+  "name": "Premature Burial",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Destroy target nonblack creature that entered since your last turn ended."
+}

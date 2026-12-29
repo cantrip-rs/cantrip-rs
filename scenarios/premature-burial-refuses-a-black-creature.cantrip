@@ -1,0 +1,35 @@
+# Premature Burial: "Destroy target nonblack creature that entered since your last turn ended." Both of Bot2's creatures entered on
+# turn 2. Vampire Nighthawk is black and is refused; Ornithopter is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Premature Burial
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Vampire Nighthawk
+Ornithopter
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Premature Burial.Cast(Bot2.Battlefield.Vampire Nighthawk)
+Bot1.Hand.Premature Burial.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Vampire Nighthawk
+Bot2.Graveyard = Ornithopter; Black Lotus
+Turn = 3
