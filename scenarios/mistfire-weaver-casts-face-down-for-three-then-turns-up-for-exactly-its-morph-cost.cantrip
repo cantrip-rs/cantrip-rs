@@ -1,0 +1,49 @@
+# CR 702.37c, 702.37e, 708.2a. Mistfire Weaver is cast face down for {3} from a Black Lotus: a nameless 2/2 with no
+# keywords and no creature types. With 3 red mana in the pool the morph cost {2}{U} can't be paid for want of one {U};
+# the Island then played gives it, and 1 red mana stays in the pool, so the cost took no more than it says. Face up it
+# is a 3/1 Djinn Wizard with flying. Then its trigger resolves, with hexproof on itself.
+
+[Bot1 Deck]
+Mistfire Weaver
+Black Lotus x2
+Island
+Mountain x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mistfire Weaver.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+? Bot1.Battlefield..ProtectionFromSubtypes = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = {R}
+? Stack.Count = 1
+? Bot1.Battlefield.Mistfire Weaver.Power = 3
+? Bot1.Battlefield.Mistfire Weaver.Toughness = 1
+? Bot1.Battlefield.Mistfire Weaver.Subtypes = Djinn; Wizard
+? Bot1.Battlefield.Mistfire Weaver.Keywords = Flying; Morph
+? Bot1.Battlefield.Mistfire Weaver.FaceDown = (absent)
+? Bot1.Battlefield.Mistfire Weaver.FaceDownName = (absent)
+
+[Expect]
+Bot1.Battlefield.Mistfire Weaver.Power = 3
+Bot1.Battlefield.Mistfire Weaver.Toughness = 1
+Bot1.Battlefield.Mistfire Weaver.Subtypes = Djinn; Wizard
+Bot1.Battlefield.Mistfire Weaver.Keywords = Flying; Hexproof; Morph
+Bot1.Battlefield.Mistfire Weaver.FaceDown = (absent)
+Bot1.Battlefield.Mistfire Weaver.FaceDownName = (absent)
