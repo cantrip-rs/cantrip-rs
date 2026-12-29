@@ -1,0 +1,6 @@
+{
+  "name": "Aetherworks Marvel",
+  "manaCost": "{4}",
+  "type": "Legendary Artifact",
+  "oracleText": "Whenever a permanent you control is put into a graveyard, you get {E} (an energy counter).\n{T}, Pay six {E}: Look at the top six cards of your library. You may cast a spell from among them without paying its mana cost. Put the rest on the bottom of your library in a random order."
+}

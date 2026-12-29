@@ -1,0 +1,76 @@
+# Each Black Lotus Bot1 sacrifices with Aetherworks Marvel out gives one energy; Bot2's gives none. With five energy the {T} ability is one short;
+# with six Bot1 looks at six cards, can't cast the Island or two spells, and casts Grizzly Bears free. The rest go to the bottom, so Plains, the
+# seventh, is drawn on turn 7 (CR 608.2g, 118.9).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Aetherworks Marvel
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Grizzly Bears
+Lightning Bolt
+Memnite
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aetherworks Marvel.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 0
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 5
+! Bot1.Battlefield.Aetherworks Marvel.Activate(Cost: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 6
+Bot1.Battlefield.Aetherworks Marvel.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Looked = Island; Grizzly Bears; Lightning Bolt; Memnite; Forest; Mountain
+! Bot1.Choose(Island)
+! Bot1.Choose(Grizzly Bears; Memnite)
+Bot1.Choose(Grizzly Bears)
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Hand = Plains
+Bot1.Battlefield = Aetherworks Marvel; Grizzly Bears; Mox Ruby

@@ -1,0 +1,71 @@
+# Bot1's Control Magic takes Bot2's Memnite, and Shock kills it: Memnite goes to Bot2's graveyard and Control Magic to Bot1's, one energy each,
+# after one for Black Lotus. Shock, no permanent, gives none, nor does Memnite when Unsummon returns it to Bot1's hand. Bot2's Shatter then puts
+# Aetherworks Marvel itself into the graveyard for a fourth (CR 603.10a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Aetherworks Marvel
+Black Lotus
+Mox Sapphire
+Control Magic
+Shock
+Memnite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Mox Ruby
+Mountain
+Shatter
+Mox Sapphire
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aetherworks Marvel.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand = Memnite
+? Bot1.Energy = 3
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Aetherworks Marvel)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Energy = 4
+Bot1.Battlefield = Mox Ruby; Mox Sapphire
