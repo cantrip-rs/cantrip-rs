@@ -1,0 +1,56 @@
+# Defense of the Heart: "At the beginning of your upkeep, if an opponent controls three or more creatures, sacrifice this
+# enchantment, search your library for up to two creature cards, put those cards onto the battlefield, then shuffle." With two
+# Memnites nothing triggers; with three it does.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Defense of the Heart
+Island
+Island
+Island
+Island
+Island
+Island
+Shivan Dragon
+Cylian Elf
+Island x9
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Defense of the Heart.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Shivan Dragon; Cylian Elf)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Shivan Dragon; Cylian Elf
+Bot1.Graveyard = Defense of the Heart; Black Lotus

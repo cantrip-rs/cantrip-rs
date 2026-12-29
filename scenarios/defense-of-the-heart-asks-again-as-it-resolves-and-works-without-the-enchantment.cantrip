@@ -1,0 +1,87 @@
+# Defense of the Heart (rulings 2023-09-01). Bot2 has three Memnites as Bot1's upkeep begins, but Bot1's Lightning Bolt kills one in
+# response: two are left, nothing happens and the enchantment stays. At the next upkeep Bot2 has three again and answers the trigger with
+# Disenchant on the enchantment: the search happens all the same, and Bot1 takes one creature card.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Defense of the Heart
+Lightning Bolt
+Island x4
+Shivan Dragon
+Cylian Elf
+Island x9
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Memnite
+Mox Pearl
+Mox Sapphire
+Disenchant
+Island x13
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Defense of the Heart.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Defense of the Heart; Mox Emerald; Mox Ruby
+? Bot1.Searches = 0
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Disenchant.Cast(Defense of the Heart)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Mox Emerald; Mox Ruby
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Shivan Dragon)
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Mox Ruby; Shivan Dragon
+Bot1.Shuffles = 1
