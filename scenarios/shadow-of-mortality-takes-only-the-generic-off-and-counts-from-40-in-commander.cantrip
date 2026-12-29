@@ -1,0 +1,44 @@
+# Shadow of Mortality in Commander, starting life 40: at 1 life the reduction is 39 but only the generic mana comes off, so
+# {B}{B} is still owed: refused with one {B} and one {G}, cast with two {B}.
+
+[Format]
+Commander
+
+[Life]
+Bot1: 1
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Emerald
+Shadow of Mortality
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Shadow of Mortality.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadow of Mortality.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shadow of Mortality.Power = 7

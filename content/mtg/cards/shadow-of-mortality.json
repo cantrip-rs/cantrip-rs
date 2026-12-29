@@ -1,0 +1,8 @@
+{
+  "name": "Shadow of Mortality",
+  "manaCost": "{13}{B}{B}",
+  "type": "Creature — Avatar",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "If your life total is less than your starting life total, this spell costs {X} less to cast, where X is the difference."
+}

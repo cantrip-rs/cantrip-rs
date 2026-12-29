@@ -1,0 +1,42 @@
+# Shadow of Mortality: Bot1 starts the script at 14 of a starting life of 20, so it costs {13 - 6}{B}{B}, nine mana: refused
+# with eight in the pool and cast with nine.
+
+[Life]
+Bot1: 14
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Shadow of Mortality
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Shadow of Mortality.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shadow of Mortality.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shadow of Mortality.Power = 7

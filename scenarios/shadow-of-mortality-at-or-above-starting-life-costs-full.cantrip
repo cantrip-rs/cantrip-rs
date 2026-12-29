@@ -1,0 +1,31 @@
+# Shadow of Mortality with 27 life against a starting life of 20: no reduction, so nine mana is refused, which would be enough
+# if the 7 were taken off all the same.
+
+[Life]
+Bot1: 27
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Shadow of Mortality
+Swamp
+Swamp
+Swamp x10
+
+[Bot2 Deck]
+Forest x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Shadow of Mortality.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 4
