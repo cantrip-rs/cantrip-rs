@@ -1,0 +1,60 @@
+# Visara the Dreadful: "{T}: Destroy target creature. It can't be regenerated." On turn 7 Bot1 taps Visara (not sick since turn 5) to destroy
+# Bot2's Llanowar Elves. Bot2's Mox Sapphire, an artifact but not a creature, is refused while the ability is otherwise available.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Mox Ruby
+Visara the Dreadful
+Swamp x2
+Island x30
+
+[Bot2 Deck]
+Forest
+Mox Sapphire
+Llanowar Elves
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Visara the Dreadful.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Visara the Dreadful.Activate(Bot2.Battlefield.Mox Sapphire)
+Bot1.Battlefield.Visara the Dreadful.Activate(Bot2.Battlefield.Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Graveyard = Llanowar Elves
+Bot1.Battlefield.Visara the Dreadful.Tapped = true
+Turn = 7
