@@ -1,0 +1,42 @@
+# Nahiri, Forged in Fury attacks with Bone Saw attached to nothing, and then Bot2's Memnite attacks with a Bone Saw attached: neither is
+# an equipped creature Bot1 controls, so no card is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Bone Saw
+Paradise Mantle
+Nahiri, Forged in Fury
+Island x20
+
+[Bot2 Deck]
+Mox Jet
+Bone Saw
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Hand.Nahiri, Forged in Fury.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Bone Saw.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Attack(Nahiri, Forged in Fury > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 15
+? Exile.Count = 0
+Bot2.Battlefield.Bone Saw.Activate(Memnite)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 18
+Exile.Count = 0

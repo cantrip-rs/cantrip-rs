@@ -1,0 +1,46 @@
+# Fractal Harness cast without paying its mana cost: its X can only be 0 (CR 107.3b), so its Fractal token has no counters and dies. The
+# Forest stays untapped.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Bone Saw
+Paradise Mantle
+Memnite
+Forest
+Nahiri, Forged in Fury
+Black Lotus
+Fractal Harness
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Bone Saw.Cast
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Forest.Play
+Bot1.Hand.Nahiri, Forged in Fury.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Bone Saw.Activate(Memnite)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Exile.Fractal Harness.Cast(Ability: without paying)
+! Bot1.Exile.Fractal Harness.Cast(Ability: without paying; X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Fractal Harness.Tapped = false
+Bot1.Battlefield.Fractal Token = (absent)
+Bot1.Battlefield.Forest.Tapped = false
