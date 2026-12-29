@@ -1,0 +1,43 @@
+# Unsubstantiate returns a spell without countering it (the ruling): Bot2's Supreme Verdict, which can't be countered, goes back to
+# Bot2's hand and destroys nothing.
+
+[Bot1 Deck]
+Gleemox x2
+Unsubstantiate
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Supreme Verdict
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Supreme Verdict.Cast
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Unsubstantiate.Cast(Stack.Supreme Verdict)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Stack.Count = 0
+Bot2.Hand.Supreme Verdict.Colors = Blue; White
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Memnite.Power = 1
