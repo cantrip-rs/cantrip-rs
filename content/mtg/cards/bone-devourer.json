@@ -1,0 +1,12 @@
+{
+  "name": "Bone Devourer",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Dragon",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nFlying\nThis creature enters with a number of +1/+1 counters on it equal to the number of creatures that died this turn.\nWhen this creature dies, you draw X cards and you lose X life, where X is the number of +1/+1 counters on it.",
+  "keywords": [
+    "Flash",
+    "Flying"
+  ]
+}

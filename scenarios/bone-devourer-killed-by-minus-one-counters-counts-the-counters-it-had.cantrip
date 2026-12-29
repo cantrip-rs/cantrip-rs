@@ -1,0 +1,50 @@
+# Bone Devourer's ruling: a 3/3 with one +1/+1 counter given three -1/-1 counters by Black Sun's Zenith dies; the pair is
+# removed in the same state-based action check (CR 704.3, 704.5q), so X is the one +1/+1 counter it had: draw 1, lose 1.
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Memnite
+Shock
+Bone Devourer
+Swamp x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Mox Ruby
+Black Sun's Zenith
+Swamp x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bone Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Bone Devourer.Power = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Black Sun's Zenith.Cast(X: 3)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 19
+Bot1.Graveyard = Bone Devourer; Black Lotus; Memnite; Shock
+Bot1.Hand.Count = 2
