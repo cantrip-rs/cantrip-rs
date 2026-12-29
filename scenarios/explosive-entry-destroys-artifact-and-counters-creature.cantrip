@@ -1,0 +1,38 @@
+# Explosive Entry (CR 701.8a, 122.1a): destroy up to one target artifact and put a +1/+1 counter on up to one target creature. On turn 3
+# Bot1 destroys Bot2's Memnite and puts a counter on its own Memnite; Bot2's Memnite goes to its graveyard and Bot1's Memnite becomes 2/2.
+
+[Bot1 Deck]
+Mountain
+Memnite
+Explosive Entry
+Mountain
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Hand.Explosive Entry.Cast
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
