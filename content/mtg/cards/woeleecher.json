@@ -1,0 +1,8 @@
+{
+  "name": "Woeleecher",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Elemental",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "{W}, {T}: Remove a -1/-1 counter from target creature. If you do, you gain 2 life."
+}

@@ -1,0 +1,46 @@
+# Woeleecher takes any creature with its ability. Contagion Clasp puts a -1/-1 counter on Bot2's Ornithopter (0/2 -> -1/1); Woeleecher
+# removes it (0/2 again) and Bot1, not Bot2, gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Black Lotus x2
+Woeleecher
+Mox Pearl x2
+Contagion Clasp
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Woeleecher.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Contagion Clasp.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Ornithopter.Toughness = 1
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Woeleecher.Activate(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Woeleecher.Tapped = true
