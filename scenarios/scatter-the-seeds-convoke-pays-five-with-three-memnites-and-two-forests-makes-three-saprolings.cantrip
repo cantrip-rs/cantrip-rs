@@ -1,0 +1,49 @@
+# Scatter the Seeds ({3}{G}{G}, convoke, instant): on turn 3 Bot1 pours two Forests (GG) into the pool and taps three Memnites for the
+# three generic (CR 702.51a). Three 1/1 green Saproling tokens arrive and the Memnites stay tapped.
+
+[Bot1 Deck]
+Forest
+Forest
+Memnite
+Memnite
+Memnite
+Island
+Scatter the Seeds
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Scatter the Seeds.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Saproling Token#1.Power = 1
+Bot1.Battlefield.Saproling Token#2.Toughness = 1
+Bot1.Battlefield.Saproling Token#3.Token = true
+Bot1.Battlefield.Saproling Token#4 = (absent)
+Bot1.Battlefield.Memnite#1.Tapped = true
+Bot1.Battlefield.Memnite#3.Tapped = true
+Bot1.Battlefield.Saproling Token#1.Colors = Green
+Bot1.Battlefield.Saproling Token#1.Subtypes = Saproling
