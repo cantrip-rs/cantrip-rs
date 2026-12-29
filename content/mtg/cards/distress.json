@@ -1,0 +1,6 @@
+{
+  "name": "Distress",
+  "manaCost": "{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player reveals their hand. You choose a nonland card from it. That player discards that card."
+}

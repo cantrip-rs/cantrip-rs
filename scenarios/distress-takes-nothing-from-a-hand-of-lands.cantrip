@@ -1,0 +1,24 @@
+# Distress against a hand of only lands: no nonland card is there to choose, so the opponent discards nothing (CR 701.9a).
+[Bot1 Deck]
+Swamp
+Mox Jet
+Distress
+Swamp x20
+
+[Bot2 Deck]
+Forest x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Distress.Cast(Bot2)
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Distress
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
