@@ -1,0 +1,6 @@
+{
+  "name": "Voices from the Void",
+  "manaCost": "{4}{B}",
+  "type": "Sorcery",
+  "oracleText": "Domain — Target player discards a card for each basic land type among lands you control."
+}
