@@ -1,0 +1,22 @@
+# Ostracize with no creature card in the opponent's hand: there is no choice to make and no card is discarded (CR 701.9a).
+[Bot1 Deck]
+Swamp
+Ostracize
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ostracize.Cast(Bot2)
+Bot1.Pass
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Ostracize
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
