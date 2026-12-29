@@ -1,0 +1,41 @@
+# Generator Servant's {C}{C}: one {C} into each of two Grizzly Bears, both gain haste (the ruling) and attack at once.
+# The haste is gone on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Generator Servant
+Grizzly Bears
+Grizzly Bears
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Generator Servant.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Generator Servant.Activate
+? Bot1.Mana = {G}{G}{G} {C}{C} (GainsHaste)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears#1.Keywords = Haste
+? Bot1.Battlefield.Grizzly Bears#2.Keywords = Haste
+Bot1.Attack(Grizzly Bears#1 > Bot2; Grizzly Bears#2 > Bot2)
+[T3 Bot1.Main2]
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#1.Keywords = (absent)
+Bot2.Life = 16
+Bot1.Graveyard = Generator Servant; Black Lotus; Black Lotus
