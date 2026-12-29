@@ -1,0 +1,71 @@
+# Raging Goblin and Memnite deal combat damage: one trigger, and Bot1 sacrifices one of those two, not the Ornithopter
+# that stayed home. It takes the Goblin and reveals past Grizzly Bears to Goblin Piker, which enters; the Bears go to the
+# bottom, so Bot1 doesn't draw them. Next combat Bot1 declines. Then it sacrifices Memnite, a Construct: no Construct card is left, so nothing enters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Descendants' Fury
+Raging Goblin
+Memnite
+Ornithopter
+Mox Emerald
+Grizzly Bears
+Goblin Piker
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Descendants' Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Raging Goblin; Memnite)
+[T3 Bot1.Damage]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Raging Goblin)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Goblin Piker.Power = 2
+? Bot1.Battlefield.Grizzly Bears = (absent)
+? Bot1.Graveyard = Raging Goblin; Black Lotus
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Goblin Piker)
+[T5 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Bot1.Battlefield.Goblin Piker.Power = 2
+? Bot1.Hand.Grizzly Bears = (absent)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T7 Bot1.Damage]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T7 Bot1.Main2]
+
+[Expect]
+Turn = 7
+Bot1.Graveyard = Memnite; Raging Goblin; Black Lotus
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Count = 5

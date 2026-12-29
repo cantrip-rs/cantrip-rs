@@ -1,0 +1,63 @@
+# Metallic Mimic is a Goblin on the battlefield only. Sacrificed to Descendants' Fury, it is compared as it last existed
+# (the rulings), so the Goblin Piker in the library is found, past Grizzly Bears. Memnite dealt damage too but was destroyed in
+# response to the trigger, so it can't be the one sacrificed (CR 701.21a).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Descendants' Fury
+Metallic Mimic
+Memnite
+Mox Emerald
+Grizzly Bears
+Goblin Piker
+Island x8
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Descendants' Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Metallic Mimic; Memnite)
+[T3 Bot1.Damage]
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+Bot1.Choose(Metallic Mimic)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Metallic Mimic; Memnite; Black Lotus
+Bot1.Battlefield.Goblin Piker.Power = 2
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Descendants' Fury.Types = Enchantment
