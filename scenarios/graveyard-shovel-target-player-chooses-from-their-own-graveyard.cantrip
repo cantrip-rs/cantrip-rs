@@ -1,0 +1,57 @@
+# Graveyard Shovel aimed at Bot2. On turn 1 Bot2's graveyard is empty: nothing is exiled and Bot1 gains nothing. On turn 3 it holds Savannah
+# Lions and Black Lotus, and Bot2, not Bot1, chooses which one goes: the Lions, a creature card, so Bot1 (the Shovel's controller) gains 2 (20 -> 22).
+
+[Bot1 Deck]
+Island x2
+Black Lotus
+Graveyard Shovel
+Mox Ruby
+Lightning Bolt
+Island
+Island x20
+
+[Bot2 Deck]
+Plains
+Savannah Lions
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Graveyard Shovel.Cast
+Bot1.Battlefield.Graveyard Shovel.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Turn = 1
+? Bot1.Life = 20
+? Exile =
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Savannah Lions)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Savannah Lions; Black Lotus
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Graveyard Shovel.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Savannah Lions)
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Life = 20
+Exile = Savannah Lions
+Bot2.Graveyard = Black Lotus
