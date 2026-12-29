@@ -1,0 +1,42 @@
+# Wit's End targeting its controller in a two-player game: "target player" includes the caster. Bot1 casts it on its seventh
+# turn with seven Swamps, and the five Swamps still in its hand are discarded with it. Bot2's hand is untouched by this spell.
+[Bot1 Deck]
+Wit's End
+Swamp x6
+Swamp x30
+
+[Bot2 Deck]
+Grizzly Bears
+Plains x6
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Wit's End.Cast(Target: Bot1)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand =
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Count = 7
+Bot2.Hand = Grizzly Bears; Plains; Plains; Plains; Plains; Plains; Plains

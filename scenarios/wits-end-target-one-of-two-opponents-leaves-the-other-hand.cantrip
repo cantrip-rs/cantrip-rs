@@ -1,0 +1,48 @@
+# Wit's End in a game of three, targeting Bot2. Bot1 has seven turns of its own (1, 4, 7, 10, 13, 16, 19) because Bot2 and Bot3
+# take the turns between, so it casts on turn 19 with seven Swamps. Bot2's hand goes; Bot3, the other opponent, keeps its seven
+# Mountains (its draws are discarded at each cleanup).
+[Bot1 Deck]
+Wit's End
+Swamp x6
+Swamp x30
+
+[Bot2 Deck]
+Grizzly Bears
+Plains x6
+Island x30
+
+[Bot3 Deck]
+Mountain x7
+Island x30
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T4 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T10 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T16 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T19 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Wit's End.Cast(Target: Bot2)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Hand =
+Bot2.Graveyard.Count = 13
+Bot3.Hand = Mountain; Mountain; Mountain; Mountain; Mountain; Mountain; Mountain
+Bot1.Graveyard = Wit's End

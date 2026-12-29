@@ -1,0 +1,6 @@
+{
+  "name": "Wit's End",
+  "manaCost": "{5}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player discards their hand."
+}
