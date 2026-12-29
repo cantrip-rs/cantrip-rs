@@ -1,0 +1,6 @@
+{
+  "name": "Infernal Idol",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {B}.\n{1}{B}{B}, {T}, Sacrifice this artifact: You draw two cards and lose 2 life."
+}
