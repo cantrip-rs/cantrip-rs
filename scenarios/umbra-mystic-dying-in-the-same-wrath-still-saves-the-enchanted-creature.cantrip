@@ -1,0 +1,58 @@
+# Wrath of God would destroy Umbra Mystic and Bot1's Hill Giant, which wears Pacifism, at the same time. The Mystic is
+# still on the battlefield as that would happen: Pacifism is destroyed instead of the Giant. The Mystic isn't
+# enchanted and dies.
+
+[Bot1 Deck]
+Black Lotus x3
+Umbra Mystic
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Black Lotus x3
+Wrath of God
+Pacifism
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Umbra Mystic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Pacifism.Cast(Bot1.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Wrath of God.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Hill Giant
+Bot2.Graveyard = Wrath of God; Pacifism; Black Lotus; Black Lotus; Black Lotus

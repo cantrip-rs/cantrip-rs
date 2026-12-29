@@ -1,0 +1,8 @@
+{
+  "name": "Umbra Mystic",
+  "manaCost": "{2}{W}",
+  "type": "Creature — Human Wizard",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Auras attached to permanents you control have umbra armor. (If an enchanted permanent you control would be destroyed, instead remove all damage from it and destroy an Aura attached to it.)"
+}
