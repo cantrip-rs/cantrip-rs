@@ -1,0 +1,43 @@
+# Venerable Knight (2/1, {W}): "When this creature dies, put a +1/+1 counter on target Knight you control." Bot1's first Knight
+# attacks on turn 3 and Bot2's Memnite (1/1) blocks it: the Knight takes 1 damage and dies, and its trigger puts a counter on the
+# other Knight Bot1 controls (2/1 becomes 3/2). The Knight that died is in the graveyard, not a legal target.
+
+[Bot1 Deck]
+Mox Pearl
+Venerable Knight
+Venerable Knight
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Venerable Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Venerable Knight.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Venerable Knight#1 > Bot2)
+Bot2.Block(Memnite > Venerable Knight#1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Venerable Knight.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Venerable Knight.Power = 3
+Bot1.Battlefield.Venerable Knight.Toughness = 2
+Bot1.Graveyard = Venerable Knight

@@ -1,0 +1,66 @@
+# Venerable Knight's trigger targets a "Knight you control": when a Bolt kills it on turn 3, Bot1's Elite Vanguard (Human, no Knight),
+# Bot2's White Knight and a player are refused. Foulmire Knight, a Zombie Knight and no Human, is as legal as Bot1's own White Knight; it
+# gets the counter (1/1 becomes 2/2).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Black Lotus
+Venerable Knight
+Foulmire Knight
+White Knight
+Elite Vanguard
+Mox Ruby
+Lightning Bolt
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+White Knight
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Venerable Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Foulmire Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.White Knight.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.White Knight.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Venerable Knight)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Elite Vanguard)
+! Bot1.Target(Bot2.Battlefield.White Knight)
+! Bot1.Target(Bot1)
+Bot1.Target(Bot1.Battlefield.Foulmire Knight)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Foulmire Knight.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Foulmire Knight.Power = 2
+Bot1.Battlefield.White Knight.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.White Knight.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Elite Vanguard.Counters.PlusOnePlusOne = (absent)
