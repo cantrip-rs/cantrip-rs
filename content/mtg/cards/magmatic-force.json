@@ -1,0 +1,8 @@
+{
+  "name": "Magmatic Force",
+  "manaCost": "{5}{R}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "At the beginning of each upkeep, this creature deals 3 damage to any target."
+}
