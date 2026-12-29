@@ -1,0 +1,40 @@
+# "Up to five" may be none: Bot1 leaves all six -1/-1 counters on their Moonshadow and still draws a card.
+
+[Variant]
+Bot1: hand 6; maximum 40
+Bot2: hand 1; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Moonshadow
+Render Inert
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Moonshadow.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Render Inert.Cast(Bot1.Battlefield.Moonshadow)
+Bot1.Pass
+Bot2.Pass
+Bot1.RemoveCounters()
+
+[Expect]
+Turn = 1
+Stack.Count = 0
+Bot1.Battlefield.Moonshadow.Counters.MinusOneMinusOne = 6
+Bot1.Library.Count = 19

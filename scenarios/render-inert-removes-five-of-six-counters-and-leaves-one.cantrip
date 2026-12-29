@@ -1,0 +1,61 @@
+# Render Inert, sorcery {2}{B}: "Remove up to five counters from target permanent. Draw a card." Bot1 casts Clockwork Dragon ({7}, flying, 0/0 that enters
+# with six +1/+1 counters, so 6/6) on turn 7 with Black Lotus (three mana) and four Islands. Turn 9 Render Inert may not remove all six (!), and removes five of the six
+# counters, so one remains and the Dragon is 1/1 (CR 122.1). Graveyard: Black Lotus, Render Inert = 2.
+
+[Bot1 Deck]
+Island
+Island
+Island
+Island
+Black Lotus
+Clockwork Dragon
+Swamp
+Render Inert
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Clockwork Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Clockwork Dragon.Power = 6
+? Bot1.Battlefield.Clockwork Dragon.Toughness = 6
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Render Inert.Cast(Bot1.Battlefield.Clockwork Dragon)
+! Bot1.RemoveCounters(Clockwork Dragon: 6)
+Bot1.RemoveCounters(Clockwork Dragon: 5)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Clockwork Dragon.Power = 1
+Bot1.Battlefield.Clockwork Dragon.Toughness = 1

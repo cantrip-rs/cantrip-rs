@@ -1,0 +1,6 @@
+{
+  "name": "Render Inert",
+  "manaCost": "{2}{B}",
+  "type": "Sorcery",
+  "oracleText": "Remove up to five counters from target permanent.\nDraw a card."
+}
