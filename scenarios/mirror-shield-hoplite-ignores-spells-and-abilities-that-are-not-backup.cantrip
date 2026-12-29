@@ -1,0 +1,60 @@
+# Mirror-Shield Hoplite: Giant Growth, a spell, and Flametongue Kavu's enters ability, a triggered ability but no backup,
+# target creatures of Bot1's and nothing is copied (CR 702.165a). Then Saiba Cryptomancer, targeting itself, a creature you
+# control as well, is copied: two counters.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mirror-Shield Hoplite
+Mox Emerald
+Giant Growth
+Black Lotus
+Mox Ruby
+Flametongue Kavu
+Black Lotus
+Saiba Cryptomancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 10; maximum 10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mirror-Shield Hoplite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Mirror-Shield Hoplite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Flametongue Kavu.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mirror-Shield Hoplite)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Saiba Cryptomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Saiba Cryptomancer)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target()
+
+[Expect]
+Bot1.Battlefield.Saiba Cryptomancer.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Mirror-Shield Hoplite.Damage = 4

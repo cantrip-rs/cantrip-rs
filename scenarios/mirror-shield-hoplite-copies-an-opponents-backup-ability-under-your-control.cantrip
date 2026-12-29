@@ -1,0 +1,80 @@
+# Mirror-Shield Hoplite: whoever controls the backup ability, it is a creature of yours becoming the target. Bot2's first
+# Saiba backs up Bot2's own Ornithopter, and Aether Spellbomb's ability, aimed at Bot1's Phyrexian Walker over it, is no
+# backup: neither sets anything off. Bot2's second Saiba Cryptomancer backs up Bot1's Memnite, and Bot1 controls the copy (CR
+# 707.10), keeping its target. The copy resolves first and gives Memnite hexproof, so Bot2's own ability, now with an illegal
+# target, does nothing (CR 702.11b, 608.2b): one counter.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mirror-Shield Hoplite
+Memnite
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Saiba Cryptomancer
+Black Lotus
+Saiba Cryptomancer
+Ornithopter
+Mox Ruby
+Mox Sapphire
+Aether Spellbomb
+Island x20
+
+[Variant]
+Bot2: hand 10; maximum 10
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mirror-Shield Hoplite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Aether Spellbomb.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Saiba Cryptomancer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Ornithopter)
+? Stack.Count = 1
+Bot2.Battlefield.Aether Spellbomb.Activate(Ability: Return; Bot1.Battlefield.Phyrexian Walker)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Saiba Cryptomancer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Memnite)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Target()
+? Stack.Count = 2
+? Stack.Saiba Cryptomancer#1.Controller = Bot1
+? Stack.Saiba Cryptomancer#2.Controller = Bot2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1

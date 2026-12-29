@@ -1,0 +1,60 @@
+# Mirror-Shield Hoplite: Saiba Cryptomancer's backup ability targets the Hoplite, and the copy, given Memnite instead (CR
+# 707.10c), puts a counter on it and lends it Saiba's hexproof (CR 702.165a). Serpent-Blade Assailant's backup the same turn
+# is not copied; "only once each turn".
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mirror-Shield Hoplite
+Memnite
+Black Lotus
+Saiba Cryptomancer
+Black Lotus
+Serpent-Blade Assailant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mirror-Shield Hoplite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Saiba Cryptomancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Mirror-Shield Hoplite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Keywords = Hexproof
+? Bot1.Battlefield.Mirror-Shield Hoplite.Power = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mirror-Shield Hoplite.Power = 3
+? Bot1.Battlefield.Mirror-Shield Hoplite.Keywords = Hexproof; Vigilance
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Serpent-Blade Assailant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Memnite)
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Mirror-Shield Hoplite.Power = 3
+Bot1.Battlefield.Serpent-Blade Assailant.Power = 2
