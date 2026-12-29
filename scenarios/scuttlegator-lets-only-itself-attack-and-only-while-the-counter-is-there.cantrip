@@ -1,0 +1,63 @@
+# Scuttlegator: "this creature ... can attack". On turn 3 the Scuttlegator and Wall of Stone each have a +1/+1 counter. Vampire Hexmage
+# removes the one from the Scuttlegator. The Wall, with a counter, may not attack, and neither may the Scuttlegator without one; the
+# control is Memnite, which may.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Scuttlegator
+Wall of Stone
+Memnite
+Vampire Hexmage
+Battlegrowth x2
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Scuttlegator.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Wall of Stone.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Vampire Hexmage.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Scuttlegator; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Wall of Stone; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Vampire Hexmage.Activate(Bot1.Battlefield.Scuttlegator)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Scuttlegator.Counters.PlusOnePlusOne = (absent)
+! Bot1.Attack(Wall of Stone > Bot2)
+! Bot1.Attack(Scuttlegator > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19
