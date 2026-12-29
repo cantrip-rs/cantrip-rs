@@ -87,7 +87,15 @@ pub fn state_based_actions_alone(cx: &mut Cx) -> R<bool> {
 /// commander goes, which legend is kept, which replacement effect applies to a permanent that dies (CR 104.3a) - leaves before
 /// it, and it is judged on the game without them (CR 704.3, 800.4a).
 pub(crate) fn state_based_actions(cx: &mut Cx) -> R<bool> {
-    let acted = cx.one_event(check_holding_returns)?;
+    // One event for the replacement effects on it too: what an effect does in place of a player's loss (`replace::would_lose`)
+    // waits for all the check does.
+    let acted = crate::replace::event(cx, |cx| {
+        let acted = cx.one_event(check_holding_returns);
+        if acted.is_err() {
+            crate::replace::event_stopped(cx);
+        }
+        acted
+    })?;
     if acted {
         ops::return_until_left(cx);
     }
@@ -121,6 +129,7 @@ fn check_once(cx: &mut Cx) -> R<bool> {
     // with ten or more poison counters loses - unless a static ability says they don't lose that way (CR 104.3: Platinum
     // Angel, Phyrexian Unlife), in which case the game goes on and the draw from an empty library is forgotten with this
     // check.
+    // A loss an effect replaces (CR 614.1a: Stunning Reversal) does not happen, and the draw that caused it is past.
     // CR 704.6c: in a Commander game, one dealt 21 or more combat damage by one commander loses too.
     let commander_beaten = ops::dealt_21_by_a_commander(cx);
     for p in cx.s().seats().collect::<Vec<_>>() {
@@ -129,9 +138,13 @@ fn check_once(cx: &mut Cx) -> R<bool> {
             continue;
         }
         if let Some(reason) = ops::loses_to_state_based_actions_given(cx, p, &commander_beaten) {
-            leavers.push((p, reason));
             acted = true;
-        } else if player.drew_from_empty {
+            if !crate::replace::would_lose(cx, p, reason) {
+                leavers.push((p, reason));
+                continue;
+            }
+        }
+        if player.drew_from_empty {
             cx.st().update_player(p, |pl| pl.drew_from_empty = false);
         }
     }

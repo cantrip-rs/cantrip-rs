@@ -9,7 +9,7 @@
 use cantrip_state::*;
 
 use crate::card::{Asker, CounterTo};
-use crate::event::Together;
+use crate::event::{LossReason, Together};
 use crate::game::{Game, Query};
 
 /// An object about to change zones (CR 614.1a, 614.1c, 614.12), as the effects of other permanents see it.
@@ -254,6 +254,18 @@ pub struct Proliferate {
     pub replaced: bool,
 }
 
+/// A player about to lose the game (CR 104.3b-e, 903.10a), for `reason`: "the next time you would lose the game this turn, instead
+/// draw seven cards and your life total becomes 1" (Stunning Reversal). Never a concession, which nothing replaces (CR 104.3a), nor
+/// an opponent's win, which ends the game with no loss to replace (CR 104.2b), nor a loss the player can't have (CR 104.3,
+/// 614.17c). `replaced` is set by an effect that replaces the loss: the player doesn't lose then (CR 614.6), and what the effect does
+/// instead is its `then`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct GameLoss {
+    pub player: PlayerId,
+    pub reason: LossReason,
+    pub replaced: bool,
+}
+
 /// One card about to be drawn (CR 121.1, 121.6): replaceable even when the library has no cards to draw. `replaced`
 /// is set by an effect that replaces the draw ("instead you win the game"): nothing is drawn then (CR 614.6).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -475,6 +487,7 @@ pub enum Proposal {
     Connive(Connive),
     Explore(Explore),
     Proliferate(Proliferate),
+    GameLoss(GameLoss),
     Mill(MillInstruction),
     SpellCopies(SpellCopies),
     Damage(DamageEvent),
@@ -499,6 +512,8 @@ pub enum ReplacementKind {
     Explore,
     /// A player proliferating (CR 701.34a): `Proposal::Proliferate`.
     Proliferate,
+    /// A player losing the game (CR 104.3): `Proposal::GameLoss`.
+    GameLoss,
     /// An instruction to mill cards (CR 701.17a): `Proposal::Mill`.
     Mill,
     /// An instruction to copy a spell (CR 707.10): `Proposal::SpellCopies`.
@@ -538,7 +553,7 @@ impl ReplacementKind {
     /// CR 603.10). What it asks is asked as the damage is worked out. Only damage it deals (`Together::Damage`) is an event of its
     /// own, after that one ([`ReplacementDamage`] is how an effect adds to the event's damage).
     ///
-    /// Life gained or lost and objects changing zones can be one event with several parts, and what an effect
+    /// Life gained or lost, objects changing zones and players losing the game can be one event with several parts, and what an effect
     /// makes of one part besides waits for the others. The rules say so of draws - "if there are any parts of the original
     /// event that haven't been replaced, those parts occur first, then the card draws happen one at a time" (CR 121.7) - and
     /// of a prevention: it "takes place at the time the original event would have happened; the rest of the effect takes place
@@ -553,7 +568,7 @@ impl ReplacementKind {
     pub const fn more_done(self) -> Option<MoreDone> {
         match self {
             ReplacementKind::Damage => Some(MoreDone::WithTheEvent),
-            ReplacementKind::LifeChange | ReplacementKind::ZoneChange => Some(MoreDone::AfterTheEvent),
+            ReplacementKind::LifeChange | ReplacementKind::ZoneChange | ReplacementKind::GameLoss => Some(MoreDone::AfterTheEvent),
             ReplacementKind::DrawInstruction | ReplacementKind::Draw | ReplacementKind::Connive | ReplacementKind::Explore | ReplacementKind::Proliferate => Some(MoreDone::AsItApplies),
             ReplacementKind::Counters | ReplacementKind::Mill | ReplacementKind::TokenCreation
             | ReplacementKind::ManaProduction | ReplacementKind::Untap | ReplacementKind::Tap | ReplacementKind::CombatDamageAssignment => None,
@@ -572,6 +587,7 @@ impl Proposal {
             Proposal::Connive(_) => ReplacementKind::Connive,
             Proposal::Explore(_) => ReplacementKind::Explore,
             Proposal::Proliferate(_) => ReplacementKind::Proliferate,
+            Proposal::GameLoss(_) => ReplacementKind::GameLoss,
             Proposal::Mill(_) => ReplacementKind::Mill,
             Proposal::SpellCopies(_) => ReplacementKind::SpellCopies,
             Proposal::Damage(_) => ReplacementKind::Damage,
@@ -622,7 +638,7 @@ pub struct Replaced {
 ///   and what it returned happens with the damage, as one event: a permanent sacrificed doesn't see that damage. So it returns
 ///   all it does ([`Together::Sacrifice`] for what it has chosen to sacrifice): what it did by a call of its own would be done
 ///   before the damage. A permanent another effect has named to sacrifice can't be chosen again.
-/// - Of life gained or lost and objects changing zones, the event happens first, as the effects have left all of
+/// - Of life gained or lost, objects changing zones and a player losing the game, the event happens first, as the effects have left all of
 ///   it, and is announced; then this is run, before state-based actions are checked or anything triggered is put on the
 ///   stack (CR 117.5), and before the instruction that made the event goes on. Where several effects have more to do, each is
 ///   run in turn, those of the active player's effects first (CR 101.4, 121.2c), and then what they returned happens.
