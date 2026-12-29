@@ -1,0 +1,34 @@
+# Bloodgift Demon, {3}{B}{B} 5/4 flying: "At the beginning of your upkeep, target player draws a card and loses 1 life." Bot1 casts the Demon on
+# turn 3 with Black Lotus (BBB) and two Swamps, then on its turn 5 upkeep targets Bot2. Bot2 draws a card and goes to 19 life. Bot2's library: 20
+# cards, 7 opening, its turn 2 and turn 4 draws and the Demon's draw leave 10.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Swamp
+Bloodgift Demon
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Bloodgift Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot2.Life = 19
+Bot2.Library.Count = 10

@@ -1,0 +1,40 @@
+# Bloodgift Demon (5/4 flying) attacks Bot2 on turn 5. Bot2's Memnite has no flying, so it cannot block the Demon (refused); the 5 damage
+# goes to Bot2 (20 to 15). The Demon's upkeep trigger targets its controller, so Bot2 takes no life loss from it.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Swamp
+Bloodgift Demon
+Island x17
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Bloodgift Demon.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Upkeep]
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Attack(Bloodgift Demon > Bot2)
+! Bot2.Block(Memnite > Bloodgift Demon)
+[T5 Bot1.Main2]
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Battlefield.Bloodgift Demon.Tapped = true
