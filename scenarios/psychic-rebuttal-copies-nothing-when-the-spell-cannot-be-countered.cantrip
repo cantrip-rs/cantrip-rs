@@ -1,0 +1,50 @@
+# Psychic Rebuttal: Veil of Summer has made Bot2's spells uncounterable this turn (CR 101.2), so the Lightning Bolt stays on
+# the stack. It was not "countered this way", and with two instants in Bot1's graveyard no copy is offered (the ruling); the
+# Bolt resolves.
+
+[Bot1 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Divination
+Black Lotus
+Psychic Rebuttal
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Veil of Summer
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Veil of Summer.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psychic Rebuttal.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 1
+
+[Expect]
+Bot1.Life = 17
+Bot1.Graveyard.Count = 5
