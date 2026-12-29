@@ -1,0 +1,73 @@
+# Hill Giant attacks Bot2 and Colossal Dreadmaw, a 6/6, blocks it. After Blind Fury Prodigal Pyromancer deals 1 to the
+# Dreadmaw: that isn't combat damage and stays 1. The Giant's 3 are 6, and the Dreadmaw dies too.
+
+[Bot1 Deck]
+Black Lotus x4
+Hill Giant
+Prodigal Pyromancer
+Blind Fury
+Mox Ruby
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Colossal Dreadmaw
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Prodigal Pyromancer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Colossal Dreadmaw.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Hill Giant > Bot2)
+Bot2.Block(Colossal Dreadmaw > Hill Giant)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Blind Fury.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Prodigal Pyromancer.Activate(Bot2.Battlefield.Colossal Dreadmaw)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Colossal Dreadmaw.Damage = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot1.Battlefield = Mox Ruby; Prodigal Pyromancer
+Bot2.Life = 20
