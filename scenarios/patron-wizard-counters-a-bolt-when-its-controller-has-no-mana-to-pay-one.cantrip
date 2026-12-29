@@ -1,0 +1,45 @@
+# Patron Wizard {U}{U}{U}: "Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}." Bot2 has
+# exactly one Mountain, tapped for Lightning Bolt, and no spare mana, so it cannot pay {1}: the Bolt is countered, and Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Patron Wizard
+Island x12
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mountain x12
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Patron Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Patron Wizard.Activate(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost
+Bot2.Decline
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot1.Battlefield.Patron Wizard.Tapped = true

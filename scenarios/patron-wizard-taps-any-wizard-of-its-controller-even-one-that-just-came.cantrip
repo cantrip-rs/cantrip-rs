@@ -1,0 +1,55 @@
+# Patron Wizard: "Tap an untapped Wizard you control: Counter target spell unless its controller pays {1}." The cost has no
+# {T} symbol, so it may tap Wizards that came since Bot1's last turn began (CR 302.6), another one as well as itself. Bot1 taps Ceta
+# Disciple, then Patron Wizard. A third time is refused though Bot2 has an untapped Ceta Disciple: that one isn't Bot1's.
+# Bot2 has no mana left and its Bolt is countered.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Patron Wizard
+Ceta Disciple
+Island x23
+
+[Bot2 Deck]
+Island
+Mox Ruby
+Ceta Disciple
+Lightning Bolt
+Island x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Patron Wizard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ceta Disciple.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Ceta Disciple.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Patron Wizard.Activate(Stack.Lightning Bolt)
+Bot1.Choose(Ceta Disciple)
+? Bot1.Battlefield.Ceta Disciple.Tapped = true
+? Bot1.Battlefield.Patron Wizard.Tapped = false
+Bot1.Battlefield.Patron Wizard.Activate(Stack.Lightning Bolt)
+Bot1.Choose(Patron Wizard)
+? Bot1.Battlefield.Patron Wizard.Tapped = true
+! Bot1.Battlefield.Patron Wizard.Activate(Stack.Lightning Bolt; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
+Bot2.Battlefield.Ceta Disciple.Tapped = false
