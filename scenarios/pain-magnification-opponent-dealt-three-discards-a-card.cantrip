@@ -1,0 +1,49 @@
+# Pain Magnification ({1}{B}{R}): "Whenever an opponent is dealt 3 or more damage by a single source, that player discards a card." Turn 1
+# Bot1 casts it with Mox Jet, Mox Ruby and the Mountain. Turn 3 Bot1 casts Lightning Bolt at Bot2: 3 damage from one source, so Bot2 (20 -> 17)
+# discards a card. Bot2 plays its turn-2 Island, so it has seven cards and ends with six.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Pain Magnification
+Lightning Bolt
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pain Magnification.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 6
+Bot2.Graveyard.Count = 1
+Bot1.Hand.Count = 3
+Bot1.Graveyard.Count = 1

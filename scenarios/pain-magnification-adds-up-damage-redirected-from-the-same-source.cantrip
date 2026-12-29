@@ -1,0 +1,49 @@
+# Bot1's Steam Blast deals 2 damage to each player, and Harm's Way has the 2 it would deal Bot1 dealt to Bot2 instead (CR 614.9). Bot2
+# is dealt 4 by a single source at one time, so Pain Magnification triggers and Bot2 discards a card, though neither part is 3.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Pain Magnification
+Mox Pearl
+Steam Blast
+Harm's Way
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pain Magnification.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Steam Blast.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Harm's Way.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Stack.Steam Blast)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 16
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Bot1.Life = 20
+Bot2.Hand.Count = 6
+Bot2.Graveyard = Island

@@ -1,0 +1,47 @@
+# "By a single source": two Savannah Lions deal Bot2 2 combat damage each, 4 in all at one time. No one source dealt 3, so Pain
+# Magnification does not trigger and Bot2 keeps its seven cards.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Mox Ruby
+Pain Magnification
+Mox Pearl
+Mox Pearl
+Savannah Lions
+Savannah Lions
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pain Magnification.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Savannah Lions#1; Savannah Lions#2 > Bot2)
+[T5 Bot1.CombatDamage]
+? Bot2.Life = 16
+? Stack.Count = 0
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot2.Hand.Count = 7
+Bot2.Graveyard.Count = 0
