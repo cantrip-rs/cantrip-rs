@@ -1,0 +1,40 @@
+# Empyrial Storm: with the commander still in the command zone it is copied no times (CR 707.10), and one Angel comes. That
+# Bot2 has cast theirs counts for nothing.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Empyrial Storm
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Command.Isamaru, Hound of Konda.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Empyrial Storm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+
+[Expect]
+Bot1.Battlefield = Angel Token
+Bot2.Commander.Isamaru, Hound of Konda.CastCount = 1
