@@ -1,0 +1,57 @@
+# Flubs, the Fool (CR 305.2, 603.2, 608.2h): an additional land each turn, and on playing a land or casting a spell draw a card
+# with no cards in hand, otherwise discard one. Turn 1: Flubs off three Moxen, then two lands in the same turn. The first:
+# Bot1 holds cards and discards one. The second empties the hand: a card is drawn. Turn 3: casting a Mox with an Island in
+# hand discards it.
+
+[Bot1 Deck]
+Flubs, the Fool
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Forest
+Forest
+Mox Pearl
+Island
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Flubs, the Fool.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flubs, the Fool.Toughness = 5
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Mox Pearl)
+? Bot1.Hand.Count = 1
+? Bot1.Graveyard = Mox Pearl
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+? Bot1.Graveyard = Mox Pearl
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 0
+Bot1.Graveyard = Island; Mox Pearl
+Bot1.Battlefield.Flubs, the Fool.Power = 0
+Bot1.Battlefield.Flubs, the Fool.Subtypes = Frog; Scout
