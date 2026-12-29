@@ -1,0 +1,5 @@
+{
+  "name": "Smoldering Spires",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, target creature can't block this turn.\n{T}: Add {R}."
+}
