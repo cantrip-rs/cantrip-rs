@@ -1,0 +1,56 @@
+# "Counter target spell unless its controller pays {1} for each blue permanent you control." (CR 701.6a, 118.12a): Bot1 puts two Ceta
+# Disciples, which are blue, on the battlefield. On turn 4 Bot2 aims Lightning Bolt at Bot1, and Bot1 counters it with Spell Syphon,
+# asking {2}. Bot2 declines, so the Bolt is countered and Bot1 stays at 20 life.
+
+[Bot1 Deck]
+Island
+Ceta Disciple
+Ceta Disciple
+Spell Syphon
+Mox Sapphire
+Island
+Island
+Island x25
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Mox Jet
+Lightning Bolt
+Mountain
+Mountain
+Mountain
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Ceta Disciple.Cast
+Bot1.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Spell Syphon.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Graveyard = Lightning Bolt
