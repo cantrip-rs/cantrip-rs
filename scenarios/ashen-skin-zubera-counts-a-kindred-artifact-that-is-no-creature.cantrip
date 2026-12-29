@@ -1,0 +1,47 @@
+# "Each Zubera that died this turn" is every permanent with the type (CR 109.2, 700.4), a creature or not: Firdoch Core, a kindred
+# artifact with changeling (CR 702.73a), is destroyed by Lucky Offering before Innocent Blood makes Bot1 sacrifice Ashen-Skin Zubera.
+# Two Zuberas died, so Bot2 discards two of its seven cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Pearl
+Firdoch Core
+Ashen-Skin Zubera
+Lucky Offering
+Innocent Blood
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashen-Skin Zubera.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Lucky Offering.Cast(Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 7
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+
+[Expect]
+Bot2.Hand.Count = 5
+Bot2.Graveyard = Island; Island

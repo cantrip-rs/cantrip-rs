@@ -1,0 +1,60 @@
+# Ashen-Skin Zubera counts every Zubera that died this turn, not just itself (CR 603.10a). Bot2 Bolts the first Zubera, which makes
+# it discard one card. Then it Bolts the second: two Zuberas have died this turn, so the second trigger makes it discard two more.
+# Each Bolt is paid by its own Mox Ruby, activated just before the cast, so no mana is carried over between the two.
+# Bot2 holds eight cards on turn 2 (a draw); after Mountain, two Moxes, two Bolts and three discards it holds none.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Ashen-Skin Zubera
+Ashen-Skin Zubera
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Mountain
+Lightning Bolt
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ashen-Skin Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ashen-Skin Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ashen-Skin Zubera#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ashen-Skin Zubera)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island; Island)
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 0
+Bot2.Graveyard.Count = 5

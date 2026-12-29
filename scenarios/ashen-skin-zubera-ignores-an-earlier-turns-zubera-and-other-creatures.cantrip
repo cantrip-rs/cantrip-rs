@@ -1,0 +1,51 @@
+# Ashen-Skin Zubera counts only Zuberas, and only those that died this turn. One dies to Innocent Blood on turn 1 and Bot2 discards a
+# card. On turn 3 a second dies along with Bot2's Memnite: the Zubera of turn 1 and the Memnite do not count, so Bot2 discards one more.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Jet
+Ashen-Skin Zubera
+Ashen-Skin Zubera
+Innocent Blood
+Innocent Blood
+Swamp x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashen-Skin Zubera.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot2.Hand.Count = 5
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ashen-Skin Zubera.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 4
+Bot2.Graveyard = Island; Memnite; Island

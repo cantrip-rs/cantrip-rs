@@ -1,0 +1,8 @@
+{
+  "name": "Ashen-Skin Zubera",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Zubera Spirit",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "When this creature dies, target opponent discards a card for each Zubera that died this turn."
+}

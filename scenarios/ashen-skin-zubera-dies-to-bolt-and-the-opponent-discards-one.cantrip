@@ -1,0 +1,40 @@
+# Ashen-Skin Zubera, a 1/2 for {1}{B}: "When this creature dies, target opponent discards a card for each Zubera that died this
+# turn." Bot2's Bolt kills it on turn 2; the one Zubera that died this turn makes Bot2 discard one card (CR 603.10a, 701.9b). Bot2
+# holds six cards after the Bolt (seven, a draw, Mountain played, Bolt cast) and discards to five.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Ashen-Skin Zubera
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Ashen-Skin Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Ashen-Skin Zubera)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Island)
+
+[Expect]
+Stack.Count = 0
+Bot2.Hand.Count = 5
+Bot2.Graveyard.Count = 2
