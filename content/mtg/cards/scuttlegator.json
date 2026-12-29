@@ -1,0 +1,11 @@
+{
+  "name": "Scuttlegator",
+  "manaCost": "{4}{G/U}{G/U}",
+  "type": "Creature — Crab Turtle Crocodile",
+  "power": 6,
+  "toughness": 6,
+  "oracleText": "Defender\n{6}{G/U}{G/U}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)\nAs long as this creature has a +1/+1 counter on it, it can attack as though it didn't have defender.",
+  "keywords": [
+    "Defender"
+  ]
+}

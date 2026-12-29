@@ -1,0 +1,59 @@
+# Scuttlegator {4}{G/U}{G/U} (6/6 Defender) is cast on turn 11 with six Forests. On turn 13 Winterthorn Blessing ({G}{U}) puts exactly one
+# +1/+1 counter on it. With one counter it may attack as though it had no defender (CR 702.3b via its text), so it attacks
+# for seven (20 -> 13). A rule that needed two counters would refuse the attack.
+
+[Bot1 Deck]
+Scuttlegator
+Winterthorn Blessing
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scuttlegator.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Winterthorn Blessing.Cast
+Bot1.Target(Bot1.Battlefield.Scuttlegator)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Scuttlegator.Counters.PlusOnePlusOne = 1
+[T13 Bot1.DeclareAttackers]
+Bot1.Attack(Scuttlegator > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Scuttlegator.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Scuttlegator.Power = 7
+Bot1.Battlefield.Scuttlegator.Toughness = 7
+Bot1.Battlefield.Scuttlegator.Keywords = Defender
+Bot2.Life = 13
