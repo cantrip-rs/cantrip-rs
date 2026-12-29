@@ -1,0 +1,83 @@
+# Exiled artifacts count, and "artifact" is read as the permanent last was (CR 603.10a): Myr Landshaper makes Bot1's Island an artifact
+# before Bot2's Stone Rain destroys it, so it makes a Powerstone. Forsake the Worldly exiles a Mox (one more), then exiles
+# the Refinery itself (one more); a Mox destroyed afterwards makes nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Slagstone Refinery
+Myr Landshaper
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Stone Rain
+Forsake the Worldly
+Forsake the Worldly
+Shatter
+Island x14
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Slagstone Refinery.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Myr Landshaper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Myr Landshaper.Activate(Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Stone Rain.Cast(Bot1.Battlefield.Island)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Powerstone Token.Tapped = true
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Forsake the Worldly#1.Cast(Bot1.Battlefield.Mox Jet)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot2.Hand.Forsake the Worldly.Cast(Bot1.Battlefield.Slagstone Refinery)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Mox Pearl)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Exile = Mox Jet; Slagstone Refinery
+Bot1.Battlefield.Count = 5
+Bot1.Graveyard = Mox Pearl; Island; Black Lotus
