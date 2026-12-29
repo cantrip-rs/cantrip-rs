@@ -1,0 +1,41 @@
+# CR 702.37c, 702.37e, 708.2a. Zoetic Cavern is cast face down for {3} from a Black Lotus: a nameless 2/2 with no
+# keywords and no creature types. With 1 mana the morph cost {2} can't be paid; the Island then played gives the last
+# one, and the pool is empty after. Face up it is a land with no power and no creature type.
+
+[Bot1 Deck]
+Zoetic Cavern
+Black Lotus
+Mox Ruby
+Island
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Zoetic Cavern.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+? Bot1.Battlefield..ProtectionFromSubtypes = (absent)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Zoetic Cavern.Power = (absent)
+Bot1.Battlefield.Zoetic Cavern.Subtypes = (absent)
+Bot1.Battlefield.Zoetic Cavern.Keywords = Morph
+Bot1.Battlefield.Zoetic Cavern.FaceDown = (absent)
+Bot1.Battlefield.Zoetic Cavern.FaceDownName = (absent)
