@@ -1,0 +1,37 @@
+# Four energy from the Renegade, two from Tune the Narrative and one from Aether Hub are seven: one short of the last ability. A second Aether Hub
+# on turn 5 makes eight. It can't target a creature, and deals 6 damage to Bot2.
+
+[Bot1 Deck]
+Black Lotus
+Aethertorch Renegade
+Aether Hub
+Mox Sapphire
+Tune the Narrative
+Aether Hub
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aethertorch Renegade.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Aether Hub.Play
+[T3 Bot1.Main1]
+? Bot1.Energy = 7
+! Bot1.Battlefield.Aethertorch Renegade.Activate(Bot2; Ability: deals 6 damage; Cost: short)
+Bot1.Hand.Aether Hub.Play
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Aethertorch Renegade.Activate(Bot1.Battlefield.Aethertorch Renegade; Ability: deals 6 damage)
+Bot1.Battlefield.Aethertorch Renegade.Activate(Bot2; Ability: deals 6 damage)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 0
+Bot2.Life = 14
+Bot1.Battlefield.Aethertorch Renegade.Tapped = true

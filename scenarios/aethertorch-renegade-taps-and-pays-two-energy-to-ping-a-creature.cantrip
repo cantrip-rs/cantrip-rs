@@ -1,0 +1,52 @@
+# Aethertorch Renegade gives four energy, and Aether Hub one. It can't use its {T} ability the turn it enters (CR 302.6). On turns 3 and 5 it deals
+# 1 damage to a creature, never a player, for {E}{E}. On turn 7 one energy is one too few.
+
+[Bot1 Deck]
+Black Lotus
+Aethertorch Renegade
+Aether Hub
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gray Ogre
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aethertorch Renegade.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+Bot1.Hand.Aether Hub.Play
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Aethertorch Renegade.Activate(Bot1.Battlefield.Aethertorch Renegade; Ability: deals 1 damage; Cost: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Gray Ogre.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Aethertorch Renegade.Activate(Bot2; Ability: deals 1 damage)
+Bot1.Battlefield.Aethertorch Renegade.Activate(Bot2.Battlefield.Gray Ogre; Ability: deals 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Gray Ogre.Damage = 1
+? Bot1.Battlefield.Aethertorch Renegade.Tapped = true
+? Bot1.Energy = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Aethertorch Renegade.Activate(Bot2.Battlefield.Memnite; Ability: deals 1 damage)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Black Lotus
+[T7 Bot1.Main1]
+! Bot1.Battlefield.Aethertorch Renegade.Activate(Bot2.Battlefield.Gray Ogre; Ability: deals 1 damage; Cost: short)
+
+[Expect]
+Bot1.Energy = 1
+Bot2.Life = 20
