@@ -1,0 +1,38 @@
+# Last Breath: "target creature with power 2 or less". Bot2 has Grave Bramble (power 3), which is refused, and Bonded Construct (power
+# 2), which is exiled. Bot2, its controller, gains 4 (20 -> 24).
+
+[Bot1 Deck]
+Black Lotus
+Last Breath
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grave Bramble
+Mox Sapphire
+Bonded Construct
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Bonded Construct.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grave Bramble.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+! Bot1.Hand.Last Breath.Cast(Bot2.Battlefield.Grave Bramble)
+Bot1.Hand.Last Breath.Cast(Bot2.Battlefield.Bonded Construct)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 24
+Exile = Bonded Construct
+Bot2.Battlefield = Mox Sapphire; Grave Bramble

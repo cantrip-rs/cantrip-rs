@@ -1,0 +1,33 @@
+# Last Breath: "Exile target creature with power 2 or less. Its controller gains 4 life." (CR 701.13, 119.3) Bot2's Balduvian Bears (power 2)
+# is exiled and Bot2, its controller, gains 4 life. Bot1 pays {1}{W} from Black Lotus (white).
+
+[Bot1 Deck]
+Black Lotus
+Last Breath
+Island x20
+
+[Bot2 Deck]
+Balduvian Bears
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Balduvian Bears.Cast
+Bot2.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Last Breath.Cast(Bot2.Battlefield.Balduvian Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 24
+Bot2.Battlefield =
