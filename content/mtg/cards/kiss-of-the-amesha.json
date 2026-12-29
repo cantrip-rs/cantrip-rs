@@ -1,0 +1,6 @@
+{
+  "name": "Kiss of the Amesha",
+  "manaCost": "{4}{W}{U}",
+  "type": "Sorcery",
+  "oracleText": "Target player gains 7 life and draws two cards."
+}
