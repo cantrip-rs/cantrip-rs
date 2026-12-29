@@ -8092,9 +8092,10 @@ pub fn change_energy(cx: &mut Cx, player: PlayerId, delta: i32, by: PlayerId) {
     pay_energy(cx, player, delta.unsigned_abs());
 }
 
-/// A player pays `n` energy counters (CR 107.14, 122.1), which they have: a cost's or an effect's payment.
+/// A player pays `n` energy counters (CR 107.14, 122.1), which they have: a cost's or an effect's payment, recorded as counters
+/// taken off a player are.
 pub fn pay_energy(cx: &mut Cx, player: PlayerId, n: u32) {
-    cx.st().update_player(player, |p| p.pay_energy(n));
+    counters::remove_from_player(cx, player, PlayerCounter::Energy, n);
 }
 
 /// Proliferate (CR 701.34a): the permanents on the battlefield and the players in the game that have a counter are

@@ -1,7 +1,8 @@
 //! Counters put on a player (CR 122.1): poison, energy, experience and rad counters a player gets are recorded as they
 //! are put (`Event::PlayerCountersPut`), as many as the replacement effects left (CR 614.1a), with the player who gave them
 //! (CR 608.2c, 120.3b), so "whenever you get one or more {E}" triggers on it (CR 603.2) and the history answers how many a player
-//! got. Paying energy (CR 107.14) is not getting counters, and a placement of none records nothing. Over test cards:
+//! got. Paying energy (CR 107.14) is not getting counters - it is recorded as losing them (`Event::PlayerCountersRemoved`), as is
+//! every removal - and a placement of none records nothing. Over test cards:
 //! watchers of a player's counters (the energy one with the shared `cantrip_mechanics::triggers::YOU_GET_ENERGY`), a
 //! creature with infect, and replacements of counters being put on a player.
 
@@ -193,6 +194,17 @@ fn announced(g: &Game) -> Vec<(PlayerId, PlayerCounter, u32, u32, PlayerId)> {
         .collect()
 }
 
+/// The counters players paid or lost, in order: whose, of which kind, how many, how many are left.
+fn removed(g: &Game) -> Vec<(PlayerId, PlayerCounter, u32, u32)> {
+    g.log
+        .iter()
+        .filter_map(|r| match r.event {
+            Event::PlayerCountersRemoved { player, kind, amount, total } => Some((player, kind, amount, total)),
+            _ => None,
+        })
+        .collect()
+}
+
 /// The watcher's triggers waiting to be put on the stack: each one's subject and data.
 fn waiting(g: &Game, watcher: ObjectId) -> Vec<(Target, [u32; 2])> {
     g.state.triggers.iter().filter(|t| t.source == watcher).map(|t| (t.subject, t.data)).collect()
@@ -202,6 +214,25 @@ fn clear_triggers(g: &mut Game) {
     while !g.state.triggers.is_empty() {
         g.state.trigger_remove(0);
     }
+}
+
+/// CR 107.14, 122.1, 118.3: energy paid is recorded once for each payment, by a cost as by an effect, with what is left; paying
+/// none is no payment. What was paid is asked of the history of that player and that turn.
+#[test]
+fn energy_paid_is_recorded_once_for_each_payment_and_none_records_nothing() {
+    let mut g = game();
+    ops::change_energy(&mut cx(&mut g), YOU, 5, YOU);
+    ops::change_energy(&mut cx(&mut g), THEM, 1, THEM);
+    let records = g.log.len();
+    ops::pay_energy(&mut cx(&mut g), YOU, 0);
+    assert_eq!(g.log.len(), records, "none paid");
+    ops::pay_energy(&mut cx(&mut g), YOU, 2);
+    cantrip_api::Game::pay_energy(&mut cx(&mut g), YOU, 3);
+    ops::pay_energy(&mut cx(&mut g), THEM, 1);
+    assert_eq!(removed(&g), vec![(YOU, PlayerCounter::Energy, 2, 3), (YOU, PlayerCounter::Energy, 3, 0), (THEM, PlayerCounter::Energy, 1, 0)]);
+    let c = cx(&mut g);
+    let yours = Query::history(&c).select(EventQuery::kind(EventMask::PLAYER_COUNTERS_REMOVED).this_turn().player(YOU));
+    assert_eq!(yours.count(), 2);
 }
 
 /// How many {E} `player` got this turn, asked of the history.
@@ -232,10 +263,11 @@ fn getting_energy_triggers_once_per_placement_and_never_for_paying_or_an_opponen
     assert_eq!(waiting(&g, watcher), vec![(Target::None, [3, 0]), (Target::None, [1, 0])], "a second placement triggers again");
     clear_triggers(&mut g);
 
-    let records = g.log.len();
+    let puts = announced(&g).len();
     ops::change_energy(&mut cx(&mut g), YOU, -2, YOU);
     assert_eq!(g.state.player(YOU).energy(), 2);
-    assert_eq!(g.log.len(), records, "paying energy records nothing");
+    assert_eq!(announced(&g).len(), puts, "paying energy is not getting it");
+    assert_eq!(removed(&g), vec![(YOU, PlayerCounter::Energy, 2, 2)], "paying energy is recorded as losing it, with what is left");
     assert!(waiting(&g, watcher).is_empty(), "paying energy is not getting it");
 
     ops::change_energy(&mut cx(&mut g), THEM, 2, THEM);
@@ -374,7 +406,7 @@ fn proliferating_players_records_each_kind_in_one_batch() {
 /// both players, recorded with who gave them, one batch that "whenever a player gets one or more counters" sees once for each
 /// player (CR 603.2c); a replacement of counters put on a player doubles them (CR 614.1a), proliferate adds one (CR 701.34a),
 /// and a player who can't get counters gets none (CR 101.2). Removing them takes off as many as there are, at most, and
-/// records nothing: losing counters is not getting them.
+/// is recorded for as many as were there: losing counters is not getting them.
 #[test]
 fn rad_counters_are_given_together_replaced_proliferated_and_removed() {
     let mut g = game();
@@ -395,13 +427,14 @@ fn rad_counters_are_given_together_replaced_proliferated_and_removed() {
     assert!(ops::proliferate(&mut cx(&mut g), YOU, bear).is_ok());
     assert_eq!(g.state.player(YOU).rad(), 4, "proliferate's one, doubled to two");
 
-    let records = g.log.len();
+    let puts = announced(&g).len();
     assert_eq!(cantrip_api::Game::remove_player_counters(&mut cx(&mut g), YOU, PlayerCounter::Rad, 3), 3);
     assert_eq!(g.state.player(YOU).rad(), 1);
     assert_eq!(cantrip_api::Game::remove_player_counters(&mut cx(&mut g), THEM, PlayerCounter::Rad, u32::MAX), 8, "all of them");
     assert_eq!(cantrip_api::Game::remove_player_counters(&mut cx(&mut g), THEM, PlayerCounter::Rad, 1), 0, "none left to remove");
     assert_eq!(g.state.player(THEM).rad(), 0);
-    assert_eq!(g.log.len(), records, "removing counters records nothing");
+    assert_eq!(announced(&g).len(), puts, "removing counters is not getting them");
+    assert_eq!(removed(&g), vec![(YOU, PlayerCounter::Rad, 3, 1), (THEM, PlayerCounter::Rad, 8, 0)], "each removal of any, and none of none");
 
     put(&mut g, &NO_COUNTERS, THEM);
     cantrip_api::Game::give_rad_together(&mut Cx { doer: Some(YOU), ..cx(&mut g) }, &[(YOU, 1), (THEM, 1)]);

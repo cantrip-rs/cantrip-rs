@@ -5288,7 +5288,8 @@ loaded machine: 26.52 us before and 26.97 us after per decision).
 Rad counters (CR 122.1i, 729) are a player's counters like poison, energy and experience (`Player::rad`, `PlayerCounter::Rad`):
 given through the put path (`Game::give_rad`, and `give_rad_together` for "each player gets N", one simultaneous placement -
 `cantrip_mechanics::rad::each_player_gets`), so the replacements of counters put on a player, "can't get counters",
-proliferate and `Event::PlayerCountersPut` apply to them as to the others; taken off with `Game::remove_player_counters`. Their
+proliferate and `Event::PlayerCountersPut` apply to them as to the others; taken off with `Game::remove_player_counters`, recorded as
+`Event::PlayerCountersRemoved` as every loss or payment of a player's counters is (energy paid too, CR 107.14; Blaster Hulk). Their
 inherent triggered ability has no source and is controlled by the active player (CR 729.1, an exception to CR 113.8): the
 rules' own `intrinsic::RADIATION`, found by `designations::inherent_triggers` at `StepBegan { PrecombatMain }` (only the
 first main phase of a turn, CR 505.1a) when the active player has a rad counter, and asked again as it resolves (its
