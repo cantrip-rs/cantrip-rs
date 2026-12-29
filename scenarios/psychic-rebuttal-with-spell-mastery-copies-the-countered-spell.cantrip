@@ -1,0 +1,82 @@
+# Psychic Rebuttal counters Bot2's Lightning Bolt aimed at Bot1, and with Shock and Divination in Bot1's graveyard, exactly
+# two (CR 207.2c), Bot1 copies it and gives the copy Bot2 (CR 707.10c). Declined on the second, nothing is copied. A Bolt at
+# Bot1's Memnite does not target "you" and is no target.
+
+[Bot1 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Divination
+Memnite
+Black Lotus
+Psychic Rebuttal
+Black Lotus
+Psychic Rebuttal
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Mox Ruby
+Island x20
+
+[Variant]
+Bot1: hand 11; maximum 11
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Divination.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#1.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+! Bot1.Hand.Psychic Rebuttal.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby#2.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psychic Rebuttal.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2)
+? Stack = Lightning Bolt
+? Bot2.Graveyard = Lightning Bolt; Lightning Bolt
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 15
+Bot2.Battlefield.Mox Ruby#3.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psychic Rebuttal.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 15
+Stack.Count = 0
