@@ -1,0 +1,22 @@
+# "{T}: Add {W} or {U}." Black Lotus pays the {3}; the artifact then taps for White alone: the pool holds White and nothing else.
+
+[Bot1 Deck]
+Black Lotus
+Azorius Cluestone
+Island x14
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Azorius Cluestone.Cast
+? Bot1.Mana = 
+Bot1.Battlefield.Azorius Cluestone.Activate(Ability: Add; Color: White)
+? Bot1.Mana = {W}
+? Bot1.Life = 20
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Azorius Cluestone.Tapped = true
