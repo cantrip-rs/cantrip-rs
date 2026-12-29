@@ -1,0 +1,69 @@
+# Master Apothecary: "Tap an untapped Cleric you control: Prevent the next 2 damage that would be dealt to any target this
+# turn." On turn 2 Bot1, though its Clerics came under its control on turn 1 (the cost has no {T}, CR 302.6), taps Beloved
+# Chaplain and then the Apothecary. With both tapped the ability can't be activated: neither Bot1's untapped Memnite nor
+# Bot2's untapped Cleric pays for it. Of 5 damage, 4 is prevented.
+
+[Variant]
+Bot1: hand 8; maximum 40
+Bot2: hand 7; maximum 40
+
+[Bot1 Deck]
+Gleemox x5
+Master Apothecary
+Beloved Chaplain
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Beloved Chaplain
+Lightning Bolt
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Master Apothecary.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Beloved Chaplain.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Beloved Chaplain.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Master Apothecary.Activate(Bot1)
+Bot1.Choose(Beloved Chaplain)
+? Bot1.Battlefield.Master Apothecary.Tapped = false
+Bot1.Battlefield.Master Apothecary.Activate(Bot1)
+Bot1.Choose(Master Apothecary)
+? Bot1.Battlefield.Master Apothecary.Tapped = true
+! Bot1.Battlefield.Master Apothecary.Activate(Bot1; Cost: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Hand.Shock.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Turn = 2
+Bot1.Life = 19
+Bot1.Battlefield.Memnite.Tapped = false

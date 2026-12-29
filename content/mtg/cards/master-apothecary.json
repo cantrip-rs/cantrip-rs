@@ -1,0 +1,8 @@
+{
+  "name": "Master Apothecary",
+  "manaCost": "{W}{W}{W}",
+  "type": "Creature — Human Cleric",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Tap an untapped Cleric you control: Prevent the next 2 damage that would be dealt to any target this turn."
+}
