@@ -1,0 +1,61 @@
+# Frenzied Raider (2/2, {1}{R}): "Whenever you activate a boast ability, put a +1/+1 counter on this creature." Bot1 casts the Raider
+# and Fearless Pup (boast {2}{R}: +2/+0) on turn 1. On turn 3 the Pup attacks, Bot1 pays the boast from a Mountain, Mox Pearl and Mox
+# Jet, and the Raider's trigger puts one counter on the Raider (3/3). The Pup is 3/1 until end of turn and hits for 3.
+
+[Bot1 Deck]
+Mountain
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Jet
+Frenzied Raider
+Fearless Pup
+Island x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Frenzied Raider.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fearless Pup.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Fearless Pup > Bot2)
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Fearless Pup.Activate
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Frenzied Raider.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Frenzied Raider.Power = 3
+Bot1.Battlefield.Frenzied Raider.Toughness = 3
+Bot1.Battlefield.Fearless Pup.Power = 3
+Bot2.Life = 17
