@@ -1,0 +1,6 @@
+{
+  "name": "Scourglass",
+  "manaCost": "{3}{W}{W}",
+  "type": "Artifact",
+  "oracleText": "{T}, Sacrifice this artifact: Destroy all permanents except for artifacts and lands. Activate only during your upkeep."
+}

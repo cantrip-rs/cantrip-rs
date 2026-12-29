@@ -1,0 +1,75 @@
+# Scourglass: "{T}, Sacrifice this artifact: Destroy all permanents except for artifacts and lands. Activate only during your
+# upkeep." Not in Bot1's main phase and not in Bot2's upkeep; in Bot1's turn 3 upkeep it destroys every creature and
+# enchantment of both players, and leaves the lands, the Moxen and the artifact creature Memnite (the ruling).
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Mox Sapphire
+Scourglass
+Mox Emerald
+Llanowar Elves
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Glorious Anthem
+Grizzly Bears
+Memnite
+Island
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Scourglass.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Scourglass.Activate
+[T2 Bot2.Upkeep]
+! Bot1.Battlefield.Scourglass.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Scourglass.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Battlefield.Glorious Anthem = (absent)
+Bot2.Battlefield.Memnite.Types = Artifact; Creature
+Bot2.Battlefield.Island.Types = Land
+Bot1.Battlefield.Count = 3
+Bot1.Graveyard = Llanowar Elves; Scourglass; Black Lotus
+Bot2.Graveyard = Grizzly Bears; Glorious Anthem; Black Lotus
