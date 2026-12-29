@@ -1,0 +1,84 @@
+# Idolized on Bot2's Bears, cast by Bot1: the quoted ability is the Bears', so X counts Bot2's nonland permanents: Bears,
+# Memnite, Mox Pearl, Holy Strength (on the Memnite) and two Faerie tokens: 6. Its Islands don't count, nor Bot1's permanents.
+# Attacking with a second creature triggers nothing. Alone, two more tokens made in response
+# are counted too, as X is counted on resolution: the Bears are 10/10 until end of turn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Idolized
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Grizzly Bears
+Memnite
+Holy Strength
+Island
+Faebloom Trick
+Black Lotus
+Black Lotus
+Black Lotus
+Faebloom Trick
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Faebloom Trick.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Idolized.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Memnite > Bot1)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Faebloom Trick.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 10
+? Bot2.Battlefield.Grizzly Bears.Toughness = 10
+[T6 Bot2.Main2]
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 6
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Idolized.Subtypes = Aura
