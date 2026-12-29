@@ -1,0 +1,79 @@
+# Siege-Gang Lieutenant: nothing at turn 1's beginning of combat without the commander. At turn 3 with Isamaru out two
+# Goblins with haste arrive and attack; the haste ends with the turn. At turn 5 Bot2 exiles Isamaru in response and the intervening "if" leaves nothing
+# (the ruling). Then the Lieutenant sacrifices itself, a Goblin (Memnite is refused), to deal the damage as it last existed (CR 608.2h).
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+[Bot2 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Ruby
+Siege-Gang Lieutenant
+Memnite
+Mountain
+Mountain x10
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Plains x14
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Siege-Gang Lieutenant.Cast
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.BeginCombat]
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Goblin Token#1 > Bot2; Goblin Token#2 > Bot2)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Goblin Token#1.Keywords = (absent)
+[T5 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Siege-Gang Lieutenant.Activate(Bot2)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Siege-Gang Lieutenant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 37
+Bot1.Battlefield = Goblin Token; Goblin Token; Memnite; Mox Pearl; Mox Ruby; Mox Ruby
