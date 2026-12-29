@@ -1,0 +1,61 @@
+# Ink-Treader Nephilim: Doom Blade cast on it is copied for each other creature it could target (CR 707.10d), one copy each:
+# Bot1's Ornithopter and Bot2's Memnite, not the black Viscera Seer. Bot2 cast it, and Bot1 controls the copies; Bot2's Doom
+# Blade itself kills the Nephilim last.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Ink-Treader Nephilim
+Ornithopter
+Mox Jet
+Viscera Seer
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Doom Blade
+Memnite
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Ink-Treader Nephilim.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Doom Blade.Cast(Bot1.Battlefield.Ink-Treader Nephilim)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Target(Bot1.Battlefield.Ornithopter)
+? Stack.Count = 3
+? Stack.Doom Blade#1.Controller = Bot1
+? Stack.Doom Blade#3.Controller = Bot2
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Ornithopter = (absent)
+? Bot2.Battlefield.Memnite = (absent)
+? Bot1.Battlefield.Ink-Treader Nephilim.Power = 3
+
+[Expect]
+Bot1.Battlefield.Ink-Treader Nephilim = (absent)
+Bot1.Battlefield.Viscera Seer.Power = 1

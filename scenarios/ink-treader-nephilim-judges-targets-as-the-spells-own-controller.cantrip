@@ -1,0 +1,60 @@
+# Bot2 casts Suspended Sentence, "target creature an opponent controls", on Bot1's Ink-Treader Nephilim. It
+# could not target Bot2's own Ornithopter, and a copy that Bot1 controls is not allowed to target Bot1's Memnite,
+# so no copy is made (CR 707.10d).
+
+[Variant]
+Bot1: hand 6; maximum 40
+
+[Bot1 Deck]
+Gleemox x4
+Ink-Treader Nephilim
+Memnite
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Black Lotus
+Mox Jet
+Suspended Sentence
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Ink-Treader Nephilim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Suspended Sentence.Cast(Bot1.Battlefield.Ink-Treader Nephilim)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Ink-Treader Nephilim = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Bot1.Life = 17
