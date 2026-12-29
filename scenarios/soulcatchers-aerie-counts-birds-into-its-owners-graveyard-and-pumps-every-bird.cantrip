@@ -1,0 +1,95 @@
+# Soulcatchers' Aerie (CR 603.10a, 404.1, 613.4c). Bolts kill Bot1's first Suntail Hawk (a counter), Bot2's Hawk (into Bot2's graveyard: no counter) and Bot1's
+# Grizzly Bears (not a Bird). Bot2's Act of Treason takes Bot1's second Hawk and bolts it: it dies under Bot2's control into Bot1's graveyard (a counter).
+# Every Bird gets +1/+1 for each feather counter: Bot2's second Hawk and Bot1's third are 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Ancestral Recall
+Soulcatchers' Aerie
+Suntail Hawk
+Grizzly Bears
+Lightning Bolt
+Lightning Bolt
+Lightning Bolt
+Suntail Hawk
+Suntail Hawk
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Suntail Hawk
+Suntail Hawk
+Act of Treason
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Ancestral Recall.Cast(Bot1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Soulcatchers' Aerie.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Suntail Hawk.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Suntail Hawk.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Suntail Hawk; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Soulcatchers' Aerie.Counters.Feather = 1
+? Bot2.Battlefield.Suntail Hawk.Power = 2
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Suntail Hawk; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Hand.Suntail Hawk.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Suntail Hawk; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Suntail Hawk; Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Soulcatchers' Aerie.Counters.Feather = 2
+Bot2.Hand.Suntail Hawk.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Suntail Hawk.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Soulcatchers' Aerie.Counters.Feather = 2
+Bot1.Battlefield.Suntail Hawk.Power = 3
+Bot1.Battlefield.Suntail Hawk.Toughness = 3
+Bot2.Battlefield.Suntail Hawk.Power = 3
