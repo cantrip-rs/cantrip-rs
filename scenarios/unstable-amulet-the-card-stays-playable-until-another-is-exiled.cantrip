@@ -1,0 +1,74 @@
+# Memnite, exiled on turn 1, is cast on turn 4, and each of the two opponents takes 1 damage. The Amulet then exiles Phyrexian Walker, and on turn 7
+# Ornithopter: now Phyrexian Walker may no longer be cast, and Ornithopter may.
+
+[Bot1 Deck]
+Black Lotus
+Unstable Amulet
+Mox Sapphire
+Tune the Narrative
+Tune the Narrative
+Island
+Island
+Island
+Memnite
+Island
+Island
+Phyrexian Walker
+Island
+Island
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Unstable Amulet.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Unstable Amulet.Activate
+[T1 Bot1.End]
+? Exile = Memnite
+[T4 Bot1.Main1]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Unstable Amulet.Activate
+[T7 Bot1.Main1]
+? Exile = Phyrexian Walker
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Unstable Amulet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Exile = Ornithopter; Phyrexian Walker
+! Bot1.Exile.Phyrexian Walker.Cast
+Bot1.Exile.Ornithopter.Cast
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
+Bot3.Life = 18
+Exile = Phyrexian Walker
