@@ -1,0 +1,111 @@
+# Voice of the Blessed (CR 603.2, 613.1f): one counter for each life-gain event (Healing Salve's 3 life is one; Soul Warden's 1
+# for each creature entering: Voice itself and each Ornithopter). Flying and vigilance from the fourth +1/+1 counter, not the third;
+# indestructible from the tenth, not the ninth.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Soul Warden
+Voice of the Blessed
+Healing Salve
+Ornithopter x9
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Soul Warden.Cast
+Bot1.Hand.Voice of the Blessed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voice of the Blessed.Counters.PlusOnePlusOne = 3
+? Bot1.Battlefield.Voice of the Blessed.Keywords = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voice of the Blessed.Counters.PlusOnePlusOne = 4
+? Bot1.Battlefield.Voice of the Blessed.Keywords = Flying; Vigilance
+[T5 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T13 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Voice of the Blessed.Counters.PlusOnePlusOne = 9
+? Bot1.Battlefield.Voice of the Blessed.Keywords = Flying; Vigilance
+[T15 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Voice of the Blessed.Counters.PlusOnePlusOne = 10
+Bot1.Battlefield.Voice of the Blessed.Keywords = Flying; Indestructible; Vigilance
+Bot1.Battlefield.Voice of the Blessed.Power = 12
+Bot1.Life = 32
