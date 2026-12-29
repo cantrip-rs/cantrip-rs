@@ -1,0 +1,11 @@
+{
+  "name": "Skycat Sovereign",
+  "manaCost": "{W}{U}",
+  "type": "Creature — Elemental Cat",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nThis creature gets +1/+1 for each other creature you control with flying.\n{2}{W}{U}: Create a 1/1 white Cat Bird creature token with flying.",
+  "keywords": [
+    "Flying"
+  ]
+}
