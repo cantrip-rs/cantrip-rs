@@ -1,0 +1,6 @@
+{
+  "name": "Imperial Edict",
+  "manaCost": "{1}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent chooses a creature they control. Destroy that creature."
+}

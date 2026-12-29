@@ -1,0 +1,43 @@
+# Imperial Edict: "Target opponent chooses a creature they control. Destroy that creature." Bot2 chooses Llanowar Elves over
+# Ornithopter, and only the Elves is destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Imperial Edict
+Island x30
+
+[Bot2 Deck]
+Forest
+Llanowar Elves
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imperial Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Llanowar Elves)
+
+[Expect]
+Bot2.Battlefield.Llanowar Elves = (absent)
+Bot2.Battlefield.Ornithopter.Toughness = 2
+Turn = 3

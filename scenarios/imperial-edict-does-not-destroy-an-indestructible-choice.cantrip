@@ -1,0 +1,41 @@
+# Imperial Edict: "Target opponent chooses a creature they control. Destroy that creature." It is destroyed, not sacrificed: Bot2 may
+# choose its indestructible Darksteel Myr, and then loses no creature.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Imperial Edict
+Island x30
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Darksteel Myr
+Llanowar Elves
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imperial Edict.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Darksteel Myr)
+
+[Expect]
+Bot2.Battlefield = Forest; Llanowar Elves; Darksteel Myr
+Bot1.Graveyard = Imperial Edict
+Turn = 3

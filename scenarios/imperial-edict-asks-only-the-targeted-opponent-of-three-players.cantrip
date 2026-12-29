@@ -1,0 +1,41 @@
+# Imperial Edict in a game of three: Bot1 targets Bot3. Bot3 chooses from the creatures Bot3 controls, so Bot2's Phyrexian Walker is
+# refused; Ornithopter is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mox Jet
+Imperial Edict
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Island x30
+
+[Bot3 Deck]
+Memnite
+Ornithopter
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Imperial Edict.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot3.Choose(Phyrexian Walker)
+Bot3.Choose(Ornithopter)
+
+[Expect]
+Bot3.Battlefield = Memnite
+Bot2.Battlefield = Phyrexian Walker
+Turn = 4
