@@ -1,0 +1,37 @@
+# Soul's Might on Phyrexian Walker (0/3) with Dead Weight on it, a -2/1: a negative power counts as 0 (CR 107.1b), so no counters are put
+# on it and it stays a -2/1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Soul's Might
+Phyrexian Walker
+Dead Weight
+Mox Jet
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dead Weight.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Phyrexian Walker.Power = -2
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Soul's Might.Cast(Bot1.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard.Count = 3
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Phyrexian Walker.Power = -2
+Bot1.Battlefield.Phyrexian Walker.Toughness = 1

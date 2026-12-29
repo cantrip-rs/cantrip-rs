@@ -1,0 +1,36 @@
+# Soul's Might: X is the target's power as the spell resolves (CR 608.2h). It targets Bot2's Memnite (1/1) and Bot1 answers with Giant
+# Growth: the Memnite is a 4/4 as Soul's Might resolves, so it gets four counters and is an 8/8 until end of turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Soul's Might
+Giant Growth
+Island x18
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Soul's Might.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
+Bot2.Battlefield.Memnite.Power = 8
+Bot2.Battlefield.Memnite.Toughness = 8
