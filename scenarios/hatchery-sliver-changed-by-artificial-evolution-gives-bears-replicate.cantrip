@@ -1,0 +1,60 @@
+# Artificial Evolution changes Sliver to Bear in Hatchery Sliver's text (CR 612.1): Grizzly Bears has replicate
+# {1}{G}, its mana cost, and Metallic Sliver has none.
+
+[Variant]
+Bot1: hand 12; maximum 40
+
+[Bot1 Deck]
+Gleemox x8
+Hatchery Sliver
+Artificial Evolution
+Metallic Sliver
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Hatchery Sliver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Hatchery Sliver)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Sliver)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Hand.Metallic Sliver.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears#2.Token = (absent)
+Bot1.Battlefield.Grizzly Bears#1.Token = true
+Bot1.Battlefield.Metallic Sliver#2 = (absent)

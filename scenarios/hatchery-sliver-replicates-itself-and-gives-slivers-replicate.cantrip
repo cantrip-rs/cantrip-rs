@@ -1,0 +1,61 @@
+# Hatchery Sliver replicated once for {1}{G}: a token copy (CR 702.56a, 707.10f). Then Metallic Sliver has replicate {1}, its
+# mana cost, from each of the two Hatcheries (CR 702.56b): paid once for one of them it is copied once. Memnite, no Sliver,
+# has none.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Hatchery Sliver
+Sol Ring
+Mox Pearl
+Metallic Sliver
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Hatchery Sliver.Cast(Kicked: 1)
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Hatchery Sliver.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hatchery Sliver.Token = true
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Memnite.Cast
+! Bot1.Hand.Memnite.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Metallic Sliver.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hatchery Sliver#2.Token = (absent)
+Bot1.Battlefield.Metallic Sliver#1.Token = true
+Bot1.Battlefield.Metallic Sliver#2.Token = (absent)
+Bot1.Battlefield.Metallic Sliver#3 = (absent)
