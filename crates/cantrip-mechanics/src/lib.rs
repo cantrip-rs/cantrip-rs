@@ -1557,7 +1557,8 @@ pub fn attacking_creatures(q: &dyn Query) -> usize {
 
 /// "The number of [subtype]s on the battlefield" (CR 109.2, 205.3): every permanent of that subtype whoever controls it, a creature
 /// or not, read through the layers, so a changeling counts for each creature type. Priest of Titania's Elves, Brightstone Ritual's
-/// Goblins and Airborne Aid's Birds are such counts; the caller reads the word through its source's text (`Query::words`).
+/// Goblins, Airborne Aid's Birds and Cloudpost's and Glimmerpost's Loci are such counts; the caller reads the word through its
+/// source's text (`Query::words`).
 pub fn permanents_with_subtype_on_the_battlefield(q: &dyn Query, subtype: Subtype) -> usize {
     q.state().battlefield().iter().filter(|&&id| q.chars(id).has_subtype(subtype)).count()
 }
