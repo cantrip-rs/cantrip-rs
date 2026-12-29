@@ -1,0 +1,49 @@
+# Scute Mob ({G}, 1/1) is cast on turn 1. At the start of turn 9 Bot1 controls four lands (the fifth is played in the main phase): the upkeep
+# trigger needs five or more lands, so Scute Mob stays a 1/1.
+
+[Bot1 Deck]
+Forest
+Scute Mob
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Scute Mob.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scute Mob.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Scute Mob.Power = 1
+Stack.Count = 0

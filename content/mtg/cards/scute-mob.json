@@ -1,0 +1,8 @@
+{
+  "name": "Scute Mob",
+  "manaCost": "{G}",
+  "type": "Creature — Insect",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "At the beginning of your upkeep, if you control five or more lands, put four +1/+1 counters on this creature."
+}

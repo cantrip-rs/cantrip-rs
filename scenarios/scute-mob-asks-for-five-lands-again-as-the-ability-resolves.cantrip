@@ -1,0 +1,51 @@
+# Scute Mob: Bot2's upkeep does not trigger it though Bot1 has five lands. At Bot1's upkeep it triggers; Bot1 returns a Forest to hand in
+# response, and with four lands as the ability resolves no counters are put (CR 603.4).
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Scute Mob
+Boomerang
+Forest
+Forest
+Forest
+Forest
+Forest
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Scute Mob.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T10 Bot2.Upkeep]
+? Stack.Count = 0
+[T11 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Hand.Boomerang.Cast(Bot1.Battlefield.Forest#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Scute Mob.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
