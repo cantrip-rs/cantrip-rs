@@ -1,0 +1,6 @@
+{
+  "name": "Vedalken Orrery",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "You may cast spells as though they had flash."
+}
