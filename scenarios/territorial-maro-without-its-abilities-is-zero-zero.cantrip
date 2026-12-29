@@ -1,0 +1,56 @@
+# Territorial Maro: one basic land type and Glorious Anthem make it 3/3. The Wondrous Wasp takes its abilities on turn 4: with no
+# characteristic-defining ability it is 0/0 (CR 208.2a), so with the Anthem it is 1/1.
+
+[Bot1 Deck]
+Territorial Maro
+Glorious Anthem
+Black Lotus
+Mox Pearl
+Mox Emerald
+Forest
+Forest
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+The Wondrous Wasp
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Glorious Anthem.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Territorial Maro.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Territorial Maro.Power = 3
+? Bot1.Battlefield.Territorial Maro.Toughness = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.The Wondrous Wasp.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Territorial Maro)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Territorial Maro.Power = 1
+Bot1.Battlefield.Territorial Maro.Toughness = 1
