@@ -1,0 +1,8 @@
+{
+  "name": "Ingenious Artillerist",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "Whenever one or more artifacts you control enter, this creature deals that much damage to each opponent."
+}

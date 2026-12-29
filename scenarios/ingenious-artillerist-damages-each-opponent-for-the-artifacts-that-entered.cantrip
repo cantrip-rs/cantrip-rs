@@ -1,0 +1,67 @@
+# Ingenious Artillerist: whenever one or more artifacts you control enter, that much damage to each opponent. Big Score's two
+# Treasures enter together: one trigger, 2 damage to Bot2 and to Bot3. A Mox of Bot1's alone deals 1, Bot2's Mox Ruby nothing.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ingenious Artillerist
+Big Score
+Mox Ruby
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ingenious Artillerist.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 19
+? Bot3.Life = 19
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 18
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Big Score.Cast
+Bot1.Choose(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 16
+? Bot3.Life = 16
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot3.Life = 16
+Bot1.Life = 20
