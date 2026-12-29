@@ -1,0 +1,48 @@
+# Sprouting Renewal ({2}{G}, sorcery; "Choose one — create a 2/2 green and white Elf Knight creature token with vigilance; or destroy target artifact
+# or enchantment"): mode one on turn 5 with Forest and two Islands makes a 2/2 vigilant Elf Knight token.
+# A Memnite (an artifact) is cast on turn 1 so mode two has a legal target; choosing modes one and two is refused as one choice too many.
+
+[Bot1 Deck]
+Forest
+Memnite
+Sprouting Renewal
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Sprouting Renewal.Cast
+! Bot1.Modes(1; 2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield.Elf Knight Token.Keywords = Vigilance
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Elf Knight Token.Power = 2
+Bot1.Battlefield.Elf Knight Token.Toughness = 2
+Bot1.Graveyard = Sprouting Renewal
+Bot1.Battlefield.Elf Knight Token.Colors = Green; White
+Bot1.Battlefield.Elf Knight Token.Subtypes = Elf; Knight
