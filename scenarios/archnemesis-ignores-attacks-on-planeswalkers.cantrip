@@ -1,0 +1,59 @@
+# "Attack enchanted player" and "attacks you" are attacks on the player alone (CR 508.3e): Bot1 attacking Bot2's Jace Beleren
+# and Bot2 attacking Bot1's trigger neither ability.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Jet
+Archnemesis
+Jace Beleren
+Memnite
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Archnemesis.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2.Battlefield.Jace Beleren)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 2
+[T4 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1.Battlefield.Jace Beleren)
+? Stack.Count = 0
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield.Jace Beleren.Counters.Loyalty = 2
+Bot1.Life = 20
+Bot2.Life = 20

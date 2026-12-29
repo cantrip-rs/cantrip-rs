@@ -1,0 +1,93 @@
+# Three players. Archnemesis on Bot2: Bot1's two attackers on Bot2 are one trigger (2 life, a card, 2 life); attacking Bot3
+# does nothing, nor does Bot3 attacking Bot2. Bot3 attacks Bot1: declined once, then the Aura moves to Bot3, and attacking Bot3 drains Bot3.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Memnite
+Memnite
+Archnemesis
+Island x25
+
+[Bot2 Deck]
+Island x30
+
+[Bot3 Deck]
+Island
+Memnite
+Memnite
+Island x25
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Archnemesis.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot2; Memnite#2 > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Life = 22
+? Bot1.Hand.Count = 4
+? Bot1.Battlefield.Archnemesis.AttachedTo = Bot2
+[T6 Bot3.Main1]
+Bot3.Attack(Memnite#1 > Bot1; Memnite#2 > Bot2)
+? Stack.Count = 1
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+[T6 Bot3.Main2]
+? Bot2.Life = 15
+? Bot1.Life = 21
+? Bot1.Battlefield.Archnemesis.AttachedTo = Bot2
+[T7 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot3)
+[T7 Bot1.Main2]
+? Bot3.Life = 19
+? Bot1.Life = 21
+[T9 Bot3.Main1]
+Bot3.Attack(Memnite#1 > Bot1)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T9 Bot3.Main2]
+? Bot1.Battlefield.Archnemesis.AttachedTo = Bot3
+[T10 Bot1.Main1]
+Bot1.Attack(Memnite#1 > Bot3)
+[T10 Bot1.Main2]
+
+[Expect]
+Bot3.Life = 16
+Bot1.Life = 22
