@@ -1,0 +1,8 @@
+{
+  "name": "Undead Warchief",
+  "manaCost": "{2}{B}{B}",
+  "type": "Creature — Zombie",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Zombie spells you cast cost {1} less to cast.\nZombie creatures you control get +2/+1."
+}
