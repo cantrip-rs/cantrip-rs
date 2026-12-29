@@ -1,0 +1,53 @@
+# Jackdaw, Crew 3: Grizzly Bears (power 2) is refused on turn 3 (CR 702.122a); Hill Giant (power 3) crews it on turn 5 and is tapped.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Jackdaw
+Island
+Island
+Grizzly Bears
+Hill Giant
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Jackdaw.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+! Bot1.Battlefield.Jackdaw.Activate(Ability: Crew; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Hill Giant.Cast
+Bot1.Battlefield.Jackdaw.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Tapped = true
+Bot1.Battlefield.Grizzly Bears.Tapped = false
