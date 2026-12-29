@@ -1,0 +1,39 @@
+# Ageless Entity: "whenever YOU gain life" (CR 119.3, 603.2), so Bot2 gaining three life from its own Healing Salve puts no
+# counter on the Entity Bot1 controls; it stays a 4/4 with no +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Ageless Entity
+Island x20
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ageless Entity.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+[Expect]
+Bot2.Life = 23
+Bot1.Life = 20
+Bot1.Battlefield.Ageless Entity.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ageless Entity.Power = 4

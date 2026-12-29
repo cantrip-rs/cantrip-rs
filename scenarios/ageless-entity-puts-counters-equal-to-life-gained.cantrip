@@ -1,0 +1,40 @@
+# Ageless Entity: Bot1 casts it with Black Lotus (green), Mox Emerald and Mox Jet; Healing Salve then gains Bot1 three life,
+# so the Entity gets three +1/+1 counters and is a 7/7 (CR 119.3, 122.1). The Lotus is green for the Entity's {G}{G}.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Pearl
+Mox Jet
+Ageless Entity
+Healing Salve
+Island x20
+[Bot2 Deck]
+Ornithopter
+Island x30
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Ageless Entity.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Life = 23
+Bot1.Battlefield.Ageless Entity.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Ageless Entity.Power = 7
+Bot1.Battlefield.Ageless Entity.Toughness = 7
