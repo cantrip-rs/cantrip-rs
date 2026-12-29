@@ -1,0 +1,26 @@
+# Bot2 starts at 24 life. Pulse of the Fields takes Bot1 from 20 to 24: Bot2 has as much life, not more, so the spell is put into Bot1's
+# graveyard.
+
+[Life]
+Bot2: 24
+
+[Bot1 Deck]
+Black Lotus
+Pulse of the Fields
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pulse of the Fields.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 24
+Bot1.Hand.Count = 5
+Bot1.Graveyard = Pulse of the Fields; Black Lotus

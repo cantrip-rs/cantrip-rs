@@ -1,0 +1,59 @@
+# Bot1 does not bolt itself: on turn 7 Pulse of the Fields takes Bot1 from 20 to 24, and Bot2 (22 from the Skyclave Cleric) has less
+# life, so no opponent has more and the spell goes to Bot1's graveyard.
+
+[Bot1 Deck]
+Mountain
+Lightning Bolt
+Pulse of the Fields
+Plains x2
+Island x2
+Island x16
+
+[Bot2 Deck]
+Plains
+Skyclave Cleric
+Island x5
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Skyclave Cleric.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Pulse of the Fields.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 24
+? Bot2.Life = 22
+
+[Expect]
+Turn = 7
+Bot1.Life = 24
+Bot2.Life = 22
+Bot1.Graveyard = Pulse of the Fields

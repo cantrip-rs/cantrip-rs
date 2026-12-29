@@ -1,0 +1,31 @@
+# Three players: Bot2 is at 20 life and Bot3 starts at 30. Pulse of the Fields takes Bot1 to 24, and one opponent with more life, Bot3, is
+# enough: the spell goes back to Bot1's hand and only Black Lotus is in the graveyard.
+
+[Life]
+Bot3: 30
+
+[Bot1 Deck]
+Black Lotus
+Pulse of the Fields
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Pulse of the Fields.Cast
+? Bot1.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 24
+Bot1.Hand.Count = 7
+Bot1.Graveyard = Black Lotus
