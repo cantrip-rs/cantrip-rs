@@ -1,0 +1,70 @@
+# Aether Vial: a creature card with mana value equal to the charge counters. With none, Walking Ballista (X is 0 in hand, the
+# ruling) enters and dies. With one, Llanowar Elves (refused: Bears of two), the "may" declined first; Shatter on the Vial in
+# response to a later activation leaves its last count (two) to put Grizzly Bears (the ruling).
+
+[Bot1 Deck]
+Mox Pearl
+Aether Vial
+Walking Ballista
+Llanowar Elves
+Grizzly Bears
+Island
+Island
+Island x14
+
+[Bot2 Deck]
+Black Lotus
+Shatter
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aether Vial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aether Vial.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Walking Ballista)
+? Bot1.Graveyard = Walking Ballista
+[T3 Bot1.Upkeep]
+Bot1.Accept
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Aether Vial.Counters.Charge = 1
+Bot1.Battlefield.Aether Vial.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+[T5 Bot1.Upkeep]
+Bot1.Decline
+[T5 Bot1.Main1]
+Bot1.Battlefield.Aether Vial.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Llanowar Elves)
+? Stack.Count = 0
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Upkeep]
+Bot1.Accept
+[T7 Bot1.Main1]
+Bot1.Battlefield.Aether Vial.Activate
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Aether Vial)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Aether Vial; Walking Ballista
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Llanowar Elves.Power = 1
+Bot1.Mana =
