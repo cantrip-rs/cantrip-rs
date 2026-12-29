@@ -1,0 +1,8 @@
+{
+  "name": "Advocate of the Beast",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Elf Shaman",
+  "power": 2,
+  "toughness": 3,
+  "oracleText": "At the beginning of your end step, put a +1/+1 counter on target Beast creature you control."
+}

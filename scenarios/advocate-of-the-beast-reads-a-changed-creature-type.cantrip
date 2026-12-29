@@ -1,0 +1,45 @@
+# Advocate of the Beast whose word Beast Artificial Evolution has made Giant (CR 612.2): at Bot1's end step Hill Giant is the only target
+# and gets the counter, Ravenous Baloth, a Beast, does not.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Advocate of the Beast
+Hill Giant
+Ravenous Baloth
+Artificial Evolution
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Advocate of the Beast.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ravenous Baloth.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Advocate of the Beast; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Beast)
+Bot1.Modes(Giant)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[Expect]
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ravenous Baloth.Counters.PlusOnePlusOne = (absent)
+Stack.Count = 0
