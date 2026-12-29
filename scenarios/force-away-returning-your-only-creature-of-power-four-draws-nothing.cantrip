@@ -1,0 +1,39 @@
+# Force Away returning Bot1's own Juggernaut, its only creature with power 4 or greater: ferocious is checked once the creature has gone
+# (CR 608.2c), so Bot1 is offered no card.
+
+[Bot1 Deck]
+Gleemox x4
+Juggernaut
+Force Away
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 18
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Force Away.Cast(Bot1.Battlefield.Juggernaut)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Hand.Juggernaut.Colors =
+Bot1.Library.Count = 18

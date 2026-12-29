@@ -1,0 +1,59 @@
+# Force Away: "you may draw a card. If you do, discard a card." With Juggernaut Bot1 declines once and neither draws nor discards; the
+# second time it draws Opt and discards that very card (CR 608.2c).
+
+[Bot1 Deck]
+Gleemox x4
+Juggernaut
+Force Away
+Force Away
+Island
+Opt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Juggernaut.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Force Away.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Graveyard = Force Away
+? Bot1.Library.Top = Opt
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Force Away.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Opt)
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Graveyard = Force Away; Opt; Force Away
+Bot2.Hand.Ornithopter.Colors =
+Bot2.Hand.Memnite.Colors =
