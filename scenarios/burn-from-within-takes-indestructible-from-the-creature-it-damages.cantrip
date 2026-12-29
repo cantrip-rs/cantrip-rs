@@ -1,0 +1,40 @@
+# Burn from Within with X=1 on Predator Ooze (1/1, indestructible): dealt damage this way, the Ooze loses indestructible, so the
+# 1 damage destroys it and it is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Burn from Within
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Predator Ooze
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Predator Ooze.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burn from Within.Cast(Predator Ooze; X: 1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Predator Ooze
+Bot2.Graveyard = Black Lotus
