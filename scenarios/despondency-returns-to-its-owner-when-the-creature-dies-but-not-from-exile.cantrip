@@ -1,0 +1,75 @@
+# Despondency takes 2 power from Bot2's Craw Wurm (6/4 -> 4/4) and from Bot2's Bears. Lightning Bolt kills the Bears: the
+# unattached Aura goes to Bot1's graveyard and comes back to Bot1's hand. The other Despondency, on the Wurm, is exiled by
+# Iona's Judgment and stays in exile.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Pearl
+Mox Emerald
+Despondency
+Despondency
+Lightning Bolt
+Iona's Judgment
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Craw Wurm
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Craw Wurm.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Despondency.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Despondency.Cast(Bot2.Battlefield.Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 4
+? Bot2.Battlefield.Craw Wurm.Toughness = 4
+? Bot2.Battlefield.Grizzly Bears.Power = 0
+? Bot1.Battlefield.Despondency#1.Subtypes = Aura
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Despondency.Colors = Black
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Iona's Judgment.Cast(Bot1.Battlefield.Despondency)
+
+[Expect]
+Exile = Despondency
+Bot2.Battlefield.Craw Wurm.Power = 6
+Bot1.Hand.Despondency.Colors = Black
