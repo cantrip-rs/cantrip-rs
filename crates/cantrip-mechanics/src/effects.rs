@@ -2507,7 +2507,8 @@ pub fn put_a_counter_on_this_then_draw_for_each<const KIND: usize>(g: &mut dyn G
 }
 
 /// "Draw a card" and then "put a `KIND` counter on this permanent" (CR 121.1, 122.1, 608.2c): a source that has left the battlefield
-/// gets no counter, and the card is drawn all the same. Arcane Spyglass and Uthros Research Craft (charge) print it.
+/// gets no counter, and the card is drawn all the same. Arcane Spyglass and Uthros Research Craft (charge), Mirelurk
+/// Queen and Sphinx of Magosi (+1/+1) print it.
 pub fn draw_a_card_then_put_a_counter_on_this<const KIND: usize>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     draw(g, item, 1)?;
     counters_on_self::<KIND, 1>(g, item)

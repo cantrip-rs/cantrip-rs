@@ -1,0 +1,45 @@
+# Sphinx of Magosi's {2}{U} ability needs three mana (CR 602.2b). On turn 1 Bot1 spends all six mana casting the Sphinx; the
+# untapped Island is one mana, not three, so the ability is refused: no card is drawn and the Sphinx gets no counter.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Mox Sapphire
+Sphinx of Magosi
+Island
+Island
+Forest
+Forest
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Battlefield.Mox Sapphire#3.Activate
+Bot1.Hand.Sphinx of Magosi.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Sphinx of Magosi.Activate(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Sphinx of Magosi.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Sphinx of Magosi.Power = 6
+Bot1.Hand.Count = 1
