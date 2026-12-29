@@ -1,0 +1,55 @@
+# Two Memnite and Pia Nalaar deal combat damage together; the Memnite give two energy once and Pia Nalaar is no artifact. At Bot1's end step it
+# can't pay three, pays two and gets a 2/2 Vehicle. On turn 5 one Memnite is too weak to crew it, Pia Nalaar does, and its flying damage gives two
+# more.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Pia Nalaar, Chief Mechanic
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Pia Nalaar, Chief Mechanic.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Memnite#2 > Bot2; Pia Nalaar, Chief Mechanic > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 16
+? Bot1.Energy = 2
+[T3 Bot1.End]
+! Bot1.Number(3)
+Bot1.Number(2)
+? Bot1.Energy = 0
+? Bot1.Battlefield.Nalaar Aetherjet.Token = true
+? Bot1.Battlefield.Nalaar Aetherjet.Types = Artifact
+? Bot1.Battlefield.Nalaar Aetherjet.Subtypes = Vehicle
+? Bot1.Battlefield.Nalaar Aetherjet.Colors = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Nalaar Aetherjet.Activate
+! Bot1.Choose(Bot1.Battlefield.Memnite)
+Bot1.Choose(Bot1.Battlefield.Pia Nalaar, Chief Mechanic)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Nalaar Aetherjet.Power = 2
+? Bot1.Battlefield.Nalaar Aetherjet.Toughness = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Nalaar Aetherjet > Bot2)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 14
+Bot1.Energy = 2
+Bot1.Battlefield.Nalaar Aetherjet.Keywords = Flying
