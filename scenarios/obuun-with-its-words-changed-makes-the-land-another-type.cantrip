@@ -1,0 +1,44 @@
+# Obuun: Artificial Evolution changes "Elemental" to "Goblin" on it (CR 612.2): the land it animates is a Forest Goblin.
+# The turn before, choosing no target ("up to one") animates nothing.
+
+[Bot1 Deck]
+Gleemox x4
+Obuun, Mul Daya Ancestor
+Artificial Evolution
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Obuun, Mul Daya Ancestor.Cast
+[T1 Bot1.BeginCombat]
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Types = Land
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Obuun, Mul Daya Ancestor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Goblin)
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Subtypes = Forest; Goblin
+Bot1.Battlefield.Forest.Power = 3

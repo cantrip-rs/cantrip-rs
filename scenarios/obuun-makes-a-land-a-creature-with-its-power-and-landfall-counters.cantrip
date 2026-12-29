@@ -1,0 +1,49 @@
+# Obuun: Forest entering puts a +1/+1 counter on Obuun (4/4). At the beginning of combat the Forest becomes an X/X Elemental with
+# trample and haste, X = 4. Obuun is exiled with Swords to Plowshares in response: X is its power as it last existed. The land
+# attacks at once; the effect ends with the turn.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Obuun, Mul Daya Ancestor
+Swords to Plowshares
+Forest
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Hand.Obuun, Mul Daya Ancestor.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Obuun, Mul Daya Ancestor.Power = 4
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Forest)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Obuun, Mul Daya Ancestor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 4
+? Bot1.Battlefield.Forest.Keywords = Haste; Trample
+Bot1.Attack(Forest > Bot2)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Forest.Types = Land
