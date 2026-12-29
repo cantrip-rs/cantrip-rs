@@ -1,0 +1,42 @@
+# Unified Will {1}{U}: "Counter target spell if you control more creatures than that spell's controller." Bot1 has one
+# creature and Bot2 two, so the Bolt isn't countered: 17.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Unified Will
+Island x23
+
+[Bot2 Deck]
+Mountain
+Memnite
+Ornithopter
+Lightning Bolt
+Mountain x23
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Unified Will.Cast(Stack.Lightning Bolt)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Unified Will
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 17
