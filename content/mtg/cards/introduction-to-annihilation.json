@@ -1,0 +1,6 @@
+{
+  "name": "Introduction to Annihilation",
+  "manaCost": "{5}",
+  "type": "Sorcery — Lesson",
+  "oracleText": "Exile target nonland permanent. Its controller draws a card."
+}
