@@ -1,0 +1,11 @@
+{
+  "name": "Aether Poisoner",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Artificer",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Deathtouch (Any amount of damage this deals to a creature is enough to destroy it.)\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}{E}. If you do, create a 1/1 colorless Servo artifact creature token.",
+  "keywords": [
+    "Deathtouch"
+  ]
+}
