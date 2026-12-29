@@ -1,0 +1,51 @@
+# Giant's Ire deals 4 damage to Jace Beleren (loyalty 3), who dies. The only Giant is Bot2's Hill Giant, so Bot1 draws
+# nothing: 7 - 4 Gleemoxen + the turn 3 draw - Giant's Ire = 3.
+
+[Bot1 Deck]
+Gleemox x4
+Giant's Ire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Gleemox x4
+Jace Beleren
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Hill Giant.Power = 3
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Giant's Ire.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot2.Life = 20
+Bot1.Hand.Count = 3

@@ -1,0 +1,6 @@
+{
+  "name": "Giant's Ire",
+  "manaCost": "{3}{R}",
+  "type": "Kindred Sorcery — Giant",
+  "oracleText": "Giant's Ire deals 4 damage to target player or planeswalker. If you control a Giant, draw a card."
+}
