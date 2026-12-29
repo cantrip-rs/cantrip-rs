@@ -1,0 +1,6 @@
+{
+  "name": "Stream of Unconsciousness",
+  "manaCost": "{U}",
+  "type": "Kindred Instant — Wizard",
+  "oracleText": "Target creature gets -4/-0 until end of turn. If you control a Wizard, draw a card."
+}
