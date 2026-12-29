@@ -1,0 +1,50 @@
+# Three players. Rabid Bite has Putrid Warrior deal 2 damage to Bot2's Memnite in Bot1's main phase: the ability is not only for combat damage.
+# Bot1 chooses the loss, and each of the three players, Bot1 too, loses 1 (19 each).
+
+[Bot1 Deck]
+Plains
+Forest
+Mox Jet
+Mox Emerald
+Putrid Warrior
+Rabid Bite
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x23
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Putrid Warrior.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Memnite.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rabid Bite.Cast
+Bot1.Target(Putrid Warrior)
+Bot1.Target(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Modes(Each player loses 1 life.)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 4
+Bot1.Life = 19
+Bot2.Life = 19
+Bot3.Life = 19
+Bot2.Graveyard = Memnite
