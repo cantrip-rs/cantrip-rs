@@ -1,0 +1,42 @@
+# Skarrg's "{R}{G}, {T}" on turn 5: Mountain and Forest float exactly {R}{G}, which pays it and leaves the pool empty, Skarrg taps, and Bot1's
+# Grizzly Bears gets +1/+1 and trample until end of turn (CR 611.2a). On turn 7 it is 2/2 again and has no trample.
+
+[Bot1 Deck]
+Skarrg, the Rage Pits
+Mountain
+Forest
+Grizzly Bears
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Skarrg, the Rage Pits.Play
+Bot1.Battlefield.Mountain.Activate(Ability: {R})
+Bot1.Battlefield.Forest.Activate(Ability: {G})
+Bot1.Battlefield.Skarrg, the Rage Pits.Activate(Ability: {R}{G}; Bot1.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+? Bot1.Battlefield.Skarrg, the Rage Pits.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+? Bot1.Battlefield.Grizzly Bears.Toughness = 3
+? Bot1.Battlefield.Grizzly Bears.Keywords = Trample
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Skarrg, the Rage Pits.Tapped = false

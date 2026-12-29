@@ -1,0 +1,5 @@
+{
+  "name": "Skarrg, the Rage Pits",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{R}{G}, {T}: Target creature gets +1/+1 and gains trample until end of turn."
+}
