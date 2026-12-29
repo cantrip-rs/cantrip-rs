@@ -1,0 +1,47 @@
+# Bot1 casts Concentrate with its own Breathstealer's Crypt: it pays 3 life for Memnite, keeps an Island, and discards
+# Hill Giant.
+
+[Bot1 Deck]
+Black Lotus x4
+Breathstealer's Crypt
+Concentrate
+Island
+Memnite
+Island
+Hill Giant
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Breathstealer's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Concentrate.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Decline
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand = Island; Memnite; Island
+Bot1.Graveyard = Concentrate; Hill Giant; Black Lotus; Black Lotus; Black Lotus; Black Lotus

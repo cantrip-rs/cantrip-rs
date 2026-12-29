@@ -1,0 +1,43 @@
+# Bot1 has Breathstealer's Crypt. On turn 2 Bot2 draws Memnite and pays 3 life to keep it. On turn 3 Bot1 draws an
+# Island and is asked nothing. On turn 4 Bot2 draws Hill Giant and discards it.
+
+[Bot1 Deck]
+Black Lotus x2
+Breathstealer's Crypt
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Breathstealer's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+? Bot2.Life = 17
+? Bot2.Hand.Count = 7
+? Bot1.Hand.Count = 5
+? Bot1.Life = 20
+Bot2.Decline
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 17
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Hill Giant
+Bot1.Revealed = Island
+Bot2.Revealed = Hill Giant; Memnite

@@ -1,0 +1,33 @@
+# Bot2 has 2 life and draws Memnite. It can't pay 3 life (CR 119.4) and discards the card without a choice.
+
+[Bot1 Deck]
+Black Lotus x2
+Breathstealer's Crypt
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Island x20
+
+[Life]
+Bot2: 2
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Breathstealer's Crypt.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 2
+Bot2.Graveyard = Memnite
+Bot2.Hand.Count = 7

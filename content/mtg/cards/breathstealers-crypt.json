@@ -1,0 +1,6 @@
+{
+  "name": "Breathstealer's Crypt",
+  "manaCost": "{2}{U}{B}",
+  "type": "Enchantment",
+  "oracleText": "If a player would draw a card, instead they draw a card and reveal it. If it's a creature card, that player discards it unless they pay 3 life."
+}
