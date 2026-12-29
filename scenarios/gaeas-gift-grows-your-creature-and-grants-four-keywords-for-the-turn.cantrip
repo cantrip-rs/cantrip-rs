@@ -1,0 +1,33 @@
+# Gaea's Gift: only a creature you control may be targeted; it gets one +1/+1 counter and reach, trample, hexproof and
+# indestructible, the keywords ending with the turn and the counter staying (CR 122.1, 611.2a, 514.2).
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Gaea's Gift
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+! Bot1.Hand.Gaea's Gift.Cast(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gaea's Gift.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Hexproof; Indestructible; Reach; Trample
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot2.Battlefield.Memnite.Power = 1
