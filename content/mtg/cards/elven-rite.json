@@ -1,0 +1,6 @@
+{
+  "name": "Elven Rite",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Distribute two +1/+1 counters among one or two target creatures."
+}
