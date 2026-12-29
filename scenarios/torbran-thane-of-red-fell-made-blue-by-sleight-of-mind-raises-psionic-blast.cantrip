@@ -1,0 +1,62 @@
+# Sleight of Mind changes Torbran's word "red" to "blue" (CR 612.2). Before it Lightning Bolt deals 5 to Bot3; after
+# it Psionic Blast, which is blue, deals 6 to Bot2 (14). Its 2 damage to Bot1 stay 2.
+
+[Bot1 Deck]
+Black Lotus x3
+Mox Ruby
+Torbran, Thane of Red Fell
+Sleight of Mind
+Psionic Blast
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Torbran, Thane of Red Fell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 15
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Torbran, Thane of Red Fell)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Blue)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Psionic Blast.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Life = 18

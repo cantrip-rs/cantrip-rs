@@ -1,0 +1,75 @@
+# Three players. Bot1's Lightning Bolt deals 5 to Bot2 (15). Psionic Blast is blue: 4 to Bot3 (16) and 2 to Bot1. Gut
+# Shot deals 1 to Bot1 (17). On turn 2 Bot2's own Bolt deals 3 to Bot3 (13). On turn 4 Torbran, red himself, attacks
+# Bot2 for 2 + 2 (11).
+
+[Bot1 Deck]
+Black Lotus x3
+Torbran, Thane of Red Fell
+Lightning Bolt
+Gut Shot
+Psionic Blast
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Torbran, Thane of Red Fell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Gut Shot.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot2.Life = 15
+? Bot1.Life = 19
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Psionic Blast.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot3.Life = 16
+? Bot1.Life = 17
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot3.Life = 13
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Torbran, Thane of Red Fell > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot2.Life = 11
+Bot3.Life = 13
