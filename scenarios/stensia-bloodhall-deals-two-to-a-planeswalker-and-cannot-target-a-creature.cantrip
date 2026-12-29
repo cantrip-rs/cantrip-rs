@@ -1,0 +1,45 @@
+# Stensia Bloodhall's ability targets a player or planeswalker: Bot2's Jace Beleren, cast on turn 2 with
+# 3 loyalty, is left with 1 (CR 120.3c). Bot2's Memnite, a creature, can't be the target.
+
+[Bot1 Deck]
+Stensia Bloodhall
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Stensia Bloodhall.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 3
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Stensia Bloodhall.Activate(Bot2.Battlefield.Memnite; Ability: damage)
+Bot1.Battlefield.Stensia Bloodhall.Activate(Bot2.Battlefield.Jace Beleren; Ability: damage)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot2.Life = 20
