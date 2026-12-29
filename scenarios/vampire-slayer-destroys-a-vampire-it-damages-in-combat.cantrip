@@ -1,0 +1,50 @@
+# Vampire Slayer (2/2): "Whenever this creature deals damage to a Vampire, destroy that creature." Vampire Nighthawk (2/3) blocks it,
+# would survive the 2 damage, and is destroyed by the ability; its deathtouch kills the Slayer.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Vampire Slayer
+Island x30
+
+[Bot2 Deck]
+Swamp
+Mox Jet
+Mox Pearl
+Vampire Nighthawk
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Vampire Slayer.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Vampire Slayer)
+Bot2.Block(Vampire Nighthawk > Vampire Slayer)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Vampire Nighthawk
+Bot1.Graveyard = Vampire Slayer
+Turn = 3

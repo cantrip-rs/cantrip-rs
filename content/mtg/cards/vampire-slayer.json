@@ -1,0 +1,8 @@
+{
+  "name": "Vampire Slayer",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Soldier",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever this creature deals damage to a Vampire, destroy that creature."
+}
