@@ -1,0 +1,21 @@
+# Shivan Devastator ({X}{R}): "This creature enters with X +1/+1 counters on it." (CR 614.1c, 122.1, 107.3). Cast with X = 0 for {R} it has no
+# counters, is a 0/0 and dies as a state-based action (CR 704.5f), before it could attack.
+
+[Bot1 Deck]
+Mox Ruby
+Shivan Devastator
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shivan Devastator.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Shivan Devastator

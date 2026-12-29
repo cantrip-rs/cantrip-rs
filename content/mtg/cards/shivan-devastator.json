@@ -1,0 +1,12 @@
+{
+  "name": "Shivan Devastator",
+  "manaCost": "{X}{R}",
+  "type": "Creature — Dragon Hydra",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flying, haste\nThis creature enters with X +1/+1 counters on it.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
