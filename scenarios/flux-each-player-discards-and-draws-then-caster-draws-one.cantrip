@@ -1,0 +1,32 @@
+# Flux, "Each player discards any number of cards, then draws that many cards. Draw a card." Bot1, the caster and active player, chooses
+# two Islands, and has neither discarded them nor drawn as Bot2 chooses one Mountain (CR 101.4). The three cards are discarded together,
+# then Bot1 draws two and Bot2 one, and the caster draws one more: Bot1's hand is 5 - 2 + 2 + 1 = 6 cards, Bot2's still seven.
+
+[Bot1 Deck]
+Black Lotus
+Flux
+Island x30
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Flux.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island; Island)
+? Bot1.Hand.Count = 5
+? Bot1.Graveyard = Black Lotus
+Bot2.Choose(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 6
+Bot1.Graveyard.Count = 4
+Bot2.Hand.Count = 7
+Bot2.Graveyard = Mountain

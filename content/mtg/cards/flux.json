@@ -1,0 +1,6 @@
+{
+  "name": "Flux",
+  "manaCost": "{2}{U}",
+  "type": "Sorcery",
+  "oracleText": "Each player discards any number of cards, then draws that many cards.\nDraw a card."
+}
