@@ -1,0 +1,61 @@
+# Abhorrent Overlord {5}{B}{B}: "create a number of 1/1 black Harpy creature tokens with flying equal to your devotion to black" (CR 700.5).
+# Its own {B}{B} is the devotion, 2: two Harpies, not three. The four Moxes have no mana cost, so they add nothing to it, though Mox Jet
+# makes black mana. Black Lotus (three black) and the four Moxes pay the seven exactly, leaving an empty pool. Each spell resolves before
+# its mana source is used. Overlord is a 6/6 with flying; the Harpies are 1/1 with flying.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Abhorrent Overlord
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Abhorrent Overlord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Abhorrent Overlord.Power = 6
+Bot1.Battlefield.Abhorrent Overlord.Toughness = 6
+Bot1.Battlefield.Abhorrent Overlord.Keywords = Flying
+Bot1.Battlefield.Harpy Token#1.Power = 1
+Bot1.Battlefield.Harpy Token#1.Toughness = 1
+Bot1.Battlefield.Harpy Token#1.Keywords = Flying
+Bot1.Battlefield.Harpy Token#1.Colors = Black
+Bot1.Battlefield.Harpy Token#2.Power = 1
+Bot1.Battlefield.Harpy Token#2.Toughness = 1
+Bot1.Battlefield.Harpy Token#2.Keywords = Flying
+Bot1.Battlefield.Count = 7
+Bot1.Graveyard = Black Lotus
