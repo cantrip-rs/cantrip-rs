@@ -1828,6 +1828,11 @@ the one it replaced (`Cx::lineage`, CR 614.5) - so two Tekuthals make four, and 
 proliferate carried out is recorded, `Event::Proliferated { player }` - one in which nothing was chosen, or nothing had a counter to
 choose, included ("whenever you proliferate" triggers then too); a replaced one is not.
 
+A player searching a library may be limited to a part of it (CR 701.23f): `CardDef::search_portions` ("that player searches the top
+four cards of that library instead", Aven Mindcensor), read by `cantrip_api::search_portion` in the one function that offers the cards of
+a searched library (`cantrip_mechanics::library::searched_portion`). It is still a search, and the whole library is shuffled. Several
+searches by one effect before the shuffle are one (CR 701.23h), so a later one is of what is left of the same cards.
+
 What an effect does besides reshaping the event is its `then`, and **when that is run is decided in one place, from the kind of
 event alone** (`ReplacementKind::more_done`); no card says it, and there is one way for a card to say what it does. A draw is one at
 a time, what replaced one completed before the next (CR 121.2, 614.11a), and a connive, an explore and a proliferate are each one

@@ -14,6 +14,15 @@ pub fn searched_cards(q: &dyn Query, owner: PlayerId) -> Vec<ObjectId> {
     library
 }
 
+/// The cards of `owner`'s library `searcher` looks at when they search it, bottom first as `searched_cards` lists them: all of them, or
+/// only the top ones where an effect replaces the search with that (`search_portion`, CR 701.23f), as Aven Mindcensor does. The
+/// search is a search of the library all the same: it is recorded, and the shuffle is of the whole library.
+pub fn searched_portion(q: &dyn Query, searcher: PlayerId, owner: PlayerId) -> Vec<ObjectId> {
+    let library = searched_cards(q, owner);
+    let kept = search_portion(q, searcher, owner).map_or(library.len(), |count| library.len().min(count as usize));
+    library[library.len() - kept..].to_vec()
+}
+
 /// "The top card of each player's library" (CR 401.2, 101.4): of each player still in the game, the active player first, none for an
 /// empty library. Etali, Primal Storm, Tibalt, Cosmic Impostor and Mezzio Mugger exile them together.
 pub fn top_card_of_each_library(q: &dyn Query) -> Vec<ObjectId> {
@@ -31,7 +40,8 @@ pub fn exile_your_top_card_with_this(g: &mut dyn Game, item: &StackItem) -> Resu
 
 /// `searcher` searches the library of `owner` (CR 701.23, 701.23f; the same player for "search your library") for the
 /// cards `rule` allows (`crate::select`: `select::CARD`, `select::basic_land_cards(up_to(2))`), and they come back in the
-/// order chosen. The whole library is shown, and the searcher is told the cards found go to `destination`. Asked whenever
+/// order chosen. The whole library is shown (or its top cards, where an effect has the player search those instead:
+/// `searched_portion`, CR 701.23f), and the searcher is told the cards found go to `destination`. Asked whenever
 /// the library has cards, even when the rule can take none of them: to search a zone is to look at all the cards in it
 /// (CR 701.23a), so a search for zero cards, as Settle the Wreckage can make, still shows the library. The search is
 /// recorded either way (`Game::searched`: a further search of the library that the same effect makes before it is shuffled
@@ -66,14 +76,11 @@ pub fn search_with(g: &mut dyn Game, searcher: PlayerId, owner: PlayerId, source
     let zones = if may_search { also_zones.with(ZoneKind::Library) } else { also_zones };
     // Cards are searched for, so a token that died earlier in this resolution is not among them (CR 108.2b, 111.7).
     let also: Vec<ObjectId> = also.iter().flat_map(|&zone| g.state().zone(zone).iter().copied()).filter(|&c| g.obj(c).is_card()).collect();
-    let library: Vec<ObjectId> = if may_search {
-        also.into_iter().chain(searched_cards(g, owner)).collect()
-    } else {
-        if let Some(among) = rule.among.as_mut() {
-            among.retain(|card| also.contains(card));
-        }
-        also
-    };
+    let library: Vec<ObjectId> = if may_search { also.into_iter().chain(searched_portion(g, searcher, owner)).collect() } else { also };
+    // Only a card searched can be found: none of a library that can't be searched, nor one below the cards searched instead of it.
+    if let Some(among) = rule.among.as_mut() {
+        among.retain(|card| library.contains(card));
+    }
     // Every card searched is looked at (CR 701.23a), even when the rule can take none of them.
     let found = if library.is_empty() {
         Vec::new()

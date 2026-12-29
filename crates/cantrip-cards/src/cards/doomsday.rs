@@ -1,5 +1,6 @@
 use cantrip_api::*;
 use cantrip_mechanics::choose;
+use cantrip_mechanics::library::{searched_cards, searched_portion};
 use cantrip_oracle as oracle;
 
 /// Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library
@@ -13,14 +14,13 @@ use cantrip_oracle as oracle;
 /// zone instead (CR 903.9b) is no card of the pile, and the others keep their order. A life total of zero or less has no half to lose (CR 107.1b).
 ///
 /// A library search the spell can't cause (`Game::may_search`, CR 101.2: an opponent's Ashiok, Dream Render) is not made:
-/// the five are chosen from the graveyard alone, and "the rest" is still every other card of both zones, as it is when a
-/// search may see only part of the library (Aven Mindcensor).
+/// the five are chosen from the graveyard alone, and "the rest" is still every other card of both zones, as it is when only
+/// the library's top cards are searched instead (`searched_portion`, CR 701.23f: Aven Mindcensor).
 fn effect(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let who = item.controller;
-    let mut all: Vec<ObjectId> = g.state().zone(Zone::library(who)).to_vec();
-    all.reverse();
+    let mut all = searched_cards(g, who);
     let searches = g.may_search(who, who);
-    let unsearched = if searches { 0 } else { all.len() };
+    let unsearched = all.len() - if searches { searched_portion(g, who, who).len() } else { 0 };
     all.extend_from_slice(g.state().zone(Zone::graveyard(who)));
     // The library is searched whatever is in it or chosen.
     if searches {

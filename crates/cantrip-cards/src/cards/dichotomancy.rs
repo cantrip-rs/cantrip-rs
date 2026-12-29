@@ -8,7 +8,8 @@ use cantrip_oracle as oracle;
 fn find_the_namesakes(g: &mut dyn Game, item: &StackItem, opponent: PlayerId) -> Result<Vec<ObjectId>, Suspend> {
     let mut permanents = g.permanents_of(opponent);
     permanents.retain(|&id| g.obj(id).tapped && !g.chars(id).is(CardType::Land));
-    let shown = library::searched_cards(g, opponent);
+    // A namesake below the cards searched instead of the whole library (CR 701.23f) asks nothing.
+    let shown = library::searched_portion(g, item.controller, opponent);
     let mut found: Vec<ObjectId> = Vec::new();
     for (nth, permanent) in permanents.into_iter().enumerate() {
         let namesakes: Vec<ObjectId> = shown.iter().copied().filter(|&card| !found.contains(&card) && same_name(g, card, permanent)).collect();
