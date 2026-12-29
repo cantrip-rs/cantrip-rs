@@ -1,0 +1,6 @@
+{
+  "name": "Telling Time",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Look at the top three cards of your library. Put one of those cards into your hand, one on top of your library, and one on the bottom of your library."
+}

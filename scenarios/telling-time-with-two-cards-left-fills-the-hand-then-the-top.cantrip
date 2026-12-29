@@ -1,0 +1,33 @@
+# Telling Time with two cards in the library: one goes to the hand and the other on top, none to the bottom (the 2005 ruling,
+# CR 609.3). The answer that puts a card on the bottom instead of the top is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Telling Time
+Island
+Island
+Island
+Island
+Grizzly Bears
+Hill Giant
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Telling Time.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Arrange(Hill Giant | | Grizzly Bears)
+Bot1.Arrange(Hill Giant | Grizzly Bears |)
+
+[Expect]
+Bot1.Hand = Hill Giant; Island; Island; Island; Island
+Bot1.Library = Grizzly Bears

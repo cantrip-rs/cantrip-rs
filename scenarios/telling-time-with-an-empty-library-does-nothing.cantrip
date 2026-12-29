@@ -1,0 +1,29 @@
+# Telling Time with an empty library: there is nothing to look at or place (CR 609.3), and the spell just resolves.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Telling Time
+Island
+Island
+Island
+Island
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Telling Time.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Telling Time
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 0
