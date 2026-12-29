@@ -1,0 +1,57 @@
+# The first Expand the Sphere sees no land, so it proliferates twice (Ballista from one counter to three), each with its own
+# choice. The second sees one and puts it onto the battlefield - fewer than two - and proliferates once, for four.
+
+[Variant]
+Bot1: hand 13; maximum 30
+
+[Bot1 Deck]
+Gleemox x10
+Walking Ballista
+Expand the Sphere x2
+Memnite x6
+Forest
+Ornithopter x5
+Memnite x30
+
+[Bot2 Deck]
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Expand the Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Expand the Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+Bot1.Target(Bot1.Battlefield.Walking Ballista)
+
+[Expect]
+Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Forest.Tapped = true
