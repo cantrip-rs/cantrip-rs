@@ -1,0 +1,6 @@
+{
+  "name": "Bind",
+  "manaCost": "{1}{G}",
+  "type": "Instant",
+  "oracleText": "Counter target activated ability. (Mana abilities can't be targeted.)\nDraw a card."
+}

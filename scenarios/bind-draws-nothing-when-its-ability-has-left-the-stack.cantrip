@@ -1,0 +1,44 @@
+# Bind {1}{G}: "Counter target activated ability. Draw a card." With its only target gone, Bind doesn't resolve and draws
+# nothing (CR 608.2b). Bot1 aims Bind at Mind Stone's draw ability, keeps priority and counters the same ability with Stifle
+# first. Bot1 is left with the 2 cards it didn't play, and Bot2, whose ability was countered, with 6.
+
+[Bot1 Deck]
+Forest
+Mox Emerald
+Mox Sapphire
+Bind
+Stifle
+Island x22
+
+[Bot2 Deck]
+Black Lotus
+Mind Stone
+Island x25
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Mind Stone.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mind Stone.Activate(Ability: Draw)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Bind.Cast(Stack.Mind Stone)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Stifle.Cast(Stack.Mind Stone)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Bind; Stifle
+Bot1.Hand.Count = 2
+Bot2.Hand.Count = 6
