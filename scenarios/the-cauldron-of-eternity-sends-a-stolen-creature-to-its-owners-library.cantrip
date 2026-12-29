@@ -1,0 +1,78 @@
+# The Cauldron of Eternity: "Whenever a creature you control dies, put it on the bottom of its owner's library." Bot2's own
+# Memnite dying (Lightning Bolt) triggers nothing. Bot1 steals Bot2's Grizzly Bears and it dies attacking into Hill Giant: it
+# goes to the bottom of Bot2's library. (Dream Twist mills three creature cards first, so the Cauldron costs {4}{B}{B}.)
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+The Cauldron of Eternity
+Dream Twist
+Memnite
+Memnite
+Memnite
+Lightning Bolt
+Act of Treason
+Island x8
+
+[Bot2 Deck]
+Gleemox x4
+Hill Giant
+Grizzly Bears
+Memnite
+Island x12
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Hand.Dream Twist.Cast(Bot1)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Hand.The Cauldron of Eternity.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Hill Giant > Grizzly Bears)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Graveyard = Memnite
+Bot2.Library = Island; Island; Island; Island; Island; Island; Island; Island; Island; Island; Grizzly Bears
+Bot1.Library.Count = 8
