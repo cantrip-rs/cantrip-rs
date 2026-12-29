@@ -1,0 +1,36 @@
+# Tragic Lesson ({2}{U}, paid by Mox Sapphire, Mox Jet and the Island in play): Bot1 draws Mountain and Swamp, then pays the unless cost by
+# returning the Island it controls to its owner's hand (CR 118.12a), so no card is discarded (701.9a). The Island is in hand again.
+
+[Bot1 Deck]
+Tragic Lesson
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Island
+Plains
+Forest
+Mountain
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Tragic Lesson.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Choose(Island)
+
+[Expect]
+Bot1.Graveyard = Tragic Lesson
+Bot1.Hand = Plains; Forest; Mountain; Swamp; Island
+Bot1.Library.Count = 10
