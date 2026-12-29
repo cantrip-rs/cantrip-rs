@@ -1,0 +1,41 @@
+# Turntimber Basilisk: "a land you control". Bot2's Forest on turn 2 triggers nothing. On turn 3 Bot1 plays no land, and Bot2
+# may decline to block the Basilisk (Bot2 at 18).
+
+[Bot1 Deck]
+Black Lotus
+Turntimber Basilisk
+Forest
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Forest
+Wall of Vines
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Turntimber Basilisk.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+? Stack.Count = 0
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Wall of Vines.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Turntimber Basilisk > Bot2)
+Bot2.Block()
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
