@@ -1,0 +1,53 @@
+# Dark Salvation under Artificial Evolution (CR 612.2): the target player creates Elf tokens and their Elves are counted. With
+# Llanowar Elves and one new token, Craw Wurm gets -2/-2.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Black Lotus
+Dark Salvation
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Llanowar Elves
+Craw Wurm
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Salvation.Cast(X: 1)
+Bot1.Target(Bot2)
+Bot1.Target(Craw Wurm)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Dark Salvation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Craw Wurm.Power = 4
+Bot2.Battlefield.Craw Wurm.Toughness = 2
+Bot2.Battlefield = Mox Emerald; Llanowar Elves; Craw Wurm; Elf Token

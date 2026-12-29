@@ -1,0 +1,70 @@
+# Dark Salvation with X = 2 on an opponent who already has one Zombie: two tokens, then three Zombies give their Craw Wurm -3/-3.
+# Your own Zombie counts for nothing. With X = 0 no token is made and the count still applies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Black Lotus
+Dark Salvation
+Dark Salvation
+Island
+Island
+Walking Corpse
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Ruby
+Walking Corpse
+Craw Wurm
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Corpse.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Craw Wurm.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dark Salvation.Cast(X: 2)
+Bot1.Target(Bot2)
+Bot1.Target(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Craw Wurm.Power = 3
+? Bot2.Battlefield.Craw Wurm.Toughness = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Salvation.Cast(X: 0)
+Bot1.Target(Bot2)
+Bot1.Target(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Craw Wurm.Power = 3
+Bot2.Battlefield = Mox Emerald; Mox Ruby; Forest; Walking Corpse; Craw Wurm; Zombie Token; Zombie Token
