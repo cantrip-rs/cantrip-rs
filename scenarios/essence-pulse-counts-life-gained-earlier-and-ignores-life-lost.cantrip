@@ -1,0 +1,49 @@
+# Bot1 gains 3 from Healing Salve and loses 3 to its own Lightning Bolt, then casts Essence Pulse on the same turn: it gains 2 more (22), and
+# X is the 5 life gained this turn, whatever was lost. Bot2's Yoked Ox (0/4) gets -5/-5 and dies; -2/-2 would have left it alive.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Ruby
+Black Lotus
+Healing Salve
+Lightning Bolt
+Essence Pulse
+Island x20
+
+[Bot2 Deck]
+Plains
+Yoked Ox
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Yoked Ox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life.)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Essence Pulse.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 22
+Bot2.Graveyard = Yoked Ox
