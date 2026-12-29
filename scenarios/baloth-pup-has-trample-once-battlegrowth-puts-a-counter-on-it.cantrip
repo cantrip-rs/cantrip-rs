@@ -1,0 +1,41 @@
+# Baloth Pup, "This creature has trample as long as it has a +1/+1 counter on it.": cast on turn 3 with two Forests, it has no
+# counter and no trample; on turn 5 Battlegrowth puts a counter on it, and it is a 4/2 with trample (CR 702.19, 613.1f).
+
+[Bot1 Deck]
+Forest
+Forest
+Baloth Pup
+Battlegrowth
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Baloth Pup.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Baloth Pup)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Baloth Pup.Power = 4
+Bot1.Battlefield.Baloth Pup.Toughness = 2
+Bot1.Battlefield.Baloth Pup.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Baloth Pup.Keywords = Trample

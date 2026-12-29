@@ -1,0 +1,8 @@
+{
+  "name": "Baloth Pup",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Beast",
+  "power": 3,
+  "toughness": 1,
+  "oracleText": "This creature has trample as long as it has a +1/+1 counter on it."
+}
