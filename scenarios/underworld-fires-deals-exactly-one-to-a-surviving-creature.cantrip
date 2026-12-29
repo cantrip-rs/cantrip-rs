@@ -1,0 +1,63 @@
+# Underworld Fires (1 damage to each creature and planeswalker, no players) on Bot2's Unhallowed Phalanx: it survives with exactly
+# 1 damage marked (a 2-damage version shows Damage = 2). Bot2 keeps its life.
+
+[Bot1 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Underworld Fires
+Mountain x14
+
+[Bot2 Deck]
+Mox Jet
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Unhallowed Phalanx
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Jet#1.Activate
+Bot2.Battlefield.Mox Jet#2.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Unhallowed Phalanx.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet#1.Activate
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Underworld Fires.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Unhallowed Phalanx.Damage = 1
+
+[Expect]
+Turn = 3
+Exile.Count = 0
+Bot2.Life = 20
+Bot1.Graveyard = Underworld Fires

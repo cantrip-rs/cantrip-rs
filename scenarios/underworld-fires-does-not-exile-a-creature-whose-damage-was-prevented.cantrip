@@ -1,0 +1,53 @@
+# Underworld Fires: Healing Salve prevents its 1 damage to Ornithopter (0/2), so the Ornithopter was not dealt damage this way.
+# Memnite dies to the 1 damage and is exiled; the Ornithopter, given -2/-2 by Disfigure the same turn, goes to the graveyard.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mox Pearl
+Healing Salve
+Black Lotus
+Memnite
+Ornithopter
+Underworld Fires
+Mox Jet
+Disfigure
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Prevent the next 3 damage)
+Bot1.Target(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Underworld Fires.Cast
+Bot1.Pass
+Bot2.Pass
+? Exile = Memnite
+? Bot1.Battlefield.Ornithopter.Damage = 0
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Disfigure.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Graveyard = Ornithopter; Disfigure; Underworld Fires; Black Lotus; Healing Salve
