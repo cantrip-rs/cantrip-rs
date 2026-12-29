@@ -1,0 +1,35 @@
+# Faerie Macabre cast for {1}{B}{B} (Black Lotus pays it on turn 1) stays on the battlefield: its ability is "Discard this card"
+# from hand only, so on turn 3 it cannot be activated from the battlefield (CR 602.1) and nothing is exiled.
+
+[Bot1 Deck]
+Black Lotus
+Faerie Macabre
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Faerie Macabre.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Faerie Macabre.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile.Count = 0
+Bot1.Battlefield.Count = 1
+Bot1.Battlefield.Faerie Macabre.Power = 2
+Bot1.Graveyard = Black Lotus

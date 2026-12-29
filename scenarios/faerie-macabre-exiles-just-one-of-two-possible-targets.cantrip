@@ -1,0 +1,36 @@
+# Faerie Macabre with two graveyard targets available but only one chosen: "up to two" allows one (CR 115.1). Bot1 discards the
+# Faerie from hand to exile only Lotus Petal, so Black Lotus stays in Bot2's graveyard and Exile holds exactly one card.
+
+[Bot1 Deck]
+Faerie Macabre
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Lotus Petal
+Island x20
+
+[Actions]
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Lotus Petal.Activate(Color: Blue)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Faerie Macabre.Activate
+Bot1.Target(Bot2.Graveyard.Lotus Petal)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Exile = Lotus Petal
+Bot2.Graveyard = Black Lotus
