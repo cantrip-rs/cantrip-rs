@@ -1,0 +1,35 @@
+# Honden of Seeing Winds, {4}{U} legendary enchantment, Shrine: "At the beginning of your upkeep, draw a card for each Shrine you control."
+# Bot1 casts Honden on turn 3 with Black Lotus (UUU) and two Islands. Honden is itself a Shrine, so on Bot1's turn 5 upkeep it draws one card.
+# Library: 21 cards, 7 opening, a natural draw on turn 3, the upkeep draw and the turn 5 draw leave 11.
+
+[Bot1 Deck]
+Island
+Honden of Seeing Winds
+Island
+Black Lotus
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Honden of Seeing Winds.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Library.Count = 11
