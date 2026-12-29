@@ -1,0 +1,47 @@
+# Strider, Ranger of the North: Bot1's own Island triggers landfall; Bot1 targets Strider itself, a 4/4. It gets +1/+1 to 5/5,
+# and as its power is 4 or greater after the pump it gains first strike (CR 608.2c). At turn 4 both end (CR 611.2a).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Strider, Ranger of the North
+Memnite
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Strider, Ranger of the North.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Target(Bot1.Battlefield.Strider, Ranger of the North)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Strider, Ranger of the North.Power = 5
+? Bot1.Battlefield.Strider, Ranger of the North.Toughness = 5
+? Bot1.Battlefield.Strider, Ranger of the North.Keywords = FirstStrike
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Strider, Ranger of the North.Power = 4
+Bot1.Battlefield.Strider, Ranger of the North.Toughness = 4
+Bot1.Battlefield.Strider, Ranger of the North.Keywords = (absent)
