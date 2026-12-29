@@ -1,0 +1,67 @@
+# Bot2 casts Hill Giant (mana value 4, a vanilla 3/3) on turn 8. Bot1 destroys it with Extinguish the Light on turn 9: its mana value is
+# above three, so the spell destroys it but Bot1 gains nothing (stays at 20). Bot2 stays at 20 and Hill Giant is in its graveyard.
+
+[Bot1 Deck]
+Swamp x4
+Extinguish the Light
+Island x21
+
+[Bot2 Deck]
+Mountain
+Hill Giant
+Island x4
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Battlefield.Island#3.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Battlefield.Swamp#4.Activate
+Bot1.Hand.Extinguish the Light.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 20
+
+[Expect]
+Turn = 9
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Hill Giant
+Bot1.Graveyard = Extinguish the Light
