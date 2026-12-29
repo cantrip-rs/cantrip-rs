@@ -1,0 +1,49 @@
+# Getaway Car (cost 3, 4/3 haste, Crew 1; "Whenever this Vehicle attacks or blocks, return up to one target creature that crewed it
+# this turn to its owner's hand"): Getaway Car is cast on turn 1 with three Moxes. On turn 3 Juggernaut is cast and crews it, Getaway
+# Car attacks Bot2, and its trigger targets Juggernaut, which is returned to Bot1's hand before combat damage (CR 508.1, 603.2, 115.1).
+# Getaway Car still hits Bot2 for 4 as a crewed creature for the rest of the turn. The library is all Islands, so the draw is the same
+# whatever order it is in.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Getaway Car
+Juggernaut
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Getaway Car.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Juggernaut.Cast
+Bot1.Battlefield.Getaway Car.Activate(Ability: Crew)
+Bot1.Choose(Juggernaut)
+[Bot1.BeginCombat]
+Bot1.Attack(Getaway Car > Bot2)
+Bot1.Target(Juggernaut)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 12
+Bot1.Battlefield.Juggernaut = (absent)
+Bot1.Battlefield.Getaway Car.Tapped = true

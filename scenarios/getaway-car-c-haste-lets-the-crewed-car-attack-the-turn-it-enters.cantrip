@@ -1,0 +1,48 @@
+# Getaway Car has haste (CR 702.10): cast on turn 1, it can attack that turn. Grizzly Bears, also cast on turn 1, crews it (crewing
+# is not a {T} cost of the Bears, so summoning sickness does not stop it, CR 702.122). The Car attacks Bot2 for 4, and its trigger
+# returns the Bears to Bot1's hand. Without haste the attack line would not match.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Getaway Car
+Grizzly Bears
+Island
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Getaway Car.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Getaway Car.Activate(Ability: Crew)
+Bot1.Choose(Grizzly Bears)
+[Bot1.BeginCombat]
+Bot1.Attack(Getaway Car > Bot2)
+Bot1.Target(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 1
+Bot1.Battlefield.Grizzly Bears = (absent)
+Bot1.Battlefield.Getaway Car.Tapped = true
