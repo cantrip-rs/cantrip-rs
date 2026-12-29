@@ -1559,6 +1559,16 @@ pub fn plus_one_counters_on_target<const N: i32>(g: &mut dyn Game, item: &StackI
     Ok(())
 }
 
+/// "Put X +1/+1 counters on target creature, where X is that creature's power" (CR 122.1a, 608.2b, 608.2h): X is the power the
+/// creature has as the ability resolves, none for a power of 0 or less (CR 107.1b), and nothing if the target is no longer
+/// legal. Soul's Might and Thickest in the Thicket print it.
+pub fn plus_one_counters_equal_to_its_power_on_target(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(creature) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let amount = g.chars(creature).power.unwrap_or(0).max(0);
+    g.add_counters(creature, CounterKind::PlusOne, amount);
+    Ok(())
+}
+
 /// "Put X +1/+1 counters on target creature, where X is your life total" (CR 122.1, 608.2h): the life total as it is when the
 /// ability resolves; none for a life total of 0 or less (CR 107.1b), and nothing if the first target is no longer legal (CR
 /// 608.2b). Ajani, Valiant Protector and Ajani, Wise Counselor print it.
