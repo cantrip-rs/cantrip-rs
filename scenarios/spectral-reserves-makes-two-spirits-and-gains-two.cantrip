@@ -1,0 +1,33 @@
+# Spectral Reserves: "Create two 1/1 white Spirit creature tokens with flying. You gain 2 life." Bot1 ends with two such tokens and 22
+# life.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Spectral Reserves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Spectral Reserves.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield = Mox Pearl; Spirit Token; Spirit Token
+Bot1.Battlefield.Spirit Token#1.Colors = White
+Bot1.Battlefield.Spirit Token#2.Colors = White
+Bot1.Battlefield.Spirit Token#1.Power = 1
+Bot1.Battlefield.Spirit Token#1.Toughness = 1
+Bot1.Battlefield.Spirit Token#1.Keywords = Flying
+Bot1.Battlefield.Spirit Token#2.Power = 1
+Bot1.Battlefield.Spirit Token#2.Toughness = 1
+Bot1.Battlefield.Spirit Token#2.Keywords = Flying

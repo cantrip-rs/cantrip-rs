@@ -1,0 +1,6 @@
+{
+  "name": "Spectral Reserves",
+  "manaCost": "{3}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create two 1/1 white Spirit creature tokens with flying. You gain 2 life."
+}

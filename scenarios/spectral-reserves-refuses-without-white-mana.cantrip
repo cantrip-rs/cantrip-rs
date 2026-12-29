@@ -1,0 +1,28 @@
+# Spectral Reserves needs {3}{W}. Bot1 has only black sources (Mox Jet and Black Lotus set to black): four black mana cannot pay the white
+# symbol, so the cast is refused (Mana: short, wrong colour). Bot1 stays at 20 with no tokens.
+
+[Bot1 Deck]
+Mox Jet
+Black Lotus
+Spectral Reserves
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+! Bot1.Hand.Spectral Reserves.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mox Jet
