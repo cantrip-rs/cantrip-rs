@@ -1,0 +1,6 @@
+{
+  "name": "Cleansing Ray",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Destroy target Vampire.\n• Destroy target enchantment."
+}

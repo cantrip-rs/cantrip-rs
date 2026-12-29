@@ -1,0 +1,47 @@
+# Cleansing Ray's second mode: "Destroy target enchantment." Bot2 has two, Ghostly Prison and Glorious Anthem. Vampire Nighthawk,
+# which the other mode could take, is refused; Ghostly Prison is destroyed.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Cleansing Ray
+Island x30
+
+[Bot2 Deck]
+Black Lotus x3
+Vampire Nighthawk
+Glorious Anthem
+Ghostly Prison
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ghostly Prison.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cleansing Ray.Cast
+Bot1.Modes(2)
+! Bot1.Target(Bot2.Battlefield.Vampire Nighthawk)
+Bot1.Target(Bot2.Battlefield.Ghostly Prison)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield = Vampire Nighthawk; Glorious Anthem
+Turn = 3

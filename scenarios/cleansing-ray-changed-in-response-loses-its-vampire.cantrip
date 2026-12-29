@@ -1,0 +1,44 @@
+# Cleansing Ray's first mode reads "Vampire" from the spell's own text (CR 612.2). In response to its own spell Bot1 changes Vampire
+# to Goblin with Artificial Evolution: Vampire Nighthawk is no legal target any more and stays.
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Mox Sapphire
+Artificial Evolution
+Cleansing Ray
+Island x30
+
+[Bot2 Deck]
+Black Lotus
+Vampire Nighthawk
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cleansing Ray.Cast
+Bot1.Modes(1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Stack.Cleansing Ray)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Vampire)
+Bot1.Modes(Goblin)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Vampire Nighthawk.Power = 2
+Bot1.Graveyard = Cleansing Ray; Artificial Evolution
+Turn = 3

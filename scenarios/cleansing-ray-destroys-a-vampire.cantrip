@@ -1,0 +1,64 @@
+# Cleansing Ray's first mode: "Destroy target Vampire." Bot2 has two Vampires, Vampire Nighthawk and Vampire Noble. Grizzly Bears is
+# refused, and so is Ghostly Prison, which the other mode could take; Vampire Nighthawk is destroyed.
+
+[Variant]
+Bot2: hand 10; maximum 30
+
+[Bot1 Deck]
+Plains
+Mox Pearl
+Cleansing Ray
+Island x30
+
+[Bot2 Deck]
+Swamp
+Black Lotus x3
+Mox Emerald
+Mox Jet
+Vampire Nighthawk
+Vampire Noble
+Grizzly Bears
+Ghostly Prison
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Nighthawk.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Vampire Noble.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ghostly Prison.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Swamp.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Cleansing Ray.Cast
+Bot1.Modes(1)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Ghostly Prison)
+Bot1.Target(Bot2.Battlefield.Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Vampire Nighthawk = (absent)
+Bot2.Battlefield.Vampire Noble.Power = 3
+Bot2.Graveyard = Vampire Nighthawk; Black Lotus; Black Lotus; Black Lotus
+Turn = 3
