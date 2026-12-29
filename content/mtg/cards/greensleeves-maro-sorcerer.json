@@ -1,0 +1,8 @@
+{
+  "name": "Greensleeves, Maro-Sorcerer",
+  "manaCost": "{3}{G}{G}",
+  "type": "Legendary Creature — Elemental Sorcerer",
+  "power": "*",
+  "toughness": "*",
+  "oracleText": "Protection from planeswalkers and from Wizards\nGreensleeves's power and toughness are each equal to the number of lands you control.\nLandfall — Whenever a land you control enters, create a 3/3 green Badger creature token."
+}

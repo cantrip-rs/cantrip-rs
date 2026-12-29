@@ -1,0 +1,60 @@
+# Greensleeves, Maro-Sorcerer: "Whenever a land you control enters" (CR 603.2) is any entry, not only a land played. Turn 3:
+# Forest, then Rampant Growth searches for an Island that enters tapped under Bot1's control (CR 701.23). That is a second
+# landfall: a second 3/3 green Badger (CR 111.1), and Greensleeves is 3/3 with three lands (CR 613.4a).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Mox Emerald
+Greensleeves, Maro-Sorcerer
+Forest
+Rampant Growth
+Forest
+Island x20
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Greensleeves, Maro-Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = 2
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = 3
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = 3
+Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Toughness = 3
+Bot1.Battlefield.Badger Token#2.Power = 3
+Bot1.Battlefield.Badger Token#2.Toughness = 3
+Bot1.Battlefield.Badger Token#2.Colors = Green
+Bot1.Battlefield.Badger Token#3 = (absent)

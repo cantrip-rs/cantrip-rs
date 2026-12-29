@@ -1,0 +1,50 @@
+# Greensleeves, Maro-Sorcerer: Fresh Start makes it lose all abilities, among them the one that sets its power and toughness,
+# so its base power and toughness are 0/0 (CR 208.5). With Giant Growth's +3/+3 and Fresh Start's -5/-0 it is -2/3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Mox Emerald
+Greensleeves, Maro-Sorcerer
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Giant Growth
+Fresh Start
+Island x16
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Greensleeves, Maro-Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Greensleeves, Maro-Sorcerer)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Fresh Start.Cast(Bot1.Battlefield.Greensleeves, Maro-Sorcerer)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Power = -2
+Bot1.Battlefield.Greensleeves, Maro-Sorcerer.Toughness = 3
+Bot1.Battlefield.Badger Token = (absent)

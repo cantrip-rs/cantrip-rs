@@ -1,0 +1,62 @@
+# Greensleeves, Maro-Sorcerer has protection from Wizards, so a Wizard can't block it (CR 702.16f). On turn 3 it attacks as a
+# 2/2: Bot2's Cephalid Pathmage, an Octopus Wizard, is refused as the blocker, while Bot2's Memnite, no Wizard, blocks and
+# dies.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Mox Ruby
+Mox Emerald
+Greensleeves, Maro-Sorcerer
+Forest
+Forest
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Cephalid Pathmage
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Greensleeves, Maro-Sorcerer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Cephalid Pathmage.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Greensleeves, Maro-Sorcerer > Bot2)
+! Bot2.Block(Cephalid Pathmage > Greensleeves, Maro-Sorcerer)
+Bot2.Block(Memnite > Greensleeves, Maro-Sorcerer)
+[T3 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot2.Battlefield.Memnite = (absent)
+Bot2.Battlefield.Cephalid Pathmage.Damage = 0
