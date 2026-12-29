@@ -1,0 +1,8 @@
+{
+  "name": "Sorcerer's Broom",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Spirit",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Whenever you sacrifice another permanent, you may pay {3}. If you do, create a token that's a copy of this creature."
+}
