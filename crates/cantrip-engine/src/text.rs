@@ -446,6 +446,7 @@ mod tests {
             "Palace Siege | Dragons | label",
             "Palace Siege | \u{2022} Dragons | label",
             "Paladin's Arms | Lightbringer and Hero's Shield | label",
+            "Parapet Thrasher | Whenever one or more Dragons you control deal combat damage to an opponent, choose one that hasn't been chosen this turn | rules text",
             "Plasmancer | Dynastic Advisor | label",
             "Prosper, Tome-Bound | Mystic Arcanum | label",
             "Quistis Trepe | Blue Magic | label",

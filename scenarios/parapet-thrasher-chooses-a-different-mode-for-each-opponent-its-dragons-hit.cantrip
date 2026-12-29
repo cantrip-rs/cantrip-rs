@@ -1,0 +1,110 @@
+# Parapet Thrasher (CR 603.2c, 700.2, 508.1): one trigger for each opponent the Dragons damaged, a mode not yet chosen this
+# turn. Turn 7: Parapet hits Bot2 and Shivan Dragon hits Bot3. The first trigger destroys Bot2's Sol Ring (Bot3's is refused, not
+# "that opponent's"); the second, for Bot3, can't choose the artifact again and deals 4 to each opponent but Bot3, Bot2. Turn 10: the
+# modes are new again, and the exile mode's Forest is played this turn.
+
+[Bot1 Deck]
+Parapet Thrasher
+Shivan Dragon
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Island
+Mountain
+Island
+Island
+Forest
+Island x20
+
+[Bot2 Deck]
+Sol Ring
+Mox Ruby
+Island x20
+
+[Bot3 Deck]
+Sol Ring
+Mox Ruby
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Parapet Thrasher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Ruby.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Mox Ruby.Activate
+Bot3.Hand.Sol Ring.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Shivan Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Attack(Parapet Thrasher > Bot2; Shivan Dragon > Bot3)
+Bot1.Modes(Destroy target artifact that opponent controls.)
+! Bot1.Target(Bot3.Battlefield.Sol Ring)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+! Bot1.Modes(Destroy target artifact that opponent controls.)
+Bot1.Modes(This creature deals 4 damage to each other opponent.)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main2]
+? Bot2.Life = 12
+? Bot3.Life = 15
+[T10 Bot1.Main1]
+Bot1.Attack(Parapet Thrasher > Bot2; Shivan Dragon > Bot3)
+Bot1.Modes(Exile the top card of your library. You may play it this turn.)
+Bot1.Modes(Destroy target artifact that opponent controls.)
+Bot1.Target(Bot3.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T10 Bot1.Main2]
+Bot1.Exile.Forest.Play
+
+[Expect]
+Bot2.Battlefield.Sol Ring = (absent)
+Bot3.Battlefield.Sol Ring = (absent)
+Bot1.Battlefield.Forest.Types = Land
