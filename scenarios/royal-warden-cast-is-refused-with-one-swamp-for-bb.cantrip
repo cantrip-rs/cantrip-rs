@@ -1,0 +1,32 @@
+# Royal Warden {3}{B}{B}: the only black source is one Swamp. On turn 9 five lands are tapped (one black), which cannot pay BB, so
+# the cast is refused (CR 601.2h, colour of each mana symbol). Nothing enters and the Warden stays in hand.
+
+[Bot1 Deck]
+Royal Warden
+Swamp
+Island x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Royal Warden.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 6
