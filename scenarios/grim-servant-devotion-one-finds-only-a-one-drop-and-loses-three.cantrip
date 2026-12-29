@@ -1,0 +1,38 @@
+# Grim Servant: "search your library for a card with mana value less than or equal to your devotion to black" (CR 701.23, 700.5), then
+# "You lose 3 life". Only Grim Servant's own {B} counts, so devotion is 1: Savannah Lions (mana value 1) is found, and Blood Artist
+# (mana value 2) is refused. Bot2's library, which holds Savannah Lions too, is not searched and keeps all 13 cards.
+
+[Bot1 Deck]
+Black Lotus
+Swamp
+Grim Servant
+Plains
+Plains
+Plains
+Plains
+Savannah Lions
+Blood Artist
+Swamp x20
+
+[Bot2 Deck]
+Savannah Lions x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grim Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Blood Artist)
+Bot1.Search(Savannah Lions)
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 21
+Bot2.Library.Count = 13

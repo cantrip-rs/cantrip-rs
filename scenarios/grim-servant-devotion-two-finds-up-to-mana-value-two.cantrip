@@ -1,0 +1,47 @@
+# Grim Servant with Blood Pet already out: devotion to black is 2 as the trigger resolves (Blood Pet {B} and Grim Servant's own {B}).
+# Savannah Lions (mana value 1) and Blood Artist (mana value 2) are eligible; Vampire Nighthawk (mana value 3) is refused. Bot1 loses 3 life.
+
+[Bot1 Deck]
+Swamp
+Blood Pet
+Black Lotus
+Grim Servant
+Plains
+Plains
+Plains
+Swamp
+Savannah Lions
+Blood Artist
+Vampire Nighthawk
+Swamp x20
+
+[Bot2 Deck]
+Savannah Lions x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Blood Pet.Cast
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Grim Servant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Vampire Nighthawk)
+Bot1.Search(Blood Artist)
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand.Count = 5
+Bot1.Library.Count = 22
+Bot1.Battlefield.Grim Servant.Power = 3
+Bot1.Battlefield.Grim Servant.Keywords = Menace
