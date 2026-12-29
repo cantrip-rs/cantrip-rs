@@ -1,0 +1,44 @@
+# Cursed Wombat {B}{G} (2/3). Its "{2}{B}{G}: Adapt 2" puts two counters on it (CR 701.46a); the permanent's granted "Whenever one or more +1/+1
+# counters are put on this permanent, put an additional +1/+1 counter on it. This ability triggers only once each turn" adds one more.
+# Three counters: 2/3 becomes 5/6.
+
+[Bot1 Deck]
+Cursed Wombat
+Swamp x3
+Forest x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Cursed Wombat.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Cursed Wombat.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Cursed Wombat.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Cursed Wombat.Power = 5
+Bot1.Battlefield.Cursed Wombat.Toughness = 6
