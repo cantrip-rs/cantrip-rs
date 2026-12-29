@@ -1,0 +1,31 @@
+# Heroes' Reunion targeting its own caster: "Target player gains 7 life" (CR 119.3). Bot1 gains 7 and Bot2 stays at 20.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Heroes' Reunion
+Island x25
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Heroes' Reunion.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 20
+Bot1.Graveyard = Heroes' Reunion
+Bot1.Mana =
