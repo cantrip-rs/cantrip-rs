@@ -1,0 +1,34 @@
+# CR 609.3. With a single Island in hand Bot1 discards as much as it can, that one card, and still draws three cards.
+
+[Bot1 Deck]
+Riptide Survivor
+Black Lotus x2
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Forest x3
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Riptide Survivor.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand = Forest; Forest; Forest
+Bot1.Graveyard = Island; Black Lotus; Black Lotus
+Bot1.Library.Count = 10
