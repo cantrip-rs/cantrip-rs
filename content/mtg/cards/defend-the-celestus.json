@@ -1,0 +1,6 @@
+{
+  "name": "Defend the Celestus",
+  "manaCost": "{2}{G}{G}",
+  "type": "Instant",
+  "oracleText": "Distribute three +1/+1 counters among one, two, or three target creatures you control."
+}

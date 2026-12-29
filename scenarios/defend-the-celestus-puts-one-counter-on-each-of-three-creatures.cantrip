@@ -1,0 +1,55 @@
+# Defend the Celestus (CR 601.2d): three +1/+1 counters among up to three target creatures you control. A share for a fourth creature is
+# refused; Memnite, Ornithopter and Phyrexian Walker get one counter each, and Shield Sphere none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Defend the Celestus
+Memnite
+Ornithopter
+Phyrexian Walker
+Shield Sphere
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Phyrexian Walker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Defend the Celestus.Cast
+! Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot1.Battlefield.Ornithopter: 1; Bot1.Battlefield.Phyrexian Walker: 1; Bot1.Battlefield.Shield Sphere: 1)
+Bot1.Divide(Bot1.Battlefield.Memnite: 1; Bot1.Battlefield.Ornithopter: 1; Bot1.Battlefield.Phyrexian Walker: 1)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Phyrexian Walker.Power = 1
+Bot1.Battlefield.Phyrexian Walker.Toughness = 4
+Bot1.Battlefield.Phyrexian Walker.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Shield Sphere.Power = 0
+Bot1.Battlefield.Shield Sphere.Toughness = 6
+Bot1.Battlefield.Shield Sphere.Counters.PlusOnePlusOne = (absent)
