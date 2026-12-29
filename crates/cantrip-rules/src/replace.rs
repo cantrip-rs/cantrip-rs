@@ -241,6 +241,7 @@ pub(crate) fn sent_instead(cx: &Cx, mut change: ZoneChange, instead: Zone) -> Zo
     change.to = instead;
     change.put_by = None;
     change.tapped = false;
+    change.subtypes = SubtypeSet::NONE;
     change.controller = cx.s().obj(change.object).controller;
     change.counters_by = change.controller;
     change
@@ -1608,7 +1609,7 @@ type Entry = (ZoneChange, Entering);
 fn judge(cx: &mut Cx, (z, e): &Entry) {
     cx.entering = None;
     if z.to.is(ZoneKind::Battlefield) {
-        let mut entering = Entering { controller: z.controller, tapped: z.tapped, ..*e };
+        let mut entering = Entering { controller: z.controller, tapped: z.tapped, subtypes: z.subtypes, ..*e };
         crate::ops::add_counters(&mut entering, &z.counters);
         cx.entering = Some(crate::ops::WouldExist { given: z.counters, ..crate::ops::as_it_would_exist(cx, &entering) });
     }
@@ -1726,7 +1727,7 @@ fn own_decides_what_it_is(cx: &mut Cx, (z, e): (&ZoneChange, &Entering)) -> bool
         return false;
     }
     let mut counts = |tapped: bool, more: i32| {
-        let mut entering = Entering { controller: z.controller, tapped, ..*e };
+        let mut entering = Entering { controller: z.controller, tapped, subtypes: z.subtypes, ..*e };
         crate::ops::add_counters(&mut entering, &z.counters.map(|n| n + more));
         let would = crate::ops::as_it_would_exist(cx, &entering);
         crate::ops::intrinsic_counters(cx, &entering, Some(&would.chars))
@@ -1981,14 +1982,14 @@ fn apply(cx: &mut Cx, proposal: &mut Proposal) {
 /// `apply`, to a permanent's entry with its own replacements still to apply (`Entering::own`) where `entry` is given.
 /// Each effect is its own text, its source's now, though a resolving ability's instructions made the event (`Cx::own_text`).
 fn apply_to(cx: &mut Cx, proposal: &mut Proposal, entry: Option<&mut Entering>) {
-    apply_to_observed(cx, proposal, entry, None);
+    apply_to_observed(cx, proposal, entry, None, None);
 }
 
 /// An optional receipt of actual applications, not value comparisons: replacing an instruction with the same count
 /// still replaces it (CR 121.6c), while declining an optional replacement leaves the instruction's own draws intact.
-fn apply_to_observed(cx: &mut Cx, proposal: &mut Proposal, entry: Option<&mut Entering>, observed: Option<&mut bool>) {
+fn apply_to_observed(cx: &mut Cx, proposal: &mut Proposal, entry: Option<&mut Entering>, enters_as: Option<&Entering>, observed: Option<&mut bool>) {
     // Damage is formed with its whole event (`damage_event_inner`); what an effect adds to damage reaches here never.
-    let _ = cx.instruction(|cx| cx.own_text(false, |cx| apply_each(cx, proposal, entry, false, None, &mut [None; 8], observed)), |_| true);
+    let _ = cx.instruction(|cx| cx.own_text(false, |cx| apply_each(cx, proposal, entry, enters_as, false, None, &mut [None; 8], observed)), |_| true);
 }
 
 enum DamageProgress {
@@ -2010,8 +2011,10 @@ fn still_happens(cx: &Cx, proposal: &mut Proposal) -> bool {
     }
 }
 
+/// `entry` is the entry whose own replacements are among the effects (`Entering::own`); `enters_as`, how a permanent was about to
+/// enter whose own have applied or are none (`zone_change_of`), only what it is judged on.
 #[allow(clippy::too_many_arguments)]
-fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Entering>, group_once: bool, mut selected: Option<Candidate>, commander_declined_to: &mut [Option<Zone>; 8], mut observed: Option<&mut bool>) -> Option<DamageProgress> {
+fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Entering>, enters_as: Option<&Entering>, group_once: bool, mut selected: Option<Candidate>, commander_declined_to: &mut [Option<Zone>; 8], mut observed: Option<&mut bool>) -> Option<DamageProgress> {
     let mut applied: Vec<Applied> = cx.lineage.clone();
     loop {
         if let Proposal::ZoneChange(z) = proposal && !z.to.is(ZoneKind::Battlefield) {
@@ -2029,7 +2032,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
         }
         // An entering permanent is judged as it would exist with the changes of the replacements applied so far (CR 614.12).
         if let Proposal::ZoneChange(z) = *proposal {
-            crate::ops::rejudge_entering(cx, &z);
+            crate::ops::rejudge_entering(cx, &z, enters_as);
         }
         // An entry a static ability keeps from happening, judged on the permanent as the replacements applied so far left it
         // (CR 614.17d), can't happen: no other replacement effect modifies or replaces it (CR 614.17c), and nothing moves.
@@ -2524,6 +2527,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
         Proposal::LifeChange(_) => possible(cx, None),
         _ => false,
     }) { return false; }
+    let outer_entering = cx.entering.clone();
     let mut pending: Vec<_> = proposals.iter().copied().enumerate().map(|(at, proposal)| MixedOccurrence {
         proposal, declined: [None; 8], selected: None,
         applied: applied.iter().find(|&&(its, _)| its == at).map_or_else(|| cx.lineage.clone(), |(_, applied)| applied.to_vec()),
@@ -2556,6 +2560,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
         for at in 0..pending.len() {
             // Card components are judged with their permanent's move.
             if pending[at].done || pending[at].dependency.is_some() { continue; }
+            judge_as_given(cx, &pending[at].proposal);
             let part = &pending[at];
             if matches!(part.proposal, Proposal::LifeChange(l) if l.amount == 0) { pending[at].done = true; continue; }
             let found = occurrence_candidates(cx, &pending, at);
@@ -2593,6 +2598,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
                 }
             }
         };
+        judge_as_given(cx, &pending[chosen_at].proposal);
         let found = occurrence_candidates(cx, &pending, chosen_at);
         let cards = cards_of(&pending, chosen_at);
         // Which of the two a merged token's chosen effect applies to: the permanent's move if it applies to that.
@@ -2622,7 +2628,7 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
         let part = &mut pending[at];
         let before = part.proposal;
         let outer = std::mem::replace(&mut cx.lineage, part.applied.clone());
-        let progress = cx.instruction(|cx| cx.own_text(false, |cx| apply_each(cx, &mut part.proposal, None, true, Some(selected), &mut part.declined, None)), |_| true);
+        let progress = cx.instruction(|cx| cx.own_text(false, |cx| apply_each(cx, &mut part.proposal, None, None, true, Some(selected), &mut part.declined, None)), |_| true);
         cx.lineage = outer;
         let applied_one = match progress {
             Some(DamageProgress::Expanded { added, applied }) => {
@@ -2650,8 +2656,18 @@ fn schedule(cx: &mut Cx, proposals: &mut [Proposal], dependencies: &[(usize, usi
             for part in &mut pending { part.done = false; }
         }
     }
+    cx.entering = outer_entering;
     for (out, part) in proposals.iter_mut().zip(pending) { *out = part.proposal; }
     true
+}
+
+/// A card a replacement effect puts onto the battlefield in place of its discard, and another has enter with a subtype besides, is
+/// judged with it by the effects still to apply (CR 614.12, `ops::rejudge_entering`): among the occurrences of `schedule`, which
+/// finds the effects that apply to each apart from applying them.
+fn judge_as_given(cx: &mut Cx, proposal: &Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        crate::ops::rejudge_entering(cx, z, None);
+    }
 }
 
 /// Whether an effect is a static ability's replacement effect of its source: one it prints, or one it was given.
@@ -3385,7 +3401,8 @@ fn note_sent_by(before: &Proposal, after: &mut Proposal, source: ObjectId) {
 
 /// An effect that sends an object elsewhere replaces its arrival where it was going, which never happens (CR 614.6): what the
 /// effects before it made of that arrival goes with it, and only what this one gives the new arrival is left. The counters it
-/// would have entered the battlefield with (Deanna Troi's, then exiled by Containment Priest) are not on the card in exile, and
+/// would have entered the battlefield with (Deanna Troi's, then exiled by Containment Priest) are not on the card in exile, nor is it
+/// the Mutant it would have entered as, and
 /// the void counter Dauthi Voidwalker exiles it with is. So is a card exiled with a replacement effect's source only as the
 /// direct result of that effect (CR 607.2b).
 fn drop_replaced_arrival(before: &Proposal, after: &mut Proposal) {
@@ -3395,6 +3412,7 @@ fn drop_replaced_arrival(before: &Proposal, after: &mut Proposal) {
         if a.exiled_with == b.exiled_with {
             a.exiled_with = None;
         }
+        a.subtypes = a.subtypes.minus(b.subtypes);
         for (n, replaced) in a.counters.iter_mut().zip(b.counters) {
             *n -= replaced;
         }
@@ -3769,11 +3787,21 @@ pub(crate) fn damage_prevented(cx: &mut Cx) {
 
 /// An object about to change zones (CR 614.1a, 614.1c): what remains of the move once every effect has applied.
 pub fn zone_change(cx: &mut Cx, change: ZoneChange) -> ZoneChange {
+    zone_change_of(cx, change, None)
+}
+
+/// `zone_change` of a permanent about to enter as `enters_as` says, its own replacements applied already.
+pub(crate) fn zone_change_of(cx: &mut Cx, change: ZoneChange, enters_as: Option<&Entering>) -> ZoneChange {
     if !zone_change_possible(cx, &change) {
         return change;
     }
     let mut proposal = Proposal::ZoneChange(change);
-    apply(cx, &mut proposal);
+    // One a replacement gives a subtype is judged from then on (`ops::rejudge_entering`), and no longer once its entry is settled.
+    let unjudged = (!cx.entering.as_ref().is_some_and(|w| w.object == change.object)).then(|| cx.entering.clone());
+    apply_to_observed(cx, &mut proposal, None, enters_as, None);
+    if let Some(outer) = unjudged {
+        cx.entering = outer;
+    }
     match proposal {
         Proposal::ZoneChange(change) => change,
         _ => unreachable!("an effect cannot change the kind of the event"),
@@ -3882,7 +3910,7 @@ pub fn draw_count_with_receipt(cx: &mut Cx, player: PlayerId, count: u32) -> (u3
     }
     let mut proposal = Proposal::DrawInstruction(DrawInstruction { player, count });
     let mut replaced = false;
-    apply_to_observed(cx, &mut proposal, None, Some(&mut replaced));
+    apply_to_observed(cx, &mut proposal, None, None, Some(&mut replaced));
     match proposal {
         Proposal::DrawInstruction(d) => (d.count, replaced),
         _ => unreachable!("an effect cannot change the kind of the event"),
@@ -5152,7 +5180,7 @@ fn damage_event_inner(
             let progress = cx.instruction(
                 |cx| {
                     cx.own_text(false, |cx| {
-                        apply_each(cx, &mut proposal, None, true, Some(candidate), &mut [None; 8], None)
+                        apply_each(cx, &mut proposal, None, None, true, Some(candidate), &mut [None; 8], None)
                     })
                 },
                 |_| true,
@@ -6314,6 +6342,7 @@ mod tests {
             attacking: false,
             counters: with(2, 0),
             counters_by: ME,
+            subtypes: SubtypeSet::NONE,
             reveal: false,
             shuffle: false,
             is_card: true,

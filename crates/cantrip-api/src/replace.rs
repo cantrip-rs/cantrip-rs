@@ -44,6 +44,11 @@ pub struct ZoneChange {
     /// unless the effect names another; the controller of the replacement effect that gives them to a card arriving in any
     /// other zone (CR 609.1), which the core sets as the effect applies.
     pub counters_by: PlayerId,
+    /// The subtypes the effects applied so far have it enter the battlefield with "in addition to its other types" (CR 614.1c,
+    /// 205.1b: Master Biomancer's "as a Mutant in addition to its other types"). An effect adds its own to them, and those after
+    /// it judge what enters as having them (CR 614.12). On the battlefield they are an effect on it from its arrival
+    /// (`Entering::subtypes`). An effect that sends it elsewhere replaces them with that arrival (CR 614.6), as `counters`.
+    pub subtypes: SubtypeSet,
     /// It is revealed as it moves (CR 701.20a).
     pub reveal: bool,
     /// The library it arrives in is shuffled afterwards (CR 701.24a).

@@ -170,6 +170,10 @@ pub struct Entering {
     /// something else, or the riot ability lost or the permanent that granted it gone, does not end it (Kavu Titan's and Rhythm of
     /// the Wild's rulings).
     pub keywords: Keywords,
+    /// The subtypes a replacement effect of another permanent has it enter with in addition to its other types
+    /// (`ZoneChange::subtypes`, CR 614.1c, 205.1b): effects from its arrival on for as long as it is that object (layer 4, CR
+    /// 613.1d), and no copiable values (CR 707.2), as `keywords`. Set by the engine from the zone change the replacements left.
+    pub subtypes: SubtypeSet,
     /// "If you do, it gains haste until end of turn" of a copy effect it enters by (CR 614.1c, 611.2a): it has haste from the moment
     /// it arrives, an effect on it that is no part of its copiable values, which a copy effect applied after that one does not undo.
     /// The Fourteenth Doctor sets it.
@@ -231,6 +235,7 @@ impl Entering {
             protector: None,
             read_ahead: None,
             keywords: Keywords::of(&[]),
+            subtypes: SubtypeSet::NONE,
             haste_this_turn: false,
             instead: None,
             becomes: None,

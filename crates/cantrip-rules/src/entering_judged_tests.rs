@@ -267,6 +267,7 @@ fn it_is_judged_again_after_a_replacement_changes_how_it_enters() {
         attacking: false,
         counters: [0; CounterKind::COUNT],
         counters_by: controller,
+        subtypes: SubtypeSet::NONE,
         reveal: false,
         shuffle: false,
         is_card: true,
@@ -291,10 +292,10 @@ fn it_is_judged_again_after_a_replacement_changes_how_it_enters() {
         shielded: false,
         replaced: false,
     };
-    ops::rejudge_entering(&mut cx, &change(P1, Zone::BATTLEFIELD));
+    ops::rejudge_entering(&mut cx, &change(P1, Zone::BATTLEFIELD), None);
     assert!(cx.entering.as_ref().is_some_and(|w| w.chars.is(CardType::Creature) && w.entering.controller == P1));
     assert!(cx.chars(relic).is(CardType::Creature));
-    ops::rejudge_entering(&mut cx, &change(P1, Zone::exile(P0)));
+    ops::rejudge_entering(&mut cx, &change(P1, Zone::exile(P0)), None);
     assert!(cx.entering.is_none());
     assert!(!cx.chars(relic).is(CardType::Creature));
 }
@@ -499,6 +500,78 @@ static CHILL: CardDef = CardDef {
     replacements: &[replacement(ReplacementKind::ZoneChange, a_creature_enters, enters_tapped, "")],
     ..CardDef::BLANK
 };
+
+/// "Creatures enter ... as a Mutant in addition to their other types" (Master Biomancer's shape).
+fn as_a_mutant(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.subtypes = z.subtypes.with(Subtype::Mutant);
+    }
+}
+
+/// "Mutants enter tapped."
+fn a_mutant_enters(q: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Battlefield) && q.chars(z.object).has_subtype(Subtype::Mutant))
+}
+
+static MUTATOR: CardDef = CardDef {
+    name: "Judged Mutator",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    replacements: &[replacement(ReplacementKind::ZoneChange, a_creature_enters, as_a_mutant, "")],
+    ..CardDef::BLANK
+};
+static MUTANT_CHILL: CardDef = CardDef { name: "Judged Mutant Chill", replacements: &[replacement(ReplacementKind::ZoneChange, a_mutant_enters, enters_tapped, "")], ..CHILL };
+static STUBBORN_BEAST: CardDef = CardDef { name: "Judged Stubborn Beast", types: TypeSet::of(&[CardType::Creature]), power: Some(3), toughness: Some(3), ..STUBBORN };
+
+/// A subtype a replacement has it enter with (`ZoneChange::subtypes`, CR 614.1c) is its own from then on: the replacements after it
+/// see it (CR 614.12), on a card nothing else could make other than it is, one put there in place of its discard too; the permanent has it from its arrival, as no copiable value (CR 707.2), and nothing goes on being
+/// judged once it has entered.
+#[test]
+fn a_subtype_a_replacement_adds_is_seen_by_those_after_it_and_stays() {
+    for (def, discarded) in [(&PLAIN, false), (&STUBBORN_BEAST, true), (&RELIC, false)] {
+        let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&MUTATOR, &MUTANT_CHILL, &PLAIN, &RELIC, &STUBBORN_BEAST])));
+        let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+        put(&mut game, table, &MUTANT_CHILL, Zone::BATTLEFIELD, P1);
+        let mutator = put(&mut game, table, &MUTATOR, Zone::BATTLEFIELD, P0);
+        let card = put(&mut game, table, def, Zone::hand(P0), P0);
+        let mut cx = cx(&mut game);
+        let new = if discarded {
+            ops::move_together(&mut cx, &[Moving::to(card, Zone::graveyard(P0))], ZoneReason::Discard)[0]
+        } else {
+            ops::put_onto_battlefield(&mut cx, &[(card, P0, false)], ZoneReason::Other).expect("nothing is asked")[0]
+        };
+        assert!(cx.entering.is_none(), "{}", def.name);
+        let creature = def.types.has(CardType::Creature);
+        assert_eq!(cx.chars(new).has_subtype(Subtype::Mutant), creature, "{}", def.name);
+        assert_eq!(cx.s().obj(new).tapped, creature, "{}", def.name);
+        assert!(cx.s().obj(new).copy.is_none(), "no copiable value");
+        cantrip_api::Game::exile(&mut cx, mutator);
+        assert_eq!(cx.chars(new).has_subtype(Subtype::Mutant), creature, "it stays one without the Mutator");
+    }
+}
+
+/// An effect that sends elsewhere what was to enter as a Mutant replaces that arrival (CR 614.6): in exile the card is what it is.
+#[test]
+fn a_subtype_it_would_have_entered_with_is_not_on_the_card_exiled_instead() {
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&MUTATOR, &BANISHER, &PLAIN])));
+    let mut game = Game::new(table, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
+    put(&mut game, table, &MUTATOR, Zone::BATTLEFIELD, P0);
+    put(&mut game, table, &BANISHER, Zone::BATTLEFIELD, P0);
+    let card = put(&mut game, table, &PLAIN, Zone::hand(P0), P0);
+    let mut cx = cx(&mut game);
+    let new = ops::put_onto_battlefield(&mut cx, &[(card, P0, false)], ZoneReason::Other).expect("nothing is asked");
+    assert!(new.is_empty() || !cx.s().obj(new[0]).zone.is(ZoneKind::Battlefield));
+    let exiled = cx.s().zone(Zone::exile(P0))[0];
+    assert!(!cx.chars(exiled).has_subtype(Subtype::Mutant));
+    assert!(cx.entering.is_none() && cx.s().effects.is_empty());
+}
+
+fn exiled_instead(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.to = Zone::exile(z.controller);
+    }
+}
+/// "If a Mutant would enter, exile it instead."
+static BANISHER: CardDef = CardDef { name: "Judged Banisher", replacements: &[replacement(ReplacementKind::ZoneChange, a_mutant_enters, exiled_instead, "")], ..CHILL };
 
 /// A permanent spell put onto the battlefield as it resolves, with `effect` on it from a resolved spell or ability, while
 /// it is on the stack (or, with `from` elsewhere, a card with the effect on it there): the permanent it became.

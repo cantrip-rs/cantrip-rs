@@ -840,6 +840,11 @@ searches only the values those players have. An activated ability's defined X is
   lost and gained in layer 6, at timestamps in that order; `colors` set ("it's a green
   Mutant", The Master, Transcendent) or `adds_colors` in layer 5, `power_toughness` in layer 7b, over what defines them). As an Aura it goes through `attach::choose_aura_hosts` as a
   printed one does (303.4f-g); its enchant ability is `EffectKind::Enchant(card)`, the card's `becomes_aura_enchant` (Necromancy's too).
+- **A replacement effect of another permanent can add subtypes to what enters (614.1c)**: `ZoneChange::subtypes`, beside the counters it
+  can give (Master Biomancer's "as a Mutant in addition to its other types"). The effects after it judge what enters with them
+  (`ops::rejudge_entering`, which from then on judges even an entry nothing else could make other than its card is), and
+  `ops::arrive` gives them to the permanent as `AddSubtype` effects of `Duration::Indefinite`: layer 4, not copiable (707.2), not ended by that permanent leaving.
+  An effect that sends the object elsewhere drops them with the arrival it replaces (614.6).
 - **Enchant abilities are abilities (702.5a)**: a printed one and a given one are each an `AbilityRef::enchant(card)` among
   the object's abilities (layer 6), so "loses all abilities" takes them (613.1f). `attach::host_allows`, `player_allows` and
   `choose_aura_hosts` read them off the characteristics: each must allow the host (702.5c), one that has none is restricted
