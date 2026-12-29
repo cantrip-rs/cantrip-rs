@@ -1,0 +1,38 @@
+# Batwing Brume ({1}{W/B}) paid with {W} and {B}: Bot2's two attacking creatures deal no combat damage, and each player loses 1
+# for each attacking creature it controls (Bot2 loses 2; Bot1, with no attacker, loses nothing). Bot2's untapped third
+# creature counts for nothing.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Batwing Brume
+Island x10
+
+[Bot2 Deck]
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite#1 > Bot1; Memnite#2 > Bot1)
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Batwing Brume.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 18
