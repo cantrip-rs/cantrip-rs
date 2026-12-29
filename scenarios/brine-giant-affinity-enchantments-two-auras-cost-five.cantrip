@@ -1,0 +1,63 @@
+# Brine Giant: "Affinity for enchantments" (CR 702.41a) costs {1} less for each enchantment its caster controls: {6}{U} less two = {4}{U}.
+# Bot1 controls two Ajani's Welcomes (enchantments), Mox Pearl and Mox Sapphire (artifacts, not enchantments) and two Plains.
+# Four sources are one short of the five that remain, so the cast is refused; the Island then pays all five, pool empty.
+# Bot2's Ajani's Welcome does not count (it would make the cost four, payable with the four sources).
+
+[Bot1 Deck]
+Plains
+Ajani's Welcome
+Ajani's Welcome
+Mox Pearl
+Mox Sapphire
+Plains
+Brine Giant
+Memnite
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Plains
+Ajani's Welcome
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ajani's Welcome.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Brine Giant.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Brine Giant.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Brine Giant.Types = Creature
+Bot1.Battlefield.Brine Giant.Power = 5
+Bot1.Battlefield.Brine Giant.Toughness = 6

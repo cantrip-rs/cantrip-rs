@@ -1,0 +1,8 @@
+{
+  "name": "Brine Giant",
+  "manaCost": "{6}{U}",
+  "type": "Creature — Giant",
+  "power": 5,
+  "toughness": 6,
+  "oracleText": "Affinity for enchantments (This spell costs {1} less to cast for each enchantment you control.)"
+}
