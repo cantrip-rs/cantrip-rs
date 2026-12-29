@@ -1,0 +1,47 @@
+# Tandem Tactics with one target: Bot2 answers in response with Breathe Your Last ({1}{B}{B}, paid by Black Lotus) and destroys Bot1's
+# Memnite. Tandem Tactics then has no legal target, so it does nothing and Bot1 does not gain 2 (stays at 20).
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Mox Jet
+Tandem Tactics
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Breathe Your Last
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tandem Tactics.Cast
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Breathe Your Last.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Tandem Tactics; Memnite
+Bot1.Battlefield = Mox Pearl; Mox Jet

@@ -1,0 +1,46 @@
+# Tandem Tactics: "Up to two target creatures each get +1/+2 until end of turn." Bot1 picks its Memnite (1/1 -> 2/3) and Bot2's
+# Ornithopter (0/2 -> 1/4); Bot2's Shield Sphere stays 0/6. Bot1 gains 2 once (20 -> 22). On turn 4 both are back to their printed size.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Memnite
+Tandem Tactics
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Shield Sphere.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tandem Tactics.Cast
+Bot1.Target(Bot1.Battlefield.Memnite; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 3
+? Bot2.Battlefield.Ornithopter.Power = 1
+? Bot2.Battlefield.Ornithopter.Toughness = 4
+? Bot2.Battlefield.Shield Sphere.Power = 0
+? Bot2.Battlefield.Shield Sphere.Toughness = 6
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot2.Battlefield.Ornithopter.Power = 0
+Bot2.Battlefield.Ornithopter.Toughness = 2
