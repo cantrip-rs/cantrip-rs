@@ -1,0 +1,78 @@
+# Two Level Ups from Bot1 on Bot2's Bears and Memnite; the attacks' abilities are the creatures', so Bot2 draws. The
+# counters go 1, 2, 4, 8: the third attack leaves the Bears at power 10 (draw) and the Memnite at 9 (none). On the fourth, the
+# Bears are destroyed with the ability on the stack and it still draws from their last-known power.
+
+[Life]
+Bot1: 200
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Level Up
+Level Up
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Memnite
+Murder
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Level Up.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Level Up.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 3
+? Bot2.Battlefield.Memnite.Power = 2
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1; Memnite > Bot1)
+[T6 Bot2.DeclareAttackers]
+? Bot2.Hand.Count = 6
+Bot2.Attack(Grizzly Bears > Bot1; Memnite > Bot1)
+[T6 Bot2.Main2]
+? Bot2.Hand.Count = 6
+[T8 Bot2.DeclareAttackers]
+? Bot2.Hand.Count = 7
+Bot2.Attack(Grizzly Bears > Bot1; Memnite > Bot1)
+[T8 Bot2.Main2]
+? Bot2.Battlefield.Grizzly Bears.Power = 10
+? Bot2.Battlefield.Memnite.Power = 9
+? Bot2.Hand.Count = 8
+[T10 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Murder.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T10 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard.Grizzly Bears.Colors = Green
+Bot2.Hand.Count = 8
+Bot1.Battlefield.Level Up.Subtypes = Aura
