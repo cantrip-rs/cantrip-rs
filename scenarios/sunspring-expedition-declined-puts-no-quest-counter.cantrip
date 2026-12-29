@@ -1,0 +1,24 @@
+# Sunspring Expedition: the landfall "may" declined: no quest counter is put on the enchantment (CR 603.2, 608.2d).
+
+[Bot1 Deck]
+Mox Pearl
+Sunspring Expedition
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunspring Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Decline
+? Bot1.Battlefield.Sunspring Expedition.Counters.Quest = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sunspring Expedition.Counters.Quest = (absent)

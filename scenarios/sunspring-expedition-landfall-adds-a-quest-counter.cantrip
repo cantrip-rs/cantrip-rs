@@ -1,0 +1,25 @@
+# Sunspring Expedition: the landfall "may" accepted on Bot1's own Island puts one quest counter on the enchantment (CR 603.2,
+# 608.2d). Opening hand: Mox Pearl, Sunspring Expedition, Island x5. Mox Pearl pays {W}; the Island is Bot1's first land drop.
+
+[Bot1 Deck]
+Mox Pearl
+Sunspring Expedition
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sunspring Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Accept
+? Bot1.Battlefield.Sunspring Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sunspring Expedition.Counters.Quest = 1
