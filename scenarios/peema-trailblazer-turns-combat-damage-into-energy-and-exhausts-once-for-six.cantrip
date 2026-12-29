@@ -1,0 +1,52 @@
+# Memnite blocks, so 2 of the 3 damage tramples over and gives two energy; unblocked on turn 5 it gives three more. Five energy are one short of
+# six; with seven Bot1 activates the exhaust ability and draws five cards for the power of 5. On turn 7 it has six energy again, but the ability was
+# already activated.
+
+[Bot1 Deck]
+Black Lotus
+Peema Trailblazer
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Peema Trailblazer.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Peema Trailblazer > Bot2)
+Bot2.Block(Memnite > Peema Trailblazer)
+[T3 Bot1.Main2]
+? Bot1.Energy = 2
+? Bot2.Life = 18
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Peema Trailblazer > Bot2)
+[T5 Bot1.Main2]
+? Bot1.Energy = 5
+? Bot2.Life = 15
+! Bot1.Battlefield.Peema Trailblazer.Activate(Cost: short)
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Peema Trailblazer > Bot2)
+[T7 Bot1.Main2]
+? Bot1.Energy = 8
+? Bot1.Hand.Count = 8
+Bot1.Battlefield.Peema Trailblazer.Activate
+? Bot1.Energy = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 13
+? Bot1.Battlefield.Peema Trailblazer.Counters.PlusOnePlusOne = 2
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Peema Trailblazer > Bot2)
+[T9 Bot1.Main2]
+? Bot1.Energy = 7
+! Bot1.Battlefield.Peema Trailblazer.Activate
+
+[Expect]
+Bot2.Life = 7
+Bot1.Energy = 7
