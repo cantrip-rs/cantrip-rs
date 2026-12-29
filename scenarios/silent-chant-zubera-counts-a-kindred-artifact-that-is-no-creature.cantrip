@@ -1,0 +1,49 @@
+# Silent-Chant Zubera: "each Zubera that died this turn" is any permanent of the type put into a graveyard from the battlefield, a creature
+# or not (CR 109.2, 700.4). Firdoch Core, a kindred artifact with changeling, is every creature type and no creature. Lucky Offering
+# destroys it (20 -> 23); Innocent Blood then takes the Silent-Chant, which counts both: 4 life (23 -> 27).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl x2
+Mox Jet
+Firdoch Core
+Silent-Chant Zubera
+Lucky Offering
+Innocent Blood
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Battlefield.Mox Pearl#2.Activate
+Bot1.Hand.Silent-Chant Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl#1.Activate
+Bot1.Hand.Lucky Offering.Cast(Bot1.Battlefield.Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Innocent Blood.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 27
+Bot2.Life = 20
+Bot1.Battlefield = Mox Jet; Mox Pearl; Mox Pearl

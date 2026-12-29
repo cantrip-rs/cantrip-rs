@@ -1,0 +1,70 @@
+# Silent-Chant Zubera: "you gain 2 life for each Zubera that died this turn", a Zubera of another name counts. On turn 4 Bot2 Shocks
+# Rushing-Tide Zubera twice (blue Zubera dies). Bot1 then Noxious Grasps Silent-Chant Zubera in the same turn: Grasp gains 1 and the
+# Silent-Chant trigger counts both Zuberas, gaining 4 (20 -> 25). A name check would count only Silent-Chant and gain 2 (23).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Island
+Rushing-Tide Zubera
+Mox Emerald
+Silent-Chant Zubera
+Noxious Grasp
+Island x20
+
+[Bot2 Deck]
+Mountain x3
+Shock x2
+Lightning Bolt
+Mountain x12
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Rushing-Tide Zubera.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Silent-Chant Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Rushing-Tide Zubera)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Rushing-Tide Zubera)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Noxious Grasp.Cast(Bot1.Battlefield.Silent-Chant Zubera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot1.Battlefield.Silent-Chant Zubera = (absent)
+Bot1.Battlefield.Rushing-Tide Zubera = (absent)

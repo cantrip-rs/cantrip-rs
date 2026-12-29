@@ -1,0 +1,28 @@
+# Silent-Chant Zubera's death trigger does not fire while it lives: cast with Mox Pearl and Mox Emerald, it stays on the battlefield and
+# Bot1 stays at 20.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Silent-Chant Zubera
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Silent-Chant Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Mox Pearl; Mox Emerald; Silent-Chant Zubera

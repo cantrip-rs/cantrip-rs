@@ -1,0 +1,42 @@
+# Silent-Chant Zubera: "When this creature dies, you gain 2 life for each Zubera that died this turn." Noxious Grasp (white target, Mox Jet
+# and Mox Sapphire) destroys the Zubera (Mox Pearl and Mox Emerald cast it): Grasp gains 1, Zubera's trigger gains 2 (20 -> 23).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Mox Emerald
+Silent-Chant Zubera
+Noxious Grasp
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Silent-Chant Zubera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Noxious Grasp.Cast(Bot1.Battlefield.Silent-Chant Zubera)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot1.Graveyard = Noxious Grasp; Silent-Chant Zubera
