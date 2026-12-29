@@ -1,0 +1,6 @@
+{
+  "name": "Spell Snuff",
+  "manaCost": "{1}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nFateful hour — If you have 5 or less life, draw a card."
+}
