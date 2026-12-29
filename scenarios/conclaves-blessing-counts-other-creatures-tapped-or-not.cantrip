@@ -1,0 +1,39 @@
+# Conclave's Blessing gives +0/+2 for each OTHER creature Bot1 controls, tapped or not. Three Memnites convoke it (all tapped), so the
+# enchanted Memnite#1 counts two others and is 1/5. Pays {3}{W} exactly: three Memnites for the generic, Plains for W, pool empty after.
+
+[Bot1 Deck]
+Conclave's Blessing
+Plains
+Memnite
+Memnite
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Conclave's Blessing.Cast(Memnite#1; Convoke: Memnite#1, Memnite#2, Memnite#3)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Stack.Count = 0
+Bot1.Battlefield.Memnite#1.Power = 1
+Bot1.Battlefield.Memnite#1.Toughness = 5
+Bot1.Battlefield.Memnite#2.Toughness = 1
