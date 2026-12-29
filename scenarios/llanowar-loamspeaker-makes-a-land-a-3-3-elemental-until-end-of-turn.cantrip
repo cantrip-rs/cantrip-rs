@@ -1,0 +1,45 @@
+# The second ability is sorcery speed (refused on Bot2's turn) and on Bot1's turn animates the tapped Forest: a 3/3 Elemental
+# creature with haste that is still a land and still tapped (the ruling). At the next turn it is a land again. The first ability
+# adds one mana of any color.
+
+[Bot1 Deck]
+Black Lotus
+Llanowar Loamspeaker
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Loamspeaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+! Bot1.Battlefield.Llanowar Loamspeaker.Activate(Ability: Target)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+? Bot1.Mana = {G}
+Bot1.Battlefield.Llanowar Loamspeaker.Activate(Ability: Target; Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest.Power = 3
+? Bot1.Battlefield.Forest.Toughness = 3
+? Bot1.Battlefield.Forest.Types = Land; Creature
+? Bot1.Battlefield.Forest.Subtypes = Elemental; Forest
+? Bot1.Battlefield.Forest.Keywords = Haste
+? Bot1.Battlefield.Forest.Tapped = true
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Llanowar Loamspeaker.Activate(Ability: any color; Color: Blue)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot1.Battlefield.Forest.Types = Land
+Bot1.Battlefield.Llanowar Loamspeaker.Types = Creature
+Bot1.Battlefield.Llanowar Loamspeaker.Subtypes = Druid; Elf
+Bot1.Battlefield.Llanowar Loamspeaker.Power = 1
+Bot1.Battlefield.Llanowar Loamspeaker.Toughness = 3

@@ -1,0 +1,34 @@
+# The creature type in the Loamspeaker's text is read as it stands (CR 612.2): changed to Bear, the land becomes a Bear.
+
+[Bot1 Deck]
+Black Lotus
+Llanowar Loamspeaker
+Forest
+Artificial Evolution
+Mox Sapphire
+Forest x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Llanowar Loamspeaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Llanowar Loamspeaker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elemental)
+Bot1.Modes(Bear)
+Bot1.Battlefield.Llanowar Loamspeaker.Activate(Ability: Target; Bot1.Battlefield.Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Subtypes = Bear; Forest
