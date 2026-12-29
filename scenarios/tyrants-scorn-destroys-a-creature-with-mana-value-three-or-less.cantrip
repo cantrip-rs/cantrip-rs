@@ -1,0 +1,41 @@
+# Tyrant's Scorn {U}{B} mode one destroys target creature with mana value 3 or less (CR 701.8a): Bot2's Grizzly Bears, mana value 2, go to Bot2's graveyard.
+
+[Bot1 Deck]
+Island
+Swamp
+Tyrant's Scorn
+Island x17
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tyrant's Scorn.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot2.Graveyard = Grizzly Bears
