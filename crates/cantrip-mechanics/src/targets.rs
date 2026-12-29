@@ -1979,7 +1979,7 @@ pub const BASIC_LAND: TargetSpec = target(basic_land_filter);
 /// "Target [creature type] you control" (CR 115.1, 109.5, 205.3m): a permanent on the battlefield under the ability's controller's
 /// control that has the creature type `SUBTYPE` (`lands::sub`) as the layers made it, a changeling included. The type is read
 /// through the words of the text of the card that asks (CR 612.2). Ashling's Command (Elemental), Bejeweled Warg (Wolf), Dwarven
-/// Mattock and Iron Hills (Dwarf), Elvenking's Halls (Elf) and Lake-town (Human) print it.
+/// Mattock and Iron Hills (Dwarf), Elvenking's Halls (Elf), Lake-town (Human) and Venerable Knight (Knight) print it.
 pub fn permanent_of_subtype_you_control<const SUBTYPE: u16>(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if on_battlefield(q, id)
         && q.controller(id) == asker.controller
