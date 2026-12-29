@@ -1,0 +1,62 @@
+# Admiral Brass, Unsinkable mills Cloud Pirates (1/1), Brazen Freebooter, Memnite and an Island. At the beginning of combat only
+# the Pirates can be targeted; Cloud Pirates returns with a finality counter and base power and toughness 4/4, and its haste
+# lets it attack at once. On turn 3 the haste is gone and the 4/4 is not: no duration is printed for it (CR 611.2a).
+
+[Variant]
+Bot1: hand 7; maximum 30
+
+[Bot1 Deck]
+Admiral Brass, Unsinkable
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Swamp
+Swamp
+Swamp
+Cloud Pirates
+Brazen Freebooter
+Memnite
+Island
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Admiral Brass, Unsinkable.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 5
+[T1 Bot1.BeginCombat]
+! Bot1.Target(Memnite)
+Bot1.Target(Cloud Pirates)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Cloud Pirates.Keywords = CanBlockOnlyCreaturesWithFlying; Flying; Haste
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Cloud Pirates > Bot2)
+[T1 Bot1.Main2]
+? Bot2.Life = 16
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Cloud Pirates.Keywords = CanBlockOnlyCreaturesWithFlying; Flying
+
+[Expect]
+Bot1.Battlefield.Cloud Pirates.Counters.Finality = 1
+Bot1.Battlefield.Cloud Pirates.Power = 4
+Bot1.Battlefield.Cloud Pirates.Toughness = 4
