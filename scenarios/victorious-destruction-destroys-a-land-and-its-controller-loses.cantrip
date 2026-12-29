@@ -1,0 +1,44 @@
+# Victorious Destruction: "Destroy target artifact or land. Its controller loses 1 life." Bot1 pays {4}{R} and destroys Bot2's Forest,
+# a land; the controller is Bot2, so Bot2 drops to 19 and Bot1 stays at 20.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Mountain
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Mox Jet
+Victorious Destruction
+Island x30
+
+[Bot2 Deck]
+Forest
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Victorious Destruction.Cast(Bot2.Battlefield.Forest)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Forest = (absent)
+Bot2.Life = 19
+Bot1.Life = 20
+Turn = 3
