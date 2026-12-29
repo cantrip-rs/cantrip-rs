@@ -1,0 +1,57 @@
+# Rooftop Storm (ruling 2011-09-22): an additional cost is still paid. Relentless Skaabs, a Zombie that exiles a creature card from
+# your graveyard as it is cast, is refused with none there; once Doom Blade has killed Memnite it is cast for {0} and Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Rooftop Storm
+Relentless Skaabs
+Memnite
+Doom Blade
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rooftop Storm.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Relentless Skaabs.Cast(Cost: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Doom Blade.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Relentless Skaabs.Cast(Ability: You may pay {0})
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Memnite
+Bot1.Battlefield.Relentless Skaabs.Power = 4
+Bot1.Battlefield.Mox Emerald.Tapped = false

@@ -1,0 +1,52 @@
+# Rooftop Storm: "You may pay {0} rather than pay the mana cost for Zombie creature spells you cast." (CR 118.9, 601.2b.) Bot1 casts
+# the Storm with all its mana. Then Scathe Zombies ({2}{B}) is cast for nothing: every source is tapped. Grizzly Bears (a creature,
+# no Zombie) and Firdoch Core (a Zombie by changeling, but no creature card) are not offered without mana. Bot2's Scathe
+# Zombies gets nothing from Bot1's Storm.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Rooftop Storm
+Scathe Zombies
+Grizzly Bears
+Firdoch Core
+Island x12
+
+[Bot2 Deck]
+Scathe Zombies
+Island x19
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rooftop Storm.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+! Bot2.Hand.Scathe Zombies.Cast(Mana: short)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {U}{B}{G}
+[T3 Bot1.Main2]
+! Bot1.Hand.Firdoch Core.Cast(Mana: short)
+Bot1.Hand.Scathe Zombies.Cast(Ability: You may pay {0})
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scathe Zombies.Power = 2
+Bot1.Battlefield.Rooftop Storm.Types = Enchantment

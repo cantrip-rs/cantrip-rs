@@ -1,0 +1,43 @@
+# Rooftop Storm under Artificial Evolution (CR 612.1, 612.2): "Zombie" read as "Elf". Elvish Warrior is now cast for nothing
+# and Scathe Zombies is not.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Mox Emerald
+Rooftop Storm
+Artificial Evolution
+Scathe Zombies
+Elvish Warrior
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rooftop Storm.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Rooftop Storm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+! Bot1.Hand.Scathe Zombies.Cast(Mana: short)
+Bot1.Hand.Elvish Warrior.Cast(Ability: You may pay {0})
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Warrior.Power = 2
