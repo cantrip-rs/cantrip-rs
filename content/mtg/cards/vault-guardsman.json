@@ -1,0 +1,9 @@
+{
+  "name": "Vault Guardsman",
+  "manaCost": "{5}{W}",
+  "type": "Artifact Creature — Human Advisor",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nWhen this creature enters, exile target artifact or creature an opponent controls until this creature leaves the battlefield.",
+  "convoke": true
+}

@@ -1,0 +1,49 @@
+# Vault Guardsman ({5}{W}, convoke): Bot2's Sol Ring, an artifact, is exiled when the Guardsman enters on turn 3. On turn 4 Bot2 destroys
+# the Guardsman with Shatter and the Sol Ring comes back to Bot2. An Island is neither artifact nor creature and is refused.
+
+[Bot1 Deck]
+Plains
+Memnite x5
+Vault Guardsman
+Island x18
+
+[Bot2 Deck]
+Mox Ruby
+Sol Ring
+Shatter
+Memnite
+Island
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Vault Guardsman.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4, Memnite#5)
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+? Exile = Sol Ring
+? Bot2.Battlefield.Sol Ring = (absent)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Shatter.Cast(Vault Guardsman)
+
+[Expect]
+Turn = 4
+Exile.Count = 0
+Bot1.Graveyard = Vault Guardsman
+Bot2.Battlefield.Sol Ring.Tapped = false
