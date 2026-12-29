@@ -1,0 +1,41 @@
+# Ent-Draught Basin (CR 608.2b): the target must still have power X as the ability resolves. Bot1 targets Memnite with X = 1 and answers with
+# Giant Growth on it; the Memnite then has power 4, is no legal target any more, and gets no counter.
+
+[Bot1 Deck]
+Black Lotus
+Ent-Draught Basin
+Memnite
+Mox Emerald
+Giant Growth
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ent-Draught Basin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ent-Draught Basin.Activate(X: 1)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 4
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Ent-Draught Basin.Tapped = true

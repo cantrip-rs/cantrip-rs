@@ -1,0 +1,43 @@
+# Ent-Draught Basin: Bot1 pays X = 1 to target Bot2's Memnite (power 1), and Bot2 answers with Disfigure on it (CR 608.2b). The Memnite
+# is gone, so the ability does nothing: the Basin is tapped, and no counter goes on anything.
+
+[Bot1 Deck]
+Island
+Sol Ring
+Ent-Draught Basin
+Island x20
+
+[Bot2 Deck]
+Memnite
+Swamp
+Disfigure
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Ent-Draught Basin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Ent-Draught Basin.Activate(X: 1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Disfigure.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Memnite; Disfigure
