@@ -1,0 +1,60 @@
+# Artificial Evolution (CR 612.2) turns "Synth" into "Wizard" in Shaun's text: the copy is a Wizard artifact creature, and Swords to
+# Plowshares on Shaun exiles it as a Wizard token.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Shaun, Father of Synths
+Isamaru, Hound of Konda
+Artificial Evolution
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shaun, Father of Synths.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Shaun, Father of Synths)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Synth)
+Bot1.Modes(Wizard)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Isamaru, Hound of Konda#2.Subtypes = Dog; Wizard
+[T6 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Shaun, Father of Synths)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda#2 = (absent)
+Bot1.Battlefield.Isamaru, Hound of Konda.Subtypes = Dog

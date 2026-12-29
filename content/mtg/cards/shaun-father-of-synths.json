@@ -1,0 +1,8 @@
+{
+  "name": "Shaun, Father of Synths",
+  "manaCost": "{3}{U}{R}",
+  "type": "Legendary Creature — Human Scientist",
+  "power": 3,
+  "toughness": 4,
+  "oracleText": "Whenever you attack, you may create a tapped and attacking token that's a copy of target attacking legendary creature you control other than Shaun, except it's not legendary and it's a Synth artifact creature in addition to its other types.\nWhen Shaun leaves the battlefield, exile all Synth tokens you control."
+}

@@ -1,0 +1,86 @@
+# "Whenever you attack, you may create a tapped and attacking token that's a copy of target attacking legendary creature you
+# control other than Shaun, except it's not legendary and it's a Synth artifact creature." Turn 7: neither Shaun nor the Memnite
+# is a target; the Yargle is copied and attacks. Turn 9 declines. Swords to Plowshares takes Shaun and the Synth token goes.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Shaun, Father of Synths
+Memnite
+Isamaru, Hound of Konda
+Mox Pearl
+Yargle, Glutton of Urborg
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shaun, Father of Synths.Cast
+Bot1.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Yargle, Glutton of Urborg.Cast
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Shaun, Father of Synths > Bot2; Yargle, Glutton of Urborg > Bot2; Isamaru, Hound of Konda > Bot2; Memnite > Bot2)
+! Bot1.Target(Shaun, Father of Synths)
+! Bot1.Target(Memnite)
+Bot1.Target(Yargle, Glutton of Urborg)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Yargle, Glutton of Urborg#2.Tapped = true
+? Bot1.Battlefield.Yargle, Glutton of Urborg#2.Types = Creature; Artifact
+? Bot1.Battlefield.Yargle, Glutton of Urborg#2.Supertypes = (absent)
+? Bot1.Battlefield.Yargle, Glutton of Urborg#2.Subtypes = Frog; Spirit; Synth
+[T7 Bot1.Main2]
+? Bot2.Life = 76
+[T9 Bot1.DeclareAttackers]
+Bot1.Attack(Yargle, Glutton of Urborg#1 > Bot2; Isamaru, Hound of Konda > Bot2)
+Bot1.Target(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Isamaru, Hound of Konda#2 = (absent)
+[T10 Bot2.Main1]
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Shaun, Father of Synths)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Life]
+Bot2: 100
+
+[Expect]
+Bot1.Battlefield.Shaun, Father of Synths = (absent)
+Bot1.Battlefield.Yargle, Glutton of Urborg.Types = Creature
+Bot1.Battlefield.Yargle, Glutton of Urborg#2 = (absent)
