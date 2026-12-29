@@ -2613,6 +2613,7 @@ fn all_triggered(cx: &mut Cx, found: Found, delayed_found: &[(usize, cantrip_sta
         if def.sums(kind(&trigger))
             && let Some((existing, _)) = kept.iter_mut().zip(&kept_from).find(|((k, d, _, _), f)| {
                 d.sums(kind(k)) && k.source == trigger.source && k.ability == trigger.ability && k.acquired == trigger.acquired && **f == from && k.subject == trigger.subject
+                    && (!d.batch_by_data || k.data[1] == trigger.data[1])
             })
         {
             if def.damage_amount {

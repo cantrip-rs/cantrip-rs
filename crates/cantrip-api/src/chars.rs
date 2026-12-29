@@ -3,6 +3,25 @@
 use cantrip_state::*;
 use crate::{CardDef, CardTable, LayerQuery};
 
+/// A quality an object or a player has protection from (CR 702.16a): instances from one quality are redundant (CR 702.16m),
+/// from two qualities two abilities (CR 702.16h). `Type` is a `CardType`'s number.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ProtectionQuality {
+    Everything,
+    Player(PlayerId),
+    Color(Color),
+    Colorless,
+    Name,
+    Type(u8),
+    Subtype(Subtype),
+    CreaturesWithout(Subtype),
+    ManaValue,
+    ColoredSpells,
+    Multicolored,
+    Snow,
+    Corrupted,
+    RingBearers,
+}
 
 /// One object's characteristics as the layer system computed them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -560,6 +579,46 @@ impl Chars {
     /// its colors, colorless, or the player controlling it.
     pub fn protected_from_by(&self, source: &Chars, mana_value: impl FnOnce() -> u32, controller: PlayerId) -> bool {
         self.protected_from(source, mana_value) || self.protection_players & (1 << controller.0) != 0
+    }
+
+    /// The qualities `protected_from_by` finds such a source to have that it has protection from, each a protection ability of
+    /// its own (CR 702.16h) and so a prevention effect of its own (CR 702.16e, 615.13), however many instances there are of one
+    /// (CR 702.16m).
+    pub fn protections_from(&self, source: &Chars, mana_value: u32, controller: PlayerId) -> Vec<ProtectionQuality> {
+        use ProtectionQuality as Q;
+        let mut from = Vec::new();
+        let mut covers = |covers: bool, quality: Q| {
+            if covers {
+                from.push(quality);
+            }
+        };
+        covers(self.protection_everything, Q::Everything);
+        covers(self.protection_players & (1 << controller.0) != 0, Q::Player(controller));
+        for color in source.colors.iter() {
+            covers(self.protection_colors().has(color), Q::Color(color));
+        }
+        covers(self.protection_colorless && source.colors.is_empty(), Q::Colorless);
+        covers(self.protection_name.is_some_and(|name| source.is_named(name)), Q::Name);
+        let types = self.protection_card_types();
+        for t in CardType::ALL {
+            covers(types.has(t) && source.types.has(t), Q::Type(t as u8));
+        }
+        for s in self.protection_subtypes.iter() {
+            covers(source.subtypes.has(s), Q::Subtype(s));
+        }
+        if source.is(CardType::Creature) {
+            for s in self.protection_creatures_without.minus(source.subtypes).iter() {
+                covers(true, Q::CreaturesWithout(s));
+            }
+        }
+        covers(!self.protection_mana_values.is_empty() && self.protection_mana_values.has(mana_value), Q::ManaValue);
+        covers(self.protection_colored_spells && source.spell && !source.colors.is_empty(), Q::ColoredSpells);
+        covers(self.protection_multicolored && source.colors.iter().count() >= 2, Q::Multicolored);
+        covers(self.protection_snow && source.supertypes.snow, Q::Snow);
+        covers(self.protection_corrupted && source.corrupted, Q::Corrupted);
+        covers(self.protection_ring_bearers && source.ring_bearer, Q::RingBearers);
+        debug_assert_eq!(from.is_empty(), !self.protected_from_by(source, || mana_value, controller), "protected_from_by and the qualities agree");
+        from
     }
 
     /// Whether its protection puts the Aura `aura`, with these characteristics and controlled by `controller`, into its

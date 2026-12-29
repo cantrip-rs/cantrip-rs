@@ -6701,8 +6701,10 @@ impl DamageBatch {
 
     /// The damage events made final (CR 120.4b), each with its recipient's excess across the whole event (CR 120.10), and the
     /// gains of the prevention effects that gain the damage they prevented - a result of the event even where they prevented
-    /// all of it (CR 120.4's Awe Strike example). None where the event has neither: nothing more to do.
+    /// all of it (CR 120.4's Awe Strike example). None where the event has neither: nothing more to do. What was prevented is
+    /// announced here, all of the event's at once (CR 615.13), before what is dealt.
     fn dealt_events(&mut self, cx: &mut Cx, events: &mut [Event]) -> Option<Vec<(PlayerId, i64)>> {
+        replace::damage_prevented(cx);
         let prevention_gains = replace::prevention_gains(cx);
         if events.is_empty() && prevention_gains.is_empty() {
             return None;
@@ -6815,7 +6817,7 @@ pub fn deal_damage_with(cx: &mut Cx, source: ObjectId, target: Target, amount: u
     let mut event = replace::damage(cx, DamageEvent { source, target, amount, combat, heal_marked: false, shielded });
     if let Some(id) = event.shielded && !batch.shielded.contains(&id) { batch.shielded.push(id); }
     if event.amount > 0 && let Some(by) = protection_prevents(cx, event.source, event.target, event.combat) {
-        cx.emit(Event::DamagePrevented { source: event.source, target: event.target, amount: event.amount, combat: event.combat, by });
+        cx.emit(Event::DamagePrevented { source: event.source, target: event.target, amount: event.amount, combat: event.combat, by, effect: 0 });
         event.amount = 0;
     }
     let view = damage_view(cx, &event);
@@ -6938,6 +6940,24 @@ pub(crate) fn protection_prevents(cx: &Cx, source: ObjectId, target: Target, com
         _ => return None,
     };
     damage_can_be_prevented(cx, source, target, combat).then_some(by)
+}
+
+/// Every protection that would prevent the damage `protection_prevents` is asked of, the one it answers with first: each quality
+/// of the source the recipient has protection from is an ability, and a prevention effect, of its own (CR 702.16h, 702.16m).
+pub(crate) fn protections_prevent(cx: &Cx, source: ObjectId, target: Target, combat: bool) -> Vec<(ObjectId, ProtectionQuality)> {
+    if protection_prevents(cx, source, target, combat).is_none() {
+        return Vec::new();
+    }
+    let chars = cx.damage_source_chars(source);
+    let mana_value = cantrip_api::mana_value_of(&|card| cx.card(card), cx.s(), source, &chars);
+    match target {
+        Target::Player(p) => layers::player_protections(cx.cards(), cx.s(), &cx.g.log, p, cx.controller(source), &chars, mana_value),
+        Target::Object(id) => {
+            let protected = layers::chars(cx.cards(), cx.s(), &cx.g.log, id);
+            protected.protections_from(&chars, mana_value, cx.controller(source)).into_iter().map(|quality| (id, quality)).collect()
+        }
+        _ => Vec::new(),
+    }
 }
 
 /// Whether a prevention effect may prevent the damage `source` is about to deal to `target` (CR 615.12): not in a turn an

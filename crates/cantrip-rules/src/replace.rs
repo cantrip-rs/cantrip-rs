@@ -61,8 +61,9 @@ pub(crate) enum Origin {
     /// Shield counters' replacement of a destruction and prevention of damage (CR 122.1c): of the permanent they are on.
     ShieldCounter,
     /// Protection's prevention of damage (CR 702.16e, 702.16j), a prevention effect ordered with the replacement effects that
-    /// would change the same damage (CR 616.1): of the protected permanent, or the source of a player's protection.
-    Protection,
+    /// would change the same damage (CR 616.1): of the protected permanent, or the source of a player's protection. Each quality
+    /// is an ability of its own (CR 702.16h).
+    Protection(ProtectionQuality),
     /// One of its source card's `preventions`, a static ability's prevention effect (CR 615, 604).
     Prevention,
     /// A prevention effect its source was given as an ability (CR 613.1f, `AbilityDef::Prevention`), named as `Given` is.
@@ -157,6 +158,15 @@ const STUN_HINT: &str = "remove a stun counter from it instead of untapping it";
 
 /// What protection's prevention says it does, for the player who orders it with others (CR 616.1).
 const PROTECTION_HINT: &str = "protection prevents the damage";
+
+/// The same of protection from a color, by `Color`.
+const COLOR_PROTECTION_HINTS: [&str; 5] = [
+    "protection from white prevents the damage",
+    "protection from blue prevents the damage",
+    "protection from black prevents the damage",
+    "protection from red prevents the damage",
+    "protection from green prevents the damage",
+];
 
 /// What a permission's "enters tapped" says it does, for the player who orders it with others (CR 616.1).
 const PLAYED_TAPPED_HINT: &str = "a land played this way enters tapped";
@@ -1308,14 +1318,21 @@ fn candidates_for(cx: &Cx, proposal: &Proposal, applied: &[Applied], entry: Opti
     // Protection of whoever the damage would now be dealt to (CR 702.16e), ordered with the effects that would change it
     // (CR 616.1): prevented first, nothing is redirected; redirected first, it is judged again at its new recipient. It is
     // offered first, as the order the protected player almost always wants. Only asked about where some other effect
-    // applies too: alone, `ops::deal_damage_with` prevents the damage itself.
-    if let Proposal::Damage(d) = proposal
-        && !found.is_empty()
-        && let Some(by) = crate::ops::protection_prevents(cx, d.source, d.target, d.combat)
-        && !applied.contains(&(by, 0, Origin::Protection))
-        && select((by, 0, Origin::Protection)).is_some()
-    {
-        found.insert(0, Candidate { source: by, index: 0, origin: Origin::Protection });
+    // applies too: alone, `damage_event` prevents the damage itself. Protections from several qualities of the source are as
+    // good as one, and one is offered, unless something could tell which prevents it (`tells_effects_apart`).
+    if let Proposal::Damage(d) = proposal {
+        let each = crate::settle::listened(cx, &cx.cards().damage_prevented);
+        if each || !found.is_empty() {
+            let mut protections = crate::ops::protections_prevent(cx, d.source, d.target, d.combat);
+            if !each {
+                protections.truncate(1);
+            }
+            if !found.is_empty() || protections.len() > 1 {
+                let keys = protections.into_iter().map(|(by, quality)| (by, 0, Origin::Protection(quality)));
+                let offered: Vec<_> = keys.filter(|key| !applied.contains(key) && select(*key).is_some()).collect();
+                found.splice(0..0, offered.into_iter().map(|(source, index, origin)| Candidate { source, index, origin }));
+            }
+        }
     }
     // Stun counters' replacement of the untap (CR 122.1d), ordered with the effects that would change it (CR 616.1): of the
     // permanent itself, which is what the player ordering them is shown.
@@ -1428,7 +1445,8 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
         Origin::Regeneration => REGENERATION_HINT,
         Origin::ShieldCounter if matches!(proposal, Proposal::Damage(_)) => SHIELD_DAMAGE_HINT,
         Origin::ShieldCounter => SHIELD_DESTROY_HINT,
-        Origin::Protection => PROTECTION_HINT,
+        Origin::Protection(ProtectionQuality::Color(color)) => COLOR_PROTECTION_HINTS[color as usize],
+        Origin::Protection(_) => PROTECTION_HINT,
         Origin::Prevention | Origin::GivenPrevention(_) => static_prevention(cx, (c.source, c.index, c.origin)).hint,
         Origin::Absorb => absorbs(cx, c.source).nth(c.index as usize).map_or("", |absorb| absorb.text),
         Origin::GrantedPrevention(timestamp) => match cx.s().effects.iter().find(|e| e.timestamp == timestamp).map(|e| e.kind) {
@@ -1448,13 +1466,13 @@ fn hint_of(cx: &Cx, proposal: &Proposal, c: &Candidate) -> &'static str {
 /// Whether the effect prevents all the damage it applies to, uses nothing up and does nothing else: a static ability's
 /// prevention of all of it, protection's, or a resolved effect that prevents all of it. Which of several such effects applies
 /// first changes nothing but which one is recorded as having prevented it, so the affected player is not asked to order only
-/// these (CR 616.1). One with more to do (CR 615.5) does it only if it is the one to prevent the damage.
+/// these (CR 616.1) unless something could tell (`tells_effects_apart`). One with more to do (CR 615.5) does it only if it is the one to prevent the damage.
 fn prevents_all(cx: &Cx, c: &Candidate) -> bool {
     match c.origin {
-        Origin::Protection => true,
+        Origin::Protection(_) => true,
         Origin::Prevention | Origin::GivenPrevention(_) => {
             let def = static_prevention(cx, (c.source, c.index, c.origin));
-            matches!(def.amount, PreventionAmount::All) && def.then.is_none()
+            matches!(def.amount, PreventionAmount::All | PreventionAmount::AllOfEachSource) && def.then.is_none()
         }
         Origin::GrantedPrevention(timestamp) => cx.s().effects.iter().any(|e| {
             e.timestamp == timestamp
@@ -2267,7 +2285,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     z.shielded = true;
                 } else if let Proposal::Damage(d) = proposal {
                     if damage_can_be_prevented(cx, d) {
-                        prevent(cx, d, d.amount, source);
+                        prevent(cx, d, d.amount, (source, index, origin));
                     }
                     if d.shielded != Some(source) {
                         d.shielded = Some(source);
@@ -2289,9 +2307,9 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                 }
             }
             // CR 702.16e, 615.1: the damage is prevented, all of it.
-            Origin::Protection => {
+            Origin::Protection(_) => {
                 if let Proposal::Damage(d) = proposal {
-                    prevent(cx, d, d.amount, source);
+                    prevent(cx, d, d.amount, (source, index, origin));
                 }
             }
             // CR 615.1: a static ability's prevention, of all the damage or of as much as it says, of the damage as it now is
@@ -2310,7 +2328,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     {
                         let n = counters_left(cx, source, kind).min(d.amount);
                         if damage_can_be_prevented(cx, d) {
-                            prevent(cx, d, n, source);
+                            prevent(cx, d, n, (source, index, origin));
                         }
                         after_the_event(cx, Afterward::CountersRemoved { object: source, kind, n });
                     } else if let Proposal::Damage(d) = proposal
@@ -2322,11 +2340,11 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                             how_much(cx, &asker, d)
                         };
                         let amount = match def.amount {
-                            PreventionAmount::All | PreventionAmount::CounterForEach(_) => d.amount,
+                            PreventionAmount::All | PreventionAmount::AllOfEachSource | PreventionAmount::CounterForEach(_) => d.amount,
                             PreventionAmount::Relative(how_much) => asked(cx, how_much),
                             PreventionAmount::Specific(how_much) => allowance_left(cx, (source, index, origin), d, |cx| asked(cx, how_much)),
                         };
-                        prevent(cx, d, amount, source);
+                        prevent(cx, d, amount, (source, index, origin));
                     }
                     if let Some(then) = def.then {
                         let parts = vec![Replaced { before: start, after: *proposal }];
@@ -2341,7 +2359,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     && damage_can_be_prevented(cx, d)
                 {
                     let amount = allowance_left(cx, (source, index, origin), d, |_| absorb.n);
-                    prevent(cx, d, amount, source);
+                    prevent(cx, d, amount, (source, index, origin));
                 }
             }
             Origin::GrantedPrevention(timestamp) => {
@@ -2361,7 +2379,7 @@ fn apply_each(cx: &mut Cx, proposal: &mut Proposal, mut entry: Option<&mut Enter
                     // Of damage that can't be prevented the effect prevents none and no shield is reduced; it applies for the
                     // rest of what it does alone (CR 615.12, `PreventionThen::Regardless`).
                     if damage_can_be_prevented(cx, d) {
-                        prevent(cx, d, prevented, source);
+                        prevent(cx, d, prevented, (source, 0, origin));
                         match shield {
                             // CR 615.8: "the next time" prevents all of the one event, and is used up once the event has been
                             // dealt (`Afterward::Prevented`): the event's other parts it applies to are prevented too.
@@ -2847,6 +2865,9 @@ pub(crate) struct UnderWay {
     /// The permanents whose own destruction in it something replaced. What an effect does instead of another part of the event
     /// destroys none of them again: destroyed in two ways at the same time is destroyed once (umbra armor's 2024-06-07 ruling).
     spared: Vec<ObjectId>,
+    /// What the prevention effects applied to damage being formed in it have prevented, each with the effect that did and, of one
+    /// applied separately to each source's damage, the source (`by_source`, `damage_prevented`).
+    prevented: Vec<(PreventionApplied, Prevented)>,
 }
 
 /// Carries out an event: `f` works out every part of it, its replacement and prevention effects applied, makes it happen and
@@ -3681,14 +3702,63 @@ pub(crate) fn prevention_gains(cx: &Cx) -> Vec<(PlayerId, i64)> {
     }).collect()
 }
 
-/// Prevents `amount` of the damage (CR 615.1) by the effect of `by`, and records it (CR 615.6, 615.13).
-fn prevent(cx: &mut Cx, d: &mut DamageEvent, amount: u32, by: ObjectId) {
+/// One application of a prevention effect to simultaneous damage (CR 615.13): the effect and, of one applied separately to each
+/// source's damage, the source.
+type PreventionApplied = (Applied, Option<ObjectId>);
+
+/// Whether the prevention effect is applied separately to the damage of each source dealing some at the same time (CR 615.10): a
+/// static ability's about what "a source" would deal, absorb among them (CR 702.64a). Else it is applied once to all of it.
+fn by_source(cx: &Cx, key: Applied) -> bool {
+    match key.2 {
+        Origin::Prevention | Origin::GivenPrevention(_) => matches!(
+            static_prevention(cx, key).amount,
+            PreventionAmount::AllOfEachSource | PreventionAmount::Specific(_) | PreventionAmount::Relative(_)
+        ),
+        Origin::Absorb => true,
+        _ => false,
+    }
+}
+
+/// Prevents `amount` of the damage (CR 615.1) by the prevention effect `by`, to be recorded once all of the damage event is
+/// formed (`damage_prevented`).
+fn prevent(cx: &mut Cx, d: &mut DamageEvent, amount: u32, by: Applied) {
     let amount = amount.min(d.amount);
     if amount == 0 {
         return;
     }
     d.amount -= amount;
-    cx.emit(Event::DamagePrevented { source: d.source, target: d.target, amount, combat: d.combat, by });
+    let prevented = Prevented { source: d.source, target: d.target, amount, combat: d.combat };
+    let source = by_source(cx, by).then_some(d.source);
+    match &mut cx.g.afterward {
+        Some(event) => event.prevented.push(((by, source), prevented)),
+        // Damage a test forms by itself, no event's.
+        None => cx.emit(prevention_event(prevented, by.0, 0)),
+    }
+}
+
+fn prevention_event(p: Prevented, by: ObjectId, effect: u32) -> Event {
+    Event::DamagePrevented { source: p.source, target: p.target, amount: p.amount, combat: p.combat, by, effect }
+}
+
+/// Records what was prevented of the damage event under way, now formed (CR 615.6), and has it trigger what it triggers: the
+/// whole event's as one batch, each application of a prevention effect told from the others by a number of its own
+/// (`Event::DamagePrevented`), so an ability triggers once for each time one was applied to any of the simultaneous damage (CR
+/// 615.13).
+pub(crate) fn damage_prevented(cx: &mut Cx) {
+    let Some(under_way) = &mut cx.g.afterward else { return };
+    if under_way.prevented.is_empty() {
+        return;
+    }
+    let prevented = std::mem::take(&mut under_way.prevented);
+    let mut effects: Vec<PreventionApplied> = Vec::new();
+    let events: Vec<Event> = prevented.into_iter().map(|(by, p)| {
+        let effect = effects.iter().position(|e| *e == by).unwrap_or_else(|| {
+            effects.push(by);
+            effects.len() - 1
+        });
+        prevention_event(p, by.0.0, effect as u32)
+    }).collect();
+    cx.emit_batch(&events, None);
 }
 
 /// An object about to change zones (CR 614.1a, 614.1c): what remains of the move once every effect has applied.
@@ -4142,7 +4212,7 @@ fn same_damage(a: &DamageEvent, b: &DamageEvent) -> bool {
 fn is_prevention(origin: Origin) -> bool {
     matches!(
         origin,
-        Origin::Protection
+        Origin::Protection(_)
             | Origin::Prevention
             | Origin::GivenPrevention(_)
             | Origin::Absorb
@@ -4360,16 +4430,24 @@ fn finish_damage(parts: &[PendingDamage]) -> Vec<DamagePart> {
 /// several effects (CR 616.1), else who may take the one that comes (`taker`). None where what comes is asked of nobody.
 fn asked_of(cx: &Cx, parts: &[PendingDamage], group: &[usize], damage: &DamageEvent, found: &[Candidate]) -> Option<PlayerId> {
     let proposal = Proposal::Damage(*damage);
-    if orders_damage(cx, found)
+    if orders_damage(cx, parts, damage, found)
         && identical_sets(cx, std::slice::from_ref(&proposal), found, &|cx, a, b| alike_on(cx, parts, group, a, b)).len() > 1
     {
         return Some(affected(cx, &proposal));
     }
     taker(cx, found[0], &proposal)
 }
-/// Whether the order of the effects found on some damage could matter: not of one alone, nor of several that each prevent it all.
-fn orders_damage(cx: &Cx, found: &[Candidate]) -> bool {
-    found.len() > 1 && !found.iter().all(|c| prevents_all(cx, c))
+/// Whether the order of the effects found on `damage`, some of the event's `parts`, could matter: not of one alone, nor of
+/// several that each prevent it all, unless something tells those apart.
+fn orders_damage(cx: &Cx, parts: &[PendingDamage], damage: &DamageEvent, found: &[Candidate]) -> bool {
+    found.len() > 1 && (!found.iter().all(|c| prevents_all(cx, c)) || tells_effects_apart(cx, parts, damage))
+}
+/// Whether it shows which of several effects that each prevent all of `damage` prevents it: an ability that could trigger on
+/// damage being prevented triggers once for each effect that prevents any (CR 615.13), and other sources deal the recipient
+/// damage in the same event, which the same effect or another may prevent.
+fn tells_effects_apart(cx: &Cx, parts: &[PendingDamage], damage: &DamageEvent) -> bool {
+    parts.iter().any(|p| p.part.event.target == damage.target && !same_damage(&p.part.event, damage))
+        && crate::settle::listened(cx, &cx.cards().damage_prevented)
 }
 /// Identical effects have had their opportunity at the same parts of the damage (CR 614.5, RX-12).
 fn alike_on(cx: &Cx, parts: &[PendingDamage], group: &[usize], a: Candidate, b: Candidate) -> bool {
@@ -4898,7 +4976,7 @@ fn damage_event_inner(
                 }
                 let group = &grouped[at];
                 let proposal = Proposal::Damage(events[at]);
-                let pick = if orders_damage(cx, &found) {
+                let pick = if orders_damage(cx, &parts, &events[at], &found) {
                     let alike = |cx: &Cx, a: Candidate, b: Candidate| alike_on(cx, &parts, group, a, b);
                     cx.instruction(
                         |cx| cx.own_text(false, |cx| choose_among(cx, &proposal, &found, std::slice::from_ref(&proposal), &alike)),
@@ -4931,15 +5009,16 @@ fn damage_event_inner(
             }
             let group = &grouped[at];
             if events[at].amount > 0
-                && let Some(by) = crate::ops::protection_prevents(
+                && let Some(&(by, quality)) = crate::ops::protections_prevent(
                     cx,
                     events[at].source,
                     events[at].target,
                     events[at].combat,
                 )
+                .first()
             {
                 let mut result = aggregate(&parts, group);
-                prevent(cx, &mut result.event, events[at].amount, by);
+                prevent(cx, &mut result.event, events[at].amount, (by, 0, Origin::Protection(quality)));
                 resize_selected(&mut parts, group, i64::from(result.event.amount));
             }
         }
@@ -5113,6 +5192,8 @@ pub(crate) fn damage_event(
         && events
             .iter()
             .all(|d| shield_damage_applies(cx, d).is_none())
+        // Two protections may be ordered on several sources' damage where that shows (`tells_effects_apart`).
+        && (events.len() == 1 || !crate::settle::listened(cx, &cx.cards().damage_prevented))
     {
         let parts: Vec<_> = events
             .iter()
@@ -5126,9 +5207,9 @@ pub(crate) fn damage_event(
         for p in &mut out {
             let d = p.event;
             if d.amount > 0
-                && let Some(by) = crate::ops::protection_prevents(cx, d.source, d.target, d.combat)
+                && let Some(&(by, quality)) = crate::ops::protections_prevent(cx, d.source, d.target, d.combat).first()
             {
-                prevent(cx, &mut p.event, d.amount, by);
+                prevent(cx, &mut p.event, d.amount, (by, 0, Origin::Protection(quality)));
                 p.resize(i64::from(p.event.amount));
             }
         }

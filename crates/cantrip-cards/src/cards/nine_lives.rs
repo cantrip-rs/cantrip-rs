@@ -36,7 +36,7 @@ pub static CARD: CardDef = CardDef {
     preventions: &[PreventionDef {
         hint: "prevents the damage, and puts an incarnation counter on this enchantment",
         applies: damage_to_you,
-        amount: PreventionAmount::All,
+        amount: PreventionAmount::AllOfEachSource,
         then: Some(an_incarnation_counter_for_each_source),
     }],
     ..oracle::NINE_LIVES

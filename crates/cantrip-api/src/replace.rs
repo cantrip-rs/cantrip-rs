@@ -818,8 +818,12 @@ pub type PreventionAmountFn = fn(&dyn Query, &Asker, &DamageEvent) -> u32;
 /// What the printed prevention quantity means (CR 615.1, 615.10), not just its evaluated number.
 #[derive(Clone, Copy)]
 pub enum PreventionAmount {
-    /// Prevent all applicable damage.
+    /// Prevent all applicable damage: one application to all of it dealt at one time, whatever its sources (CR 615.13).
     All,
+    /// "If a source would deal damage to you, prevent that damage" (Nine Lives, The Mindskinner): all of it, applied separately to
+    /// each source's (CR 615.10; Nine Lives's 2020-06-23 ruling), so "whenever damage is prevented" triggers for each (CR
+    /// 615.13). The amounts below are of one source's damage too.
+    AllOfEachSource,
     /// A specific allowance per source/recipient damage event (615.10), computed when it first applies and then
     /// consumed without refill. It may depend on game state, but not on the changing damage quantity: Urza's Armor's 1,
     /// for example. A fresh native damage event computes a fresh capacity.

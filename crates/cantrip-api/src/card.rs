@@ -2114,8 +2114,9 @@ pub struct TriggeredDef {
     /// "One or more counters are put" is one trigger event however many (CR 603.2c) and never sets it. Set by the shared
     /// trigger condition that has the wording (`Trigger::each_counter`), never by a card's own declaration.
     pub each_counter: bool,
-    /// With `once_per_batch`: events of the batch whose `data[1]` differ are different batches, each triggering it once (CR 603.2c):
-    /// "whenever one or more cards are put into a library" is one for each library (Wan Shi Tong, All-Knowing).
+    /// With `once_per_batch` or `sums_per_subject`: events of the batch whose `data[1]` differ are different batches, each
+    /// triggering it once (CR 603.2c): "whenever one or more cards are put into a library" is one for each library (Wan Shi Tong,
+    /// All-Knowing), "whenever damage that would be dealt to you is prevented" for each prevention effect (CR 615.13).
     pub batch_by_data: bool,
     /// A triggered mana ability (CR 605.1b): one whose event arises from the activation or resolution of an activated mana ability
     /// - a permanent's being tapped for mana (`Event::TappedForMana`), a sacrifice that paid the mana ability's cost (Crime
@@ -6444,6 +6445,9 @@ pub struct CardTable {
     pub trigger_on_stack: Listeners,
     /// The cards that could listen for a spell or ability resolving (`Event::Resolved`, CR 608.2n, 608.3).
     pub resolved: Listeners,
+    /// The cards that could listen for damage being prevented (`Event::DamagePrevented`, CR 615.13): only then does it matter
+    /// which of several effects prevents which of the damage dealt to one recipient at once.
+    pub damage_prevented: Listeners,
     /// Which cards have replacement or prevention effects of static abilities (CR 614, 615), or list absorb to give
     /// (`grants_absorb`), and whether any does: events look for sources only when one might be.
     pub replaces: Vec<bool>,
@@ -7353,6 +7357,7 @@ impl CardTable {
         let any_granted_ways = grants_ways.iter().any(|&g| g);
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
+        let damage_prevented = Listeners::among(&cards, EventMask::DAMAGE_PREVENTED);
         let grants_enters_with: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::EntersWith(_)))).collect();
         let grants_absorb: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_)))).collect();
         let grants_exile_on_leave: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_)))).collect();
@@ -7574,6 +7579,7 @@ impl CardTable {
             any_granted_replacements,
             trigger_on_stack,
             resolved,
+            damage_prevented,
             replaces,
             any_replaces,
             mana_replaces,

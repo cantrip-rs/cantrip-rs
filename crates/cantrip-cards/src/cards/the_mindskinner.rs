@@ -11,7 +11,7 @@ fn damage_you_deal_to_an_opponent(q: &dyn Query, asker: &Asker, d: &DamageEvent)
 
 /// "... prevent that damage and each opponent mills that many cards" (CR 615.5, 701.17a, 101.4): every opponent of the
 /// controller mills as many cards as the damage was, together - all of the damage dealt at one time, whatever sources and
-/// opponents it was of (CR 615.13). The damage is read as the effect met it, as the effects applied before it have left it
+/// opponents it was of (CR 615.5). The damage is read as the effect met it, as the effects applied before it have left it
 /// (CR 616.1f). Damage that can't be prevented is still dealt, but this still takes place (CR 615.12).
 fn each_opponent_mills_that_many(g: &mut dyn Game, asker: &Asker, damage: &[Replaced]) -> Vec<Together> {
     let count = prevention::that_much(damage);
@@ -22,7 +22,7 @@ pub static CARD: CardDef = CardDef {
     preventions: &[PreventionDef {
         hint: "prevents the damage, and each opponent mills that many cards",
         applies: damage_you_deal_to_an_opponent,
-        amount: PreventionAmount::All,
+        amount: PreventionAmount::AllOfEachSource,
         then: Some(each_opponent_mills_that_many),
     }],
     ..oracle::THE_MINDSKINNER

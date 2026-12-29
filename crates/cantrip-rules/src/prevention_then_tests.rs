@@ -94,6 +94,25 @@ const COUNT: u8 = 3;
 const PLAIN_FROM_CHOSEN: u8 = 4;
 const COUNTERS: u8 = 5;
 
+fn prevented_to_you(_: &dyn Query, asker: &Asker, event: &Event) -> Option<Fired> {
+    match *event {
+        Event::DamagePrevented { target: Target::Player(p), amount, effect, .. } if p == asker.controller => {
+            Some(Fired { subject: Target::Player(p), data: [amount, effect] })
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever damage that would be dealt to you is prevented, ..." (CR 615.13).
+static WATCHER: CardDef = CardDef {
+    name: "Prevention Then Test Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(when_asked(EventMask::DAMAGE_PREVENTED, prevented_to_you), nothing, "Whenever damage that would be dealt to you is prevented, do nothing.")
+        .sums_per_subject()
+        .batch_by_data()],
+    ..CardDef::BLANK
+};
+
 struct Table {
     game: Game,
     /// The resolved spell whose effects these are, in its owner's graveyard.
@@ -107,7 +126,7 @@ struct Table {
 }
 
 fn table() -> Table {
-    let cards: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &PALM])));
+    let cards: &'static CardTable = Box::leak(Box::new(CardTable::new([&BEAR, &PALM, &WATCHER, &ALL, &THAT, &ONE, &HALF])));
     let mut game = Game::new(cards, &Setup { decks: vec![Vec::new(), Vec::new()], ..Default::default() });
     // Turn 1: no turn of the game is one in which damage can't be prevented (`no_prevention_turn` starts at 0).
     game.state.update_turn(|t| t.number = 1);
@@ -180,6 +199,150 @@ fn a_shield_over_a_creature_outlives_the_source_chosen() {
     assert_eq!(damage(&mut cx, bear, Target::Object(mine), 2, false), 0, "a leaves-the-battlefield ability's, say");
     assert_eq!(prevented(&cx), [(bear, Target::Object(mine), 2)]);
     assert_eq!(damage(&mut cx, bear, Target::Object(mine), 1, false), 1, "the next time only");
+}
+
+/// Puts a Watcher of YOURs on the battlefield.
+fn watch(game: &mut Game) {
+    let id = game.state.push_obj(Obj::new(game.cards.id_of(&WATCHER), YOU, Zone::BATTLEFIELD));
+    game.state.zone_push(Zone::BATTLEFIELD, id);
+}
+
+/// What each triggering of the Watcher's was told was prevented, in the order they triggered.
+fn told(cx: &Cx) -> Vec<u32> {
+    cx.s().triggers.iter().map(|t| t.data[0]).collect()
+}
+
+/// CR 615.13: an ability that triggers on damage to you being prevented triggers once for each prevention effect applied to
+/// damage dealt at once, with all that effect prevented - whatever it would have been dealt by - and once more for the next event.
+/// Two effects of one source are two; damage to another player or a creature triggers nothing.
+#[test]
+fn prevention_triggers_once_for_each_effect_applied_to_the_event() {
+    let Table { mut game, palm, bear, other, mine } = table();
+    watch(&mut game);
+    let mut cx = cx(&mut game);
+    let both = [(bear, Target::Player(YOU), 3), (other, Target::Player(YOU), 2), (bear, Target::Object(mine), 1), (bear, Target::Player(THEM), 1)];
+    shield(&mut cx, palm, palm, PLAIN, Target::Player(YOU), Shield::All);
+    shield(&mut cx, palm, mine, PLAIN, Target::Object(mine), Shield::All);
+    damage_together(&mut cx, &both);
+    assert_eq!(told(&cx), [5], "one effect, two sources");
+    damage_together(&mut cx, &[(other, Target::Player(YOU), 2)]);
+    assert_eq!(told(&cx), [5, 2], "another event");
+}
+
+fn to_you(_: &dyn Query, asker: &Asker, d: &DamageEvent) -> bool {
+    d.target == Target::Player(asker.controller)
+}
+
+fn one(_: &dyn Query, _: &Asker, _: &DamageEvent) -> u32 {
+    1
+}
+
+fn half(_: &dyn Query, _: &Asker, d: &DamageEvent) -> u32 {
+    d.amount.div_ceil(2)
+}
+
+const fn armor(name: &'static str, preventions: &'static [PreventionDef]) -> CardDef {
+    CardDef { name, types: TypeSet::of(&[CardType::Artifact]), preventions, ..CardDef::BLANK }
+}
+
+/// "Prevent all damage that would be dealt to you."
+static ALL: CardDef = armor("Prevention Then Test All", &[PreventionDef { hint: "all", applies: to_you, amount: PreventionAmount::All, then: None }]);
+/// "If a source would deal damage to you, prevent that damage", "... prevent 1 of that damage", "... prevent half that damage".
+static THAT: CardDef = armor("Prevention Then Test That", &[PreventionDef { hint: "that", applies: to_you, amount: PreventionAmount::AllOfEachSource, then: None }]);
+static ONE: CardDef = armor("Prevention Then Test One", &[PreventionDef { hint: "one", applies: to_you, amount: PreventionAmount::Specific(one), then: None }]);
+static HALF: CardDef = armor("Prevention Then Test Half", &[PreventionDef { hint: "half", applies: to_you, amount: PreventionAmount::Relative(half), then: None }]);
+
+/// CR 615.10, 615.13: a static ability's effect about what "a source" would deal is applied separately to each source's damage dealt
+/// at one time, and triggers for each; one that prevents all damage is applied once to all of it.
+#[test]
+fn an_effect_about_a_source_is_applied_to_each_sources_damage() {
+    for (card, triggered, life) in [(&ALL, vec![5], 20), (&THAT, vec![3, 2], 20), (&ONE, vec![1, 1], 17), (&HALF, vec![2, 1], 18)] {
+        let Table { mut game, bear, other, .. } = table();
+        watch(&mut game);
+        let id = game.state.push_obj(Obj::new(game.cards.id_of(card), YOU, Zone::BATTLEFIELD));
+        game.state.zone_push(Zone::BATTLEFIELD, id);
+        let mut cx = cx(&mut game);
+        damage_together(&mut cx, &[(bear, Target::Player(YOU), 3), (other, Target::Player(YOU), 2)]);
+        assert_eq!(told(&cx), triggered, "{}", card.name);
+        assert_eq!(cx.s().player(YOU).life, life, "{}", card.name);
+    }
+}
+
+/// CR 615.7, 615.13: two shields of one source that each prevent some of one source's damage are two effects.
+#[test]
+fn two_shields_of_one_source_are_two_prevention_effects() {
+    let Table { mut game, palm, bear, .. } = table();
+    watch(&mut game);
+    let mut cx = cx(&mut game);
+    shield(&mut cx, palm, palm, PLAIN, Target::Player(YOU), Shield::Next(1));
+    shield(&mut cx, palm, palm, PLAIN, Target::Player(YOU), Shield::Next(2));
+    answered(&mut cx, &[Answer::Index(0)]);
+    assert_eq!(damage(&mut cx, bear, Target::Player(YOU), 4, false), 1);
+    assert_eq!(told(&cx), [1, 2]);
+    assert_eq!(cx.s().player(YOU).life, 19);
+}
+
+/// CR 616.1, 615.13: with several effects that would each prevent all of it, the player dealt damage by two sources at once
+/// chooses which prevents each source's - one effect for both, or each its own - where an ability triggers on it; without one
+/// it shows nowhere and nothing is asked.
+#[test]
+fn which_of_two_effects_prevents_each_sources_damage_is_chosen_where_it_shows() {
+    for (picks, triggered) in [([0, 0], vec![5]), ([0, 1], vec![3, 2]), ([1, 1], vec![5])] {
+        let Table { mut game, palm, bear, other, .. } = table();
+        watch(&mut game);
+        let mut cx = cx(&mut game);
+        shield(&mut cx, palm, palm, PLAIN, Target::Player(YOU), Shield::All);
+        shield(&mut cx, palm, palm, PLAIN, Target::Player(YOU), Shield::All);
+        answered(&mut cx, &picks.map(Answer::Index));
+        assert_eq!(damage_together(&mut cx, &[(bear, Target::Player(YOU), 3), (other, Target::Player(YOU), 2)]), [0, 0]);
+        assert_eq!(cx.cursor, 2, "both are asked");
+        assert_eq!(told(&cx), triggered, "{picks:?}");
+    }
+    for watched in [false, true] {
+        let Table { mut game, palm, bear, other, .. } = table();
+        if watched {
+            watch(&mut game);
+        }
+        let mut cx = cx(&mut game);
+        shield(&mut cx, palm, palm, PLAIN, Target::Player(YOU), Shield::All);
+        shield(&mut cx, palm, palm, PLAIN, Target::Player(YOU), Shield::All);
+        answered(&mut cx, &[]);
+        let hits = [(bear, Target::Player(YOU), 3), (other, Target::Player(YOU), 2)];
+        damage_together(&mut cx, if watched { &hits[..1] } else { &hits });
+        assert_eq!(cx.cursor, 0, "nothing to tell them apart");
+    }
+}
+
+/// CR 702.16e, 702.16h, 702.16m, 615.13: a player's protections from two colors are two prevention effects, though one source
+/// gave both, and from one color, given twice, one. A source of both colors is prevented by whichever the player chooses.
+#[test]
+fn each_quality_of_protection_is_a_prevention_effect() {
+    let color = |cx: &mut Cx, id, colors: &[Color]| {
+        let set = colors.iter().fold(ColorSet::NONE, |set, &c| set.with(c));
+        cantrip_api::Game::add_effect(cx, id, id, EffectKind::SetColors(set), Duration::Indefinite);
+    };
+    let protect = |cx: &mut Cx, palm, color| {
+        cantrip_api::Game::add_player_effect(cx, YOU, palm, EffectKind::PlayerProtection(ColorSet::of(color)), Duration::EndOfTurn);
+    };
+    for (first, second, picks, triggered) in [
+        (Color::Red, Color::Red, vec![], vec![5]),
+        (Color::Red, Color::White, vec![0], vec![5]),
+        (Color::Red, Color::White, vec![1], vec![3, 2]),
+    ] {
+        let Table { mut game, palm, bear, other, .. } = table();
+        watch(&mut game);
+        let mut cx = cx(&mut game);
+        color(&mut cx, bear, &[Color::Red]);
+        color(&mut cx, other, &[Color::White, Color::Red]);
+        protect(&mut cx, palm, first);
+        protect(&mut cx, palm, second);
+        answered(&mut cx, &picks.iter().map(|&i| Answer::Index(i)).collect::<Vec<_>>());
+        assert_eq!(damage_together(&mut cx, &[(bear, Target::Player(YOU), 3), (other, Target::Player(YOU), 2)]), [0, 0]);
+        assert_eq!(cx.cursor, picks.len(), "{first:?} and {second:?}");
+        let mut amounts = told(&cx);
+        amounts.sort_unstable_by_key(|n| std::cmp::Reverse(*n));
+        assert_eq!(amounts, triggered, "{first:?} and {second:?}, {picks:?}");
+    }
 }
 
 /// CR 615.8, 615.5: the next time the chosen source would deal damage to you, all of it is prevented and the effect is used

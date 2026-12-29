@@ -1180,7 +1180,7 @@ impl AbilityDef {
         AbilityDef::Triggered(TriggeredDef { once_per_batch: true, ..t })
     }
 
-    /// With `once_per_batch`: events whose `data[1]` differ are different batches (CR 603.2c).
+    /// With `once_per_batch` or `sums_per_subject`: events whose `data[1]` differ are different batches (CR 603.2c).
     pub const fn batch_by_data(self) -> AbilityDef {
         AbilityDef::Triggered(TriggeredDef { batch_by_data: true, ..triggered_def(self, "only a triggered ability triggers per batch") })
     }

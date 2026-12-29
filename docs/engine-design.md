@@ -1828,7 +1828,8 @@ everything returned happen at once:
   player who creates some; the 2 life for each creature under The Darkness Crystal, one gain (its ruling);
 - what the prevention effects do "takes place immediately afterward" (CR 615.5), one event after that one. A prevention effect is
   applied once to the damage several sources deal at the same time (CR 615.13; Phantom Nomad's ruling), so Anti-Venom gets that
-  many counters once, and The Mindskinner's opponents mill once.
+  many counters once. One about what "a source" would deal is applied to each source's damage (Nine Lives, The Mindskinner), and
+  what those applications do is part of the same event.
 
 **`ops::together` is the one place that makes several things happen as one event**, whichever instruction or effects they are of:
 `Game::together` gives it an instruction's parts (CR 101.4), `carry_out` the effects', each with the effect it is of
@@ -2009,11 +2010,18 @@ Luzzu's "prevent that damage and put that many +1/+1 counters on it"). Only thos
 player is not asked to order prevention effects that each prevent all the damage, use nothing up and do nothing else, since the
 order changes nothing (`replace::prevents_all`) - one with a `then`, a static ability's or a resolved effect's, does something only
 if it is the one to prevent the damage, so it is ordered (Fog or The Mindskinner, protection or Anti-Venom's own). Each prevention that prevents something records `Event::DamagePrevented { source, target, amount, combat,
-by }` (CR 615.6, 615.13), protection's too, before what is left is dealt: what "if damage is prevented this way" (CR 615.5) would ask,
-and the scenario dump's `Prevented`. It is one record for each damage event an effect prevents some of, emitted as it is
-applied rather than with the damage batch, so a "whenever damage is prevented" trigger (CR 615.13: once each time an effect
-is applied to one or more simultaneous damage events) would need them batched first. Not built, because no card in content
-has one: that trigger, and "prevent N of that damage" from a static ability (CR 615.10). The host shows a resolved
+by, effect }` (CR 615.6, 615.13), protection's too, before what is left is dealt: what "if damage is prevented this way" (CR 615.5) would ask,
+and the scenario dump's `Prevented`. It is one record for each source's damage an effect prevents some of, kept while the
+damage dealt at once is worked out (`UnderWay::prevented`) and emitted together (`replace::damage_prevented`), `effect` numbering
+the prevention effects applied to that event: two of one source, or a player's protection from two colors, are two. A static
+ability's effect about what "a source" would deal is applied separately to each source's damage (CR 615.10; Nine Lives's ruling)
+and has a number for each: `PreventionAmount::Specific` and `Relative`, absorb, and `AllOfEachSource` (`replace::by_source`).
+"Whenever damage that would be dealt to you is prevented" (Selfless Squire) triggers once for each effect applied to one or more
+simultaneous damage events (CR 615.13): it is `.sums_per_subject().batch_by_data()` over the amount and `effect`, so what one
+effect prevented of several sources' damage is one trigger's. With such an ability on the battlefield
+(`CardTable::damage_prevented`, `settle::listened`), and only then, the player dealt damage by several sources at once is asked which
+of several effects that would each prevent it all prevents each source's (CR 616.1, `replace::tells_effects_apart`), since it now
+shows. The host shows a resolved
 prevention effect on the object it shields ("Prevent the next 3 damage that would be dealt to it this turn (Healing Salve)."),
 or beside the life total of the player it shields, or of its controller for damage to anyone.
 

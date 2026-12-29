@@ -5068,6 +5068,41 @@ pub fn player_protection(cards: &CardTable, state: &GameState, log: &[Record], p
         })
 }
 
+/// Every protection `player_protection` could answer with, in its order: each quality of an object with the characteristics
+/// `chars` and `mana_value`, controlled by `controller`, that `player` has protection from (CR 702.16h), with the first object
+/// whose protection it is - more of one quality are redundant (CR 702.16m).
+pub fn player_protections(cards: &CardTable, state: &GameState, log: &[Record], player: PlayerId, controller: PlayerId, chars: &Chars, mana_value: u32) -> Vec<(ObjectId, ProtectionQuality)> {
+    let mut found: Vec<(ObjectId, ProtectionQuality)> = Vec::new();
+    let mut add = |by: ObjectId, given: &Chars| {
+        for quality in given.protections_from(chars, mana_value, controller) {
+            if !found.iter().any(|&(_, q)| q == quality) {
+                found.push((by, quality));
+            }
+        }
+    };
+    for e in state.effects.iter().filter(|e| e.controller == player) {
+        let mut given = Chars::PLAYER;
+        match e.kind {
+            EffectKind::PlayerProtectionFromEverything => given.protection_everything = true,
+            EffectKind::PlayerProtectionFromPlayer(from) => given.protection_players = 1 << from.0,
+            EffectKind::PlayerProtection(colors) => given.protection = colors,
+            _ => continue,
+        }
+        add(e.source, &given);
+    }
+    let view = View::new(cards, state, log, Layer::Ability);
+    for &source in state.battlefield() {
+        let mut given = None;
+        if gives_players_abilities(cards, state, source) && !lost_all_abilities(cards, state, log, source) {
+            add_player_protection(&view, source, player, &mut given);
+        }
+        if let Some(given) = given {
+            add(source, &given);
+        }
+    }
+    found
+}
+
 /// Summoning sickness (CR 302.6): a creature that has not been under its controller's control continuously since
 /// their most recent turn began, and has no haste.
 pub fn summoning_sick(cards: &CardTable, state: &GameState, log: &[Record], id: ObjectId) -> bool {

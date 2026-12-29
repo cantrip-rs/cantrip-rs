@@ -295,7 +295,13 @@ pub enum Event {
     /// prevention effect, the protected permanent or the source of a player's protection (CR 702.16e). One event each time
     /// a prevention effect is applied to a damage event and prevents some or all of it, before what is left is dealt;
     /// what "if damage is prevented this way" (CR 615.5) would ask. `combat` says whether it would have been combat damage.
-    DamagePrevented { source: ObjectId, target: Target, amount: u32, combat: bool, by: ObjectId },
+    ///
+    /// `effect` tells the prevention effects applied to one simultaneous event apart, two of one source among them: its events
+    /// with one number are one effect's, applied once to several sources' damage. An effect about "a source" is applied separately
+    /// to each source's (CR 615.10, `PreventionAmount`), and has a number for each. "Whenever damage that would be dealt to you is
+    /// prevented" triggers once for each such effect, with all of it that it prevented (CR 615.13): its matcher gives the amount
+    /// as `data[0]` and this as `data[1]`, and the ability is `sums_per_subject` and `batch_by_data`.
+    DamagePrevented { source: ObjectId, target: Target, amount: u32, combat: bool, by: ObjectId, effect: u32 },
     /// A player's life total changed (CR 119.3): `delta` is above zero for life gained, below for life lost. `paid` is how much life
     /// the player paid by it (CR 119.4, 118.3), for a cost or as a resolving instruction asked, and zero of any other change:
     /// "whenever you pay life" is about such a loss alone, "whenever you lose life" about every loss, a payment among them. It is
