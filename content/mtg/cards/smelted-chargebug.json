@@ -1,0 +1,11 @@
+{
+  "name": "Smelted Chargebug",
+  "manaCost": "{1}{R}",
+  "type": "Artifact Creature — Insect",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "Menace\nWhen this creature enters, you get {E}{E} (two energy counters).\nWhenever this creature attacks, you may pay {E}. If you do, another target attacking creature gets +1/+0 and gains menace until end of turn.",
+  "keywords": [
+    "Menace"
+  ]
+}
