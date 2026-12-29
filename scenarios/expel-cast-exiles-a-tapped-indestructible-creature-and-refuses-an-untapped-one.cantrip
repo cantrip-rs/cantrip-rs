@@ -1,0 +1,46 @@
+# Expel {2}{W}: "Exile target tapped creature." Bot2's Darksteel Myr (indestructible, so exile is the only way it leaves) is
+# paid for with three moxen on turn 2 and attacks on turn 4, so it is still tapped on Bot1's turn 5. Memnite, which never
+# attacked, is untapped and refused. Bot1 has three Plains on turn 5 to pay {2}{W}.
+
+[Bot1 Deck]
+Plains
+Expel
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Darksteel Myr
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Darksteel Myr)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Expel.Cast(Bot2.Battlefield.Memnite)
+Bot1.Hand.Expel.Cast(Bot2.Battlefield.Darksteel Myr)
+
+[Expect]
+Stack.Count = 0
+Exile = Darksteel Myr
+Bot1.Graveyard = Expel
+Bot2.Battlefield = Memnite; Mox Jet; Mox Pearl; Mox Ruby

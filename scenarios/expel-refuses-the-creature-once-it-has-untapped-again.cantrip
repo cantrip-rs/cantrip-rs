@@ -1,0 +1,47 @@
+# Expel's target must be tapped now, not merely have attacked: Bot2's Darksteel Myr attacks on turn 4 and is still tapped on
+# turn 5, when Bot1 does not cast Expel. Bot2 untaps it in its untap step of turn 6, so on turn 7 Expel refuses it, with
+# three Plains (turns 1, 3 and 5 played, with a fourth on turn 7) to pay {2}{W}. The Myr is never exiled.
+
+[Bot1 Deck]
+Plains
+Expel
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Darksteel Myr
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Darksteel Myr)
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+? Bot2.Battlefield.Darksteel Myr.Tapped = false
+! Bot1.Hand.Expel.Cast(Bot2.Battlefield.Darksteel Myr)
+
+[Expect]
+Stack.Count = 0
+Exile =
+Bot2.Battlefield.Darksteel Myr.Tapped = false
