@@ -1,0 +1,52 @@
+# Roar of Challenge: "All creatures able to block target creature this turn do so." Bot1's Grizzly Bears attacks: each of
+# Bot2's two Memnites alone is refused, and together they deal the Bears 2 damage. Bot1's greatest power is Trained Armodon's 3, so ferocious gives the
+# Bears no indestructible: they die.
+
+[Bot1 Deck]
+Black Lotus
+Grizzly Bears
+Black Lotus
+Trained Armodon
+Black Lotus
+Roar of Challenge
+Island x20
+
+[Bot2 Deck]
+Memnite
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Trained Armodon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Roar of Challenge.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+! Bot2.Block(Memnite#1 > Grizzly Bears)
+! Bot2.Block(Memnite#2 > Grizzly Bears)
+Bot2.Block(Memnite#1 > Grizzly Bears; Memnite#2 > Grizzly Bears)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Grizzly Bears; Roar of Challenge; Black Lotus; Black Lotus; Black Lotus
