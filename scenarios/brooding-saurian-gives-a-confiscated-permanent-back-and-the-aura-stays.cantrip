@@ -1,0 +1,64 @@
+# Brooding Saurian, "If a permanent is enchanted with an Aura such as Confiscate when Brooding Saurian's ability resolves, the
+# enchanted permanent's owner will regain control of it. The Aura will not be removed. The Aura will still be controlled by its
+# owner, but its effect will be overridden." (2006-07-15). In a three-player game Bot2 has confiscated Bot3's Swamp; at Bot2's
+# own end step it goes back to Bot3, and stays there.
+
+[Bot1 Deck]
+Gleemox x4
+Brooding Saurian
+Island x30
+
+[Bot2 Deck]
+Gleemox x6
+Confiscate
+Island x30
+
+[Bot3 Deck]
+Swamp
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Swamp.Play
+[T4 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Brooding Saurian.Cast
+[T5 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Confiscate.Cast(Bot3.Battlefield.Swamp)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot2.Battlefield.Swamp.Tapped = false
+[T5 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot3.Battlefield = Swamp
+? Bot2.Battlefield.Confiscate.AttachedTo = Swamp
+[T7 Bot1.Main1]
+
+[Expect]
+Bot3.Battlefield = Swamp
+Bot2.Battlefield.Confiscate.AttachedTo = Swamp
+Bot1.Battlefield.Brooding Saurian.Power = 4
