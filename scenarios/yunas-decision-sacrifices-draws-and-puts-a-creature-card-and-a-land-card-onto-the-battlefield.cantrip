@@ -1,0 +1,40 @@
+# Yuna's Decision, Continue the Pilgrimage (CR 608.2c): Bot1 sacrifices the chosen Memnite, draws a card, then puts the Grizzly
+# Bears card and the Forest card onto the battlefield together; the Ornithopter stays.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Memnite
+Ornithopter
+Yuna's Decision
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Yuna's Decision.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Forest)
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Forest; Grizzly Bears; Mox Emerald; Ornithopter
+Bot1.Hand.Count = 1
+Bot1.Graveyard.Memnite.Power = 1
