@@ -646,6 +646,19 @@ pub static ILLUSION_VILLAIN: CardDef = CardDef {
     ..token!(Illusion Villain)
 };
 
+/// The 3/3 blue Serpent creature token named Koma's Coil (CR 111.4): the one definition of it. Koma, World-Eater and Koma,
+/// Cosmos Serpent make it.
+pub static KOMAS_COIL: CardDef = CardDef {
+    name: "Koma's Coil",
+    has_cost: false,
+    types: TypeSet::of(&[CardType::Creature]),
+    subtypes: SubtypeSet::of(&[Subtype::Serpent]),
+    colors: Some(ColorSet::of(Color::Blue)),
+    power: Some(3),
+    toughness: Some(3),
+    ..CardDef::BLANK
+};
+
 /// A 2/2 white Knight creature token (CR 111.4). Battle Menu and Dion, Bahamut's Dominant make it.
 pub static KNIGHT_2_2_WHITE: CardDef = CardDef {
     colors: Some(ColorSet::of(Color::White)),

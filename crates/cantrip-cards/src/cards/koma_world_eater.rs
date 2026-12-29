@@ -3,22 +3,10 @@ use cantrip_mechanics::tokens;
 use cantrip_mechanics::triggers::{ward, DEALS_COMBAT_DAMAGE_TO_PLAYER};
 use cantrip_oracle as oracle;
 
-/// The 3/3 blue Serpent creature token named Koma's Coil (CR 111.4).
-pub static KOMAS_COIL: CardDef = CardDef {
-    name: "Koma's Coil",
-    has_cost: false,
-    types: TypeSet::of(&[CardType::Creature]),
-    subtypes: SubtypeSet::of(&[Subtype::Serpent]),
-    colors: Some(ColorSet(2)),
-    power: Some(3),
-    toughness: Some(3),
-    ..CardDef::BLANK
-};
-
 /// "Create four 3/3 blue Serpent creature tokens named Koma's Coil" (CR 111.1): the four are made together (CR 101.4), under the
 /// ability's controller.
 fn create_four_komas_coils(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    tokens::create(g, item.controller, &KOMAS_COIL, 4)?;
+    tokens::create(g, item.controller, &tokens::KOMAS_COIL, 4)?;
     Ok(())
 }
 
@@ -36,4 +24,4 @@ pub static CARD: CardDef = CardDef {
     ..oracle::KOMA_WORLD_EATER
 };
 
-pub static EXTRA: &[&CardDef] = &[&KOMAS_COIL];
+pub static EXTRA: &[&CardDef] = &[&tokens::KOMAS_COIL];
