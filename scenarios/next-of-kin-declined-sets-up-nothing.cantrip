@@ -1,0 +1,47 @@
+# "You may": Bot1 takes no creature card when the enchanted Craw Wurm dies, so Next of Kin doesn't come back.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Craw Wurm
+Next of Kin
+Savannah Lions
+Doom Blade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Next of Kin.Cast(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Doom Blade.Cast(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose()
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard.Next of Kin.Colors = Green
+Bot1.Hand.Savannah Lions.Colors = White
+Bot1.Battlefield =

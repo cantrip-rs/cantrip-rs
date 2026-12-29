@@ -1,0 +1,69 @@
+# Next of Kin on Bot1's Craw Wurm (mana value 6). When it dies, Bot1 puts Isamaru, its commander, from the command zone
+# (mana value 1). Bot2 kills Isamaru before the end step: there is no creature to return to, and Next of Kin stays in the
+# graveyard.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Rograkh, Son of Rohgahh
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Craw Wurm
+Next of Kin
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Doom Blade
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Craw Wurm.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Next of Kin.Cast(Craw Wurm)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: B)
+Bot2.Hand.Doom Blade.Cast(Craw Wurm)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+! Bot1.Choose(Rograkh, Son of Rohgahh)
+Bot1.Choose(Isamaru, Hound of Konda)
+? Bot1.Battlefield.Isamaru, Hound of Konda.Colors = White
+Bot2.Battlefield.Black Lotus.Activate(Color: R)
+Bot2.Hand.Shock.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Graveyard.Next of Kin.Colors = Green
+Bot1.Battlefield.Next of Kin = (absent)

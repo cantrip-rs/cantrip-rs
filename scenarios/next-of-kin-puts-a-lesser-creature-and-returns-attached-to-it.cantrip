@@ -1,0 +1,53 @@
+# Next of Kin from Bot1 on Bot1's Bears (mana value 2). Lightning Bolt kills them: Bot1 may put a creature card of lesser
+# mana value from hand (Savannah Lions 1), not Watchwolf (2, not lesser). Bot2's Memnite in its hand stays. At the next end
+# step Next of Kin returns attached to the Lions.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Grizzly Bears
+Next of Kin
+Savannah Lions
+Watchwolf
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Next of Kin.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: R)
+Bot1.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Watchwolf)
+Bot1.Choose(Savannah Lions)
+? Bot1.Battlefield.Savannah Lions.Colors = White
+? Bot1.Graveyard.Next of Kin.Colors = Green
+[T3 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Next of Kin.AttachedTo = Savannah Lions
+Bot1.Hand.Watchwolf.Colors = Green; White
+Bot2.Hand.Memnite.Colors.Count = 0
+Bot1.Battlefield.Next of Kin.Subtypes = Aura

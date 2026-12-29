@@ -1,0 +1,50 @@
+# Next of Kin on Isamaru, Bot1's commander (mana value 1). Doom Blade kills it and it goes to the command zone (CR 903.9a):
+# it still died, and Bot1 may put Memnite (mana value 0) from hand. Next of Kin returns attached to Memnite.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Next of Kin
+Memnite
+Doom Blade
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: G)
+Bot1.Hand.Next of Kin.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Hand.Doom Blade.Cast(Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Next of Kin.AttachedTo = Memnite
+Bot1.Command = Isamaru, Hound of Konda
