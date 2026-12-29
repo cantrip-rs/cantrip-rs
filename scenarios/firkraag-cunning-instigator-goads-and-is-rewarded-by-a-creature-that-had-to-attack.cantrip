@@ -1,0 +1,78 @@
+# Firkraag, Cunning Instigator and two Dragon Hatchlings attack, two of them Bot2 and one Bot3: one trigger for each opponent attacked
+# (CR 603.2c), each goading a creature that player controls. Firkraag itself did not have to attack, so its damage gives nothing.
+# On Bot2's turn the goaded Grizzly Bears attack Bot3, an opponent of Bot1: a +1/+1 counter and a card. The Memnite beside them did
+# not have to attack and gives nothing, though it deals combat damage to the same player.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Dragon Hatchling
+Dragon Hatchling
+Firkraag, Cunning Instigator
+Forest
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Grizzly Bears
+Memnite
+Swamp x20
+
+[Bot3 Deck]
+Ornithopter
+Plains x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Firkraag, Cunning Instigator.Cast(Mana: short)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dragon Hatchling.Cast
+Bot1.Hand.Dragon Hatchling.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Firkraag, Cunning Instigator.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Firkraag, Cunning Instigator > Bot2; Dragon Hatchling#1 > Bot2; Dragon Hatchling#2 > Bot3)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+? Stack.Count = 2
+[T4 Bot1.Main2]
+? Bot2.Life = 17
+? Bot1.Battlefield.Firkraag, Cunning Instigator.Counters.PlusOnePlusOne = (absent)
+? Bot3.Battlefield.Ornithopter.GoadedBy = Bot1
+[T5 Bot2.Main1]
+? Bot1.Hand.Count = 3
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Grizzly Bears > Bot3; Memnite > Bot3)
+[T5 Bot2.Main2]
+
+[Expect]
+Turn = 5
+Bot3.Life = 17
+Bot1.Battlefield.Firkraag, Cunning Instigator.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Firkraag, Cunning Instigator.Power = 4
+Bot1.Battlefield.Firkraag, Cunning Instigator.Toughness = 4
+Bot1.Battlefield.Firkraag, Cunning Instigator.Subtypes = Dragon
+Bot1.Hand.Count = 4

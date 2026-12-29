@@ -1,0 +1,71 @@
+# Firkraag, Cunning Instigator under Bot2's Trove of Temptation: Bot1 must attack with at least one creature, and Memnite, which
+# attacks alone, did not itself have to (the 2022-06-10 ruling), so its combat damage to Bot2 gives nothing. Juggernaut, which
+# attacks each combat if able, had to: Firkraag gets a +1/+1 counter and Bot1 draws. The damage of Bot2's own Juggernaut to Bot1 is
+# to no opponent of Bot1's.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Firkraag, Cunning Instigator
+Memnite
+Juggernaut
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Trove of Temptation
+Juggernaut
+Swamp x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Trove of Temptation.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Firkraag, Cunning Instigator.Cast
+! Bot1.Attack()
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite)
+[T3 Bot1.Main2]
+? Bot2.Life = 19
+? Bot1.Battlefield.Firkraag, Cunning Instigator.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Juggernaut.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Juggernaut.Cast
+[T5 Bot1.Main1]
+? Bot1.Hand.Count = 2
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Juggernaut)
+[T5 Bot1.Main2]
+? Bot2.Life = 14
+? Bot1.Battlefield.Firkraag, Cunning Instigator.Counters.PlusOnePlusOne = 1
+? Bot1.Hand.Count = 3
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Juggernaut)
+[T6 Bot2.Main2]
+
+[Expect]
+Turn = 6
+Bot1.Life = 15
+Bot1.Battlefield.Firkraag, Cunning Instigator.Counters.PlusOnePlusOne = 1

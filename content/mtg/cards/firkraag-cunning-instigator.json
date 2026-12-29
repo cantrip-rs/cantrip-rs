@@ -1,0 +1,12 @@
+{
+  "name": "Firkraag, Cunning Instigator",
+  "manaCost": "{3}{U}{R}",
+  "type": "Legendary Creature — Dragon",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying, haste\nWhenever one or more Dragons you control attack an opponent, goad target creature that player controls.\nWhenever a creature deals combat damage to one of your opponents, if that creature had to attack this combat, you put a +1/+1 counter on Firkraag and you draw a card.",
+  "keywords": [
+    "Flying",
+    "Haste"
+  ]
+}
