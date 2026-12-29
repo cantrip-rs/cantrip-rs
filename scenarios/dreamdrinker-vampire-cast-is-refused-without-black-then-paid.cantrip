@@ -1,0 +1,32 @@
+# Dreamdrinker Vampire {1}{B}: two Islands in play cannot cast it (no {B}, CR 601.2h), so it is refused. With a Swamp in play
+# it is cast with the Swamp for {B} and an Island for {1}, and the pool is empty after it resolves.
+
+[Bot1 Deck]
+Dreamdrinker Vampire
+Island x4
+Swamp x2
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Dreamdrinker Vampire.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Dreamdrinker Vampire.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Dreamdrinker Vampire.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Dreamdrinker Vampire.Power = 2
