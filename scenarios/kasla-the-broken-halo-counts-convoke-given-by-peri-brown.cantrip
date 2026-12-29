@@ -1,0 +1,57 @@
+# Kasla and Peri Brown ("the first historic spell you cast each turn has convoke"): on turn 7 Sol Ring is that spell, so Kasla triggers
+# and Bot1 draws Bonesplitter. Bonesplitter, the second historic spell of the turn, has no convoke, and she does not trigger.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Memnite x3
+Kasla, the Broken Halo
+Plains
+Peri Brown
+Sol Ring
+Bonesplitter
+Swamp x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Kasla, the Broken Halo.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3)
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Peri Brown.Cast
+Bot1.Pass
+? Stack.Count = 1
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Arrange(Bonesplitter; Swamp |)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+? Stack.Count = 1
+
+[Expect]
+Turn = 7
+Bot1.Hand.Count = 0
+Bot1.Battlefield.Bonesplitter.Tapped = false
