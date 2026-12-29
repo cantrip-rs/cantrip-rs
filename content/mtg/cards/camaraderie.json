@@ -1,0 +1,6 @@
+{
+  "name": "Camaraderie",
+  "manaCost": "{4}{G}{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain X life and draw X cards, where X is the number of creatures you control. Creatures you control get +1/+1 until end of turn."
+}
