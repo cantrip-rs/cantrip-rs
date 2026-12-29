@@ -1,0 +1,72 @@
+# Bot1 controls three Bobbleheads as the ability is activated, and Bot2 a Luck Bobblehead that counts for nothing. Disenchant destroys
+# Strength Bobblehead in response, and X, determined only as the ability resolves (the ruling), is 2.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Intelligence Bobblehead
+Strength Bobblehead
+Perception Bobblehead
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Luck Bobblehead
+Disenchant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Intelligence Bobblehead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Strength Bobblehead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Perception Bobblehead.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Luck Bobblehead.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Strength Bobblehead.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Perception Bobblehead.Activate(Ability: any color; Color: Red)
+Bot1.Battlefield.Intelligence Bobblehead.Activate(Ability: {5})
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Strength Bobblehead)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Strength Bobblehead = (absent)
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Library.Count = 16
+Bot1.Battlefield.Intelligence Bobblehead.Types = Artifact
+Bot1.Battlefield.Intelligence Bobblehead.Subtypes = Bobblehead
