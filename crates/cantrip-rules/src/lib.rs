@@ -448,6 +448,8 @@ mod draw_doubler_tests;
 #[cfg(test)]
 mod proliferate_doubler_tests;
 #[cfg(test)]
+mod instead_effects_tests;
+#[cfg(test)]
 mod effect_text_tests;
 #[cfg(test)]
 mod resolved_damage_rule_tests;

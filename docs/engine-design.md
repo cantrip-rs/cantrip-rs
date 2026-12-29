@@ -1848,6 +1848,10 @@ go to different players (`created_under_whom` splits the run). Neither changes w
 "whenever you create a token" and "if you would create" are the creator's, "if tokens would be created under your control" is the
 controller's.
 
+An effect that offers one of several ways to do the event ("you may instead create that many Cats or that many Dogs", Jinnie Fay)
+lists them in `ReplacementDef::alternatives` (`tokens_replaced_by_one_of`), each an `apply` of its own: the affected player says whether
+it applies, if it is optional, and then picks the way by the card's `labels`. It is one effect with one opportunity (CR 614.5).
+
 What an effect does besides reshaping the event is its `then`, and **when that is run is decided in one place, from the kind of
 event alone** (`ReplacementKind::more_done`); no card says it, and there is one way for a card to say what it does. A draw is one at
 a time, what replaced one completed before the next (CR 121.2, 614.11a), and a connive, an explore and a proliferate are each one

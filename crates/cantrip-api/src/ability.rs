@@ -1770,6 +1770,12 @@ pub const fn mana_type_replacement(types: fn(&dyn crate::Query, &Asker, ObjectId
     ReplacementDef { hint, kind: ReplacementKind::ManaProduction, mana_types: Some(types), ..ReplacementDef::BLANK }
 }
 
+/// "If you would create [tokens], instead create that many [of one kind] or that many [of another]" (CR 614.1a): one replacement whose
+/// controller chooses which of the `alternatives` it does as it applies (`ReplacementDef::alternatives`).
+pub const fn tokens_replaced_by_one_of(applies: ReplacementApplies, alternatives: &'static [ReplacementApply], hint: &'static str) -> ReplacementDef {
+    ReplacementDef { hint, kind: ReplacementKind::TokenCreation, applies, alternatives, ..ReplacementDef::BLANK }
+}
+
 /// A printed total-quantity condition and fixed replacement output, shared by Damping
 /// Sphere and Contamination. Both play and capability evaluation execute this contract.
 pub const fn fixed_mana_replacement(minimum: u32, source: crate::ManaReplacementSource, mana: Mana, amount: u32, hint: &'static str) -> ReplacementDef {
