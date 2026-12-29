@@ -1,0 +1,53 @@
+# Repay in Kind (CR 119.5): Bot2's Platinum Emperion keeps its life total at 20; Bot3 still goes from 18 to 15, the lowest,
+# which is Bot1's.
+
+[Life]
+Bot1: 15
+Bot2: 20
+Bot3: 18
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Repay in Kind
+Island x12
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Platinum Emperion
+Island x12
+
+[Bot3 Deck]
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Platinum Emperion.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Repay in Kind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 15
+Bot2.Life = 20
+Bot3.Life = 15

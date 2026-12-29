@@ -1,0 +1,6 @@
+{
+  "name": "Repay in Kind",
+  "manaCost": "{5}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Each player's life total becomes the lowest life total among all players."
+}

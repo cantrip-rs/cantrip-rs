@@ -1,0 +1,37 @@
+# Repay in Kind (CR 119.5): three players at 15, 9 and 20 all end at 9, the lowest, the caster losing too.
+
+[Life]
+Bot1: 15
+Bot2: 9
+Bot3: 20
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Repay in Kind
+Island
+Island x10
+
+[Bot2 Deck]
+Island x10
+
+[Bot3 Deck]
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: B)
+Bot1.Battlefield.Black Lotus.Activate(Color: B)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Repay in Kind.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 9
+Bot2.Life = 9
+Bot3.Life = 9
