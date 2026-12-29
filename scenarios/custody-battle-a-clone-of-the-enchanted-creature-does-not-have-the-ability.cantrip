@@ -1,0 +1,52 @@
+# Custody Battle grants its ability, which is not a copiable value (CR 707.2): Bot1's Clone of the enchanted Memnite has none.
+# In Bot2's upkeep only the Memnite's ability triggers, and in Bot1's upkeep nothing does.
+
+[Bot1 Deck]
+Gleemox x6
+Custody Battle
+Clone
+Island x30
+
+[Bot2 Deck]
+Memnite
+Forest
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Custody Battle.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Memnite.Power = 1
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+[T5 Bot1.Upkeep]
+? Stack.Count = 0
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield = Memnite
+Bot2.Graveyard = Forest
