@@ -1,0 +1,8 @@
+{
+  "name": "Cyberman Patrol",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Cyberman",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Artifact creatures you control have afflict 3. (Whenever a creature with afflict 3 becomes blocked, defending player loses 3 life.)"
+}

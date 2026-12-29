@@ -1,0 +1,83 @@
+# Cyberman Patrol (CR 702.130a-b). Two Patrols: each artifact creature you control has afflict 3 twice. One Patrol and a Memnite attack with Grizzly Bears:
+# the Patrol blocked by two creatures triggers once for each instance, the Memnite's two instances too, the Bears none: Bot2 loses 6 and 6.
+# Bot2's own Yotian Soldier has none: the other Patrol blocks it on turn 6 and nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Cyberman Patrol
+Cyberman Patrol
+Memnite
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Omniscience
+Memnite
+Memnite
+Memnite
+Memnite
+Yotian Soldier
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Cyberman Patrol.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Cyberman Patrol.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Cyberman Patrol#1 > Bot2; Memnite > Bot2; Grizzly Bears > Bot2)
+Bot2.Block(Memnite#1 > Cyberman Patrol; Memnite#2 > Cyberman Patrol; Memnite#3 > Memnite; Memnite#4 > Grizzly Bears)
+[T3 Bot1.DeclareBlockers]
+Bot1.Pass
+? Stack.Count = 4
+Bot2.Pass
+? Stack.Count = 3
+[T3 Bot1.Main2]
+? Bot2.Life = 8
+[T4 Bot2.Main1]
+Bot2.Hand.Yotian Soldier.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+[T6 Bot2.Main1]
+Bot2.Attack(Yotian Soldier > Bot1)
+Bot1.Block(Cyberman Patrol > Yotian Soldier)
+[T6 Bot2.DeclareBlockers]
+? Stack.Count = 0
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 8
+Stack.Count = 0
