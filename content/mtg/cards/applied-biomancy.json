@@ -1,0 +1,6 @@
+{
+  "name": "Applied Biomancy",
+  "manaCost": "{G}{U}",
+  "type": "Instant",
+  "oracleText": "Choose one or both —\n• Target creature gets +1/+1 until end of turn.\n• Return target creature to its owner's hand."
+}
