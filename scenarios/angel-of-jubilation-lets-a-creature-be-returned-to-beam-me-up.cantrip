@@ -1,0 +1,46 @@
+# Returning a creature to beam me up is no sacrifice: with Angel of Jubilation on the battlefield, Open Communications is
+# cast from the graveyard, Ornithopter going back to its owner's hand.
+
+[Bot1 Deck]
+Open Communications
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Angel of Jubilation
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Open Communications.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angel of Jubilation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Graveyard.Open Communications.Cast(Ability: Beam me up)
+Bot1.Choose(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Open Communications
+Bot1.Hand.Ornithopter.Power = 0
+Bot1.Battlefield.Ornithopter = (absent)

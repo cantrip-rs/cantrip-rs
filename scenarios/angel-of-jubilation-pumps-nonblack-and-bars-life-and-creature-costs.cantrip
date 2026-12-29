@@ -1,0 +1,83 @@
+# Bot1's Angel gives its other nonblack creatures +1/+1. No player can pay life or sacrifice a creature as a cost (CR
+# 118.3): Bot1 can't cast Altar's Reap or pay Horizon Canopy's life, Bot2 can't sacrifice Blood Pet for mana. Horizon
+# Canopy's sacrifice of itself, a land, is still allowed. Then Sleight of Mind turns black into white: the Rats get +1/+1,
+# the Lions no longer do, and Bot2's black Blood Pet, not Bot1's, gets nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Angel of Jubilation
+Savannah Lions
+Typhoid Rats
+Memnite
+Horizon Canopy
+Mox Jet
+Altar's Reap
+Sleight of Mind
+Mox Sapphire
+Island x10
+
+[Bot2 Deck]
+Mox Jet
+Blood Pet
+Island
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angel of Jubilation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Horizon Canopy.Play
+! Bot1.Battlefield.Horizon Canopy.Activate(Ability: {G})
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Blood Pet.Cast
+Bot2.Pass
+Bot1.Pass
+! Bot2.Battlefield.Blood Pet.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Typhoid Rats.Cast
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Altar's Reap.Cast(Cost: short)
+? Bot1.Battlefield.Savannah Lions.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 2
+? Bot1.Battlefield.Typhoid Rats.Power = 1
+? Bot1.Battlefield.Angel of Jubilation.Power = 3
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Angel of Jubilation)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(White)
+? Bot1.Battlefield.Typhoid Rats.Power = 2
+? Bot1.Battlefield.Savannah Lions.Power = 2
+Bot1.Battlefield.Horizon Canopy.Activate(Ability: Sacrifice)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 20
+Bot1.Graveyard.Horizon Canopy.Colors.Count = 0
+Bot2.Battlefield.Blood Pet.Power = 1
+Bot1.Battlefield.Angel of Jubilation.Types = Creature
+Bot1.Battlefield.Angel of Jubilation.Subtypes = Angel
+Bot1.Battlefield.Angel of Jubilation.Toughness = 3

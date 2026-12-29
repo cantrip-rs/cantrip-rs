@@ -1,0 +1,11 @@
+{
+  "name": "Angel of Jubilation",
+  "manaCost": "{1}{W}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nOther nonblack creatures you control get +1/+1.\nPlayers can't pay life or sacrifice creatures to cast spells or activate abilities.",
+  "keywords": [
+    "Flying"
+  ]
+}

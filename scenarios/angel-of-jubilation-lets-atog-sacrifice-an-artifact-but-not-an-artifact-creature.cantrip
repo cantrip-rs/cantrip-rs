@@ -1,0 +1,46 @@
+# "Sacrifice an artifact" is paid with an artifact that is no creature only (the rulings): under Angel of Jubilation Atog
+# can't take Ornithopter, an artifact creature, but can take Mox Pearl.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Angel of Jubilation
+Atog
+Ornithopter
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Angel of Jubilation.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Atog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Atog.Activate
+! Bot1.Choose(Ornithopter)
+Bot1.Choose(Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Graveyard = Mox Pearl; Black Lotus
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield.Atog.Power = 4
+Bot1.Battlefield.Atog.Toughness = 5
