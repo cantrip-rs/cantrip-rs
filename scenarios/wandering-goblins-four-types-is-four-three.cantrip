@@ -1,0 +1,42 @@
+# Wandering Goblins ({2}{R}, 0/3; {3}: +1/+0 for each basic land type): Mountain, Island, Swamp and Forest are four types, so one activation makes it
+# a 4/3 until end of turn.
+
+[Bot1 Deck]
+Wandering Goblins
+Mountain
+Island
+Swamp
+Forest
+Mountain x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Wandering Goblins.Cast
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Wandering Goblins.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Wandering Goblins.Power = 4
+Bot1.Battlefield.Wandering Goblins.Toughness = 3
