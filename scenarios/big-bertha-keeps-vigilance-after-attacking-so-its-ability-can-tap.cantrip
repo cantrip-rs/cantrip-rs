@@ -1,0 +1,61 @@
+# Big Bertha (X = 2, 1/1 vigilance with 2 counters = 3/3) is cast on turn 5 with three Forests. On turn 7 she attacks Bot2 for 3 (20 to 17). Because
+# she has vigilance she is still untapped after combat, so her {1}{G}, {T} ability adds a third counter: 4/4 with 3 counters.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Big Bertha
+Forest
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Big Bertha.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Attackers]
+Bot1.Attack(Big Bertha > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Big Bertha.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Big Bertha.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Big Bertha.Power = 4
+Stack.Count = 0

@@ -1,0 +1,24 @@
+# Big Bertha ({X}{G}) is cast on turn 1 with X = 0 (one Forest): she enters with no counters and is a 1/1 with vigilance.
+
+[Bot1 Deck]
+Forest x3
+Big Bertha
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Big Bertha.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Big Bertha.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Big Bertha.Power = 1
+Stack.Count = 0
