@@ -1,0 +1,8 @@
+{
+  "name": "Specimen Collector",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Vedalken Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "When this creature enters, create a 1/1 green Squirrel creature token and a 0/3 blue Crab creature token.\nWhen this creature dies, create a token that's a copy of target token you control."
+}
