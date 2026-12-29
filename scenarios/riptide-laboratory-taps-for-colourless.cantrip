@@ -1,0 +1,17 @@
+# Riptide Laboratory: "{T}: Add {C}." (CR 605.1a). Played on turn 1 it taps for {C}.
+
+[Bot1 Deck]
+Riptide Laboratory
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Riptide Laboratory.Play
+Bot1.Battlefield.Riptide Laboratory.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Riptide Laboratory.Tapped = true
+Bot1.Life = 20

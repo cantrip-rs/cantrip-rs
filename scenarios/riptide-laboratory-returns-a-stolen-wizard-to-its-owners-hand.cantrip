@@ -1,0 +1,53 @@
+# Riptide Laboratory asks for a "Wizard you control" and returns it "to its owner's hand" (CR 108.3): on turn 3 Bot1 takes
+# Bot2's Jushi Apprentice with Control Magic and returns it with the Laboratory. It is in Bot2's hand, and Control Magic is in
+# its owner's graveyard (CR 704.5m).
+
+[Bot1 Deck]
+Riptide Laboratory
+Mox Sapphire
+Mox Pearl
+Black Lotus
+Control Magic
+Island
+Island x20
+
+[Bot2 Deck]
+Island
+Mox Sapphire
+Jushi Apprentice
+Island x20
+
+[Actions]
+Bot1.Hand.Riptide Laboratory.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Jushi Apprentice.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Jushi Apprentice)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Jushi Apprentice.Types = Creature
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Riptide Laboratory.Activate(Ability: {1}{U}, {T}; Bot1.Battlefield.Jushi Apprentice)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Hand.Jushi Apprentice.Subtypes = Human; Wizard
+Bot1.Hand.Jushi Apprentice = (absent)
+Bot1.Graveyard = Control Magic; Black Lotus

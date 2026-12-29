@@ -1,0 +1,49 @@
+# Artificial Evolution changes Wizard to Soldier in Riptide Laboratory's text (CR 612.2), so its ability reads "Return target
+# Soldier you control": on turn 3 Jushi Apprentice, a Wizard, is refused and Elite Vanguard, a Soldier, goes back to Bot1's
+# hand.
+
+[Bot1 Deck]
+Riptide Laboratory
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Jushi Apprentice
+Elite Vanguard
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Riptide Laboratory.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Elite Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Riptide Laboratory)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wizard)
+Bot1.Modes(Soldier)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jushi Apprentice.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Riptide Laboratory.Activate(Ability: {1}{U}, {T}; Bot1.Battlefield.Jushi Apprentice)
+Bot1.Battlefield.Riptide Laboratory.Activate(Ability: {1}{U}, {T}; Bot1.Battlefield.Elite Vanguard)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Elite Vanguard = (absent)
+Bot1.Hand.Elite Vanguard.Subtypes = Human; Soldier
+Bot1.Battlefield.Jushi Apprentice.Types = Creature
