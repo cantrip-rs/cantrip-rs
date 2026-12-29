@@ -1,0 +1,6 @@
+{
+  "name": "Renounce",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Sacrifice any number of permanents. You gain 2 life for each permanent sacrificed this way."
+}
