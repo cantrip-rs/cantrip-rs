@@ -1,0 +1,40 @@
+# Practical Research with a sorcery in hand: the mode "Discard an instant or sorcery card" is offered for Wrath of God, a sorcery (CR 608.2d).
+# Bot1 draws Wrath of God and Grizzly Bears, then chooses the one-card mode and discards Wrath of God, keeping four cards.
+
+[Bot1 Deck]
+Practical Research
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Plains
+Wrath of God
+Grizzly Bears
+Plains
+Plains
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Practical Research.Cast
+Bot1.Modes(Discard an instant or sorcery card)
+Bot1.Choose(Wrath of God)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Practical Research; Wrath of God
+Bot1.Hand.Count = 4
+Bot1.Library.Count = 10

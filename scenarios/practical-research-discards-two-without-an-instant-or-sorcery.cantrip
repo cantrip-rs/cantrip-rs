@@ -1,0 +1,40 @@
+# Practical Research with no instant or sorcery card among the four drawn: Bot1 chooses "discard two cards" (CR 608.2d) and discards Grizzly
+# Bears and Forest, keeping the three Plains.
+
+[Bot1 Deck]
+Practical Research
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island
+Plains
+Grizzly Bears
+Plains
+Plains
+Forest
+Plains x10
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Practical Research.Cast
+Bot1.Modes(Discard two cards)
+Bot1.Choose(Grizzly Bears; Forest)
+[Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Practical Research; Forest; Grizzly Bears
+Bot1.Hand = Plains; Plains; Plains
+Bot1.Library.Count = 10
