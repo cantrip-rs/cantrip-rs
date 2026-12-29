@@ -1,0 +1,6 @@
+{
+  "name": "Tidy Conclusion",
+  "manaCost": "{3}{B}{B}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature. You gain 1 life for each artifact you control."
+}
