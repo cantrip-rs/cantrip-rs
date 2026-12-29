@@ -1,0 +1,72 @@
+# Detection Tower: Bot2 has hexproof (Leyline of Sanctity) and a Knight of Grace with hexproof from black. Neither can be targeted by Bot1's
+# Shock and Fatal Push until the Tower's second ability resolves; then both can, though the Tower has been sacrificed since. So can
+# Gladecover Scout, a creature with hexproof Bot2 casts later that turn (the ruling), which keeps its hexproof. On Bot1's next turn Bot2 is
+# safe again.
+
+[Bot1 Deck]
+Detection Tower
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Fatal Push
+Shock x2
+Zuran Orb
+Shock
+Island x20
+
+[Bot2 Deck]
+Leyline of Sanctity
+Leyline of Anticipation
+Gladecover Scout
+Knight of Grace
+Black Lotus
+Mox Emerald
+Island x20
+
+[Actions]
+Bot2.Accept
+Bot2.Accept
+Bot1.Hand.Detection Tower.Play
+Bot1.Battlefield.Detection Tower.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Knight of Grace.Cast
+Bot2.Hand.Mox Emerald.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Shock.Cast(Bot2)
+! Bot1.Hand.Fatal Push.Cast(Bot2.Battlefield.Knight of Grace)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Detection Tower.Activate(Ability: Until end of turn)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Detection Tower)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Gladecover Scout.Cast
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Gladecover Scout.Keywords = Hexproof
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fatal Push.Cast(Bot2.Battlefield.Knight of Grace)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Gladecover Scout)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Shock.Cast(Bot2)
+
+[Expect]
+Bot2.Graveyard = Gladecover Scout; Knight of Grace; Black Lotus

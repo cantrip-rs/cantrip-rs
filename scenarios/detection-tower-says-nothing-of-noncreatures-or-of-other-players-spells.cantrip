@@ -1,0 +1,64 @@
+# Detection Tower with three players. The rule is about creatures: Bot1 may target Bot3's Gladecover Scout with Shock, but not
+# Valgavoth's Lair, a hexproof enchantment land, with Disenchant. It is about Bot1's spells: Bot2 can target neither Bot3's Scout nor Bot1's.
+
+[Bot1 Deck]
+Detection Tower
+Mox Ruby
+Mox Pearl x2
+Black Lotus
+Gladecover Scout
+Disenchant
+Shock
+Shock
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Memnite
+Island x20
+
+[Bot3 Deck]
+Valgavoth's Lair
+Mox Emerald
+Gladecover Scout
+Island x20
+
+[Actions]
+Bot1.Hand.Detection Tower.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gladecover Scout.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot3.Main1]
+Bot3.Hand.Valgavoth's Lair.Play
+Bot3.Colors(Red)
+Bot3.Hand.Mox Emerald.Cast
+Bot3.Battlefield.Mox Emerald.Activate
+Bot3.Hand.Gladecover Scout.Cast
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Detection Tower.Activate(Ability: Until end of turn)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Hand.Disenchant.Cast(Bot3.Battlefield.Valgavoth's Lair)
+Bot1.Pass
+! Bot2.Hand.Shock.Cast(Bot3.Battlefield.Gladecover Scout)
+! Bot2.Hand.Shock.Cast(Bot1.Battlefield.Gladecover Scout)
+Bot2.Pass
+[T4 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot3.Battlefield.Gladecover Scout)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot3.Graveyard = Gladecover Scout
+Bot1.Battlefield.Gladecover Scout.Damage = 0
