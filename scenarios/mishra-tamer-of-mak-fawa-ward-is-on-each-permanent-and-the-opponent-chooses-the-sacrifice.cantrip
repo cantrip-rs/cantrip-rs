@@ -1,0 +1,67 @@
+# Mishra, Tamer of Mak Fawa: every permanent Bot1 controls has the ward, by control and not ownership (CR 702.21a). On turn 2 Bot2
+# Disenchants Bot1's Sol Ring, pays by sacrificing an Ornithopter it chooses among its permanents, and the Ring is destroyed. On turn 3
+# Bot1 takes Bot2's Hill Giant with Control Magic; Bot2's Murder on it is countered as Bot2 declines to pay.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Mishra, Tamer of Mak Fawa
+Sol Ring
+Control Magic
+Island x12
+
+[Bot2 Deck]
+Omniscience
+Hill Giant
+Ornithopter
+Disenchant
+Murder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Omniscience)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Mishra, Tamer of Mak Fawa.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast(Ability: Without paying)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.Sol Ring; Ability: Without paying)
+Bot2.Accept
+Bot2.Choose(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard.Sol Ring.Colors =
+? Bot2.Graveyard = Disenchant; Ornithopter
+[T3 Bot1.Main1]
+Bot1.Hand.Control Magic.Cast(Bot2.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Murder.Cast(Bot1.Battlefield.Hill Giant; Ability: Without paying)
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot2.Graveyard = Murder; Disenchant; Ornithopter
