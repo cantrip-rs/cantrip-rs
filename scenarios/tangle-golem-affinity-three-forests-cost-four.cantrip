@@ -1,0 +1,50 @@
+# Tangle Golem: "Affinity for Forests" (CR 702.41a) costs {1} less for each Forest its caster controls: {7} less three = {4}.
+# Bot1 controls three Forests when the Golem is cast; Bot2's two Forests do not count. With the three Forests alone (three mana)
+# the cast is refused one mana short. Mox Pearl then adds the fourth mana: the Golem is paid with exactly four, pool empty.
+
+[Bot1 Deck]
+Forest
+Forest
+Forest
+Mox Pearl
+Tangle Golem
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Forest
+Forest
+Island x18
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Tangle Golem.Cast(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tangle Golem.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tangle Golem.Types = Artifact; Creature
+Bot1.Battlefield.Tangle Golem.Power = 5
+Bot1.Battlefield.Tangle Golem.Toughness = 4
