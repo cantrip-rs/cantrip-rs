@@ -1,0 +1,11 @@
+{
+  "name": "Rampaging Aetherhood",
+  "manaCost": "{4}{G}",
+  "type": "Creature — Snake Hydra",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample, ward {2}\nAt the beginning of your upkeep, you get an amount of {E} (energy counters) equal to this creature's power. Then you may pay one or more {E}. If you do, put that many +1/+1 counters on this creature.",
+  "keywords": [
+    "Trample"
+  ]
+}

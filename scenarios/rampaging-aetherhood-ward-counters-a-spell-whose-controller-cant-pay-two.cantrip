@@ -1,0 +1,34 @@
+# Bot2's Terror leaves one of three mana: one short of {2}, so Terror is countered (CR 702.21a).
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Emerald
+Rampaging Aetherhood
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Terror
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampaging Aetherhood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Rampaging Aetherhood)
+Bot2.Pass
+Bot1.Pass
+! Bot2.PayCost
+[T2 Bot2.Main2]
+
+[Expect]
+Bot2.Graveyard = Terror; Black Lotus
+Bot1.Battlefield.Rampaging Aetherhood.Power = 4

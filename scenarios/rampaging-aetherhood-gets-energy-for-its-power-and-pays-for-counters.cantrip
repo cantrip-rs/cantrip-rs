@@ -1,0 +1,41 @@
+# On turn 3 it gives four energy; five can't be paid, three make it 7/7, which tramples over Ornithopter for 5. On turn 5 it gives seven, and Bot1
+# pays none of the eight.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Emerald
+Rampaging Aetherhood
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampaging Aetherhood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Upkeep]
+! Bot1.Number(5)
+Bot1.Number(3)
+? Bot1.Energy = 1
+? Bot1.Battlefield.Rampaging Aetherhood.Counters.PlusOnePlusOne = 3
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Rampaging Aetherhood > Bot2)
+Bot2.Block(Ornithopter > Rampaging Aetherhood)
+Bot1.AssignDamage(Rampaging Aetherhood > Ornithopter: 2; Rampaging Aetherhood > Bot2: 5)
+[T3 Bot1.Main2]
+? Bot2.Life = 15
+[T5 Bot1.Upkeep]
+Bot1.Number(0)
+? Bot1.Energy = 8
+
+[Expect]
+Bot1.Battlefield.Rampaging Aetherhood.Power = 7
