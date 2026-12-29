@@ -2380,6 +2380,21 @@ pub const fn ward_collect_evidence<const N: u32>(text: &'static str) -> AbilityD
     triggered(when(EventMask::BECAME_TARGET, ward_matches), ward_collect_evidence_effect::<N>, text).ward()
 }
 
+fn ward_blight_effect<const N: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let payer = PlayerId(item.data[0] as u8);
+    // A player with no creature can't blight and isn't asked (CR 701.68a, 118.12a).
+    if !g.may_pay_worded(g.item_asker(item, payer), ward_targeted_by(item), crate::blight::cost(N), crate::countered_unless_paid(item.subject))? {
+        ward_counter(g, item);
+    }
+    Ok(())
+}
+
+/// Ward--Blight N (CR 702.21a, 701.68a): "Whenever this becomes the target of a spell or ability an opponent controls, counter it
+/// unless that player blights N" - puts N -1/-1 counters on a creature they control. Auntie Ool, Cursewretch prints it with 2.
+pub const fn ward_blight<const N: u32>(text: &'static str) -> AbilityDef {
+    triggered(when(EventMask::BECAME_TARGET, ward_matches), ward_blight_effect::<N>, text).ward()
+}
+
 fn ward_waterbend_effect<const N: u8>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let payer = PlayerId(item.data[0] as u8);
     // The payer pays {N} and may tap their untapped artifacts and creatures, each for one generic mana of it (CR 701.67a-b).
