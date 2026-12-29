@@ -1,0 +1,46 @@
+# Molten Slagheap (CR 605.1a, 106.1b, 107.3): two storage counters are stored, each for {1} and {T}. Its mana ability has no {T}, so while the land
+# is tapped from storing the second counter, {1} from Mox Sapphire removes both and adds {B}{R}, never white or blue. Its {C} ability is used next turn.
+
+[Bot1 Deck]
+Molten Slagheap
+Mox Pearl
+Mox Sapphire
+Island
+Island
+Island
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Molten Slagheap.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Molten Slagheap.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Molten Slagheap.Activate(Ability: Put)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Molten Slagheap.Counters.Storage = 2
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Molten Slagheap.Activate(Ability: Remove; X: 2)
+Bot1.Choose(Confirm X)
+! Bot1.Colors(White)
+! Bot1.Colors(Blue)
+Bot1.Colors(Black; Red)
+? Bot1.Mana = {B}{R}
+? Bot1.Battlefield.Molten Slagheap.Counters.Storage = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Molten Slagheap.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield.Molten Slagheap.Tapped = true
