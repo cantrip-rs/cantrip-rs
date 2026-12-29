@@ -1,0 +1,8 @@
+{
+  "name": "Trench Behemoth",
+  "manaCost": "{5}{U}{U}",
+  "type": "Creature — Kraken",
+  "power": 7,
+  "toughness": 7,
+  "oracleText": "Return a land you control to its owner's hand: Untap this creature. It gains hexproof until end of turn.\nLandfall — Whenever a land you control enters, target creature an opponent controls attacks during its controller's next combat phase if able."
+}

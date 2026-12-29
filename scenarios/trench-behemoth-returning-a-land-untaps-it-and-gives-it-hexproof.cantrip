@@ -1,0 +1,66 @@
+# Trench Behemoth: "Return a land you control to its owner's hand: Untap this creature. It gains hexproof until end of turn"
+# (CR 118.3, 701.26b, 702.11b). On turn three Bot1 plays an Island (landfall targets Memnite). On turn five it attacks with
+# the Behemoth, tapping it, and returns the Island as the cost: the Behemoth is untapped and has hexproof.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Trench Behemoth
+Island
+Island x10
+
+[Bot2 Deck]
+Memnite
+Lightning Bolt
+Mountain
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Trench Behemoth.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Bot1)
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Trench Behemoth)
+Bot1.Battlefield.Trench Behemoth.Activate
+Bot1.Choose(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Trench Behemoth.Tapped = false
+
+[Expect]
+Bot1.Battlefield.Trench Behemoth.Tapped = false
+Bot1.Battlefield.Trench Behemoth.Keywords = Hexproof
