@@ -1,0 +1,42 @@
+# Remove: Bot2 attacks Bot1 with its Grizzly Bears on turn 6, so Bot1 has been attacked this step and may cast Remove on the attacker; the Bears return to Bot2's hand (CR 508.1, 400.3).
+
+[Bot1 Deck]
+Island
+Remove
+Island x18
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Attack(Grizzly Bears > Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Remove.Cast(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 6
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears = (absent)
+Bot1.Graveyard = Remove
+Bot2.Hand.Grizzly Bears.Colors = Green

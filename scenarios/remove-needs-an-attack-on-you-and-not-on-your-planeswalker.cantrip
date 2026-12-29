@@ -1,0 +1,41 @@
+# Remove: an attack on Bot1's Jace, the Mind Sculptor is no attack on Bot1 (CR 508.6), so with only Bot2's Memnite attacking Jace the
+# cast is refused.
+
+[Bot1 Deck]
+Gleemox x5
+Jace, the Mind Sculptor
+Remove
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Jace, the Mind Sculptor.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Memnite > Jace, the Mind Sculptor)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Remove.Cast(Bot2.Battlefield.Memnite)
+
+[Expect]
+Turn = 4
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Tapped = true
+Bot1.Graveyard.Count = 0
