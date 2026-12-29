@@ -1,0 +1,62 @@
+# Kindred Boon, Bear chosen: the changeling Universal Automaton is a Bear and gets a counter. Grizzly Bears, turned into an Elf
+# by Bot2's Artificial Evolution in response, is no longer a legal target (CR 608.2b) and gets none.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kindred Boon
+Grizzly Bears
+Universal Automaton
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Artificial Evolution
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kindred Boon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Kindred Boon.Activate(Bot1.Battlefield.Universal Automaton)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Universal Automaton.Keywords = Changeling; Indestructible
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Kindred Boon.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Bear)
+Bot2.Modes(Elf)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)

@@ -1,0 +1,58 @@
+# Kindred Boon, Bear chosen, puts a divinity counter on Grizzly Bears, which Artificial Evolution then turns into an Elf: the
+# counter keeps it indestructible whatever its type (the ruling). Bot2's Act of Treason takes it: the counter goes with it and
+# indestructible doesn't.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kindred Boon
+Grizzly Bears
+Black Lotus
+Black Lotus
+Black Lotus
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Act of Treason
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Kindred Boon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Kindred Boon.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bear)
+Bot1.Modes(Elf)
+? Bot1.Battlefield.Grizzly Bears.Keywords = Indestructible
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Counters.Divinity = 1
+Bot2.Battlefield.Grizzly Bears.Keywords = Haste
