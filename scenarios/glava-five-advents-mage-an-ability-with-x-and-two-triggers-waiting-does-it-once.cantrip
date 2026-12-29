@@ -1,0 +1,76 @@
+# Glava, Five-Advents Mage: "or activate an ability with {X} in its activation cost". Bot1 activates Helix Pinnacle's "{X}: Put X tower
+# counters on this enchantment" for X = 1 twice, and both activations trigger Glava. X of the second becomes 5; the first trigger,
+# resolving later, finds it done (CR 603.2h): 5 and 1, six counters. A third activation triggers nothing: seven. Bot2's own Helix
+# Pinnacle doesn't trigger Bot1's Glava.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Mox Emerald
+Mox Ruby
+Helix Pinnacle
+Forest x20
+
+[Bot2 Deck]
+Mox Emerald
+Mox Emerald
+Helix Pinnacle
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Helix Pinnacle.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Hand.Helix Pinnacle.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Battlefield.Helix Pinnacle.Activate(X: 1)
+Bot2.Choose(Confirm X)
+? Stack.Count = 1
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 1)
+Bot1.Choose(Confirm X)
+? Stack.Count = 2
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 1)
+Bot1.Choose(Confirm X)
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Helix Pinnacle.Counters.Tower = 5
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Helix Pinnacle.Counters.Tower = 6
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 1)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Helix Pinnacle.Counters.Tower = 7
+Bot2.Battlefield.Helix Pinnacle.Counters.Tower = 1

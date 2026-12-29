@@ -1,0 +1,51 @@
+# Glava, Five-Advents Mage: Farmer Cotton is cast for X = 0, and X becomes 5. "When this creature enters, create X 1/1 white Halfling
+# creature tokens and X Food tokens" reads the X of the spell it was (CR 107.3m): five of each. Bot1's Fireball, no permanent spell, has
+# {X} in its mana cost and triggers nothing: Bot2 takes 1.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Mox Emerald
+Mox Pearl
+Farmer Cotton
+Mox Ruby
+Fireball
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Farmer Cotton.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fireball.Cast(X: 1)
+Bot1.Target(Bot2)
+? Stack.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield = Farmer Cotton; Food Token; Food Token; Food Token; Food Token; Food Token; Glava, Five-Advents Mage; Halfling Token; Halfling Token; Halfling Token; Halfling Token; Halfling Token; Mox Emerald; Mox Emerald; Mox Pearl; Mox Ruby
+Bot2.Life = 19

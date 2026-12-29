@@ -1,0 +1,41 @@
+# Shark Typhoon is cycled for X = 0 with {1}{U}. Glava, Five-Advents Mage's ability resolves first, and X of the cycling ability becomes 5.
+# "When you cycle this card, create an X/X blue Shark" has that ability's X (CR 107.3e), read as it resolves: a 5/5.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Mox Sapphire
+Mox Ruby
+Shark Typhoon
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shark Typhoon.Activate(Ability: Cycling; X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Triggers(Shark Typhoon; Glava, Five-Advents Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Shark Token.Power = 5
+Bot1.Battlefield.Shark Token.Toughness = 5

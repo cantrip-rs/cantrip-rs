@@ -1,0 +1,53 @@
+# Glava, Five-Advents Mage: Bot2's Counterspell takes Endless One while Glava's ability waits. No X is left to change, so Bot1 is asked
+# nothing (CR 608.2d) and has done nothing this turn: the second Endless One triggers Glava again, and enters with five counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Endless One
+Endless One
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Endless One.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Endless One)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+Bot1.Hand.Endless One.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Endless One.Power = 5
+Bot1.Graveyard = Endless One; Black Lotus; Black Lotus

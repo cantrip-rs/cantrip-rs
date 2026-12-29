@@ -1,0 +1,54 @@
+# Glava, Five-Advents Mage: Walking Ballista {X}{X} is cast for X = 1 with two mana, mana value 2: Bot2's Disdainful Stroke, "counter
+# target spell with mana value 4 or greater", can't target it. Once Glava's ability has made X 5 its mana value is 10 (CR 202.3e), and
+# Disdainful Stroke counters it. Bot1 had no more mana than the two: what was paid doesn't change (the 2026-07-29 rulings).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Mox Ruby
+Mox Pearl
+Walking Ballista
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Sapphire
+Disdainful Stroke
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire#1.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+! Bot2.Hand.Disdainful Stroke.Cast(Stack.Walking Ballista)
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Hand.Disdainful Stroke.Cast(Stack.Walking Ballista)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Walking Ballista; Black Lotus; Black Lotus
+Bot2.Graveyard = Disdainful Stroke

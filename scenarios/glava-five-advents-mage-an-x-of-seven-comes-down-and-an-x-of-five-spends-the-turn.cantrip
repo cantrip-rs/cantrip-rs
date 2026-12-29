@@ -1,0 +1,71 @@
+# Glava, Five-Advents Mage: "you may have the value of X become 5" also lowers X: Endless One, cast for X = 7 on turn 3, enters with five
+# counters. On turn 9 one is cast for X = 5; saying yes has X become 5 all the same, which is the once each turn (CR 603.2h), so the
+# third, cast for X = 0, triggers nothing and dies.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Black Lotus
+Black Lotus
+Endless One
+Black Lotus
+Endless One
+Endless One
+Mox Ruby
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Endless One.Cast(X: 7)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Endless One.Counters.PlusOnePlusOne = 5
+Bot1.Hand.Black Lotus.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+[T9 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Endless One.Cast(X: 5)
+Bot1.Choose(Confirm X)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Endless One.Cast(X: 0)
+Bot1.Choose(Confirm X)
+? Stack.Count = 1
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Endless One#1.Counters.PlusOnePlusOne = 5
+Bot1.Battlefield.Endless One#2.Counters.PlusOnePlusOne = 5
+Bot1.Graveyard.Endless One.Colors.Count = 0

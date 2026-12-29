@@ -1,0 +1,8 @@
+{
+  "name": "Glava, Five-Advents Mage",
+  "manaCost": "{5}{G}{G}",
+  "type": "Legendary Creature — Human Wizard",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Whenever you cast a permanent spell with {X} in its mana cost or activate an ability with {X} in its activation cost that isn't a mana ability, you may have the value of X become 5. Do this only once each turn."
+}

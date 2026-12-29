@@ -1,0 +1,59 @@
+# Glava, Five-Advents Mage beside Rings of Brighthearth: both trigger on Helix Pinnacle's "{X}: Put X tower counters on this enchantment",
+# activated for X = 1. Glava's ability resolves first and X becomes 5; the copy Bot1 then pays {2} for has that X (CR 707.10), and the
+# two put ten counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Mox Emerald
+Helix Pinnacle
+Rings of Brighthearth
+Sol Ring
+Mox Ruby
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Helix Pinnacle.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Rings of Brighthearth.Cast
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Helix Pinnacle.Activate(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Triggers(Rings of Brighthearth; Glava, Five-Advents Mage)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Helix Pinnacle.Counters.Tower = 5
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Helix Pinnacle.Counters.Tower = 10

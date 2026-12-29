@@ -1,0 +1,46 @@
+# Glava, Five-Advents Mage: Hydroid Krasis, cast for X = 0, triggers beside her: "When you cast this spell, you gain half X life and draw
+# half X cards. Round down each time." Bot1 has Glava's ability resolve first (the 2026-07-29 rulings), so Krasis's reads an X of 5: 2
+# life, two cards, and Krasis enters with five +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Mox Emerald
+Mox Sapphire
+Hydroid Krasis
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Hydroid Krasis.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Triggers(Hydroid Krasis; Glava, Five-Advents Mage)
+? Bot1.Hand.Count = 0
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+? Bot1.Hand = Forest; Forest
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Hydroid Krasis.Counters.PlusOnePlusOne = 5

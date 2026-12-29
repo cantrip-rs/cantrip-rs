@@ -1,0 +1,50 @@
+# Rampaging War Mammoth, cycled for X = 1, targets up to one artifact, counted by the X there is as the trigger goes on the stack (CR 603.3d):
+# two are refused. Glava, Five-Advents Mage's ability resolves first and X of the cycling ability becomes 5; the target already chosen is
+# the only one, so Bot2's Sol Ring is destroyed and its Mox Ruby stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Black Lotus
+Mox Ruby
+Rampaging War Mammoth
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Rampaging War Mammoth.Activate(Ability: Cycling; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Triggers(Rampaging War Mammoth; Glava, Five-Advents Mage)
+! Bot1.Target(Bot2.Battlefield.Sol Ring; Bot2.Battlefield.Mox Ruby)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Sol Ring
+Bot2.Battlefield = Mox Ruby

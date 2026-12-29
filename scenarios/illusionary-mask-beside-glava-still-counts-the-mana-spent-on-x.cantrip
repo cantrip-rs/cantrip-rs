@@ -1,0 +1,68 @@
+# Illusionary Mask's ability costs {2} more for Bot2's Anointed Peacekeeper. Bot1 activates it for X = 0, paying {2}, and has Glava,
+# Five-Advents Mage make X 5. "The mana you spent on {X}" is still none, as what was paid doesn't change (the 2026-07-29 rulings):
+# Balduvian Bears, {1}{G}, can't be chosen, and Memnite, {0}, can.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Mox Emerald
+Mox Ruby
+Illusionary Mask
+Balduvian Bears
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Anointed Peacekeeper
+Mox Pearl
+Mox Pearl
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Illusionary Mask.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl#1.Activate
+Bot2.Battlefield.Mox Pearl#2.Activate
+Bot2.Battlefield.Mox Pearl#3.Activate
+Bot2.Hand.Anointed Peacekeeper.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Name(Illusionary Mask)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Illusionary Mask.Activate(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Balduvian Bears)
+Bot1.Choose(Memnite)
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield..FaceDownName = Memnite
+Bot1.Hand = Balduvian Bears

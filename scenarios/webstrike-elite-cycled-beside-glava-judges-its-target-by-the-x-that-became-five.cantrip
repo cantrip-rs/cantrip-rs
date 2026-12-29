@@ -1,0 +1,50 @@
+# Webstrike Elite, cycled for X = 1, targets Bot2's Sol Ring, mana value 1. Glava, Five-Advents Mage's ability resolves first and the X of
+# the cycling ability becomes 5: as "destroy up to one target artifact or enchantment with mana value X" resolves, Sol Ring is no
+# legal target any more (CR 608.2b, 107.3e), and it stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Glava, Five-Advents Mage
+Mox Emerald
+Mox Emerald
+Webstrike Elite
+Forest x20
+
+[Bot2 Deck]
+Mox Ruby
+Sol Ring
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Hand.Glava, Five-Advents Mage.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Sol Ring.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald#1.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Battlefield.Mox Emerald#3.Activate
+Bot1.Hand.Webstrike Elite.Activate(Ability: Cycling; X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Triggers(Webstrike Elite; Glava, Five-Advents Mage)
+Bot1.Target(Bot2.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[Bot1.Main2]
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Webstrike Elite; Black Lotus; Black Lotus
+Bot2.Battlefield = Mox Ruby; Sol Ring
