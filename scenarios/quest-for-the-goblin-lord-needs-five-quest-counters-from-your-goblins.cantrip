@@ -1,0 +1,85 @@
+# Quest for the Goblin Lord: a counter may go on it for each of Bot1's Goblins that enters (declined for one of the first
+# pair); Bot2's Goblin gives none. At four counters Bot1's creatures are unchanged; at five they get +2/+0 (an Ornithopter,
+# no Goblin, too, and it gives no counter) and Bot2's do not.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Black Lotus
+Quest for the Goblin Lord
+Krenko's Command
+Krenko's Command
+Raging Goblin
+Raging Goblin
+Ornithopter
+Mountain x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Quest for the Goblin Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Krenko's Command.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Hand.Krenko's Command.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Quest for the Goblin Lord.Counters.Quest = 3
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Quest for the Goblin Lord.Counters.Quest = 4
+? Bot1.Battlefield.Raging Goblin.Power = 1
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Ornithopter.Power = 2
+
+[Expect]
+Bot1.Battlefield.Quest for the Goblin Lord.Counters.Quest = 5
+Bot1.Battlefield.Goblin Token#1.Power = 3
+Bot1.Battlefield.Goblin Token#1.Toughness = 1
+Bot2.Battlefield.Raging Goblin.Power = 1
