@@ -1,0 +1,54 @@
+# Into Thin Air: "Affinity for artifacts" (CR 702.41a) and "Return target artifact to its owner's hand" (CR 608.2b).
+# Bot1's two Moxen make the cost {5}{U} less two, {3}{U}: four mana. Turn 3 Bot1 has two Moxen and one Island in play: three sources,
+# one short, refused (Bot2's Mox Jet does not count: with it the cost would be three, payable). Turn 5 Bot1 has four sources and pays
+# exactly; a land is refused as the target, then Bot2's Mox Jet is returned to Bot2's hand (pool empty).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Island
+Into Thin Air
+Island
+Island
+Island
+Island x18
+
+[Bot2 Deck]
+Mox Jet
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Into Thin Air.Cast(Bot2.Battlefield.Mox Jet; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island#2.Activate
+! Bot1.Hand.Into Thin Air.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Into Thin Air.Cast(Bot2.Battlefield.Mox Jet)
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Hand = Mox Jet; Island; Island; Island; Island; Island; Island; Island
+Bot2.Battlefield.Mox Jet = (absent)
+Bot2.Life = 20
