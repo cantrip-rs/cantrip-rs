@@ -1971,6 +1971,17 @@ pub fn create_a_3_3_elephant(g: &mut dyn Game, item: &StackItem) -> Result<(), S
     Ok(())
 }
 
+/// The 4/4 white Angel Warrior creature token with flying and vigilance (CR 111.4). Starnheim Unleashed and Firja's Retribution
+/// make it.
+pub static ANGEL_WARRIOR: CardDef = CardDef {
+    colors: Some(ColorSet::of(Color::White)),
+    types: TypeSet::of(&[CardType::Creature]),
+    power: Some(4),
+    toughness: Some(4),
+    keywords: Keywords::of(&[Keyword::Flying, Keyword::Vigilance]),
+    ..token!(Angel Warrior)
+};
+
 /// The 3/2 colorless Eldrazi Horror creature token (CR 111.4). Wharf Infiltrator and Hanweir, the Writhing Township make it.
 pub static ELDRAZI_HORROR: CardDef = CardDef {
     colors: Some(ColorSet::NONE),
