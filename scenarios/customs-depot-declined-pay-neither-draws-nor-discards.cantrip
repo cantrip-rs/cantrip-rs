@@ -1,0 +1,43 @@
+# Customs Depot: "you may pay {1}. If you do, ...". Same turn 1 as the paying scenario, but Bot1 declines the {1}: no draw, no discard.
+# Hand stays Forest and Plains, the library is untouched, and the graveyard stays empty.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Customs Depot
+Memnite
+Forest
+Plains
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Customs Depot.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot1.Hand = Forest; Plains
+Bot1.Graveyard.Count = 0
+Bot1.Library.Count = 21
