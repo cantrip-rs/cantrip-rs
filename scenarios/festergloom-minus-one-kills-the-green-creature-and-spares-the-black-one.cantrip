@@ -1,0 +1,56 @@
+# Festergloom (-1/-1 to nonblack creatures) on turn 5. Bot2's Llanowar Elves (green 1/1) dies. Bot1's Ornithopter (colorless
+# 0/2) is nonblack, so it becomes -1/1 and lives. Bot1's Dark Confidant (black 2/1) is not affected and stays 2/1.
+[Bot1 Deck]
+Swamp x2
+Dark Confidant
+Ornithopter
+Festergloom
+Swamp x2
+Swamp x20
+
+[Bot2 Deck]
+Forest x2
+Llanowar Elves
+Forest x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest#1.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Dark Confidant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Festergloom.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard.Llanowar Elves.Power = 1
+? Bot1.Battlefield.Ornithopter.Power = -1
+? Bot1.Battlefield.Ornithopter.Toughness = 1
+? Bot1.Battlefield.Dark Confidant.Power = 2
+? Bot1.Battlefield.Dark Confidant.Toughness = 1
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Ornithopter.Power = 0
+? Bot1.Battlefield.Ornithopter.Toughness = 2
+
+[Expect]
+Bot2.Graveyard.Llanowar Elves.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 2
+Bot1.Battlefield.Dark Confidant.Toughness = 1
