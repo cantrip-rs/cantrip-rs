@@ -1,0 +1,42 @@
+# Automated Artificer: "{T}: Add {C}. Spend this mana only to activate an ability or cast an artifact spell." Cast on turn three for {2}
+# from pooled mana. On turn five its {C} pays the {1} of Sol Ring, an artifact spell, and the pool is empty.
+
+[Bot1 Deck]
+Island
+Mox Emerald
+Automated Artificer
+Sol Ring
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Automated Artificer.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Automated Artificer.Activate
+? Bot1.Mana = {C} (AnyOf(ArtifactSpells+Abilities))
+Bot1.Hand.Sol Ring.Cast
+
+[Expect]
+Bot1.Mana =
+Bot1.Battlefield = Automated Artificer; Island; Mox Emerald; Plains; Sol Ring

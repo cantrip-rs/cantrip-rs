@@ -1,0 +1,8 @@
+{
+  "name": "Automated Artificer",
+  "manaCost": "{2}",
+  "type": "Artifact Creature — Artificer",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "{T}: Add {C}. Spend this mana only to activate an ability or cast an artifact spell."
+}
