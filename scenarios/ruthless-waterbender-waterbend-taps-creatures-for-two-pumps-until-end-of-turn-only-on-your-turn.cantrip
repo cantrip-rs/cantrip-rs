@@ -1,0 +1,45 @@
+# Ruthless Waterbender: "Waterbend {2}: This creature gets +1/+1 until end of turn. Activate only during your turn." (CR 701.67).
+# Memnite and Ornithopter pay both of the {2}, leaving two Moxen untapped. On Bot2's turn the pump has ended and it is refused
+# though those Moxen could pay.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Ruthless Waterbender
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Ruthless Waterbender.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ruthless Waterbender.Activate(Convoke: Memnite, Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ruthless Waterbender.Power = 2
+? Bot1.Battlefield.Ruthless Waterbender.Toughness = 4
+? Bot1.Battlefield.Memnite.Tapped = true
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+[T2 Bot2.Upkeep]
+! Bot1.Battlefield.Ruthless Waterbender.Activate
+
+[Expect]
+Turn = 2
+Bot1.Battlefield.Ruthless Waterbender.Power = 1
+Bot1.Battlefield.Ruthless Waterbender.Toughness = 3
