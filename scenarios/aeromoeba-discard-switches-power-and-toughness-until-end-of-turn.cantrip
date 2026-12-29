@@ -1,0 +1,46 @@
+# Aeromoeba (2/4 flying, {3}{U}) is cast on turn 1 with Black Lotus (UUU) and an Island. On turn 3 Bot1 discards a Swamp for the cost
+# (CR 602.2, 701.9a) and the Aeromoeba is 4/2 once the ability resolves (CR 613.4d, 611.2a); on turn 4 it is 2/4 again.
+
+[Bot1 Deck]
+Black Lotus
+Aeromoeba
+Island x4
+Swamp
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Aeromoeba.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Aeromoeba.Activate
+Bot1.Choose(Swamp)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Aeromoeba.Power = 4
+? Bot1.Battlefield.Aeromoeba.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Aeromoeba.Power = 2
+Bot1.Battlefield.Aeromoeba.Toughness = 4
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Swamp; Black Lotus

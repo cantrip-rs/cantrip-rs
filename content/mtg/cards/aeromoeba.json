@@ -1,0 +1,11 @@
+{
+  "name": "Aeromoeba",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Elemental Beast",
+  "power": 2,
+  "toughness": 4,
+  "oracleText": "Flying\nDiscard a card: Switch this creature's power and toughness until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
