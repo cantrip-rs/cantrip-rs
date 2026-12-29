@@ -1,0 +1,25 @@
+# On turn 3 Bot1 can't declare no attackers while Kill-Suit Cultist is able to attack (CR 508.1d).
+
+[Bot1 Deck]
+Mox Ruby
+Kill-Suit Cultist
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Kill-Suit Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack()
+Bot1.Attack(Kill-Suit Cultist > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 19

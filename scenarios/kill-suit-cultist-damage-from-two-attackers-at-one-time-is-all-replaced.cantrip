@@ -1,0 +1,65 @@
+# Bot2's Darksteel Myr attacks on turn 4 and Bot1's two Hill Giants block it. They would deal 3 damage each at one
+# time (CR 510.2): that is the next time damage would be dealt to the Myr, and none of the 6 is dealt.
+
+[Bot1 Deck]
+Black Lotus x4
+Hill Giant x2
+Kill-Suit Cultist
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Darksteel Myr
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Kill-Suit Cultist.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Darksteel Myr.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Kill-Suit Cultist > Bot2)
+Bot2.Block()
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Kill-Suit Cultist.Activate(Bot2.Battlefield.Darksteel Myr)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Darksteel Myr > Bot1)
+Bot1.Block(Hill Giant > Darksteel Myr; Hill Giant#2 > Darksteel Myr)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot2.Battlefield.Darksteel Myr.Damage = 0
+Bot2.Battlefield.Darksteel Myr.Tapped = true
