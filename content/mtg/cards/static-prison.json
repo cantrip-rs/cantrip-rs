@@ -1,0 +1,6 @@
+{
+  "name": "Static Prison",
+  "manaCost": "{W}",
+  "type": "Enchantment",
+  "oracleText": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield. You get {E}{E} (two energy counters).\nAt the beginning of your first main phase, sacrifice this enchantment unless you pay {E}."
+}
