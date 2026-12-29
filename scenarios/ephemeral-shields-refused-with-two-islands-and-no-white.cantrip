@@ -1,0 +1,38 @@
+# Ephemeral Shields costs {1}{W}: with two Islands and no white source, Bot1's response to Lightning Bolt is refused, so the Bolt kills the Memnite.
+
+[Bot1 Deck]
+Island
+Ephemeral Shields
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+? Stack = Lightning Bolt
+! Bot1.Hand.Ephemeral Shields.Cast(Memnite; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Lightning Bolt

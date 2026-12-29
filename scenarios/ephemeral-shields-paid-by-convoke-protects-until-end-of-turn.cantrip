@@ -1,0 +1,44 @@
+# Ephemeral Shields ({1}{W}, convoke): on turn 4 Savannah Lions pays {W} and a Memnite {1}, and the other Memnite survives Lightning Bolt.
+# On turn 6 it is no longer indestructible and the second Bolt destroys it. Two Memnites alone can't pay the {W}.
+
+[Bot1 Deck]
+Plains
+Savannah Lions
+Memnite x2
+Ephemeral Shields
+Island x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt x2
+Island
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+! Bot1.Hand.Ephemeral Shields.Cast(Memnite#1; Convoke: Memnite#1, Memnite#2; Mana: short)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+Bot1.Hand.Ephemeral Shields.Cast(Bot1.Battlefield.Memnite#1; Convoke: Savannah Lions, Memnite#2)
+[T4 Bot2.Main2]
+? Bot1.Battlefield.Memnite#1.Damage = 3
+? Bot1.Battlefield.Memnite#1.Keywords = Indestructible
+[T6 Bot2.Main1]
+? Bot1.Battlefield.Memnite#1.Keywords = (absent)
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite#1)
+
+[Expect]
+Turn = 6
+Bot1.Graveyard = Memnite; Ephemeral Shields
+Bot1.Battlefield.Memnite#2 = (absent)
