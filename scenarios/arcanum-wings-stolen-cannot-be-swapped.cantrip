@@ -1,0 +1,58 @@
+# Arcanum Wings controlled by a player who doesn't own them: "If either half of the exchange can't be completed, the ability has
+# no effect" (CR 702.65b). Bot2 has taken Bot1's Wings with Confiscate and activates aura swap with a Holy Strength in hand: the
+# Wings could only go to Bot1's hand, so nothing happens.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite
+Arcanum Wings
+Island x30
+
+[Bot2 Deck]
+Gleemox x5
+Confiscate
+Holy Strength
+Island
+Gleemox
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arcanum Wings.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Confiscate.Cast(Bot1.Battlefield.Arcanum Wings)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Arcanum Wings.AttachedTo = Memnite
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Arcanum Wings.Activate
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+! Bot2.Choose
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield.Arcanum Wings.AttachedTo = Memnite
+Bot2.Battlefield.Confiscate.AttachedTo = Arcanum Wings
+Bot2.Hand = Holy Strength; Island; Island

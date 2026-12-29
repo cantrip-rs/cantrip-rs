@@ -1,0 +1,48 @@
+# Arcanum Wings, "If on resolution, half the exchange can't be completed (such as if the only Aura in your hand can't enchant
+# the permanent), nothing happens." (2007-05-01). Wild Growth enchants a land, so it can't be chosen, and the Wings stay. With
+# Flight in hand too, on turn 5, that can be.
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Arcanum Wings
+Wild Growth
+Flight
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arcanum Wings.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcanum Wings.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Wild Growth
+? Bot1.Battlefield.Arcanum Wings.AttachedTo = Memnite
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcanum Wings.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Wild Growth)
+Bot1.Choose(Flight)
+
+[Expect]
+Bot1.Battlefield.Flight.AttachedTo = Memnite
+Bot1.Battlefield.Wild Growth = (absent)
+Bot1.Hand = Wild Growth; Arcanum Wings

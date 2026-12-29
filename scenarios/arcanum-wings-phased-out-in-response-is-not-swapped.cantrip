@@ -1,0 +1,50 @@
+# Arcanum Wings phased out in response: Bot2's Slip Out the Back phases out the Memnite and the Wings on it, which are treated
+# as though they don't exist (CR 702.26b), so nothing is exchanged. On Bot1's next turn both are back and the Holy Strength is
+# still in hand.
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Arcanum Wings
+Holy Strength
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Slip Out the Back
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arcanum Wings.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcanum Wings.Activate
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Slip Out the Back.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.PhasedOut = Memnite; Arcanum Wings
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+? Stack.Count = 0
+? Bot1.Hand = Holy Strength
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Arcanum Wings.AttachedTo = Memnite
+Bot1.Hand = Holy Strength; Island

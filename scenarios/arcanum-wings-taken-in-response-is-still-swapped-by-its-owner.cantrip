@@ -1,0 +1,54 @@
+# Arcanum Wings taken in response: Bot2's Aura Graft takes control of the Wings and moves them to Bot2's Ornithopter. Bot1,
+# whose ability it is, still owns both cards, and that is all an exchange between two zones asks (CR 701.12d): the Holy Strength
+# enters under Bot1's control attached to the Ornithopter, and the Wings go to Bot1's hand.
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Arcanum Wings
+Holy Strength
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Ornithopter
+Aura Graft
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arcanum Wings.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcanum Wings.Activate
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Aura Graft.Cast(Bot1.Battlefield.Arcanum Wings)
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Bot2.Battlefield.Ornithopter)
+? Bot2.Battlefield.Arcanum Wings.AttachedTo = Ornithopter
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Holy Strength)
+
+[Expect]
+Bot1.Battlefield.Holy Strength.AttachedTo = Ornithopter
+Bot2.Battlefield.Ornithopter.Power = 1
+Bot2.Battlefield.Arcanum Wings = (absent)
+Bot1.Hand = Arcanum Wings

@@ -1,0 +1,48 @@
+# Arcanum Wings, aura swap {2}{U} (CR 702.65a): the Memnite has flying. Bot1 exchanges the Wings with the Holy Strength in hand,
+# which enters attached to the Memnite as the Wings go to Bot1's hand. Neither the Memnite in hand, no Aura, nor two Auras can
+# be chosen.
+
+[Bot1 Deck]
+Gleemox x5
+Memnite
+Arcanum Wings
+Holy Strength
+Memnite
+Flight
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Arcanum Wings.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = Flying
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Arcanum Wings.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Memnite)
+! Bot1.Choose(Holy Strength; Flight)
+Bot1.Choose(Holy Strength)
+? Bot1.Hand = Memnite; Flight; Arcanum Wings
+
+[Expect]
+Bot1.Battlefield.Holy Strength.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 3
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Graveyard.Count = 0
