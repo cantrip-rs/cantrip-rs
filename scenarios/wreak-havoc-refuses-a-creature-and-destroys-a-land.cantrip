@@ -1,0 +1,55 @@
+# Wreak Havoc: "Destroy target artifact or land." On turn three Bot1 has {2}{R}{G} ready. Bot2's Savannah Lions is refused (creature, neither artifact nor land),
+# and Bot2's Plains is the legal target. Bot2 keeps Mox Jet, which is not targeted (CR 115.1).
+
+[Bot1 Deck]
+Wreak Havoc
+Mox Ruby
+Mox Emerald
+Mox Pearl
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Savannah Lions
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Wreak Havoc.Cast(Bot2.Battlefield.Savannah Lions)
+Bot1.Hand.Wreak Havoc.Cast(Bot2.Battlefield.Plains)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot2.Graveyard = Plains
+Bot2.Battlefield = Mox Jet; Savannah Lions
+Bot2.Battlefield.Count = 2
