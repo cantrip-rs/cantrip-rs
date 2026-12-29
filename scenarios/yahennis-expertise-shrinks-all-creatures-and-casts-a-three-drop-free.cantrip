@@ -1,0 +1,62 @@
+# All creatures get -3/-3, both players'. The free cast is made before state-based actions: Disfigure may target the
+# Bot2 Memnite that has toughness -2. A mana value of 3 (Glorious Anthem) is allowed, one of 4 (Hill Giant) is not, and the
+# cast is free.
+
+[Variant]
+Bot1: hand 14; maximum 30
+Bot2: hand 9
+
+[Bot1 Deck]
+Gleemox x8
+Yahenni's Expertise x2
+Disfigure
+Glorious Anthem
+Hill Giant
+Island x30
+
+[Bot2 Deck]
+Memnite
+Grizzly Bears
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Yahenni's Expertise.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Hill Giant)
+Bot1.Choose(Disfigure)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Memnite; Forest; Forest
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Yahenni's Expertise.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Glorious Anthem)
+? Stack.Count = 1
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Glorious Anthem.ManaValue = 3
+Bot1.Graveyard.Count = 3

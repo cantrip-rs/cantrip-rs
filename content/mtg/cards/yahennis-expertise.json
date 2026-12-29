@@ -1,0 +1,6 @@
+{
+  "name": "Yahenni's Expertise",
+  "manaCost": "{2}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "All creatures get -3/-3 until end of turn.\nYou may cast a spell with mana value 3 or less from your hand without paying its mana cost."
+}
