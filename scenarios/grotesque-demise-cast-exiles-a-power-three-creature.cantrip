@@ -1,0 +1,51 @@
+# Grotesque Demise {2}{B} (instant): "Exile target creature with power 3 or less." Bot2's Centaur Courser (power 3, the limit itself) is exiled on turn 7.
+
+[Bot1 Deck]
+Mox Jet
+Grotesque Demise
+Plains
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Forest
+Forest
+Centaur Courser
+Forest
+Forest
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Centaur Courser.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Grotesque Demise.Cast(Bot2.Battlefield.Centaur Courser)
+
+[Expect]
+Stack.Count = 0
+Exile = Centaur Courser
+Bot1.Graveyard = Grotesque Demise
+Bot2.Battlefield.Count = 3
