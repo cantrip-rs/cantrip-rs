@@ -1,0 +1,46 @@
+# Azorius Keyrune: {W}{U} makes it a 2/2 white and blue Bird artifact creature with flying until end of turn (CR 205.1b, 611.2a). Mox
+# Pearl pays {W} and Mox Sapphire, cast on turn 3, pays {U}; the ability resolves and the Keyrune attacks past Bot2's Memnite, which cannot
+# block it (it has no flying). On turn 4 it is a colorless artifact again.
+
+[Bot1 Deck]
+Black Lotus
+Azorius Keyrune
+Mox Pearl
+Island x4
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Azorius Keyrune.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Azorius Keyrune.Activate(Ability: becomes)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azorius Keyrune.Power = 2
+? Bot1.Battlefield.Azorius Keyrune.Toughness = 2
+? Bot1.Battlefield.Azorius Keyrune.Colors = Blue; White
+? Bot1.Battlefield.Azorius Keyrune.Subtypes = Bird
+? Bot1.Battlefield.Azorius Keyrune.Types = Artifact; Creature
+Bot1.Attack(Azorius Keyrune > Bot2)
+! Bot2.Block(Memnite > Azorius Keyrune)
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Azorius Keyrune.Types = Artifact
+? Bot1.Battlefield.Azorius Keyrune.Colors = (absent)
+
+[Expect]
+Turn = 4
+Bot2.Life = 18
