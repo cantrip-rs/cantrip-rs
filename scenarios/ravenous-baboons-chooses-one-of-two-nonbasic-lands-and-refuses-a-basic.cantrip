@@ -1,0 +1,44 @@
+# Ravenous Baboons: "destroy target nonbasic land." Of Bot1's own Volcanic Island, Bot2's Great Furnace and Bot2's
+# basic Island, the Island is refused, and Bot1 takes the Great Furnace, a land and an artifact (CR 205.4a).
+
+[Bot1 Deck]
+Ravenous Baboons
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Ruby
+Volcanic Island
+Island x20
+
+[Bot2 Deck]
+Great Furnace
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Volcanic Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Great Furnace.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ravenous Baboons.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot2.Battlefield.Island)
+Bot1.Target(Bot2.Battlefield.Great Furnace)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Great Furnace
+Bot2.Battlefield = Island
+Bot1.Graveyard.Count = 0
