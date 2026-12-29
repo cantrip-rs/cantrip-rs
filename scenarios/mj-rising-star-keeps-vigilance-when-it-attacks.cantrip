@@ -1,0 +1,38 @@
+# MJ, Rising Star has vigilance: it attacks on turn 3 as a 2/3 with no counters, deals 2 to Bot2 (no blockers), and stays untapped.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Gleemox
+MJ, Rising Star
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.MJ, Rising Star.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(MJ, Rising Star > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield.MJ, Rising Star.Tapped = false
+Bot1.Battlefield.MJ, Rising Star.Power = 2
+Bot1.Battlefield.MJ, Rising Star.Counters.PlusOnePlusOne = (absent)

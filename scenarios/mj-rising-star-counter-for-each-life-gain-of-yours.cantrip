@@ -1,0 +1,72 @@
+# MJ, Rising Star (2/3, {2}{W}): "Whenever you gain life, put a +1/+1 counter on MJ." Bot1 casts MJ on turn 1 with three mana, then
+# plays a Plains and gains 3 life with a Healing Salve: one counter, not three (3/4, CR 603.2c). Bot2's own Salve on turn 2 does not
+# change MJ (a positive control that only its controller's life gain counts), and a second Salve for Bot1 on turn 3 makes MJ a 4/5.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Gleemox
+MJ, Rising Star
+Healing Salve
+Healing Salve
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.MJ, Rising Star.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.MJ, Rising Star.Power = 2
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.MJ, Rising Star.Power = 3
+? Bot1.Battlefield.MJ, Rising Star.Toughness = 4
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+? Stack.Count = 0
+? Bot1.Battlefield.MJ, Rising Star.Power = 3
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot2.Life = 23
+Bot1.Battlefield.MJ, Rising Star.Power = 4
+Bot1.Battlefield.MJ, Rising Star.Toughness = 5

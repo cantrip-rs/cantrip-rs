@@ -1,0 +1,57 @@
+# MJ, Rising Star: each life gain of its controller is its own trigger (CR 603.2c), so two Healing Salve gains in one turn make two
+# counters. Turn 1: MJ is cast for three mana. Turn 3: Bot1 gains 3 life with Mox Pearl's white, and then 3 more with Gleemox's white,
+# so MJ gets two counters (4/5), not one.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Gleemox
+MJ, Rising Star
+Healing Salve
+Healing Salve
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.MJ, Rising Star.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.MJ, Rising Star.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.MJ, Rising Star.Power = 3
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(1)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot1.Battlefield.MJ, Rising Star.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.MJ, Rising Star.Power = 4
+Bot1.Battlefield.MJ, Rising Star.Toughness = 5

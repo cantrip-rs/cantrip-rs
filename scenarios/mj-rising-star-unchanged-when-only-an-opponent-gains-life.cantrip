@@ -1,0 +1,46 @@
+# MJ, Rising Star (2/3, {2}{W}) has no counter when Bot2 alone gains life: "Whenever you gain life" means only its controller's
+# life gain. Bot1 casts MJ on turn 1 and gains nothing. On turn 2 Bot2 gains 3 life with its own Healing Salve, and MJ stays a 2/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Gleemox
+MJ, Rising Star
+Healing Salve
+Healing Salve
+Plains x10
+
+[Bot2 Deck]
+Mox Pearl
+Healing Salve
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.MJ, Rising Star.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.MJ, Rising Star.Power = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Healing Salve.Cast
+Bot2.Modes(1)
+Bot2.Target(Bot2)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Life = 23
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 23
+Bot1.Battlefield.MJ, Rising Star.Power = 2
+Bot1.Battlefield.MJ, Rising Star.Toughness = 3
