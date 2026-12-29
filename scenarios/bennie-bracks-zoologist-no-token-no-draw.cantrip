@@ -1,0 +1,48 @@
+# Bennie Bracks, Zoologist draws nothing at a turn-5 end step when Bot1 created no token that turn: Bot1 only plays an Island. Its hand is then
+# exactly Sprouting Renewal and the second Island it drew.
+
+[Bot1 Deck]
+Bennie Bracks, Zoologist
+Sprouting Renewal
+Forest
+Plains
+Memnite
+Memnite
+Memnite
+Island
+Island
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bennie Bracks, Zoologist.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Bennie Bracks, Zoologist.Power = 3
+Bot1.Hand = Sprouting Renewal; Island
