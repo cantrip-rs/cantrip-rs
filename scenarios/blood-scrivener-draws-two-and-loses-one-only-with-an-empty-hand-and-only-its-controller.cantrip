@@ -1,0 +1,46 @@
+# Bot1 discards its hand, and so does Bot2 on turn 2. On turn 3 Bot1's draw is two cards and 1 life (19). On turn 4
+# Bot2, whose hand is empty too, just draws one. On turn 5 Bot1 has cards in hand and draws one: 3 cards and still 19
+# life.
+
+[Bot1 Deck]
+Black Lotus
+Blood Scrivener
+One with Nothing
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+One with Nothing
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Blood Scrivener.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.One with Nothing.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.One with Nothing.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Hand.Count = 2
+? Bot1.Life = 19
+[T4 Bot2.Main1]
+? Bot2.Hand.Count = 1
+? Bot2.Life = 20
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot1.Hand.Count = 3
+Bot1.Life = 19
