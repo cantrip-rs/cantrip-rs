@@ -1,0 +1,46 @@
+# Calcite Snapper has shroud (CR 702.18a): no player can target it. Bot1's own Unsummon is refused the Snapper and returns
+# Bot1's Memnite; Bot2's Disfigure is refused the Snapper and kills Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Calcite Snapper
+Memnite
+Mox Sapphire
+Unsummon
+Island x20
+
+[Bot2 Deck]
+Swamp
+Memnite
+Disfigure
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Calcite Snapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Calcite Snapper)
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite = (absent)
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Swamp.Activate
+! Bot2.Hand.Disfigure.Cast(Bot1.Battlefield.Calcite Snapper)
+Bot2.Hand.Disfigure.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield.Calcite Snapper.Keywords = Shroud
+Bot1.Battlefield.Calcite Snapper.Toughness = 4
