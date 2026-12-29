@@ -1,0 +1,65 @@
+# Endless Obedience ({4}{B}{B}, convoke, sorcery; "Put target creature card from a graveyard onto the battlefield under your control"): Bot1 Bolts
+# Bot2's Memnite on turn 3, then on turn 5 pays BB with two Swamps, two generic with Island and Mox Ruby and two with Memnites (CR 702.51a). The
+# target is the Memnite in Bot2's graveyard, so it returns to the battlefield under Bot1's control as a new object (CR 400.7).
+
+[Bot1 Deck]
+Endless Obedience
+Lightning Bolt
+Mox Ruby
+Memnite
+Memnite
+Swamp
+Island
+Swamp
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Endless Obedience.Cast(Bot2.Graveyard.Memnite; Convoke: Memnite#1, Memnite#2)
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Graveyard.Count = 0
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Graveyard = Endless Obedience; Lightning Bolt
+Bot1.Battlefield.Memnite#3.Power = 1
+Bot1.Battlefield.Memnite#3.Tapped = false
