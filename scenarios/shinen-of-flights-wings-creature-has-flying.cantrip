@@ -1,0 +1,31 @@
+# Shinen of Flight's Wings ({4}{U}, 3/3, Flying) cast as a creature. Turn 1 Bot1 plays an Island, casts Black Lotus and Mox Jet, then pays
+# {4}{U}: three blue from Black Lotus, the Island's blue, and Mox Jet's black for the generic. The Shinen on the battlefield keeps its
+# printed flying (CR 702.9b), with power 3 and toughness 3.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Mox Jet
+Shinen of Flight's Wings
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Shinen of Flight's Wings.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Shinen of Flight's Wings.Keywords = Flying
+Bot1.Battlefield.Shinen of Flight's Wings.Power = 3
+Bot1.Battlefield.Shinen of Flight's Wings.Toughness = 3

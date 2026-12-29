@@ -1,0 +1,11 @@
+{
+  "name": "Shinen of Flight's Wings",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Spirit",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Flying\nChannel — {U}, Discard this card: Target creature gains flying until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
