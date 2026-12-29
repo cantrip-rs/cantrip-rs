@@ -221,6 +221,9 @@ pub(crate) struct Takeback {
     /// Whether the run has made a control of a player that lasts until a resolution is over (`Duration::UntilResolved`):
     /// only then is one looked for to end as the resolution finishes (`resolve::resolve`).
     pub(crate) controls_until_resolved: bool,
+    /// The mana the ability resolving now has had each player add so far (`pay::window::noting_mana_added`, CR 106.4), the
+    /// innermost one's: `Some` only while an ability in the game could trigger on it.
+    pub(crate) added: Option<Vec<(PlayerId, ManaTally)>>,
 }
 
 /// Bookkeeping of a run: a copy of a game begins with none.
@@ -248,6 +251,7 @@ impl Takeback {
             self.end_searches();
         }
         self.controls_until_resolved = false;
+        self.added = None;
     }
 
     /// The searches of required casts a run had under way are over with it: off the ordinary path, where there are none.
@@ -461,6 +465,15 @@ fn first_of(renewed: &[(ObjectId, ObjectId)], id: ObjectId) -> ObjectId {
 pub(crate) fn add_mana(cx: &mut Cx, player: PlayerId, mana: Mana, n: u32, source: ObjectId, restriction: Option<ManaRestriction>, lasts: ManaLasts, kinds: SourceKinds) {
     let rider = cx.g.mana_rider;
     cx.st().add_mana_riding(player, mana, n, source, restriction, lasts, kinds, rider);
+    if let Some(added) = &mut cx.g.takeback.added
+        && n > 0
+    {
+        let at = added.iter().position(|&(p, _)| p == player).unwrap_or_else(|| {
+            added.push((player, ManaTally::default()));
+            added.len() - 1
+        });
+        added[at].1.0[mana as usize] += n;
+    }
     let t = &mut cx.g.takeback.trail;
     if let Some(&run) = t.open.last() {
         t.runs[run].made.push((ManaFrom { player, restriction, source, kinds, lasts, rider, pool: ManaPool::default() }, mana, n));

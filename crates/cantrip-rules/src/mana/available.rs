@@ -1507,6 +1507,9 @@ pub(crate) fn available_on(cx: &Cx, player: PlayerId, skip: Option<ObjectId>, wi
             }
             alternatives.push(alternative);
             } // 'yields
+            if !waiting.is_empty() && from < alternatives.len() {
+                added_alternatives(cx, &waiting, &statics, id, player, from, &mut alternatives);
+            }
             if !waiting.is_empty()
                 && from < alternatives.len()
                 && let Some(p) = only_chosen(&cost).filter(|p| p.rule.does.sacrifices())
@@ -2385,6 +2388,52 @@ pub(crate) fn tap_triggers(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &st
     let mut produced = ManaTally([0; 6]);
     produced.0[first] = 1;
     triggered_mana(cx, waiting, statics, &Event::TappedForMana { permanent: id, player, produced }, a);
+}
+
+/// What the triggered mana abilities `waiting` would add as a mana ability of `id` has `player` add `made` (CR 605.1b, "whenever a
+/// land's ability causes you to add one or more mana of the chosen color": Caged Sun's), added to `a` (`triggered_mana`).
+pub(crate) fn added_triggers(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &std::cell::RefCell<crate::settle::TriggerStatics<'_>>, id: ObjectId, player: PlayerId, made: [u32; 6], a: &mut Alternative) {
+    if made != [0; 6] && waiting.iter().any(|(_, t, ..)| t.listens.intersects(EventMask::MANA_ADDED)) {
+        triggered_mana(cx, waiting, statics, &Event::ManaAdded { source: id, player, produced: ManaTally(made) }, a);
+    }
+}
+
+/// The alternatives from `from` on of a mana ability of `id`, with what the mana each adds triggers (`added_triggers`), which
+/// may ask what type it is: one whose type is chosen becomes one for each type that triggers something, and one for the rest.
+/// Mana in any combination of types is counted as triggering what each type of it would: more than its split may, never less.
+#[cold]
+#[inline(never)]
+fn added_alternatives(cx: &Cx, waiting: &[WaitingManaTrigger], statics: &std::cell::RefCell<crate::settle::TriggerStatics<'_>>, id: ObjectId, player: PlayerId, from: usize, alternatives: &mut Vec<Alternative>) {
+    if !waiting.iter().any(|(_, t, ..)| t.listens.intersects(EventMask::MANA_ADDED)) {
+        return;
+    }
+    let chosen_types = |a: &Alternative| (0..6).filter(|&m| a.k > 0 && a.types & (1 << m) != 0).collect::<Vec<usize>>();
+    for mut each in alternatives.split_off(from) {
+        if each.combination || each.k == 0 {
+            let mut made = each.fixed;
+            for m in chosen_types(&each) {
+                made[m] += each.k;
+            }
+            added_triggers(cx, waiting, statics, id, player, made, &mut each);
+            alternatives.push(each);
+            continue;
+        }
+        let before = each.triggered();
+        let mut rest = 0;
+        for m in chosen_types(&each) {
+            let mut one = Alternative { k: 0, types: 0, ..each };
+            one.fixed[m] += each.k;
+            added_triggers(cx, waiting, statics, id, player, one.fixed, &mut one);
+            if one.triggered() > before {
+                alternatives.push(one);
+            } else {
+                rest |= 1 << m;
+            }
+        }
+        if rest != 0 {
+            alternatives.push(Alternative { types: rest, ..each });
+        }
+    }
 }
 
 /// Whether some mana trigger waits on the sacrifice of `id` (`sacrifice_triggers`).

@@ -319,8 +319,36 @@ fn activate_mana_as(
     // Its text is fixed as it is announced (CR 605.3, 602.2, 113.7a): its costs, what its mana may be spent on and what it does
     // are read in its words (`ability_words`), whatever paying for it does to its source. What it triggers is another text.
     let words = ability_words(cx, source, index as usize);
-    cx.as_ability(source, words, |cx| activate_mana_worded(cx, player, source, index, color, colorless, sacrifice, by, held))?;
+    noting_mana_added(cx, source, |cx| cx.as_ability(source, words, |cx| activate_mana_worded(cx, player, source, index, color, colorless, sacrifice, by, held)))?;
     activation_triggers(cx, since)
+}
+
+/// Runs what an ability of `source` does as it resolves, and records the mana it caused each player to add (`Event::ManaAdded`,
+/// CR 106.4) once it has: what the abilities within it added, activated to pay for something or triggered, is their own. While
+/// nothing in the game could trigger on that, it only runs it.
+pub(crate) fn noting_mana_added<T, E>(cx: &mut Cx, source: ObjectId, run: impl FnOnce(&mut Cx) -> Result<T, E>) -> Result<T, E> {
+    if !crate::settle::listened(cx, &cx.cards().mana_added) {
+        return run(cx);
+    }
+    let outer = cx.g.takeback.added.replace(Vec::new());
+    let done = run(cx);
+    let added = std::mem::replace(&mut cx.g.takeback.added, outer).unwrap_or_default();
+    if done.is_ok() {
+        for (player, produced) in added {
+            cx.record(Event::ManaAdded { source, player, produced });
+        }
+    }
+    done
+}
+
+/// The triggered mana abilities that mana added by an ability on the stack triggers (`Event::ManaAdded`, recorded from `since`
+/// on): "it triggers ... from mana being added to a player's mana pool" (CR 605.1b), so they are mana abilities as those a mana
+/// ability triggers are, and resolve at once, before anyone has priority (CR 605.4a).
+pub(crate) fn mana_added_triggers(cx: &mut Cx, source: ObjectId, since: u32) -> R<()> {
+    if !matches!(cx.g.log.get(since as usize), Some(r) if matches!(r.event, Event::ManaAdded { .. })) {
+        return Ok(());
+    }
+    cx.with_mana_interval(source, |cx| activation_triggers(cx, since))
 }
 
 /// `activate_mana_as` of a mana ability but for what it triggers, the ability's text read in its words (`ability_words`).
@@ -715,8 +743,9 @@ fn mana_ability_resolved(cx: &mut Cx, event: Event) {
 /// sacrifice - and is resolved here; the others are looked for here among the permanents that could have one now
 /// (`mana_trigger_holders`). One that asks (a type of the mana that land produced) suspends the activation, to be run again
 /// with the answer. What a mana ability activated within this one triggered was looked at when it ended, and what a triggered
-/// one's own resolution does is passed over here as well (each is a `ManaInterval::nested` span): no triggered mana ability
-/// triggers another's.
+/// one's own resolution does is passed over here as well (each is a `ManaInterval::nested` span): what it does triggers no
+/// other's. The mana it added is recorded after it (`noting_mana_added`), since that alone triggers one too: "from mana being
+/// added to a player's mana pool" (CR 605.1b).
 fn activation_triggers(cx: &mut Cx, since: u32) -> R<()> {
     let holders = mana_trigger_holders(cx);
     // Only the delayed ones that are mana abilities, as `delayed_mana_abilities` asks: any other waits on the stack.
@@ -741,12 +770,14 @@ fn activation_triggers(cx: &mut Cx, since: u32) -> R<()> {
             item.words = trigger.words.unwrap_or_else(|| cantrip_api::words(cx.cards(), cx.s(), trigger.source));
             resolve_mana_trigger(cx, &item, t, 0)?;
         }
-        if at >= cx.g.log.len() {
+        // Caged Sun made a land triggers itself for ever, a loop of mandatory actions in which nobody has priority: the game is a
+        // draw at the most events it records (`Game::run`; CR 104.4b, RX-1, RX-4).
+        if at >= cx.g.log.len() || cx.g.log.len() >= cx.g.max_events {
             break;
         }
         let index = at as u32;
         at += 1;
-        if cx.g.mana_interval.as_ref().is_some_and(|i| i.nested.iter().any(|&(from, to)| from <= index && index < to)) {
+        if cx.g.mana_interval.as_ref().is_some_and(|i| i.in_nested(index)) {
             continue;
         }
         let event = cx.g.log[index as usize].event;
@@ -835,13 +866,13 @@ fn resolve_mana_trigger(cx: &mut Cx, item: &StackItem, t: &'static TriggeredDef,
 /// One resolution of a triggered mana ability (CR 605.4a), a mana ability within the one that triggered it, recorded as it ends
 /// (`Event::ManaAbilityResolved`).
 fn resolve_triggered_mana_ability(cx: &mut Cx, item: &StackItem, t: &'static TriggeredDef) -> Result<(), Suspend> {
-    cx.with_mana_interval(item.object, |cx| {
+    noting_mana_added(cx, item.object, |cx| cx.with_mana_interval(item.object, |cx| {
         let before = mana_held_everywhere(cx);
         cx.acting_as(item.controller, |cx| cx.as_ability(item.object, item.words, |cx| crate::resolve::triggered_effect(cx, item, t, false)))?;
         let produced = mana_added_since(cx, &before);
         mana_ability_resolved(cx, Event::ManaAbilityResolved { source: item.object, player: item.controller, produced: ManaTally::of(produced) });
         Ok(())
-    })
+    }))
 }
 
 /// Whether a delayed triggered ability is a triggered mana ability that an event resolves at once (CR 605.1b, 605.4a).
@@ -949,6 +980,7 @@ fn spent_on_what_is_owed(cx: &Cx, player: PlayerId, pool: &[ManaGroup], due: &Ma
         if cost.taps() && types != 0 {
             tap_triggers(cx, &waiting, &statics, id, player, types, &mut a);
         }
+        crate::mana::available::added_triggers(cx, &waiting, &statics, id, player, *made, &mut a);
         if cost.sacrifices_self() {
             sacrifice_triggers(cx, &waiting, &statics, id, &mut a);
         }

@@ -242,6 +242,7 @@ fn only_mana(records: &[Record]) -> bool {
         | Event::CountersRemoved { .. }
         | Event::TappedForMana { .. }
         | Event::ManaAbilityResolved { .. }
+        | Event::ManaAdded { .. }
         | Event::ManaSpent { .. }
         | Event::SpentOnX { .. }
         | Event::LifeChange { .. }

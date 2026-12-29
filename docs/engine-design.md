@@ -4508,6 +4508,14 @@ gone; once none of its mana is left in a pool (spent, or lost as a step ends) it
 (The Unluckiest Planeswalker) is
 `Game::add_mana_when_spent_this_turn`: the same, as `DelayedWhen::ThatManaThisTurn`, which the cleanup step ends too.
 
+"Whenever a land's ability causes you to add one or more mana of [a color]" (Caged Sun) triggers on `Event::ManaAdded { source,
+player, produced }`: what one resolution of an ability had one player add (CR 106.4), recorded once its instructions are done
+(`pay::window::noting_mana_added`), for a mana ability, a triggered mana ability and an ability on the stack alike; the mana of an ability
+within it is that ability's own. Such a trigger is a triggered mana ability always, as it triggers "from mana being added to a player's
+mana pool" (CR 605.1b), so it resolves at once and before anyone has priority (CR 605.4a), after an ability that used the stack too
+(`mana_added_triggers`; Crumbling Vestige). Mana a spell adds is recorded by none, as no printed text implemented asks for it. The event is
+recorded only while an ability in the game listens for it (`CardTable::mana_added`, `settle::listened`), so it is no history to ask later.
+
 Every triggered mana ability states what it adds (`TriggeredDef::mana_yield`, a `TriggeredMana`: one mana of a type, several of it,
 one of a type the permanent produced, a count of them read from the game as the tap happens (`CountOfProduced`: Sasaya's
 Essence), one of its source's chosen color, one of any color, several in any combination of
@@ -4515,7 +4523,8 @@ colors), since its effect is code. The advice of what a player can pay (`mana::a
 (`waiting_mana_triggers`, empty and unallocated otherwise), each mana source the player could tap is asked whether its
 tap would trigger it (`tap_triggers`, the ability's own matcher on a `TappedForMana` of that source), and each permanent a
 mana ability's cost could sacrifice whether that sacrifice would (`sacrifice_triggers`: Crime Novelist's, with a Treasure,
-Ashnod's Altar or Phyrexian Tower), each its intervening "if" true, as many times as it would trigger - none where a static
+Ashnod's Altar or Phyrexian Tower), and whether the mana it would add would (`added_triggers`: Caged Sun's; a type to be chosen
+becomes one alternative for each type that triggers something), each its intervening "if" true, as many times as it would trigger - none where a static
 ability stops it, again for each that makes it trigger an additional time (`triggered_mana`, CR 603.2d) - and what it states
 it adds is counted with the source's mana - so with High Tide resolved a {2}{U}{U} spell is offered from two untapped
 Islands before either is tapped (CR 601.2g-h). Every

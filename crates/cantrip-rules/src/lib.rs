@@ -402,6 +402,8 @@ mod functioning_zone_tests;
 #[cfg(test)]
 mod mixed_zone_tests;
 #[cfg(test)]
+mod mana_added_tests;
+#[cfg(test)]
 mod mana_trigger_tests;
 #[cfg(test)]
 mod mana_counter_cost_tests;
@@ -800,6 +802,16 @@ struct ManaInterval {
     /// each event), each with the history's head as it was found: they resolve as it ends (CR 605.4a,
     /// `pay::window::activation_triggers`), never on the stack.
     found: Vec<(u32, cantrip_state::PendingTrigger)>,
+}
+
+impl ManaInterval {
+    /// Whether the event at `index` of the history is one of a mana ability done within this one (`nested`). The spans are in the
+    /// order of the history and never overlap, so it is a search and not a walk: a Caged Sun that is a land adds one for each time it
+    /// triggers itself, until the most events a game records (RX-1).
+    fn in_nested(&self, index: u32) -> bool {
+        let at = self.nested.partition_point(|&(_, to)| to <= index);
+        self.nested.get(at).is_some_and(|&(from, _)| from <= index)
+    }
 }
 
 /// When the state triggers judge a change that records no event (CR 603.8: a state trigger "triggers as soon as the game

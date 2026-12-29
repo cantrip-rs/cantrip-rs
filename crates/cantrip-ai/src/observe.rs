@@ -408,9 +408,10 @@ impl View<'_> {
             // a clash (`Clashed`), and a cumulative upkeep paid or not (`CumulativeUpkeep`) or an echo cost paid (`EchoPaid`), which the model was trained without,
             // or a card foretold (`Foretold`), whose exile is told,
             // or a mana ability other than a tap for mana resolving (`ManaAbilityResolved`), whose activation and mana are told, as a tap's are,
+            // or an ability having had a player add mana (`ManaAdded`),
             // or a draw that was replaced (`WouldHaveDrawn`): what happened instead is told by events of its own,
             // or a player investigating (`Investigated`), whose Clue is told as it enters.
-            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. }))
+            .filter(|r| !matches!(r.event, Event::Looked { .. } | Event::Shown { .. } | Event::Randomized { .. } | Event::ByInstance { .. } | Event::TriggeredAs { .. } | Event::CouldAttack { .. } | Event::PlayerCountersPut { .. } | Event::Chose { .. } | Event::DayNightChanged { .. } | Event::Clashed { .. } | Event::CumulativeUpkeep { .. } | Event::EchoPaid { .. } | Event::Foretold { .. } | Event::ManaAbilityResolved { .. } | Event::ManaAdded { .. } | Event::WouldHaveDrawn { .. } | Event::Investigated { .. }))
             .take(EVENTS)
             .map(|r| {
                 let e = &r.event;

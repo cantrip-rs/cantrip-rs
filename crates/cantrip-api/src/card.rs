@@ -6461,6 +6461,8 @@ pub struct CardTable {
     /// The cards that could listen for damage being prevented (`Event::DamagePrevented`, CR 615.13): only then does it matter
     /// which of several effects prevents which of the damage dealt to one recipient at once.
     pub damage_prevented: Listeners,
+    /// The cards that could listen for an ability causing a player to add mana (`Event::ManaAdded`, CR 106.4, 605.1b).
+    pub mana_added: Listeners,
     /// Which cards have replacement or prevention effects of static abilities (CR 614, 615), or list absorb to give
     /// (`grants_absorb`), and whether any does: events look for sources only when one might be.
     pub replaces: Vec<bool>,
@@ -7371,6 +7373,7 @@ impl CardTable {
         let trigger_on_stack = Listeners::among(&cards, EventMask::TRIGGER_ON_STACK);
         let resolved = Listeners::among(&cards, EventMask::RESOLVED);
         let damage_prevented = Listeners::among(&cards, EventMask::DAMAGE_PREVENTED);
+        let mana_added = Listeners::among(&cards, EventMask::MANA_ADDED);
         let grants_enters_with: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::EntersWith(_)))).collect();
         let grants_absorb: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::Absorb(_)))).collect();
         let grants_exile_on_leave: Vec<bool> = cards.iter().map(|c| c.delayed.iter().any(|a| matches!(a, AbilityDef::ExileOnLeave(_)))).collect();
@@ -7593,6 +7596,7 @@ impl CardTable {
             trigger_on_stack,
             resolved,
             damage_prevented,
+            mana_added,
             replaces,
             any_replaces,
             mana_replaces,

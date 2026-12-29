@@ -1189,13 +1189,20 @@ fn resolve_checked(cx: &mut Cx, item: StackItem, mut fizzles: bool, summarize_te
             // An intervening "if" no longer true: the ability does nothing (CR 603.4).
             let holds = item.kind != StackKind::Triggered || cx.own_text(true, |cx| crate::settle::still_holds(cx, &item));
             let mut resolved = None;
+            // Where its last instruction ends in the history: the mana it added is recorded there (`noting_mana_added`).
+            let mut done_at = 0;
             if !fizzles && holds {
-                cx.own_text(true, |cx| match cx.cards().ability(item.ability) {
+                let instructions = |cx: &mut Cx| cx.own_text(true, |cx| match cx.cards().ability(item.ability) {
                     AbilityDef::Activated(ActivatedDef { modal: Some(modal), .. }) => run_modes(cx, &item, modal),
                     AbilityDef::Activated(a) => (a.effect)(cx, &item),
                     AbilityDef::Triggered(TriggeredDef { modal: Some(modal), .. }) => run_modes(cx, &item, modal),
                     AbilityDef::Triggered(t) => triggered_effect(cx, &item, t, summarize_terminal_mana),
                     AbilityDef::Static(_) | AbilityDef::PlayRule(_) | AbilityDef::RegenerationBan(_) | AbilityDef::GameEnd(_) | AbilityDef::BlockAllowance(_) | AbilityDef::BandsWithOthers(_) | AbilityDef::Absorb(_) | AbilityDef::ExileOnLeave(_) | AbilityDef::EntersWith(_) | AbilityDef::TriggersAgain(_) | AbilityDef::GrantedWay(_) | AbilityDef::Replacement(_) | AbilityDef::Prevention(_) | AbilityDef::PayWith(_) => unreachable!("a static ability is never on the stack"),
+                });
+                crate::pay::window::noting_mana_added(cx, item.object, |cx| {
+                    let done = instructions(cx);
+                    done_at = cx.g.log.len() as u32;
+                    done
                 })?;
                 // It has resolved (CR 608.2m: "the first time this ability has resolved this turn").
                 resolved = Some(record_resolved(cx, &item, item.ability));
@@ -1207,6 +1214,7 @@ fn resolve_checked(cx: &mut Cx, item: StackItem, mut fizzles: bool, summarize_te
                 cx.st().stack_remove(now);
             }
             if let Some(resolved) = resolved {
+                crate::pay::window::mana_added_triggers(cx, item.object, done_at)?;
                 resolution_triggers(cx, resolved);
             }
         }

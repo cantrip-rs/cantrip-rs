@@ -397,6 +397,14 @@ pub enum Event {
     /// record; "whenever a mana ability of this creature resolves" (Tyvar the Bellicose) asks both of them
     /// ([`Event::mana_ability_resolved`]).
     ManaAbilityResolved { source: ObjectId, player: PlayerId, produced: ManaTally },
+    /// An ability of `source` - a mana ability, activated or triggered, or one that used the stack - caused `player` to add
+    /// `produced` as it resolved (CR 106.4), of any restriction and after the replacement effects on it: "whenever a land's
+    /// ability causes you to add one or more mana" (Caged Sun). One record for each player it had add mana, once it has
+    /// resolved. A triggered ability that waits for it and adds mana is a mana ability whatever kind of ability this one is (CR
+    /// 605.1b: it triggers "from mana being added to a player's mana pool") and resolves at once (CR 605.4a). Recorded only while
+    /// an ability in the game could trigger on it (`CardTable::mana_added`), so no history of a game is read from it: what a mana
+    /// ability produced is `TappedForMana` or `ManaAbilityResolved`.
+    ManaAdded { source: ObjectId, player: PlayerId, produced: ManaTally },
     /// `player` spent `mana` that `source` produced (CR 106.3; `ObjectId::NONE` for a player's own mana ability, CR 605.1a)
     /// to pay a cost of `on` (CR 601.2h, 602.2b, 118.3a): to cast it, a spell on the stack, if `cast`; otherwise an ability
     /// of it, or a payment as something resolves. One record for each source a payment took mana from, recorded as the
@@ -1064,6 +1072,7 @@ impl Event {
             | Event::Exerted { player, .. }
             | Event::TappedForMana { player, .. }
             | Event::ManaAbilityResolved { player, .. }
+            | Event::ManaAdded { player, .. }
             | Event::ManaSpent { player, .. }
             | Event::SpentOnX { player, .. }
             | Event::BecameMonarch { player }
@@ -1149,6 +1158,7 @@ impl Event {
             Event::AbilityActivated { source, .. }
             | Event::Resolved { source, .. }
             | Event::ManaAbilityResolved { source, .. }
+            | Event::ManaAdded { source, .. }
             | Event::Triggered { source, .. }
             | Event::TriggerOnStack { source, .. }
             | Event::ModesChosen { source, .. }
@@ -1236,6 +1246,8 @@ impl EventMask {
     /// ability of this creature resolves" listens for. A tap for mana is one, so `of` gives `TappedForMana` this kind beside its
     /// own; the history files each event under one kind (`of_history`), a tap under `TAPPED_FOR_MANA`.
     pub const MANA_ABILITY_RESOLVED: EventMask = EventMask(1 << 100);
+    /// An ability caused a player to add mana (CR 106.4, `Event::ManaAdded`).
+    pub const MANA_ADDED: EventMask = EventMask(1 << 103);
     /// Becoming untapped is distinct from tapping, including for mask-only history queries.
     pub const UNTAPPED: EventMask = EventMask(1 << 64);
     pub const LIFE_CHANGE: EventMask = EventMask(1 << 16);
@@ -1488,6 +1500,7 @@ impl EventMask {
             Event::TappedForMana { produced, .. } if produced.is_empty() => EventMask::MANA_ABILITY_RESOLVED,
             Event::TappedForMana { .. } => EventMask(EventMask::TAPPED_FOR_MANA.0 | EventMask::MANA_ABILITY_RESOLVED.0),
             Event::ManaAbilityResolved { .. } => EventMask::MANA_ABILITY_RESOLVED,
+            Event::ManaAdded { .. } => EventMask::MANA_ADDED,
             Event::Untapped { .. } => EventMask::UNTAPPED,
             Event::TappedForTeamwork { .. } => EventMask::TAPPED_FOR_TEAMWORK,
             Event::Crewed { .. } => EventMask::CREWED,
