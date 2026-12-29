@@ -1,0 +1,75 @@
+# Silkguard, X = 2 (CR 700.9, 122.1): a counter on each of the two targets first, then hexproof for Bot1's Aura (on Bot2's
+# Memnite), Equipment and modified creatures - Bot1's Memnite (equipped, and targeted) and the Ornithopter that got a counter. The
+# other Ornithopter is unmodified, a Mox is neither, and Bot2's creature is not Bot1's though Bot1's Aura is on it (it is modified
+# for nobody, an opponent's Aura, the ruling). Equipped later that turn, the other Ornithopter is modified but gets no hexproof (CR
+# 611.2c). The hexproof ends with the turn.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Memnite
+Ornithopter
+Bonesplitter
+Ornithopter
+Holy Strength
+Silkguard
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Holy Strength.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Silkguard.Cast(X: 2)
+Bot1.Target(Bot1.Battlefield.Memnite; Bot1.Battlefield.Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+? Bot1.Battlefield.Ornithopter#1.Power = 1
+? Bot1.Battlefield.Ornithopter#1.Keywords = Flying; Hexproof
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = Hexproof
+? Bot1.Battlefield.Bonesplitter.Keywords = Hexproof
+? Bot1.Battlefield.Holy Strength.Keywords = Hexproof
+? Bot1.Battlefield.Mox Ruby.Keywords = (absent)
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Ornithopter#2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#2.Power = 2
+? Bot1.Battlefield.Ornithopter#2.Keywords = Flying
+? Turn = 5
+[T6 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Keywords = (absent)
+Bot1.Battlefield.Bonesplitter.Keywords = (absent)
