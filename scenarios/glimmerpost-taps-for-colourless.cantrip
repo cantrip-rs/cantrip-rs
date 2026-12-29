@@ -1,0 +1,22 @@
+# Glimmerpost: "{T}: Add {C}." (CR 605.1a). Glimmerpost is played on turn 1, its own enters trigger resolves (20 to 21),
+# then it taps for one colourless mana, which sits in the pool until the phase ends.
+
+[Bot1 Deck]
+Glimmerpost
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Glimmerpost.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Glimmerpost.Activate
+? Bot1.Mana = {C}
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield.Glimmerpost.Tapped = true
+Bot1.Life = 21
