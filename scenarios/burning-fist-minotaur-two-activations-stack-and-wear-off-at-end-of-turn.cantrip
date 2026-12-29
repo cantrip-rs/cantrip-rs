@@ -1,0 +1,32 @@
+# Burning-Fist Minotaur: each activation adds +2/+0, so two make it 6/1 this turn; the two Lotus cover the cast ({1}{R}) and both
+# activations ({1}{R} each), six red mana in all. Both Islands are discarded. Next turn (turn 3, after the cleanup step) the Minotaur
+# is back to 2/1: the +2/+0 lasted until end of turn only (CR 514.2).
+
+[Bot1 Deck]
+Black Lotus x2
+Burning-Fist Minotaur
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burning-Fist Minotaur.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Burning-Fist Minotaur.Activate
+Bot1.Battlefield.Burning-Fist Minotaur.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Burning-Fist Minotaur.Power = 6
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Burning-Fist Minotaur.Power = 2
+
+[Expect]
+Bot1.Battlefield.Burning-Fist Minotaur.Power = 2
+Bot1.Graveyard.Count = 4

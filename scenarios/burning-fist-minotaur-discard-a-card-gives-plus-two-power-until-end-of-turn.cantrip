@@ -1,0 +1,27 @@
+# Burning-Fist Minotaur: "{1}{R}, Discard a card: This creature gets +2/+0 until end of turn." Two Black Lotus make red mana: the
+# Minotaur is cast with one, and one activation is paid with the rest. Each Lotus is sacrificed as it makes its mana. The hand is all
+# Islands, so the discarded card is chosen without a Choose line. One activation: the Minotaur is 4/1 and the graveyard holds the
+# two Lotus and the Island.
+
+[Bot1 Deck]
+Black Lotus x2
+Burning-Fist Minotaur
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Burning-Fist Minotaur.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Burning-Fist Minotaur.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Burning-Fist Minotaur.Power = 4
+Bot1.Battlefield.Burning-Fist Minotaur.Toughness = 1
+Bot1.Graveyard.Count = 3

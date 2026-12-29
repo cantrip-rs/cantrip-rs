@@ -1,0 +1,11 @@
+{
+  "name": "Burning-Fist Minotaur",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Minotaur Wizard",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "First strike\n{1}{R}, Discard a card: This creature gets +2/+0 until end of turn.",
+  "keywords": [
+    "FirstStrike"
+  ]
+}
