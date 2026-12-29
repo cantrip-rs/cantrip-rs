@@ -1,0 +1,63 @@
+# Doomsday Confluence with X = 2 and the sacrifice chosen twice: each player sacrifices a nonartifact creature, then another. Bot1 loses its only one,
+# Bot2 chooses Grizzly Bears first and Hill Giant is left for the second.
+
+[Bot1 Deck]
+Gleemox x5
+Grizzly Bears
+Doomsday Confluence
+Island x20
+
+[Bot2 Deck]
+Gleemox x4
+Grizzly Bears
+Hill Giant
+Wind Drake
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T4 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Wind Drake.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Doomsday Confluence.Cast(X: 2)
+Bot1.Modes(1; 1)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Grizzly Bears)
+Bot2.Choose(Hill Giant)
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield.Count = 5
+Bot2.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Wind Drake
+Bot2.Graveyard = Hill Giant; Grizzly Bears

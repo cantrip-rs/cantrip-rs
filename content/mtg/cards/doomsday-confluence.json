@@ -1,0 +1,6 @@
+{
+  "name": "Doomsday Confluence",
+  "manaCost": "{X}{X}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose X. You may choose the same mode more than once.\n• Each player sacrifices a nonartifact creature of their choice.\n• Create a 3/3 black Dalek artifact creature token with menace.\n• Each opponent discards a card."
+}
