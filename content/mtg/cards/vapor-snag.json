@@ -1,0 +1,6 @@
+{
+  "name": "Vapor Snag",
+  "manaCost": "{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature to its owner's hand. Its controller loses 1 life."
+}
