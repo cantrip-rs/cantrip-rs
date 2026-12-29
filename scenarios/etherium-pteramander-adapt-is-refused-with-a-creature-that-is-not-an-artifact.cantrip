@@ -1,0 +1,59 @@
+# Etherium Pteramander {B} (1/1 artifact creature, flying): its "{6}{B}: Adapt 4" costs {1} less per other ARTIFACT you control.
+# Pteramander (a creature that is not an artifact) is on the battlefield, so the cost stays seven. Six lands on turn 11 are
+# refused (CR 601.2h). On turn 13 the seventh land pays it exactly, giving four counters (CR 701.46a). A reduction that counted
+# other creatures would cost six and be paid on turn 11.
+
+[Bot1 Deck]
+Etherium Pteramander
+Pteramander
+Island
+Swamp x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Etherium Pteramander.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Pteramander.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+! Bot1.Battlefield.Etherium Pteramander.Activate(Ability: Adapt; Mana: short)
+? Bot1.Battlefield.Etherium Pteramander.Counters.PlusOnePlusOne = (absent)
+[T13 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Etherium Pteramander.Activate(Ability: Adapt)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Etherium Pteramander.Counters.PlusOnePlusOne = 4
+Bot1.Battlefield.Etherium Pteramander.Power = 5
+Bot1.Battlefield.Etherium Pteramander.Toughness = 5
+Bot1.Battlefield.Etherium Pteramander.Keywords = CanBlockOnlyCreaturesWithFlying; Flying
