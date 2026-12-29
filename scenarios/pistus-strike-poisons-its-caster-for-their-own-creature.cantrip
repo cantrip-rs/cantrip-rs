@@ -1,0 +1,29 @@
+# Pistus Strike: "Its controller gets a poison counter" is the creature's controller. Bot1 destroys its own Ornithopter and gets the
+# counter; Bot2 gets none.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Ornithopter
+Pistus Strike
+Island x30
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pistus Strike.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter = (absent)
+Bot1.Poison = 1
+Bot2.Poison = 0
+Turn = 3

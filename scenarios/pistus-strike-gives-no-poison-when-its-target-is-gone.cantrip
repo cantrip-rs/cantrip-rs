@@ -1,0 +1,38 @@
+# Ruling on Pistus Strike: "If the creature is an illegal target when Pistus Strike tries to resolve, the spell doesn't resolve. No
+# player gets a poison counter." Bot2 returns the targeted Ornithopter to its hand with Unsummon.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Pistus Strike
+Island x30
+
+[Bot2 Deck]
+Mox Sapphire
+Ornithopter
+Unsummon
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pistus Strike.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Graveyard = Pistus Strike; Black Lotus
+Bot1.Poison = 0
+Bot2.Poison = 0
+Turn = 3
