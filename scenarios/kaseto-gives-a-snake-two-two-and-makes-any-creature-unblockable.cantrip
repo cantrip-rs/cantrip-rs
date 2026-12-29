@@ -1,0 +1,56 @@
+# Kaseto's ability on itself (a Snake) and on Grizzly Bears (not one): both can't be blocked this turn, only Kaseto gets +2/+2.
+# Bot2's Memnite may block neither, and both are back to normal on Bot2's turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Kaseto, Orochi Archmage
+Grizzly Bears
+Black Lotus
+Black Lotus
+Plains
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kaseto, Orochi Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Kaseto, Orochi Archmage.Activate(Bot1.Battlefield.Kaseto, Orochi Archmage)
+? Bot1.Mana = {U}{U}{G}{G}
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Kaseto, Orochi Archmage.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kaseto, Orochi Archmage.Power = 4
+? Bot1.Battlefield.Kaseto, Orochi Archmage.Toughness = 4
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Attack(Kaseto, Orochi Archmage > Bot2; Grizzly Bears > Bot2)
+! Bot2.Block(Memnite > Kaseto, Orochi Archmage)
+! Bot2.Block(Memnite > Grizzly Bears)
+[T3 Bot1.Main2]
+? Bot2.Life = 14
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Kaseto, Orochi Archmage.Power = 2

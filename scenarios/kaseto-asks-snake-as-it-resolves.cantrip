@@ -1,0 +1,52 @@
+# Kaseto asks whether the target is a Snake as the ability resolves (CR 608.2h): Ambush Viper, turned into an Elf by Artificial
+# Evolution in response, gets no +2/+2, but still can't be blocked by Bot2's Memnite.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Kaseto, Orochi Archmage
+Ambush Viper
+Artificial Evolution
+Plains x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Kaseto, Orochi Archmage.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ambush Viper.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Kaseto, Orochi Archmage.Activate(Bot1.Battlefield.Ambush Viper)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ambush Viper)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Snake)
+Bot1.Modes(Elf)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ambush Viper.Power = 2
+Bot1.Attack(Ambush Viper > Bot2)
+! Bot2.Block(Memnite > Ambush Viper)
+
+[Expect]
+Bot1.Battlefield.Ambush Viper.Power = 2
+Bot1.Battlefield.Ambush Viper.Toughness = 1
