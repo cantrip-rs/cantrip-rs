@@ -1,0 +1,48 @@
+# Serene Master, "The exchange is made only if both Serene Master and the target creature are on the battlefield when the
+# ability resolves." (2013-10-17). Bot2 returns the blocked Deadbridge Goliath to its owner's hand with Unsummon in response,
+# and the Master's power stays 0.
+
+[Bot1 Deck]
+Gleemox x4
+Deadbridge Goliath
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Serene Master
+Unsummon
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Deadbridge Goliath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Serene Master.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deadbridge Goliath > Bot2)
+Bot2.Block(Serene Master > Deadbridge Goliath)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Deadbridge Goliath)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot2.Battlefield.Serene Master.Power = 0
+
+[Expect]
+Bot2.Battlefield.Serene Master.Power = 0
+Bot1.Hand.Deadbridge Goliath.Power = 5

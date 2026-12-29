@@ -1,0 +1,44 @@
+# Serene Master phased out in response to its ability by Slip Out the Back is treated as though it doesn't exist (CR 702.26b),
+# so no part of the exchange happens (CR 701.12a): the Grizzly Bears keep their power of 2.
+
+[Bot1 Deck]
+Gleemox x2
+Grizzly Bears
+Island x30
+
+[Bot2 Deck]
+Gleemox x3
+Serene Master
+Slip Out the Back
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Serene Master.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears > Bot2)
+Bot2.Block(Serene Master > Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Blue)
+Bot2.Hand.Slip Out the Back.Cast(Bot2.Battlefield.Serene Master)
+Bot2.Pass
+Bot1.Pass
+? Bot2.PhasedOut.Serene Master.Power = 1
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot2.Life = 20

@@ -1,0 +1,41 @@
+# Serene Master: "until end of combat" (CR 511.3). It blocks Bot1's Giant Spider, a 2/4: the Master is 2/2 and the Spider 0/4,
+# and both live. In the main phase after combat each has its own power again.
+
+[Bot1 Deck]
+Gleemox x4
+Giant Spider
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Serene Master
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Giant Spider.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Serene Master.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Giant Spider > Bot2)
+Bot2.Block(Serene Master > Giant Spider)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serene Master.Power = 2
+? Bot1.Battlefield.Giant Spider.Power = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Giant Spider.Power = 2
+Bot2.Battlefield.Serene Master.Power = 0

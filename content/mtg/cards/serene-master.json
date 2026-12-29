@@ -1,0 +1,8 @@
+{
+  "name": "Serene Master",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Monk",
+  "power": 0,
+  "toughness": 2,
+  "oracleText": "Whenever this creature blocks, exchange its power and the power of target creature it's blocking until end of combat."
+}
