@@ -1,0 +1,42 @@
+# Ironwright's Cleansing {2}{W} (sorcery): "Exile target artifact or enchantment." Bot2's Fastbond is exiled; the Forest is refused.
+# Bot1 pays with two Plains (W, W) and Mox Pearl.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Ironwright's Cleansing
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Forest
+Fastbond
+Memnite
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Fastbond.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Ironwright's Cleansing.Cast(Bot2.Battlefield.Forest)
+Bot1.Hand.Ironwright's Cleansing.Cast(Bot2.Battlefield.Fastbond)
+
+[Expect]
+Stack.Count = 0
+Exile = Fastbond
+Bot1.Graveyard = Ironwright's Cleansing
+Bot2.Battlefield = Forest; Memnite
