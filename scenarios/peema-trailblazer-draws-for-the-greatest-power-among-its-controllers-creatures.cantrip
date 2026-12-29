@@ -1,0 +1,47 @@
+# Six energy from three Tune the Narrative pay for the ability on turn 1. Peema Trailblazer grows to 5/5, but Ball Lightning has power 6, so Bot1
+# draws six cards.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Peema Trailblazer
+Tune the Narrative
+Tune the Narrative
+Tune the Narrative
+Ball Lightning
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Peema Trailblazer.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ball Lightning.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 6
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Peema Trailblazer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Hand.Count = 8
+Bot1.Battlefield.Peema Trailblazer.Power = 5
