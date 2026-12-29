@@ -1,0 +1,73 @@
+# Séance Board: "Morbid - At the beginning of each end step, if a creature died this turn, put a soul counter on this artifact. {T}: Add
+# X mana of any one color, where X is the number of soul counters on this artifact. Spend this mana only to cast instant, sorcery,
+# Demon, and Spirit spells." With no counters it adds nothing. Memnites die on turns 2 (Bot2's) and 3: a counter each, none on turns 1
+# and 4. One {R} casts no Raging Goblin and does cast Shock; two {B} cast a Demon; {W}{W} cast a Spirit and a sorcery. On turn 7 the
+# Spirit is sacrificed in the end step, once it has begun: no counter (CR 603.4; the ruling of 2024-09-20).
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Séance Board
+Memnite
+Memnite
+Raging Goblin
+Shock
+Treacherous Pit-Dweller
+Kami of False Hope
+Chaplain's Blessing
+Plains x10
+
+[Bot2 Deck]
+Gleemox
+Lightning Bolt
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Séance Board.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Séance Board.Activate(Color: Red)
+? Bot1.Mana =
+? Bot1.Battlefield.Séance Board.Tapped = true
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Séance Board.Counters.Soul = (absent)
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Memnite#1)
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Séance Board.Counters.Soul = 1
+Bot1.Battlefield.Séance Board.Activate(Color: Red)
+? Bot1.Mana = {R} (DemonOrSpiritSpellsOrInstantOrSorcerySpells)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+! Bot1.Hand.Raging Goblin.Cast(Mana: short)
+Bot1.Hand.Shock.Cast(Memnite)
+? Bot1.Mana = {U}{U}
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Séance Board.Counters.Soul = 2
+[T5 Bot1.Main1]
+? Bot1.Battlefield.Séance Board.Counters.Soul = 2
+Bot1.Battlefield.Séance Board.Activate(Color: Black)
+Bot1.Hand.Treacherous Pit-Dweller.Cast
+? Bot1.Mana =
+[T7 Bot1.Main1]
+Bot1.Battlefield.Séance Board.Activate(Color: White)
+? Bot1.Mana = {W}{W} (DemonOrSpiritSpellsOrInstantOrSorcerySpells)
+Bot1.Hand.Kami of False Hope.Cast
+Bot1.Hand.Chaplain's Blessing.Cast
+? Bot1.Mana =
+[T7 Bot1.End]
+Bot1.Battlefield.Kami of False Hope.Activate
+[T8 Bot2.Main1]
+? Bot1.Graveyard.Count = 5
+
+[Expect]
+Bot1.Battlefield.Séance Board.Counters.Soul = 2
+Bot1.Battlefield = Gleemox; Gleemox; Séance Board; Treacherous Pit-Dweller
+Bot1.Life = 25

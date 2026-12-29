@@ -1,0 +1,59 @@
+# Artificial Evolution changes Demon to Elf in Séance Board's text (CR 612.1): its mana, "only to cast instant, sorcery, Elf, and
+# Spirit spells", casts Llanowar Elves and no longer the Demon. A Memnite died on turns 1 and 2, so there are two counters on it.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Séance Board
+Memnite
+Memnite
+Shock
+Treacherous Pit-Dweller
+Artificial Evolution
+Llanowar Elves
+Llanowar Elves
+Forest x10
+
+[Bot2 Deck]
+Gleemox
+Shock
+Island x18
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Séance Board.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Memnite#1)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Memnite)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Séance Board)
+Bot1.Modes(Demon)
+Bot1.Modes(Elf)
+? Stack.Count = 0
+Bot1.Battlefield.Séance Board.Activate(Color: Black)
+? Bot1.Mana = {B}{B} (ElfOrSpiritSpellsOrInstantOrSorcerySpells)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Treacherous Pit-Dweller.Cast(Mana: short)
+[T11 Bot1.Main1]
+Bot1.Battlefield.Séance Board.Activate(Color: Green)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Hand.Llanowar Elves.Cast
+
+[Expect]
+Bot1.Mana =
