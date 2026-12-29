@@ -1,0 +1,37 @@
+# Cut the Earthly Bond needs an enchanted permanent target (Oracle text): Bot2's unenchanted Grizzly Bears is refused, and the Bears stay.
+
+[Bot1 Deck]
+Island
+Claustrophobia
+Cut the Earthly Bond
+Island x17
+
+[Bot2 Deck]
+Forest
+Forest
+Grizzly Bears
+Forest x17
+
+[Actions]
+Bot1.Hand.Island.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest#2.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Cut the Earthly Bond.Cast(Target: Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Stack.Count = 0
+Bot2.Battlefield.Grizzly Bears.Power = 2
