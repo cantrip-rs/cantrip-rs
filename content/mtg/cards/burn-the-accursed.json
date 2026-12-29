@@ -1,0 +1,6 @@
+{
+  "name": "Burn the Accursed",
+  "manaCost": "{4}{R}",
+  "type": "Instant",
+  "oracleText": "Burn the Accursed deals 5 damage to target creature and 2 damage to that creature's controller. If that creature would die this turn, exile it instead."
+}
