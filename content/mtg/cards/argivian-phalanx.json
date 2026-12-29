@@ -1,0 +1,11 @@
+{
+  "name": "Argivian Phalanx",
+  "manaCost": "{5}{W}",
+  "type": "Creature — Human Kor Soldier",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Affinity for creatures (This spell costs {1} less to cast for each creature you control.)\nVigilance (Attacking doesn't cause this creature to tap.)",
+  "keywords": [
+    "Vigilance"
+  ]
+}
