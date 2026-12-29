@@ -1,0 +1,6 @@
+{
+  "name": "Gruul War Plow",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "Creatures you control have trample.\n{1}{R}{G}: This artifact becomes a 4/4 Juggernaut artifact creature until end of turn."
+}
