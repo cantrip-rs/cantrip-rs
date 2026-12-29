@@ -1,0 +1,49 @@
+# Ogre Siegebreaker: "{2}{B}{R}: Destroy target creature that was dealt damage this turn." Bot2's Phyrexian Walker (0/3) was dealt 2
+# damage by Shock. Steel Wall was dealt none and is refused; the Walker is destroyed.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Black Lotus x2
+Mox Ruby
+Ogre Siegebreaker
+Shock
+Island x30
+
+[Bot2 Deck]
+Mox Pearl
+Steel Wall
+Phyrexian Walker
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Ogre Siegebreaker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Steel Wall.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Ogre Siegebreaker.Activate(Bot2.Battlefield.Steel Wall)
+Bot1.Battlefield.Ogre Siegebreaker.Activate(Bot2.Battlefield.Phyrexian Walker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Phyrexian Walker
+Bot2.Battlefield = Mox Pearl; Steel Wall
+Turn = 3

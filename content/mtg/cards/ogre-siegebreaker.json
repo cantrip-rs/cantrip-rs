@@ -1,0 +1,8 @@
+{
+  "name": "Ogre Siegebreaker",
+  "manaCost": "{2}{B}{R}",
+  "type": "Creature — Ogre Berserker",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "{2}{B}{R}: Destroy target creature that was dealt damage this turn."
+}
