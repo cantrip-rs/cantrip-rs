@@ -1,0 +1,6 @@
+{
+  "name": "Depopulate",
+  "manaCost": "{2}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Each player who controls a multicolored creature draws a card. Then destroy all creatures."
+}

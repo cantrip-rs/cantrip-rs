@@ -1,0 +1,59 @@
+# Depopulate ({2}{W}{W}): Bot1 controls Azorius First-Wing (white and blue) and Bot2 controls a colorless Ornithopter. Only Bot1 draws a card
+# (CR 101.4, 105.2), before every creature is destroyed (CR 608.2c); Bot1 keeps its lands and the other five cards in hand.
+# Bot2 plays no land, so its hand is discarded to seven at each cleanup (Ornithopter and two Forests in its graveyard).
+
+[Bot1 Deck]
+Depopulate
+Azorius First-Wing
+Plains x2
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Azorius First-Wing.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Depopulate.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Stack.Count = 0
+Bot1.Battlefield = Plains; Island; Plains; Island
+Bot1.Graveyard.Count = 2
+Bot1.Hand.Count = 5
+Bot2.Battlefield =
+Bot2.Graveyard.Count = 3
+Bot2.Hand.Count = 7
