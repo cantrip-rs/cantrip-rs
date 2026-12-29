@@ -1,0 +1,6 @@
+{
+  "name": "Last Breath",
+  "manaCost": "{1}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature with power 2 or less. Its controller gains 4 life."
+}

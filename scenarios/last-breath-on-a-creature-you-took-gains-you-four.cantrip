@@ -1,0 +1,38 @@
+# Last Breath: "its controller gains 4 life", not its owner. Bot1 takes Bot2's Memnite with Entrancing Melody (X = 0) and exiles it: Bot1
+# gains 4 (20 -> 24), Bot2 nothing.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Entrancing Melody
+Black Lotus
+Last Breath
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Entrancing Melody.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Last Breath.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 24
+Bot2.Life = 20
+Exile = Memnite
