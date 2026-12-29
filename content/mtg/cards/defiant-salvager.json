@@ -1,0 +1,8 @@
+{
+  "name": "Defiant Salvager",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Aetherborn Artificer",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Sacrifice an artifact or creature: Put a +1/+1 counter on this creature. Activate only as a sorcery."
+}
