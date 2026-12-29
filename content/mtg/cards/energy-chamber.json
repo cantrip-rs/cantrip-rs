@@ -1,0 +1,6 @@
+{
+  "name": "Energy Chamber",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "At the beginning of your upkeep, choose one —\n• Put a +1/+1 counter on target artifact creature.\n• Put a charge counter on target noncreature artifact."
+}

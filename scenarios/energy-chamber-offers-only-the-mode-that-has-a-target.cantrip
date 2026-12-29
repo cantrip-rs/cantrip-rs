@@ -1,0 +1,41 @@
+# Energy Chamber (CR 603.3c, 700.2b): on turn 3 there is no artifact creature, so the counter mode has no target and the charge mode is the one (CR 700.2b),
+# put on the Chamber itself. On turn 5 the counter mode puts a +1/+1 counter on Bot2's Memnite (any artifact creature).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Emerald
+Energy Chamber
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Energy Chamber.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Target(Bot1.Battlefield.Energy Chamber)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Energy Chamber.Counters.Charge = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Upkeep]
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Energy Chamber.Counters.Charge = 1
