@@ -1,0 +1,45 @@
+# Honor-Worn Shaku's "Tap an untapped legendary permanent you control: Untap this artifact." (CR 602.2, 701.26b): on turn 3
+# the Shaku taps for {C} and untaps by tapping Rath's Edge, a legendary land, then taps for {C} again and untaps by tapping
+# Isamaru, a legendary creature cast this turn (its cost has no {T} symbol, so CR 302.6 does not stop it).
+
+[Bot1 Deck]
+Rath's Edge
+Black Lotus
+Honor-Worn Shaku
+Mox Pearl
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Rath's Edge.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Honor-Worn Shaku.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Honor-Worn Shaku.Activate(Ability: Add {C})
+Bot1.Battlefield.Honor-Worn Shaku.Activate(Ability: Untap this artifact; Tap: Rath's Edge)
+? Bot1.Battlefield.Honor-Worn Shaku.Tapped = true
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Honor-Worn Shaku.Tapped = false
+? Bot1.Battlefield.Rath's Edge.Tapped = true
+Bot1.Battlefield.Honor-Worn Shaku.Activate(Ability: Add {C})
+? Bot1.Mana = {C}{C}
+Bot1.Battlefield.Honor-Worn Shaku.Activate(Ability: Untap this artifact; Tap: Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Honor-Worn Shaku.Tapped = false
+Bot1.Battlefield.Isamaru, Hound of Konda.Tapped = true

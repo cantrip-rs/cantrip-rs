@@ -1,0 +1,36 @@
+# Honor-Worn Shaku's cost is "Tap an untapped legendary permanent you control" (CR 118.3, 205.4a). On turn 3 the Shaku is
+# tapped for {C} and nothing can pay: Bot1's Forest is not legendary, its own Rath's Edge, a legendary land, is tapped, and
+# Bot2's untapped Rath's Edge is not Bot1's. The activation is refused and the Shaku stays tapped.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Honor-Worn Shaku
+Rath's Edge
+Island x20
+
+[Bot2 Deck]
+Rath's Edge
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Honor-Worn Shaku.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Rath's Edge.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Rath's Edge.Play
+Bot1.Battlefield.Rath's Edge.Activate(Ability: Add {C})
+Bot1.Battlefield.Honor-Worn Shaku.Activate(Ability: Add {C})
+! Bot1.Battlefield.Honor-Worn Shaku.Activate(Ability: Untap this artifact; Cost: short)
+? Bot1.Mana = {C}{C}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Honor-Worn Shaku.Tapped = true
+Bot1.Battlefield.Forest.Tapped = false
+Bot2.Battlefield.Rath's Edge.Tapped = false
