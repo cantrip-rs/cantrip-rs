@@ -1,0 +1,47 @@
+# Saproling Migration (CR 702.33d): the first copy unkicked for {1}{G} off two Moxen makes two Saprolings; the second kicked for
+# {1}{G} and {4} off a Black Lotus and three Moxen makes four instead, not six, so six tokens in all.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Saproling Migration
+Saproling Migration
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Saproling Migration.Cast
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot1.Battlefield.Count = 8
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Saproling Migration.Cast(Kicked: 1)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 11
+Bot1.Battlefield.Saproling Token#6.Power = 1
+Bot1.Battlefield.Saproling Token#6.Colors = Green
+Bot1.Graveyard = Saproling Migration; Black Lotus; Saproling Migration

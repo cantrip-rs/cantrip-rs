@@ -1,0 +1,6 @@
+{
+  "name": "Saproling Migration",
+  "manaCost": "{1}{G}",
+  "type": "Sorcery",
+  "oracleText": "Kicker {4} (You may pay an additional {4} as you cast this spell.)\nCreate two 1/1 green Saproling creature tokens. If this spell was kicked, create four of those tokens instead."
+}
