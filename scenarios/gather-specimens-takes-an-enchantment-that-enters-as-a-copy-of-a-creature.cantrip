@@ -1,0 +1,43 @@
+# Copy Artifact is no creature, but it enters as a copy of Bot2's Ornithopter. Gather Specimens is asked again about what it then
+# is (CR 616.1f): a creature that would enter under an opponent's control, so it enters under Bot1's.
+
+[Bot1 Deck]
+Black Lotus x2
+Gather Specimens
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Ornithopter
+Copy Artifact
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Copy Artifact.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gather Specimens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Accept
+
+[Expect]
+Bot1.Battlefield = Ornithopter
+Bot2.Battlefield = Ornithopter
