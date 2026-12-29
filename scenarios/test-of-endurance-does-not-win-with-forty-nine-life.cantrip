@@ -1,0 +1,29 @@
+# 49 life is not 50: at Bot1's upkeep nothing triggers.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Test of Endurance
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 49
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Test of Endurance.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 0
+[T3 Bot1.Main1]
+
+[Expect]
+Turn = 3
+Bot2.Status = (absent)

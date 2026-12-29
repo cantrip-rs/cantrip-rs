@@ -1,0 +1,50 @@
+# At 50 life the upkeep trigger is on the stack; on turn 3 Bot1's own Lightning Bolt takes the total below 50 before it
+# resolves, so nothing happens (CR 603.4). Healing Salve on turn 4 restores 50, and turn 5's upkeep wins.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Test of Endurance
+Lightning Bolt
+Mountain
+Healing Salve
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Life]
+Bot1: 50
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Test of Endurance.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mountain.Play
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 47
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Healing Salve.Cast
+Bot1.Modes(Target player gains 3 life)
+Bot1.Target(Bot1)
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Status = Lost
+Turn = 5

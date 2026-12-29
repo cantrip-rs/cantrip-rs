@@ -1,0 +1,6 @@
+{
+  "name": "Test of Endurance",
+  "manaCost": "{2}{W}{W}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your upkeep, if you have 50 or more life, you win the game."
+}
