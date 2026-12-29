@@ -1,0 +1,55 @@
+# Without a creature of power 4 or greater (Bot1's Hill Giant has 3; Bot2's Rumbling Baloth is not Bot1's), Icy Blast only
+# taps: the creature untaps in its controller's next untap step. A second Icy Blast with X = 0 has no targets and does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Jet
+Hill Giant
+Icy Blast
+Icy Blast
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Rumbling Baloth
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Hill Giant.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Rumbling Baloth.Cast
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Icy Blast.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Target(Bot2.Battlefield.Rumbling Baloth)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+? Bot2.Battlefield.Rumbling Baloth.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Rumbling Baloth.Tapped = false
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Icy Blast.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+? Bot1.Mana =
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Icy Blast; Icy Blast; Black Lotus
+Bot2.Battlefield.Rumbling Baloth.Tapped = false

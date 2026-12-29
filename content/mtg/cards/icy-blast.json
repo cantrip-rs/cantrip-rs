@@ -1,0 +1,6 @@
+{
+  "name": "Icy Blast",
+  "manaCost": "{X}{U}",
+  "type": "Instant",
+  "oracleText": "Tap X target creatures.\nFerocious — If you control a creature with power 4 or greater, those creatures don't untap during their controllers' next untap steps."
+}
