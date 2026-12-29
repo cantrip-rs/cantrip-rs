@@ -1,0 +1,26 @@
+# Vessel of Volatility's ability costs {1}{R} and its sacrifice. On turn 3 Bot1 has {W}{W}, enough mana but no red: the ability can't be
+# activated, and the Vessel stays on the battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Vessel of Volatility
+Mox Pearl
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Vessel of Volatility.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Battlefield.Vessel of Volatility.Activate(Mana: short)
+? Bot1.Mana = {W}{W}
+
+[Expect]
+Bot1.Battlefield = Mox Pearl; Plains; Vessel of Volatility
