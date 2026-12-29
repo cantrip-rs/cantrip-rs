@@ -1,0 +1,11 @@
+{
+  "name": "Black Widow, Agile Avenger",
+  "manaCost": "{1}{R}{W}",
+  "type": "Legendary Creature — Human Spy Hero",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Menace\nWhenever an opponent draws their second card each turn, put a +1/+1 counter on Black Widow and you draw a card.",
+  "keywords": [
+    "Menace"
+  ]
+}

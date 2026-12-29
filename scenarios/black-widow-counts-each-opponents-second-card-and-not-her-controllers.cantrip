@@ -1,0 +1,79 @@
+# Black Widow, Agile Avenger (CR 121.2, 603.2): Bot1's own second card does nothing. On Bot2's turn Bot2 draws their second card
+# (Ancestral Recall) and later in the turn Bot3 does: one trigger each, so two counters and two cards for Bot1. Menace: a lone
+# blocker is refused (CR 702.111b).
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Black Widow, Agile Avenger
+Black Lotus
+Ancestral Recall
+Forest
+Forest x20
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Ancestral Recall
+Ancestral Recall
+Memnite
+Forest x20
+
+[Bot3 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Black Widow, Agile Avenger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Ancestral Recall.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Bot1.Battlefield.Black Widow, Agile Avenger.Power = 2
+? Bot1.Hand.Count = 5
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield.Black Widow, Agile Avenger.Power = 3
+? Bot1.Hand.Count = 6
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Ancestral Recall.Cast(Bot3)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 7
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Black Widow, Agile Avenger > Bot2)
+! Bot2.Block(Memnite > Black Widow, Agile Avenger)
+
+[Expect]
+Bot1.Battlefield.Black Widow, Agile Avenger.Power = 4
+Bot1.Battlefield.Black Widow, Agile Avenger.Keywords = Menace
