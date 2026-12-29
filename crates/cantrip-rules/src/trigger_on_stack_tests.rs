@@ -165,3 +165,40 @@ fn a_given_listener_listens() {
     assert_eq!(stack[1].subject, Target::Ability(stack[0].serial));
     assert_eq!(recorded(&game), 2);
 }
+
+/// "When this creature enters or dies, nothing." and an ability that listens for triggers, so that each is recorded.
+static HERALD: CardDef = CardDef {
+    name: "Trigger On Stack Test Herald",
+    abilities: &[
+        triggered(cantrip_mechanics::triggers::THIS_ENTERS, |_, _| Ok(()), "When this creature enters, nothing."),
+        triggered(cantrip_mechanics::triggers::THIS_DIES, |_, _| Ok(()), "When this creature dies, nothing."),
+    ],
+    ..WATCHER
+};
+
+/// What caused the first ability put on the stack once `happens` has, with a watcher and a herald on the battlefield: the kind of the
+/// event, whether it was about the ability's own source, and whether that entered the battlefield.
+fn cause_of(happens: impl Fn(&mut Game, ObjectId)) -> (u8, bool, bool) {
+    let mut game = game(&[&WATCHER, &HERALD]);
+    enter(&mut game, &WATCHER);
+    let herald = enter(&mut game, &HERALD);
+    happens(&mut game, herald);
+    game.run();
+    let first = game.log.iter().find_map(|r| if let Event::TriggerOnStack { cause, .. } = r.event { cause } else { None });
+    first.map(|cause| (cause.kind, cause.about_source, cause.entering)).expect("an ability triggered")
+}
+
+/// The cause tells a permanent's entering the battlefield (CR 603.6a) from its leaving it (CR 603.6c), which are one kind of event and
+/// both about the ability's own source, and tells neither of a life total changing.
+#[test]
+fn the_cause_tells_entering_from_dying() {
+    let (zone, life) = (EventMask::ZONE_CHANGE.bit(), EventMask::LIFE_CHANGE.bit());
+    let entered = cause_of(|game, _| {
+        let card = game.state.push_obj(Obj::new(game.cards.id_of(&HERALD), YOU, Zone::hand(YOU)));
+        game.state.zone_push(Zone::hand(YOU), card);
+        assert!(cantrip_api::Game::put_onto_battlefield(&mut cx(game), card, YOU, false).is_ok(), "nothing is asked");
+    });
+    assert_eq!(entered, (zone, true, true));
+    assert_eq!(cause_of(|game, herald| { cantrip_api::Game::destroy(&mut cx(game), herald); }), (zone, true, false));
+    assert_eq!(cause_of(|game, _| crate::ops::change_life(&mut cx(game), YOU, -1)), (life, false, false));
+}
