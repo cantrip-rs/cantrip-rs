@@ -1,0 +1,11 @@
+{
+  "name": "Sunscape Familiar",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Wall",
+  "power": 0,
+  "toughness": 3,
+  "oracleText": "Defender (This creature can't attack.)\nGreen spells and blue spells you cast cost {1} less to cast.",
+  "keywords": [
+    "Defender"
+  ]
+}

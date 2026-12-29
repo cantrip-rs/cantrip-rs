@@ -1,0 +1,60 @@
+# Grizzly Bears, green, costs {G} and Azure Mage, blue, {U}. Assault Zeppelid, {2}{G}{U} and both colors, costs {1} less,
+# not {2} (the rulings): refused with two moxes, cast with three. Hill Giant, {3}{R}, is not reduced: refused with three.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Sunscape Familiar
+Assault Zeppelid
+Grizzly Bears
+Azure Mage
+Mox Ruby
+Hill Giant
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Sunscape Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Assault Zeppelid.Cast(Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Azure Mage.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+? Bot1.Battlefield.Azure Mage.Power = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Hill Giant.Cast(Mana: short)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Assault Zeppelid.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Assault Zeppelid.Power = 3
+Bot1.Hand.Hill Giant.Colors = Red
+Bot1.Battlefield.Sunscape Familiar.Types = Creature
+Bot1.Battlefield.Sunscape Familiar.Subtypes = Wall
+Bot1.Battlefield.Sunscape Familiar.Power = 0
+Bot1.Battlefield.Sunscape Familiar.Toughness = 3
