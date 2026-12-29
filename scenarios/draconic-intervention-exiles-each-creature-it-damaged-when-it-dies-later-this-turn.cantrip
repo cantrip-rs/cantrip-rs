@@ -1,0 +1,55 @@
+# Draconic Intervention exiling a sorcery card, Lava Spike (mana value 1), deals exactly 1 damage to each of two Ornithopters
+# (0/2), which survive. Shock and Disfigure kill them later the same turn and both are exiled.
+
+[Variant]
+Bot1: hand 9; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Ornithopter
+Ornithopter
+Lava Spike
+Draconic Intervention
+Shock
+Disfigure
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Island
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Lava Spike.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Draconic Intervention.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter#1.Damage = 1
+? Bot1.Battlefield.Ornithopter#2.Damage = 1
+Bot1.Hand.Shock.Cast(Ornithopter#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Disfigure.Cast(Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lava Spike; Draconic Intervention; Ornithopter; Ornithopter
+Bot1.Graveyard = Disfigure; Shock; Black Lotus; Black Lotus
