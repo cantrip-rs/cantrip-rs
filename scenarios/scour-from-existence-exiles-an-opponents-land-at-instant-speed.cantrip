@@ -1,0 +1,39 @@
+# Scour from Existence: {7}, an instant, exiles any permanent - here the opponent's land, cast during their main phase.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Ruby
+Mox Sapphire
+Black Lotus
+Scour from Existence
+Island x20
+
+[Bot2 Deck]
+Tundra
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Tundra.Play
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {W}{U}{U}{U}{U}{B}{R}
+Bot1.Hand.Scour from Existence.Cast(Bot2.Battlefield.Tundra)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 2
+Exile = Tundra
+Bot2.Battlefield =
+Bot1.Mana =

@@ -1,0 +1,6 @@
+{
+  "name": "Scour from Existence",
+  "manaCost": "{7}",
+  "type": "Instant",
+  "oracleText": "Exile target permanent."
+}
