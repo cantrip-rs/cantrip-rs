@@ -1,0 +1,6 @@
+{
+  "name": "Chosen by Heliod",
+  "manaCost": "{1}{W}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature gets +0/+2."
+}
