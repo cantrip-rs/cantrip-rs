@@ -1,0 +1,44 @@
+# Tomb Hex: Bot1 plays no land on turn 3, and the Swamp of turn 1 did not enter this turn, so Bot2's Six (2/4) gets only -2/-2
+# and survives as a 0/2 until end of turn (CR 611.2a).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Swamp
+Swamp
+Tomb Hex
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Mox Ruby
+Mox Pearl
+Six
+Island x14
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Six.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tomb Hex.Cast(Bot2.Battlefield.Six)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Six.Power = 0
+? Bot2.Battlefield.Six.Toughness = 2
+? Bot2.Graveyard.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Tomb Hex
