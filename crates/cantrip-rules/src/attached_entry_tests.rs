@@ -114,6 +114,31 @@ static WATCHER: CardDef = CardDef {
     ..CardDef::BLANK
 };
 
+fn an_aura_enters_or_leaves(q: &dyn Query, _: ObjectId, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, new, from, to, .. }
+            if from.is(ZoneKind::Battlefield) != to.is(ZoneKind::Battlefield)
+                && q.chars(if to.is(ZoneKind::Battlefield) { *new } else { *old }).has_subtype(Subtype::Aura) =>
+        {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
+/// "Whenever one or more Auras enter or leave the battlefield, do nothing" (CR 603.2c).
+static MOVES_WATCHER: CardDef = CardDef {
+    name: "Attached Entry Moves Watcher",
+    types: TypeSet::of(&[CardType::Enchantment]),
+    abilities: &[triggered(
+        cantrip_api::when(EventMask::ZONE_CHANGE, an_aura_enters_or_leaves),
+        nothing,
+        "Whenever one or more Auras enter or leave the battlefield, do nothing.",
+    )
+    .once_per_batch()],
+    ..CardDef::BLANK
+};
+
 fn creature_you_control(q: &dyn Query, asker: &Asker, t: Target) -> bool {
     creature_on_the_battlefield(q, asker, t) && matches!(t, Target::Object(id) if q.controller(id) == asker.controller)
 }
@@ -169,7 +194,7 @@ static HEXPROOF_BEAR: CardDef = CardDef {
 static ARTIFACT: CardDef = CardDef { name: "Attached Entry Artifact", types: TypeSet::of(&[CardType::Artifact]), ..CardDef::BLANK };
 
 fn game() -> Game {
-    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&LAND, &BEAR, &AURA, &EQUIPMENT, &ARTIFACT, &WARDING_AURA, &COSTLY_AURA, &WATCHER, &YOUR_AURA, &ANIMATOR, &HEXPROOF_BEAR, &EQUIPMENT_ANIMATOR, &PLAYER_AURA, &TURNS_INTO_AURA, &TURNS_INTO_PLAYER_AURA])));
+    let table: &'static CardTable = Box::leak(Box::new(CardTable::new([&LAND, &BEAR, &AURA, &EQUIPMENT, &ARTIFACT, &WARDING_AURA, &COSTLY_AURA, &WATCHER, &MOVES_WATCHER, &YOUR_AURA, &ANIMATOR, &HEXPROOF_BEAR, &EQUIPMENT_ANIMATOR, &PLAYER_AURA, &TURNS_INTO_AURA, &TURNS_INTO_PLAYER_AURA])));
     let deck = || vec![table.id_of(&LAND); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     while !g.state.agenda.is_empty() {
@@ -612,4 +637,42 @@ fn a_card_with_no_back_face_does_not_return_transformed() {
     let card = put(&mut g, &AURA, YOU, Zone::graveyard(YOU));
     assert_eq!(put_transformed_attached(&mut g, card, Target::Object(bear)), None);
     assert!(g.state.obj(card).zone.is(ZoneKind::Graveyard));
+}
+
+fn exchange(g: &mut Game, card: ObjectId, host: ObjectId, into_hand: ObjectId) -> Option<ObjectId> {
+    cantrip_api::Game::put_onto_battlefield_attached_and_into_hand(&mut cx(g), card, YOU, host, into_hand).expect("nothing is asked: the host is named")
+}
+
+/// Aura swap's exchange (CR 702.65a, 701.12a): the Aura card enters attached to the host as the Aura there goes to its owner's hand, in
+/// one batch of events, so a "one or more" ability sees both together (CR 603.2c).
+#[test]
+fn an_aura_in_hand_and_one_on_the_battlefield_change_places_in_one_move() {
+    let mut g = game();
+    let host = put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+    let there = put(&mut g, &AURA, YOU, Zone::hand(YOU));
+    let there = put_attached(&mut g, there, host).expect("it entered");
+    let card = put(&mut g, &AURA, YOU, Zone::hand(YOU));
+    let watcher = put(&mut g, &MOVES_WATCHER, YOU, Zone::BATTLEFIELD);
+    let new = exchange(&mut g, card, host, there).expect("it entered");
+    assert_eq!(g.state.obj(new).attached_to, Some(host));
+    let back = g.state.obj(there).became.expect("it moved");
+    assert_eq!(g.state.obj(back).zone, Zone::hand(YOU));
+    assert_eq!(g.state.triggers.iter().filter(|t| t.source == watcher).count(), 1, "one batch, one trigger");
+}
+
+/// "If either half of the exchange can't be completed, the ability has no effect" (CR 702.65b): an Aura card that can't enchant the host
+/// leaves the Aura on the battlefield where it is, and an Aura that has left leaves the card in the hand.
+#[test]
+fn an_exchange_of_auras_with_half_of_it_impossible_moves_neither() {
+    let mut g = game();
+    let host = put(&mut g, &BEAR, YOU, Zone::BATTLEFIELD);
+    let land = put(&mut g, &LAND, YOU, Zone::BATTLEFIELD);
+    let there = put(&mut g, &AURA, YOU, Zone::hand(YOU));
+    let there = put_attached(&mut g, there, host).expect("it entered");
+    let card = put(&mut g, &AURA, YOU, Zone::hand(YOU));
+    assert_eq!(exchange(&mut g, card, land, there), None);
+    assert!(g.state.obj(there).became.is_none() && g.state.obj(card).became.is_none(), "neither moved");
+    crate::ops::return_to_hand(&mut cx(&mut g), &[there]);
+    assert_eq!(exchange(&mut g, card, host, there), None);
+    assert!(g.state.obj(card).became.is_none(), "the card stayed in the hand");
 }

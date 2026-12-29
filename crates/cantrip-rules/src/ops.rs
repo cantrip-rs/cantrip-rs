@@ -3999,6 +3999,25 @@ pub fn put_all_onto_battlefield_attached(cx: &mut Cx, objects: &[(ObjectId, Play
     cx.one_event(|cx| put_attached_as_one_event(cx, &objects))
 }
 
+/// `id` onto the battlefield attached to `host` and `into_hand` to its owner's hand, in one move
+/// (`Game::put_onto_battlefield_attached_and_into_hand`, CR 701.12a, 702.65b): the entry is prepared and judged as
+/// `put_all_onto_battlefield_attached`'s are, and if it stays where it is, or `into_hand` is no longer a permanent that can move
+/// (CR 400.7, 702.26b), nothing moves. The permanent, or None if nothing was exchanged.
+pub fn put_onto_battlefield_attached_and_into_hand(cx: &mut Cx, id: ObjectId, controller: PlayerId, host: ObjectId, into_hand: ObjectId) -> R<Option<ObjectId>> {
+    cx.one_event(|cx| {
+        if live_ones(cx, &[into_hand]).is_empty() || !cx.s().obj(into_hand).zone.is(ZoneKind::Battlefield) {
+            return Ok(None);
+        }
+        let mut moves = cx.working_out(|cx| attached_moves(cx, &[(id, controller, Target::Object(host))], None))?;
+        if moves.is_empty() {
+            return Ok(None);
+        }
+        moves.push(Moving::to(into_hand, Zone::hand(cx.s().obj(into_hand).owner)));
+        move_together(cx, &moves, ZoneReason::Other);
+        Ok(cx.s().obj(id).became.filter(|&n| live(cx.s(), n) && cx.s().obj(n).zone.is(ZoneKind::Battlefield)))
+    })
+}
+
 /// Puts one object onto the battlefield attached to `player` (`Game::put_onto_battlefield_attached_to_player`, CR 303.4f, 303.4i),
 /// judged and moved as one attached to an object is (`put_all_onto_battlefield_attached`): an Aura that can't enchant that player - by
 /// its enchant abilities, because they have protection from it, because they have left the game - stays where it is, and anything else

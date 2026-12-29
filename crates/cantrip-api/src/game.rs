@@ -1916,6 +1916,18 @@ pub trait Game: Query {
     /// (CR 303.4h). The permanent, or None if it did not enter. Eagle's Rescue and Gryff's Boon return themselves so; Dragon Breath,
     /// Dragon Fangs, Dragon Scales, Dragon Shadow and Dragon Wings return to the creature that entered.
     fn put_onto_battlefield_attached(&mut self, object: ObjectId, controller: PlayerId, host: ObjectId) -> Result<Option<ObjectId>, Suspend>;
+    /// `put_onto_battlefield_attached` and `return_to_hand` as one exchange: `object` enters under `controller` attached to `host` as
+    /// `into_hand` goes to its owner's hand, both in one move (CR 701.12a, 702.65a: aura swap's "exchange this permanent with an Aura card in
+    /// your hand"). When either half can't be done - the Aura could not enchant `host` or can't enter, `into_hand` is no longer the
+    /// permanent it was - neither is (CR 701.12a, 702.65b). `host` is judged against the game as it is before either moves, as
+    /// `put_all_onto_battlefield_attached` does. The permanent that entered, or None if nothing was exchanged. Arcanum Wings prints it.
+    fn put_onto_battlefield_attached_and_into_hand(
+        &mut self,
+        object: ObjectId,
+        controller: PlayerId,
+        host: ObjectId,
+        into_hand: ObjectId,
+    ) -> Result<Option<ObjectId>, Suspend>;
     /// `put_onto_battlefield_attached` with a player as the host: "put it onto the battlefield attached to target player" (CR 303.4f).
     /// An Aura that can't enchant that player (its enchant ability, protection from it, a player no longer in the game) stays where it
     /// is (CR 303.4i). The permanent, or None if it did not enter. Bitterheart Witch puts a Curse there.

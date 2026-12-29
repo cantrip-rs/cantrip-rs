@@ -4713,6 +4713,16 @@ impl cantrip_api::Game for Cx<'_> {
         ops::put_onto_battlefield_attached(self, object, controller, host).map_err(|_| Suspend)
     }
 
+    fn put_onto_battlefield_attached_and_into_hand(
+        &mut self,
+        object: ObjectId,
+        controller: PlayerId,
+        host: ObjectId,
+        into_hand: ObjectId,
+    ) -> Result<Option<ObjectId>, Suspend> {
+        ops::put_onto_battlefield_attached_and_into_hand(self, object, controller, host, into_hand).map_err(|_| Suspend)
+    }
+
     fn put_onto_battlefield_attached_to_player(&mut self, object: ObjectId, controller: PlayerId, player: PlayerId) -> Result<Option<ObjectId>, Suspend> {
         ops::put_onto_battlefield_attached_to_player(self, object, controller, player).map_err(|_| Suspend)
     }
