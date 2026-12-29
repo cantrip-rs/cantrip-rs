@@ -1,0 +1,39 @@
+# With seven energy Bot1 pays six. It exiles its hand and draws six cards; Bot2 keeps its hand. Memnite, exiled from Bot1's hand, can't be cast: six
+# is one short of seven.
+
+[Bot1 Deck]
+Black Lotus
+Tune the Narrative
+Tune the Narrative
+Black Lotus
+Wheel of Potential
+Memnite
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Potential.Cast
+! Bot1.Number(8)
+Bot1.Number(6)
+Bot1.Accept
+Bot2.Decline
+? Bot1.Energy = 1
+? Bot1.Hand.Count = 6
+? Exile = Island; Island; Island; Memnite
+! Bot1.Exile.Memnite.Cast
+
+[Expect]
+Bot2.Hand.Count = 7

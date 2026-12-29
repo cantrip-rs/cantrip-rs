@@ -1,0 +1,50 @@
+# Both players exile their hands and draw seven. Bot1 casts Memnite this turn and Ornithopter on turn 3, its next turn, on which it also plays the
+# exiled Island; Phyrexian Walker is refused on turn 5. The Shield Sphere Bot2 exiled is refused, too.
+
+[Bot1 Deck]
+Black Lotus
+Tune the Narrative
+Tune the Narrative
+Black Lotus
+Wheel of Potential
+Memnite
+Ornithopter
+Phyrexian Walker
+Island x20
+
+[Bot2 Deck]
+Shield Sphere
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Wheel of Potential.Cast
+Bot1.Number(7)
+Bot1.Accept
+Bot2.Accept
+? Bot1.Energy = 0
+? Bot1.Hand.Count = 7
+? Bot2.Hand.Count = 7
+! Bot1.Exile.Shield Sphere.Cast
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Exile.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Exile.Island.Play
+[T5 Bot1.Main1]
+! Bot1.Exile.Phyrexian Walker.Cast
+
+[Expect]
+Bot1.Battlefield = Island; Memnite; Ornithopter
