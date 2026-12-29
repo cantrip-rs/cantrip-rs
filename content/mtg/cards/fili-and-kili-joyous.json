@@ -1,0 +1,11 @@
+{
+  "name": "Fíli and Kíli, Joyous",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Creature — Dwarf Bard",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Haste\n{T}: Add {R}{R}. Spend this mana only to cast Dwarf, Equipment, and Saga spells.",
+  "keywords": [
+    "Haste"
+  ]
+}

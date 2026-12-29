@@ -1,0 +1,31 @@
+# Fíli and Kíli, Joyous's {R}{R} is spent only on Dwarf, Equipment, and Saga spells (CR 106.6): not on Goblin Piker ({1}{R}), and not on
+# Bonesplitter's "Equip {1}", an ability and not a spell. The {R}{R} would cover either cost.
+
+[Bot1 Deck]
+Black Lotus
+Fíli and Kíli, Joyous
+Goblin Piker
+Bonesplitter
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Fíli and Kíli, Joyous.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Bonesplitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Fíli and Kíli, Joyous.Activate
+! Bot1.Hand.Goblin Piker.Cast(Mana: short)
+! Bot1.Battlefield.Bonesplitter.Activate(Bot1.Battlefield.Fíli and Kíli, Joyous; Mana: short)
+? Bot1.Mana = {R}{R} (DwarfOrEquipmentOrSagaSpells)
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Bonesplitter; Fíli and Kíli, Joyous; Mox Jet
