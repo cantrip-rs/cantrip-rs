@@ -38,8 +38,8 @@ use crate::targets::{
 pub(crate) const ANNOUNCEMENT_BUDGET: u32 = 4096;
 
 /// What is announced before the targets that the total cost follows from (CR 601.2b, 601.2f): the modes (a mask as
-/// `StackItem::modes` holds them, with their costs, CR 700.2, 702.172a, 702.120a), X, the kicker (the times kicked, or the
-/// X of a kicker with {X}), the optional additional cost, and the mana of the cards spliced onto the spell (CR 702.47a).
+/// `StackItem::modes` holds them, with their costs, CR 700.2, 702.172a, 702.120a), X, the kicker (the times
+/// kicked), the optional additional cost, and the mana of the cards spliced onto the spell (CR 702.47a).
 /// `NONE` is the cheapest: what the advice judges before anything is announced.
 /// `spell` is the card as the spell will be once they are announced (`Announcing`), for the cost changes to read.
 #[derive(Clone)]
@@ -819,7 +819,7 @@ pub(crate) fn x_payable(cx: &Cx, a: &Available, player: PlayerId, source: Object
             // A reduction announced before X comes off once the total is determined (CR 601.2f, 118.7a), as the cast takes it:
             // the cards exiled for it, and the power of the creature harmonize taps (CR 702.180a).
             total.generic = total.generic.saturating_sub(paid.reduced).saturating_sub(paid.off);
-            // An X paid in mana is an {X} of the cost, whatever X is - but a kicker {X} at 0, which leaves it unkicked (CR
+            // An X paid in mana is an {X} of the cost, whatever X is - but that of a kicker whose X can't be 0, at 0, which leaves it unkicked (CR
             // 702.33a, 601.2f: an additional cost not paid is no part of the total) - so the cost contains {X} (CR 107.3).
             let x_cost = paid.kicker.is_none() || n > 0 || paid.base.x > 0;
             let total = ManaCost { x: 0, ..at_least(total, least) };

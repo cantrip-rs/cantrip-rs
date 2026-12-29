@@ -554,14 +554,21 @@ pub(crate) fn cast(
         return Err(Stop::Cancel);
     }
     // CR 601.2b: a kicker with no {X} of its own (buyback's, multikicker's) and an X are two announcements, each asked on its
-    // own: how many times it is kicked first, then X, with the kicks in the total it is announced for (CR 601.2f). A kicker
-    // {X} is the one announcement: X is what it is kicked with.
-    let x_too = def.kicker.is_none_or(|k| k.cost.x == 0) && (x_symbols > 0 || extra.pays_x_life() || parts_x || measured_x || crate::x_rules::defines(def.x_rule));
+    // own: how many times it is kicked first, then X, with the kicks in the total it is announced for (CR 601.2f). So are a
+    // kicker with {X} and its X, once it is kicked: kicked with X 0 is kicked (CR 702.33d; Kangee, Aerie Keeper's {X}{2}).
+    // Only where X can't be 0 (Thieving Skydiver) are the two one announcement, its 0 not kicking it.
+    let kicked_by_x = def.x_cant_be_zero && def.kicker.is_some_and(|k| k.cost.x > 0);
+    let x_too = !kicked_by_x && (x_symbols > 0 || extra.pays_x_life() || parts_x || measured_x || crate::x_rules::defines(def.x_rule));
     // How many times its `kicker` was paid: `kicked` counts a second kicker's too (CR 702.33b, 702.33d).
     let mut kicks: u32 = 0;
-    for kicker in [def.kicker.map(Some), x_too.then_some(None)].into_iter().flatten() {
+    for kicker in [def.kicker.map(Some), Some(None)].into_iter().flatten() {
+        // The {X}s announced: a kicker's with the rest, one X between them (CR 107.3), once it is kicked.
+        let x_symbols = u32::from(x_symbols) + if kicked_by_x { 0 } else { def.kicker.map_or(0, |k| u32::from(k.cost.x)) * kicks };
+        if kicker.is_none() && !x_too && (kicked_by_x || x_symbols == 0) {
+            continue;
+        }
         // Whether this announcement is X's, and so what its text and its costs say of X is said of it.
-        let of_x = kicker.is_none_or(|k| k.cost.x > 0);
+        let of_x = kicker.is_none() || kicked_by_x;
         let measured = if of_x { &measured[..] } else { &[] };
         let less_each = if of_x { less_each } else { 0 };
         let x_rule = def.x_rule.filter(|_| of_x);
@@ -618,10 +625,10 @@ pub(crate) fn cast(
             // X paid in mana, a kicker paid any number of times, or permanents sacrificed for {1} less each: no bound play
             // can reach (CR 107.3, 601.2b), only what the total's 32-bit count holds (`most_x`).
             let per = match kicker {
-                Some(k) if k.cost.x > 0 => u32::from(k.cost.x),
+                Some(k) if kicked_by_x => u32::from(k.cost.x),
                 Some(k) => k.cost.mana_value(),
                 None if less_each > 0 => u32::from(less_each),
-                None => u32::from(x_symbols),
+                None => x_symbols,
             };
             let most = most_x(kicker.map_or(base, |k| base.plus(&ManaCost { x: 0, ..k.cost })), per);
             // A required cast's X paid in mana is no more than all that could pay it (`x_bound`), which no completed payment
@@ -638,8 +645,8 @@ pub(crate) fn cast(
         // An X its text bounds (CR 107.3a: "X can't be greater than ...", Winter's Chill) is announced no higher.
         let x_asker = Asker::spell(spell, player);
         let cap = cap.min(crate::x_rules::upper(cx, &x_asker, x_rule, targets));
-        // An X that can't be 0 starts at 1 (CR 107.3a). A kicker with {X} announces 0 as not kicking it, so a kicked one
-        // has X 1 or more as it is.
+        // An X that can't be 0 starts at 1 (CR 107.3a). A kicker's announces 0 as not kicking it (`kicked_by_x`), so a kicked
+        // one has X 1 or more as it is.
         let least = if kicker.is_none() && less_each == 0 { u32::from(least_x(def.x_cant_be_zero)) } else { 0 };
         // "One or more" (`PayRule::least`) where a part's X measures what it takes.
         let least = measured.iter().fold(least, |least, p| least.max(p.rule.least));
@@ -647,8 +654,8 @@ pub(crate) fn cast(
         // the cost is once it is announced, and what the advice of how much X could be paid judges it by, with the
         // targets still to be chosen and the cost changes they may meet (CR 601.2c, 601.2f).
         let paid = match kicker {
-            Some(k) if k.cost.x > 0 => Some((Some(ManaCost { x: 0, ..k.cost }), u32::from(k.cost.x))),
-            None if x_symbols > 0 && less_each == 0 => Some((None, u32::from(x_symbols))),
+            Some(k) if kicked_by_x => Some((Some(ManaCost { x: 0, ..k.cost }), u32::from(k.cost.x))),
+            None if x_symbols > 0 && less_each == 0 => Some((None, x_symbols)),
             _ => None,
         }
         .map(|(kicker, per)| XCost {
@@ -677,9 +684,9 @@ pub(crate) fn cast(
         };
         let n = announced;
         if let Some(k) = kicker {
-            if k.cost.x > 0 {
-                // Kicker {X} (CR 702.33a, 107.3): X is the number announced, and kicked when it is not 0.
-                cost.mana = paid.as_ref().map_or_else(|| kicker_total(cost.mana, k, n), |c| Some(x_total(c, n))).ok_or(Stop::Cancel)?;
+            if let Some(c) = paid.as_ref() {
+                // Kicker {X}, X can't be 0 (CR 702.33a, 107.3a): X is the number announced, and kicked when it is not 0.
+                cost.mana = x_total(c, n);
                 kicks = u32::from(n > 0);
                 item.kicked += kicks;
                 item.x = n;
@@ -787,7 +794,8 @@ pub(crate) fn cast(
     }
     // CR 601.2c: targets slot by slot, where they were not announced with the action; a slot counted by X or by the
     // times it was kicked is judged by what was announced: X where the spell has one, 0 included (CR 107.3b), else the kicks.
-    item.counted = if item.x > 0 || x_too || def.cost.x > 0 { item.x } else { item.kicked };
+    let has_x = x_too || def.cost.x > 0 || def.kicker.is_some_and(|k| k.cost.x > 0);
+    item.counted = if item.x > 0 || has_x { item.x } else { item.kicked };
     let counted = u32::from(item.counted);
     item.since = cx.g.log.len() as u32;
     item.tapped_since = item.since;

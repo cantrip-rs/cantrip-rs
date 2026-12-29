@@ -94,6 +94,11 @@ fn begin(g: &mut Game, card: ObjectId, index: u8) -> Request {
 /// The most X the announcement `card` is begun to be cast with says could be paid, as the host sends it.
 fn most_x(g: &mut Game, card: ObjectId, index: u8) -> Option<u32> {
     let r = begin(g, card, index);
+    most_x_asked(g, &r)
+}
+
+/// `most_x`, of the announcement `r`.
+fn most_x_asked(g: &mut Game, r: &Request) -> Option<u32> {
     let RequestKind::PayCosts { source, announcing: true, x_cost, least, most, .. } = &r.kind else { panic!("expected the announcement of X, got {:?}", r.kind) };
     most_affordable_x(&Advice::new(g), YOU, *source, x_cost.as_deref().expect("an X paid in mana"), *least, *most)
 }
@@ -131,13 +136,16 @@ fn the_most_x_counts_mana_the_permission_lets_be_spent() {
     assert_eq!(most(&VOID_BLAST, ANY_COLOR, &[(Mana::W, 3), (Mana::C, 1)]), Some(3), "one colorless for the {{C}}");
 }
 
-/// CR 609.4b, 702.33a: so does the most X of its kicker with {X}.
+/// CR 609.4b, 702.33a: so does the most X of its kicker with {X}, announced once it is kicked.
 #[test]
 fn the_most_x_of_a_kicker_counts_mana_the_permission_lets_be_spent() {
     let mut g = game();
     let card = exiled(&mut g, &KICKED_BLAST, ANY_COLOR);
     add(&mut g, YOU, Mana::W, 4, None);
-    assert_eq!(most_x(&mut g, card, 0), Some(2), "{{R}} and the kicker's {{R}} leave two");
+    let kick = begin(&mut g, card, 0);
+    g.answer(kick.id, kick.player, Answer::Announce(1)).expect("it may be kicked");
+    let x = next(&mut g);
+    assert_eq!(most_x_asked(&mut g, &x), Some(2), "{{R}} and the kicker's {{R}} leave two");
 }
 
 /// CR 609.4b, 107.3c: an X the text defines is paid with what the permission lets be spent, so the cast offered is made.

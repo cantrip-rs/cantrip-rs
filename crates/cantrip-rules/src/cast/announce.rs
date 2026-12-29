@@ -1077,7 +1077,8 @@ pub(crate) fn at_least_x(cost: ManaCost, x_cant_be_zero: bool) -> ManaCost {
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn announce_x(cx: &mut Cx, player: PlayerId, spell: ObjectId, base: ManaCost, kicker: Option<Kicker>, paid: Option<&XCost>, least: u32, cap: u32, loyalty: bool, less_each: u8, governs: &'static str) -> R<u32> {
     let most: u32 = match kicker {
-        Some(Kicker { multi: false, cost, .. }) if cost.x == 0 => 1,
+        // How many times, one at most; with `paid` it is the X it is kicked with (`Kicker {X}`, X can't be 0).
+        Some(Kicker { multi: false, .. }) if paid.is_none() => 1,
         _ => cap,
     };
     if least > most {

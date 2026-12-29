@@ -194,7 +194,8 @@ statics: &[static_ability(Layer::Type, others, creature_too, T), static_ability(
                                                                   // applied to, and outlive their source's abilities
 replacements: &[replacement(ReplacementKind::ZoneChange, applies, apply, "shuffles it into its owner's library").own_everywhere()],
 ways: &[way(cost("{1}{B}"), ZoneKind::Hand, "Pay {1}{B}; an opponent draws a card")],  // keywords: flashback::way(cost(..), text)
-kicker: kicker(mana("{2}{B}")),                                   // `multikicker(..)`
+kicker: kicker(mana("{2}{B}")),                                   // `multikicker(..)`; "{X}{2}" is kicked, then its X announced, 0 too;
+                                                                  // with `x_cant_be_zero: true` ("X can't be 0") the X alone is
 ```
 
 Definitions a card brings with it (a token, a copy's exception) go in `pub static EXTRA: &[&CardDef]` in the same

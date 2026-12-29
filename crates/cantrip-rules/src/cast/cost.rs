@@ -1349,6 +1349,8 @@ pub(super) fn least_cost_parts(
     if let Some(k) = def.kicker.filter(|_| earlier.kicks > 0) {
         let Some(kicked) = kicker_total(cost, k, earlier.kicks) else { return false };
         cost = kicked;
+        // Its {X} at the least X announced: 1 where X can't be 0 (CR 107.3a: Thieving Skydiver's).
+        cost = cost.plus_x(u32::from(k.cost.x) * least_x(def.x_cant_be_zero), cost.x_mana);
     }
     if let Some(optional) = def.optional_cost.filter(|_| earlier.paid) {
         cost = cost.plus(&optional.cost.mana);
@@ -1520,8 +1522,8 @@ pub(super) fn escalate_cost(modal: &ModalDef, mask: u32) -> Option<Cost> {
     }
 }
 
-/// A cost with a kicker with {X} paid for the X announced, `n` (CR 702.33a, 107.3): the rest of the kicker (`rest`) once
-/// and `per` generic mana for each X, when `n` is not 0.
+/// A cost with a kicker with {X}, X not 0, paid for the X announced, `n` (CR 702.33a, 107.3a: Thieving Skydiver's): the rest
+/// of the kicker (`rest`) once and `per` generic mana for each X, or nothing at 0, which is not kicking it.
 fn kicker_x_total(base: ManaCost, rest: ManaCost, per: u32, n: u32) -> ManaCost {
     if n == 0 {
         return base;
@@ -1546,13 +1548,10 @@ pub fn x_total(c: &XCost, n: u32) -> ManaCost {
 }
 
 /// A cost with its kicker paid `n` times (CR 702.33, 601.2f): every symbol of the kicker `n` times over - hybrid, Phyrexian and
-/// the rest alike, any number of them (`ManaCost::times`, `plus`). A kicker with {X} in it is paid once for the X announced,
-/// which is `n`, so it adds that much generic mana (and its other symbols once, when n is not 0). `None` where a count kept
-/// in a byte would pass it (`ManaCost::times`), which no printed kicker comes to: never a smaller cost.
+/// the rest alike, any number of them (`ManaCost::times`, `plus`), its {X} left for the X announced next (Kangee, Aerie Keeper's
+/// {X}{2}). `None` where a count kept in a byte would pass it (`ManaCost::times`), which no printed kicker comes to: never a
+/// smaller cost.
 pub(super) fn kicker_total(base: ManaCost, k: Kicker, n: u32) -> Option<ManaCost> {
-    if k.cost.x > 0 {
-        return Some(kicker_x_total(base, ManaCost { x: 0, ..k.cost }, u32::from(k.cost.x), n));
-    }
     Some(base.plus(&k.cost.times(n)?))
 }
 

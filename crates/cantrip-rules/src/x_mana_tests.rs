@@ -597,6 +597,8 @@ fn colored_x_takes_one_mana_of_each_color_at_most() {
     let card = put(&mut g, &GOLEM, Zone::hand(YOU));
     add_mana(&mut g, &[Mana::W, Mana::W, Mana::B, Mana::R, Mana::C]);
     let r = announce(&mut g, card);
+    // The kick, and then its X (CR 601.2b).
+    let r = announce_paid(&mut g, &r, 1);
     assert_eq!(most_x(&g, &r), Some(3), "five mana, three colors: X 3, a white and the {{C}} paying the {{2}}");
     let r = announce_as(&mut g, &r, 2);
     let r = spend(&mut g, &r, Mana::W);

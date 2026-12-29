@@ -41,8 +41,15 @@ static AND_OR: CardDef = CardDef {
     ..KICKED
 };
 
-/// {R}, kicker {X}: one announcement, X.
-static KICKED_WITH_X: CardDef = CardDef { name: "X And Kicks Test Kicker X", cost: mana("{R}"), kicker: kicker(mana("{X}")), ..KICKED };
+/// {R}, kicker {X}{2}.
+static KICKED_WITH_X: CardDef = CardDef { name: "X And Kicks Test Kicker X", cost: mana("{R}"), kicker: kicker(mana("{X}{2}")), ..KICKED };
+
+/// {R}, kicker {X}, X can't be 0: one announcement, X.
+static KICKED_WITH_SOME_X: CardDef =
+    CardDef { name: "X And Kicks Test Kicker Some X", kicker: kicker(mana("{X}")), x_cant_be_zero: true, ..KICKED_WITH_X };
+
+/// {X}{R}, kicker {X}{2}.
+static KICKED_WITH_THE_SAME_X: CardDef = CardDef { name: "X And Kicks Test Same X", cost: mana("{X}{R}"), ..KICKED_WITH_X };
 
 /// {X}{R}, kicker {2}, "Spend only black mana on X."
 static BLACK_X: CardDef = CardDef { name: "X And Kicks Test Black X", x_mana: XMana::only(Mana::B), ..KICKED };
@@ -100,7 +107,7 @@ fn six_or_more(q: &dyn Query, _: &Asker, _: PlayerId, spell: ObjectId) -> bool {
 /// Your precombat main phase with priority, `card` the only card in your hand, and these mana in your pool.
 fn game(card: &'static CardDef, pool: &[(Mana, u32)]) -> (Game, ObjectId) {
     let table: &'static CardTable =
-        Box::leak(Box::new(CardTable::new([&LAND, &KICKED, &MULTIKICKED, &AND_OR, &KICKED_WITH_X, &BLACK_X, &SHOAL, &DISCARDS_X, &TWO, &FOUR, &BAN_FOUR, &BAN_FIVE])));
+        Box::leak(Box::new(CardTable::new([&LAND, &KICKED, &MULTIKICKED, &AND_OR, &KICKED_WITH_X, &KICKED_WITH_SOME_X, &KICKED_WITH_THE_SAME_X, &BLACK_X, &SHOAL, &DISCARDS_X, &TWO, &FOUR, &BAN_FOUR, &BAN_FIVE])));
     let deck = || vec![table.id_of(&LAND); 20];
     let mut g = Game::new(table, &Setup { decks: vec![deck(), deck()], ..Default::default() });
     g.verify = true;
@@ -237,14 +244,50 @@ fn either_or_both_of_two_kickers_are_paid_beside_an_x() {
     }
 }
 
-/// CR 107.3, 702.33a: a kicker {X} is still the one announcement, its X.
+/// CR 107.3a, 702.33a, 702.33d: "kicker {X}{2}" is announced, and then its X, which may be 0: paying the {2} alone kicks it.
+/// Not kicked there is no X to announce, and it costs neither. One mana short of what was announced, it is taken back.
 #[test]
-fn a_kicker_with_x_is_announced_once() {
-    let (mut g, card) = game(&KICKED_WITH_X, &[(Mana::R, 4)]);
-    let came = cast(&mut g, card, 0, &[3], false);
-    assert_eq!(came.asked.len(), 1);
-    let spell = came.spell.expect("it is cast");
-    assert_eq!((spell.kicked, spell.x, came.left), (1, 3, 0));
+fn a_kicker_with_x_is_kicked_with_any_x_and_costs_the_rest_of_it() {
+    for (numbers, total) in [(&[0][..], 1), (&[1, 0][..], 3), (&[1, 3][..], 6), (&[1, 300][..], 303)] {
+        let (kicks, x) = (numbers[0], numbers.get(1).copied().unwrap_or(0));
+        let (mut g, card) = game(&KICKED_WITH_X, &[(Mana::R, total)]);
+        let came = cast(&mut g, card, 0, numbers, false);
+        assert_eq!(came.asked.iter().map(|a| a.0).collect::<Vec<_>>(), [false, true][..numbers.len()], "the kick, then X");
+        assert_eq!(came.asked[0].1, 1, "a kicker is paid once at most");
+        assert_eq!(came.affordable, (kicks > 0).then_some(x));
+        let spell = came.spell.expect("the exact mana casts it");
+        assert_eq!((spell.kicked, spell.x, spell.counted, came.left), (kicks, x, x, 0));
+        let obj = g.state.obj(spell.object);
+        assert_eq!((obj.kicked, obj.x), (kicks, x));
+        if kicks > 0 {
+            let (mut g, card) = game(&KICKED_WITH_X, &[(Mana::R, total - 1)]);
+            assert!(cast(&mut g, card, 0, numbers, false).spell.is_none(), "{numbers:?} costs {total}");
+        }
+    }
+}
+
+/// CR 107.3a: where the kicker's X can't be 0 the X is the one announcement, 0 not kicking it.
+#[test]
+fn a_kicker_whose_x_cant_be_zero_is_announced_once() {
+    for (x, total) in [(0, 1), (3, 4)] {
+        let (mut g, card) = game(&KICKED_WITH_SOME_X, &[(Mana::R, total)]);
+        let came = cast(&mut g, card, 0, &[x], false);
+        assert_eq!(came.asked.len(), 1);
+        let spell = came.spell.expect("it is cast");
+        assert_eq!((spell.kicked, spell.x, came.left), (u32::from(x > 0), x, 0));
+    }
+}
+
+/// CR 107.3a: one X is announced for all the {X}s of the costs paid, the mana cost's and the kicker's.
+#[test]
+fn an_x_of_the_mana_cost_is_the_kickers_too() {
+    for (kicks, x, total) in [(0, 2, 3), (1, 0, 3), (1, 2, 7)] {
+        let (mut g, card) = game(&KICKED_WITH_THE_SAME_X, &[(Mana::R, total)]);
+        let came = cast(&mut g, card, 0, &[kicks, x], false);
+        assert_eq!(came.affordable, Some(x));
+        let spell = came.spell.expect("the exact mana casts it");
+        assert_eq!((spell.kicked, spell.x, came.left), (kicks, x, 0));
+    }
 }
 
 /// CR 107.3, 601.2h: "spend only black mana on X" says nothing of the mana its kicker is paid with.
