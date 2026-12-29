@@ -1,0 +1,44 @@
+# CR 702.37c, 702.37e, 708.2a. Whetwheel is cast face down for {3} from a Black Lotus: a nameless 2/2 with no keywords
+# and no creature types. With 2 mana the morph cost {3} can't be paid; the Island then played gives the last one, and
+# the pool is empty after. Face up it is an artifact with no power and no creature type.
+
+[Bot1 Deck]
+Whetwheel
+Black Lotus
+Mox Ruby
+Mox Jet
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Whetwheel.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+? Bot1.Battlefield..ProtectionFromSubtypes = (absent)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Whetwheel.Power = (absent)
+Bot1.Battlefield.Whetwheel.Subtypes = (absent)
+Bot1.Battlefield.Whetwheel.Keywords = Morph
+Bot1.Battlefield.Whetwheel.FaceDown = (absent)
+Bot1.Battlefield.Whetwheel.FaceDownName = (absent)

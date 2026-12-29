@@ -1,0 +1,58 @@
+# Whetwheel (Morph {3}; "{X}{X}, {T}: Target player mills X cards"): cast face down on turn 1 with Black Lotus, and turned face up on turn 3 for {3}.
+# On turn 3 Bot1 has five mana (Island x2, Mox Sapphire, Mox Ruby, Mox Pearl): {3} turns it up and {X}{X} with X = 1 costs {2}, so it mills Bot2 once.
+# Bot2 has no spells, so its one milled card is the only card in its graveyard. Bot2 plays an Island on turn 2 so that its hand stays
+# at seven and it discards nothing at cleanup.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Island
+Whetwheel
+Island
+Island x12
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Whetwheel.Cast(Ability: Morph)
+? Stack..FaceDown = true
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+? Bot2.Library.Count = 19
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Battlefield.Whetwheel.Activate(X: 1; Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Library.Count = 18
+
+[Expect]
+Bot2.Graveyard.Count = 1
+Bot1.Battlefield.Whetwheel.Tapped = true
