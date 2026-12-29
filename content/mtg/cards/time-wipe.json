@@ -1,0 +1,6 @@
+{
+  "name": "Time Wipe",
+  "manaCost": "{2}{W}{W}{U}",
+  "type": "Sorcery",
+  "oracleText": "Return a creature you control to its owner's hand, then destroy all creatures."
+}

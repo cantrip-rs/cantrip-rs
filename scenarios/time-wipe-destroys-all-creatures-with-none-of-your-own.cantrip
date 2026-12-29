@@ -1,0 +1,35 @@
+# Ruling on Time Wipe: if you control no creatures, it simply destroys all creatures. Bot1 is asked for nothing to return, and Bot2's
+# Phyrexian Walker is destroyed.
+
+[Bot1 Deck]
+Plains
+Black Lotus
+Mox Sapphire
+Time Wipe
+Island x30
+
+[Bot2 Deck]
+Phyrexian Walker
+Memnite
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Phyrexian Walker.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Time Wipe.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose
+
+[Expect]
+Bot2.Battlefield.Count = 0
+Bot2.Hand.Count = 6
+Turn = 3
