@@ -1,0 +1,11 @@
+{
+  "name": "Nocturnal Feeder",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Vampire Rogue",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "Flying\nWhen this creature dies, each opponent loses 2 life and you gain 2 life.",
+  "keywords": [
+    "Flying"
+  ]
+}

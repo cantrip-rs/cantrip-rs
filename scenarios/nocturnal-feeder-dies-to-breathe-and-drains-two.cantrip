@@ -1,0 +1,45 @@
+# Nocturnal Feeder: "When this creature dies, each opponent loses 2 life and you gain 2 life." (CR 603.2, 119.3) Breathe Your Last destroys
+# the Feeder (paid by Black Lotus); Bot1 gains 1 for black, then the trigger drains Bot2 for 2 and gains Bot1 2. Mox Jet, Pearl and Sapphire pay the Feeder.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Black Lotus
+Nocturnal Feeder
+Breathe Your Last
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Nocturnal Feeder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Breathe Your Last.Cast(Bot1.Battlefield.Nocturnal Feeder)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Life = 18
+Bot1.Graveyard = Breathe Your Last; Nocturnal Feeder; Black Lotus
