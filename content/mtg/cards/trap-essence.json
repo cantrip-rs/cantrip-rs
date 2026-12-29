@@ -1,0 +1,6 @@
+{
+  "name": "Trap Essence",
+  "manaCost": "{G}{U}{R}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell. Put two +1/+1 counters on up to one target creature."
+}
