@@ -1,0 +1,22 @@
+# Eldritch Pact costs {6}{B}: seven green mana are enough mana, but none of it is black.
+
+[Bot1 Deck]
+Black Lotus x2
+Gleemox
+Eldritch Pact
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+! Bot1.Hand.Eldritch Pact.Cast(Bot2; Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 4

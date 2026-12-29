@@ -1,0 +1,43 @@
+# Eldritch Pact targeting Bot2: X is the number of cards in Bot2's graveyard as the spell resolves (CR 608.2h). Bot2's graveyard is
+# empty when Bot1 casts it; in response Bot2 casts Lightning Bolt at Bot1, so X is 1: Bot2 draws one card and loses 1
+# life. Bot1's own graveyard (two Black Lotuses) doesn't count.
+
+[Bot1 Deck]
+Black Lotus x2
+Gleemox
+Eldritch Pact
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Lightning Bolt
+Swamp x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+? Bot2.Hand.Count = 7
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Hand.Eldritch Pact.Cast(Bot2)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Hand.Count = 6
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot2.Hand.Count = 7
+Bot2.Life = 19
+Bot1.Life = 17
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Eldritch Pact; Black Lotus; Black Lotus
