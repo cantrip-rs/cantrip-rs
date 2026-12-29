@@ -1,0 +1,80 @@
+# Bastion Protector: commander creatures you control get +2/+2 and have indestructible, whoever owns them (ruling 2015-11-04).
+# Bot1's Isamaru, its commander, is 4/4 and survives a Lightning Bolt. Bot2's commander Hill Giant is neither while Bot2 controls
+# it, and both once Bot1 takes it (Act of Treason). Bot1's noncreature commander Mox Amber gets nothing, nor does Grizzly Bears.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Mox Amber
+
+[Bot2 Commander]
+Hill Giant
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Bastion Protector
+Grizzly Bears
+Black Lotus
+Black Lotus
+Act of Treason
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Lightning Bolt
+Black Lotus
+Forest x20
+
+[Actions]
+Bot1.Command.Mox Amber.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Bastion Protector.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Black Lotus#1.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Command.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 3
+? Bot2.Battlefield.Hill Giant.Keywords = (absent)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Isamaru, Hound of Konda.Keywords = Indestructible
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Power = 5
+? Bot1.Battlefield.Hill Giant.Keywords = Haste; Indestructible
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 4
+Bot1.Battlefield.Isamaru, Hound of Konda.Toughness = 4
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Mox Amber.Keywords = (absent)
+Bot1.Battlefield.Bastion Protector.Power = 3
