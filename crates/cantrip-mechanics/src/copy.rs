@@ -395,6 +395,15 @@ pub fn may_cast_a_copy_paying_costs(g: &mut dyn Game, player: PlayerId, of: Obje
     may_cast_a_copy_with(g, player, of, None)
 }
 
+/// "Create a copy of the card with [a name]. You may cast the copy" (CR 707.12): `may_cast_a_copy_paying_costs` for a card known by its
+/// name alone, wherever a card of that name is, if anywhere. Garth One-Eye prints it.
+pub fn may_cast_a_copy_of_card_paying_costs(g: &mut dyn Game, player: PlayerId, card: CardId) -> Result<bool, Suspend> {
+    match g.create_copy_of_card_in_exile(card, player) {
+        Some(copy) => may_cast_this_copy_with(g, player, copy, None),
+        None => Ok(false),
+    }
+}
+
 /// "Copy it. You may cast the copy by paying `cost` rather than paying its mana cost" (CR 707.12, 118.9, 608.2g):
 /// `may_cast_a_copy_paying_costs` with `cost` for its mana cost, so no other alternative cost may be paid (CR 118.9a) and an {X} in
 /// the mana cost is 0 (CR 107.3b); additional costs are still paid. Wizard's Spellbook ({1}) and Blue Mage's Cane ({3}) print it.
@@ -403,7 +412,13 @@ pub fn may_cast_a_copy_for(g: &mut dyn Game, player: PlayerId, of: ObjectId, cos
 }
 
 fn may_cast_a_copy_with(g: &mut dyn Game, player: PlayerId, of: ObjectId, instead: Option<ManaCost>) -> Result<bool, Suspend> {
-    let Some(copy) = g.create_copy_in_exile(of, player) else { return Ok(false) };
+    match g.create_copy_in_exile(of, player) {
+        Some(copy) => may_cast_this_copy_with(g, player, copy, instead),
+        None => Ok(false),
+    }
+}
+
+fn may_cast_this_copy_with(g: &mut dyn Game, player: PlayerId, copy: ObjectId, instead: Option<ManaCost>) -> Result<bool, Suspend> {
     // Its costs paid, X announced: a ban some X lifts lets it be begun (CR 601.3a).
     let terms = CastTerms { instead, caster: Some(player), ..CastTerms::default() };
     if !g.cast_ways_during_resolution_as(copy, terms).is_empty() && g.ask(player, RequestKind::May { source: copy, purpose: Purpose::Cast })? == Answer::Yes {
