@@ -1,0 +1,53 @@
+# CR 612.2, 708.2a. Artificial Evolution changes the word Zombie to Elf on the face-down Infernal Caretaker, whose own
+# text the change reaches. Turned face up it returns Bot1's Llanowar Elves, and Bot1's Festering Goblin, a Zombie, stays
+# in the graveyard.
+
+[Bot1 Deck]
+Infernal Caretaker
+Black Lotus x2
+Careful Study
+Llanowar Elves
+Festering Goblin
+Island
+Mox Sapphire
+Artificial Evolution
+Swamp
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Llanowar Elves; Festering Goblin)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Infernal Caretaker.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.#1)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Zombie)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Llanowar Elves.Power = 1
+Bot1.Graveyard.Llanowar Elves = (absent)
+Bot1.Graveyard.Festering Goblin.Power = 1

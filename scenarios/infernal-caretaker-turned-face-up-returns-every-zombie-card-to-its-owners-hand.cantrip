@@ -1,0 +1,56 @@
+# CR 708.8. Each player has discarded a Zombie card and a creature card that is no Zombie to Careful Study. Infernal
+# Caretaker is turned face up: Bot1's Festering Goblin (a Zombie Goblin) goes to Bot1's hand and Bot2's Scathe Zombies
+# to Bot2's; the Grizzly Bears and the Memnite stay in the graveyards.
+
+[Bot1 Deck]
+Infernal Caretaker
+Black Lotus
+Careful Study
+Festering Goblin
+Grizzly Bears
+Mox Sapphire
+Swamp
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Careful Study
+Scathe Zombies
+Memnite
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Careful Study.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Festering Goblin; Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Infernal Caretaker.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Scathe Zombies; Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Festering Goblin.Power = 1
+Bot1.Graveyard.Festering Goblin = (absent)
+Bot1.Graveyard.Grizzly Bears.Power = 2
+Bot2.Hand.Scathe Zombies.Power = 2
+Bot2.Graveyard.Scathe Zombies = (absent)
+Bot2.Graveyard.Memnite.Power = 1
