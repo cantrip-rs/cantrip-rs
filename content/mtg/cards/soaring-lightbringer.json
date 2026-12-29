@@ -1,0 +1,11 @@
+{
+  "name": "Soaring Lightbringer",
+  "manaCost": "{4}{W}",
+  "type": "Enchantment Creature — Bird Glimmer",
+  "power": 4,
+  "toughness": 5,
+  "oracleText": "Flying\nOther enchantment creatures you control have flying.\nWhenever you attack a player, create a 1/1 white Glimmer enchantment creature token that's tapped and attacking that player.",
+  "keywords": [
+    "Flying"
+  ]
+}
