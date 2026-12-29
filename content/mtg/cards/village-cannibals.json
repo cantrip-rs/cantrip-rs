@@ -1,0 +1,8 @@
+{
+  "name": "Village Cannibals",
+  "manaCost": "{2}{B}",
+  "type": "Creature — Human",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever another Human creature dies, put a +1/+1 counter on this creature."
+}
