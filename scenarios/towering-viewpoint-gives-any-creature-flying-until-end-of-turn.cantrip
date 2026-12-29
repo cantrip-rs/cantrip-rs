@@ -1,0 +1,51 @@
+# Towering Viewpoint's {3} gives a creature flying until end of turn (CR 611.2a), an opponent's too; it has defender and reach itself.
+# Bot1 pays {3} from three Moxen and Bot2's Grizzly Bears flies; on Bot2's turn the flying is over.
+
+[Bot1 Deck]
+Black Lotus
+Towering Viewpoint
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Towering Viewpoint.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Towering Viewpoint.Activate(Bot2.Battlefield.Grizzly Bears)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Keywords = Flying
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Keywords = (absent)
+Bot1.Battlefield.Towering Viewpoint.Keywords = Defender; Reach
