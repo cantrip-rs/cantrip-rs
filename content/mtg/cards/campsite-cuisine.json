@@ -1,0 +1,6 @@
+{
+  "name": "Campsite Cuisine",
+  "manaCost": "{1}{G}",
+  "type": "Enchantment",
+  "oracleText": "Whenever this enchantment or a legendary creature you control enters, create a Food token.\nWhenever you attack, you may sacrifice X Foods. When you do, up to X target attacking creatures each get +3/+3 and gain trample and indestructible until end of turn."
+}
