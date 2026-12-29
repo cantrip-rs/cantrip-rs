@@ -1,0 +1,48 @@
+# Pardic Lancer's ability can be activated again while the first is on the stack or resolved (CR 602.2): two random discards
+# give +2/+0 in all, the second a fresh activation. It is a 5/2 with first strike, and two Islands went to the graveyard.
+
+[Bot1 Deck]
+Mox Ruby x2
+Black Lotus
+Pardic Lancer
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Pardic Lancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Pardic Lancer.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Pardic Lancer.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Pardic Lancer.Power = 5
+Bot1.Battlefield.Pardic Lancer.Keywords = FirstStrike
+Bot1.Graveyard = Island; Island; Black Lotus
+Bot1.Hand.Count = 2
