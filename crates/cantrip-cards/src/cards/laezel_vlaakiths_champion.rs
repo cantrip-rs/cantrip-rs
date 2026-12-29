@@ -25,13 +25,6 @@ fn you_put_counters_on_yours_or_yourself(q: &dyn Query, asker: &Asker, proposal:
 /// player gets, and none of a kind not being put.
 fn that_many_plus_one(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     replacements::plus_one_of_each_kind_apply(proposal);
-    if let Proposal::PlayerCounters(c) = proposal {
-        for n in c.counts_mut() {
-            if *n > 0 {
-                *n += 1;
-            }
-        }
-    }
 }
 
 pub static CARD: CardDef = CardDef {
