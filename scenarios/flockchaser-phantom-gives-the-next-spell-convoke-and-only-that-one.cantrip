@@ -1,0 +1,47 @@
+# Before Flockchaser Phantom attacks, Juggernaut can't be cast by tapping four Memnites. After the attack the next spell can be: Juggernaut,
+# whatever its text says. That used the effect up, so Chromatic Star can't be paid for by the Phantom, untapped because of vigilance.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Memnite x4
+Flockchaser Phantom
+Juggernaut
+Chromatic Star
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flockchaser Phantom.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4)
+Bot1.Pass
+? Bot1.Mana =
+[T5 Bot1.Main1]
+! Bot1.Hand.Juggernaut.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4; Mana: short)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Flockchaser Phantom > Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+[T5 Bot1.Main2]
+Bot1.Hand.Juggernaut.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Flockchaser Phantom.Tapped = false
+! Bot1.Hand.Chromatic Star.Cast(Convoke: Flockchaser Phantom; Mana: short)
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot1.Battlefield.Juggernaut.Tapped = false
+Bot1.Battlefield.Memnite#4.Tapped = true
+Bot1.Hand = Chromatic Star
+Bot1.Battlefield.Flockchaser Phantom.Keywords = Flying; Vigilance

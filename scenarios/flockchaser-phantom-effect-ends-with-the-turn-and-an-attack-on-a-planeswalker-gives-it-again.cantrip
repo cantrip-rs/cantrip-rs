@@ -1,0 +1,46 @@
+# Flockchaser Phantom attacks on turn 3 and no spell is cast, so on turn 5 nothing is left of the effect: Juggernaut can't be paid for with
+# Memnites. Attacking Bot2's Jace Beleren then triggers the ability too, and Juggernaut is cast.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Memnite x4
+Flockchaser Phantom
+Juggernaut
+Island x16
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Flockchaser Phantom.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Flockchaser Phantom > Bot2)
+[T4 Bot2.Main1]
+? Bot2.Life = 15
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T5 Bot1.Main1]
+! Bot1.Hand.Juggernaut.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4; Mana: short)
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Flockchaser Phantom > Jace Beleren)
+[T5 Bot1.Main2]
+Bot1.Hand.Juggernaut.Cast(Convoke: Memnite#1, Memnite#2, Memnite#3, Memnite#4)
+
+[Expect]
+Turn = 5
+Bot2.Life = 15
+Bot2.Battlefield.Jace Beleren = (absent)
+Bot1.Battlefield.Juggernaut.Tapped = false
+Bot1.Battlefield.Memnite#4.Tapped = true
