@@ -1,0 +1,8 @@
+{
+  "name": "Ghoulcaller's Accomplice",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Human Rogue",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{3}{B}, Exile this card from your graveyard: Create a 2/2 black Zombie creature token. Activate only as a sorcery."
+}
