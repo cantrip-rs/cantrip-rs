@@ -847,6 +847,13 @@ public sealed partial class MainPage
                 "Spend this mana only to cast colorless spells or spells whose total cost contains {C}.",
             ManaSpendFilterView.ColoredSpellsWithoutX =>
                 "Spend this mana only to cast a spell that's one or more colors without {X} in its mana cost.",
+            ManaSpendFilterView.SubtypeSpellsOrInstantOrSorcerySpells =>
+                $"Spend this mana only to cast instant, sorcery, {CardActions.Subtypes(subtypes)} spells.",
+            ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells when subtypes.Count == 0 =>
+                "Spend this mana only to cast a creature spell of the chosen type or a legendary creature spell. No type was chosen, "
+                + "so it can be spent only on a legendary creature spell.",
+            ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells =>
+                $"Spend this mana only to cast {CardActions.Subtypes(subtypes)} creature spells or legendary creature spells.",
             ManaSpendFilterView.Nothing => "This mana can't be spent on anything: what restricts it leaves nothing it may pay for.",
             ManaSpendFilterView.NotGenericCosts => "This mana can't be spent to pay generic mana costs.",
             ManaSpendFilterView.SpellsNotGenericCosts => "Spend this mana only to cast spells, and never to pay generic mana costs.",

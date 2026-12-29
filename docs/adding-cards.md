@@ -635,7 +635,9 @@ of Betrayers of Kamigawa) is such a cost too, `cantrip_mechanics::offering::opti
   [subtype] spells ... abilities of colorless [subtype]s" (Eldrazi Temple:
   `SubtypeSpells::of(Subtype::Eldrazi).colorless().or_abilities_of_permanents()`),
   `SubtypeSpells::CHOSEN_TYPE_SPELLS_OR_ABILITIES` for Eclipsed Realms, `CHOSEN_TYPE_CREATURE_SPELLS_OR_ABILITIES` for Secluded
-  Courtyard), `ManaRestriction::NONCREATURE_SPELLS` "spend this mana only to cast a noncreature
+  Courtyard, `.or_spells(SpellKinds::LEGENDARY_CREATURE)` for "... or a legendary creature spell" and
+  `.or_spells(SpellKinds::INSTANT_OR_SORCERY)` for "instant, sorcery, [subtype], and [subtype] spells"),
+  `ManaRestriction::NONCREATURE_SPELLS` "spend this mana only to cast a noncreature
   spell", `ManaRestriction::COLORLESS_SPELLS` "spend this mana only to cast colorless spells" (Shrine of the Forsaken Gods:
   colorless as the spell is on the stack; a part of an `AnyOf` union for "a colorless spell or ..."),
   `ManaRestriction::MONOCOLORED_SPELLS_OF_THE_CHOSEN_COLOR` "spend this mana only to cast monocolored spells of that color" (Throne of

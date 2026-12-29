@@ -4027,7 +4027,10 @@ uncounterable where it says so, and where it says so also for activating an abil
 (`SubtypeSpells::abilities`: Flamebraider's Elementals, Eclipsed Realms' chosen type; `ManaPayment::Ability` carries the
 source's subtypes), and where it says so only a colorless spell and an ability of a colorless source (`SubtypeSpells::colorless`,
 CR 105.2c: Eldrazi Temple's "colorless Eldrazi"; `ManaPayment::Spell` and `ManaPayment::Ability` carry the layers' colors,
-the spell's on the stack - a devoid card's none, an effect's color counted - and the source's as the ability is activated)
+the spell's on the stack - a devoid card's none, an effect's color counted - and the source's as the ability is activated),
+and where it says so also for a spell of some card types, legendary ones only if it says so, whatever its subtypes
+(`SubtypeSpells::or_spells`, a set of types in one byte: Séance Board's instants and sorceries, The Ringhart Crest's legendary
+creatures, which are paid for though no type was chosen)
 (Desolation of Smaug and Sarkhan, Fireblood's Dragon spells, Maelstrom of the Spirit
 Dragon's Dragon or Omen spells, Unclaimed Territory, Pillar of Origins and Cavern of Souls' creature spell of the chosen
 type), `NonSpells(types)` only for casting a spell with none of the card types (Chandra, Chill of Compliance and Narset

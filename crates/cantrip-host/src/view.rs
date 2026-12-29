@@ -147,6 +147,15 @@ pub fn restriction_view(restriction: ManaRestriction) -> (ManaSpendFilterView, M
             }
         }
         r if r == ManaRestriction::NONCREATURE_SPELLS => ManaSpendFilterView::NoncreatureSpells,
+        // Spells of the subtypes or of other kinds: the two unions a card prints (`ManaRestriction::is_known`).
+        ManaRestriction::Subtypes(s) if s.or_spells != SpellKinds::NONE => {
+            subtypes = s.subtypes.iter().map(|t| t.name().to_string()).collect();
+            match s.or_spells {
+                SpellKinds::INSTANT_OR_SORCERY if restriction.is_known() => ManaSpendFilterView::SubtypeSpellsOrInstantOrSorcerySpells,
+                SpellKinds::LEGENDARY_CREATURE if restriction.is_known() => ManaSpendFilterView::SubtypeCreatureSpellsOrLegendaryCreatureSpells,
+                _ => panic!("a mana restriction the wire has no word for: {}", restriction.name()),
+            }
+        }
         // Colorless spells of the subtypes, or abilities of colorless permanents of them (Eldrazi Temple's), the one colorless
         // form a card prints (`ManaRestriction::is_known`), and its spells alone (`ManaRestriction::only_to_cast_spells`).
         ManaRestriction::Subtypes(s) if s.colorless => {
@@ -313,6 +322,8 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
             | ManaSpendFilterView::SubtypeSpellsOrUnlockingDoors
             | ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents
             | ManaSpendFilterView::ColorlessSubtypeSpells
+            | ManaSpendFilterView::SubtypeSpellsOrInstantOrSorcerySpells
+            | ManaSpendFilterView::SubtypeCreatureSpellsOrLegendaryCreatureSpells
     ) {
         let mut named = SubtypeSet::NONE;
         for name in subtypes {
@@ -321,7 +332,17 @@ pub fn restriction_of(filter: ManaSpendFilterView, effect: ManaSpendEffectView, 
         return Some(ManaRestriction::Subtypes(SubtypeSpells {
             subtypes: named,
             chosen: false,
-            creature: matches!(filter, ManaSpendFilterView::SubtypeCreatureSpells | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities),
+            creature: matches!(
+                filter,
+                ManaSpendFilterView::SubtypeCreatureSpells
+                    | ManaSpendFilterView::SubtypeCreatureSpellsOrAbilities
+                    | ManaSpendFilterView::SubtypeCreatureSpellsOrLegendaryCreatureSpells
+            ),
+            or_spells: match filter {
+                ManaSpendFilterView::SubtypeSpellsOrInstantOrSorcerySpells => SpellKinds::INSTANT_OR_SORCERY,
+                ManaSpendFilterView::SubtypeCreatureSpellsOrLegendaryCreatureSpells => SpellKinds::LEGENDARY_CREATURE,
+                _ => SpellKinds::NONE,
+            },
             colorless: matches!(filter, ManaSpendFilterView::ColorlessSubtypeSpellsOrAbilitiesOfPermanents | ManaSpendFilterView::ColorlessSubtypeSpells),
             uncounterable: effect == ManaSpendEffectView::CantBeCountered,
             equip: filter == ManaSpendFilterView::SubtypeSpellsOrEquipAbilities,

@@ -4401,6 +4401,63 @@ impl ManaValueSpells {
     }
 }
 
+/// The spells of some card types, legendary ones only where it says so (CR 205.2a, 205.4a), that a `SubtypeSpells` restriction lets its
+/// mana pay for whatever their subtypes: "instant, sorcery, ..." and "... or a legendary creature spell". Any set of the types a
+/// spell can have but kindred, whose spells always have another (CR 308.1), one bit each; none is no such words.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct SpellKinds(u8);
+
+impl SpellKinds {
+    /// The type of each bit from the lowest.
+    const TYPES: [CardType; 7] =
+        [CardType::Artifact, CardType::Battle, CardType::Creature, CardType::Enchantment, CardType::Instant, CardType::Planeswalker, CardType::Sorcery];
+    const LEGENDARY: u8 = 1 << 7;
+
+    pub const NONE: SpellKinds = SpellKinds(0);
+    /// "Instant [and] sorcery spells": Séance Board.
+    pub const INSTANT_OR_SORCERY: SpellKinds = SpellKinds::of(&[CardType::Instant, CardType::Sorcery]);
+    /// "A legendary creature spell": The Ringhart Crest.
+    pub const LEGENDARY_CREATURE: SpellKinds = SpellKinds::of(&[CardType::Creature]).legendary();
+    /// Those a card prints, which the wire has a word for (`ManaRestriction::is_known`).
+    pub const PRINTED: [SpellKinds; 2] = [SpellKinds::INSTANT_OR_SORCERY, SpellKinds::LEGENDARY_CREATURE];
+
+    /// Spells with any of `types`.
+    pub const fn of(types: &[CardType]) -> SpellKinds {
+        let mut bits = 0;
+        let mut i = 0;
+        while i < types.len() {
+            let mut at = 0;
+            while SpellKinds::TYPES[at] as u8 != types[i] as u8 {
+                at += 1;
+                assert!(at < SpellKinds::TYPES.len(), "no spell is only of this type");
+            }
+            bits |= 1 << at;
+            i += 1;
+        }
+        SpellKinds(bits)
+    }
+
+    /// The legendary ones of them.
+    pub const fn legendary(self) -> SpellKinds {
+        SpellKinds(self.0 | SpellKinds::LEGENDARY)
+    }
+
+    const fn is_none(self) -> bool {
+        self.0 == 0
+    }
+
+    /// Whether a spell of these card types, legendary or not, is one of them.
+    fn admits(self, types: TypeSet, legendary: bool) -> bool {
+        (legendary || self.0 & SpellKinds::LEGENDARY == 0) && SpellKinds::TYPES.iter().enumerate().any(|(at, &t)| self.0 & 1 << at != 0 && types.has(t))
+    }
+
+    /// "InstantOrSorcerySpells", "LegendaryCreatureSpells", as `ManaRestriction::name` says it after "Or".
+    fn name(self) -> String {
+        let types: Vec<&str> = SpellKinds::TYPES.iter().enumerate().filter(|&(at, _)| self.0 & 1 << at != 0).map(|(_, t)| t.name()).collect();
+        format!("{}{}Spells", if self.0 & SpellKinds::LEGENDARY != 0 { "Legendary" } else { "" }, types.join("Or"))
+    }
+}
+
 /// "Spend this mana only to cast [a] [subtype] [or [subtype]] [creature] spell[s]" (CR 106.6, 205.3).
 /// Dragon spells: Desolation of Smaug, Sarkhan, Fireblood. A Dragon spell or an Omen spell: Maelstrom of the Spirit
 /// Dragon. A creature spell of the chosen type: Unclaimed Territory, Pillar of Origins, and Cavern of Souls, whose spell
@@ -4439,33 +4496,44 @@ pub struct SubtypeSpells {
     /// "... and unlock doors" (CR 106.6, 709.5e): it pays too for the special action of unlocking a door, whatever the
     /// subtypes of the permanent - not an ability, nor any other special action. Smoky Lounge's Room spells.
     pub unlock: bool,
+    /// "... or a legendary creature spell", "instant, sorcery, [subtype], and [subtype] spells" (CR 106.6): it pays too for casting a
+    /// spell of these kinds, whatever its subtypes, and so though no type was ever chosen (`chosen`). The Ringhart Crest, Séance Board.
+    pub or_spells: SpellKinds,
 }
 
 impl SubtypeSpells {
+    /// Spells with one of no subtypes, which none is: what the forms below say more of.
+    const NOTHING: SubtypeSpells =
+        SubtypeSpells { subtypes: SubtypeSet::NONE, chosen: false, creature: false, colorless: false, uncounterable: false, abilities: None, equip: false, unlock: false, or_spells: SpellKinds::NONE };
+
     /// "Spend this mana only to cast a creature spell of the chosen type."
-    pub const CHOSEN_TYPE_CREATURE: SubtypeSpells =
-        SubtypeSpells { subtypes: SubtypeSet::NONE, chosen: true, creature: true, colorless: false, uncounterable: false, abilities: None, equip: false, unlock: false };
+    pub const CHOSEN_TYPE_CREATURE: SubtypeSpells = SubtypeSpells { chosen: true, creature: true, ..SubtypeSpells::NOTHING };
 
     /// "Spend this mana only to cast a spell of the chosen type or activate an ability of a source of the chosen type"
     /// (Eclipsed Realms).
     pub const CHOSEN_TYPE_SPELLS_OR_ABILITIES: SubtypeSpells =
-        SubtypeSpells { subtypes: SubtypeSet::NONE, chosen: true, creature: false, colorless: false, uncounterable: false, abilities: Some(AbilitiesOf::Sources), equip: false, unlock: false };
+        SubtypeSpells { chosen: true, abilities: Some(AbilitiesOf::Sources), ..SubtypeSpells::NOTHING };
 
     /// "Spend this mana only to cast a creature spell of the chosen type or activate an ability of a creature source of the
     /// chosen type" (Secluded Courtyard): `creature` limits the ability's source as it does the spell.
     pub const CHOSEN_TYPE_CREATURE_SPELLS_OR_ABILITIES: SubtypeSpells =
-        SubtypeSpells { subtypes: SubtypeSet::NONE, chosen: true, creature: true, colorless: false, uncounterable: false, abilities: Some(AbilitiesOf::Sources), equip: false, unlock: false };
+        SubtypeSpells { chosen: true, creature: true, abilities: Some(AbilitiesOf::Sources), ..SubtypeSpells::NOTHING };
 
     /// "Spend this mana only to cast [subtype] spells."
     pub const fn of(subtype: Subtype) -> SubtypeSpells {
-        SubtypeSpells { subtypes: SubtypeSet::of(&[subtype]), chosen: false, creature: false, colorless: false, uncounterable: false, abilities: None, equip: false, unlock: false }
+        SubtypeSpells { subtypes: SubtypeSet::of(&[subtype]), ..SubtypeSpells::NOTHING }
     }
 
     /// "Spend this mana only to cast a [subtype] spell or a [subtype] spell [or ...]": any number of subtypes, any one of
     /// which the spell must have. This is the one way to say "any of these subtypes"; `ManaRestriction::AnyOf` is for a union
     /// of restrictions of different kinds.
     pub const fn of_any(subtypes: &[Subtype]) -> SubtypeSpells {
-        SubtypeSpells { subtypes: SubtypeSet::of(subtypes), chosen: false, creature: false, colorless: false, uncounterable: false, abilities: None, equip: false, unlock: false }
+        SubtypeSpells { subtypes: SubtypeSet::of(subtypes), ..SubtypeSpells::NOTHING }
+    }
+
+    /// "... or [a legendary creature spell]", "[instant, sorcery,] ...": spells of these kinds too, whatever their subtypes.
+    pub const fn or_spells(self, kinds: SpellKinds) -> SubtypeSpells {
+        SubtypeSpells { or_spells: kinds, ..self }
     }
 
     /// "... and that spell can't be countered."
@@ -4906,8 +4974,16 @@ impl ManaRestriction {
     /// Whether the wire has a word for it: one of `NAMED`, or any of `ManaValue` or `Subtypes` - but one of creature
     /// spells or abilities of creature permanents of a subtype, which no card prints, and of colorless spells any other way
     /// than "colorless [subtype] spells or abilities of colorless [subtype]s" (Eldrazi Temple's), the one a card prints, and
-    /// "colorless [subtype] spells", what that is as `only_to_cast_spells`.
+    /// "colorless [subtype] spells", what that is as `only_to_cast_spells`; and of the unions with spells of other kinds
+    /// (`SubtypeSpells::or_spells`), the two a card prints: "instant, sorcery, [subtype] ... spells" and "a creature spell of [the
+    /// subtype] or a legendary creature spell".
     pub const fn is_known(self) -> bool {
+        if let ManaRestriction::Subtypes(s) = self
+            && !s.or_spells.is_none()
+        {
+            let kinds = if s.creature { SpellKinds::LEGENDARY_CREATURE } else { SpellKinds::INSTANT_OR_SORCERY };
+            return s.or_spells.0 == kinds.0 && !s.colorless && !s.uncounterable && s.abilities.is_none() && !s.equip && !s.unlock;
+        }
         if let ManaRestriction::Subtypes(SubtypeSpells { creature: true, abilities: Some(AbilitiesOf::Permanents), .. }) = self {
             return false;
         }
@@ -5066,7 +5142,9 @@ impl ManaRestriction {
             (ManaRestriction::SpellsOrAbilities(allowed, of), ManaPayment::Ability { source, on_battlefield, .. }) => {
                 of.admits(on_battlefield) && allowed.0 & source.0 != 0
             }
-            (ManaRestriction::Subtypes(s), ManaPayment::Spell { types, ref subtypes, colors, .. }) => s.admits(types, subtypes, colors),
+            (ManaRestriction::Subtypes(s), ManaPayment::Spell { types, ref subtypes, colors, legendary, .. }) => {
+                s.admits(types, subtypes, colors) || s.or_spells.admits(types, legendary)
+            }
             (ManaRestriction::Subtypes(s), ManaPayment::Ability { source, ref subtypes, colors, on_battlefield, equip, .. }) => {
                 (s.equip && equip) || (s.abilities.is_some_and(|of| of.admits(on_battlefield)) && s.admits(source, subtypes, colors))
             }
@@ -5175,6 +5253,9 @@ impl ManaRestriction {
             if s.unlock {
                 name.push_str("OrUnlockingDoors");
             }
+            if !s.or_spells.is_none() {
+                name.push_str(&format!("Or{}", s.or_spells.name()));
+            }
             if s.uncounterable {
                 name.push_str(", CantBeCountered");
             }
@@ -5232,9 +5313,14 @@ impl ManaRestriction {
             return None;
         }
         let limit = text.iter().find(|w| *w != "cantbecountered")?;
+        // "DemonOrSpiritSpellsOrInstantOrSorcerySpells", "ElfCreatureSpellsOrLegendaryCreatureSpells".
+        let (limit, or_spells) = SpellKinds::PRINTED
+            .into_iter()
+            .find_map(|kinds| Some((limit.strip_suffix(&format!("or{}", kinds.name().to_ascii_lowercase()))?, kinds)))
+            .unwrap_or((limit.as_str(), SpellKinds::NONE));
         let (limit, unlock) = match limit.strip_suffix("orunlockingdoors") {
             Some(rest) => (rest, true),
-            None => (limit.as_str(), false),
+            None => (limit, false),
         };
         let (limit, equip) = match limit.strip_suffix("orequipabilities") {
             Some(rest) => (rest, true),
@@ -5266,7 +5352,7 @@ impl ManaRestriction {
             None => (body, false),
         };
         let subtypes = if body == "notype" { SubtypeSet::NONE } else { names(body)? };
-        Some(ManaRestriction::Subtypes(SubtypeSpells { subtypes, chosen: false, creature, colorless, uncounterable, abilities, equip, unlock }))
+        Some(ManaRestriction::Subtypes(SubtypeSpells { subtypes, chosen: false, creature, colorless, uncounterable, abilities, equip, unlock, or_spells }))
     }
 }
 
@@ -5927,11 +6013,15 @@ mod tests {
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of_any(&[Subtype::Dragon, Subtype::Omen])));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of_any(&[Subtype::Dragon, Subtype::Omen, Subtype::Elf])));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of_any(&[Subtype::Horror, Subtype::Orc, Subtype::Warrior])));
-        all.push(ManaRestriction::Subtypes(SubtypeSpells { subtypes: SubtypeSet::of(&[Subtype::Elf]), chosen: false, creature: true, colorless: false, uncounterable: true, abilities: None, equip: false, unlock: false }));
-        all.push(ManaRestriction::Subtypes(SubtypeSpells { subtypes: SubtypeSet::NONE, chosen: false, creature: true, colorless: false, uncounterable: false, abilities: None, equip: false, unlock: false }));
+        all.push(ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of(Subtype::Elf).uncounterable() }));
+        all.push(ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::NOTHING }));
+        all.push(ManaRestriction::Subtypes(SubtypeSpells::of_any(&[Subtype::Demon, Subtype::Spirit]).or_spells(SpellKinds::INSTANT_OR_SORCERY)));
+        for subtypes in [SubtypeSet::NONE, SubtypeSet::of(&[Subtype::Elf])] {
+            all.push(ManaRestriction::Subtypes(SubtypeSpells { subtypes, creature: true, ..SubtypeSpells::NOTHING }.or_spells(SpellKinds::LEGENDARY_CREATURE)));
+        }
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elemental).or_abilities()));
-        all.push(ManaRestriction::Subtypes(SubtypeSpells { subtypes: SubtypeSet::of(&[Subtype::Elf]), chosen: false, creature: true, colorless: false, uncounterable: false, abilities: Some(AbilitiesOf::Sources), equip: false, unlock: false }));
-        all.push(ManaRestriction::Subtypes(SubtypeSpells { subtypes: SubtypeSet::NONE, chosen: false, creature: false, colorless: false, uncounterable: false, abilities: Some(AbilitiesOf::Sources), equip: false, unlock: false }));
+        all.push(ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of(Subtype::Elf).or_abilities() }));
+        all.push(ManaRestriction::Subtypes(SubtypeSpells::NOTHING.or_abilities()));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elemental).or_abilities_of_permanents()));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Myr).or_abilities_of_permanents()));
         all.push(ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Equipment).or_equip_abilities()));
@@ -5969,6 +6059,8 @@ mod tests {
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_unlocking_doors()),
             ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).colorless().or_abilities_of_permanents()),
             ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of(Subtype::Elf).or_abilities() }),
+            ManaRestriction::Subtypes(SubtypeSpells::of(Subtype::Elf).or_spells(SpellKinds::INSTANT_OR_SORCERY)),
+            ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of(Subtype::Elf) }.or_spells(SpellKinds::LEGENDARY_CREATURE)),
             ManaRestriction::mana_value_at_least(4),
             ManaRestriction::creature_mana_value_at_least_or_x(4),
             ManaRestriction::Card(ObjectId(7)),
@@ -6011,6 +6103,48 @@ mod tests {
         }
         assert_eq!(std::mem::size_of::<ManaRestriction>(), 80);
         assert_eq!(std::mem::size_of::<ManaFrom>(), 120);
+    }
+
+    /// "Spend this mana only to cast instant, sorcery, Demon, and Spirit spells" (Séance Board) and "... a creature spell of the chosen
+    /// type or a legendary creature spell" (The Ringhart Crest; CR 106.6): the second kind is whatever its subtypes, so with no type
+    /// chosen it still is paid for; no ability is.
+    #[test]
+    fn mana_for_subtypes_or_other_kinds_of_spells_pays_for_either() {
+        let spell = |types: &[CardType], subtypes: &[Subtype], legendary| ManaPayment::Spell {
+            types: TypeSet::of(types), subtypes: SubtypeSet::of(subtypes), colors: ColorSet::NONE, legendary, mana_value: 2, x: false,
+            from: ZoneKind::Hand, own_card: true, commander: false, card: ObjectId::NONE, flashback: false, face_down: false, symbols: CostSymbols::NONE,
+        };
+        let board = ManaRestriction::Subtypes(SubtypeSpells::of_any(&[Subtype::Demon, Subtype::Spirit]).or_spells(SpellKinds::INSTANT_OR_SORCERY));
+        let crest = |chosen: &[Subtype]| {
+            ManaRestriction::Subtypes(SubtypeSpells { creature: true, ..SubtypeSpells::of_any(chosen) }.or_spells(SpellKinds::LEGENDARY_CREATURE))
+        };
+        use CardType::*;
+        for (types, subtypes, legendary, on_board, on_elf_crest, on_bare_crest) in [
+            (&[Instant][..], &[][..], false, true, false, false),
+            (&[Sorcery], &[], true, true, false, false),
+            (&[Creature], &[Subtype::Demon], false, true, false, false),
+            (&[Enchantment], &[Subtype::Spirit], false, true, false, false),
+            (&[Creature], &[Subtype::Elf], false, false, true, false),
+            (&[Kindred, Instant], &[Subtype::Elf], false, true, false, false),
+            (&[Creature], &[Subtype::Goblin], true, false, true, true),
+            (&[Creature], &[Subtype::Goblin], false, false, false, false),
+            (&[Artifact], &[], true, false, false, false),
+        ] {
+            let paid = spell(types, subtypes, legendary);
+            assert_eq!((board.may_pay(&paid), crest(&[Subtype::Elf]).may_pay(&paid), crest(&[]).may_pay(&paid)), (on_board, on_elf_crest, on_bare_crest), "{paid:?}");
+        }
+        let ability = ManaPayment::Ability { source: TypeSet::of(&[Creature]), subtypes: SubtypeSet::of(&[Subtype::Demon, Subtype::Elf]), colors: ColorSet::NONE, on_battlefield: true, equip: true, class_level: false, symbols: CostSymbols::NONE };
+        assert!(!board.may_pay(&ability) && !crest(&[Subtype::Elf]).may_pay(&ability));
+        assert_eq!(board.name(), "DemonOrSpiritSpellsOrInstantOrSorcerySpells");
+        // Only the two a card prints have a word on the wire.
+        assert!(board.is_known() && crest(&[]).is_known());
+        for unknown in [
+            SubtypeSpells::of(Subtype::Elf).or_spells(SpellKinds::LEGENDARY_CREATURE),
+            SubtypeSpells::of(Subtype::Elf).or_spells(SpellKinds::of(&[CardType::Instant])),
+            SubtypeSpells::of(Subtype::Elf).or_spells(SpellKinds::INSTANT_OR_SORCERY).or_abilities(),
+        ] {
+            assert!(!ManaRestriction::Subtypes(unknown).is_known());
+        }
     }
 
     /// "Spend this mana only to cast creature spells with mana value 4 or greater or creature spells with {X} in their mana costs"

@@ -777,6 +777,10 @@ public sealed class CardActions
         ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts => "colorless spells, abilities of colorless permanents and costs that contain {C}",
         ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts => "colorless spells and spells whose cost contains {C}",
         ManaSpendFilterView.ColoredSpellsWithoutX => "spells that have a color and no {X} in their mana cost",
+        ManaSpendFilterView.SubtypeSpellsOrInstantOrSorcerySpells => $"instant, sorcery, {Subtypes(subtypes)} spells",
+        ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells when subtypes is not { Count: > 0 } =>
+            "legendary creature spells and creature spells of a chosen type, and no type was chosen",
+        ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells => $"{Subtypes(subtypes)} creature spells and legendary creature spells",
         ManaSpendFilterView.Nothing => "nothing",
         ManaSpendFilterView.NotGenericCosts => "anything but generic costs",
         ManaSpendFilterView.SpellsNotGenericCosts => "the symbols of spells' costs, never generic costs",
@@ -864,6 +868,9 @@ public sealed class CardActions
             (ManaSpendFilterView.ColorlessSpellsOrAbilitiesOfPermanentsOrColorlessCosts, _) => "colorless & costs with {C}",
             (ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts, _) => "colorless spells & spells with {C}",
             (ManaSpendFilterView.ColoredSpellsWithoutX, _) => "colored spells without {X}",
+            // Séance Board's, and The Ringhart Crest's, which pays for legendary creatures though no type was chosen.
+            (ManaSpendFilterView.SubtypeSpellsOrInstantOrSorcerySpells, _) => $"instants, sorceries & {named} spells",
+            (ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells, _) => subtypes.Count == 0 ? "legendary creatures" : $"{named} & legendary creatures",
             (ManaSpendFilterView.Nothing, _) => "nothing",
             (ManaSpendFilterView.NotGenericCosts, _) => "not generic costs",
             (ManaSpendFilterView.SpellsNotGenericCosts, _) => "spells, not generic costs",

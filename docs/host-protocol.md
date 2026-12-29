@@ -479,6 +479,12 @@ be spent only to cast spells as well it is `ColorlessSpellsOrSpellsWithColorless
 its mana cost" (CR 106.6, 105.2, 107.3) is the `ManaSpendFilterView` `ColoredSpellsWithoutX` (63). An {X} in an additional or alternative cost
 doesn't keep the mana from it. The pool chip reads "colored spells without {X}". Version 279.
 
+**Mana for subtypes or other spells.** Séance Board's "only to cast instant, sorcery, Demon, and Spirit spells" (CR 106.6) is the
+`ManaSpendFilterView` `SubtypeSpellsOrInstantOrSorcerySpells` (64), and The Ringhart Crest's "a creature spell of the chosen type or a
+legendary creature spell" is `SubtypeCreatureSpellsOrLegendaryCreatureSpells` (65), both with the subtypes beside them as for
+`SubtypeSpells`. With no type chosen 65 names no subtype and is legendary creature spells alone. The pool chips read "instants,
+sorceries & demon or spirit spells" and "elf & legendary creatures". Version 280.
+
 An unrestricted `SeparatePiles` selection (`AnyNumber`, no parts or candidate restriction) uses the existing non-targeted
 `ChooseTargetPromptMessage` presentation; its `TargetsChosenAnswer` is translated to the engine's card selection and
 checked by the same validator. A pile-choice mode names its members, with an empty pile named "nothing" (CR 700.3d). The same
@@ -791,6 +797,10 @@ Protocol 278 adds the mana spend filters `ColorlessSpellsOrAbilitiesOfPermanents
 `ColorlessSpellsOrSpellsWithColorlessCosts` (62; CR 106.6), for Cultivator Drone. Prior filter values are unchanged.
 
 Protocol 279 adds the mana spend filter `ColoredSpellsWithoutX` (63; CR 106.6, 105.2, 107.3), for Titans' Nest. Prior filter values are
+unchanged.
+
+Protocol 280 adds the mana spend filters `SubtypeSpellsOrInstantOrSorcerySpells` (64) and
+`SubtypeCreatureSpellsOrLegendaryCreatureSpells` (65; CR 106.6), for Séance Board and The Ringhart Crest. Prior filter values are
 unchanged.
 
 **Renowned.** Protocol 269 adds `Renowned` (key 71) to `ObjectView`: the permanent has the renowned designation (CR 702.112b),

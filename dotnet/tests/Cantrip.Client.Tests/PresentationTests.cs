@@ -750,6 +750,10 @@ public sealed class PromptPresentationTests
         Assert.Equal("colorless spells & spells with {C}", Caption(ManaSpendFilterView.ColorlessSpellsOrSpellsWithColorlessCosts));
         // Titans' Nest's.
         Assert.Equal("colored spells without {X}", Caption(ManaSpendFilterView.ColoredSpellsWithoutX));
+        // Séance Board's, and The Ringhart Crest's, with a type chosen and with none.
+        Assert.Equal("instants, sorceries & demon or spirit spells", Caption(ManaSpendFilterView.SubtypeSpellsOrInstantOrSorcerySpells, "Demon", "Spirit"));
+        Assert.Equal("elf & legendary creatures", Caption(ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells, "Elf"));
+        Assert.Equal("legendary creatures", Caption(ManaSpendFilterView.SubtypeCreatureSpellsOrLegendaryCreatureSpells));
         // What Piracy's "only to cast spells" leaves of a land's own restriction, and what the mana still does.
         Assert.Equal("spells · uncounterable", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.CantBeCountered, [], 0));
         Assert.Equal("spells · haste", CardActions.PoolCaption(ManaSpendFilterView.Spells, ManaSpendEffectView.GainsHaste, [], 0));

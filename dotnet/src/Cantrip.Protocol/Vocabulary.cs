@@ -592,6 +592,17 @@ public enum ManaSpendFilterView
     /// Only to cast a spell that has a color and no {X} in its mana cost (CR 106.6, 105.2, 107.3): Titans' Nest's.
     /// </summary>
     ColoredSpellsWithoutX = 63,
+    /// <summary>
+    /// Only to cast instant spells, sorcery spells, or spells with one of the subtypes named beside it (CR 106.6): "instant,
+    /// sorcery, Demon, and Spirit spells" (Séance Board).
+    /// </summary>
+    SubtypeSpellsOrInstantOrSorcerySpells = 64,
+    /// <summary>
+    /// Only to cast creature spells with one of the subtypes named beside it, or legendary creature spells (CR 106.6): "a creature
+    /// spell of the chosen type or a legendary creature spell" (The Ringhart Crest). With no subtype beside it no type was chosen,
+    /// and only the second half is left.
+    /// </summary>
+    SubtypeCreatureSpellsOrLegendaryCreatureSpells = 65,
 }
 
 /// <summary>What spending some mana does to whatever it pays for (CR 106.6): the effect half of a restriction.</summary>
