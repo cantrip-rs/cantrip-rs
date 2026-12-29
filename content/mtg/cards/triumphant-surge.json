@@ -1,0 +1,6 @@
+{
+  "name": "Triumphant Surge",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with power 4 or greater. You gain 3 life."
+}
