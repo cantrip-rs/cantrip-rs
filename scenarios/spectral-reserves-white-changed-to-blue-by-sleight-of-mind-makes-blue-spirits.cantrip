@@ -1,0 +1,47 @@
+# Spectral Reserves ({3}{W} sorcery): "Create two 1/1 white Spirit creature tokens with flying. You gain 2 life." Bot2 answers with Sleight of Mind on
+# the spell while it is on the stack, changing its "white" to "blue" (CR 612.2). The tokens take the spell's words (CR 612.4), so they are blue
+# Spirit tokens, and Bot1 still gains 2: 20 -> 22.
+
+[Bot1 Deck]
+Mox Pearl
+Black Lotus
+Mox Sapphire
+Spectral Reserves
+Island x20
+
+[Bot2 Deck]
+Sleight of Mind
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Spectral Reserves.Cast
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sleight of Mind.Cast(Stack.Spectral Reserves)
+Bot2.Pass
+Bot1.Pass
+Bot2.Colors(White)
+Bot2.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Battlefield.Spirit Token#1.Colors = Blue
+Bot1.Battlefield.Spirit Token#2.Colors = Blue
