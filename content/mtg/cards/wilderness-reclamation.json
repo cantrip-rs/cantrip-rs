@@ -1,0 +1,6 @@
+{
+  "name": "Wilderness Reclamation",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of your end step, untap all lands you control."
+}

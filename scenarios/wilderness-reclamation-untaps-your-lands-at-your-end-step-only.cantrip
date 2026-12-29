@@ -1,0 +1,56 @@
+# Wilderness Reclamation (CR 513.1, 701.26b): at the beginning of your end step, untap all lands you control. Turn 7: the
+# enchantment resolves off four Forests, Bot2 taps its Island during Bot1's turn and Bot1 taps a Mox Sapphire: at Bot1's end step
+# the Forests untap, the Mox (no land) and Bot2's Island don't. Turn 8: Bot1 taps a Forest during Bot2's turn and it stays tapped
+# past Bot2's end step, which is not "your" end step.
+
+[Bot1 Deck]
+Wilderness Reclamation
+Forest
+Forest
+Forest
+Forest
+Mox Sapphire
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Hand.Wilderness Reclamation.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Island.Activate
+[T7 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Forest#1.Tapped = false
+? Bot1.Battlefield.Forest#4.Tapped = false
+? Bot1.Battlefield.Mox Sapphire.Tapped = true
+? Bot2.Battlefield.Island.Tapped = true
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Battlefield.Forest#1.Activate
+[T8 Bot2.End]
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Forest#1.Tapped = true
+
+[Expect]
+Bot1.Battlefield.Wilderness Reclamation.Types = Enchantment
