@@ -1,0 +1,71 @@
+# Erebos, God of the Dead is a 5/7 creature at black devotion five: Erebos (1), Blood Pet (1), Vampire Nighthawk (2) and a second
+# Blood Pet (1) on turn 7. The fifth black pip is the one that makes it a creature; before it, devotion four leaves Erebos an Enchantment
+# (see the devotion-four scenario). Bot2 has only Islands and does nothing.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Erebos, God of the Dead
+Blood Pet
+Vampire Nighthawk
+Forest
+Swamp
+Swamp
+Llanowar Elves
+Blood Pet
+Swamp x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Erebos, God of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Erebos, God of the Dead.Types = Enchantment; Creature
+Bot1.Battlefield.Erebos, God of the Dead.Power = 5
+Bot1.Battlefield.Erebos, God of the Dead.Toughness = 7
+Bot1.Battlefield.Erebos, God of the Dead.Keywords = Indestructible
+Bot1.Hand.Count = 1
+Bot2.Life = 20

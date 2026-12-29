@@ -1,0 +1,11 @@
+{
+  "name": "Erebos, God of the Dead",
+  "manaCost": "{3}{B}",
+  "type": "Legendary Enchantment Creature — God",
+  "power": 5,
+  "toughness": 7,
+  "oracleText": "Indestructible\nAs long as your devotion to black is less than five, Erebos isn't a creature. (Each {B} in the mana costs of permanents you control counts toward your devotion to black.)\nYour opponents can't gain life.\n{1}{B}, Pay 2 life: Draw a card.",
+  "keywords": [
+    "Indestructible"
+  ]
+}

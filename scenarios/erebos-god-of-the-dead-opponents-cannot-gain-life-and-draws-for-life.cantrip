@@ -1,0 +1,79 @@
+# Erebos, God of the Dead: "Your opponents can't gain life." Bot2's Vital Surge ({1}{G}, "You gain 3 life") resolves, and Bot2 stays at 20.
+# "{1}{B}, Pay 2 life: Draw a card." is used by Bot1 on turns 3, 5 and 7, paying 2 life each time (20 to 18 to 16 to 14).
+# On turn 5 one Forest is left untapped after the draw, so a second activation that turn is refused for lack of mana.
+# Blood Pet stays in hand: a black creature on the battlefield would be a black mana source and change what is payable.
+# Erebos is an Enchantment throughout (devotion one: Erebos alone).
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Erebos, God of the Dead
+Forest
+Forest
+Swamp
+Blood Pet
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Forest
+Vital Surge
+Forest x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Erebos, God of the Dead.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Erebos, God of the Dead.Activate
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Vital Surge.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Erebos, God of the Dead.Activate
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Erebos, God of the Dead.Activate(Mana: short)
+[T6 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Erebos, God of the Dead.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Erebos, God of the Dead.Types = Enchantment
+Bot1.Battlefield.Erebos, God of the Dead.Keywords = Indestructible
+Bot1.Life = 14
+Bot1.Hand.Count = 7
+Bot2.Life = 20
+Bot2.Graveyard.Count = 1
