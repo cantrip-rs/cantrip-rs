@@ -1,0 +1,61 @@
+# Pir's Whim with no friend chosen: nobody searches, and each foe - Bot1 too - sacrifices an artifact or enchantment, Bot2 its
+# lone one without being asked. Bot3, whose land and creature are neither, sacrifices nothing.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Pir's Whim
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Suntail Hawk
+Island x20
+
+[Bot3 Deck]
+Plains
+Suntail Hawk
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Suntail Hawk.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Plains.Play
+Bot3.Battlefield.Plains.Activate
+Bot3.Hand.Suntail Hawk.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pir's Whim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target()
+Bot1.Choose(Mox Emerald)
+
+[Expect]
+Bot1.Battlefield = Mox Jet
+Bot2.Battlefield = Suntail Hawk
+Bot3.Battlefield = Plains; Suntail Hawk
+Bot1.Searches = 0
+Bot2.Searches = 0
+Bot3.Searches = 0

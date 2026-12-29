@@ -1,0 +1,65 @@
+# Pir's Whim on Bot1's turn in a three-player game: Bot2 and Bot3 are friends and search for a land each, Bot1 is a foe (it may
+# call itself one) and sacrifices an artifact or enchantment of its choice. The lands enter tapped, each friend shuffling;
+# Bot1's creature (no artifact) can't be chosen.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Jet
+Suntail Hawk
+Pir's Whim
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Island x8
+Tundra
+Island x10
+
+[Bot3 Deck]
+Island x9
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Suntail Hawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T4 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Pir's Whim.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Target(Bot2; Bot3)
+Bot2.Search(Tundra)
+Bot3.Search(Forest)
+! Bot1.Choose(Suntail Hawk)
+Bot1.Choose(Mox Jet)
+
+[Expect]
+Bot2.Battlefield = Mox Pearl; Tundra
+Bot2.Battlefield.Tundra.Tapped = true
+Bot3.Battlefield = Forest
+Bot3.Battlefield.Forest.Tapped = true
+Bot1.Battlefield = Mox Emerald; Suntail Hawk
+Bot2.Shuffles = 1
+Bot3.Shuffles = 1
+Bot1.Shuffles = 0
+Bot1.Searches = 0
