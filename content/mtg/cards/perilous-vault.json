@@ -1,0 +1,6 @@
+{
+  "name": "Perilous Vault",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{5}, {T}, Exile this artifact: Exile all nonland permanents."
+}
