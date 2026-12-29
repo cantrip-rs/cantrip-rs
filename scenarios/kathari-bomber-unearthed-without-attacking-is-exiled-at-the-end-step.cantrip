@@ -1,0 +1,62 @@
+# Kathari Bomber: it attacks on turn 7 (Bot2 20 -> 18), its trigger makes two Goblins and it is sacrificed to the graveyard.
+# On turn 9 five lands pay its unearth {3}{B}{R} exactly and the Bomber does not attack. Its unearth exile happens at the turn-9 end step
+# (CR 702.84a), so it is gone and only the two Goblins remain: seven permanents (five lands, two Goblins).
+
+[Bot1 Deck]
+Kathari Bomber
+Swamp x3
+Mountain x3
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kathari Bomber.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Kathari Bomber > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+[T9 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Kathari Bomber.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T9 Bot1.Main2]
+[T9 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Exile = Kathari Bomber
+Bot1.Battlefield.Count = 7

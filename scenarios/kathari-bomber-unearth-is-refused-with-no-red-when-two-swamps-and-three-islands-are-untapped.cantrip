@@ -1,0 +1,58 @@
+# Kathari Bomber {1}{B}{R} (2/2 flying) is cast on turn 5 with Swamp, Swamp and Mountain. On turn 7 it attacks (Bot2 20 -> 18),
+# its trigger makes two Goblins and it is sacrificed. On turn 13 both Mountains are tapped into the pool, which empties at the phase change,
+# so five untapped lands give only black and blue: two Swamps and three Islands. Unearth {3}{B}{R} is refused for want of {R}
+# (CR 601.2h), although {3}{B}{B} would be payable from those lands.
+
+[Bot1 Deck]
+Kathari Bomber
+Swamp
+Swamp
+Mountain
+Mountain
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kathari Bomber.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Kathari Bomber.Keywords = Flying
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Kathari Bomber > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T7 Bot1.Main2]
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T13 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+[T13 Bot1.Main2]
+! Bot1.Graveyard.Kathari Bomber.Activate(Ability: Unearth; Mana: short)
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Kathari Bomber
