@@ -1,0 +1,45 @@
+# Vodalian Mindsinger without kicker enters as a 2/2 with no counters. Its target is a creature with power less than 2: Bot2's
+# Grizzly Bears, with equal power, are refused, and so is Bot2's Gleemox. Bot1 takes the Memnite.
+
+[Bot1 Deck]
+Gleemox x3
+Vodalian Mindsinger
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Grizzly Bears
+Memnite
+Phyrexian Walker
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Phyrexian Walker.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vodalian Mindsinger.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vodalian Mindsinger.Power = 2
+? Bot1.Battlefield.Vodalian Mindsinger.Counters.PlusOnePlusOne = (absent)
+! Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Gleemox#1)
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 1
+Bot2.Battlefield = Gleemox; Gleemox; Grizzly Bears; Phyrexian Walker

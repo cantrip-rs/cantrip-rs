@@ -1,0 +1,48 @@
+# Vodalian Mindsinger, "you can't kick it twice by paying {2}{R}{R} or {2}{G}{G}" (2022-09-09). With {U}{U}{U} and four red mana
+# the payment for both kickers can't be finished; Bot1 takes the cast back and kicks it once.
+
+[Bot1 Deck]
+Gleemox x3
+Mountain
+Mountain
+Vodalian Mindsinger
+Black Lotus
+Mountain
+Mountain
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Vodalian Mindsinger.Cast(Kicked: 1)
+Bot1.Modes(Kicker {1}{G})
+! Bot1.PayCost(Mana: short)
+Bot1.Cancel
+Bot1.Hand.Vodalian Mindsinger.Cast(Kicked: 1)
+Bot1.Modes(Cast without its {1}{G} kicker)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Vodalian Mindsinger.Counters.PlusOnePlusOne = 2
