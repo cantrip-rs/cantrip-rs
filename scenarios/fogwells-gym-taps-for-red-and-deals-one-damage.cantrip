@@ -1,0 +1,18 @@
+# Fogwell's Gym: "{T}: Add {R}. This land deals 1 damage to you." (CR 605.1a, 120.3a). Played on turn 1 it taps for {R} and Bot1 goes from
+# 20 to 19 life.
+
+[Bot1 Deck]
+Fogwell's Gym
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Fogwell's Gym.Play
+Bot1.Battlefield.Fogwell's Gym.Activate
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield.Fogwell's Gym.Tapped = true
+Bot1.Life = 19
