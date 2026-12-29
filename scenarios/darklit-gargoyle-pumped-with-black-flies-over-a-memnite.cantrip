@@ -1,0 +1,51 @@
+# Darklit Gargoyle's ability costs {B}: with one {R} in the pool it is refused, and with {B} added it is paid and leaves the
+# {R}. The 3/1 Gargoyle attacks: Bot2's Memnite can't block a creature with flying (CR 702.9b), so it deals 3. It is 1/2 again
+# next turn.
+
+[Bot1 Deck]
+Black Lotus
+Darklit Gargoyle
+Mox Ruby
+Mox Jet
+Island x20
+
+[Bot2 Deck]
+Memnite
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Darklit Gargoyle.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Darklit Gargoyle.Activate(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Darklit Gargoyle.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}
+? Bot1.Battlefield.Darklit Gargoyle.Power = 3
+? Bot1.Battlefield.Darklit Gargoyle.Toughness = 1
+Bot1.Attack(Darklit Gargoyle > Bot2)
+! Bot2.Block(Memnite > Darklit Gargoyle)
+Bot2.Block()
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Darklit Gargoyle.Power = 1
+? Bot1.Battlefield.Darklit Gargoyle.Toughness = 2
+
+[Expect]
+Turn = 4
+Bot2.Life = 17
