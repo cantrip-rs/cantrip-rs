@@ -1,0 +1,42 @@
+# Seven artifacts are one more than the {6} of Chiss-Goria's mana cost: the three red stay due (CR 702.41a, 118.7a). With five Moxen that
+# make one red among them it can't be paid for; with Black Lotus, for {R}{R}{R} and nothing more, it is.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Ornithopter
+Memnite
+Chiss-Goria, Forge Tyrant
+Mox Emerald
+Black Lotus
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Chiss-Goria, Forge Tyrant.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Chiss-Goria, Forge Tyrant.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Chiss-Goria, Forge Tyrant.Power = 5
+Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Mox Sapphire.Tapped = false
