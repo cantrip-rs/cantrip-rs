@@ -1,0 +1,48 @@
+# Tymaret, Chosen from Death: "Tymaret's toughness is equal to your devotion to black." Bot1's Tymaret costs {B}{B} (2 black symbols);
+# Bot1's Blood Pet adds one more {B}, so the toughness is 3. Bot2's Blood Pet is a black permanent too, but it is not counted:
+# Tymaret's toughness stays 3, not 4. Power is the printed 2.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Tymaret, Chosen from Death
+Blood Pet
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Blood Pet
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Tymaret, Chosen from Death.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Blood Pet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Tymaret, Chosen from Death.Toughness = 3
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Tymaret, Chosen from Death.Toughness = 3
+Bot1.Battlefield.Tymaret, Chosen from Death.Power = 2
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Count = 2
+Bot1.Life = 20
+Bot2.Life = 20
