@@ -1,0 +1,72 @@
+# Winding Constrictor: one more counter of each kind put on an artifact or creature you control, and on you, whoever puts them.
+# Walking Ballista entering with one gets two; Attune with Aether's two energy are three; Bot2's Grim Affliction puts two
+# -1/-1 counters on the Constrictor (proliferate chooses nothing); Bot2's own Ballista gets only its one.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Winding Constrictor
+Walking Ballista
+Attune with Aether
+Island
+Island
+Island
+Island
+Forest
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Walking Ballista
+Grim Affliction
+Island x15
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Winding Constrictor.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Attune with Aether.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Forest)
+? Bot1.Energy = 3
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Walking Ballista.Cast(X: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 2
+[T6 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot2.Hand.Walking Ballista.Cast(X: 1)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Walking Ballista.Counters.PlusOnePlusOne = 1
+[T8 Bot2.Main1]
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Grim Affliction.Cast(Bot1.Battlefield.Winding Constrictor)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Winding Constrictor.Counters.MinusOneMinusOne = 2
+Bot1.Energy = 3
