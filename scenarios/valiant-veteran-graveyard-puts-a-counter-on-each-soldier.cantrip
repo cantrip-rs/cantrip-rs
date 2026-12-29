@@ -1,0 +1,76 @@
+# Valiant Veteran: "{3}{W}{W}, Exile this card from your graveyard: Put a +1/+1 counter on each Soldier you control." (CR 122.1,
+# 602.1) Turn 1 Bot1 casts the Veteran and Alaborn Trooper; Bot2 Bolts the Veteran on turn 2, so it is in the graveyard. On turn
+# 3 the five mana (Plains and Mox Pearl for the two white pips) pays for it exactly: the Veteran is exiled and the Trooper gets
+# a counter. Bot1's Memnite, no Soldier, and Bot2's Ageless Guardian, a Soldier, get none.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Valiant Veteran
+Alaborn Trooper
+Plains
+Memnite
+Island x18
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Mox Pearl
+Mox Jet
+Ageless Guardian
+Island x18
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Valiant Veteran.Cast
+Bot1.Hand.Alaborn Trooper.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Valiant Veteran)
+Bot2.Battlefield.Mountain.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Ageless Guardian.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Valiant Veteran
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Graveyard.Valiant Veteran.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Alaborn Trooper.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Alaborn Trooper.Power = 3
+? Bot1.Battlefield.Alaborn Trooper.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ageless Guardian.Counters.PlusOnePlusOne = (absent)
+Exile = Valiant Veteran
