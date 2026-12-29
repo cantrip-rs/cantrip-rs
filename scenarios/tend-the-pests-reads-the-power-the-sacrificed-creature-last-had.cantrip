@@ -1,0 +1,53 @@
+# Tend the Pests: "Create X 1/1 black and green Pest creature tokens..., where X is the sacrificed creature's power." Bot1
+# pumps Memnite with Giant Growth (4/4) and sacrifices it: four Pests (not one). Bot2 Shocks one and Bot1, the token's
+# controller, gains 1.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Mox Emerald
+Mox Jet
+Giant Growth
+Tend the Pests
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tend the Pests.Cast(Sacrifice: Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Pest Token#4.Power = 1
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Pest Token#1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 21
+Bot1.Battlefield.Pest Token#3.Power = 1
+Bot1.Graveyard = Tend the Pests; Memnite; Black Lotus; Giant Growth

@@ -1,0 +1,6 @@
+{
+  "name": "Tend the Pests",
+  "manaCost": "{B}{G}",
+  "type": "Instant",
+  "oracleText": "As an additional cost to cast this spell, sacrifice a creature.\nCreate X 1/1 black and green Pest creature tokens with \"When this token dies, you gain 1 life,\" where X is the sacrificed creature's power."
+}
