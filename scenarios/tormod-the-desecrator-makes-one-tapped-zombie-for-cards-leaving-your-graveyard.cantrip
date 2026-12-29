@@ -1,0 +1,68 @@
+# Tormod, the Desecrator: cards leaving the other player's graveyard are nothing; two cards leaving its controller's at once,
+# by Feldon's Cane, make one tapped 2/2 black Zombie (the ruling of 2020-11-10).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Tormod, the Desecrator
+Feldon's Cane
+Mox Sapphire
+Island
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Feldon's Cane
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Tormod, the Desecrator.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Feldon's Cane.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Feldon's Cane.Activate
+Bot2.Pass
+Bot1.Pass
+? Bot2.Graveyard.Count = 0
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Feldon's Cane.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Feldon's Cane.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Zombie Token.Power = 2
+Bot1.Battlefield.Zombie Token.Toughness = 2
+Bot1.Battlefield.Zombie Token.Tapped = true
+Bot1.Battlefield.Zombie Token.Colors = Black
+Bot1.Battlefield = Mox Jet; Mox Sapphire; Tormod, the Desecrator; Zombie Token
