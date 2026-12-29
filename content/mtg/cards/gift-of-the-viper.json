@@ -1,0 +1,6 @@
+{
+  "name": "Gift of the Viper",
+  "manaCost": "{G}",
+  "type": "Instant",
+  "oracleText": "Put a +1/+1 counter, a reach counter, and a deathtouch counter on target creature. Untap it."
+}
