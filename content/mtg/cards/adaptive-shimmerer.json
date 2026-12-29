@@ -1,0 +1,11 @@
+{
+  "name": "Adaptive Shimmerer",
+  "manaCost": "{5}",
+  "type": "Creature — Insect",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Flash\nThis creature enters with three +1/+1 counters on it.",
+  "keywords": [
+    "Flash"
+  ]
+}
