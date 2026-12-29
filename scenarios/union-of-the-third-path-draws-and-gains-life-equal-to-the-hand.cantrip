@@ -1,0 +1,28 @@
+# Union of the Third Path, instant {2}{W}: "Draw a card, then you gain life equal to the number of cards in your hand." On turn 3
+# Bot1 pays with Black Lotus (white). The draw comes first: Bot1 then holds five Islands, not four, so Bot1 gains 5 life (20 to 25;
+# CR 119.3). The library holds 12 cards after the draw (CR 121.1).
+
+[Bot1 Deck]
+Black Lotus
+Union of the Third Path
+Plains
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: W)
+Bot1.Hand.Union of the Third Path.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 25
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 2

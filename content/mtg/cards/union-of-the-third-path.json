@@ -1,0 +1,6 @@
+{
+  "name": "Union of the Third Path",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "Draw a card, then you gain life equal to the number of cards in your hand."
+}
