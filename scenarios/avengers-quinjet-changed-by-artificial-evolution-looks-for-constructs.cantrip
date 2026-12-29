@@ -1,0 +1,60 @@
+# Avengers Quinjet, "Hero creature card" with Hero changed to Construct by Artificial Evolution: on turn 3 Amateur Hero is refused, and
+# Memnite, a Construct, is put onto the battlefield. On turn 5 Memnite, sacrificed to Goblin Bombardment, is returned to Bot1's hand.
+
+[Variant]
+Bot1: hand 12; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Mox Sapphire
+Avengers Quinjet
+Hill Giant
+Artificial Evolution
+Memnite
+Amateur Hero
+Goblin Bombardment
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avengers Quinjet.Cast
+Bot1.Choose()
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Avengers Quinjet)
+Bot1.Modes(Hero)
+Bot1.Modes(Construct)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Hill Giant.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Goblin Bombardment.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Avengers Quinjet.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant)
+[Bot1.BeginCombat]
+Bot1.Attack(Avengers Quinjet > Bot2)
+! Bot1.Choose(Amateur Hero)
+Bot1.Choose(Memnite)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Goblin Bombardment.Activate(Bot2; Sacrifice: Memnite)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Avengers Quinjet.Activate(Ability: Crew)
+Bot1.Choose(Hill Giant)
+[Bot1.BeginCombat]
+Bot1.Attack(Avengers Quinjet > Bot2)
+Bot1.Modes(Return target Hero creature card from your graveyard to your hand)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Amateur Hero; Memnite; Island; Island

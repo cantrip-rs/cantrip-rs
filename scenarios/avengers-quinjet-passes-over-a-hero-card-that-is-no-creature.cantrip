@@ -1,0 +1,54 @@
+# Avengers Quinjet looks for a "Hero creature card": Crib Swap, a kindred instant with every creature type, is a Hero card and no
+# creature card. As the Quinjet enters, the one in hand is refused and Amateur Hero is put onto the battlefield. As it attacks, the one
+# in the graveyard is refused as the target and Universal Automaton, a creature card, is returned.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x4
+Avengers Quinjet
+Amateur Hero
+Crib Swap
+Entomb
+Buried Alive
+Island
+Crib Swap
+Universal Automaton
+Amateur Hero
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Avengers Quinjet.Cast
+! Bot1.Choose(Crib Swap)
+Bot1.Choose(Amateur Hero)
+[T1 Bot1.Main2]
+? Bot1.Battlefield = Avengers Quinjet; Amateur Hero
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(Crib Swap)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Search(Universal Automaton; Amateur Hero)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Avengers Quinjet.Activate(Ability: Crew)
+Bot1.Choose(Amateur Hero)
+[Bot1.BeginCombat]
+Bot1.Attack(Avengers Quinjet > Bot2)
+Bot1.Modes(Return target Hero creature card from your graveyard to your hand)
+! Bot1.Target(Crib Swap)
+Bot1.Target(Universal Automaton)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Hand = Crib Swap; Island; Universal Automaton
