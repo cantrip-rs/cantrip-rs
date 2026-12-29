@@ -1,0 +1,63 @@
+# Sky-Blessed Samurai: "Affinity for enchantments" (CR 702.41a) costs {1} less for each enchantment its caster controls: {6}{W} less two = {4}{W}.
+# Bot1 controls two Ajani's Welcomes and two Plains, Mox Pearl and Mox Sapphire (artifacts, not enchantments). Four sources are one
+# short of five, so the cast is refused; the Island pays all five and the pool is empty. Bot2's Ajani's Welcome does not count.
+
+[Bot1 Deck]
+Plains
+Ajani's Welcome
+Ajani's Welcome
+Mox Pearl
+Mox Sapphire
+Plains
+Sky-Blessed Samurai
+Memnite
+Island
+Island
+Island x16
+
+[Bot2 Deck]
+Plains
+Ajani's Welcome
+Island x18
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Ajani's Welcome.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Ajani's Welcome.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+! Bot1.Hand.Sky-Blessed Samurai.Cast(Mana: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Sky-Blessed Samurai.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sky-Blessed Samurai.Types = Enchantment; Creature
+Bot1.Battlefield.Sky-Blessed Samurai.Power = 4
+Bot1.Battlefield.Sky-Blessed Samurai.Toughness = 4
+Bot1.Battlefield.Sky-Blessed Samurai.Keywords = Flying
