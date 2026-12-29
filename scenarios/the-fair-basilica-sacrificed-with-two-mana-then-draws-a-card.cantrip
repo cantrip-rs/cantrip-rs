@@ -1,0 +1,30 @@
+# The Fair Basilica is untapped on turn 3 and is sacrificed with the {1}{W} paid from a Plains and Mox Pearl (CR 602.2b, 701.21a), then Bot1 draws
+# the next card of the deck, a Plains. Only The Fair Basilica is in the graveyard, and the pool is empty afterwards: the two {W} paid the {1}{W}.
+
+[Bot1 Deck]
+The Fair Basilica
+Plains
+Mox Pearl
+Plains x17
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.The Fair Basilica.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.The Fair Basilica.Activate(Ability: Sacrifice)
+Bot1.Pass
+
+[Expect]
+Bot1.Graveyard = The Fair Basilica
+Bot1.Battlefield = Mox Pearl; Plains
+Bot1.Mana =
+Bot1.Hand.Count = 6
