@@ -1,0 +1,11 @@
+{
+  "name": "Faithful Watchdog",
+  "manaCost": "{G}{W}",
+  "type": "Creature — Dog",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "Vigilance\nThis creature enters with three +1/+1 counters on it.",
+  "keywords": [
+    "Vigilance"
+  ]
+}
