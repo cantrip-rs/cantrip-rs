@@ -1,0 +1,31 @@
+# Fate Forgotten is not limited to opponents' permanents: Bot1 exiles its own Memnite, an artifact creature.
+
+[Bot1 Deck]
+Memnite
+Mox Pearl
+Fate Forgotten
+Plains
+Plains
+Plains
+Plains
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Fate Forgotten.Cast(Bot1.Battlefield.Memnite)
+
+[Expect]
+Stack.Count = 0
+Exile = Memnite
+Bot1.Graveyard = Fate Forgotten
