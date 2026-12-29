@@ -1,0 +1,25 @@
+# Ostracize: target opponent reveals their hand and you choose a creature card from it; that player discards it (CR 701.9a).
+# Bot2 holds Lightning Bolt (refused as the choice) and Grizzly Bears and Ornithopter (creatures); Ornithopter is taken.
+[Bot1 Deck]
+Swamp
+Ostracize
+Swamp x20
+
+[Bot2 Deck]
+Grizzly Bears
+Lightning Bolt
+Ornithopter
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ostracize.Cast(Bot2)
+Bot1.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Ornithopter)
+
+[Expect]
+Bot1.Graveyard = Ostracize
+Bot2.Graveyard = Ornithopter
+Bot2.Hand.Count = 6

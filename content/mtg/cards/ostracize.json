@@ -1,0 +1,6 @@
+{
+  "name": "Ostracize",
+  "manaCost": "{B}",
+  "type": "Sorcery",
+  "oracleText": "Target opponent reveals their hand. You choose a creature card from it. That player discards that card."
+}
