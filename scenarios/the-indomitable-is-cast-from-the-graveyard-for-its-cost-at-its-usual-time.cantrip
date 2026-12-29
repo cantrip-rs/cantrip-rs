@@ -1,0 +1,65 @@
+# The Indomitable, "You may cast this card from your graveyard as long as you control three or more tapped Pirates and/or Vehicles": three
+# Universal Automatons (every creature type, so Pirates) are tapped to crew Smuggler's Copter. Bot1 must still pay {2}{U}{U}, so the cast
+# is refused with no mana, and may cast it only when it could cast an artifact, so it is refused in the beginning of combat step with
+# the mana there. The count matters only as the cast begins: Twiddle untaps an Automaton in response and the spell still resolves.
+
+[Variant]
+Bot1: hand 13; maximum 30
+Bot2: hand 0; maximum 30
+
+[Bot1 Deck]
+Black Lotus x5
+Mox Sapphire
+Mox Jet
+Entomb
+Universal Automaton x3
+Smuggler's Copter
+Twiddle
+The Indomitable
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Search(The Indomitable)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Universal Automaton.Cast
+Bot1.Hand.Smuggler's Copter.Cast
+Bot1.Battlefield.Smuggler's Copter.Activate(Ability: Crew)
+Bot1.Choose(Universal Automaton#1; Universal Automaton#2; Universal Automaton#3)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Graveyard.The Indomitable.Cast(Mana: short)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[Bot1.BeginCombat]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+! Bot1.Graveyard.The Indomitable.Cast
+[T1 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Graveyard.The Indomitable.Cast
+Bot1.Hand.Twiddle.Cast(Universal Automaton#1)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Untap)
+? Stack.Count = 1
+? Bot1.Battlefield.Universal Automaton#1.Tapped = false
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.The Indomitable.Tapped = false
+Bot1.Mana =

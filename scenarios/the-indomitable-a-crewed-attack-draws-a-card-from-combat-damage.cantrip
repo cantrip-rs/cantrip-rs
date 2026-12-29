@@ -1,0 +1,63 @@
+# The Indomitable: "Whenever a creature you control deals combat damage to a player, draw a card." (CR 510.2, 603.2) Turn 1 Bot1 casts
+# Black Lotus, Mox Sapphire and The Indomitable (UUU from the Lotus and U from the Mox). Turn 3 it casts Brineborn Cutthroat; turn 5 it
+# casts Kitesail Corsair and crews the Indomitable with both (power 4 for Crew 3). The Indomitable attacks unblocked for 6 and its own
+# combat damage draws a card: Bot1 holds an Island and the drawn Brineborn Cutthroat, two cards.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+The Indomitable
+Island
+Island
+Island
+Island
+Brineborn Cutthroat
+Kitesail Corsair
+Brineborn Cutthroat
+Island
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Indomitable.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Brineborn Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Kitesail Corsair.Cast
+Bot1.Battlefield.The Indomitable.Activate(Ability: Crew)
+Bot1.Choose(Brineborn Cutthroat; Kitesail Corsair)
+[Bot1.BeginCombat]
+Bot1.Attack(The Indomitable > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 14
+Bot1.Battlefield.The Indomitable.Tapped = true
+Bot1.Hand.Count = 2

@@ -1,0 +1,73 @@
+# The Indomitable has trample (CR 702.19): crewed on turn 5 it attacks and Bot2's Llanowar Elves (1/1) chump-blocks it. Trample
+# assigns 1 to the Elves and 5 to Bot2, so Bot2 goes from 20 to 15 (CR 702.19b). That is combat damage a creature Bot1 controls dealt
+# to a player, so the Indomitable's own trigger draws a card, as it does for unblocked damage (CR 510.2).
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+The Indomitable
+Island
+Island
+Island
+Island
+Brineborn Cutthroat
+Kitesail Corsair
+Brineborn Cutthroat
+Island
+Island x20
+
+[Bot2 Deck]
+Llanowar Elves
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Indomitable.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Brineborn Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Kitesail Corsair.Cast
+Bot1.Battlefield.The Indomitable.Activate(Ability: Crew)
+Bot1.Choose(Brineborn Cutthroat; Kitesail Corsair)
+[Bot1.BeginCombat]
+Bot1.Attack(The Indomitable > Bot2)
+Bot2.Block(Llanowar Elves > The Indomitable)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 15
+Bot1.Hand.Count = 2
+Bot2.Battlefield.Llanowar Elves = (absent)

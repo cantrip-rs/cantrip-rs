@@ -1,0 +1,107 @@
+# The Indomitable: "You may cast this card from your graveyard as long as you control three or more tapped Pirates and/or Vehicles."
+# (CR 601.3, 113.6e) Turn 2 Bot2 destroys The Indomitable with Shatter. Bot1 attacks with one Pirate on turn 5 and holds two tapped
+# Pirates on turn 7 with four mana open: the cast is refused on both turns for the count. On turn 9 three Pirates attack and are
+# tapped, and the Indomitable is cast from the graveyard in the second main phase. Bot2 takes 2, 4 and then 6.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+The Indomitable
+Island
+Island
+Island
+Island
+Brineborn Cutthroat
+Kitesail Corsair
+Brineborn Cutthroat
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Shatter
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.The Indomitable.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.The Indomitable)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Graveyard = The Indomitable; Black Lotus
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Brineborn Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[Bot1.BeginCombat]
+Bot1.Attack(Brineborn Cutthroat > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+! Bot1.Graveyard.The Indomitable.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Kitesail Corsair.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+[Bot1.BeginCombat]
+Bot1.Attack(Brineborn Cutthroat > Bot2; Kitesail Corsair > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main2]
+! Bot1.Graveyard.The Indomitable.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Brineborn Cutthroat.Cast
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[Bot1.BeginCombat]
+Bot1.Attack(Brineborn Cutthroat#1 > Bot2; Brineborn Cutthroat#2 > Bot2; Kitesail Corsair > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main2]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Graveyard.The Indomitable.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 8
+Bot1.Battlefield.The Indomitable.Tapped = false
