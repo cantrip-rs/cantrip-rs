@@ -422,6 +422,14 @@ pub fn exile_instead_apply_granted(q: &dyn Query, asker: &Asker, _: ObjectId, pr
     exile_instead_apply(q, asker, proposal);
 }
 
+/// "If a creature would die this turn, exile it instead" (CR 614.1a, 700.4): the granted replacement's `applies` for every creature
+/// of any controller, a token included (CR 111.1), moving from the battlefield to a graveyard, read whenever it would die, so a
+/// creature that enters later this turn is covered too. Flaying Tendrils, Malicious Malfunction and Cry of the Carnarium print it.
+pub fn creature_would_die_this_turn(q: &dyn Query, _: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z)
+        if z.from.is(ZoneKind::Battlefield) && z.to.is(ZoneKind::Graveyard) && q.chars(z.object).is(CardType::Creature))
+}
+
 fn the_spell_would_go_to_a_graveyard(_: &dyn Query, _: &Asker, spell: ObjectId, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::ZoneChange(z) if z.object == spell && z.from.is(ZoneKind::Stack) && z.to.is(ZoneKind::Graveyard))
 }
@@ -474,6 +482,30 @@ pub fn damage_target_exiling_what_would_die(g: &mut dyn Game, item: &StackItem, 
         }
     });
 }
+
+/// "If a creature dealt damage by [`source`] this turn would die" (CR 614.1a, 120.3, 700.4), for a permanent's replacement: a
+/// creature moving from the battlefield to a graveyard that `source` dealt damage to this turn. Kumano's Blessing asks it of the
+/// creature it enchants, and `CREATURES_DEALT_DAMAGE_BY_THIS_EXILED_INSTEAD_OF_DYING` of the permanent itself.
+pub fn creature_dealt_damage_by_would_die(q: &dyn Query, source: ObjectId, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z)
+        if z.from.is(ZoneKind::Battlefield)
+            && z.to.is(ZoneKind::Graveyard)
+            && q.chars(z.object).is(CardType::Creature)
+            && crate::history::was_dealt_damage_by_this_turn(q.history(), z.object, source))
+}
+
+fn creature_dealt_damage_by_this_would_die(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    creature_dealt_damage_by_would_die(q, asker.source, proposal)
+}
+
+/// "If a creature dealt damage by this permanent this turn would die, exile it instead" as a permanent's static replacement.
+/// Kumano, Master Yamabushi, Kumano's Pupils, Frostwielder and Incendiary Oracle print it.
+pub const CREATURES_DEALT_DAMAGE_BY_THIS_EXILED_INSTEAD_OF_DYING: ReplacementDef = replacement(
+    ReplacementKind::ZoneChange,
+    creature_dealt_damage_by_this_would_die,
+    exile_instead_apply,
+    "exiles a creature dealt damage by this creature this turn instead of letting it die",
+);
 
 /// "Until end of turn, if [something would happen], ..." or "The next time [it] would happen this turn, ..." (CR 611.2a, 614.1a):
 /// makes the first of the card's `granted_replacements` for the ability's controller, about no one object, until end of turn. It
