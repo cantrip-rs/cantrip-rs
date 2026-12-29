@@ -1,0 +1,6 @@
+{
+  "name": "Aetherflux Conduit",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast a spell, you get an amount of {E} (energy counters) equal to the amount of mana spent to cast that spell.\n{T}, Pay fifty {E}: Draw seven cards. You may cast any number of spells from your hand without paying their mana costs."
+}

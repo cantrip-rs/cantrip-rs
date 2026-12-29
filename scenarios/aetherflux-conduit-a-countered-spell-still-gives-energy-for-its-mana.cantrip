@@ -1,0 +1,40 @@
+# Bot2 counters Grizzly Bears with the trigger still on the stack: the mana spent on it is read as the spell last was, and gives two energy (CR
+# 608.2h).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Aetherflux Conduit
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Aetherflux Conduit.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Grizzly Bears; Black Lotus; Black Lotus; Black Lotus
+? Bot1.Energy = 0
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 2
