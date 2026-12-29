@@ -1,0 +1,96 @@
+# Skull Storm counts each time either commander was cast from the command zone (ruling): Isamaru twice, countered
+# the first time, and Thrasios once, so there are three copies. Bot2 has no creature and loses half, rounded up,
+# four times: 40, 20, 10, 5, 2 (CR 107.1a).
+
+[Variant]
+Bot1: hand 16; maximum 40
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+Thrasios, Triton Hero
+
+[Bot1 Deck]
+Gleemox x15
+Skull Storm
+Island x30
+
+[Bot2 Deck]
+Mox Sapphire x2
+Counterspell
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Sapphire#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Blue)
+Bot1.Command.Thrasios, Triton Hero.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#7.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#8.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#9.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#10.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#11.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#12.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#13.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#14.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#15.Activate(Color: Black)
+Bot1.Hand.Skull Storm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 4
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 10
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 5
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 2
+Bot1.Life = 40
