@@ -1,0 +1,5 @@
+{
+  "name": "Teetering Peaks",
+  "type": "Land",
+  "oracleText": "This land enters tapped.\nWhen this land enters, target creature gets +2/+0 until end of turn.\n{T}: Add {R}."
+}

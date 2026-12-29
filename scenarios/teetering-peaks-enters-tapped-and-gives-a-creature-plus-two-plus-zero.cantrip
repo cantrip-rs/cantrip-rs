@@ -1,0 +1,41 @@
+# "When this land enters, target creature gets +2/+0 until end of turn" (CR 603.1, 611.2a): Bot2's Grizzly Bears (2/2, cast with Black Lotus's
+# green) is the target on turn 3 and is 4/2; a player is refused as the target, and Bot1's own Ornithopter is a legal creature, so the prompt
+# appears. On turn 4 the Bears are 2/2 again: the effect ended.
+
+[Bot1 Deck]
+Ornithopter
+Teetering Peaks
+Island x19
+
+[Bot2 Deck]
+Forest
+Black Lotus
+Grizzly Bears
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Island.Play
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Teetering Peaks.Play
+! Bot1.Target(Bot2)
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Grizzly Bears.Power = 4
+? Bot2.Battlefield.Grizzly Bears.Toughness = 2
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Grizzly Bears.Toughness = 2
+Bot1.Battlefield.Teetering Peaks.Tapped = true
