@@ -1,0 +1,58 @@
+# Equip {2} is refused with one mana. Memnite attacks as a 2/2 and gives two energy, beside the one of Aether Hub. Bot1 may target Yotian Soldier,
+# which blocks it, but not Ornithopter, which doesn't. It wins the flip.
+
+[Bot1 Deck]
+Black Lotus
+Plasma Caster
+Memnite
+Sol Ring
+Aether Hub
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Yotian Soldier
+Ornithopter
+Island x20
+
+[Dice]
+1
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plasma Caster.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Plasma Caster.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plasma Caster.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Yotian Soldier.Cast
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Aether Hub.Play
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 3
+Bot2.Block(Yotian Soldier > Memnite)
+! Bot1.Battlefield.Plasma Caster.Activate(Bot2.Battlefield.Ornithopter; Ability: Pay)
+Bot1.Battlefield.Plasma Caster.Activate(Bot2.Battlefield.Yotian Soldier; Ability: Pay)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 1
+[T3 Bot1.Main2]
+
+[Expect]
+Exile = Yotian Soldier
+Bot2.Life = 20

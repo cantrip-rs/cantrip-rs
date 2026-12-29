@@ -1,0 +1,55 @@
+# Memnite, equipped, is blocked by Yotian Soldier, and Bot2's Memnite, which blocks nothing, and the equipped creature itself are no legal targets.
+# Bot1 loses the flip: 1 damage, and the 2 combat damage makes 3. With one energy left the ability can't be activated again.
+
+[Bot1 Deck]
+Black Lotus
+Plasma Caster
+Memnite
+Sol Ring
+Aether Hub
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Yotian Soldier
+Memnite
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Aether Hub.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plasma Caster.Cast
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Plasma Caster.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Yotian Soldier.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2; Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Block(Yotian Soldier > Memnite)
+! Bot1.Battlefield.Plasma Caster.Activate(Bot2.Battlefield.Memnite; Ability: Pay)
+! Bot1.Battlefield.Plasma Caster.Activate(Bot1.Battlefield.Memnite; Ability: Pay)
+Bot1.Battlefield.Plasma Caster.Activate(Bot2.Battlefield.Yotian Soldier; Ability: Pay)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Yotian Soldier.Damage = 1
+? Bot1.Energy = 1
+! Bot1.Battlefield.Plasma Caster.Activate(Bot2.Battlefield.Yotian Soldier; Ability: Pay; Cost: short)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Yotian Soldier.Damage = 3

@@ -1,0 +1,38 @@
+# Yotian Soldier blocks Memnite, but Plasma Caster is attached to nothing, so with three energy its ability has no legal target.
+
+[Bot1 Deck]
+Black Lotus
+Plasma Caster
+Memnite
+Mox Sapphire
+Tune the Narrative
+Aether Hub
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Yotian Soldier
+Island x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Plasma Caster.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Tune the Narrative.Cast
+Bot1.Hand.Aether Hub.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Yotian Soldier.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Yotian Soldier > Memnite)
+! Bot1.Battlefield.Plasma Caster.Activate(Bot2.Battlefield.Yotian Soldier; Ability: Pay)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Energy = 3
+Bot2.Battlefield.Yotian Soldier.Damage = 1
