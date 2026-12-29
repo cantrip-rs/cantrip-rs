@@ -1,0 +1,57 @@
+# Bushmaster, Coiled Henchman ({1}{G}, 2/1) is cast on turn 3. Hungry Megasloth ({2}{G}, 3/3) is cast on turn 5. On turn 7 Megasloth's ability
+# ({2}, {T}) puts a +1/+1 counter on it: it becomes a 4/4 and, because Bushmaster gives other creatures with a +1/+1 counter deathtouch, it has deathtouch.
+
+[Bot1 Deck]
+Forest x3
+Bushmaster, Coiled Henchman
+Hungry Megasloth
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Bushmaster, Coiled Henchman.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Hand.Hungry Megasloth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Hungry Megasloth.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Hungry Megasloth.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Hungry Megasloth.Power = 4
+Bot1.Battlefield.Hungry Megasloth.Keywords = Deathtouch; Reach
+Stack.Count = 0
