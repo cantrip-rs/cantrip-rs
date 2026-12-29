@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{choose, effects, select, targets, triggers};
+use cantrip_mechanics::{attach, effects, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "Return that card to the battlefield under its owner's control. Return this card to the battlefield attached to that
@@ -22,21 +22,6 @@ fn return_that_card(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     Ok(())
 }
 
-/// "Return this card to the battlefield attached to that creature" (CR 303.4i): under the delayed ability's controller, and
-/// only while the creature is still the object that returned; otherwise the card stays where it is (the ruling,
-/// 2013-09-15). An Aura can't enchant two objects, so with several creatures its controller chooses which of those it could be
-/// attached to (CR 303.4d, 303.4i).
-fn return_this_attached(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let Some(card) = item.subject.object() else { return Ok(()) };
-    let mut creatures = g.event_objects(item).to_vec();
-    creatures.retain(|&creature| g.could_enter_attached(card, item.controller, creature));
-    let chosen = choose::select(g, item.controller, item.object, Purpose::Attach, creatures, select::cards(select::exactly(1)))?;
-    if let Some(&creature) = chosen.first() {
-        g.put_onto_battlefield_attached(card, item.controller, creature)?;
-    }
-    Ok(())
-}
-
 pub static CARD: CardDef = CardDef {
     enchant: Some(targets::CREATURE),
     abilities: &[triggered(
@@ -44,6 +29,6 @@ pub static CARD: CardDef = CardDef {
         return_that_card,
         "When enchanted creature dies, return that card to the battlefield under its owner's control. Return this card to the battlefield attached to that creature at the beginning of the next end step.",
     )],
-    delayed: &[delayed_trigger(return_this_attached, "Return this card to the battlefield attached to that creature.")],
+    delayed: &[delayed_trigger(attach::return_this_card_attached_to_those_creatures, "Return this card to the battlefield attached to that creature.")],
     ..oracle::GIFT_OF_IMMORTALITY
 };

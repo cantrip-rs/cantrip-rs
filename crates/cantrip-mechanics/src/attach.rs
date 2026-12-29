@@ -680,6 +680,22 @@ pub fn put_counter_on_that_creature(g: &mut dyn Game, item: &StackItem, kind: Co
     Ok(())
 }
 
+/// "Return this card to the battlefield attached to that creature" (CR 303.4i), as the delayed ability set up about the Aura's
+/// card (`StackItem::subject`) and the creature that came onto the battlefield (its event objects): under the ability's
+/// controller, and only while the creature is still that object and could be enchanted by it; otherwise the card stays where it
+/// is (CR 400.7; Gift of Immortality's ruling, 2013-09-15). An Aura can't enchant two objects, so with several creatures (the
+/// cards of a merged permanent) its controller chooses which (CR 303.4d). Gift of Immortality and Next of Kin print it.
+pub fn return_this_card_attached_to_those_creatures(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(card) = item.subject.object() else { return Ok(()) };
+    let mut creatures = g.event_objects(item).to_vec();
+    creatures.retain(|&creature| g.could_enter_attached(card, item.controller, creature));
+    let chosen = choose::select(g, item.controller, item.object, Purpose::Attach, creatures, select::cards(select::exactly(1)))?;
+    if let Some(&creature) = chosen.first() {
+        g.put_onto_battlefield_attached(card, item.controller, creature)?;
+    }
+    Ok(())
+}
+
 /// "Shuffle enchanted creature/permanent into its owner's library" as an effect of the Aura (CR 701.24, 303.4m, 608.2h): the permanent
 /// the Aura is attached to as the ability resolves goes into its owner's library, which is shuffled even if the permanent can't get
 /// there (CR 701.24c). If the Aura has left the battlefield by then, it is the permanent it was attached to as it left (CR 608.2h):
