@@ -1,0 +1,34 @@
+# Orcish Cannonade, instant {1}{R}{R}: "Orcish Cannonade deals 2 damage to any target and 3 damage to you. Draw a card." Bot1 pays
+# with Black Lotus for red. The 2 damage kills Bot2's Ornithopter (0/2, CR 704.5g), and Bot1 takes 3 (20 to 17). The draw is the
+# Island that was the eighth card of Bot1's library (CR 121.1): the turn-3 draw and the Cannonade draw leave 12 cards.
+
+[Bot1 Deck]
+Black Lotus
+Orcish Cannonade
+Mountain
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Orcish Cannonade.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot2.Graveyard = Ornithopter
+Bot1.Hand = Island; Island; Island; Island; Island
+Bot1.Library.Count = 12
+Bot1.Graveyard.Count = 2
