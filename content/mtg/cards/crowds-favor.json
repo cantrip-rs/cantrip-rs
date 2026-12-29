@@ -1,0 +1,7 @@
+{
+  "name": "Crowd's Favor",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nTarget creature gets +1/+0 and gains first strike until end of turn. (It deals combat damage before creatures without first strike.)",
+  "convoke": true
+}
