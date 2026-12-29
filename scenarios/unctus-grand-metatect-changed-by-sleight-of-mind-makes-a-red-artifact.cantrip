@@ -1,0 +1,54 @@
+# Sleight of Mind changes Unctus's "blue" to "red" (CR 612.2): {U/P}, paid with mana, makes the Bears a red artifact, and with the
+# other red creatures now the ones that loot, they loot when they attack.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Emerald
+Mox Pearl
+Unctus, Grand Metatect
+Grizzly Bears
+Sleight of Mind
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Unctus, Grand Metatect.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Unctus, Grand Metatect)
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Blue)
+Bot1.Colors(Red)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Unctus, Grand Metatect.Activate(Bot1.Battlefield.Grizzly Bears)
+Bot1.Modes()
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Colors = Green; Red
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island#1)
+
+[Expect]
+Bot1.Graveyard = Island; Sleight of Mind; Black Lotus
