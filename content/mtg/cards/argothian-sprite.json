@@ -1,0 +1,8 @@
+{
+  "name": "Argothian Sprite",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Faerie",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "This creature can't be blocked by artifact creatures.\n{7}: Put two +1/+1 counters on this creature."
+}

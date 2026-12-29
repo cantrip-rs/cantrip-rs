@@ -1,0 +1,51 @@
+# Argothian Sprite: with six mana in the pool its {7} ability is refused; a seventh from a Forest pays for it, and two +1/+1 counters go on
+# it.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Argothian Sprite
+Sol Ring
+Sol Ring
+Sol Ring
+Forest
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Argothian Sprite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Sol Ring#1.Activate
+Bot1.Battlefield.Sol Ring#2.Activate
+Bot1.Battlefield.Sol Ring#3.Activate
+! Bot1.Battlefield.Argothian Sprite.Activate(Cost: short)
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Argothian Sprite.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Argothian Sprite.Counters.PlusOnePlusOne = 2
+Bot1.Battlefield.Argothian Sprite.Power = 4
+Stack.Count = 0
