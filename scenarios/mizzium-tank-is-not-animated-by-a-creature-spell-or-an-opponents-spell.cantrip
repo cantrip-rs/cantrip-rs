@@ -1,0 +1,33 @@
+# Mizzium Tank, "Whenever you cast a noncreature spell": neither Bot1's Memnite nor Bot2's Lightning Bolt animates it.
+
+[Variant]
+Bot1: hand 3; maximum 30
+Bot2: hand 2; maximum 30
+
+[Bot1 Deck]
+Black Lotus
+Mizzium Tank
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mizzium Tank.Cast
+Bot1.Hand.Memnite.Cast
+[T1 Bot1.Main2]
+? Bot1.Battlefield.Mizzium Tank.Types = Artifact
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 17
+Bot1.Battlefield.Mizzium Tank.Types = Artifact
