@@ -2,6 +2,7 @@
 
 use cantrip_api::*;
 use crate::attach::{attached_object, equip};
+use crate::devotion::devotion;
 use crate::statics::{itself, plus_pt};
 
 /// A 1/1 colorless Thopter artifact creature token with flying (CR 111).
@@ -2473,6 +2474,15 @@ pub static AXE: CardDef = CardDef {
 /// Daysquad Marshal print one; Faramir, Steward of Gondor and Cosmogrand Zenith two.
 pub fn create_human_soldiers<const COUNT: u32>(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     create(g, item.controller, &HUMAN_SOLDIER, COUNT)?;
+    Ok(())
+}
+
+/// "Create a number of [`token`s] equal to your devotion to [`color`]" (CR 111.1, 700.5): the devotion as the ability resolves, the
+/// color word read through the words of its text (CR 612). Abhorrent Overlord, Evangel of Heliod, Master of Waves, Reverent Hoplite and
+/// Underworld Hermit print it.
+pub fn create_tokens_equal_to_devotion(g: &mut dyn Game, item: &StackItem, color: Color, token: &'static CardDef) -> Result<(), Suspend> {
+    let n = devotion(g, item.controller, g.words(item.object).color(color));
+    create(g, item.controller, token, n)?;
     Ok(())
 }
 
