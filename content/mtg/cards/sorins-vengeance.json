@@ -1,0 +1,6 @@
+{
+  "name": "Sorin's Vengeance",
+  "manaCost": "{4}{B}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "Sorin's Vengeance deals 10 damage to target player or planeswalker and you gain 10 life."
+}
