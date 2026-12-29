@@ -1,0 +1,6 @@
+{
+  "name": "Staff of the Flame Magus",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever you cast a red spell or a Mountain you control enters, you gain 1 life."
+}

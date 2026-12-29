@@ -1,0 +1,53 @@
+# Staff of the Flame Magus: a Plains entering and a white spell (Savannah Lions) put nothing on the stack. Akroan Hoplite ({R}{W}) is
+# red and white: cast on turn 5 it triggers once and gains 1 (20 -> 21), not once per color.
+
+[Bot1 Deck]
+Black Lotus
+Staff of the Flame Magus
+Mox Ruby
+Plains
+Savannah Lions
+Akroan Hoplite
+Mountain
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Staff of the Flame Magus.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+? Stack.Count = 0
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Savannah Lions.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Akroan Hoplite.Cast
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 21
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
