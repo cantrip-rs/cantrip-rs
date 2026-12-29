@@ -1,0 +1,51 @@
+# Panther Robot: "Affinity for artifacts" (CR 702.41a) costs {1} less for each artifact its caster controls: {10} less five = {5}.
+# Four Moxen are cast on turn 1 and resolved. On turn 3, before anything else is cast, the cost is six against four sources: refused.
+# The fifth Mox is cast on turn 3 and the Robot is cast on turn 5 with all five Moxen: the five pay exactly, pool empty.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Panther Robot
+Island
+Island x18
+
+[Bot2 Deck]
+Island
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Panther Robot.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Panther Robot.Cast
+? Bot1.Mana = 
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Panther Robot.Types = Artifact; Creature
+Bot1.Battlefield.Panther Robot.Power = 8
+Bot1.Battlefield.Panther Robot.Toughness = 8
