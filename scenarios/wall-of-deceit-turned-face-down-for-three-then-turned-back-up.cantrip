@@ -1,0 +1,49 @@
+# CR 702.37e, 708.2a. Wall of Deceit is cast face up for {1}{U}. Its {3} ability turns it face down: a nameless 2/2 with
+# no defender and no types. Two mana are not enough for that. Turned face up again for {U} it is a 0/5 with defender.
+
+[Bot1 Deck]
+Wall of Deceit
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Mox Pearl
+Island x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Wall of Deceit.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Battlefield.Wall of Deceit.Activate(Mana: short)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Wall of Deceit.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Bot1.Battlefield.Wall of Deceit.Power = 0
+Bot1.Battlefield.Wall of Deceit.Toughness = 5
+Bot1.Battlefield.Wall of Deceit.Keywords = Defender; Morph
+Bot1.Battlefield.Wall of Deceit.FaceDown = (absent)
