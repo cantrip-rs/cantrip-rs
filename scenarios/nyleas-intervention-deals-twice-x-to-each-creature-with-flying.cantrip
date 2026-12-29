@@ -1,0 +1,57 @@
+# Nylea's Intervention, second mode, X = 2: 4 damage to each creature with flying, either player's. Serra Angel (toughness 4)
+# dies and Shivan Dragon (toughness 5) survives with 4 damage; Hill Giant has no flying, and no player is dealt damage.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Mox Pearl
+Nylea's Intervention
+Serra Angel
+Island x10
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Shivan Dragon
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shivan Dragon.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Serra Angel.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nylea's Intervention.Cast(X: 2)
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Serra Angel = (absent)
+Bot2.Battlefield.Shivan Dragon.Damage = 4
+Bot1.Life = 20
+Bot2.Life = 20

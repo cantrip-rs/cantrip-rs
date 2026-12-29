@@ -1,0 +1,48 @@
+# Nylea's Intervention, first mode, X = 2: up to two land cards, any lands (a nonbasic Tundra too), shown and put into the hand,
+# then a shuffle. Three are refused, and a nonland card (CR 701.23). A second one at X = 0 finds nothing and still shuffles.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Nylea's Intervention
+Nylea's Intervention
+Grizzly Bears
+Island
+Tundra
+Forest
+Lightning Bolt
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nylea's Intervention.Cast(X: 2)
+Bot1.Modes(1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Tundra; Forest; Island)
+! Bot1.Search(Lightning Bolt)
+Bot1.Search(Tundra; Forest)
+? Bot1.Revealed = Forest; Tundra
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Nylea's Intervention.Cast(X: 0)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Searches = 2
+Bot1.Shuffles = 2
+Bot1.Hand = Forest; Grizzly Bears; Island; Island; Tundra

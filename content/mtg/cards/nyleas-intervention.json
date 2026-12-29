@@ -1,0 +1,6 @@
+{
+  "name": "Nylea's Intervention",
+  "manaCost": "{X}{G}{G}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Search your library for up to X land cards, reveal them, put them into your hand, then shuffle.\n• Nylea's Intervention deals twice X damage to each creature with flying."
+}
