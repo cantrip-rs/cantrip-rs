@@ -1,0 +1,52 @@
+# Unruly Krasis: Bot1's Murder kills Memnite in response to the attack trigger. The ability has no legal target and does not resolve (CR
+# 608.2b), so Bot1 is not asked.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Unruly Krasis
+Memnite
+Murder
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Unruly Krasis.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Unruly Krasis > Bot2)
+? Stack.Count = 1
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Battlefield.Unruly Krasis.Power = 4

@@ -1,0 +1,11 @@
+{
+  "name": "Unruly Krasis",
+  "manaCost": "{1}{G}{U}",
+  "type": "Creature — Shark Octopus Lizard",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Trample\nWhenever this creature attacks, you may have the base power and toughness of another target creature you control become X/X until end of turn, where X is this creature's power.\n{3}{G}{U}: Adapt 3. (If this creature has no +1/+1 counters on it, put three +1/+1 counters on it.)",
+  "keywords": [
+    "Trample"
+  ]
+}
