@@ -1,0 +1,12 @@
+{
+  "name": "Emeria's Call",
+  "manaCost": "{4}{W}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "Create two 4/4 white Angel Warrior creature tokens with flying. Non-Angel creatures you control gain indestructible until your next turn.",
+  "backFacePlayableAsLand": true,
+  "backFace": {
+    "name": "Emeria, Shattered Skyclave",
+    "type": "Land",
+    "oracleText": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {W}."
+  }
+}

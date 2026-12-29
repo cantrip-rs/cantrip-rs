@@ -1,0 +1,56 @@
+# Two 4/4 flying Angel Warriors; Bot1's Memnite is indestructible, the Angels and Bot2's Memnite are not, and a Memnite that comes
+# later isn't (the ruling). It lasts through Bot2's turn and ends at Bot1's next one. The second copy is played as Emeria,
+# Shattered Skyclave, paying 3 life, and adds {W} at once.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Memnite
+Memnite
+Emeria's Call
+Emeria's Call
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Emeria's Call.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Angel Warrior Token#1.Power = 4
+? Bot1.Battlefield.Angel Warrior Token#1.Keywords = Flying
+? Bot1.Battlefield.Angel Warrior Token#2.Keywords = Flying
+? Bot1.Battlefield.Memnite.Keywords = Indestructible
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#2.Keywords = (absent)
+Bot1.Hand.Emeria's Call.Play(Ability: back face)
+Bot1.Accept
+? Bot1.Life = 17
+Bot1.Battlefield.Emeria, Shattered Skyclave.Activate
+? Bot1.Mana = {W}
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Memnite#1.Keywords = Indestructible
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite#1.Keywords = (absent)
