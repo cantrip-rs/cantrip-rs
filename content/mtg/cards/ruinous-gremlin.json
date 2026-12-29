@@ -1,0 +1,8 @@
+{
+  "name": "Ruinous Gremlin",
+  "manaCost": "{R}",
+  "type": "Creature — Gremlin",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{2}{R}, Sacrifice this creature: Destroy target artifact."
+}

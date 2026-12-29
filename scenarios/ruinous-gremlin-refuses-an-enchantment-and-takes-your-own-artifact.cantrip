@@ -1,0 +1,43 @@
+# Ruinous Gremlin: "Destroy target artifact." With {2}{R} ready Bot1's own Warmth is refused, an enchantment; Bot1's
+# own Memnite, an artifact and a creature, is destroyed. The cost has no {T}, so the Gremlin may do so on the turn it
+# entered (CR 302.6).
+
+[Bot1 Deck]
+Ruinous Gremlin
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Jet
+Warmth
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Warmth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Ruinous Gremlin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.Ruinous Gremlin.Activate(Bot1.Battlefield.Warmth)
+Bot1.Battlefield.Ruinous Gremlin.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Memnite; Ruinous Gremlin; Black Lotus
+Bot1.Battlefield = Mox Ruby; Mox Pearl; Mox Jet; Warmth
