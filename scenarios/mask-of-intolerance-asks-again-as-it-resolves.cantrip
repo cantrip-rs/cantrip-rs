@@ -1,0 +1,39 @@
+# Mask of Intolerance (CR 603.4): it triggers at Bot1's upkeep on turn 5 with Tundra and Bayou, four types. In response Bot1 sacrifices the Bayou to
+# Zuran Orb and gains 2 life; two types are left as the ability resolves, so no damage is dealt.
+
+[Bot1 Deck]
+Mask of Intolerance
+Mox Pearl
+Mox Jet
+Tundra
+Bayou
+Zuran Orb
+Plains x20
+
+[Bot2 Deck]
+Memnite x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Zuran Orb.Cast
+Bot1.Hand.Tundra.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mask of Intolerance.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+[T5 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Zuran Orb.Activate(Sacrifice: Bayou)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 22
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 22
