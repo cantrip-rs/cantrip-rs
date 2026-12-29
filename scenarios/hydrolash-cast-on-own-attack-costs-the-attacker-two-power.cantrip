@@ -1,0 +1,35 @@
+# Hydrolash on Bot1's own attack: Bot1's Llanowar Elves (1/1) attacks on turn 5 with Hydrolash cast in the declare attackers step, so it deals 0 damage to Bot2 (stays at 20). Bot1 draws a card for Hydrolash.
+[Bot1 Deck]
+Forest
+Llanowar Elves
+Hydrolash
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Hand.Island.Play
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Hydrolash.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Graveyard = Hydrolash
