@@ -1,0 +1,49 @@
+# Serene Master, "The exchange is made only if both Serene Master and the target creature are on the battlefield when the
+# ability resolves." (2013-10-17). Bot1 kills the Master with Shock in response: the Deadbridge Goliath's power stays 5. It was
+# blocked, and deals Bot2 no damage.
+
+[Bot1 Deck]
+Gleemox x5
+Deadbridge Goliath
+Shock
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Serene Master
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Deadbridge Goliath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Serene Master.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deadbridge Goliath > Bot2)
+Bot2.Block(Serene Master > Deadbridge Goliath)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Serene Master)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Deadbridge Goliath.Power = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Deadbridge Goliath.Power = 5
+Bot2.Graveyard = Serene Master
+Bot2.Life = 20

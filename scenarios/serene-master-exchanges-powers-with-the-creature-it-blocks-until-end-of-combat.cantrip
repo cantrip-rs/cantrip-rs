@@ -1,0 +1,45 @@
+# Serene Master blocks Bot1's Deadbridge Goliath, a 5/5: "its power becomes equal to the former power of the target creature. At
+# the same time, that creature's power will become equal to Serene Master's former power." (2013-10-17). The Master is 5/2 and
+# the Goliath 0/5: the Goliath dies and the Master doesn't. At the end of combat the Master's power is 0 again.
+
+[Bot1 Deck]
+Gleemox x4
+Deadbridge Goliath
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Serene Master
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Deadbridge Goliath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Serene Master.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Deadbridge Goliath > Bot2)
+Bot2.Block(Serene Master > Deadbridge Goliath)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serene Master.Power = 5
+? Bot2.Battlefield.Serene Master.Toughness = 2
+? Bot1.Battlefield.Deadbridge Goliath.Power = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Battlefield.Serene Master.Power = 0
+Bot1.Graveyard = Deadbridge Goliath
+Bot2.Life = 20

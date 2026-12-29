@@ -1,0 +1,40 @@
+# Serene Master: the powers exchanged are those as the ability resolves. Bot1 casts Giant Growth on the attacking Memnite in
+# response, so the Master becomes 4 and the Memnite, set to 0 with the Growth's +3/+3 on top, 3 (CR 613.4b-c). The Memnite, a
+# 4/4, dies to 4 damage and the Master to 3.
+
+[Bot1 Deck]
+Gleemox
+Memnite
+Giant Growth
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Serene Master
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Serene Master.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Serene Master > Memnite)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serene Master.Power = 4
+? Bot1.Battlefield.Memnite.Power = 3
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite; Giant Growth
+Bot2.Graveyard = Serene Master

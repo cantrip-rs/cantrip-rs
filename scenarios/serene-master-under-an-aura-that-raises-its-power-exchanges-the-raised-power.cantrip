@@ -1,0 +1,51 @@
+# Serene Master, "Any power-modifying effects, counters, Auras, or Equipment will apply to the creatures' new powers."
+# (2013-10-17), with the ruling's numbers and Errantry for its Aura of +3/+0: the Master, 3/2, blocks a 5/5 and becomes an 8/2,
+# and the Deadbridge Goliath a 3/5. Both deal lethal damage.
+
+[Bot1 Deck]
+Gleemox x4
+Deadbridge Goliath
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Serene Master
+Errantry
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Deadbridge Goliath.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Battlefield.Gleemox.Activate(Color: White)
+Bot2.Hand.Serene Master.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Errantry.Cast(Bot2.Battlefield.Serene Master)
+[T3 Bot1.DeclareAttackers]
+? Bot2.Battlefield.Serene Master.Power = 3
+Bot1.Attack(Deadbridge Goliath > Bot2)
+Bot2.Block(Serene Master > Deadbridge Goliath)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serene Master.Power = 8
+? Bot2.Battlefield.Serene Master.Toughness = 2
+? Bot1.Battlefield.Deadbridge Goliath.Power = 3
+? Bot1.Battlefield.Deadbridge Goliath.Toughness = 5
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Deadbridge Goliath
+Bot2.Graveyard = Errantry; Serene Master
