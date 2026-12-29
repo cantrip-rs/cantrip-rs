@@ -1,0 +1,6 @@
+{
+  "name": "Sadistic Glee",
+  "manaCost": "{B}",
+  "type": "Enchantment — Aura",
+  "oracleText": "Enchant creature\nWhenever a creature dies, put a +1/+1 counter on enchanted creature."
+}

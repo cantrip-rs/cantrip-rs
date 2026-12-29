@@ -1,0 +1,43 @@
+# Sadistic Glee's ability, set off by Bot2's Memnite dying, is on the stack when Disenchant destroys the Aura: "enchanted creature" is the
+# one it was attached to as it left (CR 608.2h), so Hill Giant still gets the counter.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Hill Giant
+Sadistic Glee
+Shock
+Disenchant
+Island x20
+[Bot2 Deck]
+Memnite
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sadistic Glee.Cast(Bot1.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Sadistic Glee; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sadistic Glee = (absent)
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = 1
+Stack.Count = 0
