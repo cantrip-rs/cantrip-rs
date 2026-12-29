@@ -1,0 +1,63 @@
+# Quirion Dryad: a colourless Memnite does not trigger it, and Lightning Helix, red and white, triggers it once. Sleight of Mind, blue,
+# triggers it and makes its word red read green (CR 612.2): on turn 3 the green Battlegrowth triggers it, and on turn 5 the red Shock does
+# not.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Quirion Dryad
+Memnite
+Lightning Helix
+Sleight of Mind
+Battlegrowth
+Shock
+Island x20
+[Bot2 Deck]
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose()
+Bot1.Hand.Quirion Dryad.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Helix.Cast(Bot2; Ability: Without paying)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Quirion Dryad.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Sleight of Mind.Cast(Bot1.Battlefield.Quirion Dryad; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red)
+Bot1.Colors(Green)
+? Bot1.Battlefield.Quirion Dryad.Counters.PlusOnePlusOne = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Shock.Cast(Bot2; Ability: Without paying)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[Expect]
+Bot1.Battlefield.Quirion Dryad.Counters.PlusOnePlusOne = 3
+Stack.Count = 0

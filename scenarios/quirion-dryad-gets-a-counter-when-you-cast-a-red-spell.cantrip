@@ -1,0 +1,44 @@
+# Quirion Dryad ({1}{G}, 1/1) is cast on turn 3. On turn 5 Bot1 casts Lightning Bolt (red) at Bot2: the Dryad's trigger puts a +1/+1 counter
+# on it (2/2). Bot2 takes 3 (to 17).
+
+[Bot1 Deck]
+Forest
+Forest
+Quirion Dryad
+Lightning Bolt
+Mountain
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Quirion Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Quirion Dryad.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Quirion Dryad.Power = 2
+Bot2.Life = 17
+Stack.Count = 0

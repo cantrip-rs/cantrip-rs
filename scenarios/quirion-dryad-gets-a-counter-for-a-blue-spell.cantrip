@@ -1,0 +1,51 @@
+# Quirion Dryad (1/1, {1}{G}) is cast on turn 3. On turn 5 Bot1 casts Opt ({U}, a blue instant) with an Island: the Dryad's trigger puts a
+# +1/+1 counter on it (2/2).
+
+[Bot1 Deck]
+Forest
+Forest
+Quirion Dryad
+Island
+Opt
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Quirion Dryad.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Opt.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Quirion Dryad.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Quirion Dryad.Power = 2
+Stack.Count = 0
