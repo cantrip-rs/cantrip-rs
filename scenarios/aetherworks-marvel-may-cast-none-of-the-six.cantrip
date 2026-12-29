@@ -1,0 +1,56 @@
+# "You may cast a spell from among them": Bot1 casts none; all six are put on the bottom and the seventh card is drawn next.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Aetherworks Marvel
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Island
+Grizzly Bears
+Lightning Bolt
+Memnite
+Forest
+Mountain
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Aetherworks Marvel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Aetherworks Marvel.Activate
+Bot1.Choose()
+[T7 Bot1.Main1]
+
+[Expect]
+Bot1.Hand = Plains
+Bot1.Battlefield = Aetherworks Marvel; Mox Ruby
+Bot1.Library.Count = 26
