@@ -1,0 +1,6 @@
+{
+  "name": "Shower of Sparks",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Shower of Sparks deals 1 damage to target creature and 1 damage to target player or planeswalker."
+}
