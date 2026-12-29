@@ -1,0 +1,31 @@
+# Bottomless Pit costs {1}{B}{B}: with one black mana among three it is refused, and a second black one pays for it, one mana left over.
+
+[Bot1 Deck]
+Bottomless Pit
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Jet
+Island x30
+
+[Bot2 Deck]
+Plains x30
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+! Bot1.Hand.Bottomless Pit.Cast(Mana: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet#2.Activate
+Bot1.Hand.Bottomless Pit.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 1
+Bot1.Battlefield.Bottomless Pit.Types = Enchantment
+Bot1.Hand.Count = 2

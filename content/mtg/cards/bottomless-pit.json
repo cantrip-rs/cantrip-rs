@@ -1,0 +1,6 @@
+{
+  "name": "Bottomless Pit",
+  "manaCost": "{1}{B}{B}",
+  "type": "Enchantment",
+  "oracleText": "At the beginning of each player's upkeep, that player discards a card at random."
+}
