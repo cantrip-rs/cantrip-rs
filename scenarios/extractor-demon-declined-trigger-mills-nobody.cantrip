@@ -1,0 +1,57 @@
+# Extractor Demon: the leaves-the-battlefield trigger is optional ("you may"); Bot1 declines on turn 13 after Bolt kills Memnite, so Bot2
+# mills nothing; the six Islands Bot2 discards to hand size at its turn-12 cleanup (CR 514.1) are its only graveyard cards.
+
+[Bot1 Deck]
+Extractor Demon
+Memnite
+Lightning Bolt
+Mountain
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Extractor Demon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Memnite; Lightning Bolt
+Bot1.Target(Bot2)
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard.Count = 6
+Bot2.Life = 20

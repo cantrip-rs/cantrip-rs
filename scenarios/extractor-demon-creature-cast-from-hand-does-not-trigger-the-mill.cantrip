@@ -1,0 +1,56 @@
+# Extractor Demon's trigger is "whenever another creature LEAVES THE BATTLEFIELD" (CR 603.10a). On turn 13, with Extractor Demon on the battlefield,
+# Bot1 casts a second Acolyte of Xathrid from its hand. A creature card moving from hand to the stack is not leaving the battlefield, so no
+# trigger goes on the stack and no target player is asked to mill; the Acolyte resolves and Bot2 stays at 20.
+
+[Bot1 Deck]
+Extractor Demon
+Acolyte of Xathrid
+Lightning Bolt
+Mountain
+Swamp
+Swamp
+Swamp
+Acolyte of Xathrid
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Acolyte of Xathrid.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Extractor Demon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Acolyte of Xathrid.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Extractor Demon.Keywords = Flying

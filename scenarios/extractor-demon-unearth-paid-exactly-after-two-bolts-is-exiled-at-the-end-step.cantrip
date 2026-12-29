@@ -1,0 +1,70 @@
+# Extractor Demon {4}{B}{B} (5/5 flying) is cast on turn 11 with six lands. Two Lightning Bolts on turn 13 (3 + 3 damage, CR 120.3) kill it.
+# Its unearth {2}{B} is paid exactly from three Swamps (CR 702.84a); it does not attack, so it is exiled at the turn-13 end step. The Demon
+# leaving the battlefield is not "another creature", so no mill trigger happens. Six lands remain on the battlefield.
+
+[Bot1 Deck]
+Extractor Demon
+Lightning Bolt
+Lightning Bolt
+Mountain
+Mountain
+Swamp
+Swamp
+Swamp
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Extractor Demon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Extractor Demon)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Extractor Demon)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Graveyard.Extractor Demon.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main2]
+[T13 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Extractor Demon
+Bot1.Battlefield.Count = 6

@@ -1,0 +1,80 @@
+# Extractor Demon: unearthed, it still triggers when another creature leaves the battlefield for a hand (Unsummon on Memnite) and when a
+# token does (Murder on a Necron Warrior): Bot2 mills two each time. Murder on the Demon exiles it instead (CR 702.84a), and its
+# own leaving triggers nothing.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Enter the Infinite
+Extractor Demon
+Royal Warden
+Memnite
+Murder x3
+Unsummon
+Black Lotus
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Island)
+Bot1.Hand.Enter the Infinite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Island)
+Bot1.Hand.Extractor Demon.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Extractor Demon; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Royal Warden.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Graveyard.Extractor Demon.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Unsummon.Cast(Bot1.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Graveyard.Count = 2
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Necron Warrior Token#1; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot2.Graveyard.Count = 4
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Extractor Demon; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Exile = Extractor Demon
+Bot2.Graveyard.Count = 4

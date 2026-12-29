@@ -1,0 +1,61 @@
+# Extractor Demon {4}{B}{B} (5/5 flying). Bolt kills Acolyte of Xathrid (a black creature that is not an artifact) on turn 13, which
+# triggers "whenever another creature leaves the battlefield, you may have target player mill two cards" (CR 603.2). Bot1 targets Bot2
+# and accepts: Bot2 mills two Islands, and the six Islands it draws and never plays are discarded to hand size at its turn-12 cleanup
+# (CR 514.1): eight in its graveyard. Same timeline as the Memnite scenario, with a non-artifact creature leaving.
+
+[Bot1 Deck]
+Extractor Demon
+Acolyte of Xathrid
+Lightning Bolt
+Mountain
+Swamp
+Swamp
+Swamp
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Acolyte of Xathrid.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Extractor Demon.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T13 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Acolyte of Xathrid)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Acolyte of Xathrid; Lightning Bolt
+Bot1.Target(Bot2)
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard.Count = 8
+Bot2.Life = 20
+Bot1.Battlefield.Extractor Demon.Keywords = Flying
