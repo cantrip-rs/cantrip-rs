@@ -1,0 +1,68 @@
+# Vodalian Mindsinger kicked once: two +1/+1 counters, with {1}{R} on turn 3 and with {1}{G} on turn 5. The first, 4/4, has one
+# legal target, Bot2's Grizzly Bears and not its Durkwood Boars, a 4/4, and takes that.
+
+[Bot1 Deck]
+Gleemox x5
+Vodalian Mindsinger
+Vodalian Mindsinger
+Island x30
+
+[Bot2 Deck]
+Gleemox x4
+Gleemox
+Durkwood Boars
+Island
+Gleemox x2
+Grizzly Bears
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Durkwood Boars.Cast
+[T6 Bot2.Main1]
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Vodalian Mindsinger.Cast(Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vodalian Mindsinger.Counters.PlusOnePlusOne = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Vodalian Mindsinger.Cast(Kicked: 0)
+Bot1.Modes(Kicker {1}{G})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vodalian Mindsinger#2.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Bot1.Battlefield.Vodalian Mindsinger#1.Power = 4
+Bot1.Battlefield.Vodalian Mindsinger#2.Power = 4

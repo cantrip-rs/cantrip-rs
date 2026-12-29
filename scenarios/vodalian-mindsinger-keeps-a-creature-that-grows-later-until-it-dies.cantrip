@@ -1,0 +1,48 @@
+# Vodalian Mindsinger, "Once the ability resolves, however, changing the power of either creature will not end the
+# control-changing effect." (2022-09-09). Giant Growth makes the stolen Memnite a 4/4 and it stays Bot1's. The effect lasts as
+# long as Bot1 controls the Mindsinger: when Bot2 kills that with Lightning Bolt the Memnite goes back.
+
+[Bot1 Deck]
+Gleemox x3
+Vodalian Mindsinger
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Memnite
+Giant Growth
+Lightning Bolt
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vodalian Mindsinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Power = 4
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Vodalian Mindsinger)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 3
+Bot2.Battlefield.Memnite.Power = 4

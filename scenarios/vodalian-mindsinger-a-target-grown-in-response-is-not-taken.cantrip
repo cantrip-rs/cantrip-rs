@@ -1,0 +1,43 @@
+# Vodalian Mindsinger, "If the target creature's power is greater than or equal to Vodalian Mindsinger's power when the
+# triggered ability resolves, it will be an illegal target for the ability, and you will not gain control of it." (2022-09-09).
+# Bot2 answers with Giant Growth on its Memnite, which stays Bot2's when the Growth is over.
+
+[Bot1 Deck]
+Gleemox x3
+Vodalian Mindsinger
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Memnite
+Giant Growth
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Vodalian Mindsinger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 4
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T4 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Vodalian Mindsinger.Power = 2

@@ -1,0 +1,45 @@
+# Vodalian Mindsinger, "If you copy a kicked spell on the stack, the copy is also kicked. If the copied spell is a permanent
+# spell, the token the copy of that spell becomes when it enters is also kicked." (2024-11-08). Bot1 copies the Mindsinger
+# kicked once with Choreographed Sparks: the token enters with two +1/+1 counters.
+
+[Bot1 Deck]
+Black Lotus
+Gleemox x4
+Vodalian Mindsinger
+Choreographed Sparks
+Island x30
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Vodalian Mindsinger.Cast(Kicked: 1)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Choreographed Sparks.Cast
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Vodalian Mindsinger.Token = true
+? Bot1.Battlefield.Vodalian Mindsinger.Counters.PlusOnePlusOne = 2
+
+[Expect]
+Bot1.Battlefield.Vodalian Mindsinger#1.Power = 4
+Bot1.Battlefield.Vodalian Mindsinger#1.Token = true
+Bot1.Battlefield.Vodalian Mindsinger#2.Power = 4
+Bot1.Battlefield.Vodalian Mindsinger#2.Token = (absent)
