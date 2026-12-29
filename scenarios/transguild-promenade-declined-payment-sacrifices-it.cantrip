@@ -1,0 +1,21 @@
+# Transguild Promenade: "This land enters tapped." (CR 614.1d) and "When this land enters, sacrifice it unless you pay {1}." (CR 603.1, 118.12a).
+# On turn 1 it is the only land, so Bot1 has no mana to pay {1}: the payment is refused, Bot1 declines, and the land is sacrificed (CR 701.21a).
+
+[Bot1 Deck]
+Transguild Promenade
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Transguild Promenade.Play
+Bot1.Pass
+Bot2.Pass
+! Bot1.PayCost
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Count = 0
+Bot1.Graveyard.Count = 1
+Stack.Count = 0

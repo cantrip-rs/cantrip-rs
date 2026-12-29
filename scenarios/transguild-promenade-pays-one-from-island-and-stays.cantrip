@@ -1,0 +1,32 @@
+# Transguild Promenade: it enters tapped (CR 614.1d), and its trigger (CR 603.1) asks Bot1 to pay {1} (CR 118.12a). On turn 3 Bot1 taps the untapped
+# Island for {U} and pays with PayCost; the land stays on the battlefield, still tapped, and the pool is empty after the payment.
+
+[Bot1 Deck]
+Transguild Promenade
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Transguild Promenade.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+? Bot1.Mana = {U}
+Bot1.PayCost
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Transguild Promenade.Tapped = true
+Bot1.Battlefield.Island.Tapped = true
+Bot1.Battlefield.Count = 2
+Bot1.Graveyard.Count = 0
+Stack.Count = 0
