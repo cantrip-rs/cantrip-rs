@@ -1,0 +1,6 @@
+{
+  "name": "Heroes' Reunion",
+  "manaCost": "{G}{W}",
+  "type": "Instant",
+  "oracleText": "Target player gains 7 life."
+}
