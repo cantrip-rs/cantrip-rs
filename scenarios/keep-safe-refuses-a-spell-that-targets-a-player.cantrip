@@ -1,0 +1,36 @@
+# "Counter target spell that targets a permanent you control." (CR 115.1): Keep Safe needs a target that is a permanent its
+# controller controls. On turn 2 Bot2 Bolts Bot1 itself, a player, and Bot1 has mana to pay for Keep Safe, but the cast is refused:
+# the Bolt resolves and Bot1 goes to 17 with Keep Safe still in hand.
+
+[Bot1 Deck]
+Plains
+Mox Sapphire
+Keep Safe
+Plains x20
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Lightning Bolt
+Lightning Bolt
+Mountain x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt#1.Cast(Bot1)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Sapphire#1.Activate
+! Bot1.Hand.Keep Safe.Cast(Stack.Lightning Bolt)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 17
+Bot1.Hand.Count = 5
+Bot2.Graveyard = Lightning Bolt

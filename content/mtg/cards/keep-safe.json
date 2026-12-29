@@ -1,0 +1,6 @@
+{
+  "name": "Keep Safe",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell that targets a permanent you control.\nDraw a card."
+}

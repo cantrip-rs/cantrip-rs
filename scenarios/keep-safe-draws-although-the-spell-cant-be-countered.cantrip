@@ -1,0 +1,41 @@
+# Keep Safe {1}{U}: "Counter target spell that targets a permanent you control. Draw a card." Rending Volley, aimed at Bot1's
+# Ceta Disciple, can't be countered (CR 101.2). Bot1 still draws (3 in hand), and the Volley resolves and destroys the
+# Disciple.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Jet
+Ceta Disciple
+Keep Safe
+Island x22
+
+[Bot2 Deck]
+Mountain
+Rending Volley
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ceta Disciple.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Rending Volley.Cast(Bot1.Battlefield.Ceta Disciple)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Keep Safe.Cast(Stack.Rending Volley)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Hand.Count = 3
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard = Ceta Disciple; Keep Safe
+Bot1.Hand.Count = 3

@@ -1,0 +1,40 @@
+# Keep Safe: "Counter target spell that targets a permanent you control. Draw a card." Bot2's Arc Trail targets Bot1 first
+# and Bot1's Memnite second. One target that is a permanent of Bot1's is enough: Keep Safe counters all of Arc Trail.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Keep Safe
+Island x23
+
+[Bot2 Deck]
+Mountain
+Mox Ruby
+Arc Trail
+Mountain x24
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Arc Trail.Cast
+Bot2.Target(Bot1)
+Bot2.Target(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Keep Safe.Cast(Stack.Arc Trail)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot1.Battlefield.Count = 3
+Bot2.Graveyard = Arc Trail
+Bot1.Hand.Count = 4
