@@ -1,0 +1,61 @@
+# Nesting Dragon, Landfall (CR 603.2): a land put onto the battlefield by an effect is still a land entering under Bot1's
+# control. Turn 3: Bot1's Mountain makes one Egg; Rampant Growth then puts an Island onto the battlefield tapped (CR 701.23),
+# which makes a second Egg (CR 111.1).
+
+[Bot1 Deck]
+Mountain
+Black Lotus
+Mox Ruby
+Mox Emerald
+Nesting Dragon
+Mountain
+Rampant Growth
+Mountain
+Island x20
+
+[Bot2 Deck]
+Mountain x27
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Nesting Dragon.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Egg Token.Toughness = 2
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Rampant Growth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Island)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dragon Egg Token#2.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Dragon Egg Token#1.Power = 0
+Bot1.Battlefield.Dragon Egg Token#1.Toughness = 2
+Bot1.Battlefield.Dragon Egg Token#2.Power = 0
+Bot1.Battlefield.Dragon Egg Token#2.Toughness = 2
+Bot1.Battlefield.Dragon Egg Token#2.Keywords = Defender
+Bot1.Battlefield.Dragon Egg Token#3 = (absent)

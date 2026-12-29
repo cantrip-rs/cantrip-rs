@@ -1,0 +1,11 @@
+{
+  "name": "Nesting Dragon",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Dragon",
+  "power": 5,
+  "toughness": 4,
+  "oracleText": "Flying\nLandfall — Whenever a land you control enters, create a 0/2 red Dragon Egg creature token with defender and \"When this token dies, create a 2/2 red Dragon creature token with flying and '{R}: This token gets +1/+0 until end of turn.'\"",
+  "keywords": [
+    "Flying"
+  ]
+}
