@@ -1,0 +1,60 @@
+# Erebos, Bleak-Hearted: "Whenever another creature you control dies, you may pay 2 life. If you do, draw a card." Bot1 sacrifices its own
+# Blood Pet to the second ability ({1}{B}, Sacrifice another creature) and accepts the draw: 20 to 18 life. The ability's -2/-1 kills Bot2's
+# Blood Pet, which is an opponent's creature: no Erebos trigger for it, so there is exactly one payment prompt. Erebos stays an Enchantment.
+
+[Bot1 Deck]
+Swamp
+Black Lotus
+Erebos, Bleak-Hearted
+Blood Pet
+Swamp x20
+
+[Bot2 Deck]
+Swamp
+Blood Pet
+Swamp x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Erebos, Bleak-Hearted.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Blood Pet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Hand.Blood Pet.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp#1.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Erebos, Bleak-Hearted.Activate(Ability: {1}{B}; Bot2.Battlefield.Blood Pet)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot2.Graveyard.Count = 1
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Erebos, Bleak-Hearted.Types = Enchantment
