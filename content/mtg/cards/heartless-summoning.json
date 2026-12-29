@@ -1,0 +1,6 @@
+{
+  "name": "Heartless Summoning",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "Creature spells you cast cost {2} less to cast.\nCreatures you control get -1/-1."
+}

@@ -1,0 +1,69 @@
+# Heartless Summoning: your creature spells cost {2} less, generic only, and your creatures get -1/-1. Grizzly Bears ({1}{G}) costs
+# {G}, Hill Giant ({3}{R}) costs {1}{R}, and a 1/1 Llanowar Elves dies. Bot2's creatures are unaffected, and Bot1's noncreature
+# Divination is not cheaper.
+
+[Bot1 Deck]
+Black Lotus
+Heartless Summoning
+Grizzly Bears
+Llanowar Elves
+Mox Emerald
+Hill Giant
+Mox Ruby
+Divination
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Grizzly Bears
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Heartless Summoning.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Mana = {B}{G}
+Bot1.Hand.Grizzly Bears.Cast
+? Bot1.Mana = {B}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Hill Giant.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Hill Giant.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Divination.Cast(Mana: short)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Power = 1
+Bot1.Battlefield.Hill Giant.Toughness = 2
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Graveyard = Llanowar Elves; Black Lotus
