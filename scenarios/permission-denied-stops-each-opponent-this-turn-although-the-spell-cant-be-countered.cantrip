@@ -1,0 +1,78 @@
+# Permission Denied {W}{U}: "Counter target noncreature spell. Your opponents can't cast noncreature spells this turn." Three
+# players. With Allosaurus Shepherd out Bot2's Hornet Sting can't be countered (CR 101.2) and still hits Bot1: 19. For the
+# rest of turn 2 neither Bot2 nor Bot3 can cast a noncreature spell; Bot2 may cast the creature Memnite, and Bot1 its own
+# Lightning Bolt. On turn 3 Bot3 casts its Mox.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Ruby
+Permission Denied
+Lightning Bolt
+Island x22
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Allosaurus Shepherd
+Hornet Sting
+Memnite
+Mox Jet
+Forest x21
+
+[Bot3 Deck]
+Mox Sapphire
+Lightning Bolt
+Mountain x25
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Allosaurus Shepherd.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Hornet Sting.Cast(Bot1)
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Permission Denied.Cast(Stack.Hornet Sting)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+? Stack.Count = 1
+Bot2.Pass
+! Bot3.Hand.Lightning Bolt.Cast(Bot1)
+Bot3.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 19
+? Bot2.Life = 17
+! Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mox Sapphire.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 4
+Bot3.Battlefield.Count = 1
+Bot1.Graveyard = Lightning Bolt; Permission Denied
