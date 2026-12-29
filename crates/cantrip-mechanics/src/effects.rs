@@ -6148,6 +6148,19 @@ pub fn any_player_may(
     Ok(())
 }
 
+/// "Any player may pay [a cost]", and "unless any player pays [a cost]", as the ability resolves (CR 101.4, 118.12a): each player, in
+/// turn order from the active player, may pay `payment`, told what the players before them did. Every one of them is asked though one has
+/// paid already, as the rulings of Rhystic Cave and Argothian Wurm say of the same words. Whether anyone paid. Icy Prison and Rhystic
+/// Circle print it.
+pub fn any_player_pays(g: &mut dyn Game, item: &StackItem, payment: Cost, question: &'static Question) -> Result<bool, Suspend> {
+    let players: Vec<PlayerId> = g.state().apnap().collect();
+    let mut paid = false;
+    for player in players {
+        paid |= crate::players::reached(g, player) && g.may_pay(g.item_asker(item, player), item.object, payment, question)?;
+    }
+    Ok(paid)
+}
+
 /// "Any player may sacrifice a land of their choice. If a player does, put this creature on top of its owner's library" (CR 701.21a,
 /// 608.2d, 400.3): `any_player_may`, the ability's own source going to its owner's library if it is still the object the ability came
 /// from (CR 400.7). Argothian Wurm and Shivan Wumpus print it.
@@ -8403,6 +8416,14 @@ pub fn add_one_each_of_two_kinds<const A: u8, const B: u8>(g: &mut dyn Game, ite
 /// Transmutation and Twisted Image print this effect.
 pub fn switch_power_toughness_this_turn(g: &mut dyn Game, source: ObjectId, creature: ObjectId) {
     g.add_effect(source, creature, EffectKind::SwitchPt, Duration::EndOfTurn);
+}
+
+/// "Switch this creature's power and toughness until end of turn" (CR 613.4d, 611.2a): the ability's own source, in layer 7d, after
+/// every other change to them, one made later this turn included. Each switch is its own, so two put the numbers back.
+/// Aquamoeba, Valakut Fireboar and Wandering Fumarole print it.
+pub fn switch_this_power_and_toughness(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    switch_power_toughness_this_turn(g, item.object, item.object);
+    Ok(())
 }
 
 /// Triskelion and Walking Ballista both remove a +1/+1 counter to deal one damage to any target (CR 602.2, 115.4).
