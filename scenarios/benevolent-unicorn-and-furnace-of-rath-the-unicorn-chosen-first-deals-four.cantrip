@@ -1,0 +1,40 @@
+# Bot2 chooses the order for Lightning Bolt (CR 616.1). The Unicorn first: 2, doubled by Furnace of Rath to 4. Bot2
+# has 16 life.
+
+[Bot1 Deck]
+Black Lotus x3
+Benevolent Unicorn
+Furnace of Rath
+Lightning Bolt
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Benevolent Unicorn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Furnace of Rath.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Replace(Benevolent Unicorn)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
