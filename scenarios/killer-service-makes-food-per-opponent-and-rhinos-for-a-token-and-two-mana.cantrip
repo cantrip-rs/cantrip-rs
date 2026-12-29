@@ -1,0 +1,46 @@
+# Killer Service in a game of three: two Food tokens, one per opponent. At Bot1's end step it pays {2} and sacrifices a Food token
+# for a 4/4 Rhino Warrior; at the next, it pays again and sacrifices the Rhino, any token. The third end step, declined.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Killer Service
+Island
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Killer Service.Cast
+[T1 Bot1.End]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Choose(Food Token#1)
+? Bot1.Battlefield.Rhino Warrior Token.Power = 4
+[T4 Bot1.End]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.PayCost
+Bot1.Choose(Rhino Warrior Token)
+[T7 Bot1.End]
+Bot1.Decline
+[T8 Bot2.Main1]
+
+[Expect]
+Turn = 8
+Bot1.Battlefield = Food Token; Gleemox; Gleemox; Killer Service; Rhino Warrior Token
+Bot1.Battlefield.Rhino Warrior Token.Toughness = 4
+Bot1.Battlefield.Rhino Warrior Token.Colors = Green
+Bot1.Battlefield.Rhino Warrior Token.Subtypes = Rhino; Warrior
