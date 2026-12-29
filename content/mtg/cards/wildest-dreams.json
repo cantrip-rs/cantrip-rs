@@ -1,0 +1,6 @@
+{
+  "name": "Wildest Dreams",
+  "manaCost": "{X}{X}{G}",
+  "type": "Sorcery",
+  "oracleText": "Return X target cards from your graveyard to your hand. Exile Wildest Dreams."
+}

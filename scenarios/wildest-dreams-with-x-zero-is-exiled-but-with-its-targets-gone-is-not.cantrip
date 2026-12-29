@@ -1,0 +1,52 @@
+# With X = 0 it resolves and is exiled. A second copy whose only target Tormod's Crypt exiles does not resolve: it goes to
+# the graveyard (ruling 2016-09-20).
+
+[Bot1 Deck]
+Mox Emerald
+Mox Ruby
+Lightning Bolt
+Wildest Dreams
+Wildest Dreams
+Forest x20
+
+[Bot2 Deck]
+Tormod's Crypt
+Forest x25
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Wildest Dreams.Cast(X: 0)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Pass
+? Exile = Wildest Dreams
+[T2 Bot2.Main1]
+Bot2.Hand.Tormod's Crypt.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Wildest Dreams.Cast(X: 1)
+Bot1.Choose(Confirm X)
+Bot1.Pass
+Bot2.Battlefield.Tormod's Crypt.Activate(Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Lightning Bolt; Wildest Dreams
+Bot1.Graveyard = Wildest Dreams
