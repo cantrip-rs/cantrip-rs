@@ -1,0 +1,33 @@
+# Sword of the Chosen ({2}): "{T}: Target legendary creature gets +2/+2 until end of turn." The target may be any legendary creature. On turn 3 Bot1's Sword gives Bot2's Winter Soldier, Bucky Barnes (2/2) +2/+2, making it 4/4.
+[Bot1 Deck]
+Plains
+Sword of the Chosen
+Island x20
+
+[Bot2 Deck]
+Plains
+Winter Soldier, Bucky Barnes
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains#1.Activate
+Bot2.Hand.Winter Soldier, Bucky Barnes.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Hand.Sword of the Chosen.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sword of the Chosen.Activate(Bot2.Battlefield.Winter Soldier, Bucky Barnes)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Winter Soldier, Bucky Barnes.Power = 4
+Bot2.Battlefield.Winter Soldier, Bucky Barnes.Toughness = 4
