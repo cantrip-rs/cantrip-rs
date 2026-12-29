@@ -1,0 +1,26 @@
+# Luminous Wake watches the enchanted creature only. Memnite is enchanted, but Ornithopter attacks: no trigger, and Bot1 stays at 20.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Ornithopter
+Luminous Wake
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Luminous Wake.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
