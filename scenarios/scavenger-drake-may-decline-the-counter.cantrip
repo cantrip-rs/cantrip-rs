@@ -1,0 +1,75 @@
+# Same board as the accepted case: Bot1 Bolts Bot2's Spectral Sailor on turn 9. Another creature dies, so the Drake's may-trigger asks Bot1,
+# and Bot1 declines: no counter, and the Drake stays a 1/1.
+
+[Bot1 Deck]
+Swamp
+Mountain
+Swamp
+Swamp
+Scavenger Drake
+Lightning Bolt
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island
+Spectral Sailor
+Island x22
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Spectral Sailor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Battlefield.Swamp#3.Activate
+Bot1.Hand.Scavenger Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Spectral Sailor)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Scavenger Drake.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Scavenger Drake.Power = 1
+Bot2.Battlefield.Spectral Sailor = (absent)
+Stack.Count = 0

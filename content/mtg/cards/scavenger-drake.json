@@ -1,0 +1,11 @@
+{
+  "name": "Scavenger Drake",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Drake",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever another creature dies, you may put a +1/+1 counter on this creature.",
+  "keywords": [
+    "Flying"
+  ]
+}
