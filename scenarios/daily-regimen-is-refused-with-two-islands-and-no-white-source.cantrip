@@ -1,0 +1,35 @@
+# Daily Regimen's ability costs {1}{W} (CR 602.2, 107.4): on turn 5 the only Plains is tapped for the second Regimen's {W}, leaving
+# two untapped Islands. The first Regimen's ability is refused: two blue mana pay the generic {1}, but nothing pays {W}.
+
+[Bot1 Deck]
+Plains
+Memnite
+Daily Regimen
+Daily Regimen
+Island x3
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Daily Regimen.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Daily Regimen.Cast(Bot1.Battlefield.Memnite)
+! Bot1.Battlefield.Daily Regimen#1.Activate(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
