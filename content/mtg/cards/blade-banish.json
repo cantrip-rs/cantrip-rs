@@ -1,0 +1,6 @@
+{
+  "name": "Blade Banish",
+  "manaCost": "{3}{W}",
+  "type": "Instant",
+  "oracleText": "Exile target creature with power 4 or greater."
+}
