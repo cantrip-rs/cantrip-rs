@@ -1,0 +1,37 @@
+# Trollbred Guardian {4}{G} is five mana: with four Forests in play on turn 7 the cast is refused (CR 601.2h). On turn 9 the
+# fifth Forest lets it be cast, and it is a plain 5/5 with no counters and no trample.
+
+[Bot1 Deck]
+Trollbred Guardian
+Forest x6
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+! Bot1.Hand.Trollbred Guardian.Cast(Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Trollbred Guardian.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Trollbred Guardian.Counters.PlusOnePlusOne = (absent)
+
+[Expect]
+Bot1.Battlefield.Trollbred Guardian.Power = 5
+Bot1.Battlefield.Trollbred Guardian.Toughness = 5
+Bot1.Battlefield.Trollbred Guardian.Keywords = (absent)
