@@ -1,0 +1,6 @@
+{
+  "name": "Essence Capture",
+  "manaCost": "{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target creature spell. Put a +1/+1 counter on up to one target creature you control."
+}

@@ -1,0 +1,45 @@
+# Essence Capture: "Counter target creature spell. Put a +1/+1 counter on up to one target creature you control." Bot1 aims
+# one at Ornithopter and Memnite, keeps priority and counters the Ornithopter with a second one that has no creature as a
+# target. The first still has a legal target, so it resolves and Memnite gets its counter (CR 608.2b): one, not two.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Black Lotus
+Memnite
+Essence Capture
+Essence Capture
+Island x21
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Essence Capture.Cast
+Bot1.Target(Stack.Ornithopter)
+Bot1.Target(Bot1.Battlefield.Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Essence Capture.Cast
+Bot1.Target(Stack.Ornithopter)
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Battlefield.Memnite.Power = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2
