@@ -1,0 +1,65 @@
+# Bot2 destroys Plasma Caster with Shatter in response to its ability, which resolves all the same (the 2024-03-08 ruling). Bot1 loses the flip:
+# Plasma Caster, as it last was, deals 1 damage to Yotian Soldier.
+
+[Bot1 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Plasma Caster
+Memnite
+Island x20
+
+[Bot2 Deck]
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Yotian Soldier
+Shatter
+Island x20
+
+[Dice]
+2
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Plasma Caster.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Plasma Caster.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: White)
+Bot2.Battlefield.Gleemox#2.Activate(Color: White)
+Bot2.Battlefield.Gleemox#3.Activate(Color: White)
+Bot2.Hand.Yotian Soldier.Cast
+[T4 Bot2.Main1]
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Yotian Soldier > Memnite)
+Bot1.Battlefield.Plasma Caster.Activate(Bot2.Battlefield.Yotian Soldier; Ability: Pay)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Shatter.Cast(Bot1.Battlefield.Plasma Caster)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Plasma Caster
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Yotian Soldier.Damage = 1
+Bot1.Energy = 0
