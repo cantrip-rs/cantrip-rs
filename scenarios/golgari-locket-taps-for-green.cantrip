@@ -1,0 +1,37 @@
+# Golgari Locket: "{T}: Add {B} or {G}." The colour is chosen as the ability is activated; on turn three it makes {G}. The Locket was
+# cast on turn one for {3} from three pooled Moxen.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Ruby
+Golgari Locket
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Golgari Locket.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Golgari Locket.Activate(Color: Green)
+? Bot1.Mana = {G}
+
+[Expect]
+Bot1.Mana = {G}
+Bot1.Battlefield.Golgari Locket.Tapped = true
