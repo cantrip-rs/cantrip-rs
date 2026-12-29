@@ -1,0 +1,31 @@
+# Without the kicker Bot2 can't cast spells this turn but still attacks.
+
+[Variant]
+Bot1: hand 8; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox
+Orim's Chant
+Island x30
+
+[Bot2 Deck]
+Memnite x2
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Orim's Chant.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot2.Hand.Memnite.Cast
+Bot2.Attack(Memnite > Bot1)
+[T4 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19

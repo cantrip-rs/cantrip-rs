@@ -1,0 +1,39 @@
+# Cast kicked in Bot2's upkeep on turn 4: Bot2 can't cast its second Memnite, the creature it controls can't attack, and it
+# can still play a land. The effect ends with the turn: on turn 6 it attacks.
+
+[Variant]
+Bot1: hand 9; maximum 30
+Bot2: hand 9; maximum 30
+
+[Bot1 Deck]
+Gleemox x2
+Orim's Chant
+Island x30
+
+[Bot2 Deck]
+Memnite x2
+Forest x40
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T4 Bot2.Upkeep]
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Orim's Chant.Cast(Bot2; Kicked: 1)
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+! Bot2.Hand.Memnite.Cast
+Bot2.Hand.Forest.Play
+[T4 Bot2.DeclareAttackers]
+! Bot2.Attack
+[T6 Bot2.Main1]
+Bot2.Attack(Memnite > Bot1)
+[T6 Bot2.Main2]
+
+[Expect]
+Bot1.Life = 19
+Bot2.Battlefield.Forest.Tapped = false
