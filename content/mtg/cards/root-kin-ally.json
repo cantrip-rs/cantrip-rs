@@ -1,0 +1,9 @@
+{
+  "name": "Root-Kin Ally",
+  "manaCost": "{4}{G}{G}",
+  "type": "Creature — Elemental Warrior",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nTap two untapped creatures you control: This creature gets +2/+2 until end of turn.",
+  "convoke": true
+}
