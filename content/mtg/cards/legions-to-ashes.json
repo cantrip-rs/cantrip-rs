@@ -1,0 +1,6 @@
+{
+  "name": "Legions to Ashes",
+  "manaCost": "{1}{W}{B}",
+  "type": "Sorcery",
+  "oracleText": "Exile target nonland permanent an opponent controls and all tokens that player controls with the same name as that permanent."
+}
