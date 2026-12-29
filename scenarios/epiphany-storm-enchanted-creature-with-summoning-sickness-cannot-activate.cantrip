@@ -1,0 +1,35 @@
+# The granted ability has {T} in its cost, so a creature that came under Bot1's control this turn cannot use it (CR 302.6, 602.5a): on turn 1
+# Memnite is summoning sick, so right after Epiphany Storm resolves the activation is refused, two red mana still in the pool. Nothing is discarded or drawn; the hand
+# stays at three.
+
+[Bot1 Deck]
+Black Lotus
+Memnite
+Epiphany Storm
+Mountain
+Mountain
+Island
+Island
+Island x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Epiphany Storm.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana = {R}{R}
+! Bot1.Battlefield.Memnite.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Black Lotus

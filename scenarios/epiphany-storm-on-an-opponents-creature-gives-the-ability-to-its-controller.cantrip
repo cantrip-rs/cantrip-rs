@@ -1,0 +1,41 @@
+# Epiphany Storm gives the ability to the creature, so its controller is the one who may activate it (CR 113.8, 602.2): Bot1 enchants
+# Bot2's Memnite on turn 3 and can't use it, and on turn 4 Bot2 pays {R}, discards a Mountain and draws a card.
+
+[Bot1 Deck]
+Mox Ruby
+Mountain
+Epiphany Storm
+Island x30
+
+[Bot2 Deck]
+Memnite
+Mountain x2
+Island x30
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Epiphany Storm.Cast(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mountain.Activate
+! Bot1.Battlefield.Memnite.Activate
+[T4 Bot2.Main1]
+? Bot2.Library.Count = 24
+Bot2.Battlefield.Mountain.Activate
+Bot2.Battlefield.Memnite.Activate
+Bot2.Choose(Mountain)
+? Bot2.Graveyard = Mountain
+? Bot2.Battlefield.Memnite.Tapped = true
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Turn = 4
+Bot2.Library.Count = 23
+Bot1.Graveyard.Count = 0
