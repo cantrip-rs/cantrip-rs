@@ -1,0 +1,38 @@
+# Neverwinter Hydra: X = 2 rolls 6 and 3, so it enters with nine +1/+1 counters; the opponent's Lightning Bolt triggers ward
+# {4}, is not paid and is countered (CR 706.1, 702.21a).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Neverwinter Hydra
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Lightning Bolt
+Island x20
+
+[Dice]
+6; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Neverwinter Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Neverwinter Hydra.Power = 9
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Neverwinter Hydra)
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+
+[Expect]
+Bot1.Battlefield.Neverwinter Hydra.Counters.PlusOnePlusOne = 9
+Bot1.Battlefield.Neverwinter Hydra.Keywords = Trample
+Bot2.Graveyard = Lightning Bolt; Black Lotus

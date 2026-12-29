@@ -1,0 +1,35 @@
+# Neverwinter Hydra with X = 2 and Barbarian Class: "roll X d6" is one roll, so one die more is rolled in all - 6, 3 and 5 - and the
+# lowest is ignored (the 2021-07-23 ruling, CR 706.6). It enters with eleven counters.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Barbarian Class
+Neverwinter Hydra
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+6; 3; 5
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Barbarian Class.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Neverwinter Hydra.Cast(X: 2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Neverwinter Hydra.Counters.PlusOnePlusOne = 11

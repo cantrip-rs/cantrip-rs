@@ -1,0 +1,23 @@
+# Neverwinter Hydra: cast for X = 0 it rolls no die, enters with no counter and dies as a 0/0 (CR 704.5f).
+
+[Bot1 Deck]
+Black Lotus
+Neverwinter Hydra
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+6; 6
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Neverwinter Hydra.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Neverwinter Hydra; Black Lotus
+Bot1.DiceRolled = (absent)
