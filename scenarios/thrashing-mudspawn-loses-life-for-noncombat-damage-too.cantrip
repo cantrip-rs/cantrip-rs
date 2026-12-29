@@ -1,0 +1,37 @@
+# CR 120.3. Bot2's Shock deals 2 damage to Thrashing Mudspawn, no combat damage; the Mudspawn's controller loses 2 life
+# and Bot2 loses none.
+
+[Bot1 Deck]
+Thrashing Mudspawn
+Black Lotus x2
+Island x17
+
+[Bot2 Deck]
+Shock
+Mountain
+Island x18
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Thrashing Mudspawn.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Thrashing Mudspawn)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Life = 20
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot2.Life = 20
+Bot1.Battlefield.Thrashing Mudspawn.Damage = 2
