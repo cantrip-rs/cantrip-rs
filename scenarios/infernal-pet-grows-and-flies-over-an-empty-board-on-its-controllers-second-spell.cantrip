@@ -1,0 +1,52 @@
+# Infernal Pet (2/2, {2}{B}): "Whenever you cast your second spell each turn, put a +1/+1 counter on this creature and it gains flying
+# until end of turn." Turn 1: Bot1 casts three moxen (spells one to three), then the Pet as spell four: not yet on the battlefield,
+# so it does not trigger (2/2). Turn 3: Mox Ruby is spell one; Ornithopter is spell two and the trigger resolves first (3/3, flying).
+# Bot2 has no creatures, so the Pet attacks for 3 (20 to 17) and the flying keyword is on it during combat.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Infernal Pet
+Mox Ruby
+Ornithopter
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Infernal Pet.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Infernal Pet.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Infernal Pet.Power = 3
+? Bot1.Battlefield.Infernal Pet.Keywords = Flying
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Infernal Pet > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 17
+Bot1.Battlefield.Infernal Pet.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Infernal Pet.Power = 3
+Bot1.Battlefield.Infernal Pet.Toughness = 3
