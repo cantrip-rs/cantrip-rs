@@ -1,0 +1,71 @@
+# Hungry Megasloth ({2}{G}) is cast on turn 5; on turn 7 its ability gives it a counter (4/4). Bolrac-Clan Crusher ({3}{R}{G}) is cast on turn 9.
+# On turn 11 the Crusher ({T}, remove a +1/+1 counter from Megasloth) deals 2 damage to Bot2: Bot2 goes from 20 to 18 and Megasloth is back to 3/3.
+
+[Bot1 Deck]
+Forest
+Mountain
+Forest
+Hungry Megasloth
+Bolrac-Clan Crusher
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Hungry Megasloth.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Hungry Megasloth.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Forest#3.Activate
+Bot1.Battlefield.Forest#4.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Bolrac-Clan Crusher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Bolrac-Clan Crusher.Activate(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield.Hungry Megasloth.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Hungry Megasloth.Power = 3
+Stack.Count = 0

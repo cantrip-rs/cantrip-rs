@@ -1,0 +1,46 @@
+# Bolrac-Clan Crusher: a +1/+1 counter on Bot2's Memnite does not pay the cost. One on Bot1's Hill Giant does, and the 2 damage kills the
+# 2/2 Memnite, for "any target" may be a creature.
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Omniscience
+Bolrac-Clan Crusher
+Hill Giant
+Battlegrowth
+Battlegrowth
+Island x20
+[Bot2 Deck]
+Memnite
+Island x24
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Omniscience)
+Bot2.Choose(Memnite)
+Bot1.Hand.Bolrac-Clan Crusher.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Hill Giant.Cast(Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Battlegrowth.Cast(Bot2.Battlefield.Memnite; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Bolrac-Clan Crusher.Activate(Cost: short)
+Bot1.Hand.Battlegrowth.Cast(Bot1.Battlefield.Hill Giant; Ability: Without paying)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Bolrac-Clan Crusher.Activate(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Hill Giant.Counters.PlusOnePlusOne = (absent)
+? Bot1.Battlefield.Bolrac-Clan Crusher.Tapped = true
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Stack.Count = 0
