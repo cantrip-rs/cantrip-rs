@@ -1,0 +1,58 @@
+# Sprouting Phytohydra: Shock deals lethal damage to the 0/2, and the token is a copy of it as it last was (CR 707.2,
+# 608.2h). The token has the ability too: shocked on turn 3 it asks again, and declined it leaves nothing (CR 608.2d). It has
+# defender: Memnite may attack and it may not (CR 702.3b).
+
+[Bot1 Deck]
+Mox Emerald
+Sol Ring
+Black Lotus
+Sprouting Phytohydra
+Mox Ruby
+Shock
+Shock
+Memnite
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sprouting Phytohydra.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Sprouting Phytohydra)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Sprouting Phytohydra = (absent)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield.Sprouting Phytohydra.Token = true
+? Bot1.Graveyard.Count = 3
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Sprouting Phytohydra > Bot2)
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Sprouting Phytohydra)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+
+[Expect]
+Bot1.Battlefield.Sprouting Phytohydra = (absent)
+Bot1.Graveyard = Shock; Sprouting Phytohydra; Shock; Black Lotus
+Bot2.Life = 19
