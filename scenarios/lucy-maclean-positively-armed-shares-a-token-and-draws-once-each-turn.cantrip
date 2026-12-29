@@ -1,0 +1,66 @@
+# Lucy MacLean, Positively Armed: Dragon Fodder's two Goblins trigger twice (CR 603.2c). The first is declined and not spent;
+# the second gives Bot2 a Goblin and Bot1 a card. That token, entering, sets nothing off, the turn's once being used. On turn
+# 3 Krenko's Command does it again.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Ruby
+Lucy MacLean, Positively Armed
+Black Lotus
+Dragon Fodder
+Krenko's Command
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lucy MacLean, Positively Armed.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Triggers(Lucy MacLean, Positively Armed; Lucy MacLean, Positively Armed)
+? Stack.Count = 2
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Hand.Count = 2
+? Bot2.Battlefield.Goblin Token.Power = 1
+? Bot2.Battlefield.Goblin Token.Colors = Red
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Krenko's Command.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Hand.Count = 2
+Bot2.Battlefield.Goblin Token#2.Token = true
+Bot2.Battlefield.Goblin Token#3 = (absent)
+Bot1.Battlefield.Goblin Token#4.Token = true

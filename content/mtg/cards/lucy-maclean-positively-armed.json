@@ -1,0 +1,8 @@
+{
+  "name": "Lucy MacLean, Positively Armed",
+  "manaCost": "{4}{W}",
+  "type": "Legendary Creature — Human Survivor",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Golden Rule — Whenever a token enters, you may have target player other than its controller create a token that's a copy of it, then you draw a card if an opponent created a token this way. Do this only once each turn."
+}
