@@ -1,0 +1,6 @@
+{
+  "name": "Sanctum of Shattered Heights",
+  "manaCost": "{2}{R}",
+  "type": "Legendary Enchantment — Shrine",
+  "oracleText": "{1}, Discard a land card or Shrine card: Sanctum of Shattered Heights deals X damage to target creature or planeswalker, where X is the number of Shrines you control."
+}
