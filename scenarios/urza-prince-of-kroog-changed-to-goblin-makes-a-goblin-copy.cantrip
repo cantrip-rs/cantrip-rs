@@ -1,0 +1,43 @@
+# Artificial Evolution on Urza changes Soldier to Goblin (CR 612.2): the copy is a 1/1 Goblin.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Urza, Prince of Kroog
+Sol Ring
+Artificial Evolution
+Black Lotus
+Black Lotus
+Black Lotus
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Urza, Prince of Kroog.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Urza, Prince of Kroog)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Soldier)
+Bot1.Modes(Goblin)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Urza, Prince of Kroog.Activate(Bot1.Battlefield.Sol Ring)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sol Ring#2.Subtypes = Goblin
