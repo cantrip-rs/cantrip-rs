@@ -1,0 +1,47 @@
+# Channel — {2}{U}, Discard this card: counter target spell or ability unless its controller pays {3}. Bot2 casts Ancestral
+# Recall with its only mana (Mox Sapphire) and has no other source, so when Bot1 channels the Crab (paid from Black Lotus's UUU)
+# Bot2 cannot pay and the Recall is countered (CR 118.12a, 701.6a). The Crab is discarded to pay the channel cost and goes to
+# the graveyard.
+
+[Bot1 Deck]
+Black Lotus
+Mirrorshell Crab
+Island
+Island
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Ancestral Recall
+Island
+Island
+Island
+Island
+Island
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Ancestral Recall.Cast(Bot2)
+? Bot2.Mana =
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}{U}
+Bot1.Hand.Mirrorshell Crab.Activate(Stack.Ancestral Recall)
+? Bot1.Mana =
+? Bot1.Hand.Count = 5
+Bot1.Pass
+Bot2.Pass
+Bot2.Decline
+? Stack.Count = 0
+? Bot2.Graveyard = Ancestral Recall
+? Bot2.Hand.Count = 6
+? Bot1.Graveyard = Mirrorshell Crab; Black Lotus
+
+[Expect]
+Bot2.Graveyard = Ancestral Recall

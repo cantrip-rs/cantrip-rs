@@ -1,0 +1,44 @@
+# The channel may counter an ability too: Bot2 sacrifices Mogg Fanatic to deal 1 damage to Bot1, and has two mana in its pool
+# (Mox Jet and Mox Pearl), one short of {3}. The payment is refused for want of mana, the ability is countered and Bot1 stays at
+# 20 (CR 118.12a, 701.6a).
+
+[Bot1 Deck]
+Black Lotus
+Mirrorshell Crab
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Mogg Fanatic
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mogg Fanatic.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mogg Fanatic.Activate(Bot1)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mirrorshell Crab.Activate(Stack.Mogg Fanatic)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot2.PayCost(Mana: short)
+Bot2.Decline
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Mirrorshell Crab; Black Lotus
+Bot2.Graveyard = Mogg Fanatic
