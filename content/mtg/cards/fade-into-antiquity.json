@@ -1,0 +1,6 @@
+{
+  "name": "Fade into Antiquity",
+  "manaCost": "{2}{G}",
+  "type": "Sorcery",
+  "oracleText": "Exile target artifact or enchantment."
+}
