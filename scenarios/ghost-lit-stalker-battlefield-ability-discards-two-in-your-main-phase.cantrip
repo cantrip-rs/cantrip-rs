@@ -1,0 +1,65 @@
+# Ghost-Lit Stalker cast on turn 1 is able to tap on turn 3. Its {4}{B}, {T} ability is paid with five Moxen and Bot2 chooses
+# two cards to discard. It is refused in Bot1's draw step, since it is a sorcery-speed ability (CR 602.5d).
+
+[Bot1 Deck]
+Swamp
+Ghost-Lit Stalker
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Swamp x20
+[Bot2 Deck]
+Shock
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Ghost-Lit Stalker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Draw]
+! Bot1.Battlefield.Ghost-Lit Stalker.Activate(Bot2)
+? Step = Draw
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Ghost-Lit Stalker.Activate(Bot2)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Shock; Unsummon)
+
+[Expect]
+Bot2.Graveyard = Unsummon; Shock
+Bot1.Battlefield.Ghost-Lit Stalker.Toughness = 1
+Bot1.Battlefield.Ghost-Lit Stalker.Tapped = true
+Stack.Count = 0
