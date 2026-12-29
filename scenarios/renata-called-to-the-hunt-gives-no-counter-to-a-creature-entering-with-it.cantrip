@@ -1,0 +1,40 @@
+# Renata, Called to the Hunt gives a counter to "each other creature you control" that enters after it: Living Death puts
+# Renata and Memnite onto the battlefield at the same time, and Memnite gets none (the ruling of 2020-01-24; CR 614.12).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Faithless Looting
+Living Death
+Renata, Called to the Hunt
+Memnite
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Renata, Called to the Hunt; Memnite)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Living Death.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Renata, Called to the Hunt.Power = 2

@@ -1,0 +1,57 @@
+# Renata's power is Bot1's devotion to green (CR 700.5): her own {G}{G} is 2, then Llanowar Elves {G} makes 3 and Woodland Changeling
+# {1}{G} makes 4. Each other creature Bot1 controls enters with a +1/+1 counter (CR 614.1c): the Elves and the Changeling get one,
+# Renata herself gets none. Renata is printed */3, so her toughness is 3 throughout.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Renata, Called to the Hunt
+Llanowar Elves
+Woodland Changeling
+Forest
+Plains
+Forest x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Renata, Called to the Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renata, Called to the Hunt.Power = 2
+Bot2.Hand.Plains.Play
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Renata, Called to the Hunt.Power = 3
+[T4 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Woodland Changeling.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renata, Called to the Hunt.Power = 4
+
+[Expect]
+Bot1.Battlefield.Renata, Called to the Hunt.Power = 4
+Bot1.Battlefield.Renata, Called to the Hunt.Toughness = 3
+Bot1.Battlefield.Renata, Called to the Hunt.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Llanowar Elves.Power = 2
+Bot1.Battlefield.Llanowar Elves.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Woodland Changeling.Counters.PlusOnePlusOne = 1

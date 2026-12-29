@@ -1,0 +1,49 @@
+# Renata's power is her green devotion and her toughness is printed 3 (CR 208.2a). Dress Down ("Creatures lose all abilities", layer 6)
+# removes the characteristic-defining ability, so Renata becomes a 0/3 (CR 604.3): the lost-characteristics number is 3, not 2.
+# Turn one: Black Lotus (green) and a Forest pay Renata's {2}{G}{G}, then Mox Pearl and Mox Sapphire pay Dress Down on turn three.
+
+[Bot1 Deck]
+Black Lotus
+Forest
+Renata, Called to the Hunt
+Mox Pearl
+Mox Sapphire
+Dress Down
+Forest
+Forest x20
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Renata, Called to the Hunt.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renata, Called to the Hunt.Power = 2
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Dress Down.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Renata, Called to the Hunt.Power = 0
+
+[Expect]
+Bot1.Battlefield.Renata, Called to the Hunt.Power = 0
+Bot1.Battlefield.Renata, Called to the Hunt.Toughness = 3
