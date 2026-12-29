@@ -1,0 +1,6 @@
+{
+  "name": "Gelatinous Genesis",
+  "manaCost": "{X}{X}{G}",
+  "type": "Sorcery",
+  "oracleText": "Create X X/X green Ooze creature tokens."
+}

@@ -1,0 +1,31 @@
+# Gelatinous Genesis: "Create X X/X green Ooze creature tokens." (CR 107.3a, 111.4.) With X = 3 ({6}{G}) Bot1 makes three 3/3
+# green Oozes.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+Gelatinous Genesis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gelatinous Genesis.Cast(X: 3)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald; Ooze Token; Ooze Token; Ooze Token
+Bot1.Battlefield.Ooze Token#1.Power = 3
+Bot1.Battlefield.Ooze Token#1.Toughness = 3
+Bot1.Battlefield.Ooze Token#1.Colors = Green

@@ -1,0 +1,20 @@
+# Gelatinous Genesis with X = 0 ({G}) creates nothing (CR 111.4).
+
+[Bot1 Deck]
+Mox Emerald
+Gelatinous Genesis
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Gelatinous Genesis.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Mox Emerald
+Bot1.Graveyard = Gelatinous Genesis
