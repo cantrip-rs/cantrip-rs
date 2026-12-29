@@ -1,0 +1,11 @@
+{
+  "name": "Crafty Cutpurse",
+  "manaCost": "{3}{U}",
+  "type": "Creature — Human Pirate",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Flash\nWhen this creature enters, each token that would be created under an opponent's control this turn is created under your control instead.",
+  "keywords": [
+    "Flash"
+  ]
+}

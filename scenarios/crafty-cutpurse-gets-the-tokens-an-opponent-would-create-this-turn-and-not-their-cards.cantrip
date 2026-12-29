@@ -1,0 +1,71 @@
+# Three players. In Bot2's upkeep on turn 2 Bot1 casts Crafty Cutpurse with flash. The two Goblins of Bot2's Dragon
+# Fodder are created under Bot1's control. Bot2's Memnite is a card and stays Bot2's. On turn 3 Bot3's Dragon Fodder
+# gives Bot3 its Goblins.
+
+[Bot1 Deck]
+Black Lotus x2
+Crafty Cutpurse
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Memnite
+Island x20
+
+[Bot3 Deck]
+Black Lotus
+Dragon Fodder
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Upkeep]
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crafty Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Battlefield = Crafty Cutpurse; Goblin Token; Goblin Token
+? Bot2.Battlefield = Memnite
+[T3 Bot3.Main1]
+Bot3.Hand.Black Lotus.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Battlefield.Black Lotus.Activate(Color: Red)
+Bot3.Hand.Dragon Fodder.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot3.Battlefield = Goblin Token; Goblin Token
+Bot1.Battlefield.Count = 3

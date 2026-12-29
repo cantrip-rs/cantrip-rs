@@ -1,0 +1,46 @@
+# Bot2's Dragon Fodder creates two Goblins under Bot1's control, because of Crafty Cutpurse. The player who creates a
+# token owns it (CR 111.2), and that is still Bot2. So Bot2's Brand, "gain control of all permanents you own", gives
+# Bot2 both Goblins, and Bot1 keeps the Cutpurse.
+
+[Bot1 Deck]
+Black Lotus x2
+Crafty Cutpurse
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Dragon Fodder
+Brand
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crafty Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Crafty Cutpurse; Goblin Token; Goblin Token
+Bot2.Hand.Brand.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Goblin Token; Goblin Token
+Bot1.Battlefield = Crafty Cutpurse

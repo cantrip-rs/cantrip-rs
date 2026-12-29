@@ -1,0 +1,53 @@
+# Bot2's Kiki-Jiki copies its Memnite, and Bot1's Crafty Cutpurse gets the token. At the beginning of the end step
+# Bot2 would sacrifice it, but it doesn't control it (CR 701.21a): on turn 3 Bot1 still has the Memnite.
+
+[Bot1 Deck]
+Black Lotus x2
+Crafty Cutpurse
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Kiki-Jiki, Mirror Breaker
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Kiki-Jiki, Mirror Breaker.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Kiki-Jiki, Mirror Breaker.Activate(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Crafty Cutpurse.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.Memnite.Token = true
+[T3 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Memnite.Token = true
+Bot2.Battlefield = Memnite; Kiki-Jiki, Mirror Breaker
