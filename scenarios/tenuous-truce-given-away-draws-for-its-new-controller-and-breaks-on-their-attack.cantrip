@@ -1,0 +1,58 @@
+# Harmless Offering gives Bot3 the Truce on Bot2: "you" is Bot3, so Bot3 and Bot2 draw at Bot2's end step, and Bot3
+# attacking Bot2 sacrifices it (into its owner Bot1's graveyard).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Tenuous Truce
+Harmless Offering
+Plains x20
+
+[Bot2 Deck]
+Plains x25
+
+[Bot3 Deck]
+Plains
+Memnite
+Plains x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tenuous Truce.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Harmless Offering.Cast
+Bot1.Target(Bot3)
+Bot1.Target(Tenuous Truce)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.End]
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot3.Hand.Count = 8
+? Bot1.Hand.Count = 2
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T6 Bot3.Main1]
+Bot3.Attack(Memnite > Bot2)
+[T6 Bot3.Main2]
+
+[Expect]
+Bot1.Graveyard.Tenuous Truce.Colors = White

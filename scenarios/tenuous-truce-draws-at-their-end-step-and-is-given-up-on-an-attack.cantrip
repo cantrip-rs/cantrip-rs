@@ -1,0 +1,81 @@
+# Three players. Bot1's Truce enchants Bot2: at Bot2's end step Bot1 and Bot2 draw, at Bot3's nobody does. Bot1
+# attacking Bot3 and Bot3 attacking Bot1 leave it; Bot2 attacking Bot1's planeswalker costs it.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Tenuous Truce
+Jace Beleren
+Memnite
+Plains x20
+
+[Bot2 Deck]
+Plains
+Memnite
+Plains x25
+
+[Bot3 Deck]
+Plains
+Memnite
+Plains x25
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tenuous Truce.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Jace Beleren.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 1
+[T2 Bot2.End]
+? Stack.Count = 1
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 2
+? Bot2.Hand.Count = 8
+[T3 Bot3.Main1]
+Bot3.Hand.Memnite.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot3.End]
+? Stack.Count = 0
+[T4 Bot1.Main1]
+Bot1.Attack(Memnite > Bot3)
+[T4 Bot1.Main2]
+? Bot1.Battlefield.Tenuous Truce.AttachedTo = Bot2
+[T6 Bot3.Main1]
+Bot3.Attack(Memnite > Bot1)
+[T6 Bot3.Main2]
+? Bot1.Life = 19
+? Bot1.Battlefield.Tenuous Truce.AttachedTo = Bot2
+[T8 Bot2.Main1]
+Bot2.Attack(Memnite > Jace Beleren)
+[T8 Bot2.Main2]
+
+[Expect]
+Bot1.Graveyard.Tenuous Truce.Colors = White
