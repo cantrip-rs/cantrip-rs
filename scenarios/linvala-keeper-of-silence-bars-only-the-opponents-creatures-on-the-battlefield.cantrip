@@ -1,0 +1,55 @@
+# Bot1's Linvala: Bot2 can't tap its Llanowar Elves for mana (CR 605.1a, 602.5), though Bot1 taps its own and Bot2 may
+# still cycle Street Wraith, a creature card in its hand (the rulings).
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Emerald
+Linvala, Keeper of Silence
+Llanowar Elves
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Street Wraith
+Island x16
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Linvala, Keeper of Silence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Street Wraith.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Llanowar Elves.Activate
+? Bot1.Mana = {G}
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Llanowar Elves.Activate
+
+[Expect]
+Turn = 4
+Bot2.Graveyard = Street Wraith
+Bot2.Life = 18
+Bot2.Battlefield.Llanowar Elves.Tapped = false
+Bot1.Battlefield.Linvala, Keeper of Silence.Types = Creature
+Bot1.Battlefield.Linvala, Keeper of Silence.Supertypes = Legendary
+Bot1.Battlefield.Linvala, Keeper of Silence.Subtypes = Angel
+Bot1.Battlefield.Linvala, Keeper of Silence.Power = 3
+Bot1.Battlefield.Linvala, Keeper of Silence.Toughness = 4
