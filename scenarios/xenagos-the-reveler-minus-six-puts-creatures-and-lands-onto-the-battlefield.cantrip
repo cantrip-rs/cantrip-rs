@@ -1,0 +1,48 @@
+# With Doubling Season, Xenagos enters with 6 loyalty. −6 exiles the top seven: a creature and a land enter together, Lightning
+# Bolt can't, and the unchosen Grizzly Bears and the rest stay exiled.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Doubling Season
+Xenagos, the Reveler
+Mox Ruby
+Island
+Hill Giant
+Forest
+Lightning Bolt
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Doubling Season.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Xenagos, the Reveler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Xenagos, the Reveler.Activate(Ability: −6)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Lightning Bolt)
+Bot1.Choose(Hill Giant; Forest)
+
+[Expect]
+Bot1.Battlefield.Hill Giant.Power = 3
+Bot1.Battlefield.Forest.Tapped = false
+Exile.Count = 5
+Bot1.Graveyard = Xenagos, the Reveler; Black Lotus; Black Lotus; Black Lotus

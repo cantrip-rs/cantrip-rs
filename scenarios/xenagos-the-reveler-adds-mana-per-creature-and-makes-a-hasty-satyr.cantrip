@@ -1,0 +1,54 @@
+# +1 adds one mana per creature Bot1 controls (two Memnites, not Bot2's), in a mix chosen as it resolves: {R}{G}. It uses the
+# stack (the two other {G} are the Lotus leftover). 0 makes a 2/2 red and green Satyr with haste, on the next turn.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Xenagos, the Reveler
+Memnite
+Memnite
+Forest x20
+
+[Bot2 Deck]
+Memnite
+Island x30
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Xenagos, the Reveler.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Xenagos, the Reveler.Activate(Ability: +1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Red; Green)
+? Bot1.Mana = {R}{G}{G}{G}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Xenagos, the Reveler.Activate(Ability: 0:)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Satyr Token.Power = 2
+Bot1.Battlefield.Satyr Token.Toughness = 2
+Bot1.Battlefield.Satyr Token.Colors = Green; Red
+Bot1.Battlefield.Satyr Token.Keywords = Haste
+Bot1.Battlefield.Xenagos, the Reveler.Counters.Loyalty = 4
+Bot1.Battlefield.Xenagos, the Reveler.Types = Planeswalker
+Bot1.Battlefield.Xenagos, the Reveler.Supertypes = Legendary
+Bot1.Battlefield.Xenagos, the Reveler.Subtypes = Xenagos
