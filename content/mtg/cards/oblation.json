@@ -1,0 +1,6 @@
+{
+  "name": "Oblation",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "The owner of target nonland permanent shuffles it into their library, then draws two cards."
+}
