@@ -1,0 +1,72 @@
+# Satoru Umezawa: each creature card in your hand has ninjutsu {2}{U}{B}, and the first ninjutsu activation each turn looks at
+# the top three cards and puts one into your hand. Grizzly Bears ninjutsus in for an unblocked Memnite. Azra Smokeshaper, which has
+# its own ninjutsu {1}{B} besides, then ninjutsus in for the Bears, and Satoru does not trigger again that turn. On turn 5 it does.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Satoru Umezawa
+Memnite
+Grizzly Bears
+Azra Smokeshaper
+Island
+Plains
+Swamp
+Black Lotus
+Forest x19
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Satoru Umezawa.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Activate(Ability: Ninjutsu {2}{U}{B})
+Bot1.Choose(Memnite)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Plains | Island; Swamp)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Azra Smokeshaper.Activate(Ability: Ninjutsu {1}{B})
+Bot1.Choose(Grizzly Bears)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Azra Smokeshaper.Tapped = true
+? Bot1.Hand = Grizzly Bears; Plains; Memnite
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(Azra Smokeshaper > Bot2)
+[T5 Bot1.Blockers]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grizzly Bears.Activate(Ability: Ninjutsu {2}{U}{B})
+Bot1.Choose(Azra Smokeshaper)
+? Stack.Count = 2
+
+[Expect]
+Bot1.Battlefield.Satoru Umezawa.Power = 2
