@@ -1,0 +1,6 @@
+{
+  "name": "Consuming Corruption",
+  "manaCost": "{B}{B}",
+  "type": "Instant",
+  "oracleText": "Consuming Corruption deals X damage to target creature or planeswalker and you gain X life, where X is the number of Swamps you control."
+}

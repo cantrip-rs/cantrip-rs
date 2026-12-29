@@ -1,0 +1,67 @@
+# Consuming Corruption: "deals X damage to target creature or planeswalker and you gain X life, where X is the number of Swamps you
+# control." (CR 205.3i, 608.2h.) Bot1's Swamp, Bayou and Badlands are three Swamps (Bot2's own doesn't count): Bot2's Hill Giant
+# dies and Bot1 gains 3. The second Corruption's target is destroyed in response: no damage and no life (CR 608.2b).
+
+[Bot1 Deck]
+Swamp
+Bayou
+Badlands
+Consuming Corruption
+Black Lotus
+Consuming Corruption
+Island x20
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Hill Giant
+Black Lotus
+Grizzly Bears
+Lightning Bolt
+Mox Ruby
+Swamp
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Battlefield.Swamp.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Bayou.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Badlands.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bayou.Activate(Ability: Add {B})
+Bot1.Hand.Consuming Corruption.Cast(Hill Giant)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T7 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Bayou.Activate(Ability: Add {B})
+Bot1.Hand.Consuming Corruption.Cast(Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Graveyard.Count = 5
+Bot1.Graveyard = Consuming Corruption; Consuming Corruption

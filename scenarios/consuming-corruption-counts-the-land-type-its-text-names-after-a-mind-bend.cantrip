@@ -1,0 +1,49 @@
+# Consuming Corruption under Magical Hack (CR 612.2): "Swamps" reads "Islands". Bot1 has two Islands and an Underground Sea, one
+# Swamp but three Islands: 3 damage and 3 life.
+
+[Bot1 Deck]
+Island
+Island
+Underground Sea
+Mox Sapphire
+Black Lotus
+Consuming Corruption
+Magical Hack
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Black Lotus
+Hill Giant
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Underground Sea.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Consuming Corruption.Cast(Hill Giant)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Magical Hack.Cast(Stack.Consuming Corruption)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Swamp)
+Bot1.Modes(Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 23
+Bot2.Graveyard = Hill Giant; Black Lotus
