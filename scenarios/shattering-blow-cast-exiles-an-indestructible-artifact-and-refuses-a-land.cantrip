@@ -1,0 +1,41 @@
+# Shattering Blow {1}{R/W} (instant): "Exile target artifact." Bot2's indestructible Darksteel Myr is an artifact creature, so
+# it is exiled (not destroyed) on turn 3. Bot2's Island is refused: it is a land, not an artifact. Two Plains pay the hybrid cost.
+
+[Bot1 Deck]
+Plains
+Shattering Blow
+Plains x20
+
+[Bot2 Deck]
+Mox Jet
+Mox Ruby
+Mox Pearl
+Darksteel Myr
+Memnite
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Darksteel Myr.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+! Bot1.Hand.Shattering Blow.Cast(Bot2.Battlefield.Island)
+Bot1.Hand.Shattering Blow.Cast(Bot2.Battlefield.Darksteel Myr)
+
+[Expect]
+Stack.Count = 0
+Exile = Darksteel Myr
+Bot1.Graveyard = Shattering Blow
+Bot2.Battlefield = Island; Memnite; Mox Jet; Mox Pearl; Mox Ruby

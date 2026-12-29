@@ -1,0 +1,6 @@
+{
+  "name": "Shattering Blow",
+  "manaCost": "{1}{R/W}",
+  "type": "Instant",
+  "oracleText": "Exile target artifact."
+}

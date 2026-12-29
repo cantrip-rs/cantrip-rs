@@ -1,0 +1,27 @@
+# Shattering Blow targets any artifact, Bot1's own included: Mox Pearl is cast on turn 1 and exiled on turn 3 by a spell paid for
+# with two Plains. Mox Pearl leaves the battlefield by exile, and Shattering Blow goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Shattering Blow
+Plains x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Shattering Blow.Cast(Bot1.Battlefield.Mox Pearl)
+
+[Expect]
+Stack.Count = 0
+Exile = Mox Pearl
+Bot1.Graveyard = Shattering Blow
+Bot1.Battlefield = Plains; Plains
