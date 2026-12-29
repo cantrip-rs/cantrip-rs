@@ -1,0 +1,27 @@
+# Springmantle Cleric (CR 614.1c): Show and Tell puts it onto the battlefield without its being cast, so no mana was spent to cast it and it
+# enters with no counter, a 2/3, though blue mana paid for Show and Tell.
+
+[Bot1 Deck]
+Black Lotus
+Show and Tell
+Springmantle Cleric
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Show and Tell.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Springmantle Cleric)
+Bot2.Choose()
+
+[Expect]
+Bot1.Battlefield.Springmantle Cleric.Power = 2
+Bot1.Battlefield.Springmantle Cleric.Toughness = 3
+Bot1.Battlefield.Springmantle Cleric.Counters.PlusOnePlusOne = (absent)
