@@ -1,0 +1,8 @@
+{
+  "name": "Wild Mongrel",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Dog",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Discard a card: This creature gets +1/+1 and becomes the color of your choice until end of turn."
+}

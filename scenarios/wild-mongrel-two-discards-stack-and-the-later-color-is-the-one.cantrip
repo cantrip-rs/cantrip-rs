@@ -1,0 +1,52 @@
+# Wild Mongrel: each resolution of "Discard a card: ... +1/+1 and becomes the color of your choice until end of turn" adds its own
+# +1/+1 (CR 613.4c) and its own color effect. Two discards on turn 3 give a 4/4 (not 3/3). Bot1 chooses Blue, then Red, and the
+# later effect (greater timestamp, CR 613.7) is the color the Mongrel is: Red. Turn 3 Bot1 draws one card, so it discards two.
+
+[Bot1 Deck]
+Island
+Black Lotus
+Wild Mongrel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wild Mongrel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wild Mongrel.Activate
+Bot1.Choose(Island)
+Bot1.Colors(Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wild Mongrel.Activate
+Bot1.Choose(Island)
+Bot1.Colors(Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Wild Mongrel.Power = 4
+? Bot1.Battlefield.Wild Mongrel.Colors = Red
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Wild Mongrel.Power = 4
+Bot1.Battlefield.Wild Mongrel.Toughness = 4
+Bot1.Battlefield.Wild Mongrel.Colors = Red
+Bot1.Graveyard = Island; Island; Black Lotus
+Bot1.Hand.Count = 3
