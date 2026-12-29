@@ -1,0 +1,40 @@
+# Leo's Guidance ({2}{W}): "up to three target creatures. Untap them." (CR 601.2c, 608.2b): Bot1 chooses no target (Target()), so the
+# spell resolves doing nothing: the attacking Memnite stays tapped and gets no counter, and the spell goes to the graveyard.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Memnite
+Leo's Guidance
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Leo's Guidance.Cast
+Bot1.Target()
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Bot2.Life = 19
+Bot1.Graveyard = Leo's Guidance
