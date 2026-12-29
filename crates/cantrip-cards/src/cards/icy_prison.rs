@@ -2,15 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::{effects, targets, triggers};
 use cantrip_oracle as oracle;
 
-/// Each player may pay in turn order; if none does, the controller sacrifices this (CR 118.12a, 101.4).
+/// Each player may pay in turn order, whether or not one before them has; if none does, the controller sacrifices this (CR 118.12a, 101.4).
 fn upkeep(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
-    let players: Vec<PlayerId> = g.state().apnap().collect();
-    for player in players {
-        if g.may_pay(g.item_asker(item, player), item.object, cost("{3}"), &PAY_QUESTION)? {
-            return Ok(());
-        }
+    if !effects::any_player_pays(g, item, cost("{3}"), &PAY_QUESTION)? {
+        g.sacrifice(item.controller, &[item.object]);
     }
-    g.sacrifice(item.controller, &[item.object]);
     Ok(())
 }
 
