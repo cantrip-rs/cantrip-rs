@@ -1,0 +1,40 @@
+# Fear, Fire, Foes!: "each other creature with the same controller" is the target's controller as it resolves. Bot1 takes Bot2's
+# Ornithopter with Threaten and targets it: Bot1's own Memnite dies, and Bot2's, which only shares the owner, is untouched.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Memnite
+Threaten
+Fear, Fire, Foes!
+Island x10
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Threaten.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Fear, Fire, Foes!.Cast(Bot1.Battlefield.Ornithopter; X: 0)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Memnite; Fear, Fire, Foes!; Threaten; Black Lotus
+Bot2.Battlefield.Memnite.Damage = 0
