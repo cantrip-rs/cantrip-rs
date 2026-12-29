@@ -1,0 +1,43 @@
+# Eye Gouge: "Target creature gets -1/-1 until end of turn. If it's a Cyclops, destroy it." Bot2's Bloodrock Cyclops (3/3) would
+# survive the -1/-1 and is destroyed.
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Eye Gouge
+Island x30
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Pearl
+Bloodrock Cyclops
+Island x30
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Bloodrock Cyclops.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Eye Gouge.Cast(Bot2.Battlefield.Bloodrock Cyclops)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Bloodrock Cyclops = (absent)
+Bot2.Graveyard = Bloodrock Cyclops
+Turn = 3
