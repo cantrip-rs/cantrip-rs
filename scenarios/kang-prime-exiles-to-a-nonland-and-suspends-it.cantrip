@@ -1,0 +1,51 @@
+# Kang Prime: entering exiles Island and Lightning Bolt, which gains suspend with two time counters; attacking exiles Island and
+# Rift Bolt, which already has suspend. Lightning Bolt comes off after two of Bot1's upkeeps and is cast; Rift Bolt has one left.
+
+[Bot1 Deck]
+Gleemox x4
+Black Lotus
+Kang Prime
+Island
+Island
+Lightning Bolt
+Island
+Island
+Rift Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Hand.Kang Prime.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Lightning Bolt.Counters.Time = 2
+[T3 Bot1.Main1]
+? Bot1.Exile.Lightning Bolt.Counters.Time = 1
+Bot1.Attack(Kang Prime > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Exile.Rift Bolt.Counters.Time = 2
+[T5 Bot1.Upkeep]
+Bot1.Accept
+Bot1.Target(Bot2)
+[T5 Bot1.Main1]
+
+[Expect]
+Turn = 5
+Bot2.Life = 14
+Bot1.Exile.Rift Bolt.Counters.Time = 1
+Exile.Count = 3
