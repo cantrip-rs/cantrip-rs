@@ -1,0 +1,44 @@
+# Pistus Strike: "Its controller gets a poison counter." Bot1 takes Bot2's Ornithopter with Act of Treason and destroys it: Bot1, its
+# controller, gets the counter, and Bot2, its owner, gets none.
+
+[Bot1 Deck]
+Gleemox x6
+Act of Treason
+Pistus Strike
+Island x30
+
+[Bot2 Deck]
+Ornithopter
+Island x30
+
+[Variant]
+Bot1: hand 8; maximum 30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Hand.Act of Treason.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Green)
+Bot1.Hand.Pistus Strike.Cast(Bot1.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Poison = 1
+Bot2.Poison = 0
+Turn = 3

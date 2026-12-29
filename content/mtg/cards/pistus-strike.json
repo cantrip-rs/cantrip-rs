@@ -1,0 +1,6 @@
+{
+  "name": "Pistus Strike",
+  "manaCost": "{2}{G}",
+  "type": "Instant",
+  "oracleText": "Destroy target creature with flying. Its controller gets a poison counter."
+}

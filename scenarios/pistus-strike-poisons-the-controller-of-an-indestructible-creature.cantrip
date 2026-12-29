@@ -1,0 +1,36 @@
+# Ruling on Pistus Strike: "If the creature with flying regenerates or has indestructible, its controller will still get a poison
+# counter." Bot2's Darksteel Gargoyle stays and Bot2 gets the counter.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Pistus Strike
+Island x30
+
+[Bot2 Deck]
+Forest
+Black Lotus x2
+Darksteel Gargoyle
+Island x30
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Darksteel Gargoyle.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Pistus Strike.Cast(Bot2.Battlefield.Darksteel Gargoyle)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Darksteel Gargoyle.Power = 3
+Bot2.Poison = 1
+Turn = 3
