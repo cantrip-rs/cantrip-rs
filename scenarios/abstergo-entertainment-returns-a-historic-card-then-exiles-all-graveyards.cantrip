@@ -1,0 +1,68 @@
+# Abstergo Entertainment (CR 700.6, 608.2c): its target is a historic card in your own graveyard - Bone Saw, an artifact,
+# and neither Savannah Lions nor Bot2's Mox Emerald. The Saw returns first, then every graveyard is exiled; Abstergo is in
+# exile as its cost. Both other abilities are used on the way.
+
+[Bot1 Deck]
+Abstergo Entertainment
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Careful Study
+Bone Saw
+Savannah Lions
+Island
+Island x15
+
+[Bot2 Deck]
+Mox Sapphire
+Careful Study
+Mox Emerald
+Island x20
+
+[Actions]
+Bot1.Hand.Abstergo Entertainment.Play
+Bot1.Battlefield.Abstergo Entertainment.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Abstergo Entertainment.Activate(Ability: any color; Color: U)
+? Bot1.Mana = {U}
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bone Saw; Savannah Lions)
+[T4 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Careful Study.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Mox Emerald; Island)
+[T5 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Battlefield.Abstergo Entertainment.Activate(Ability: Return; Bot1.Graveyard.Savannah Lions)
+! Bot1.Battlefield.Abstergo Entertainment.Activate(Ability: Return; Bot2.Graveyard.Mox Emerald)
+Bot1.Battlefield.Abstergo Entertainment.Activate(Ability: Return; Bot1.Graveyard.Bone Saw)
+? Bot1.Mana =
+? Bot1.Battlefield.Abstergo Entertainment = (absent)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard =
+Bot2.Graveyard =
+Bot1.Hand.Bone Saw.Colors.Count = 0
+Exile = Abstergo Entertainment; Careful Study; Careful Study; Island; Island; Mox Emerald; Savannah Lions

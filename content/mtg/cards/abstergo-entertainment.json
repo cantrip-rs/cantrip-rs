@@ -1,0 +1,5 @@
+{
+  "name": "Abstergo Entertainment",
+  "type": "Legendary Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Add one mana of any color.\n{3}, {T}, Exile Abstergo Entertainment: Return up to one target historic card from your graveyard to your hand, then exile all graveyards. (Artifacts, legendaries, and Sagas are historic.)"
+}

@@ -1,0 +1,44 @@
+# "Up to one target historic card" (the ruling: no target is needed): with no historic card in Bot1's graveyard, the ability
+# is activated with none and still exiles both graveyards.
+
+[Bot1 Deck]
+Abstergo Entertainment
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Careful Study
+Savannah Lions
+Plains
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Abstergo Entertainment.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Careful Study.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Savannah Lions; Plains)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Abstergo Entertainment.Activate(Ability: Return)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard =
+Exile = Abstergo Entertainment; Careful Study; Island; Plains; Savannah Lions
