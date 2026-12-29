@@ -1,0 +1,8 @@
+{
+  "name": "Falkenrath Pit Fighter",
+  "manaCost": "{R}",
+  "type": "Creature — Vampire Warrior",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{1}{R}, Discard a card, Sacrifice a Vampire: Draw two cards. Activate only if an opponent lost life this turn."
+}

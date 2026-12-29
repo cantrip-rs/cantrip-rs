@@ -1,0 +1,77 @@
+# Falkenrath Pit Fighter (CR 602.5b, 701.21a). Before Bot2 has lost life the ability is not offered, mana and cards to spare. After Vampire Nighthawk hits, it is:
+# the first activation sacrifices the Nighthawk (never the Grizzly Bears) and discards a card, the second sacrifices the Pit Fighter itself. On turn 5 Bot2 has
+# lost nothing that turn, and a second Pit Fighter's ability is not offered.
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Vampire Nighthawk
+Falkenrath Pit Fighter
+Grizzly Bears
+Mountain
+Island
+Island
+Island
+Island
+Falkenrath Pit Fighter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Vampire Nighthawk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Falkenrath Pit Fighter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+! Bot1.Battlefield.Falkenrath Pit Fighter.Activate
+Bot1.Attack(Vampire Nighthawk > Bot2)
+[T3 Bot1.CombatDamage]
+Bot1.Pass
+[T3 Bot1.Main2]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Falkenrath Pit Fighter.Activate
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Vampire Nighthawk)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Falkenrath Pit Fighter.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Hand.Falkenrath Pit Fighter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Falkenrath Pit Fighter.Activate
+
+[Expect]
+Turn = 5
+Bot2.Life = 18
+Bot1.Battlefield.Vampire Nighthawk = (absent)
+Bot1.Graveyard.Falkenrath Pit Fighter.Power = 2
+Bot1.Battlefield.Falkenrath Pit Fighter.Power = 2
+Bot1.Hand.Count = 3
