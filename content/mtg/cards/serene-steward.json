@@ -1,0 +1,8 @@
+{
+  "name": "Serene Steward",
+  "manaCost": "{1}{W}",
+  "type": "Creature — Human Cleric Ally",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Whenever you gain life, you may pay {W}. If you do, put a +1/+1 counter on target creature."
+}
