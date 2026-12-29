@@ -1,0 +1,36 @@
+# Ayula's Influence, "Discard a land card: Create a 2/2 green Bear creature token." Black Lotus pays GGG on turn 1 to cast it.
+# On turn 3 Bot1 discards a Forest (CR 602.2, 701.9a) and gets one 2/2 green Bear token (CR 111.1); the discarded Forest and
+# the sacrificed Black Lotus are the graveyard, newest first.
+
+[Bot1 Deck]
+Black Lotus
+Ayula's Influence
+Forest x30
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Ayula's Influence.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Ayula's Influence.Activate
+Bot1.Choose(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Bear Token.Power = 2
+Bot1.Battlefield.Bear Token.Toughness = 2
+Bot1.Battlefield.Bear Token.Colors = Green
+Bot1.Graveyard = Forest; Black Lotus
