@@ -1,0 +1,44 @@
+# CR 702.37c, 702.37e, 708.2a. Infernal Caretaker is cast face down for {3} from a Black Lotus: a nameless 2/2 with no
+# keywords and no creature types. With 6 red mana in the pool the morph cost {3}{B} can't be paid for want of one {B};
+# the Swamp then played gives it, and 3 red mana stay in the pool, so the cost took no more than it says. Face up it is
+# a 2/2 Cleric Human.
+
+[Bot1 Deck]
+Infernal Caretaker
+Black Lotus x3
+Swamp
+Mountain x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Infernal Caretaker.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Battlefield..FaceDown = true
+? Bot1.Battlefield..Power = 2
+? Bot1.Battlefield..Toughness = 2
+? Bot1.Battlefield..Keywords = (absent)
+? Bot1.Battlefield..Subtypes = (absent)
+? Bot1.Battlefield..ProtectionFromSubtypes = (absent)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+! Bot1.Battlefield.#1.Activate(Ability: morph cost; Mana: short)
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+? Bot1.Mana = {R}{R}{R}
+
+[Expect]
+Bot1.Battlefield.Infernal Caretaker.Power = 2
+Bot1.Battlefield.Infernal Caretaker.Toughness = 2
+Bot1.Battlefield.Infernal Caretaker.Subtypes = Cleric; Human
+Bot1.Battlefield.Infernal Caretaker.Keywords = Morph
+Bot1.Battlefield.Infernal Caretaker.FaceDown = (absent)
+Bot1.Battlefield.Infernal Caretaker.FaceDownName = (absent)
