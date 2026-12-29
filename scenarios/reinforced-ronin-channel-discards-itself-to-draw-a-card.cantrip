@@ -1,0 +1,29 @@
+# Reinforced Ronin channel: "{1}{R}, Discard this card: Draw a card." (CR 602.1, 121.1) Bot1 has the Ronin in hand on turn 1 with
+# the Mountain (red) and Mox Jet (generic) paying exactly {1}{R}. The card goes to the graveyard as the cost, a card is drawn on
+# resolution, and the pool is empty afterwards. Hand: seven cards, minus Mountain, Mox Jet, and the Ronin, plus the draw = 5.
+
+[Bot1 Deck]
+Mountain
+Mox Jet
+Reinforced Ronin
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+[T1 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reinforced Ronin.Activate
+? Bot1.Mana =
+? Bot1.Graveyard = Reinforced Ronin
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand.Count = 5
+? Bot1.Battlefield.Reinforced Ronin = (absent)
+
+[Expect]
+Bot1.Graveyard = Reinforced Ronin
