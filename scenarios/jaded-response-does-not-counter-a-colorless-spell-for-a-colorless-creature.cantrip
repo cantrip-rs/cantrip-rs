@@ -1,0 +1,34 @@
+# Jaded Response: "Counter target spell if it shares a color with a creature you control." Colorless is not a color (CR
+# 105.2c), so Bot2's colorless Ornithopter shares none with Bot1's colorless Memnite and resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Memnite
+Jaded Response
+Island x23
+
+[Bot2 Deck]
+Ornithopter
+Island x26
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Jaded Response.Cast(Stack.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+? Bot1.Graveyard = Jaded Response
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Count = 1
+Bot2.Graveyard =

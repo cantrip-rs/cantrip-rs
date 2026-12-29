@@ -1,0 +1,6 @@
+{
+  "name": "Jaded Response",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell if it shares a color with a creature you control."
+}
