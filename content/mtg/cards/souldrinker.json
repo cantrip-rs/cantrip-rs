@@ -1,0 +1,8 @@
+{
+  "name": "Souldrinker",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Spirit",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Pay 3 life: Put a +1/+1 counter on this creature."
+}
