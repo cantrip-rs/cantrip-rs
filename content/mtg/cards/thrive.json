@@ -1,0 +1,6 @@
+{
+  "name": "Thrive",
+  "manaCost": "{X}{G}",
+  "type": "Sorcery",
+  "oracleText": "Put a +1/+1 counter on each of X target creatures."
+}

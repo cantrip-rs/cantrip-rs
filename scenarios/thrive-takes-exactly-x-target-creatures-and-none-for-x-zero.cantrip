@@ -1,0 +1,52 @@
+# Thrive: "each of X target creatures" is exactly X, not "up to" (CR 601.2c). For X = 2 one creature, three creatures, and two players are
+# refused, and two creatures are taken; the third gets nothing. For X = 0 it needs no target and costs {G} alone.
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Forest
+Memnite
+Memnite
+Thrive
+Thrive
+Mox Emerald
+Island x14
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Memnite.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Thrive.Cast(X: 2)
+! Bot1.Target(Bot1.Battlefield.Memnite#1)
+! Bot1.Target(Bot1.Battlefield.Memnite#1; Bot1.Battlefield.Memnite#2; Bot2.Battlefield.Ornithopter)
+! Bot1.Target(Bot1; Bot2)
+Bot1.Target(Bot1.Battlefield.Memnite#1; Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald#2.Activate
+Bot1.Hand.Thrive.Cast(X: 0)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Thrive; Thrive
+Bot1.Battlefield.Memnite#1.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Memnite#2.Counters.PlusOnePlusOne = (absent)
+Bot2.Battlefield.Ornithopter.Counters.PlusOnePlusOne = 1
