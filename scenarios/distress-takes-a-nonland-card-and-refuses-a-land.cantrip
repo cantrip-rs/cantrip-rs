@@ -1,0 +1,29 @@
+# Distress: target player reveals their hand and you choose a nonland card from it; that player discards it (CR 701.9a).
+# Bot2 holds Forest (refused as a land) and Grizzly Bears (taken). Mox Jet and a Swamp pay {B}{B}.
+[Bot1 Deck]
+Swamp
+Mox Jet
+Distress
+Swamp x20
+
+[Bot2 Deck]
+Forest
+Grizzly Bears
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Distress.Cast(Bot2)
+Bot1.Pass
+! Bot1.Choose(Forest)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Graveyard = Distress
+Bot2.Graveyard = Grizzly Bears
+Bot2.Hand.Count = 6
