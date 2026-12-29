@@ -1,0 +1,31 @@
+# Molten Slagheap (CR 605.1a, 118.3): its {C} ability taps it for one colorless mana (CR 106.1b). On turn 3 Mox Pearl pays the {1} of
+# "{1}, {T}: Put a storage counter" exactly (the pool is empty afterwards), and the land is left tapped.
+
+[Bot1 Deck]
+Molten Slagheap
+Mox Pearl
+Island x19
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Molten Slagheap.Play
+Bot1.Battlefield.Molten Slagheap.Activate(Ability: Add {C})
+? Bot1.Mana = {C}
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+? Bot1.Mana = {W}
+Bot1.Battlefield.Molten Slagheap.Activate(Ability: Put)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Molten Slagheap.Tapped = true
