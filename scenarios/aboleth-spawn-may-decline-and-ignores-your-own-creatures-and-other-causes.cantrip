@@ -1,0 +1,70 @@
+# Aboleth Spawn: the copy declined, Bot2 alone draws from Elvish Visionary. Bot1's own Visionary is under no opponent's
+# control. Bot2's Mitotic Slime dying sets off an ability of a creature, but not one its entering caused (CR 603.6a): no
+# copy.
+
+[Bot1 Deck]
+Black Lotus
+Aboleth Spawn
+Black Lotus
+Elvish Visionary
+Doom Blade
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Visionary
+Black Lotus
+Mox Emerald
+Mox Emerald
+Mitotic Slime
+Island x20
+
+[Variant]
+Bot2: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aboleth Spawn.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Elvish Visionary.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Visionary.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Decline
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 4
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald#1.Activate
+Bot2.Battlefield.Mox Emerald#2.Activate
+Bot2.Hand.Mitotic Slime.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Doom Blade.Cast(Bot2.Battlefield.Mitotic Slime)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+
+[Expect]
+Bot2.Battlefield.Ooze Token#2.Power = 2
+Bot1.Battlefield.Ooze Token = (absent)

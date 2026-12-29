@@ -1,0 +1,45 @@
+# Aboleth Spawn is cast on Bot2's turn (flash, CR 702.8a). Its ward {2} counters Bot2's first Shock, not paid for; the second
+# is paid for with exactly {2} and kills nothing, 2 damage on a 2/3 (CR 702.21a).
+
+[Bot1 Deck]
+Black Lotus
+Aboleth Spawn
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Black Lotus
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aboleth Spawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Aboleth Spawn)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot2.Decline
+? Bot1.Battlefield.Aboleth Spawn.Damage = 0
+? Stack.Count = 0
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Shock.Cast(Bot1.Battlefield.Aboleth Spawn)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+? Bot2.Mana =
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Aboleth Spawn.Damage = 2
+Bot2.Graveyard = Shock; Black Lotus; Shock

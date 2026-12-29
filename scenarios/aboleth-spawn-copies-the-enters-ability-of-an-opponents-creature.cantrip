@@ -1,0 +1,73 @@
+# Aboleth Spawn: Bot2's Elvish Visionary sets off its own ability, and Bot1's copy of it draws Bot1 a card (CR 707.10).
+# Flametongue Kavu's is copied with a new target, Bot2's own Memnite, while the original hits Bot1's Ornithopter. Memnite
+# entering sets off Bot2's Soul Warden, another permanent's ability, which is not copied.
+
+[Bot1 Deck]
+Black Lotus
+Aboleth Spawn
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Visionary
+Soul Warden
+Mox Pearl
+Memnite
+Black Lotus
+Mox Ruby
+Flametongue Kavu
+Island x20
+
+[Variant]
+Bot2: hand 9; maximum 9
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aboleth Spawn.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Visionary.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+? Stack.Count = 2
+? Bot1.Hand.Count = 4
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 5
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Soul Warden.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Flametongue Kavu.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Triggers(Flametongue Kavu; Soul Warden)
+Bot2.Target(Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Memnite)
+
+[Expect]
+Bot2.Battlefield.Memnite = (absent)
+Bot1.Battlefield = Aboleth Spawn
+Bot1.Hand.Count = 5

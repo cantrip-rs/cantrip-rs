@@ -1,0 +1,43 @@
+# Aboleth Spawn: Collected Company puts Memnite and Satoru, the Infiltrator onto the battlefield together. Satoru's one ability is
+# set off by both (CR 603.2c), its own entering among them, whichever of the two came first: Bot1's copy of it draws Bot1 a card.
+
+[Bot1 Deck]
+Black Lotus
+Aboleth Spawn
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Emerald
+Collected Company
+Island x5
+Memnite
+Satoru, the Infiltrator
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Aboleth Spawn.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Collected Company.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose(Memnite; Satoru, the Infiltrator)
+Bot2.Arrange(Island; Island; Island; Island)
+? Stack.Count = 2
+? Bot1.Hand.Count = 5
+Bot2.Pass
+Bot1.Pass
+Bot1.Accept
+Bot2.Pass
+Bot1.Pass
+? Bot1.Hand.Count = 6
+? Bot2.Hand.Count = 5
+
+[Expect]
+Bot1.Hand.Count = 6
