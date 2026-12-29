@@ -1,0 +1,59 @@
+# Urza, Chief Artificer: affinity for artifact creatures (not noncreature artifacts) takes {2} off for two, so four Moxes pay
+# {1}{W}{U}{B}; artifact creatures of its controller have menace; at its controller's end step a Construct counting every
+# artifact of theirs, itself included (the ruling of 2022-10-14), and none of the other player's.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Ornithopter
+Memnite
+Urza, Chief Artificer
+Island x20
+
+[Bot2 Deck]
+Ornithopter
+Grizzly Bears
+Forest
+Forest
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Urza, Chief Artificer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T1 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Construct Token.Power = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Attack(Memnite > Bot2)
+! Bot2.Block(Ornithopter > Memnite)
+[T3 Bot1.Main2]
+
+[Expect]
+Turn = 3
+Bot2.Life = 19
+Bot1.Battlefield.Memnite.Keywords = Menace
+Bot1.Battlefield.Construct Token.Toughness = 7
+Bot2.Battlefield.Ornithopter.Keywords = Flying
+Bot1.Battlefield.Urza, Chief Artificer.Keywords = (absent)
