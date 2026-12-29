@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{effects, targets, triggers};
+use cantrip_mechanics::{effects, replacements, targets, triggers};
 use cantrip_oracle as oracle;
 
 /// "If a creature you control would connive" (CR 701.50, 614.1a): the creature, even one that has left the battlefield by the
@@ -11,11 +11,6 @@ fn your_creature_would_connive(q: &dyn Query, asker: &Asker, proposal: &Proposal
 /// "... instead you draw a card, then that creature connives": the connive goes on as it was, after the card is drawn, which is what
 /// the effect does in place of it (CR 614.6). Another such effect applies to it once too (CR 614.5): two draw two cards.
 fn the_connive_goes_on(_: &dyn Query, _: &Asker, _: &mut Proposal) {}
-
-fn you_draw_a_card(g: &mut dyn Game, asker: &Asker, _: &[Replaced]) -> Vec<Together> {
-    g.draw(asker.controller, 1);
-    Vec::new()
-}
 
 pub static CARD: CardDef = CardDef {
     abilities: &[triggered(
@@ -30,6 +25,6 @@ pub static CARD: CardDef = CardDef {
         the_connive_goes_on,
         "you draw a card, then it connives",
     )
-    .then(you_draw_a_card)],
+    .then(replacements::you_draw_a_card)],
     ..oracle::LEADER_SUPER_GENIUS
 };

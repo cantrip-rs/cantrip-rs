@@ -13,18 +13,6 @@ fn a_zombie_of_yours_deals_combat_damage_to_a_player(q: &dyn Query, asker: &Aske
         && q.chars(d.source).has_subtype(q.words(asker.source).subtype(Subtype::Zombie))
 }
 
-/// "... instead that player mills that many cards" (CR 614.1a, 614.6): no damage is dealt, so there is no lifelink and no damage
-/// trigger.
-fn mill_that_many(_: &mut dyn Game, _: &Asker, damage: &[Replaced]) -> Vec<Together> {
-    damage
-        .iter()
-        .filter_map(|r| {
-            let Proposal::Damage(d) = r.before else { return None };
-            Some(Together::Mill { player: d.target.player()?, count: d.amount })
-        })
-        .collect()
-}
-
 /// "A creature card is put into an opponent's graveyard from their library" (CR 603.2, 603.6): each card is its own trigger,
 /// whatever put it there.
 fn a_creature_card_reaches_an_opponents_graveyard_from_their_library(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
@@ -48,7 +36,7 @@ pub static CARD: CardDef = CardDef {
         replacements::damage_is_not_dealt,
         "makes that player mill that many cards instead",
     )
-    .then(mill_that_many)],
+    .then(replacements::that_player_mills_instead)],
     abilities: &[triggered(
         when_asked(EventMask::ZONE_CHANGE, a_creature_card_reaches_an_opponents_graveyard_from_their_library),
         exile_it_and_create_a_zombie,

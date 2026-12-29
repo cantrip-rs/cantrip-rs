@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::{class, effects, replacements::tokens_under_your_control, tokens, top_of_library, triggers};
+use cantrip_mechanics::{class, effects, replacements::{become_tokens, tokens_you_would_create}, tokens, top_of_library, triggers};
 use cantrip_oracle as oracle;
 
 /// A 3/3 blue Shark creature token (CR 111.4), Fisher's Talent's level 2.
@@ -37,12 +37,12 @@ fn look_may_reveal_a_land_then_draw(g: &mut dyn Game, item: &StackItem) -> Resul
     effects::draw(g, item, 1)
 }
 
-/// "If you would create a [subtype] token" (CR 111.2, 614.1a): a token created under your control that is the subtype as it
+/// "If you would create a [subtype] token" (CR 111.2, 614.1a): a token you would create that is the subtype as it
 /// would be created, the word read through this Class's text (CR 612), at the level that has the ability (CR 717.2a).
 fn would_create(q: &dyn Query, asker: &Asker, proposal: &Proposal, subtype: Subtype, level: u8) -> bool {
     let word = q.words(asker.source).subtype(subtype);
     class::at_least(q.state(), asker.source, level)
-        && tokens_under_your_control(q, asker, proposal)
+        && tokens_you_would_create(q, asker, proposal)
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).has_subtype(word))
 }
 
@@ -58,8 +58,7 @@ fn would_create_a_shark(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bo
 /// token's characteristics (the ruling); what else the effect said, such as tapped or attacking, stays with the creation.
 fn instead(q: &dyn Query, me: &Asker, p: &mut Proposal, token: &'static CardDef) {
     if let Proposal::TokenCreation(t) = p {
-        t.token = q.card_id(token);
-        t.copy = q.token_copy(t.token, me.source);
+        become_tokens(q, me, t, token);
     }
 }
 

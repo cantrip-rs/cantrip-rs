@@ -100,9 +100,16 @@ pub fn tokens_under_your_control(_: &dyn Query, asker: &Asker, proposal: &Propos
     matches!(proposal, Proposal::TokenCreation(t) if t.controller == asker.controller && t.count > 0)
 }
 
+/// "If you would create one or more tokens" (CR 111.2, 614.1a): who creates them, whoever will control them - with an opponent's
+/// Crafty Cutpurse they are yours to create and to own, and `tokens_under_your_control` is not true of them. Flitwing, Lyev Detective,
+/// Jinnie Fay, Jetmir's Second and Tippy-Toe, Terrific Partner print it.
+pub fn tokens_you_would_create(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::TokenCreation(t) if t.creator == asker.controller && t.count > 0)
+}
+
 /// "If one or more artifact tokens would be created under your control" (CR 111.1, 614.1a): whose they would be, and what they
 /// would be as created - a copy exception that makes one an artifact counts (CR 707.9b). The condition of Draconic Visitor and
-/// Worldwalker Helm. `tokens_under_your_control`, narrowed to artifacts.
+/// Stridehangar Automaton. `tokens_under_your_control`, narrowed to artifacts.
 pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     tokens_under_your_control(q, asker, proposal)
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Artifact))
@@ -110,24 +117,33 @@ pub fn artifact_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal
 
 /// "If one or more creature tokens would be created under your control" (CR 111.1, 614.1a): tokens that are yours and, as they
 /// would be created, creatures (a copy exception that makes one a creature counts, CR 707.9b). `tokens_under_your_control`,
-/// narrowed to creatures. Ojer Taq, Deepest Foundation and Queen Allenal of Ruadach print it.
+/// narrowed to creatures. Ojer Taq, Deepest Foundation, Queen Allenal of Ruadach and Divine Visitation print it.
 pub fn creature_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     tokens_under_your_control(q, asker, proposal)
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).is(CardType::Creature))
 }
 
-/// "If you would create one or more [subtype] tokens" (CR 111.2, 614.1a): tokens under your control that would have `subtype`, an artifact
+/// "If you would create one or more [subtype] tokens" (CR 111.2, 614.1a): `tokens_you_would_create` that would have `subtype`, an artifact
 /// type, as created - a copy that has it counts (CR 707.2). For Food, Bilbo, Fellow Conspirator; for Treasures, the condition below.
-pub fn subtype_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal, subtype: Subtype) -> bool {
-    tokens_under_your_control(q, asker, proposal)
+pub fn subtype_tokens_you_would_create(q: &dyn Query, asker: &Asker, proposal: &Proposal, subtype: Subtype) -> bool {
+    tokens_you_would_create(q, asker, proposal)
         && matches!(proposal, Proposal::TokenCreation(t) if q.token_chars(t.token, t.copy).has_subtype(subtype))
 }
 
-/// "If you would create one or more Treasure tokens" (CR 111.2, 614.1a): the player who creates a token is its controller, so
-/// whose they would be, and what they would be as created - a copy that is a Treasure counts (CR 707.2). The condition of Xorn
-/// and Jolene, the Plunder Queen, with `plus_a_treasure`. `tokens_under_your_control`, narrowed to Treasures.
-pub fn treasure_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
-    subtype_tokens_under_your_control(q, asker, proposal, Subtype::Treasure)
+/// "... that many [tokens] are created instead" (CR 614.1a, 111.1): as many of `token` as there would have been, the token the text of
+/// the replacement's source names now (CR 612.4, 612.2a), as `plus_one`; what else the creating effect says of its tokens (tapped,
+/// attacking, exiled later) holds of these. Divine Visitation, Draconic Visitor, Fisher's Talent, Holo-Engineer and Jinnie Fay,
+/// Jetmir's Second print it.
+pub fn become_tokens(q: &dyn Query, me: &Asker, creation: &mut TokenCreation, token: &'static CardDef) {
+    creation.token = q.card_id(token);
+    creation.copy = q.token_copy(creation.token, me.source);
+}
+
+/// "If you would create one or more Treasure tokens" (CR 111.2, 614.1a): who creates them, and what they would be as created - a
+/// copy that is a Treasure counts (CR 707.2). The condition of Xorn and Jolene, the Plunder Queen, with `plus_a_treasure`.
+/// `tokens_you_would_create`, narrowed to Treasures.
+pub fn treasure_tokens_you_would_create(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    subtype_tokens_you_would_create(q, asker, proposal, Subtype::Treasure)
 }
 
 /// "... instead create that many Clue tokens" (CR 614.1a) as a replacement's `apply`: the tokens asked for are never created (CR 614.6);
@@ -136,8 +152,7 @@ pub fn treasure_tokens_under_your_control(q: &dyn Query, asker: &Asker, proposal
 /// print it; each lists `tokens::CLUE` in its `EXTRA`.
 pub fn clues_instead(q: &dyn Query, me: &Asker, p: &mut Proposal) {
     if let Proposal::TokenCreation(t) = p {
-        t.token = q.card_id(&crate::tokens::CLUE);
-        t.copy = q.token_copy(t.token, me.source);
+        become_tokens(q, me, t, &crate::tokens::CLUE);
     }
 }
 
@@ -233,11 +248,11 @@ pub const DOUBLE_TOKENS: ReplacementDef =
     replacement(ReplacementKind::TokenCreation, tokens_under_your_control, twice_that_many_tokens, "twice that many tokens are created");
 
 /// "As long as this permanent is attached to a permanent, the first time you would create one or more tokens each turn"
-/// (CR 111.1, 614.1a): tokens that are yours, this turn's first creation. What was created earlier this turn is read from the
+/// (CR 111.2, 614.1a): this turn's first creation of yours, whoever will control the tokens. What was created earlier this turn is read from the
 /// history (a token created as a copy of a permanent spell is not created, CR 111.13), and a creation the player declined to
 /// replace still used the turn's first time up. Mirrormind Crown (equipped creature) and Moonlit Meditation (enchanted permanent).
 pub fn first_tokens_you_would_create_this_turn_while_attached(q: &dyn Query, me: &Asker, p: &Proposal) -> bool {
-    if !matches!(p, Proposal::TokenCreation(t) if t.controller == me.controller) || q.attached_to(me.source).is_none() {
+    if !matches!(p, Proposal::TokenCreation(t) if t.creator == me.controller) || q.attached_to(me.source).is_none() {
         return false;
     }
     !crate::history::created_a_token_this_turn(q, me.controller)
@@ -309,12 +324,29 @@ pub fn this_would_die(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool
         if z.object == asker.source && z.from.is(ZoneKind::Battlefield) && z.to.is(ZoneKind::Graveyard))
 }
 
-/// "... that many [tokens] are created instead" (CR 614.1a, 111.1): as many of `token` as there would have been, the token the text of
-/// the replacement's source names now (CR 612.4, 612.2a), as `plus_one`; what else the creating effect says of its tokens (tapped,
-/// attacking, exiled later) holds of these. Divine Visitation, Draconic Visitor and Jinnie Fay, Jetmir's Second print it.
-pub fn become_tokens(q: &dyn Query, me: &Asker, creation: &mut TokenCreation, token: &'static CardDef) {
-    creation.token = q.card_id(token);
-    creation.copy = q.token_copy(creation.token, me.source);
+/// "If [this permanent] would be put into a graveyard" or "[this card] ... from anywhere" (CR 614.1a): its own move to a graveyard,
+/// whatever the zone it leaves. A card's ability that says "from anywhere" functions wherever the card is (CR 113.6b), so such a
+/// replacement is also `own_everywhere`; Pulmonic Sliver's is of a permanent.
+pub fn this_would_be_put_into_a_graveyard(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Graveyard) && z.object == asker.source)
+}
+
+/// "... put it on top of its owner's library instead" (CR 614.1a, 400.3): a card that arrives in a library with nothing said of where
+/// goes on top. The card leaves in the same event it would have been put into the graveyard in, and it is not revealed. Gravebane
+/// Zombie and Pulmonic Sliver print it.
+pub fn top_of_its_owners_library_instead_apply(q: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::ZoneChange(z) = proposal {
+        z.to = Zone::library(q.obj(z.object).owner);
+    }
+}
+
+/// "... put it on the bottom of its owner's library instead" (CR 614.1a, 400.3), whoever controls it. Nissa's Chosen and Wheel of Sun
+/// and Moon, which also reveals it, print it.
+pub fn bottom_of_its_owners_library_instead_apply(q: &dyn Query, asker: &Asker, proposal: &mut Proposal) {
+    top_of_its_owners_library_instead_apply(q, asker, proposal);
+    if let Proposal::ZoneChange(z) = proposal {
+        z.bottom = true;
+    }
 }
 
 /// "... exile it instead" (CR 614.1a) as the `apply` of a permanent's `replacement(ReplacementKind::ZoneChange, ..)`: the
@@ -525,11 +557,22 @@ pub const CREATURES_DEALT_DAMAGE_BY_THIS_EXILED_INSTEAD_OF_DYING: ReplacementDef
 
 /// "Until end of turn, if [something would happen], ..." or "The next time [it] would happen this turn, ..." (CR 611.2a, 614.1a):
 /// makes the first of the card's `granted_replacements` for the ability's controller, about no one object, until end of turn. It
-/// outlasts its source, and each resolution makes one more. Aegis of Honor, Blood of the Martyr, Deep Water, Prairie Dog and Words
-/// of Worship print it.
+/// outlasts its source, and each resolution makes one more. Aegis of Honor, Blood of the Martyr, Crafty Cutpurse, Deep Water, Gather
+/// Specimens, Prairie Dog, Stunning Reversal and Words of Worship print it.
 pub fn make_replacement_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
     let rule = EffectKind::ReplacementRule { card: item.ability.card, index: 0, value: 0, player: None };
     g.add_player_effect(item.controller, item.object, rule, Duration::EndOfTurn);
+    Ok(())
+}
+
+/// "The next time [something would happen to] target creature this turn, ... instead" (CR 611.2a, 614.1a): makes the first of the card's
+/// `granted_replacements` about the ability's only target, until end of turn. It names the object, so it does not follow a creature that
+/// leaves and returns (CR 400.7). Nothing happens to a target that is no longer legal (CR 608.2b). Debt of Loyalty and Kill-Suit
+/// Cultist print it.
+pub fn make_replacement_about_target_this_turn(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let Some(target) = crate::targets::object(g, item, 0) else { return Ok(()) };
+    let kind = EffectKind::Replacement { card: item.ability.card, index: 0, to: Target::None, into: Target::None, value: 0 };
+    g.add_effect(item.object, target, kind, Duration::EndOfTurn);
     Ok(())
 }
 
@@ -608,12 +651,26 @@ pub fn you_would_draw_from_nothing(q: &dyn Query, asker: &Asker, proposal: &Prop
     matches!(proposal, Proposal::Draw(d) if d.player == asker.controller && q.state().library_top(d.player).is_none())
 }
 
+/// "If you would roll one or more dice" (CR 614.1a, 706.6): the effect's controller. The rest, one die more and the lowest ignored, is
+/// `DiceRule`'s. Pixie Guide, Wyll, Blade of Frontiers and Barbarian Class print it.
+pub fn you_would_roll(_: &dyn Query, asker: &Asker, player: PlayerId) -> bool {
+    player == asker.controller
+}
+
 /// "... instead": the card is not drawn (CR 614.6), what the effect does in its place being its `then`. The `apply` of every
 /// replacement effect that replaces one draw (CR 121.6): Laboratory Maniac's, Notion Thief's, Thought Reflection's, dredge's.
 pub fn instead_of_drawing(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::Draw(d) = proposal {
         d.replaced = true;
     }
+}
+
+/// "... and you draw a card" (CR 614.6), the `then` of a replacement effect: the draw of its controller, which every draw replacement
+/// effect that has not yet had its opportunity at the event it replaced meets (CR 614.5). Notion Thief, Plagiarize and Leader,
+/// Super-Genius print it.
+pub fn you_draw_a_card(g: &mut dyn Game, asker: &Asker, _: &[Replaced]) -> Vec<Together> {
+    g.draw(asker.controller, 1);
+    Vec::new()
 }
 
 /// "If you would draw a card" (CR 121.6, 614.1a): one draw of the effect's controller, judged as it is about to be made
@@ -875,6 +932,14 @@ pub fn plus<const N: u32>(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     }
 }
 
+/// "... it deals that much damage minus `N` instead" (CR 614.1a): `N` less, and none is dealt where that leaves nothing. Lashknife
+/// Barrier and Benevolent Unicorn print it.
+pub fn minus<const N: u32>(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
+    if let Proposal::Damage(d) = proposal {
+        d.amount = d.amount.saturating_sub(N);
+    }
+}
+
 /// "... it deals double that damage instead" / "... twice that much damage instead" (CR 614.1a, 120.3): the damage about to be
 /// dealt is twice as much, still dealt by the same source to the same recipient (the rulings), once it has been divided or
 /// assigned among its recipients. Two such effects make it four times as much (CR 614.5), and the player or controller of the
@@ -899,22 +964,41 @@ pub fn damage_cant_be_prevented_and_is_replaced_this_turn(g: &mut dyn Game, item
 
 /// "If ... would deal damage ..., [do something] instead" (CR 614.1a, 614.6): the damage is not dealt, so there is no lifelink and no
 /// damage trigger. It is replaced, not prevented, so damage that can't be prevented is replaced all the same (CR 615.12). What is
-/// done instead is the replacement's `then`. Soul-Scar Mage and Force Bubble (counters instead) print it.
+/// done instead is the replacement's `then`. Soul-Scar Mage and Force Bubble (counters instead) and Crumbling
+/// Sanctuary (exiled cards instead) print it.
 pub fn damage_is_not_dealt(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::Damage(d) = proposal {
         d.amount = 0;
     }
 }
 
+/// "... instead that player mills that many cards" (CR 614.1a, 701.17a): the `then` of a replacement of damage to a player whose
+/// `apply` is `damage_is_not_dealt`. Szadek, Lord of Secrets and Undead Alchemist print it.
+pub fn that_player_mills_instead(_: &mut dyn Game, _: &Asker, damage: &[Replaced]) -> Vec<Together> {
+    damage
+        .iter()
+        .filter_map(|r| {
+            let Proposal::Damage(d) = r.before else { return None };
+            Some(Together::Mill { player: d.target.player()?, count: d.amount })
+        })
+        .collect()
+}
+
 /// "If a source would deal damage to a permanent or player" (CR 614.1a, 120.3): any source's damage, combat or not, to anything, once
-/// it is divided among its recipients (the rulings). Furnace of Rath and Dictate of the Twin Gods print it.
+/// it is divided among its recipients (the rulings). Furnace of Rath, Dictate of the Twin Gods and Ghosts of the Innocent print it.
 pub fn source_would_deal_damage(_: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Damage(_))
 }
 
+/// "If a spell would deal damage" (CR 112.1, 614.1a, 609.7): the source is on the stack as a spell - not a card in another zone, nor the
+/// source of an ability, nor a creature a spell tells to deal the damage. Benevolent Unicorn, Fire Servant and Harsh Judgment print it.
+pub fn a_spell_would_deal_damage(q: &dyn Query, _: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if q.state().obj(d.source).zone.is(ZoneKind::Stack))
+}
+
 /// "If a source you control would deal damage to a permanent or player" (CR 614.1a, 120.3): any source its controller controls, combat or
-/// not, to anything, once the damage is divided or assigned among its recipients (the rulings). City on Fire and Fiery Emancipation
-/// print it.
+/// not, to anything, once the damage is divided or assigned among its recipients (the rulings). City on Fire, Fiery Emancipation
+/// and Angrath's Marauders print it.
 pub fn source_you_control_would_deal_damage(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Damage(d) if q.controller(d.source) == asker.controller)
 }
@@ -926,8 +1010,13 @@ pub fn creature_you_control_would_deal_damage(q: &dyn Query, asker: &Asker, prop
     source_you_control_would_deal_damage(q, asker, proposal) && matches!(proposal, Proposal::Damage(d) if q.chars(d.source).is(CardType::Creature))
 }
 
-/// "... it deals `N` damage to [it] instead" (CR 614.1a): `N`, whatever it would have dealt. Divine Presence (3) and Forethought Amulet
-/// (2) print it.
+/// "If this creature would deal combat damage to a player" (CR 510.2, 614.1a): Charging Tuskodon and Szadek, Lord of Secrets print it.
+pub fn this_would_deal_combat_damage_to_a_player(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
+    matches!(proposal, Proposal::Damage(d) if d.combat && d.source == asker.source && d.target.player().is_some())
+}
+
+/// "... it deals `N` damage to [it] instead" (CR 614.1a): `N`, whatever it would have dealt. Divine Presence (3), Forethought Amulet
+/// (2) and Equal Treatment (2) print it.
 pub fn it_deals_this_much_damage_instead<const N: u32>(_: &dyn Query, _: &Asker, proposal: &mut Proposal) {
     if let Proposal::Damage(d) = proposal {
         d.amount = N;
@@ -949,8 +1038,8 @@ pub fn combat_damage_dealt_by_it(_: &dyn Query, _: &Asker, creature: ObjectId, p
     matches!(proposal, Proposal::Damage(d) if d.combat && d.source == creature)
 }
 
-/// [`double_that_damage`] for a lasting replacement effect a spell or ability made. Desperate Gambit and Impulsive Maneuvers print
-/// "it deals double that damage instead".
+/// [`double_that_damage`] for a lasting replacement effect a spell or ability made. Desperate Gambit, Impulsive Maneuvers and
+/// Blind Fury print "it deals double that damage instead".
 pub fn it_deals_double_that_damage(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &mut Proposal) {
     double_that_damage(q, asker, proposal);
 }
@@ -960,14 +1049,6 @@ pub fn it_deals_double_that_damage(q: &dyn Query, asker: &Asker, _: ObjectId, pr
 /// Insult // Injury and Quest for Pure Flame print it, with `it_deals_double_that_damage`.
 pub fn damage_from_a_source_you_control(q: &dyn Query, asker: &Asker, _: ObjectId, proposal: &Proposal) -> bool {
     matches!(proposal, Proposal::Damage(d) if q.controller(d.source) == asker.controller)
-}
-
-/// "If [this card] would be put into a graveyard from anywhere, reveal [it] and shuffle it into its owner's library instead"
-/// (CR 614.1a, 701.20a, 701.24a): whether this move is that. An ability that says where it functions functions there
-/// (CR 113.6b), so the replacement is `own_everywhere`: from a hand, a library, the stack and the battlefield alike, and only
-/// on the card's own move.
-fn this_would_be_put_into_a_graveyard(_: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
-    matches!(proposal, Proposal::ZoneChange(z) if z.to.is(ZoneKind::Graveyard) && z.object == asker.source)
 }
 
 /// "... reveal it and shuffle it into its owner's library instead."

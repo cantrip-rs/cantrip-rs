@@ -1,5 +1,5 @@
 use cantrip_api::*;
-use cantrip_mechanics::replacements::{plus_a_treasure, treasure_tokens_under_your_control};
+use cantrip_mechanics::replacements::{plus_a_treasure, treasure_tokens_you_would_create};
 use cantrip_mechanics::{effects, targets, tokens};
 use cantrip_oracle as oracle;
 
@@ -42,7 +42,7 @@ pub static CARD: CardDef = CardDef {
         ),
     ],
     replacements: &[plus_tokens(
-        treasure_tokens_under_your_control,
+        treasure_tokens_you_would_create,
         plus_a_treasure,
         "creates those tokens plus an additional Treasure token instead",
     )],

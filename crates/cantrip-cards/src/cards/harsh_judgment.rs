@@ -6,7 +6,7 @@ use cantrip_oracle as oracle;
 /// spell, of the color it has there; not a card in another zone, nor an ability's source.
 fn damage_to_you_by_a_spell_of_the_chosen_color(q: &dyn Query, asker: &Asker, proposal: &Proposal) -> bool {
     let Proposal::Damage(d) = proposal else { return false };
-    if !replacements::damage_to_you(q, asker, proposal) || !q.state().obj(d.source).zone.is(ZoneKind::Stack) {
+    if !replacements::damage_to_you(q, asker, proposal) || !replacements::a_spell_would_deal_damage(q, asker, proposal) {
         return false;
     }
     let spell = q.chars(d.source);

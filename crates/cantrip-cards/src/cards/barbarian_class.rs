@@ -1,12 +1,6 @@
 use cantrip_api::*;
-use cantrip_mechanics::{class, effects, statics, targets, triggers};
+use cantrip_mechanics::{class, effects, replacements, statics, targets, triggers};
 use cantrip_oracle as oracle;
-
-/// "If you would roll one or more dice" (CR 614.1a, 706.6): this Class's controller. The rest, one die more and the lowest ignored, is
-/// `DiceRule`'s.
-fn you_would_roll(_: &dyn Query, me: &Asker, player: PlayerId) -> bool {
-    player == me.controller
-}
 
 /// "Target creature you control gets +2/+0 and gains menace until end of turn" (CR 702.111).
 fn it_gets_two_power_and_menace(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
@@ -14,7 +8,7 @@ fn it_gets_two_power_and_menace(g: &mut dyn Game, item: &StackItem) -> Result<()
 }
 
 pub static CARD: CardDef = CardDef {
-    dice_rules: &[you_would_roll],
+    dice_rules: &[replacements::you_would_roll],
     abilities: &[
         class::level_two("{1}{R}", "{1}{R}: Level 2"),
         triggered(
