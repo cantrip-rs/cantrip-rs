@@ -1,0 +1,8 @@
+{
+  "name": "Emissary of Soulfire",
+  "manaCost": "{1}{W}{U}",
+  "type": "Creature — Djinn Monk",
+  "power": 1,
+  "toughness": 4,
+  "oracleText": "When this creature enters, you get {E}{E}{E} (three energy counters).\nPay {E}{E}: Put an exalted counter on target creature you control. Activate only as a sorcery. (Whenever a creature you control attacks alone, it gets +1/+1 until end of turn for each instance of exalted among permanents you control.)"
+}

@@ -1,0 +1,34 @@
+# With three energy Bot1 may not activate it in Bot2's turn, nor in its own declare attackers step, but may in its second main phase.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Emissary of Soulfire
+Memnite
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Emissary of Soulfire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Upkeep]
+! Bot1.Battlefield.Emissary of Soulfire.Activate(Bot1.Battlefield.Memnite)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Ornithopter > Bot2)
+! Bot1.Battlefield.Emissary of Soulfire.Activate(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Emissary of Soulfire.Activate(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 1
+Bot1.Battlefield.Memnite.Counters.Exalted = 1
