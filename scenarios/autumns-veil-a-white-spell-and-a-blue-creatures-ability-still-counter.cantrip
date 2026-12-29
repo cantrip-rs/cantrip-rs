@@ -1,0 +1,56 @@
+# Autumn's Veil speaks of blue or black spells alone: after it resolves, Lapse of Certainty, a white spell, counters Ornithopter,
+# and so does the ability of Glen Elendra Archmage, a blue creature, Sol Ring (the ruling: it has no effect on abilities).
+
+[Bot1 Deck]
+Forest
+Ornithopter
+Autumn's Veil
+Sol Ring
+Mox Emerald
+Forest x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Glen Elendra Archmage
+Black Lotus
+Mox Sapphire
+Lapse of Certainty
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Glen Elendra Archmage.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Autumn's Veil.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Lapse of Certainty.Cast(Stack.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Library.Top = Ornithopter
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Glen Elendra Archmage.Activate(Stack.Sol Ring)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald
+Bot1.Graveyard = Sol Ring; Autumn's Veil

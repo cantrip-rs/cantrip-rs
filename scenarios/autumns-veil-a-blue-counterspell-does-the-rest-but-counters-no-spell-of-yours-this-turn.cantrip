@@ -1,0 +1,78 @@
+# Autumn's Veil, cast in response to Dismiss: the Grizzly Bears it targets, cast before the Veil resolved, are not countered, and
+# Bot2 still draws; nor are the Llanowar Elves cast after it, by Counterspell. On turn 5 the effect has ended (CR 514.2): Counterspell counters
+# the second Grizzly Bears.
+
+[Bot1 Deck]
+Forest
+Forest
+Black Lotus
+Grizzly Bears
+Autumn's Veil
+Llanowar Elves
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Island
+Black Lotus
+Black Lotus
+Mox Sapphire
+Dismiss
+Counterspell
+Counterspell
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Dismiss.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Autumn's Veil.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Hand.Count = 4
+? Stack = Grizzly Bears
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Llanowar Elves)
+Bot2.Pass
+Bot1.Pass
+? Stack = Llanowar Elves
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Forest; Forest; Grizzly Bears; Llanowar Elves
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Pass
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Counterspell.Cast(Stack.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Forest; Forest; Grizzly Bears; Llanowar Elves
+Bot1.Graveyard = Grizzly Bears; Autumn's Veil; Black Lotus
+Bot2.Graveyard = Counterspell; Counterspell; Black Lotus; Dismiss; Black Lotus

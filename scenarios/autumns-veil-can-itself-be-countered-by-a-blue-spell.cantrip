@@ -1,0 +1,44 @@
+# Autumn's Veil has no effect until it resolves (the ruling): Bot2's Counterspell counters it, and then Unsummon returns Bot1's
+# Ornithopter.
+
+[Bot1 Deck]
+Gleemox
+Ornithopter
+Autumn's Veil
+Forest x20
+
+[Bot2 Deck]
+Gleemox x3
+Counterspell
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Autumn's Veil.Cast(Mana: short)
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Autumn's Veil.Cast
+Bot1.Pass
+Bot2.Battlefield.Gleemox#1.Activate(Color: Blue)
+Bot2.Battlefield.Gleemox#2.Activate(Color: Blue)
+Bot2.Hand.Counterspell.Cast(Stack.Autumn's Veil)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Autumn's Veil
+Bot1.Pass
+Bot2.Battlefield.Gleemox#3.Activate(Color: Blue)
+Bot2.Hand.Unsummon.Cast(Bot1.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox
+Bot1.Hand.Ornithopter.Subtypes = Thopter
