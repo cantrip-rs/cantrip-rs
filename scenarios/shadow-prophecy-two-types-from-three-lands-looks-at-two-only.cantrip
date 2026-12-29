@@ -1,0 +1,44 @@
+# Shadow Prophecy ({2}{B}): three lands, a Swamp and two Forests, but only two basic land types, so X is 2 and not the land count 3. It looks at
+# Island and Brainstorm, takes both into the hand, and leaves the third card, a Plains, on top of the library; the graveyard holds only the spell.
+
+[Bot1 Deck]
+Shadow Prophecy
+Swamp
+Forest
+Forest
+Plains
+Plains
+Plains
+Lightning Bolt
+Ponder
+Island
+Brainstorm
+Plains
+Plains x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest#1.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Shadow Prophecy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island; Brainstorm)
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 18
+Bot1.Hand = Plains; Plains; Plains; Lightning Bolt; Ponder; Island; Brainstorm
+Bot1.Graveyard = Shadow Prophecy
