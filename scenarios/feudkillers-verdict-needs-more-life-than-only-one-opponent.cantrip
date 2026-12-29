@@ -1,0 +1,35 @@
+# Three players: Bot2 starts at 40 life and Bot3 at 20. Feudkiller's Verdict takes Bot1 to 30, less than Bot2 but more than Bot3, and "more
+# life than an opponent" asks for one of them: Bot1 creates the 5/5 white Giant Warrior.
+
+[Life]
+Bot2: 40
+
+[Bot1 Deck]
+Black Lotus x2
+Feudkiller's Verdict
+Island x20
+
+[Bot2 Deck]
+Island x24
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Feudkiller's Verdict.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Turn = 1
+Bot1.Life = 30
+Bot1.Battlefield = Giant Warrior Token
+Bot1.Battlefield.Giant Warrior Token.Power = 5
+Bot1.Battlefield.Giant Warrior Token.Toughness = 5
+Bot1.Battlefield.Giant Warrior Token.Colors = White
+Bot1.Battlefield.Giant Warrior Token.Subtypes = Giant; Warrior

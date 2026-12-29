@@ -1,0 +1,52 @@
+# Feudkiller's Verdict ({4}{W}{W}) cast by Bot1 on turn 11 with six lands. Bot1 gains 10 (20 -> 30), which is more than Bot2's 20,
+# so Bot1 gets a 5/5 white Giant Warrior token. Bot2 stays at 20.
+
+[Bot1 Deck]
+Plains x2
+Feudkiller's Verdict
+Island x4
+Island x16
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T11 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Island#3.Activate
+Bot1.Battlefield.Island#4.Activate
+Bot1.Hand.Feudkiller's Verdict.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 30
+? Bot1.Battlefield.Giant Warrior Token.Power = 5
+
+[Expect]
+Turn = 11
+Bot1.Life = 30
+Bot2.Life = 20
+Bot1.Battlefield.Giant Warrior Token.Power = 5
+Bot1.Battlefield.Giant Warrior Token.Toughness = 5
