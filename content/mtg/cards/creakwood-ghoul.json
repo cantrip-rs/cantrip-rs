@@ -1,0 +1,8 @@
+{
+  "name": "Creakwood Ghoul",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Plant Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "{B/G}{B/G}: Exile target card from a graveyard. You gain 1 life."
+}

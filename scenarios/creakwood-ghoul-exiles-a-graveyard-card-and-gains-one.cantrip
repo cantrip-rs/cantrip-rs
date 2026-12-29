@@ -1,0 +1,48 @@
+# Black Lotus is sacrificed for BBB and goes to Bot1's graveyard. Creakwood Ghoul (4B) is cast with the Lotus, Mox Jet, Pearl, Sapphire
+# and Emerald; the two left over pay {B/G}{B/G} to exile Black Lotus from the graveyard and gain 1 (20 -> 21).
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Black Lotus
+Creakwood Ghoul
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Creakwood Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Creakwood Ghoul.Activate(Bot1.Graveyard.Black Lotus)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 21
+Bot2.Life = 20
+Exile = Black Lotus
+Bot1.Graveyard =

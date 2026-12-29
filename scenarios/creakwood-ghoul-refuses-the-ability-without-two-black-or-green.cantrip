@@ -1,0 +1,36 @@
+# Creakwood Ghoul is cast with exactly five mana (Black Lotus BBB, Mox Jet, Mox Emerald), so nothing is left for {B/G}{B/G}. The
+# ability is refused for lack of mana: Bot1 stays at 20 and Black Lotus stays in the graveyard.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Black Lotus
+Creakwood Ghoul
+Island x20
+
+[Bot2 Deck]
+Island x27
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Creakwood Ghoul.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Creakwood Ghoul.Activate(Bot1.Graveyard.Black Lotus; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Black Lotus
