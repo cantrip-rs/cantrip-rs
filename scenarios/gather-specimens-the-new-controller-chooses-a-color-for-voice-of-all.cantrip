@@ -1,0 +1,44 @@
+# Bot2's Voice of All enters under Bot1's control because of Gather Specimens. Bot1 makes the choice "as this creature
+# enters" (CR 614.12a) and chooses white.
+
+[Bot1 Deck]
+Black Lotus x2
+Gather Specimens
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Voice of All
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Voice of All.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gather Specimens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Colors(White)
+[T2 Bot2.Main2]
+
+[Expect]
+Bot1.Battlefield = Voice of All
+Bot1.Battlefield.Voice of All.ProtectionFrom = White

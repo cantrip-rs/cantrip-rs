@@ -1,0 +1,35 @@
+# Bot2's Memnite is on the battlefield before Gather Specimens resolves and stays Bot2's. Dryad Arbor, a land
+# creature, isn't cast, but it enters too: played after the Specimens it is Bot1's.
+
+[Bot1 Deck]
+Black Lotus x2
+Gather Specimens
+Island x20
+
+[Bot2 Deck]
+Memnite
+Dryad Arbor
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gather Specimens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Dryad Arbor.Play
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield = Dryad Arbor

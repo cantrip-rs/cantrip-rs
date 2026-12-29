@@ -1,0 +1,47 @@
+# On turn 2 Bot1 casts Gather Specimens, and then Bot2 does. Bot2's Memnite would enter under Bot2's control: Bot1's
+# effect makes that Bot1's, and then Bot2's effect applies, since the Memnite would now enter under an opponent of
+# Bot2. Each applies once (CR 614.5): Memnite is Bot2's.
+
+[Bot1 Deck]
+Black Lotus x2
+Gather Specimens
+Island x20
+
+[Bot2 Deck]
+Black Lotus x2
+Gather Specimens
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Gather Specimens.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gather Specimens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield = Memnite
+Bot1.Battlefield.Count = 0

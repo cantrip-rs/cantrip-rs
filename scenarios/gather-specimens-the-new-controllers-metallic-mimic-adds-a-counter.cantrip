@@ -1,0 +1,46 @@
+# Bot1 has a Metallic Mimic with Elf chosen. Bot2's Elvish Visionary enters under Bot1's control and so with an
+# additional +1/+1 counter: whose control it enters under is settled first (CR 616.1b).
+
+[Bot1 Deck]
+Black Lotus x3
+Metallic Mimic
+Gather Specimens
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Elvish Visionary
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Metallic Mimic.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Elvish Visionary.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Gather Specimens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Elvish Visionary.Counters.PlusOnePlusOne = 1
