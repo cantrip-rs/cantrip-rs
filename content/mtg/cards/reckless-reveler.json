@@ -1,0 +1,8 @@
+{
+  "name": "Reckless Reveler",
+  "manaCost": "{1}{R}",
+  "type": "Creature — Satyr",
+  "power": 2,
+  "toughness": 1,
+  "oracleText": "{R}, Sacrifice this creature: Destroy target artifact."
+}
