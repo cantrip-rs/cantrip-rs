@@ -1,0 +1,34 @@
+# Roaring Earth: the channel ability targets "land you control". With {G}{G} ready for X = 0, a Mox Emerald is refused as the
+# target and nothing is spent; Bot1's Island is legal, becomes a 0/0 creature and dies (CR 704.5f).
+
+[Bot1 Deck]
+Roaring Earth
+Mox Emerald
+Mox Emerald
+Island
+Island
+Island
+Island
+Island
+Island
+Mountain
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Emerald#2.Activate
+! Bot1.Hand.Roaring Earth.Activate(X: 0; Bot1.Battlefield.Mox Emerald#2)
+? Bot1.Hand.Count = 4
+Bot1.Hand.Roaring Earth.Activate(X: 0; Bot1.Battlefield.Island)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Graveyard = Island; Roaring Earth

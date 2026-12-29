@@ -1,0 +1,52 @@
+# Roaring Earth's channel adds Spirit to a land that is already a creature with its own type (CR 205.1b): Great Hall of the
+# Biblioplex is animated on turn 1 as a 2/4 Wizard ("It's still a land", so it keeps its subtypes). Roaring Earth's channel with X 1
+# on turn 3 makes it a 0/0 Spirit creature that keeps Wizard beside Spirit, and gets one +1/+1 counter, so it is 1/1. The Forest
+# for {G} is drawn on turn 3, and Mox Emerald supplies the other {G}.
+
+[Bot1 Deck]
+Great Hall of the Biblioplex
+Mox Emerald
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Mox Ruby
+Roaring Earth
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Great Hall of the Biblioplex.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Battlefield.Mox Ruby#3.Activate
+Bot1.Battlefield.Mox Ruby#4.Activate
+Bot1.Battlefield.Great Hall of the Biblioplex.Activate(Ability: {5})
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Great Hall of the Biblioplex.Subtypes = Wizard
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Roaring Earth.Activate(X: 1; Bot1.Battlefield.Great Hall of the Biblioplex)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Great Hall of the Biblioplex.Power = 1
+? Bot1.Battlefield.Great Hall of the Biblioplex.Toughness = 1
+? Bot1.Battlefield.Great Hall of the Biblioplex.Types = Land; Creature
+? Bot1.Battlefield.Great Hall of the Biblioplex.Subtypes = Spirit; Wizard
+
+[Expect]
+Bot1.Battlefield.Great Hall of the Biblioplex.Power = 1
