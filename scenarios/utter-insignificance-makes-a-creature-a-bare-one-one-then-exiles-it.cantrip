@@ -1,0 +1,91 @@
+# Utter Insignificance, cast at instant speed with flash: Bot2's Serra Angel loses flying and vigilance and is base 1/1.
+# Square Up's 4/4 is overwritten by it when earlier and overwrites it when later (ruling). A later Jump gives it flying (ruling 2024-06-07); Snakeskin Veil's +1/+1 counter and Giant Growth apply over the base 1/1.
+# {2}{C}: Sol Ring's {C}{C} and a Mox pay it, and the Angel is exiled.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Sol Ring
+Utter Insignificance
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Serra Angel
+Square Up
+Jump
+Snakeskin Veil
+Giant Growth
+Square Up
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.Main2]
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Square Up.Cast(Serra Angel)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Utter Insignificance.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Turn = 2
+? Bot2.Battlefield.Serra Angel.Power = 1
+? Bot2.Battlefield.Serra Angel.Toughness = 1
+? Bot2.Battlefield.Serra Angel.Keywords = (absent)
+? Bot1.Battlefield.Utter Insignificance.Subtypes = Aura
+[T8 Bot2.Main1]
+Bot2.Battlefield.Black Lotus.Activate(Color: U)
+Bot2.Hand.Jump.Cast(Serra Angel)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Square Up.Cast(Serra Angel)
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: G)
+Bot2.Hand.Snakeskin Veil.Cast(Serra Angel)
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Giant Growth.Cast(Serra Angel)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Serra Angel.Keywords = Flying; Hexproof
+? Bot2.Battlefield.Serra Angel.Power = 8
+? Bot2.Battlefield.Serra Angel.Toughness = 8
+[T9 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sol Ring.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Utter Insignificance.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Exile = Serra Angel
+Bot1.Mana =

@@ -1,0 +1,45 @@
+# A Shock's 2 damage doesn't kill Bot2's Serra Angel (4/4), but Utter Insignificance flashed in makes her 1/1 and she dies
+# with it (ruling 2024-06-07).
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Black Lotus
+Shock
+Utter Insignificance
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Battlefield.Black Lotus.Activate(Color: W)
+Bot2.Hand.Serra Angel.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Serra Angel.Damage = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: U)
+Bot1.Hand.Utter Insignificance.Cast(Bot2.Battlefield.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard.Serra Angel.Colors = White
+Bot1.Graveyard.Utter Insignificance.Colors = Blue
