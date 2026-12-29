@@ -1,0 +1,61 @@
+# Zektar Shrine Expedition: a land Bot1 plays on each of three later turns puts a quest counter on it (landfall, CR 603.2). Three
+# counters are removed with the sacrifice (cost, CR 602.2b, 701.21a); the 7/1 Elemental with trample and haste it makes attacks that
+# turn for 7 (CR 702.10b, 702.19b) and is exiled at the beginning of the next end step (CR 603.7).
+
+[Bot1 Deck]
+Mox Ruby
+Zektar Shrine Expedition
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zektar Shrine Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Accept
+? Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Accept
+? Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = 2
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.Main1]
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Accept
+? Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = 3
+Bot1.Battlefield.Zektar Shrine Expedition.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elemental Token.Power = 7
+? Bot1.Battlefield.Elemental Token.Toughness = 1
+? Bot1.Battlefield.Elemental Token.Colors = Red
+? Bot1.Battlefield.Elemental Token.Keywords = Haste; Trample
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Elemental Token > Bot2)
+[T7 Bot1.End]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot2.Life = 13
+Bot1.Battlefield.Elemental Token = (absent)
+Bot1.Graveyard = Zektar Shrine Expedition

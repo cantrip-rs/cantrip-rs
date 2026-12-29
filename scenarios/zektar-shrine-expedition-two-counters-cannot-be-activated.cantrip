@@ -1,0 +1,42 @@
+# Zektar Shrine Expedition: with two quest counters the sacrifice cost of three counters cannot be paid, so the activation is
+# refused and the enchantment stays on the battlefield with its two counters (CR 118.3, 602.2b).
+
+[Bot1 Deck]
+Mox Ruby
+Zektar Shrine Expedition
+Mountain x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Zektar Shrine Expedition.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Accept
+? Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = 1
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Accept
+? Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = 2
+! Bot1.Battlefield.Zektar Shrine Expedition.Activate(Cost: short)
+? Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 20
+Bot1.Battlefield.Zektar Shrine Expedition.Counters.Quest = 2
