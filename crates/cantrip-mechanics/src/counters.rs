@@ -148,7 +148,10 @@ fn shares_after(
 fn choose_share(
     g: &mut dyn Game, controller: PlayerId, source: ObjectId, among: &[ObjectId], kind: CounterKind, count: select::Count,
 ) -> Result<Option<ObjectId>, Suspend> {
-    let rule = select::Selection::of(count, &[select::CREATURE]).called("creature");
+    // `among` is what the effect may choose from, filtered by the caller: creatures, or Invoke Justice's "creatures and/or Vehicles"
+    // (CR 301.7a), an uncrewed Vehicle being no creature.
+    let called = if among.iter().all(|&id| g.chars(id).is(CardType::Creature)) { "creature" } else { "creature or Vehicle" };
+    let rule = select::Selection::of(count, &[]).called(called);
     Ok(choose::select(g, controller, source, Purpose::PutCounters(kind, 1), among.to_vec(), rule)?.first().copied())
 }
 
