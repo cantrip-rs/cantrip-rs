@@ -1,0 +1,21 @@
+# "This land enters tapped." (CR 614.1d): on its play turn the Station cannot be tapped for mana (the refusal). On turn 3 it is untapped
+# and taps for {B}; the other colour, {R}, is the next scenario.
+
+[Bot1 Deck]
+Tramway Station
+Island x19
+
+[Bot2 Deck]
+Swamp x15
+
+[Actions]
+Bot1.Hand.Tramway Station.Play
+? Bot1.Battlefield.Tramway Station.Tapped = true
+! Bot1.Battlefield.Tramway Station.Activate(Ability: Add; Color: Black)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Tramway Station.Activate(Ability: Add; Color: Black)
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Tramway Station.Tapped = true
+Bot1.Mana = {B}
