@@ -1,0 +1,36 @@
+# The {X} of a permanent's mana cost is 0 (CR 202.3e, the ruling of 2018-07-13): Bot2's Stonecoil Serpent, cast for X = 1, has mana value 0
+# and is refused. Its Bonesplitter, mana value 1, is exiled.
+
+[Bot1 Deck]
+Gleemox
+Isolate
+Island x30
+
+[Bot2 Deck]
+Gleemox x2
+Stonecoil Serpent
+Bonesplitter
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot2.Hand.Stonecoil Serpent.Cast(X: 1)
+Bot1.Pass
+Bot2.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot2.Hand.Bonesplitter.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot2.Battlefield.Stonecoil Serpent.Power = 1
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+! Bot1.Hand.Isolate.Cast(Bot2.Battlefield.Stonecoil Serpent)
+Bot1.Hand.Isolate.Cast(Bot2.Battlefield.Bonesplitter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Exile = Bonesplitter
