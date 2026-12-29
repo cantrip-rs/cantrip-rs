@@ -1,0 +1,64 @@
+# Invincible Hymn: twenty-eight cards are left in Bot1's library, so its life total of 20 becomes 28, a gain of life (CR 119.5) that gives
+# Ajani's Pridemate its counter. Bot2's life doesn't change. {6}{W}{W} is not paid with one white.
+
+[Bot1 Deck]
+Gleemox x5
+Ajani's Pridemate
+Invincible Hymn
+Gleemox
+Gleemox
+Gleemox
+Gleemox
+Island x28
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Hand.Ajani's Pridemate.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T5 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+[T7 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+! Bot1.Hand.Invincible Hymn.Cast(Mana: short)
+[T9 Bot1.Main1]
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#6.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#7.Activate(Color: White)
+Bot1.Battlefield.Gleemox#8.Activate(Color: White)
+Bot1.Hand.Invincible Hymn.Cast
+? Bot1.Mana =
+? Bot1.Library.Count = 28
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 28
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 9
+Bot1.Life = 28
+Bot2.Life = 20
+Bot1.Battlefield.Ajani's Pridemate.Counters.PlusOnePlusOne = 1
