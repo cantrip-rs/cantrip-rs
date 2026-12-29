@@ -1,0 +1,60 @@
+# Astarion's Thirst: X is the power of the creature exiled, as last known: Bot2's Hill Giant is 6 after Giant Growth, so Bot1's
+# commander Isamaru gets six counters. Memnite, no commander, gets none.
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Jet
+Astarion's Thirst
+Memnite
+Swamp x14
+
+[Bot2 Deck]
+Mox Emerald
+Black Lotus
+Hill Giant
+Giant Growth
+Mountain x14
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Astarion's Thirst.Cast(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Giant Growth.Cast(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Hill Giant.Power = 6
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = (absent)
+Exile = Hill Giant
