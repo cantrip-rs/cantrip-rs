@@ -1,0 +1,72 @@
+# Plant Tadpoles with X = 0 taps nothing. Hill Giant, tapped from attacking, is targeted by the Harvester's trigger and untapped by
+# Twiddle in response: no longer a legal target, it stays face up (CR 608.2b). The untapped
+# Harvester and a tapped Goblin token can't be targeted at all.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Mox Sapphire
+Illithid Harvester
+Island x24
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Hill Giant
+Twiddle
+Mox Ruby
+Krenko's Command
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Hand.Illithid Harvester.Cast(X: 0; Ability: Plant Tadpoles)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Krenko's Command.Cast
+[T4 Bot2.Main1]
+Bot2.Attack(Hill Giant; Goblin Token#1)
+[T5 Bot1.Main1]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+Bot1.Exile.Illithid Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Illithid Harvester)
+! Bot1.Target(Bot2.Battlefield.Goblin Token#1)
+Bot1.Target(Bot2.Battlefield.Hill Giant)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Twiddle.Cast(Bot2.Battlefield.Hill Giant)
+Bot2.Pass
+Bot1.Pass
+Bot2.Modes(Untap)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Hill Giant.Power = 3
+Bot2.Battlefield.Hill Giant.Tapped = false
+Stack.Count = 0
