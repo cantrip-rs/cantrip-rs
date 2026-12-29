@@ -1,0 +1,38 @@
+# Surge of Righteousness (CR 701.8, 119.3) cast by Bot1 on turn 4, while Bot2's black Gravecrawler is attacking Bot1: it is destroyed and Bot1
+# gains 2 (20 -> 22). Bot2 stays at 20 and the attacker deals no damage. Bot1 pays {1}{W} from two Plains that did not tap on turn 3.
+
+[Bot1 Deck]
+Plains x2
+Surge of Righteousness
+Island x20
+
+[Bot2 Deck]
+Swamp x4
+Gravecrawler
+Island x19
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Battlefield.Swamp#1.Activate
+Bot2.Hand.Gravecrawler.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Gravecrawler > Bot1)
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Surge of Righteousness.Cast(Gravecrawler)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 20
+Bot1.Graveyard = Surge of Righteousness
+Bot2.Graveyard = Gravecrawler
