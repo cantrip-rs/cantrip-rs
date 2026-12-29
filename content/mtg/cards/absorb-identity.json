@@ -1,0 +1,6 @@
+{
+  "name": "Absorb Identity",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "Return target creature to its owner's hand. You may have Shapeshifters you control become copies of that creature until end of turn."
+}
