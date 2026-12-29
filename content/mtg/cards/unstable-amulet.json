@@ -1,0 +1,6 @@
+{
+  "name": "Unstable Amulet",
+  "manaCost": "{1}{R}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, you get {E}{E} (two energy counters).\nWhenever you cast a spell from anywhere other than your hand, this artifact deals 1 damage to each opponent.\n{T}, Pay {E}{E}: Exile the top card of your library. You may play it until you exile another card with this artifact."
+}
