@@ -1,0 +1,62 @@
+# With four energy the last ability is one short. With five it can't target Shock's card or a card in Bot2's graveyard, and returns Black Lotus to
+# the battlefield tapped.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Dr. Madison Li
+Ornithopter
+Memnite
+Phyrexian Walker
+Black Lotus
+Shock
+Shield Sphere
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Dr. Madison Li.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Phyrexian Walker.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 4
+! Bot1.Battlefield.Dr. Madison Li.Activate(Bot1.Graveyard.Black Lotus; Ability: Return target artifact; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T7 Bot1.Main1]
+Bot1.Hand.Shield Sphere.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Energy = 5
+! Bot1.Battlefield.Dr. Madison Li.Activate(Bot1.Graveyard.Shock; Ability: Return target artifact)
+! Bot1.Battlefield.Dr. Madison Li.Activate(Bot2.Graveyard.Black Lotus; Ability: Return target artifact)
+Bot1.Battlefield.Dr. Madison Li.Activate(Bot1.Graveyard.Black Lotus; Ability: Return target artifact)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Energy = 0
+Bot1.Battlefield.Black Lotus.Tapped = true
