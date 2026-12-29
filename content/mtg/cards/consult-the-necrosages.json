@@ -1,0 +1,6 @@
+{
+  "name": "Consult the Necrosages",
+  "manaCost": "{1}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Choose one —\n• Target player draws two cards.\n• Target player discards two cards."
+}

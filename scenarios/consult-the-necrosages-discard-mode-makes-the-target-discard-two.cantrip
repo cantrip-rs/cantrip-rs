@@ -1,0 +1,37 @@
+# Consult the Necrosages, second mode, aimed at Bot2: Bot2 chooses two cards to discard (CR 700.2, 701.9a). Mox Sapphire, Mox Jet and a Swamp pay {1}{U}{B}.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Swamp
+Consult the Necrosages
+Swamp x17
+
+[Bot2 Deck]
+Plains
+Mountain
+Forest
+Island
+Grizzly Bears
+Lightning Bolt
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Consult the Necrosages.Cast
+Bot1.Modes(Target player discards two cards)
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Plains; Mountain)
+
+[Expect]
+Bot1.Graveyard = Consult the Necrosages
+Bot2.Graveyard.Count = 2
+Bot2.Hand.Count = 5

@@ -1,0 +1,30 @@
+# Consult the Necrosages, first mode, aimed at its caster: the target player draws two cards (CR 121.1). Bot1 starts with 3 cards after casting, and draws 2.
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Swamp
+Consult the Necrosages
+Swamp x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Consult the Necrosages.Cast
+Bot1.Modes(Target player draws two cards)
+Bot1.Target(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Consult the Necrosages
+Bot1.Hand.Count = 5
+Bot2.Hand.Count = 7
