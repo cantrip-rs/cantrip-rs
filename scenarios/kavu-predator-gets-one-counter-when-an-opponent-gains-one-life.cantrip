@@ -1,0 +1,39 @@
+# Kavu Predator (CR 119.3): "that many" for a gain of exactly 1 life is one counter. Bot2's Soul Warden sees Bot1's Ornithopter enter and Bot2
+# gains 1 life, so the Predator is a 3/3.
+
+[Bot1 Deck]
+Black Lotus
+Kavu Predator
+Ornithopter
+Island x20
+
+[Bot2 Deck]
+Plains
+Soul Warden
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Kavu Predator.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Plains.Play
+Bot2.Battlefield.Plains.Activate
+Bot2.Hand.Soul Warden.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 21
+Bot1.Battlefield.Kavu Predator.Power = 3
+Bot1.Battlefield.Kavu Predator.Toughness = 3
+Bot1.Battlefield.Kavu Predator.Counters.PlusOnePlusOne = 1
