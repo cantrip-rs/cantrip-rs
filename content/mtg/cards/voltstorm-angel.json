@@ -1,0 +1,11 @@
+{
+  "name": "Voltstorm Angel",
+  "manaCost": "{3}{W}{W}",
+  "type": "Creature — Angel",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Flying\nWhen this creature enters, you get {E}{E}{E} (three energy counters).\nAt the beginning of combat on your turn, you may pay {E}{E}. When you do, choose one —\n• This creature gains vigilance and lifelink until end of turn.\n• Other creatures you control get +1/+1 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}
