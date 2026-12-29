@@ -1,0 +1,46 @@
+# Sorcerer's Broom: a Black Lotus sacrificed for mana is another permanent sacrificed, and {3} from the Lotus itself pays for
+# a token copy (CR 118.12, 707.2), leaving the pool empty. The second Lotus triggers both Brooms (CR 603.2): one ability is
+# not paid for, the other makes a third Broom.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sorcerer's Broom
+Black Lotus
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sorcerer's Broom.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Battlefield.Sorcerer's Broom#1.Token = (absent)
+? Bot1.Battlefield.Sorcerer's Broom#2.Token = true
+? Bot1.Battlefield.Sorcerer's Broom#2.Power = 2
+? Bot1.Mana =
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Triggers(Sorcerer's Broom; Sorcerer's Broom)
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+? Bot1.Mana =
+
+[Expect]
+Bot1.Battlefield.Sorcerer's Broom#3.Token = true
+Bot1.Battlefield.Sorcerer's Broom#4 = (absent)

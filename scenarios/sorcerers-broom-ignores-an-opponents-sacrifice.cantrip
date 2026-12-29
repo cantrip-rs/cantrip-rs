@@ -1,0 +1,28 @@
+# Sorcerer's Broom: "Whenever you sacrifice" (CR 603.2): Bot2's Black Lotus, sacrificed on turn 2, sets nothing off, and with
+# no permanent of Bot1's sacrificed there is one Broom.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sorcerer's Broom
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sorcerer's Broom.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+? Bot2.Mana = {G}{G}{G}
+? Stack.Count = 0
+
+[Expect]
+Bot2.Graveyard = Black Lotus
+Bot1.Battlefield.Sorcerer's Broom#2 = (absent)

@@ -1,0 +1,50 @@
+# Sorcerer's Broom: "another" leaves the Broom itself out (CR 109.5), so sacrificed to Viscera Seer it sets nothing off. A
+# Memnite was sacrificed first, and that ability, still on the stack, copies the Broom as it last was on the battlefield (CR
+# 608.2h).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Sorcerer's Broom
+Mox Jet
+Viscera Seer
+Memnite
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Variant]
+Bot1: hand 8; maximum 8
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sorcerer's Broom.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Viscera Seer.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Memnite)
+? Stack.Count = 2
+Bot1.Battlefield.Viscera Seer.Activate(Sacrifice: Sorcerer's Broom)
+? Stack.Count = 3
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Count = 2
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Pass
+Bot2.Pass
+Bot1.PayCost
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Sorcerer's Broom.Token = true
+Bot1.Graveyard = Black Lotus; Sorcerer's Broom; Memnite
