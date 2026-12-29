@@ -1,0 +1,56 @@
+# Rambunctious Mutt {3}{W}{W} destroys target artifact or enchantment an opponent controls: Bot1's own Mox Pearl and Bot2's
+# Savannah Lions are refused, Bot2's Glorious Anthem (not its Mox Ruby) is taken.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Mox Pearl
+Rambunctious Mutt
+Plains x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Glorious Anthem
+Savannah Lions
+Plains x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Glorious Anthem.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Rambunctious Mutt.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Battlefield.Mox Pearl#1)
+! Bot1.Target(Bot2.Battlefield.Savannah Lions)
+Bot1.Target(Bot2.Battlefield.Glorious Anthem)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Glorious Anthem; Black Lotus
+Bot2.Battlefield.Mox Ruby.Tapped = false
+Bot1.Battlefield.Rambunctious Mutt.Power = 3
+Bot1.Battlefield.Rambunctious Mutt.Toughness = 4
+Bot1.Battlefield.Rambunctious Mutt.Subtypes = Dog

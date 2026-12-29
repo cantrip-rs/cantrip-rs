@@ -1,0 +1,48 @@
+# Silver-Inlaid Dagger's "Human" is a creature type word (CR 612.2). Artificial Evolution changes it to "Construct":
+# Memnite, a Construct, gets +2/+0 and the additional +1/+0, so it is 4/1.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Silver-Inlaid Dagger
+Memnite
+Artificial Evolution
+Plains x14
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Silver-Inlaid Dagger.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Silver-Inlaid Dagger)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Human)
+Bot1.Modes(Construct)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Silver-Inlaid Dagger.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Memnite.Toughness = 1

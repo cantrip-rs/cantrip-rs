@@ -1,0 +1,45 @@
+# Fell the Pheasant on Bot2's Ornithopter; Bot2 Lightning Bolts it in response. The single target is illegal on resolution, so
+# the spell does nothing and makes no Food (CR 608.2b).
+
+[Bot1 Deck]
+Fell the Pheasant
+Mox Emerald
+Plains
+Forest x6
+[Bot2 Deck]
+Ornithopter
+Mountain
+Lightning Bolt
+Island x17
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Fell the Pheasant.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+
+? Bot1.Battlefield = Forest; Mox Emerald; Plains
+? Bot1.Graveyard = Fell the Pheasant
+? Bot2.Graveyard = Ornithopter; Lightning Bolt
+
+[Expect]
+Bot1.Battlefield = Forest; Mox Emerald; Plains
+Bot1.Graveyard = Fell the Pheasant
+Bot2.Graveyard = Ornithopter; Lightning Bolt

@@ -1,0 +1,11 @@
+{
+  "name": "Shriekgeist",
+  "manaCost": "{1}{U}",
+  "type": "Creature — Spirit",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "Flying\nWhenever this creature deals combat damage to a player, that player mills two cards.",
+  "keywords": [
+    "Flying"
+  ]
+}

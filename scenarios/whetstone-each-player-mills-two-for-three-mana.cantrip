@@ -1,0 +1,59 @@
+# Whetstone: "{3}: Each player mills two cards." Cast with three Moxen (cost {3}); the activation is paid by two Moxen
+# and then a land, because two mana is refused. Bot1 mills Forest and Island (Island is milled last, so it lies on top);
+# Bot2 mills Plains and Swamp. Each player mills their own top two cards.
+
+[Bot1 Deck]
+Whetstone
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Mox Pearl
+Mox Emerald
+Island
+Forest
+Island
+Swamp
+Plains
+Island x10
+
+[Bot2 Deck]
+Island x7
+Plains
+Swamp
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Whetstone.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Whetstone.Activate(Cost: short)
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Whetstone.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Graveyard = Island; Forest
+Bot1.Library.Count = 12
+Bot2.Graveyard = Swamp; Plains
+Bot2.Library.Count = 11
+Result = InProgress

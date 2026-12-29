@@ -1,0 +1,39 @@
+# White Glove Gourmand enters on turn 7 and creates two 1/1 white Human Soldier tokens (CR 603.2, 111.1). No other Human died this
+# turn, so its end-step trigger (CR 603.4) makes no Food: the Battlefield holds the Gourmand and two Soldiers, and no Food token.
+
+[Bot1 Deck]
+Plains
+Swamp
+Island
+Island
+White Glove Gourmand
+Island x16
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.White Glove Gourmand.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token = (absent)
+[T8 Bot2.Main1]
+
+? Bot1.Battlefield.White Glove Gourmand.Power = 2
+? Bot1.Battlefield.Human Soldier Token#1.Power = 1
+? Bot1.Battlefield.Human Soldier Token#1.Colors = White
+? Bot1.Battlefield.Human Soldier Token#2.Power = 1
+? Bot1.Battlefield.Human Soldier Token#3 = (absent)
+? Bot1.Battlefield.Food Token = (absent)

@@ -1,0 +1,43 @@
+# Kozilek's Sentinel: each colorless spell cast is its own trigger (CR 603.2), so Bot1 casting Mox Emerald and then Mox Jet on T3 gives two
+# separate +1/+0 pumps: Power 1 becomes 2, then 3. Both pumps end at the cleanup step, so the Sentinel is back to 1 on T5.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Mox Jet
+Kozilek's Sentinel
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Kozilek's Sentinel.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kozilek's Sentinel.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Kozilek's Sentinel.Power = 3
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Kozilek's Sentinel.Power = 1
+Bot1.Battlefield.Kozilek's Sentinel.Toughness = 4
+Bot1.Battlefield.Count = 5

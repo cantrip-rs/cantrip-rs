@@ -1,0 +1,6 @@
+{
+  "name": "Pennon Blade",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Equipped creature gets +1/+1 for each creature you control.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)"
+}

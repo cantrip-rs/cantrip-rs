@@ -1,0 +1,36 @@
+# Solemn Offering: "Destroy target artifact or enchantment. You gain 4 life." A sorcery cast on Bot1's turn 5 with three Plains
+# destroys Bot2's Mox Pearl and gains 4 (20 -> 24).
+
+[Bot1 Deck]
+Plains
+Solemn Offering
+Plains x2
+Plains x20
+
+[Bot2 Deck]
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Solemn Offering.Cast(Bot2.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot2.Battlefield.Count = 0

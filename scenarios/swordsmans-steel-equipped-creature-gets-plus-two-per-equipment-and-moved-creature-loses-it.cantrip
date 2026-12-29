@@ -1,0 +1,84 @@
+# Swordsman's Steel: cast on turn 1 with four moxes; its enters-trigger draws one card (it is the only Equipment). Turn
+# 3 Equip {3} onto Memnite: one Equipment you control (Bot2's Infiltration Lens is not yours), so +2/+2 (Memnite 3/3).
+# Turn 5 Equip {3} onto Ornithopter: the Steel leaves Memnite, which is back to 1/1, and Ornithopter (0/2) becomes 2/4.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Swordsman's Steel
+Memnite
+Ornithopter
+Plains x13
+
+[Bot2 Deck]
+Mox Jet
+Infiltration Lens
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Swordsman's Steel.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Plains.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Infiltration Lens.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Swordsman's Steel.Activate(Ability: Equip {3}; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swordsman's Steel.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 3
+? Bot1.Battlefield.Memnite.Toughness = 3
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Swordsman's Steel.Activate(Ability: Equip {3}; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Swordsman's Steel.AttachedTo = Ornithopter
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 2
+? Bot1.Battlefield.Ornithopter.Toughness = 4
+
+[Expect]
+Bot1.Battlefield.Swordsman's Steel.AttachedTo = Ornithopter
+Bot1.Life = 20
+Bot2.Life = 20

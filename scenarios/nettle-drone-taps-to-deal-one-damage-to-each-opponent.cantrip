@@ -1,0 +1,41 @@
+# Nettle Drone (devoid, CR 702.114a, {2}{R}, 3/1): "{T}: This creature deals 1 damage to each opponent." Cast on T1 with Mountain and two
+# Moxen; on T3 its {T} ping takes Bot2 from 20 to 19. A second {T} is refused because the Drone is tapped (CR 602.2), and the Drone is colorless.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Nettle Drone
+Memnite
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Nettle Drone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nettle Drone.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+! Bot1.Battlefield.Nettle Drone.Activate(Cost: short)
+
+[Expect]
+Bot1.Battlefield.Nettle Drone.Tapped = true
+Bot2.Life = 19
+Bot1.Battlefield.Nettle Drone.Colors = (absent)
+Bot1.Battlefield.Nettle Drone.Power = 3
+Bot1.Battlefield.Nettle Drone.Toughness = 1

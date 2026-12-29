@@ -1,0 +1,50 @@
+# Kozilek's Translator ({4}{B}, devoid CR 702.114a): "Pay 1 life: Add {C}. Activate only once each turn" (CR 605.1a, 605.3).
+# Bot1 casts the Translator on T3 with Swamp, three Moxes and Island (five mana). On T5 it pays 1 life for {C} and a second activation
+# in the same turn is refused. Life is 19 at the end: exactly one life paid, and the colorless mana is the one added.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Kozilek's Translator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kozilek's Translator.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Bot1.Life = 20
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kozilek's Translator.Activate
+? Bot1.Mana = {C}
+? Bot1.Life = 19
+! Bot1.Battlefield.Kozilek's Translator.Activate
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield.Kozilek's Translator.Toughness = 5
+Bot1.Battlefield.Kozilek's Translator.Colors = (absent)
+Bot2.Life = 20

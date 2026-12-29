@@ -1,0 +1,58 @@
+# Grip of Desolation's {4}{B}{B} (devoid, CR 702.114a): Bot1 has four Moxes (W, U, G, R) a Swamp and an Island: six mana with a single {B}.
+# The amount is there and the second {B} is missing, so the cast is refused before any target is chosen (CR 601.2h, 118.3).
+# Bot2's Grizzly Bears and Island are both legal targets, so the refusal is for the mana alone. Nothing is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Swamp
+Grip of Desolation
+Island x14
+
+[Bot2 Deck]
+Mox Emerald
+Island
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+! Bot1.Hand.Grip of Desolation.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot2.Battlefield.Count = 3
+Bot1.Hand.Grip of Desolation.Colors =
+Bot2.Life = 20

@@ -1,0 +1,44 @@
+# Bosco, Just a Bear: one Food for each LEGENDARY creature Bot1 controls. Grizzly Bears (not legendary) is already on the battlefield when
+# Bosco enters, so Bot1 gets one Food, not two.
+
+[Bot1 Deck]
+Bosco, Just a Bear
+Grizzly Bears
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Bosco, Just a Bear.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Bosco, Just a Bear; Food Token; Forest; Forest; Forest; Grizzly Bears; Mox Emerald; Mox Pearl; Mox Sapphire

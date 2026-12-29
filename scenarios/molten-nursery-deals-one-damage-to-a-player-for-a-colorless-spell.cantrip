@@ -1,0 +1,40 @@
+# Molten Nursery: its trigger goes to any target (CR 115.4), so a player is a legal target. Bot1 casts Memnite (colorless, MV 0) on T3
+# and the trigger targets Bot2 (the player): Bot2 goes from 20 to 19 once the trigger resolves, before the Memnite spell does.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Molten Nursery
+Memnite
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Nursery.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Target(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 19
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 19

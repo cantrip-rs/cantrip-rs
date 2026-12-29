@@ -1,0 +1,44 @@
+# Thopter Engineer {2}{R}: a 1/1 colorless flying Thopter artifact creature token, and artifact creatures its controller
+# controls have haste - the token attacks at once, an Ornithopter cast later has it too; the Engineer (no artifact) and Bot2's
+# Memnite do not.
+
+[Bot1 Deck]
+Black Lotus
+Ornithopter
+Thopter Engineer
+Mountain x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Hand.Thopter Engineer.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Ornithopter.Keywords = Flying; Haste
+Bot1.Attack(Thopter Token > Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Life = 19
+Bot1.Battlefield.Thopter Token.Power = 1
+Bot1.Battlefield.Thopter Token.Toughness = 1
+Bot1.Battlefield.Thopter Token.Colors = (absent)
+Bot1.Battlefield.Thopter Token.Types = Artifact; Creature
+Bot1.Battlefield.Thopter Token.Keywords = Flying; Haste
+Bot1.Battlefield.Thopter Engineer.Keywords = (absent)
+Bot2.Battlefield.Memnite.Keywords = (absent)

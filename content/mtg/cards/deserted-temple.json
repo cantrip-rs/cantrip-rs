@@ -1,0 +1,5 @@
+{
+  "name": "Deserted Temple",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{1}, {T}: Untap target land."
+}

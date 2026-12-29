@@ -1,0 +1,25 @@
+# Deserted Temple pays {1} from a Forest's mana, then untaps that same Forest.
+[Bot1 Deck]
+Deserted Temple
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Deserted Temple.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+? Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Deserted Temple.Activate(Ability: Untap target land.; Bot1.Battlefield.Forest#1)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Battlefield.Forest.Tapped = false
+? Bot1.Battlefield.Deserted Temple.Tapped = true
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Deserted Temple; Forest

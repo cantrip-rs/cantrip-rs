@@ -1,0 +1,32 @@
+# Dust Bowl's "Destroy target nonbasic land." (CR 115.1, 205.4a) on turn 3, with its {3} paid by two Moxes and a Forest, aimed at Bot2's
+# basic Island: the target is illegal at activation, so the ability is refused and the Island stays on the battlefield.
+[Bot1 Deck]
+Dust Bowl
+Mox Pearl
+Mox Sapphire
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Dust Bowl.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Forest.Activate
+! Bot1.Battlefield.Dust Bowl.Activate(Ability: Destroy target nonbasic land.; Bot2.Battlefield.Island)
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot2.Battlefield = Island

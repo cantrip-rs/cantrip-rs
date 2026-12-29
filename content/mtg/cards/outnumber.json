@@ -1,0 +1,6 @@
+{
+  "name": "Outnumber",
+  "manaCost": "{R}",
+  "type": "Instant",
+  "oracleText": "Outnumber deals damage to target creature equal to the number of creatures you control."
+}

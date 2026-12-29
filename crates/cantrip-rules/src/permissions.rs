@@ -87,6 +87,7 @@ fn play_condition_holds(cx: &Cx, player: PlayerId, when: PlayCondition) -> bool 
             .any(|r| matches!(r.event, Event::CountersPut { object: o, kind: k, by, .. } if o == object && k == kind && by == player)),
         PlayCondition::AttackedWithThis(object) => cx.history().attacked_with(player).any(|a| a.attacker == object),
         PlayCondition::AttackedWithAtLeastThisTurn(count) => cx.history().creatures_attacked_with(player) >= usize::from(count),
+        PlayCondition::AttackedWithACommanderThisTurn => cx.history().attacked_with(player).any(|a| a.was_commander(cx)),
         // "During your turn" (CR 500.1): the player is the turn's active player, asked as the card would be cast.
         PlayCondition::DuringYourTurn => cx.s().turn.active == player,
         // Asked before the card itself is cast (CR 601.2i), so a spell cast is another spell.
@@ -1207,6 +1208,7 @@ impl Allows {
             Allows::Spells(SpellsAllowed::InstantOrSorcery) => q.chars(card).is(CardType::Instant) || q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Permanent) => !q.chars(card).is(CardType::Instant) && !q.chars(card).is(CardType::Sorcery),
             Allows::Spells(SpellsAllowed::Creature) => q.chars(card).is(CardType::Creature),
+            Allows::Spells(SpellsAllowed::None) => false,
             Allows::Exile(asker, c) => (c.allows)(q, &asker, card, player),
             Allows::Top(asker, f) => allowed_with_some_x(q, &asker, f, card),
             Allows::Way(way, _) => way.usable_cost(q, card, player).is_some(),
@@ -1357,6 +1359,46 @@ mod tests {
             }
             let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithAtLeastThisTurn(3));
             assert_eq!(held, holds, "{declared:?} declared by {active:?}, this turn: {now}");
+        }
+    }
+
+    /// CR 508.1a, 611.2, 903.3: "during any turn you attacked with a commander" is asked of the permitted player's declarations
+    /// this turn, each creature as it was declared: whoever owns the commander, whether it is still one, and a merged
+    /// permanent with a commander among its components (CR 731.2). Another creature's attack, another player's or an
+    /// earlier turn's opens nothing.
+    #[test]
+    fn a_permission_for_a_turn_you_attacked_with_a_commander_looks_for_a_commander_declared() {
+        let them = PlayerId(1);
+        // Who owns the attacker, whether it is a commander as it is declared and then, who declared it, whether on this turn.
+        for (owner, declared_as, still, active, now, holds) in [
+            (YOU, true, true, YOU, true, true),
+            (them, true, true, YOU, true, true),
+            (YOU, true, false, YOU, true, true),
+            (YOU, false, true, YOU, true, false),
+            (YOU, false, false, YOU, true, false),
+            (YOU, true, true, them, true, false),
+            (YOU, true, true, YOU, false, false),
+        ] {
+            let mut game = game_with(&[]);
+            let attacker = put(&mut game, &BEAR);
+            let commander = |game: &mut crate::Game, is: bool| {
+                game.state.update_obj(attacker, |o| {
+                    o.owner = owner;
+                    o.commander_id = is.then_some(attacker);
+                })
+            };
+            commander(&mut game, declared_as);
+            let row = crate::ops::last_known_of(&mut cx(&mut game), attacker);
+            let known = game.state.last_known_push(row);
+            commander(&mut game, still);
+            let (serial, turn) = (game.log.len() as u32, game.state.turn.number);
+            let event = Event::Attacks { attacker, defender: Target::Player(them), known, defending: them };
+            game.log.push(history::Record { serial, turn, step: Step::DeclareAttackers, active, cause: Cause::Turn, event });
+            if !now {
+                game.state.turn.number += 1;
+            }
+            let held = play_condition_holds(&cx(&mut game), YOU, PlayCondition::AttackedWithACommanderThisTurn);
+            assert_eq!(held, holds, "{owner:?}'s, a commander then: {declared_as}, now: {still}, declared by {active:?}, this turn: {now}");
         }
     }
 }

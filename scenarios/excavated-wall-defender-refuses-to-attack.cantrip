@@ -1,0 +1,34 @@
+# Excavated Wall has Defender: it cannot attack, even on turn 3 when it is no longer summoning sick and is untapped. Bot1 casts
+# the Wall on turn 1 (Mox Sapphire pays {1}); on turn 3 the attack on Bot2 is refused. A 0/2 Ornithopter is the second attacker,
+# which keeps the declare step open. Bot2 stays at 20.
+
+[Bot1 Deck]
+Excavated Wall
+Mox Sapphire
+Ornithopter
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Excavated Wall.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.DeclareAttackers]
+! Bot1.Attack(Excavated Wall > Bot2)
+Bot1.Attack(Ornithopter > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Battlefield.Excavated Wall.Tapped = false
+Result = InProgress

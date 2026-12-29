@@ -1,0 +1,8 @@
+{
+  "name": "Nantuko Elder",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Insect Druid",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "{T}: Add {C}{G}."
+}

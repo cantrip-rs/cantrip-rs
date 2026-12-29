@@ -1,0 +1,47 @@
+# Doors of Durin: "Whenever you attack, scry 2, then you may reveal the top card of your library. If a creature card is revealed
+# this way, put it onto the battlefield tapped and attacking. Until your next turn, it gains trample if you control a Dwarf and
+# hexproof if you control an Elf." Llanowar Elves attack: the revealed Dwarven Trader is a Dwarf that entered, so it counts for
+# itself (the ruling); with the Elf it gets hexproof too. The keywords last through Bot2's turn and end as Bot1's next begins.
+
+[Bot1 Deck]
+Black Lotus x2
+Doors of Durin
+Llanowar Elves
+Mox Emerald
+Island
+Island
+Island
+Dwarven Trader
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Doors of Durin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Llanowar Elves > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T3 Bot1.Main2]
+? Bot1.Battlefield.Dwarven Trader.Keywords = Hexproof; Trample
+[T4 Bot2.Main1]
+? Bot1.Battlefield.Dwarven Trader.Keywords = Hexproof; Trample
+[T5 Bot1.Main1]
+
+[Expect]
+Bot1.Battlefield.Dwarven Trader.Keywords = (absent)
+Bot1.Battlefield.Dwarven Trader.Tapped = false
+Bot2.Life = 18

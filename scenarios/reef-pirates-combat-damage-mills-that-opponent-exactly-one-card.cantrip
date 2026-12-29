@@ -1,0 +1,35 @@
+# Reef Pirates: "Whenever this creature deals damage to an opponent, that player mills a card." In a three-player game the 2/2
+# hits Bot2 on turn 4. Bot2 takes 2 and mills one card, the Swamp on top, not two. Bot3, the other opponent, and Bot1 mill
+# nothing.
+
+[Bot1 Deck]
+Black Lotus
+Reef Pirates
+Island x18
+
+[Bot2 Deck]
+Island x8
+Swamp
+Plains
+Island x10
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Reef Pirates.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot3.Main1]
+Bot3.Hand.Island.Play
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Reef Pirates > Bot2)
+[T4 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot2.Graveyard = Swamp
+Bot3.Graveyard.Count = 0
+Bot1.Graveyard = Black Lotus

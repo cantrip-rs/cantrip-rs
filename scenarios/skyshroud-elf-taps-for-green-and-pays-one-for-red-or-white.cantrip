@@ -1,0 +1,46 @@
+# Skyshroud Elf ({1}{G}, 1/1): "{T}: Add {G}." and "{1}: Add {R} or {W}." (CR 605.1a). Cast on turn 1 with Mox Emerald (G) and Mox Pearl
+# (the generic {1}), it is summoning sick until turn 3, when its {T} ability adds exactly {G} and taps it. Its {1} ability is not a tap
+# ability: the {G} in the pool pays its {1}, and it adds {W}, with nothing else left in the pool.
+
+[Bot1 Deck]
+Skyshroud Elf
+Mox Emerald
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Skyshroud Elf.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {T})
+[T3 Bot1.Main1]
+Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {T})
+? Bot1.Mana = {G}
+? Bot1.Battlefield.Skyshroud Elf.Tapped = true
+! Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {T})
+Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {1}; Color: White)
+? Bot1.Mana = {W}
+? Bot1.Battlefield.Skyshroud Elf.Tapped = true
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Skyshroud Elf.Tapped = true
+Bot1.Battlefield.Skyshroud Elf.Power = 1
+Bot1.Battlefield.Skyshroud Elf.Toughness = 1
+Bot1.Battlefield.Skyshroud Elf.Types = Creature
+Bot1.Battlefield.Skyshroud Elf.Subtypes = Druid; Elf
+Bot1.Battlefield.Skyshroud Elf.Colors = Green

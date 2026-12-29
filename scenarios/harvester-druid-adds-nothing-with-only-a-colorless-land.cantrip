@@ -1,0 +1,35 @@
+# Deserted Temple is Bot1's only land and makes {C}, which is no color (CR 105.1, 106.7): Harvester Druid offers neither green
+# nor colorless. Its ability can still be activated, taps it, and adds nothing (CR 106.5).
+
+[Bot1 Deck]
+Deserted Temple
+Mox Pearl
+Mox Emerald
+Harvester Druid
+Forest x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Deserted Temple.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Harvester Druid.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Harvester Druid.Activate(Color: Green)
+! Bot1.Battlefield.Harvester Druid.Activate(Color: C)
+Bot1.Battlefield.Harvester Druid.Activate
+? Bot1.Mana =
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Harvester Druid.Tapped = true

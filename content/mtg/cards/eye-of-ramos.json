@@ -1,0 +1,6 @@
+{
+  "name": "Eye of Ramos",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{T}: Add {U}.\nSacrifice this artifact: Add {U}."
+}

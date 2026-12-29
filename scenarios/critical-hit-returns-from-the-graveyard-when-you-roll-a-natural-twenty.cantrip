@@ -1,0 +1,70 @@
+# Critical Hit (CR 706): the Memnite gains double strike. In the graveyard it ignores Bot2's natural 20 and Bot1's 19, and
+# returns to hand on Bot1's natural 20.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Ruby
+Memnite
+Critical Hit
+Contact Other Plane
+Contact Other Plane
+Black Lotus
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Contact Other Plane
+Island x20
+
+[Dice]
+20
+19
+20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Critical Hit.Cast(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Keywords = DoubleStrike
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot2.Hand.Contact Other Plane.Cast
+Bot2.Pass
+Bot1.Pass
+[T2 Bot2.End]
+? Bot1.Graveyard.Critical Hit.Colors = Red
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Contact Other Plane.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+? Bot1.Graveyard.Critical Hit.Colors = Red
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Contact Other Plane.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.End]
+
+[Expect]
+Stack.Count = 0
+Bot1.Hand.Critical Hit.Colors = Red

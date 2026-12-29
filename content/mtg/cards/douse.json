@@ -1,0 +1,6 @@
+{
+  "name": "Douse",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "{1}{U}: Counter target red spell."
+}

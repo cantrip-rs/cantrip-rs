@@ -1,0 +1,31 @@
+# Second Breakfast: "Up to two target creatures each get +2/+1 until end of turn. Create a Food token." With no creature on the
+# battlefield it is cast with no target chosen; "up to" allows none (CR 115.6), so the spell resolves and the Food is still made.
+
+[Bot1 Deck]
+Second Breakfast
+Mox Pearl
+Mox Emerald
+Plains
+Forest x6
+Plains
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Second Breakfast.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield = Food Token; Mox Emerald; Mox Pearl; Plains
+Bot1.Graveyard = Second Breakfast

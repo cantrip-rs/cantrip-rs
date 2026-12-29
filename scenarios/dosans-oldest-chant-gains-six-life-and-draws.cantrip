@@ -1,0 +1,39 @@
+# Dosan's Oldest Chant: {4}{G}, sorcery: "You gain 6 life. Draw a card." Five Forests pay the cost; Bot1 goes from 20 to 26 and the hand is back to six cards.
+
+[Bot1 Deck]
+Forest
+Dosan's Oldest Chant
+Forest x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T8 Bot2.Main1]
+[T9 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dosan's Oldest Chant.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 26
+Bot2.Life = 20
+Bot1.Graveyard = Dosan's Oldest Chant
+Bot1.Hand.Count = 6

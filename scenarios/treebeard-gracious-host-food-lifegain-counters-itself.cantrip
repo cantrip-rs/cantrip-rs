@@ -1,0 +1,45 @@
+# Treebeard, Gracious Host: on turn 9 Bot1 sacrifices one of its Food tokens ({2}, {T}, Sacrifice: gain 3 life). The life gained is
+# one event (CR 119.3), so "Whenever you gain life" triggers once, and it puts that many (3) +1/+1 counters on the target Halfling or
+# Treefolk (CR 122.1); Treebeard is the only one, so it is chosen (CR 115.1). Treebeard goes from 0/5 to 3/8 and Bot1 goes 20 to 23.
+
+[Bot1 Deck]
+Forest
+Plains
+Island
+Island
+Treebeard, Gracious Host
+Island x16
+[Bot2 Deck]
+Forest x21
+[Actions]
+Bot1.Hand.Forest.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Hand.Treebeard, Gracious Host.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Battlefield.Island#1.Activate
+Bot1.Battlefield.Island#2.Activate
+Bot1.Battlefield.Food Token#1.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Life = 23
+? Bot1.Battlefield.Treebeard, Gracious Host.Power = 3

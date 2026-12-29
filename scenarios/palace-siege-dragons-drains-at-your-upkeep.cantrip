@@ -1,0 +1,50 @@
+# Palace Siege choosing Dragons: at Bot1's upkeep each opponent loses 2 and Bot1 gains 2; a creature card in the graveyard
+# stays, and nothing happens at Bot2's upkeep.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Entomb
+Palace Siege
+Island x10
+Grizzly Bears
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Palace Siege.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Name(Dragons)
+[T2 Bot2.Upkeep]
+? Stack.Count = 0
+[T4 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+
+[Expect]
+Bot1.Life = 22
+Bot2.Life = 18
+Bot3.Life = 18
+Bot1.Graveyard.Grizzly Bears.Power = 2

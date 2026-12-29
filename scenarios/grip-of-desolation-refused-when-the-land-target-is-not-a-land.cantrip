@@ -1,0 +1,65 @@
+# Grip of Desolation's second target must be a land (CR 601.2c): Bot2's Mox Emerald is an artifact, not a land, so it is refused in the land
+# slot and Bot1 takes the Island instead. The refused Mox is untouched, and only the chosen creature and land are exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Swamp
+Swamp
+Grip of Desolation
+Island x13
+
+[Bot2 Deck]
+Mox Emerald
+Island
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp#2.Activate
+Bot1.Hand.Grip of Desolation.Cast
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+! Bot1.Target(Bot2.Battlefield.Mox Emerald)
+Bot1.Target(Bot2.Battlefield.Island)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot2.Battlefield = Mox Emerald
+Bot2.Battlefield.Count = 1
+Bot1.Graveyard = Grip of Desolation
+Bot2.Life = 20

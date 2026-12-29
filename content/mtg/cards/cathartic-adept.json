@@ -1,0 +1,8 @@
+{
+  "name": "Cathartic Adept",
+  "manaCost": "{U}",
+  "type": "Creature — Human Wizard",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Target player mills a card."
+}

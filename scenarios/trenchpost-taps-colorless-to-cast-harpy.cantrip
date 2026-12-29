@@ -1,0 +1,45 @@
+# Trenchpost: "{T}: Add {C}." is the fourth mana for Mindwrack Harpy ({3}{B}) on turn 3: Mox Jet, Mox Ruby and Mox Emerald pay three and the
+# land pays the colorless one. The Harpy resolves; its combat trigger then mills three from each library: Bot1 has 5, its graveyard 3, and Bot2 9.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Mox Emerald
+Trenchpost
+Mindwrack Harpy
+Island
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Trenchpost.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Trenchpost.Activate(Ability: Add {C})
+Bot1.Hand.Mindwrack Harpy.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 5
+Bot1.Graveyard.Count = 3
+Bot2.Library.Count = 9
+Result = InProgress

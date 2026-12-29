@@ -1,0 +1,37 @@
+# Second Breakfast: "Up to two target creatures each get +2/+1 until end of turn" (CR 115.6). Both chosen creatures get the whole
+# +2/+1: Memnite (1/1) is 3/2 and Ornithopter (0/2) is 2/3. One Food is made, not one for each target.
+
+[Bot1 Deck]
+Gleemox x3
+Memnite
+Ornithopter
+Second Breakfast
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Hand.Second Breakfast.Cast
+Bot1.Target(Memnite; Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Memnite.Power = 3
+Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Ornithopter.Power = 2
+Bot1.Battlefield.Ornithopter.Toughness = 3
+Bot1.Battlefield = Food Token; Gleemox; Gleemox; Gleemox; Memnite; Ornithopter

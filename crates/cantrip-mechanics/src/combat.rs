@@ -23,6 +23,13 @@ pub fn cant_be_blocked_except_by_walls(q: &dyn Query, source: ObjectId, blocker:
     source != attacker || q.chars(blocker).has_subtype(q.words(source).subtype(Subtype::Wall))
 }
 
+/// "Enchanted creature / Equipped creature can't be blocked except by Walls" (CR 509.1b) as a `CardDef::block_rules` entry: a rule
+/// of the Aura's or Equipment's, not an ability the creature has, so it holds for a creature that has lost its abilities (CR
+/// 113.1a, 613.1f). "Wall" is read through the source's own text (CR 612.2). Invisibility and Prowler's Helm print it.
+pub fn attached_creature_cant_be_blocked_except_by_walls(q: &dyn Query, source: ObjectId, blocker: ObjectId, attacker: ObjectId) -> bool {
+    q.obj(source).attached_to != Some(attacker) || q.chars(blocker).has_subtype(q.words(source).subtype(Subtype::Wall))
+}
+
 /// "This creature can't be blocked as long as it's attacking alone" (CR 509.1b, 506.5) as a `CardDef::block_rules` entry: nothing may
 /// block it while it is the only attacking creature (`targets::attacking_alone`). Blocks are judged as blockers are declared, so
 /// an attacker that leaves combat before then makes it the only one, and one that leaves afterwards undoes no block. Dream
@@ -286,6 +293,21 @@ pub fn create_attacking_of_your_choice(g: &mut dyn Game, you: PlayerId, source: 
         }
     }
     create_attacking(g, you, token, tapped, &chosen)
+}
+
+/// "Each player being attacked" (CR 508.1b): the players that at least one creature still attacking is attacking, each once. A
+/// creature removed from combat no longer attacks anyone (CR 506.4), and one attacking a planeswalker or a battle is not attacking a
+/// player. Counted as the ability resolves (CR 608.2h). Amber Gristle O'Maul, Apothecary White and Iron Mastiff print it.
+pub fn players_being_attacked(q: &dyn Query) -> u32 {
+    let mut attacked: Vec<PlayerId> = Vec::new();
+    for attacker in q.state().attackers.iter() {
+        if let Target::Player(player) = attacker.target
+            && !attacked.contains(&player)
+        {
+            attacked.push(player);
+        }
+    }
+    attacked.len() as u32
 }
 
 /// A player and the planeswalkers they control: what "that player or a planeswalker they control" can be attacked as

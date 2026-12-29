@@ -1,0 +1,44 @@
+# The Memnite is returned to Bot2's hand in response: the ability doesn't resolve, and nobody creates a Golem (the ruling).
+
+[Bot1 Deck]
+Black Lotus x2
+Cavalier of Dawn
+Island x20
+
+[Bot2 Deck]
+Mox Sapphire
+Memnite
+Unsummon
+Island x20
+
+[Actions]
+Bot1.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Cavalier of Dawn.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Unsummon.Cast(Bot2.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Cavalier of Dawn
+Bot2.Battlefield = Mox Sapphire
+Bot2.Hand.Memnite.Power = 1

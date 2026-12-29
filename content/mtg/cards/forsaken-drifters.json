@@ -1,0 +1,8 @@
+{
+  "name": "Forsaken Drifters",
+  "manaCost": "{3}{B}",
+  "type": "Creature — Zombie",
+  "power": 4,
+  "toughness": 2,
+  "oracleText": "When this creature dies, mill four cards."
+}

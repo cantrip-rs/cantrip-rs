@@ -1,0 +1,15 @@
+# Cragcrown Pathway played as its front face taps for {R}.
+[Bot1 Deck]
+Cragcrown Pathway
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Cragcrown Pathway.Play(Ability: #1)
+Bot1.Battlefield.Cragcrown Pathway.Activate(Ability: {T})
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Battlefield = Cragcrown Pathway

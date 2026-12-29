@@ -824,7 +824,7 @@ fn announce_repeated(cx: &mut Cx, player: PlayerId, spell: ObjectId, one: ManaCo
 
 /// The question of an optional cost: cast without it, or paying it, the second on offer only when it is `payable`. Whether it was
 /// chosen.
-fn ask_optional(cx: &mut Cx, player: PlayerId, spell: ObjectId, face: CardId, labels: usize, payable: bool) -> R<bool> {
+pub(super) fn ask_optional(cx: &mut Cx, player: PlayerId, spell: ObjectId, face: CardId, labels: usize, payable: bool) -> R<bool> {
     let ask = RequestKind::ChooseModes {
         source: spell,
         modes: (0..labels.min(2) as u8).map(|i| Label::Card(face, i)).collect(),

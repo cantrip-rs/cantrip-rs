@@ -1,0 +1,54 @@
+# Minor Misstep ({U}) is refused against Mind Stone (mana value 2). Bot2 casts Mind Stone, paid with Black Lotus; the Stone resolves.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Minor Misstep
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Mind Stone
+Island
+Mountain
+Swamp
+Lightning Bolt
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Mind Stone.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+! Bot1.Hand.Minor Misstep.Cast(Mind Stone)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard = Black Lotus
+Bot2.Battlefield = Mind Stone

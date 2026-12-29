@@ -1,0 +1,46 @@
+# Callidus Assassin, a copy of Grizzly Bears, is killed by Lightning Bolt with its ability on the stack: "the same name as this
+# creature" is the name it had as it last existed (CR 608.2h), so Bot2's Grizzly Bears is still destroyed.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Callidus Assassin
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Grizzly Bears
+Lightning Bolt
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Grizzly Bears.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Callidus Assassin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.Target(Bot2.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Grizzly Bears)
+Bot2.Pass
+Bot1.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Grizzly Bears; Lightning Bolt; Black Lotus
+Bot1.Graveyard = Callidus Assassin; Black Lotus; Black Lotus
+Stack.Count = 0

@@ -1,0 +1,52 @@
+# Norika Yamazaki, the Poet (3/2 vigilance, a Human Samurai): "Whenever a Samurai or Warrior you control attacks alone, you may
+# cast target enchantment card from your graveyard this turn." Seal of Cleansing is in the graveyard (sacrificed on turn 1). On
+# turn 3 Norika attacks with Memnite: not alone, nothing. On turn 5 she attacks alone: the Seal is targeted and cast after combat,
+# at its normal cost.
+
+[Bot1 Deck]
+Black Lotus x3
+Norika Yamazaki, the Poet
+Memnite
+Seal of Cleansing
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Norika Yamazaki, the Poet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Seal of Cleansing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Seal of Cleansing.Activate(Bot1.Battlefield.Mox Pearl)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard.Seal of Cleansing.Colors = White
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Norika Yamazaki, the Poet; Memnite > Bot2)
+? Stack.Count = 0
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Norika Yamazaki, the Poet > Bot2)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Graveyard.Seal of Cleansing.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Seal of Cleansing.Types = Enchantment

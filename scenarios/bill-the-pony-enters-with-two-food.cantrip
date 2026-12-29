@@ -1,0 +1,38 @@
+# Bill the Pony: "When Bill the Pony enters, create two Food tokens" (CR 111.10b). Two Moxen pay for it on turn 1; Bill is cast on turn 3
+# with the moxen and the Plains, and two Food tokens arrive beside it (the trigger resolves after the cast).
+
+[Bot1 Deck]
+Bill the Pony
+Mox Pearl
+Mox Sapphire
+Plains
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Bill the Pony.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+[Expect]
+Turn = 3
+Bot1.Battlefield = Bill the Pony; Food Token; Food Token; Mox Pearl; Mox Sapphire; Plains; Plains

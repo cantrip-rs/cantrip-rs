@@ -1,0 +1,57 @@
+# Djeru and Hazoret: "As long as you have one or fewer cards in hand, Djeru and Hazoret has vigilance and haste. Whenever Djeru
+# and Hazoret attacks, look at the top six cards of your library. You may exile a legendary creature card from among them. Put the
+# rest on the bottom of your library in a random order. Until end of turn, you may cast the exiled card without paying its mana
+# cost." With two cards in hand it has neither keyword; playing a Memnite leaves one card, and it attacks on turn 1. Grizzly Bears
+# (not legendary) can't be taken; Isamaru is exiled and cast after combat with no mana. It stays untapped (vigilance).
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Djeru and Hazoret
+Memnite
+Memnite
+Island
+Grizzly Bears
+Isamaru, Hound of Konda
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Djeru and Hazoret.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Djeru and Hazoret.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Djeru and Hazoret.Keywords = (absent)
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Djeru and Hazoret.Keywords = Haste; Vigilance
+[T1 Bot1.DeclareAttackers]
+Bot1.Attack(Djeru and Hazoret > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Grizzly Bears)
+Bot1.Choose(Isamaru, Hound of Konda)
+[T1 Bot1.Main2]
+Bot1.Exile.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Isamaru, Hound of Konda.Power = 2
+Bot1.Battlefield.Djeru and Hazoret.Tapped = false
+Bot2.Life = 15

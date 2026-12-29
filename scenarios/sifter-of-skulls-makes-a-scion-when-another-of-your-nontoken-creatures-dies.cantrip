@@ -1,0 +1,47 @@
+# Sifter of Skulls ({3}{B}, 4/3 devoid CR 702.114a): "Whenever another nontoken creature you control dies, create a 1/1 colorless Eldrazi Scion"
+# (CR 603.10a, 111.1). Bot1's Crimson Kobolds dies to Gin'tak Charge on turn 3 (2 damage, CR 120.3e), so the Sifter makes one Scion.
+# Four Moxen pay {3}{B} on turn 1; Mox Ruby pays the Gin'tak Charge on turn 3.
+
+[Bot1 Deck]
+Crimson Kobolds
+Mox Jet
+Mox Pearl
+Mox Emerald
+Mox Ruby
+Sifter of Skulls
+Gin'tak Charge
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sifter of Skulls.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Gin'tak Charge.Cast(Bot1.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+
+[Expect]
+Bot1.Battlefield.Count = 6
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Battlefield.Crimson Kobolds = (absent)
+Bot1.Battlefield.Sifter of Skulls.Colors = (absent)
+Bot2.Life = 20

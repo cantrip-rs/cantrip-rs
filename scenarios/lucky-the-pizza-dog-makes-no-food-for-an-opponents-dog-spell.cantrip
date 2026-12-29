@@ -1,0 +1,31 @@
+# Lucky the Pizza Dog: "Whenever you cast a Cat, Dog, or Hero spell" (CR 603.2). Bot2 casts Akoum Hellhound, a Dog, and nobody makes a Food.
+
+[Bot1 Deck]
+Gleemox x2
+Lucky the Pizza Dog
+Forest x15
+
+[Bot2 Deck]
+Gleemox
+Akoum Hellhound
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Lucky the Pizza Dog.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Red)
+Bot2.Hand.Akoum Hellhound.Cast
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot1.Battlefield = Gleemox; Gleemox; Lucky the Pizza Dog
+Bot2.Battlefield = Akoum Hellhound; Gleemox

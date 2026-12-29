@@ -1,0 +1,66 @@
+# Tippy-Toe, Terrific Partner: "At the beginning of your end step, if you gained life this turn, draw a card" (CR 603.4).
+# Turn 1 and turn 3 end with no life gained: no card. Turn 5 Bot1 eats a Food ({2}, {T}, sacrifice: gain 3 life, CR 111.10b),
+# so the end-step trigger's intervening "if" is true and Bot1 draws the Island on top of the library (the 10th card).
+# Turn 3's Goose makes two Foods with Tippy-Toe out, so Bot1 has one to eat on turn 5.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tippy-Toe, Terrific Partner
+Gilded Goose
+Forest
+Forest
+Forest
+Island
+Plains
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tippy-Toe, Terrific Partner.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Forest; Forest; Gilded Goose
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Food Token; Forest; Forest; Gilded Goose; Tippy-Toe, Terrific Partner
+? Bot1.Hand = Forest; Forest; Island
+Bot1.Pass
+Bot2.Pass
+? Bot1.Hand = Forest; Forest; Island
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Battlefield.Food Token#1.Activate(Ability: Sacrifice this token)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 23
+[T6 Bot2.Main1]
+? Bot1.Hand = Forest; Island; Island; Plains
+
+[Expect]
+Bot1.Life = 23
+Bot1.Hand = Forest; Island; Island; Plains

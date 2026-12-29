@@ -1,0 +1,42 @@
+# Late to Dinner: "target creature card from your graveyard" (CR 115.1). With {3}{W} in the pool, Bot1's own Lightning Bolt (not a
+# creature card) and Bot2's Ornithopter (not in Bot1's graveyard) are both refused.
+
+[Bot1 Deck]
+Gleemox x4
+Mountain
+Lightning Bolt
+Late to Dinner
+Plains x15
+
+[Bot2 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Gleemox#1.Activate(Color: White)
+Bot1.Battlefield.Gleemox#2.Activate(Color: White)
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+! Bot1.Hand.Late to Dinner.Cast(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Hand.Late to Dinner.Cast(Bot2.Graveyard.Ornithopter)
+? Turn = 3
+
+[Expect]
+Bot1.Graveyard = Lightning Bolt
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield = Gleemox; Gleemox; Gleemox; Gleemox; Mountain

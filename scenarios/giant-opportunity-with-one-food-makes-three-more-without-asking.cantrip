@@ -1,0 +1,35 @@
+# Giant Opportunity: "You may sacrifice two Foods" cannot be done with one Food (CR 118.3), so nothing is asked. The Art of Tea made one
+# Food before; the spell makes three more, and all four are there.
+
+[Bot1 Deck]
+Gleemox x5
+The Art of Tea
+Giant Opportunity
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.The Art of Tea.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Food Token.Types = Artifact
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Green)
+Bot1.Hand.Giant Opportunity.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Food Token; Food Token; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox
+Bot1.Graveyard = Giant Opportunity; The Art of Tea

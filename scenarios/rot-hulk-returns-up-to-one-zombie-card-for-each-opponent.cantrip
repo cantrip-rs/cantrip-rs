@@ -1,0 +1,66 @@
+# Rot Hulk with two opponents (CR 603.3d): up to two target Zombie cards, the Memnite card no target. Two Zombies return and the
+# third stays.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Buried Alive
+Rot Hulk
+Entomb
+Island x10
+Walking Corpse
+Scathe Zombies
+Memnite
+Diregraf Ghoul
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Walking Corpse; Scathe Zombies; Memnite)
+[T4 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Diregraf Ghoul)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Rot Hulk.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Graveyard.Memnite)
+! Bot1.Target(Bot1.Graveyard.Walking Corpse; Bot1.Graveyard.Scathe Zombies; Bot1.Graveyard.Diregraf Ghoul)
+Bot1.Target(Bot1.Graveyard.Walking Corpse; Bot1.Graveyard.Scathe Zombies)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Jet; Rot Hulk; Scathe Zombies; Walking Corpse
+Bot1.Graveyard.Diregraf Ghoul.Power = 2
+Bot1.Battlefield.Rot Hulk.Keywords = Menace

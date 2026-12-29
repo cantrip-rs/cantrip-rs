@@ -1,0 +1,56 @@
+# Boomer Scrapper (1/1): "Whenever this creature enters or attacks, you lose 1 life and create a Junk token. Whenever a token you
+# control leaves the battlefield, put a +1/+1 counter on this creature." Entering and the attack on turn 3 each cost 1 life for a
+# Junk token; sacrificing one for its ability gives a counter (the second Black Lotus, no token, does not), and Bot2's Goblin
+# token dying does not.
+
+[Bot1 Deck]
+Black Lotus x2
+Boomer Scrapper
+Island x25
+
+[Bot2 Deck]
+Black Lotus x2
+Dragon Fodder
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot1.Hand.Boomer Scrapper.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 19
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus#1.Activate(Color: Red)
+Bot2.Hand.Dragon Fodder.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Goblin Token#1)
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Boomer Scrapper > Bot2)
+[T3 Bot1.Main2]
+Bot1.Battlefield.Junk Token#1.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Junk Token.Tapped = false
+Bot1.Battlefield.Boomer Scrapper.Counters.PlusOnePlusOne = 1

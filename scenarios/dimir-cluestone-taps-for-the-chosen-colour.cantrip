@@ -1,0 +1,30 @@
+# Dimir Cluestone is cast for three mana from two Moxes and a Forest, then taps for Black (chosen).
+[Bot1 Deck]
+Dimir Cluestone
+Mox Sapphire
+Mox Jet
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Dimir Cluestone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Dimir Cluestone.Activate(Ability: {T}; Color: Black)
+? Bot1.Mana = {B}
+
+[Expect]
+Turn = 1
+Bot1.Battlefield = Dimir Cluestone; Mox Sapphire; Mox Jet; Forest

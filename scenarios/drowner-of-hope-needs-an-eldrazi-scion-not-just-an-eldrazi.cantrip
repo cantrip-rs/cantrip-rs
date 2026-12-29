@@ -1,0 +1,48 @@
+# Drowner of Hope: "Sacrifice an Eldrazi Scion" asks for both words. The Drowner is an Eldrazi and no Scion, so it is
+# refused as the sacrifice, and a Scion pays to tap the Drowner itself (a creature Bot1 controls is a legal target, CR
+# 115.1). With the second Scion gone for {C}, the ability can no longer be paid for, though the Drowner is still there
+# (CR 118.3).
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island
+Drowner of Hope
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drowner of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Drowner of Hope.Activate(Bot1.Battlefield.Drowner of Hope)
+! Bot1.Choose(Drowner of Hope)
+Bot1.Choose(Eldrazi Scion Token#1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Drowner of Hope.Tapped = true
+Bot1.Battlefield.Eldrazi Scion Token.Activate
+! Bot1.Battlefield.Drowner of Hope.Activate(Bot1.Battlefield.Drowner of Hope; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Drowner of Hope.Power = 5
+Bot1.Battlefield.Count = 7

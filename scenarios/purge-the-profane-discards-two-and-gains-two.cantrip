@@ -1,0 +1,44 @@
+# Purge the Profane ({2}{W}{B}): Target opponent discards two cards and you gain 2 life. Bot2 plays an Island on each of its
+# first three turns, so it holds seven cards on turn seven; it chooses two to discard (7 -> 5) and Bot1 goes to 22.
+
+[Bot1 Deck]
+Plains
+Purge the Profane
+Swamp
+Plains
+Swamp
+Swamp
+Swamp
+Swamp x20
+
+[Bot2 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Plains.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+[T6 Bot2.Main1]
+Bot2.Hand.Island.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Purge the Profane.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Pass
+Bot2.Pass
+Bot2.Choose(Island; Island)
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 22
+Bot2.Life = 20
+Bot2.Hand.Count = 5

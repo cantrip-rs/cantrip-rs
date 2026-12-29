@@ -1,0 +1,32 @@
+# Grave Birthing's {2}{B} (devoid, CR 702.114a): Bot1's three Moxes make only white, blue and green, so the {B} cannot be paid even
+# though the {2} can. Bot2 has a card in its library but nothing in its graveyard, so the refusal is for the mana alone; nothing is exiled
+# and no Scion is made (CR 601.2h, 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Grave Birthing
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Grave Birthing.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Bot1.Hand.Grave Birthing.Colors =
+Bot1.Battlefield.Count = 3

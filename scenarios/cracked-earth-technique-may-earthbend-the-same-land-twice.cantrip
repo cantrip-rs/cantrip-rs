@@ -1,0 +1,31 @@
+# Cracked Earth Technique (CR 115.3, the 2025-10-02 ruling): both earthbends may target one land, which gets six counters.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Forest
+Cracked Earth Technique
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cracked Earth Technique.Cast
+Bot1.Target(Forest)
+Bot1.Target(Forest)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 6
+Bot1.Battlefield.Forest.Power = 6
+Bot1.Life = 23

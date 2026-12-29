@@ -2227,6 +2227,7 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
         let mut statics = TriggerStatics::new(before);
         statics.before_effects = then.filter(|t| t.taken).map(|t| t.trigger_effects.as_slice());
         statics.before_then = then.filter(|t| t.taken);
+        let given = if events.iter().any(|e| EventMask::of(e).0 != 0) { given_elsewhere(cx) } else { Vec::new() };
         for event in events {
             let mask = EventMask::of(event);
             if mask.0 == 0 {
@@ -2431,8 +2432,9 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
                 .flat_map(|z| cx.s().zone(z).iter().copied())
                 .filter(|&id| {
                     let obj = cx.s().obj(id);
-                    (!undefined.contains(&id)
-                        && (cards.functions_elsewhere[obj.card.0 as usize].contains(obj.zone.kind()) || (obj.zone.is(ZoneKind::Exile) && timed(id, obj))))
+                    given.contains(&id)
+                        || (!undefined.contains(&id)
+                            && (cards.functions_elsewhere[obj.card.0 as usize].contains(obj.zone.kind()) || (obj.zone.is(ZoneKind::Exile) && timed(id, obj))))
                         || (cast && obj.zone.is(ZoneKind::Stack) && (granted || gives_itself(obj)))
                 })
                 .collect();
@@ -2553,6 +2555,19 @@ pub fn collect_batch(cx: &mut Cx, events: &[Event], before: Option<Before>, star
     if judged {
         crate::takeback::nothing_to_judge(cx);
     }
+}
+
+/// The cards in hands, graveyards, exile and libraries that an effect has given a triggered ability functioning in the zone the card is in
+/// (CR 113.6b, 611.2c, 613.1f): the exiled Cosima, God of the Voyage's "whenever a land you control enters, if Cosima is exiled".
+/// What the cards themselves print is `CardTable::functions_elsewhere`'s. Found from the effects there are, never from the cards.
+fn given_elsewhere(cx: &Cx) -> Vec<ObjectId> {
+    let functions = |e: &ContinuousEffect| {
+        let EffectKind::AddAbility(ability) = e.kind else { return false };
+        let zone = cx.s().obj(e.affected).zone;
+        [ZoneKind::Hand, ZoneKind::Graveyard, ZoneKind::Exile, ZoneKind::Library].into_iter().any(|kind| zone.is(kind))
+            && matches!(cx.cards().ability(ability), AbilityDef::Triggered(t) if t.functions.contains(zone.kind()))
+    };
+    cx.s().effects.iter().filter(|e| functions(e)).map(|e| e.affected).collect()
 }
 
 /// Puts the abilities a batch of events triggered (`collect_batch`), as `found`, in order, among the pending triggers: each with

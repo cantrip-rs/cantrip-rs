@@ -1,0 +1,8 @@
+{
+  "name": "Avid Reclaimer",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Human Druid",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "{T}: Add {G} or {U}. If you control a Nissa planeswalker, you gain 2 life."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Citanul Hierophants",
+  "manaCost": "{3}{G}",
+  "type": "Creature — Human Druid",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Creatures you control have \"{T}: Add {G}.\""
+}

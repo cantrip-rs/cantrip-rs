@@ -1,0 +1,6 @@
+{
+  "name": "Frazzle",
+  "manaCost": "{3}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target nonblue spell."
+}

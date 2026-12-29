@@ -1,0 +1,29 @@
+# "Reality Hemorrhage deals 2 damage to any target." "Any target" reads either player's creature: Bot1's own Crimson Kobolds is a legal target and
+# dies (CR 115.1, 704.5g). The spell goes to the graveyard as the last step of resolving; the creature dies at the next state check (CR 608.2n, 704.3).
+
+[Bot1 Deck]
+Crimson Kobolds
+Mountain
+Mox Ruby
+Reality Hemorrhage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Crimson Kobolds.Cast
+Bot1.Pass
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reality Hemorrhage.Cast(Bot1.Battlefield.Crimson Kobolds)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Crimson Kobolds = (absent)
+Bot1.Graveyard = Crimson Kobolds; Reality Hemorrhage

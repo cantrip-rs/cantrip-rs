@@ -1,0 +1,6 @@
+{
+  "name": "Decimator Web",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "{4}, {T}: Target opponent loses 2 life, gets a poison counter, then mills six cards."
+}

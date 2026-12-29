@@ -1,0 +1,8 @@
+{
+  "name": "Mindless Automaton",
+  "manaCost": "{4}",
+  "type": "Artifact Creature — Construct",
+  "power": 0,
+  "toughness": 0,
+  "oracleText": "This creature enters with two +1/+1 counters on it.\n{1}, Discard a card: Put a +1/+1 counter on this creature.\nRemove two +1/+1 counters from this creature: Draw a card."
+}

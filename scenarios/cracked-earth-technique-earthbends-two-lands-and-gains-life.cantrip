@@ -1,0 +1,37 @@
+# Cracked Earth Technique (CR 701.66a): each earthbend on its own land makes it a 0/0 creature with haste and three +1/+1
+# counters; then 3 life.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Jet
+Forest
+Cracked Earth Technique
+Mountain
+Mountain x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cracked Earth Technique.Cast
+Bot1.Target(Forest)
+Bot1.Target(Mountain)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Forest.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Mountain.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Forest.Power = 3
+Bot1.Battlefield.Mountain.Types = Land; Creature
+Bot1.Life = 23

@@ -1,0 +1,59 @@
+# Grave Birthing: "Target opponent" with three players (CR 102.2). Bot1 itself is refused as the target although its
+# graveyard has a card. Bot3 is chosen and exiles its only card; Bot2's graveyard keeps its own.
+
+[Bot1 Deck]
+Mox Jet
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Shock
+Grave Birthing
+Island x20
+
+[Bot2 Deck]
+Mountain
+Lightning Bolt
+Island x20
+
+[Bot3 Deck]
+Mountain
+Lightning Strike
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot2)
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1)
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Hand.Mox Jet.Cast
+[T4 Bot1.Main1]
+[T6 Bot3.Main1]
+Bot3.Hand.Island.Play
+Bot3.Battlefield.Mountain.Activate
+Bot3.Battlefield.Mox Jet.Activate
+Bot3.Hand.Lightning Strike.Cast(Bot2)
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Grave Birthing.Cast(Bot1)
+Bot1.Hand.Grave Birthing.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Exile = Lightning Strike
+Bot3.Graveyard.Count = 0
+Bot2.Graveyard = Lightning Bolt
+Bot1.Graveyard = Grave Birthing; Shock
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1

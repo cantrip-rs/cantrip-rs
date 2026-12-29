@@ -1,0 +1,9 @@
+{
+  "name": "Interdisciplinary Mascot",
+  "manaCost": "{6}{U}{U}",
+  "type": "Creature — Elemental Fractal",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nWard {3}\nWhen this creature enters, look at the top four cards of your library. Put one of them into your hand and the rest on the bottom of your library in a random order.",
+  "convoke": true
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Hulkbuster Armor",
+  "manaCost": "{4}",
+  "type": "Legendary Artifact — Equipment",
+  "oracleText": "Equipped creature has base power and toughness 9/9 and has flying.\nEquip Hero {3}\nEquip {6}"
+}

@@ -1,0 +1,42 @@
+# Profane Command at X = 2 (CR 601.2b-c): Bot2 loses 2 and the Grizzly Bears card (mana value 2) returns; the Centaur Courser card
+# (mana value 3) is no target.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Profane Command
+Island
+Island
+Grizzly Bears
+Centaur Courser
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears; Centaur Courser)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Profane Command.Cast(X: 2)
+Bot1.Modes(1; 2)
+Bot1.Target(Bot2)
+! Bot1.Target(Bot1.Graveyard.Centaur Courser)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Life = 18
+Bot1.Battlefield = Grizzly Bears
+Bot1.Graveyard.Centaur Courser.Power = 3

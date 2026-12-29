@@ -1,0 +1,72 @@
+# "Tap five untapped Clerics you control" takes any permanent with the type (CR 109.2). Firdoch Core is an artifact with
+# changeling and no creature, so it is a Cleric (CR 702.73a) and serves as the fifth: Bot1 gains 10 life.
+
+[Bot1 Deck]
+Black Lotus
+Ancestor's Prophet
+Benevolent Bodyguard
+Angel's Herald
+Mox Pearl
+Mox Ruby
+Mox Jet
+Plains
+Anointed Chorister
+Firdoch Core
+Plains
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ancestor's Prophet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Benevolent Bodyguard.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Angel's Herald.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Anointed Chorister.Cast
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Firdoch Core.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Ancestor's Prophet.Activate
+Bot1.Choose(Ancestor's Prophet; Benevolent Bodyguard; Angel's Herald; Anointed Chorister; Firdoch Core)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 30
+Bot2.Life = 20
+Bot1.Battlefield.Firdoch Core.Tapped = true
+Bot1.Battlefield.Ancestor's Prophet.Tapped = true

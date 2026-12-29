@@ -1,0 +1,72 @@
+# Stone Haven Outfitter counts a creature you control as equipped whoever controls the Equipment (CR 301.5d). Bot2's
+# Obsidian Battle-Axe goes onto Bot1's entering Aven Skirmisher (a Bird Warrior, 1/1): +2/+1 from the Axe and +1/+1 from
+# the Outfitter make it 4/3. Bot2's Lightning Bolt kills it and Bot1 draws. Library: 13 after the opening hand, 12 after
+# the draw of turn 3, 11 after the trigger.
+
+[Bot1 Deck]
+Mox Pearl
+Plains
+Plains
+Stone Haven Outfitter
+Aven Skirmisher
+Plains x15
+
+[Bot2 Deck]
+Mox Ruby
+Mox Jet
+Mox Sapphire
+Obsidian Battle-Axe
+Mountain
+Lightning Bolt
+Island x14
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Stone Haven Outfitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Obsidian Battle-Axe.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Aven Skirmisher.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot2.Accept
+? Bot2.Battlefield.Obsidian Battle-Axe.AttachedTo = Aven Skirmisher
+? Bot1.Battlefield.Aven Skirmisher.Power = 4
+? Bot1.Battlefield.Aven Skirmisher.Toughness = 3
+Bot1.Pass
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Aven Skirmisher)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Graveyard = Aven Skirmisher
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 11
+Bot2.Library.Count = 12

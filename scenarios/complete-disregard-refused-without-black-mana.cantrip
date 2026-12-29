@@ -1,0 +1,47 @@
+# Complete Disregard's {2}{B} (devoid, CR 702.114a): Bot1 has three Moxes that make only white, blue and green, so the {B} can't be paid even though the
+# {2} can. Bot2's Grizzly Bears (power 2) is a legal target, so the refusal is for the mana alone. Nothing is exiled.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Complete Disregard
+Island x16
+
+[Bot2 Deck]
+Mox Emerald
+Island
+Grizzly Bears
+Island x17
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Grizzly Bears.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Complete Disregard.Cast(Bot2.Battlefield.Grizzly Bears; Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Grizzly Bears.Power = 2
+Bot1.Hand.Complete Disregard.Colors =
+Bot1.Battlefield.Count = 3
+Bot2.Life = 20

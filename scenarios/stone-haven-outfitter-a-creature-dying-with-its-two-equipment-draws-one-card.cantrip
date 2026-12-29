@@ -1,0 +1,69 @@
+# Stone Haven Outfitter: a creature with two Equipment is one equipped creature. It gets +1/+1 once, and its death draws
+# one card. Shatterstorm destroys Memnite and both Equipment at the same time: the trigger looks back to the board
+# before that event (CR 603.10a), so Memnite still died equipped. Library: 13 after the opening hand, 11 after the draws
+# of turns 3 and 5, 10 after the trigger.
+
+[Bot1 Deck]
+Black Lotus
+Mox Pearl
+Memnite
+Stone Haven Outfitter
+Infiltration Lens
+Paradise Mantle
+Shatterstorm
+Mountain x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Paradise Mantle.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: White)
+Bot1.Hand.Stone Haven Outfitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Infiltration Lens.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Paradise Mantle.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Infiltration Lens.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Infiltration Lens.AttachedTo = Memnite
+? Bot1.Battlefield.Paradise Mantle.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T5 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain#1.Activate
+Bot1.Battlefield.Mountain#2.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Memnite.Activate(Color: Red)
+Bot1.Hand.Shatterstorm.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 10
+Bot1.Graveyard.Count = 6
+Bot1.Battlefield.Stone Haven Outfitter.Power = 2

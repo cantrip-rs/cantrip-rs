@@ -1,0 +1,93 @@
+# Neriv, Crackling Vanguard, Bot1's commander, attacks on turn 3 while Bot1 controls two Goblins, a Treasure and a token copy of Memnite beside the
+# real one, and Bot2 a Squirrel: three names (CR 201.2a, the rulings), so three cards are exiled. That turn the Memnite and, for the Treasure's {R},
+# the Lightning Bolt are cast from exile. The Plains waits for turn 5: refused before the attack, played after Neriv is declared again.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Neriv, Crackling Vanguard
+
+[Bot1 Deck]
+Black Lotus
+Mox Ruby
+Mox Pearl
+Mox Sapphire
+Island
+Memnite
+Quasiduplicate
+Strike It Rich
+Plains
+Lightning Bolt
+Memnite
+Swamp x30
+
+[Bot2 Deck]
+Mox Emerald
+Chatter of the Squirrel
+Forest x30
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Neriv, Crackling Vanguard.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Count = 7
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Chatter of the Squirrel.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Quasiduplicate.Cast(Bot1.Battlefield.Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Strike It Rich.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Neriv, Crackling Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Plains; Lightning Bolt; Memnite
+[T3 Bot1.Main2]
+Bot1.Exile.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Treasure Token.Activate(Color: Red)
+Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Exile = Plains
+? Bot2.Life = 33
+[T5 Bot1.Main1]
+! Bot1.Exile.Plains.Play
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Neriv, Crackling Vanguard > Bot2)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main2]
+Bot1.Exile.Plains.Play
+
+[Expect]
+Bot1.Battlefield.Plains.Tapped = false
+Exile = Swamp; Swamp
+Bot1.Battlefield.Neriv, Crackling Vanguard.Keywords = Deathtouch; Flying
+Bot2.Life = 29

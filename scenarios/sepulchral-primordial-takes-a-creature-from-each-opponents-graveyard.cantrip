@@ -1,0 +1,86 @@
+# Sepulchral Primordial in a game of three: a target for each opponent. Craw Wurm from Bot2 and Serra Angel from Bot3 enter under
+# Bot1's control at once; Bot1's own Hill Giant, in Bot1's graveyard, can't be a target. Bot2's white Savannah Lions can't block the black
+# intimidator (CR 702.13b).
+
+[Bot1 Deck]
+Mox Sapphire
+Island
+Thought Scour
+Thought Scour
+Black Lotus
+Black Lotus
+Mox Jet
+Sepulchral Primordial
+Entomb
+Swamp
+Swamp
+Hill Giant
+Swamp x20
+
+[Bot2 Deck]
+Mox Pearl
+Savannah Lions
+Island x5
+Craw Wurm
+Grizzly Bears
+Island x20
+
+[Bot3 Deck]
+Island x7
+Serra Angel
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Thought Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Thought Scour.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Savannah Lions.Cast
+[T4 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Search(Hill Giant)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Sepulchral Primordial.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+! Bot1.Target(Bot1.Graveyard.Hill Giant)
+Bot1.Target(Bot2.Graveyard.Craw Wurm)
+Bot1.Target(Bot3.Graveyard.Serra Angel)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Choose(Craw Wurm; Serra Angel)
+[T7 Bot1.Main1]
+Bot1.Attack(Sepulchral Primordial > Bot2)
+! Bot2.Block(Savannah Lions > Sepulchral Primordial)
+[T7 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Craw Wurm.Power = 6
+Bot1.Battlefield.Serra Angel.Power = 4
+Bot2.Graveyard = Grizzly Bears
+Bot2.Life = 15

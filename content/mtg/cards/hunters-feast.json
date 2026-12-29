@@ -1,0 +1,6 @@
+{
+  "name": "Hunters' Feast",
+  "manaCost": "{3}{G}",
+  "type": "Sorcery",
+  "oracleText": "Any number of target players each gain 6 life."
+}

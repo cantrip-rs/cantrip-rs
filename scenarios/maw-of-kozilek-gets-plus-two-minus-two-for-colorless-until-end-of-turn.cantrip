@@ -1,0 +1,45 @@
+# Maw of Kozilek {3}{R} (devoid, turn 1), a 2/5: "{C}: This creature gets +2/-2 until end of turn" (CR 611.2a). Turn 1 Bot1 plays Wastes
+# ({C}), casts Maw with four Moxen and activates it with the Wastes: it is 4/3 until the cleanup step. On turn 2 (Bot2's turn) it is back to
+# 2/5, so the change ended at the end of turn 1.
+
+[Bot1 Deck]
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Maw of Kozilek
+Wastes
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Wastes.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Maw of Kozilek.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maw of Kozilek.Power = 2
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Maw of Kozilek.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Maw of Kozilek.Power = 4
+? Bot1.Battlefield.Maw of Kozilek.Toughness = 3
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Maw of Kozilek.Power = 2
+? Bot1.Battlefield.Maw of Kozilek.Toughness = 5
+
+[Expect]
+Bot1.Battlefield.Maw of Kozilek.Power = 2
+Bot1.Battlefield.Maw of Kozilek.Toughness = 5
+Bot1.Battlefield.Maw of Kozilek.Colors = (absent)
+Bot2.Life = 20

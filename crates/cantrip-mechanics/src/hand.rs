@@ -677,3 +677,16 @@ pub fn reveal_any_number_of_color_and_target_creature_gets(g: &mut dyn Game, ite
     crate::pump(g, item.object, creature, x, x);
     Ok(())
 }
+
+/// "[You may] put a creature card and/or a land card from your hand onto the battlefield" (CR 608.2d, 110.2a, 101.4) for the
+/// spell's or ability's controller: up to one of each, both chosen with the hand in view before either moves, and put onto the
+/// battlefield together, so each sees the other enter. A card that is both (Dryad Arbor) can be the creature or the land but not
+/// both. Michelangelo, Improviser and Yuna's Decision print it.
+pub fn may_put_a_creature_card_and_or_a_land_card_onto_battlefield(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> {
+    let you = item.controller;
+    let hand = g.state().zone(Zone::hand(you)).to_vec();
+    let chosen = choose::a_creature_card_and_or_a_land_card(g, you, item.object, Purpose::PutOntoBattlefield, hand)?;
+    let entering: Vec<(ObjectId, PlayerId)> = chosen.into_iter().map(|card| (card, you)).collect();
+    g.put_all_onto_battlefield(&entering)?;
+    Ok(())
+}

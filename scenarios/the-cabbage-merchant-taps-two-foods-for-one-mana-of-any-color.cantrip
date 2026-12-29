@@ -1,0 +1,55 @@
+# The Cabbage Merchant: "Tap two untapped Foods you control: Add one mana of any color" (CR 605.1a, 118.3). With one Food the
+# cost cannot be paid (the ability is refused); after Bot2's second Lotus Petal Bot1 has two Foods, taps both, and adds
+# one red mana. Two Foods tapped for the cost are not sacrificed (a tap cost, not CR 111.10b's sacrifice).
+
+[Bot1 Deck]
+Forest
+Black Lotus
+The Cabbage Merchant
+Forest
+Forest
+Forest
+Forest
+Forest x10
+
+[Bot2 Deck]
+Lotus Petal
+Lotus Petal
+Forest
+Forest
+Island x10
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Cabbage Merchant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+! Bot1.Battlefield.The Cabbage Merchant.Activate(Ability: Tap two)
+[T4 Bot2.Main1]
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+? Bot1.Battlefield = Food Token; Food Token; Forest; The Cabbage Merchant
+Bot1.Battlefield.The Cabbage Merchant.Activate(Ability: Tap two; Color: Red)
+? Bot1.Battlefield.Food Token#1.Tapped = true
+? Bot1.Battlefield.Food Token#2.Tapped = true
+? Bot1.Mana = {R}
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Food Token; Food Token; Forest; The Cabbage Merchant

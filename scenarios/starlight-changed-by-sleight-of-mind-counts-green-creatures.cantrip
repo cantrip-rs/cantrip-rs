@@ -1,0 +1,51 @@
+# Sleight of Mind changes black to green in the text of Starlight (CR 612.2). Bot2 controls the green Elvish Mystic and no black
+# creature, so Bot1 gains 3 life.
+
+[Bot1 Deck]
+Starlight
+Sleight of Mind
+Mox Pearl
+Mox Ruby
+Mox Sapphire
+Wastes x20
+
+[Bot2 Deck]
+Mox Emerald
+Elvish Mystic
+Wastes x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Elvish Mystic.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Starlight.Cast(Bot2)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Sleight of Mind.Cast(Starlight)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Colors(Black)
+Bot1.Colors(Green)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20

@@ -1,0 +1,47 @@
+# Tippy-Toe, Terrific Partner: "If you would create one or more tokens, instead create those tokens plus an additional Food
+# token" (CR 111.2, 614.1a). Gilded Goose's enters trigger makes one Food; with Tippy-Toe out, Bot1 gets the Goose's Food
+# and the replacement's extra Food: two Foods. The added Food is not met by the replacement again (CR 614.5), so no third.
+# Bot1's Black Lotus pays for Tippy-Toe on turn 1 (three mana plus a Forest); two Forests pay for the Goose on turn 3.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tippy-Toe, Terrific Partner
+Gilded Goose
+Forest
+Forest
+Forest
+Island
+Forest x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tippy-Toe, Terrific Partner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Tippy-Toe, Terrific Partner
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest#1.Activate
+Bot1.Battlefield.Forest#2.Activate
+Bot1.Hand.Gilded Goose.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Food Token; Forest; Forest; Gilded Goose; Tippy-Toe, Terrific Partner
+
+[Expect]
+Bot1.Life = 20
+Bot1.Battlefield = Food Token; Food Token; Forest; Forest; Gilded Goose; Tippy-Toe, Terrific Partner

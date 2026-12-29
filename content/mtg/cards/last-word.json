@@ -1,0 +1,9 @@
+{
+  "name": "Last Word",
+  "manaCost": "{2}{U}{U}",
+  "type": "Instant",
+  "oracleText": "This spell can't be countered.\nCounter target spell.",
+  "keywords": [
+    "CantBeCountered"
+  ]
+}

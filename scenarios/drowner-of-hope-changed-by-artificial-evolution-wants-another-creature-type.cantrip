@@ -1,0 +1,61 @@
+# Artificial Evolution changes Scion to Drone in Drowner of Hope's text (CR 612.2), so the cost is "Sacrifice an Eldrazi
+# Drone". The two Scions no longer pay it and the ability is refused; Bot1's Blisterpod, an Eldrazi Drone, does.
+# Blisterpod's own text still makes a Scion when it dies.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Island
+Drowner of Hope
+Blisterpod
+Artificial Evolution
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Drowner of Hope.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Blisterpod.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Blisterpod.Power = 1
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Drowner of Hope)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Scion)
+Bot1.Modes(Drone)
+Bot1.Battlefield.Drowner of Hope.Activate(Bot1.Battlefield.Drowner of Hope; Sacrifice: Blisterpod)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Drowner of Hope.Activate(Bot1.Battlefield.Drowner of Hope; Cost: short)
+
+[Expect]
+Bot1.Battlefield.Blisterpod = (absent)
+Bot1.Battlefield.Drowner of Hope.Tapped = true
+Bot1.Battlefield.Eldrazi Scion Token#3.Power = 1

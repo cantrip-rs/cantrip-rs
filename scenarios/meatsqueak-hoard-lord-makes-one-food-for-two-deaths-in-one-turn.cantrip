@@ -1,0 +1,58 @@
+# Two other creatures die in the same turn: the first death makes a Food, the second does not, because the ability triggers only
+# once each turn (CR 700.4, 111.10b).
+
+[Bot1 Deck]
+Meatsqueak, Hoard Lord
+Mox Jet
+Mox Pearl
+Forest
+Swamp
+Fatal Push
+Fatal Push
+Forest x12
+
+[Bot2 Deck]
+Ornithopter
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Meatsqueak, Hoard Lord.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Fatal Push.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Fatal Push.Cast(Bot2.Battlefield.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield = Meatsqueak, Hoard Lord; Mox Jet; Mox Pearl; Forest; Swamp; Food Token
+Bot1.Graveyard = Fatal Push; Fatal Push
+Bot2.Graveyard = Ornithopter; Ornithopter

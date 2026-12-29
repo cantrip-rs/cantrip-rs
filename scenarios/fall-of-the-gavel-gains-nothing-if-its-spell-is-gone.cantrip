@@ -1,0 +1,63 @@
+# Bot1 answers Fall of the Gavel by countering its own Ornithopter with Counterspell. The only target of Fall of the Gavel is gone
+# as it would resolve, so Bot2 gains no life (CR 608.2b).
+
+[Bot1 Deck]
+Ornithopter
+Mox Sapphire
+Island
+Counterspell
+Island x20
+
+[Bot2 Deck]
+Fall of the Gavel
+Island
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Fall of the Gavel.Cast(Stack.Ornithopter)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Pass
+Bot1.Hand.Counterspell.Cast(Stack.Ornithopter)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+? Stack = Fall of the Gavel
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard = Fall of the Gavel
+Bot1.Battlefield.Ornithopter = (absent)

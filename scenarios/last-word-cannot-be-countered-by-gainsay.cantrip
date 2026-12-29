@@ -1,0 +1,57 @@
+# Last Word ({2}{U}{U}): "This spell can't be countered." Bot2 casts Duress; Bot1 counters it with Last Word. Bot2 answers Last Word with Gainsay,
+# which may target it (Last Word is blue) but does nothing when it resolves. Last Word still counters Duress, so Bot1 keeps its Lightning Bolt
+# (if Last Word had been countered, Duress would have discarded the Bolt, so Hand.Count = 1 tells them apart).
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Lightning Bolt
+Ornithopter
+Last Word
+Island x20
+
+[Bot2 Deck]
+Swamp
+Black Lotus
+Gainsay
+Duress
+Island
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Swamp.Play
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Duress.Cast(Bot1)
+Bot2.Battlefield.Swamp.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Last Word.Cast(Duress)
+Bot2.Hand.Gainsay.Cast(Last Word)
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot2.Graveyard.Count = 3
+Bot1.Graveyard = Last Word
+Bot1.Hand.Count = 1

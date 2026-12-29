@@ -1,0 +1,29 @@
+# Incubator Drone's {U} (CR 107.4) needs a blue source: Bot1 floats four mana from Moxes Pearl, Emerald, Jet and Ruby, which is enough in
+# number but has no blue, so the cast is refused and the Drone stays in hand (CR 601.2h, 118.3).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Emerald
+Mox Jet
+Mox Ruby
+Incubator Drone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Incubator Drone.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Incubator Drone.Colors =
+Bot1.Battlefield.Count = 4
+Bot2.Life = 20

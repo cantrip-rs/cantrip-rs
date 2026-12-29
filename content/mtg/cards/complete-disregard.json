@@ -1,0 +1,6 @@
+{
+  "name": "Complete Disregard",
+  "manaCost": "{2}{B}",
+  "type": "Instant",
+  "oracleText": "Devoid (This card has no color.)\nExile target creature with power 3 or less."
+}

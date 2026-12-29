@@ -1,0 +1,6 @@
+{
+  "name": "Aligned Hedron Network",
+  "manaCost": "{4}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, exile all creatures with power 5 or greater until this artifact leaves the battlefield. (Those creatures return under their owners' control.)"
+}

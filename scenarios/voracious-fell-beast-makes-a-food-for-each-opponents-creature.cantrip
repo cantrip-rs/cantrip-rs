@@ -1,0 +1,65 @@
+# Voracious Fell Beast in a three-player game: "each opponent sacrifices a creature of their choice" (CR 101.4). Bot2 chooses Memnite
+# over Ornithopter and Bot3 gives up its only creature: two creatures sacrificed, two Food tokens. Bot1's own Ornithopter stays.
+
+[Bot1 Deck]
+Gleemox x5
+Swamp
+Voracious Fell Beast
+Ornithopter
+Swamp x15
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x20
+
+[Bot3 Deck]
+Ornithopter
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Swamp.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Ornithopter.Cast
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Gleemox#1.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Black)
+Bot1.Battlefield.Gleemox#5.Activate(Color: Black)
+Bot1.Hand.Voracious Fell Beast.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield = Food Token; Food Token; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Ornithopter; Swamp; Voracious Fell Beast
+Bot2.Battlefield = Ornithopter
+Bot2.Graveyard = Memnite
+Bot3.Graveyard = Ornithopter

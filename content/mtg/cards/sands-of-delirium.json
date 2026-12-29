@@ -1,0 +1,6 @@
+{
+  "name": "Sands of Delirium",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{X}, {T}: Target player mills X cards."
+}

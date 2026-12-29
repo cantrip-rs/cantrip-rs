@@ -1,0 +1,6 @@
+{
+  "name": "Memory Plunder",
+  "manaCost": "{U/B}{U/B}{U/B}{U/B}",
+  "type": "Instant",
+  "oracleText": "You may cast target instant or sorcery card from an opponent's graveyard without paying its mana cost."
+}

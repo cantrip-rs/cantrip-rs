@@ -1,0 +1,5 @@
+{
+  "name": "Blinkmoth Well",
+  "type": "Land",
+  "oracleText": "{T}: Add {C}.\n{2}, {T}: Tap target noncreature artifact."
+}

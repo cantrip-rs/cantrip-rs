@@ -1,0 +1,32 @@
+# Call the Scions is a sorcery (CR 307.1): on turn 2, Bot2's turn, Bot1 has Forest and two Moxes untapped, so the mana is there, but the spell is not offered
+# at Bot1's priority in Bot2's main phase, where a sorcery can't be cast. Nothing is made and the card stays in hand.
+
+[Bot1 Deck]
+Forest
+Mox Jet
+Mox Sapphire
+Call the Scions
+Island
+Island
+Island
+Island x17
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+! Bot1.Hand.Call the Scions.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Call the Scions.Colors =
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Eldrazi Scion Token = (absent)

@@ -1,0 +1,6 @@
+{
+  "name": "Critical Hit",
+  "manaCost": "{1}{R}",
+  "type": "Instant",
+  "oracleText": "Target creature gains double strike until end of turn.\nWhen you roll a natural 20, return this card from your graveyard to your hand. (A natural 20 is a roll that displays 20 on the die.)"
+}

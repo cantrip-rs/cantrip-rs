@@ -1,0 +1,45 @@
+# Grave Endeavor (CR 706.2, 122.6, 608.2h): rolls 8 and 3; 3 is chosen for the creature (it enters with three counters) and 8
+# drains.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Jet
+Grave Endeavor
+Entomb
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Dice]
+8; 3
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grave Endeavor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(result 3)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 3
+Bot1.Battlefield.Grizzly Bears.Power = 5
+Bot1.Life = 28
+Bot2.Life = 12

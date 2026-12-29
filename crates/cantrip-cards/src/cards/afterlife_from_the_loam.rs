@@ -2,17 +2,11 @@ use cantrip_api::*;
 use cantrip_mechanics::targets;
 use cantrip_oracle as oracle;
 
-/// A creature card in the graveyard of the opponent whose slot (`TargetSpec::EACH_OPPONENT`) is being chosen or checked.
-fn creature_card_in_the_slots_opponents_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
-    matches!((t, q.slot_opponent()), (Target::Object(id), Some(opponent))
-        if targets::card_in_graveyard(q, t, &[CardType::Creature]) && q.obj(id).zone == Zone::graveyard(opponent))
-}
-
 /// "For each player, choose up to one target creature card in that player's graveyard" (CR 601.2c, 115.1): one slot for you, and one for
 /// each opponent.
 const FOR_YOU: TargetSpec = targets::CREATURE_CARD_IN_YOUR_GRAVEYARD.optional().labelled("Creature card in your graveyard");
 const FOR_EACH_OPPONENT: TargetSpec =
-    target(creature_card_in_the_slots_opponents_graveyard).between(0, TargetSpec::EACH_OPPONENT).labelled("Creature card in {player}'s graveyard");
+    targets::UP_TO_ONE_CREATURE_CARD_IN_EACH_OPPONENTS_GRAVEYARD.labelled("Creature card in {player}'s graveyard");
 
 /// "They're Zombies in addition to their other types" (CR 614.12, 205.1b): each enters as one.
 static AS_A_ZOMBIE: EntersAs = EntersAs { subtypes: &[Subtype::Zombie], ..EntersAs::NONE };

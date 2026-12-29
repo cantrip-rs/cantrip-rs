@@ -1,0 +1,60 @@
+# Infiltration Lens "Equip {1}" on a creature with the Stone Haven Outfitter out (CR 601.2f, 613.4c): turn 3 every source is tapped into the
+# pool, which empties before the equip, so the equip is one mana short and refused. Turn 5 a Plains pays {1}: the Lens is attached to the
+# Memnite, which is a 2/2 from the Outfitter's bonus.
+
+[Bot1 Deck]
+Stone Haven Outfitter
+Memnite
+Infiltration Lens
+Lightning Bolt
+Mox Ruby
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Stone Haven Outfitter.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Plains#2.Activate
+Bot1.Hand.Infiltration Lens.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Infiltration Lens.Activate(Ability: Equip; Memnite; Mana: short)
+? Bot1.Battlefield.Infiltration Lens.AttachedTo = (absent)
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains#1.Activate
+Bot1.Battlefield.Infiltration Lens.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Infiltration Lens.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Power = 2
+Bot1.Battlefield.Memnite.Toughness = 2

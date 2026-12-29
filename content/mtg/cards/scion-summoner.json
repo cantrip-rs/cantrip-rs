@@ -1,0 +1,8 @@
+{
+  "name": "Scion Summoner",
+  "manaCost": "{2}{G}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 2,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\nWhen this creature enters, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\" ({C} represents colorless mana.)"
+}

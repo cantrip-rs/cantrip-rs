@@ -1,0 +1,36 @@
+# Landbind Ritual costs {3}{W}{W}. On turn 9 Bot1 has five lands but only one Plains, so the {W}{W} cannot be paid and the cast is refused.
+# Bot1's life stays at 20 (CR 118.3, 601.2h).
+
+[Bot1 Deck]
+Plains
+Landbind Ritual
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Landbind Ritual.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Stack.Count = 0

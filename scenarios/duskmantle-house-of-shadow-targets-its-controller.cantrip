@@ -1,0 +1,45 @@
+# Duskmantle, House of Shadow: the ability's target is any player, including its controller. Bot1 mills one of its own seven cards;
+# Bot2 keeps all twelve.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Duskmantle, House of Shadow
+Island
+Island
+Island x8
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Duskmantle, House of Shadow.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 7
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Duskmantle, House of Shadow.Activate(Ability: Target player mills a card; Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 6
+Bot1.Graveyard.Count = 1
+Bot2.Library.Count = 12
+Result = InProgress

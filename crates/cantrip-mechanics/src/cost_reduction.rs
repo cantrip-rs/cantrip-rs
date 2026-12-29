@@ -206,6 +206,29 @@ pub fn colored_spells_you_cast_cost_one_less<const COLOR: u8>(q: &dyn Query, sou
     if player == q.controller(source) && q.chars(spell).colors.has(q.words(source).color(Color::ALL[COLOR as usize])) { CostDelta::less(1) } else { CostDelta::NONE }
 }
 
+/// Whether `spell` is a [color] permanent spell as `source`'s text calls one (CR 110.4a, 612.2): a permanent card's characteristics on the
+/// stack, of that color, among others or alone. `COLOR` is `color(Color::Green)` and so on. The Defilers offer their cost to it and
+/// trigger on it (`triggers::you_cast_a_permanent_spell_of_color`).
+pub fn is_permanent_spell_of_color<const COLOR: u8>(q: &dyn Query, source: ObjectId, spell: ObjectId) -> bool {
+    let chars = q.chars(spell);
+    chars.colors.has(q.words(source).color(Color::ALL[COLOR as usize])) && crate::targets::is_permanent_card(&chars)
+}
+
+fn permanent_spells_of_color_you_cast<const COLOR: u8>(q: &dyn Query, source: ObjectId, player: PlayerId, spell: ObjectId) -> bool {
+    player == q.controller(source) && is_permanent_spell_of_color::<COLOR>(q, source, spell)
+}
+
+/// "As an additional cost to cast [color] permanent spells, you may pay 2 life. Those spells cost {C} less to cast if you paid life
+/// this way. This effect reduces only the amount of [color] mana you pay" (CR 601.2b, 601.2f, 118.8): the spell's color is read
+/// through the words of the source's text (CR 612.2), and the mana symbol is no word of it. A cost with no mana of that color is
+/// not made cheaper, though the life may be paid (`CostDelta::less_colored`). Its card's `labels` are "Cast without paying life" and
+/// "Pay 2 life: {C} less", which tell two Defilers' questions apart. Defiler of Vigor (green) and Defiler of Flesh (black) print it.
+pub const fn may_pay_two_life_for_one_mana<const COLOR: u8>() -> CostOption {
+    let mut less_colored = [0; 5];
+    less_colored[COLOR as usize] = 1;
+    CostOption { applies: permanent_spells_of_color_you_cast::<COLOR>, cost: Cost::pay_life(2), change: CostDelta { less_colored, ..CostDelta::NONE } }
+}
+
 /// "Colorless spells you cast cost {`N`} less to cast" (CR 601.2f, 118.7a, 105.2c): a spell of the source's controller with no color as it
 /// is cast, a devoid one included; a generic reduction takes only the generic part, never a colored or a {C} symbol. Herald of Kozilek
 /// ({1}) and Ugin, the Ineffable ({2}) print it.

@@ -1,0 +1,75 @@
+# Cosima, God of the Voyage: exiled at Bot1's upkeep on turn 3, it gains the ability in exile (CR 113.6b, 611.2c). Bot1's land gives it a voyage counter on
+# turns 3 and 5 and Bot2's on turn 4 doesn't trigger it. On turn 7 Bot1 declines the counter: Cosima returns with two +1/+1 counters and Bot1 draws two
+# cards. Exiled again by Swords to Plowshares, it is an object without the ability (CR 400.7): Bot1's land on turn 9 does nothing.
+
+[Bot1 Deck]
+Black Lotus
+Cosima, God of the Voyage
+Island
+Island
+Island
+Island
+Island
+Swamp
+Swamp
+Swamp
+Forest
+Plains
+Mountain
+Island x10
+
+[Bot2 Deck]
+Mox Pearl
+Swords to Plowshares
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Cosima, God of the Voyage.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Exile = Cosima, God of the Voyage
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Exile.Cosima, God of the Voyage.Counters.Voyage = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Exile.Cosima, God of the Voyage.Counters.Voyage = 2
+[T7 Bot1.Main1]
+? Bot1.Hand.Count = 6
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Decline
+? Bot1.Battlefield.Cosima, God of the Voyage.Power = 4
+? Bot1.Battlefield.Cosima, God of the Voyage.Toughness = 6
+? Bot1.Battlefield.Cosima, God of the Voyage.Counters.PlusOnePlusOne = 2
+? Bot1.Hand = Forest; Island; Island; Plains; Swamp; Swamp; Swamp
+[T8 Bot2.Main1]
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Swords to Plowshares.Cast(Bot1.Battlefield.Cosima, God of the Voyage)
+Bot2.Pass
+Bot1.Pass
+? Exile = Cosima, God of the Voyage
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+? Stack.Count = 0
+
+[Expect]
+Turn = 9
+Exile = Cosima, God of the Voyage
+Bot1.Life = 24

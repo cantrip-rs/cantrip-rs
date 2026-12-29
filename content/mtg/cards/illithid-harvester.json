@@ -1,0 +1,14 @@
+{
+  "name": "Illithid Harvester",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Horror",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Ceremorphosis — When this creature enters, turn any number of target tapped nontoken creatures face down. They're 2/2 Horror creatures.",
+  "adventure": {
+    "name": "Plant Tadpoles",
+    "manaCost": "{X}{U}{U}",
+    "type": "Sorcery — Adventure",
+    "oracleText": "Tap X target creatures. They don't untap during their controllers' next untap steps. (Then exile this card. You may cast the creature later from exile.)"
+  }
+}

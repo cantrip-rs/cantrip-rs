@@ -1,0 +1,50 @@
+# Skyshroud Elf costs {1}{G}: Mox Pearl and Mox Ruby make two mana with no green in it, and the cast is refused until Mox
+# Emerald is there (CR 118.3). "{1}: Add {R} or {W}." is refused on turn 3 once every source is tapped, the Elf's own {G}
+# included. On turn 5 Mox Emerald pays: green is no choice, red is added, and that {R} pays the same ability again for {W}, the
+# Elf never tapping.
+
+[Bot1 Deck]
+Skyshroud Elf
+Mox Pearl
+Mox Ruby
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Skyshroud Elf.Cast(Mana: short)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Skyshroud Elf.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {T})
+[T3 Bot1.Main1]
+! Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {1}; Color: Red; Cost: short)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {1}; Color: Green)
+Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {1}; Color: Red)
+? Bot1.Mana = {R}
+Bot1.Battlefield.Skyshroud Elf.Activate(Ability: {1}; Color: White)
+? Bot1.Mana = {W}
+
+[Expect]
+Turn = 5
+Bot1.Battlefield.Skyshroud Elf.Tapped = false

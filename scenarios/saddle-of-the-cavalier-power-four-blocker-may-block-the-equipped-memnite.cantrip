@@ -1,0 +1,73 @@
+# Saddle of the Cavalier ("can't be blocked by creatures with power 3 or less"): Memnite is equipped on turn 3 and is 4/4. Alpine Grizzly
+# (4/2, power 4) is cast by Bot2 on turn 4 (Mox Emerald, Island, Island) and blocks on turn 5. Power 4 is allowed to block, so Bot2 takes no damage (20);
+# the 4 damage kills both the 4/4 Memnite and the 4/2 Grizzly.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Mox Emerald
+Mox Ruby
+Saddle of the Cavalier
+Memnite
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Alpine Grizzly
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Saddle of the Cavalier.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Saddle of the Cavalier.Activate(Bot1.Battlefield.Memnite; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Island#1.Activate
+Bot2.Battlefield.Island#2.Activate
+Bot2.Hand.Alpine Grizzly.Cast
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Memnite > Bot2)
+Bot2.Block(Alpine Grizzly > Memnite)
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Graveyard = Memnite
+Bot2.Graveyard = Alpine Grizzly
+Bot2.Life = 20

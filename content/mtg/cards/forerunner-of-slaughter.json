@@ -1,0 +1,8 @@
+{
+  "name": "Forerunner of Slaughter",
+  "manaCost": "{B}{R}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 3,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\n{1}: Target colorless creature gains haste until end of turn."
+}

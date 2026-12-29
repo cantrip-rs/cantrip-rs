@@ -1,0 +1,6 @@
+{
+  "name": "Whetstone",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "{3}: Each player mills two cards."
+}

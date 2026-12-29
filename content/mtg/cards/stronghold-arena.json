@@ -1,0 +1,6 @@
+{
+  "name": "Stronghold Arena",
+  "manaCost": "{1}{B}",
+  "type": "Enchantment",
+  "oracleText": "Kicker {G} and/or {W} (You may pay an additional {G} and/or {W} as you cast this spell.)\nWhen this enchantment enters, you gain 3 life for each time it was kicked.\nWhenever one or more creatures you control deal combat damage to a player, you may reveal the top card of your library and put it into your hand. If you do, you lose life equal to its mana value."
+}

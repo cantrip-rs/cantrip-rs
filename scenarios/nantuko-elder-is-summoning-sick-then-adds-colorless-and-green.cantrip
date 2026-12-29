@@ -1,0 +1,49 @@
+# Nantuko Elder ({2}{G}, 1/2): "{T}: Add {C}{G}." (CR 605.1a). Cast on turn 1 with Mox Emerald (G) and Mox Sapphire and Mox Pearl
+# paying the generic {2}, it is summoning sick (CR 302.6) so its {T} ability is refused that turn (CR 602.5a). On Bot1's next turn it adds
+# exactly {C}{G} and no other colour, and it is tapped after that, so a second activation is refused.
+
+[Bot1 Deck]
+Nantuko Elder
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Forest x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Nantuko Elder.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Nantuko Elder.Activate
+[T3 Bot1.Main1]
+Bot1.Battlefield.Nantuko Elder.Activate
+? Bot1.Mana = {G}{C}
+? Bot1.Battlefield.Nantuko Elder.Tapped = true
+! Bot1.Battlefield.Nantuko Elder.Activate
+? Bot1.Mana = {G}{C}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Nantuko Elder.Tapped = true
+Bot1.Battlefield.Nantuko Elder.Power = 1
+Bot1.Battlefield.Nantuko Elder.Toughness = 2
+Bot1.Battlefield.Nantuko Elder.Types = Creature
+Bot1.Battlefield.Nantuko Elder.Subtypes = Druid; Insect
+Bot1.Battlefield.Nantuko Elder.Colors = Green

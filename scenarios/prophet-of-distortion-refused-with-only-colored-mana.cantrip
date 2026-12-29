@@ -1,0 +1,36 @@
+# Prophet of Distortion (devoid, turn 1): the {C} in "{3}{C}: Draw a card" needs colorless mana (CR 107.4). On turn 3 Bot1 has four
+# colored sources untapped (Mox Sapphire, Mox Pearl, Mox Jet, Mox Emerald): four mana, but none colorless, so the ability is refused. Bot1
+# keeps the two Islands and the Island drawn on turn 3: hand 3.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Prophet of Distortion
+Island
+Island
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prophet of Distortion.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Battlefield.Prophet of Distortion.Activate(Mana: short)
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Battlefield.Count = 5

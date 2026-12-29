@@ -1,0 +1,29 @@
+# Sapling of Colfenor reveals Serra Avatar, whose power and toughness are each your life total (CR 208.2a). At 20 life Bot1 gains
+# 20 (toughness), then loses 40 (power, read once the life was gained, CR 608.2h) and loses the game.
+
+[Bot1 Deck]
+Black Lotus x2
+Sapling of Colfenor
+Island x4
+Island
+Serra Avatar
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Hand.Sapling of Colfenor.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sapling of Colfenor > Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 0

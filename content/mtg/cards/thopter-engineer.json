@@ -1,0 +1,8 @@
+{
+  "name": "Thopter Engineer",
+  "manaCost": "{2}{R}",
+  "type": "Creature — Human Artificer",
+  "power": 1,
+  "toughness": 3,
+  "oracleText": "When this creature enters, create a 1/1 colorless Thopter artifact creature token with flying.\nArtifact creatures you control have haste. (They can attack and {T} as soon as they come under your control.)"
+}

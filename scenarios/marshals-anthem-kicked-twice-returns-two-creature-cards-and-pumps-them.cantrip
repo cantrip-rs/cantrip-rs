@@ -1,0 +1,50 @@
+# Marshal's Anthem kicked twice (CR 702.33c-d): up to two targets as the enters ability is put on the stack; three creature
+# cards are there and only two may be targeted. They enter and get +1/+1. The multikicker costs {1}{W} each, eight mana in all.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Black Lotus
+Buried Alive
+Marshal's Anthem
+Island x10
+Memnite
+Grizzly Bears
+Hill Giant
+Island x10
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Hand.Buried Alive.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Memnite; Grizzly Bears; Hill Giant)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Marshal's Anthem.Cast(Kicked: 2)
+Bot1.Choose(Confirm X)
+? Bot1.Mana = {W}
+Bot1.Pass
+Bot2.Pass
+! Bot1.Target(Bot1.Graveyard.Memnite; Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant)
+Bot1.Target(Bot1.Graveyard.Grizzly Bears; Bot1.Graveyard.Hill Giant)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Grizzly Bears; Hill Giant; Marshal's Anthem
+Bot1.Battlefield.Grizzly Bears.Power = 3
+Bot1.Battlefield.Hill Giant.Toughness = 4
+Bot1.Graveyard.Memnite.Power = 1

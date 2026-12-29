@@ -1,0 +1,38 @@
+# Mana Prism costs {3} (Oracle), paid by three Moxen on turn 1. Its "{1}, {T}: Add one mana of any color." then gets exactly one mana for
+# the {1} from the Island played after the casts; the Prism adds one blue mana, so the pool holds exactly {U} (CR 605.1a, 106.1).
+[Bot1 Deck]
+Mana Prism
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Mana Prism.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mana Prism.Activate(Ability: {1}; Color: Blue)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mana Prism.Tapped = true

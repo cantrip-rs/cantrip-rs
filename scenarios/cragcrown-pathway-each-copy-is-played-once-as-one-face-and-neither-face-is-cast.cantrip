@@ -1,0 +1,33 @@
+# Two copies of Cragcrown Pathway. The first is played as its front face and adds {R}, never {G}; the second is then refused as
+# either face, one land a turn (CR 305.2), and neither land face is cast (CR 305.1). On turn 3 the second is played as
+# Timbercrown Pathway and adds {G}, never {R}: a face that was not played gives its permanent nothing (CR 712.9).
+
+[Bot1 Deck]
+Cragcrown Pathway
+Cragcrown Pathway
+Mox Pearl
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Cragcrown Pathway.Cast(Ability: back face)
+Bot1.Hand.Cragcrown Pathway.Play(Ability: #1)
+! Bot1.Hand.Cragcrown Pathway.Play(Ability: #1)
+! Bot1.Hand.Cragcrown Pathway.Play(Ability: back face)
+! Bot1.Battlefield.Cragcrown Pathway.Activate(Color: Green)
+Bot1.Battlefield.Cragcrown Pathway.Activate(Ability: {T})
+? Bot1.Mana = {R}
+[T3 Bot1.Main1]
+Bot1.Hand.Cragcrown Pathway.Play(Ability: back face)
+! Bot1.Battlefield.Timbercrown Pathway.Activate(Color: Red)
+Bot1.Battlefield.Timbercrown Pathway.Activate(Ability: {T})
+? Bot1.Mana = {G}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield = Cragcrown Pathway; Timbercrown Pathway; Mox Pearl

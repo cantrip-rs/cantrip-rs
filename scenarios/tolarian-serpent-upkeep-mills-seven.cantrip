@@ -1,0 +1,48 @@
+# Tolarian Serpent: "At the beginning of your upkeep, mill seven cards." Cast on turn 1 with Black Lotus (blue) and four Moxen for seven.
+# On turn 3 the upkeep trigger mills seven of Bot1's fifteen cards; the turn-3 draw leaves 7. Graveyard: Lotus and the seven.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Mox Emerald
+Black Lotus
+Tolarian Serpent
+Island
+Island x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Tolarian Serpent.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 7
+
+[Expect]
+Bot1.Library.Count = 7
+Bot1.Graveyard.Count = 8
+Bot2.Library.Count = 12
+Result = InProgress

@@ -1,0 +1,6 @@
+{
+  "name": "Resupply",
+  "manaCost": "{5}{W}",
+  "type": "Instant",
+  "oracleText": "You gain 6 life.\nDraw a card."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Peach Garden Oath",
+  "manaCost": "{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 2 life for each creature you control."
+}

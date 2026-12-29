@@ -1,0 +1,38 @@
+# Gruul Cluestone, cast on turn 1, is sacrificed on turn 3 to draw a card, its {R}{G} paid by Mox Ruby and a Forest.
+
+[Bot1 Deck]
+Gruul Cluestone
+Mox Ruby
+Mox Pearl
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Gruul Cluestone.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Gruul Cluestone.Activate(Ability: Draw a card.)
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Gruul Cluestone
+Bot1.Library.Count = 9

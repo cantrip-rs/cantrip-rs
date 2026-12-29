@@ -134,6 +134,12 @@ impl Attacked {
             None => c,
         }
     }
+
+    /// Whether it was a commander as it was declared (CR 903.3), whoever owns it: the designations its last-known row keeps, a
+    /// merged permanent's components' among them, as `DamageDealt::by_commander` reads them.
+    pub fn was_commander(&self, q: &dyn crate::Query) -> bool {
+        q.state().last_known.get(self.known as usize).is_some_and(|row| row.commander_ids.iter().any(|&id| id != ObjectId::NONE))
+    }
 }
 
 /// Damage a source dealt (CR 120.3), as `History::damage_dealt` gives it: its `Event::Damage`, and the last-known row that

@@ -1043,6 +1043,18 @@ pub const CREATURE_OF_AN_OPPONENTS_CHOICE_THEY_CONTROL: TargetSpec = target(crea
 pub const UP_TO_ONE_CREATURE_OF_EACH_OPPONENT: TargetSpec =
     target(creature_the_slots_opponent_controls).between(0, TargetSpec::EACH_OPPONENT);
 
+fn creature_card_in_the_slots_opponents_graveyard(q: &dyn Query, _: &Asker, t: Target) -> bool {
+    matches!((t, q.slot_opponent()), (Target::Object(id), Some(opponent))
+        if card_in_graveyard(q, t, &[CardType::Creature]) && q.obj(id).zone == Zone::graveyard(opponent))
+}
+
+/// "For each opponent, ... up to one target creature card from that player's graveyard" (CR 601.2c, 115.1, 115.1d): a slot for each
+/// opponent, in seat order, of a creature card in the graveyard of that opponent (`Query::slot_opponent`, the one the slot is for,
+/// being chosen or checked), none chosen allowed. A card words its own prompt with `.labelled(..)`. Afterlife from the Loam and
+/// Sepulchral Primordial print it.
+pub const UP_TO_ONE_CREATURE_CARD_IN_EACH_OPPONENTS_GRAVEYARD: TargetSpec =
+    target(creature_card_in_the_slots_opponents_graveyard).between(0, TargetSpec::EACH_OPPONENT);
+
 fn artifact_the_slots_opponent_controls(q: &dyn Query, _: &Asker, t: Target) -> bool {
     matches!(t, Target::Object(id) if controlled_by_slot_opponent(q, id) && q.chars(id).is(CardType::Artifact))
 }

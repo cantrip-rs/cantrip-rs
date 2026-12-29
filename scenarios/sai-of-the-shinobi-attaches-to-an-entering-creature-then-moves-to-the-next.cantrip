@@ -1,0 +1,53 @@
+# Sai of the Shinobi {1}, "Whenever a creature you control enters, you may attach this Equipment to it." Equip {2}, Equipped creature gets +1/+1.
+# Turn 1 a mox pays for Sai, then Memnite enters and the player accepts: Sai is on it, a 2/2. Turn 3 Ornithopter enters and the player accepts:
+# Sai moves to it (CR 701.3c), so Memnite is a 1/1 again and Ornithopter a 1/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Sai of the Shinobi
+Memnite
+Ornithopter
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Sai of the Shinobi.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Sai of the Shinobi.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Sai of the Shinobi.AttachedTo = Ornithopter
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Sai of the Shinobi.AttachedTo = Ornithopter
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3

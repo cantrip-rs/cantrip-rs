@@ -1,0 +1,8 @@
+{
+  "name": "Harvester Druid",
+  "manaCost": "{1}{G}",
+  "type": "Creature — Human Druid",
+  "power": 1,
+  "toughness": 1,
+  "oracleText": "{T}: Add one mana of any color that a land you control could produce."
+}

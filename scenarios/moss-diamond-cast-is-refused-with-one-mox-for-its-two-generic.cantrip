@@ -1,0 +1,32 @@
+# Moss Diamond costs {2} (Oracle): with only Mox Sapphire in play, one mana is short of the cost, so the cast is refused and the
+# Diamond stays in hand. With Mox Pearl added and both Moxen tapped the same cast succeeds, and the Diamond enters tapped (CR 614.1d).
+
+[Bot1 Deck]
+Moss Diamond
+Mox Sapphire
+Mox Pearl
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Hand.Moss Diamond.Cast(Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Moss Diamond.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Moss Diamond.Tapped = true
+Bot1.Battlefield.Moss Diamond.Types = Artifact

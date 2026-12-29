@@ -1,0 +1,8 @@
+{
+  "name": "Galadriel, Gift-Giver",
+  "manaCost": "{3}{G}{G}",
+  "type": "Legendary Creature — Elf Noble",
+  "power": 4,
+  "toughness": 4,
+  "oracleText": "Whenever Galadriel enters or attacks, choose one —\n• Put a +1/+1 counter on another target creature.\n• Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\n• Create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")"
+}

@@ -1,0 +1,74 @@
+# Sword Coast Sailor gives its ability to commander creatures you own: attacking a planeswalker is not attacking a player, and when
+# Bot2 takes Bot1's commander Isamaru with Act of Treason the ability is Bot2's, "opponent" being Bot2's: attacking Bot3 with
+# everyone at 40 it triggers, and Bot3's Memnite can't block.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot1 Deck]
+Black Lotus x2
+Sword Coast Sailor
+Island x25
+
+[Bot2 Commander]
+Memnite
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Jace Beleren
+Act of Treason
+Island x25
+
+[Bot3 Commander]
+Memnite
+
+[Bot3 Deck]
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Sword Coast Sailor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Command.Isamaru, Hound of Konda.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot3.Main1]
+Bot3.Command.Memnite.Cast
+[T4 Bot1.DeclareAttackers]
+Bot1.Attack(Isamaru, Hound of Konda > Jace Beleren)
+? Stack.Count = 0
+[T5 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Act of Treason.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T5 Bot2.DeclareAttackers]
+Bot2.Attack(Isamaru, Hound of Konda > Bot3)
+? Stack.Count = 1
+! Bot3.Block(Memnite > Isamaru, Hound of Konda)
+[T5 Bot2.Main2]
+
+[Expect]
+Bot3.Life = 38

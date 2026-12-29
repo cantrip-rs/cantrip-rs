@@ -1,0 +1,6 @@
+{
+  "name": "Cabaretti Charm",
+  "manaCost": "{R}{G}{W}",
+  "type": "Instant",
+  "oracleText": "Choose one —\n• Cabaretti Charm deals damage equal to the number of creatures you control to target creature or planeswalker.\n• Creatures you control get +1/+1 and gain trample until end of turn.\n• Create two 1/1 green and white Citizen creature tokens."
+}

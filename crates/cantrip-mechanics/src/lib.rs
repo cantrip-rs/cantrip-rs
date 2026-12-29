@@ -438,6 +438,13 @@ pub fn first_target_exiles_from_hand<const N: u32>(g: &mut dyn Game, item: &Stac
 /// is exiled together. The cards as they are now, one a replacement sent elsewhere among them (CR 614.1a). Lightstall
 /// Inquisitor and Mindleech Ghoul print it.
 pub fn each_opponent_exiles_a_card_from_hand(g: &mut dyn Game, controller: PlayerId, source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
+    let chosen = each_opponent_chooses_a_card_in_hand_to_exile(g, controller, source)?;
+    Ok(g.exile_all(&chosen))
+}
+
+/// The choice of `each_opponent_exiles_a_card_from_hand` without the exile, for an exile with a duration or a link: the cards
+/// chosen (CR 101.4). Intellect Devourer exiles them until it leaves the battlefield.
+pub fn each_opponent_chooses_a_card_in_hand_to_exile(g: &mut dyn Game, controller: PlayerId, source: ObjectId) -> Result<Vec<ObjectId>, Suspend> {
     let opponents: Vec<PlayerId> = g.state().apnap().filter(|&p| p != controller).collect();
     let mut chosen = Vec::new();
     players::each_in_turn(g, &opponents, |g, opponent| {
@@ -445,7 +452,7 @@ pub fn each_opponent_exiles_a_card_from_hand(g: &mut dyn Game, controller: Playe
         chosen.extend(choose::card(g, opponent, source, Purpose::Exile, hand)?);
         Ok(())
     })?;
-    Ok(g.exile_all(&chosen))
+    Ok(chosen)
 }
 
 /// The cards a player chooses from their own hand for a discard, without discarding them yet.
@@ -1554,6 +1561,19 @@ pub fn permanents_with_subtype_you_control(q: &dyn Query, player: PlayerId, subt
     q.permanents_of(player).into_iter().filter(|&id| q.chars(id).has_subtype(subtype)).count()
 }
 
+/// "[Subtype]s with different names [player] controls" (CR 201.2a-b): the largest set of the permanents of the subtype they
+/// control no two of which share a name, each judged on what it is now; one with no name (face down, CR 708.2a) is in no such
+/// set. Maze's End (Gates) and Liliana's Contract (Demons) print it.
+pub fn subtype_permanents_with_different_names(q: &dyn Query, player: PlayerId, subtype: Subtype) -> usize {
+    let names: Vec<Vec<&'static str>> = q
+        .permanents_of(player)
+        .into_iter()
+        .filter(|&id| q.chars(id).has_subtype(subtype))
+        .map(|id| library::object_names(q, id))
+        .collect();
+    select::largest_name_set(&names).len()
+}
+
 /// "The number of [subtype]s on the battlefield" (CR 109.2, 205.3): every permanent of that subtype whoever controls it, a creature
 /// or not, read through the layers, so a changeling counts for each creature type. Priest of Titania's Elves, Brightstone Ritual's
 /// Goblins and Airborne Aid's Birds are such counts; the caller reads the word through its source's text (`Query::words`).
@@ -1832,27 +1852,77 @@ pub fn you_control_an_artifact_or_enchantment(q: &dyn Query, asker: &Asker) -> b
 ///
 /// The scry is then recorded (`Event::Scried`), for "whenever you scry": once the process is complete, even if some or
 /// all of it was impossible, an empty library included (CR 701.22d). Scry 0 is no scry: nothing is looked at and no
-/// event occurs (CR 701.22b). Every card that scries goes through here.
+/// event occurs (CR 701.22b). Every card that scries goes through here, or through `scry_at_once` for several players.
 pub fn scry(g: &mut dyn Game, player: PlayerId, source: ObjectId, count: usize) -> Result<(), Suspend> {
     if count == 0 {
         return Ok(());
     }
     let looked = top_of_library(g, player, count);
-    if !looked.is_empty() {
-        let ask = RequestKind::DistributeCards {
-            source,
-            cards: looked.clone(),
-            destinations: vec![
-                Destination { kind: DestinationKind::LibraryTop, min: 0, max: u32::MAX, eligible: looked.clone() },
-                Destination { kind: DestinationKind::LibraryBottom, min: 0, max: u32::MAX, eligible: looked.clone() },
-            ],
-            may_shuffle: false,
-        };
-        if let Answer::Placements { placements, .. } = g.ask(player, ask)? {
-            g.arrange_library(player, &placements[0], &placements[1]);
+    let placements = scry_placements(g, player, source, &looked)?;
+    finish_scry(g, player, count, looked.len(), &placements);
+    Ok(())
+}
+
+/// Where a scrying `player` puts the cards they `looked` at: on top and on the bottom of their library, each in order. Nothing is asked
+/// where there are none.
+fn scry_placements(g: &mut dyn Game, player: PlayerId, source: ObjectId, looked: &[ObjectId]) -> Result<Vec<Vec<ObjectId>>, Suspend> {
+    if looked.is_empty() {
+        return Ok(Vec::new());
+    }
+    let end = |kind| Destination { kind, min: 0, max: u32::MAX, eligible: looked.to_vec() };
+    let ask = RequestKind::DistributeCards {
+        source,
+        cards: looked.to_vec(),
+        destinations: vec![end(DestinationKind::LibraryTop), end(DestinationKind::LibraryBottom)],
+        may_shuffle: false,
+    };
+    Ok(if let Answer::Placements { placements, .. } = g.ask(player, ask)? { placements } else { Vec::new() })
+}
+
+/// The cards a scry of `count` `looked` at go where `player` put them, and the scry is recorded.
+fn finish_scry(g: &mut dyn Game, player: PlayerId, count: usize, looked: usize, placements: &[Vec<ObjectId>]) {
+    if let [top, bottom] = placements {
+        g.arrange_library(player, top, bottom);
+    }
+    g.scried(player, count_u32(count), count_u32(looked));
+}
+
+/// Several `players`, in turn order from the active player, scry `count` at once (CR 701.22c): each looks at the top cards of their
+/// own library at the same time, they decide where to put them in that order, and then all the cards move at the same time. A player
+/// who leaves the game meanwhile scries nothing (CR 800.4a). `players::each_may_scry` ends in it.
+pub fn scry_at_once(g: &mut dyn Game, players: &[PlayerId], source: ObjectId, count: usize) -> Result<(), Suspend> {
+    if let &[only] = players {
+        return scry(g, only, source, count);
+    }
+    if count == 0 {
+        return Ok(());
+    }
+    let mut scries: Vec<(PlayerId, Vec<ObjectId>, Vec<Vec<ObjectId>>)> = Vec::new();
+    for &player in players {
+        if players::reached(g, player) {
+            let looked = top_of_library(g, player, count);
+            g.look_at(player, &looked);
+            scries.push((player, looked, Vec::new()));
         }
     }
-    g.scried(player, count_u32(count), count_u32(looked.len()));
+    let scrying: Vec<PlayerId> = scries.iter().map(|s| s.0).collect();
+    players::each_in_turn(g, &scrying, |g, player| {
+        if let Some((_, looked, placements)) = scries.iter_mut().find(|s| s.0 == player) {
+            *placements = scry_placements(g, player, source, looked)?;
+        }
+        Ok(())
+    })?;
+    let mut still = Vec::new();
+    for scry in scries {
+        if players::reached(g, scry.0) {
+            still.push(scry);
+        }
+    }
+    instruction(g, |g| {
+        for (player, looked, placements) in &still {
+            finish_scry(g, *player, count, looked.len(), placements);
+        }
+    });
     Ok(())
 }
 

@@ -1,0 +1,30 @@
+# Scion Summoner costs {2}{G} (CR 117.1, 118.3). Bot1 has four mana (Island, Mox Pearl, Mox Jet, Mox Sapphire), none of it green, so
+# the cast is refused and the Summoner stays in hand with no Scion made.
+
+[Bot1 Deck]
+Island
+Mox Pearl
+Mox Jet
+Mox Sapphire
+Scion Summoner
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Scion Summoner.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Scion Summoner.Colors =
+Bot1.Battlefield.Count = 4
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot2.Life = 20

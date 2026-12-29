@@ -1,0 +1,70 @@
+# Sanctuary Warden (5/5 flying): "This creature enters with two shield counters on it. Whenever this creature enters or attacks,
+# you may remove a counter from a creature or planeswalker you control. If you do, draw a card and create a 1/1 green and white
+# Citizen creature token." Entering removes one shield counter for a card and a Citizen, the attack on turn 3 the other. On turn 5
+# no creature of Bot1's has a counter, so nothing is asked, though Bot2's Ornithopter has one (Dominion Supervisor).
+
+[Bot1 Deck]
+Black Lotus x2
+Sanctuary Warden
+Island x25
+
+[Bot2 Deck]
+Ornithopter
+Mox Emerald
+Mox Jet
+Mox Ruby
+Dominion Supervisor
+Island x25
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Hand.Sanctuary Warden.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+Bot1.RemoveCounters(Sanctuary Warden: Shield 1)
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Jet.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Dominion Supervisor.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Target(Bot2.Battlefield.Ornithopter)
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Sanctuary Warden > Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Sanctuary Warden > Bot2)
+Bot1.Pass
+Bot2.Pass
+! Bot1.Accept
+[T5 Bot1.Main2]
+
+[Expect]
+Bot1.Battlefield.Sanctuary Warden.Counters.Shield = (absent)
+Bot1.Battlefield.Citizen Token#2.Power = 1
+Bot1.Battlefield.Citizen Token#1.Colors = Green; White
+Bot1.Hand.Count = 8
+Bot2.Life = 10

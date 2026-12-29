@@ -1,0 +1,42 @@
+# Duskmantle, House of Shadow: "{T}: Add {C}." makes colorless only, and exactly one. On turn 3 the sources are Duskmantle, House of Shadow, Mox Jet (B) and Mox Ruby (R): Winds of
+# Rebuke ({1}{U}) is refused for want of blue, and Mindwrack Harpy ({3}{B}) is refused because three mana is one short. Nothing is tapped.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Duskmantle, House of Shadow
+Winds of Rebuke
+Mindwrack Harpy
+Island
+Island
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Duskmantle, House of Shadow.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+! Bot1.Hand.Winds of Rebuke.Cast(Bot1.Battlefield.Mox Ruby; Mana: short)
+! Bot1.Hand.Mindwrack Harpy.Cast(Mana: short)
+? Bot1.Battlefield.Duskmantle, House of Shadow.Tapped = false
+? Bot1.Battlefield.Mox Jet.Tapped = false
+? Bot1.Battlefield.Mox Ruby.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 0
+Bot2.Library.Count = 12
+Result = InProgress

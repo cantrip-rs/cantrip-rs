@@ -1,0 +1,38 @@
+# Infiltration Lens "Equip {1}" (CR 702.6, 601.2f): turn 3, both Moxen are spent into the pool, which empties before the equip, so
+# the equip is one mana short and refused. Turn 5: one Mox pays {1} and the Lens is attached to Memnite.
+
+[Bot1 Deck]
+Memnite
+Mox Jet
+Mox Pearl
+Infiltration Lens
+Plains x13
+
+[Bot2 Deck]
+Plains x20
+
+[Actions]
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Infiltration Lens.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+[T3 Bot1.Main2]
+! Bot1.Battlefield.Infiltration Lens.Activate(Ability: Equip; Memnite; Mana: short)
+? Bot1.Battlefield.Infiltration Lens.AttachedTo = (absent)
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Infiltration Lens.Activate(Ability: Equip; Memnite)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Infiltration Lens.AttachedTo = Memnite

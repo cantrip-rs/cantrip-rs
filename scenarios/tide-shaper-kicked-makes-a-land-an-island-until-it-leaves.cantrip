@@ -1,0 +1,53 @@
+# Tide Shaper kicked turns Bot2's Strip Mine into an Island (CR 305.7: its land type and abilities are replaced, so it makes
+# {U} and no longer destroys a land) for as long as the Shaper is on the battlefield, and the Shaper is 2/2 while an opponent
+# controls an Island (Bot1's own Island doesn't count). Lightning Bolt ends both.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Tide Shaper
+Lightning Bolt
+Island
+Plains x20
+
+[Bot2 Deck]
+Strip Mine
+Plains x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Strip Mine.Play
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Tide Shaper.Cast(Kicked: 1)
+Bot1.Choose(Confirm X)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Strip Mine)
+? Bot1.Battlefield.Tide Shaper.Power = 1
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Strip Mine.Subtypes = Island
+? Bot2.Battlefield.Strip Mine.Types = Land
+? Bot1.Battlefield.Tide Shaper.Power = 2
+? Bot1.Battlefield.Tide Shaper.Toughness = 2
+[T4 Bot2.Main1]
+! Bot2.Battlefield.Strip Mine.Activate(Ability: Destroy)
+Bot2.Battlefield.Strip Mine.Activate
+? Bot2.Mana = {U}
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Tide Shaper)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Strip Mine.Subtypes = (absent)
+Bot1.Graveyard = Tide Shaper; Lightning Bolt

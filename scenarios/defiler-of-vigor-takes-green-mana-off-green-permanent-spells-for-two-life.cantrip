@@ -1,0 +1,98 @@
+# Defiler of Vigor: "As an additional cost to cast green permanent spells, you may pay 2 life. Those spells cost {G} less to cast if you paid life this
+# way" (CR 601.2b, 601.2f). Nobody is asked for Defiler itself (not yet on the battlefield), Memnite, Bot2's own Llanowar Elves or Giant Growth. Bot1's
+# Elves cost nothing for 2 life; Grizzly Bears still costs {1}, unpayable with no mana, and later {R}; the second Bears is cast for {1}{G}, no life
+# paid. "Whenever you cast a green permanent spell" triggers for the three, paid or not, and puts a +1/+1 counter on each creature Bot1 controls.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Defiler of Vigor
+Memnite
+Llanowar Elves
+Grizzly Bears
+Giant Growth
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Mox Emerald
+Llanowar Elves
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Defiler of Vigor.Cast
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Llanowar Elves.Cast
+! Bot2.Modes
+? Stack.Count = 1
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+[T3 Bot1.Main1]
+? Bot1.Mana =
+! Bot1.Hand.Grizzly Bears.Cast(Mana: short)
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Modes(Pay 2 life)
+? Bot1.Life = 18
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Defiler of Vigor.Power = 7
+? Bot1.Battlefield.Memnite.Power = 2
+? Stack = Llanowar Elves
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+! Bot1.Modes
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Modes(Pay 2 life)
+? Bot1.Mana =
+? Bot1.Life = 16
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Modes(Cast without)
+? Bot1.Mana =
+? Stack.Count = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 7
+Bot1.Life = 16
+Bot1.Battlefield.Defiler of Vigor.Power = 9
+Bot1.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Llanowar Elves.Power = 3
+Bot1.Battlefield = Defiler of Vigor; Grizzly Bears; Grizzly Bears; Llanowar Elves; Memnite; Mox Emerald; Mox Ruby
+Bot2.Battlefield.Llanowar Elves.Power = 1

@@ -1,0 +1,36 @@
+# Starlight costs {1}{W}. Bot1 has only Islands on the battlefield on turn 7, so the {W} cannot be paid and the cast is refused. Bot1 and Bot2
+# stay at 20 (CR 118.3, 601.2h).
+
+[Bot1 Deck]
+Island
+Island
+Starlight
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Island.Play
+! Bot1.Hand.Starlight.Cast(Bot2; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Stack.Count = 0

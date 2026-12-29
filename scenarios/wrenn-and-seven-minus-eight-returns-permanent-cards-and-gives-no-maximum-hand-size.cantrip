@@ -1,0 +1,51 @@
+# Wrenn and Seven, +1 three times then -8 (CR 110.4a): every permanent card of Bot1's graveyard returns, the Entomb (an instant)
+# stays, and the emblem lets Bot1 keep more than seven cards past the cleanup step.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Jet
+Entomb
+Wrenn and Seven
+Island
+Island
+Grizzly Bears
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Wrenn and Seven.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Wrenn and Seven.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Wrenn and Seven.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Wrenn and Seven.Activate(Ability: +1)
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Battlefield.Wrenn and Seven.Activate(Ability: 8)
+Bot1.Pass
+Bot2.Pass
+[T8 Bot2.Main1]
+
+[Expect]
+Bot1.Graveyard = Entomb
+Bot1.Hand.Grizzly Bears.Power = 2

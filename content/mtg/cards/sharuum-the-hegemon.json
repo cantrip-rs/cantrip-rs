@@ -1,0 +1,11 @@
+{
+  "name": "Sharuum the Hegemon",
+  "manaCost": "{3}{W}{U}{B}",
+  "type": "Legendary Artifact Creature — Sphinx",
+  "power": 5,
+  "toughness": 5,
+  "oracleText": "Flying\nWhen Sharuum enters, you may return target artifact card from your graveyard to the battlefield.",
+  "keywords": [
+    "Flying"
+  ]
+}

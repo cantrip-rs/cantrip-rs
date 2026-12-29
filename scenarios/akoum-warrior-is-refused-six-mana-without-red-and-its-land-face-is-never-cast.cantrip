@@ -1,0 +1,48 @@
+# Akoum Warrior costs {5}{R}: six mana with no red in it (Black Lotus for green, Mox Pearl, Mox Sapphire and Mox Emerald) does
+# not pay for it (CR 118.3), and its back face, Akoum Teeth, is a land and is not cast at any price (CR 305.1). Mox
+# Ruby's red then casts the 4/5.
+
+[Bot1 Deck]
+Akoum Warrior
+Black Lotus
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Mox Ruby
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+! Bot1.Hand.Akoum Warrior.Cast(Mana: short)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+? Bot1.Mana = {W}{U}{R}{G}{G}{G}{G}
+! Bot1.Hand.Akoum Warrior.Cast(Ability: back face)
+Bot1.Hand.Akoum Warrior.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Akoum Warrior.Types = Creature
+Bot1.Battlefield.Akoum Warrior.Power = 4
+Bot1.Battlefield.Akoum Warrior.Toughness = 5

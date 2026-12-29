@@ -1,0 +1,62 @@
+# Tippy-Toe, Terrific Partner: "those tokens plus an additional Food token" is one Food for the event, whatever tokens it makes and however
+# many (CR 614.1a). Dragon Fodder makes two Goblins. Anointed Procession replaces the event too, and Bot1 orders them (CR 616.1):
+# - Turn 3, no Procession yet: 2 Goblins and 1 Food.
+# - Turn 7, Tippy-Toe first: 2 Goblins and 1 Food, then doubled: 4 Goblins and 2 Foods.
+# - Turn 9, Procession first: 4 Goblins, then 1 Food.
+# So 10 Goblins and 4 Foods in all.
+
+[Bot1 Deck]
+Gleemox x6
+Tippy-Toe, Terrific Partner
+Dragon Fodder
+Anointed Procession
+Dragon Fodder
+Dragon Fodder
+Plains x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#3.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#4.Activate(Color: Green)
+Bot1.Hand.Tippy-Toe, Terrific Partner.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Food Token; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Goblin Token; Goblin Token; Tippy-Toe, Terrific Partner
+[T5 Bot1.Main1]
+Bot1.Battlefield.Gleemox#3.Activate(Color: White)
+Bot1.Battlefield.Gleemox#4.Activate(Color: White)
+Bot1.Battlefield.Gleemox#5.Activate(Color: White)
+Bot1.Battlefield.Gleemox#6.Activate(Color: White)
+Bot1.Hand.Anointed Procession.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Tippy-Toe, Terrific Partner)
+? Bot1.Battlefield = Anointed Procession; Food Token; Food Token; Food Token; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Tippy-Toe, Terrific Partner
+[T9 Bot1.Main1]
+Bot1.Battlefield.Gleemox#1.Activate(Color: Red)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Red)
+Bot1.Hand.Dragon Fodder.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Replace(Anointed Procession)
+
+[Expect]
+Bot1.Battlefield = Anointed Procession; Food Token; Food Token; Food Token; Food Token; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Gleemox; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Goblin Token; Tippy-Toe, Terrific Partner

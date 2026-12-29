@@ -1,0 +1,78 @@
+# Moxite Refinery (CR 118.3, 107.3a): one +1/+1 counter off Mindless Automaton becomes a charge counter on it; then, with two
+# kinds on it, the charge counter is the one removed. X is at most the counters
+# on one permanent of yours: not 2 with one each on Automaton and Bears, though Bot2's Automaton has two. X = 0 removes nothing.
+# Only as a sorcery: not in your upkeep, untapped and with the mana there.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Ruby
+Mox Jet
+Moxite Refinery
+Mindless Automaton
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Mox Ruby
+Mindless Automaton
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Mindless Automaton.Cast
+Bot1.Hand.Moxite Refinery.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Moxite Refinery.Activate(X: 1)
+Bot1.Modes(Put X charge counters on target artifact)
+Bot1.Target(Bot1.Battlefield.Mindless Automaton)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Mindless Automaton.Counters.PlusOnePlusOne = 1
+? Bot1.Battlefield.Mindless Automaton.Counters.Charge = 1
+[T4 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Mindless Automaton.Cast
+[T5 Bot1.Upkeep]
+! Bot1.Battlefield.Moxite Refinery.Activate
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Moxite Refinery.Activate(X: 1)
+Bot1.Modes(Put X +1/+1 counters on target creature)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.RemoveCounters(Mindless Automaton: Charge 1)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 3
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Moxite Refinery.Activate(X: 0)
+Bot1.Modes(Put X +1/+1 counters on target creature)
+! Bot1.Battlefield.Moxite Refinery.Activate(X: 2)
+Bot1.Target(Bot1.Battlefield.Grizzly Bears)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Mindless Automaton.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Mindless Automaton.Counters.Charge = (absent)
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 1
+Bot2.Battlefield.Mindless Automaton.Counters.PlusOnePlusOne = 2

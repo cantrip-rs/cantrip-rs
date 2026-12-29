@@ -1,0 +1,50 @@
+# One Cabaretti Charm makes two green and white Citizens; a second gives Bot1's creatures +1/+1 and trample until end of turn,
+# and Bot2's Memnite gets neither. They last only the turn.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Cabaretti Charm x2
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Cabaretti Charm.Cast
+Bot1.Modes(Create two 1/1 green and white Citizen creature tokens.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citizen Token#1.Colors = Green; White
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Cabaretti Charm.Cast
+Bot1.Modes(Creatures you control get +1/+1 and gain trample until end of turn.)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Citizen Token#1.Power = 2
+? Bot1.Battlefield.Citizen Token#2.Toughness = 2
+? Bot1.Battlefield.Citizen Token#2.Keywords = Trample
+? Bot2.Battlefield.Memnite.Power = 1
+? Bot2.Battlefield.Memnite.Keywords = (absent)
+[T4 Bot2.Main1]
+
+[Expect]
+Bot1.Battlefield.Citizen Token#1.Power = 1
+Bot1.Battlefield.Citizen Token#1.Keywords = (absent)

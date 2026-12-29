@@ -1,0 +1,80 @@
+# Renewing Dawn ({1}{W}, sorcery): "You gain 2 life for each Mountain target opponent controls." Three players. Bot2 plays three Mountains
+# (turns 2, 5, 8). Bot3 plays two and Bot1 plays one. On turn 10 Bot1 casts Renewing Dawn targeting Bot2: only Bot2's three Mountains count,
+# so Bot1 gains 6 (26). Bot1, who is no opponent of Bot1, is refused as the target first. Bot3 and Bot1 are unchanged at 20 for the other opponent's Mountains.
+
+[Bot1 Deck]
+Plains
+Plains
+Renewing Dawn
+Mountain
+Plains
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Mountain
+Mountain
+Mountain
+Island x20
+
+[Bot3 Deck]
+Mountain
+Mountain
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T3 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T5 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T6 Bot3.Main1]
+Bot3.Hand.Mountain.Play
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+[T8 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+[T10 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Hand.Renewing Dawn.Cast(Bot1)
+Bot1.Hand.Renewing Dawn.Cast(Bot2)
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Life = 26
+Bot2.Life = 20
+Bot3.Life = 20
+Stack.Count = 0

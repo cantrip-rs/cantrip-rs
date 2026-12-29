@@ -1,0 +1,41 @@
+# Prophet of Distortion {U} (devoid, CR 702.114a, 1/2): "{3}{C}: Draw a card" (CR 107.4c). On turn 3 Wastes gives the
+# one colorless mana and Mox Pearl, Mox Jet and Mox Emerald pay the {3}: the pool is empty, and Bot1 draws one card.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Pearl
+Mox Jet
+Mox Emerald
+Prophet of Distortion
+Wastes
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Prophet of Distortion.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Wastes.Play
+Bot1.Battlefield.Wastes.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+? Bot1.Hand.Count = 2
+Bot1.Battlefield.Prophet of Distortion.Activate
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 18
+Bot1.Battlefield.Prophet of Distortion.Colors = (absent)
+Bot1.Battlefield.Prophet of Distortion.Power = 1
+Bot1.Battlefield.Prophet of Distortion.Toughness = 2

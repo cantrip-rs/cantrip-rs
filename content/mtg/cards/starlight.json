@@ -1,0 +1,6 @@
+{
+  "name": "Starlight",
+  "manaCost": "{1}{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 3 life for each black creature target opponent controls."
+}

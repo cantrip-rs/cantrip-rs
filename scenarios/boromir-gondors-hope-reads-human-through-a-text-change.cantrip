@@ -1,0 +1,40 @@
+# Artificial Evolution changes "Human" to "Bear" on the Boromir spell (CR 612.2), and the permanent keeps the change (CR 400.7a):
+# his enters ability then takes a Bear card, so Grizzly Bears, and refuses Elite Vanguard (a Human Soldier).
+
+[Bot1 Deck]
+Black Lotus x3
+Boromir, Gondor's Hope
+Artificial Evolution
+Island
+Island
+Grizzly Bears
+Elite Vanguard
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Boromir, Gondor's Hope.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Boromir, Gondor's Hope)
+Bot1.Modes(Human)
+Bot1.Modes(Bear)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Elite Vanguard)
+Bot1.Choose(Grizzly Bears)
+[T1 Bot1.Main2]
+
+[Expect]
+Bot1.Hand.Grizzly Bears.Power = 2
+Bot1.Hand.Elite Vanguard = (absent)

@@ -1,0 +1,11 @@
+{
+  "name": "Sky Scourer",
+  "manaCost": "{1}{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 1,
+  "toughness": 2,
+  "oracleText": "Devoid (This card has no color.)\nFlying\nWhenever you cast a colorless spell, this creature gets +1/+0 until end of turn.",
+  "keywords": [
+    "Flying"
+  ]
+}

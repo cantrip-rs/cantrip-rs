@@ -1,0 +1,15 @@
+# Deserted Temple taps for {C} and needs no other mana.
+[Bot1 Deck]
+Deserted Temple
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Deserted Temple.Play
+Bot1.Battlefield.Deserted Temple.Activate(Ability: {T})
+? Bot1.Mana = {C}
+
+[Expect]
+Bot1.Battlefield = Deserted Temple

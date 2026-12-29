@@ -1,0 +1,49 @@
+# Witches' Eye cast on turn 1 with Mox Pearl. Its Equip {1} is refused with no untapped mana (one mana short: the Ruby is still
+# in hand). On turn 3 Ruby is cast and pays Equip {1} onto Memnite, which then has "{1}, {T}: Scry 1." Mox Pearl pays for it.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Memnite
+Witches' Eye
+Island
+Island
+Island
+Lightning Bolt
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Witches' Eye.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Witches' Eye.Activate(Memnite; Mana: short)
+? Bot1.Battlefield.Witches' Eye.AttachedTo = (absent)
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Witches' Eye.Activate(Memnite)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Witches' Eye.AttachedTo = Memnite
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Memnite.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Arrange(Island | )
+
+[Expect]
+Bot1.Battlefield.Witches' Eye.AttachedTo = Memnite
+Bot1.Battlefield.Memnite.Tapped = true
+Bot1.Life = 20

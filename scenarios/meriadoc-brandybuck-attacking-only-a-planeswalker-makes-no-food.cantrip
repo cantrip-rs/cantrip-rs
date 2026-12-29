@@ -1,0 +1,37 @@
+# Meriadoc Brandybuck: "attack a player". A creature attacking a planeswalker is not attacking its controller (CR 508.1b). On turn 3
+# Meriadoc attacks Bot2's Ajani Resolute alone and no Food is made; on turn 5 Meriadoc attacks Bot2 and makes one.
+
+[Bot1 Deck]
+Gleemox x2
+Meriadoc Brandybuck
+Forest x17
+
+[Bot2 Deck]
+Black Lotus
+Ajani Resolute
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox#1.Activate(Color: Green)
+Bot1.Battlefield.Gleemox#2.Activate(Color: Green)
+Bot1.Hand.Meriadoc Brandybuck.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Hand.Ajani Resolute.Cast
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Meriadoc Brandybuck > Bot2.Battlefield.Ajani Resolute)
+? Stack.Count = 0
+[T3 Bot1.Main2]
+? Bot2.Life = 20
+? Bot1.Battlefield = Gleemox; Gleemox; Meriadoc Brandybuck
+[T5 Bot1.DeclareAttackers]
+Bot1.Attack(Meriadoc Brandybuck > Bot2)
+? Stack.Count = 1
+[T5 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 18
+Bot1.Battlefield = Food Token; Gleemox; Gleemox; Meriadoc Brandybuck

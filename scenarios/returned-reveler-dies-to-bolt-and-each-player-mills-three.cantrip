@@ -1,0 +1,49 @@
+# Returned Reveler: "When this creature dies, each player mills three cards." Mox Jet and Mox Sapphire pay {1}{B} on turn 1.
+# Turn 3 Bot1 draws Plains, then Mox Ruby pays Lightning Bolt, which kills the 1/3 Reveler.
+# Bot1 (library six) and Bot2 (library twelve, drawing from turn 2) each mill three: Bot1 keeps three, Bot2 keeps nine.
+
+[Bot1 Deck]
+Mox Jet
+Mox Sapphire
+Mox Ruby
+Returned Reveler
+Lightning Bolt
+Island
+Swamp
+Plains
+Forest
+Island x5
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Returned Reveler.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+? Bot1.Library.Count = 6
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Returned Reveler)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 3
+Bot2.Library.Count = 9
+Bot1.Graveyard.Count = 5
+Result = InProgress

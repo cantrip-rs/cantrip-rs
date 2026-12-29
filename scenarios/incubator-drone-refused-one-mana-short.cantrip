@@ -1,0 +1,27 @@
+# Incubator Drone costs {3}{U} (CR 117.1, 118.3): Bot1 has only three mana (Island, Mox Sapphire, Mox Pearl), one short of four, so the cast is
+# refused and the Drone stays in hand with no Scion made.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Incubator Drone
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+! Bot1.Hand.Incubator Drone.Cast(Mana: short)
+
+[Expect]
+Bot1.Hand.Incubator Drone.Colors =
+Bot1.Battlefield.Count = 3
+Bot1.Battlefield.Eldrazi Scion Token = (absent)
+Bot2.Life = 20

@@ -1,0 +1,54 @@
+# Stormrider Rig {2}, "Whenever a creature you control enters, you may attach this Equipment to it." Equip {2}, Equipped creature gets +1/+1.
+# Turn 1 two moxen pay for the Rig, then Memnite enters and the player accepts: the Rig is on it, a 2/2. Turn 3 Ornithopter enters and the
+# player accepts: the Rig moves to it (CR 701.3c), so Memnite is a 1/1 again and Ornithopter a 1/3.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Stormrider Rig
+Memnite
+Ornithopter
+Plains
+Plains
+Plains x13
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Plains.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Stormrider Rig.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Stormrider Rig.AttachedTo = Memnite
+? Bot1.Battlefield.Memnite.Power = 2
+? Bot1.Battlefield.Memnite.Toughness = 2
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot1.Pass
+Bot1.Accept
+? Bot1.Battlefield.Stormrider Rig.AttachedTo = Ornithopter
+? Bot1.Battlefield.Memnite.Power = 1
+? Bot1.Battlefield.Memnite.Toughness = 1
+? Bot1.Battlefield.Ornithopter.Power = 1
+? Bot1.Battlefield.Ornithopter.Toughness = 3
+
+[Expect]
+Bot1.Battlefield.Stormrider Rig.AttachedTo = Ornithopter
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Battlefield.Ornithopter.Power = 1
+Bot1.Battlefield.Ornithopter.Toughness = 3

@@ -1,0 +1,33 @@
+# Trenchpost: "{3}, {T}: Target player mills a card for each Locus you control." With only two mana (Mox Jet and Mox Ruby) the cost of {3}
+# cannot be paid, so the ability is refused and Bot2 keeps all twelve cards.
+
+[Bot1 Deck]
+Mox Jet
+Mox Ruby
+Trenchpost
+Island x9
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Trenchpost.Play
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Battlefield.Trenchpost.Activate(Ability: Target player mills a card for each Locus; Bot2; Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Library.Count = 4
+Bot2.Library.Count = 12
+Result = InProgress

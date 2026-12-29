@@ -1,0 +1,40 @@
+# SOLDIER Military Program (CR 903.3d, 700.2b): with your commander on the battlefield both modes may be chosen, and the token made
+# by the first can have the second's counter.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Ishai, Ojutai Dragonspeaker
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+SOLDIER Military Program
+Black Lotus
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: White)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Command.Ishai, Ojutai Dragonspeaker.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.SOLDIER Military Program.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(1; 2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Soldier Token)
+
+[Expect]
+Bot1.Battlefield.Soldier Token.Power = 2
+Bot1.Battlefield.Ishai, Ojutai Dragonspeaker.Counters.PlusOnePlusOne = (absent)

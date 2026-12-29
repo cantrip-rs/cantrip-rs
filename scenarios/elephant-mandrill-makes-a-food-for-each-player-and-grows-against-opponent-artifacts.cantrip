@@ -1,0 +1,37 @@
+# Elephant-Mandrill ({2}{G}, 3/2): its enters trigger gives each player a Food; at the beginning of its controller's combat it gets +1/+1 per artifact the opponent controls (Bot2's Food): 4/3.
+
+[Bot1 Deck]
+Elephant-Mandrill
+Mox Emerald
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Elephant-Mandrill.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Elephant-Mandrill.Power = 4
+? Bot1.Battlefield.Elephant-Mandrill.Toughness = 3
+
+? Bot1.Battlefield.Elephant-Mandrill.Keywords = Reach
+
+[Expect]
+Bot1.Battlefield = Elephant-Mandrill; Food Token; Forest; Mox Emerald; Plains
+Bot2.Battlefield = Food Token

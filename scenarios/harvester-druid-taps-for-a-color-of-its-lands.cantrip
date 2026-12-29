@@ -1,0 +1,39 @@
+# Harvester Druid adds one mana of any color that a land you control could produce (CR 106.7). On turn 3 Bot1 has a Forest and
+# an Island: white is refused, for Mox Pearl is no land, and red is refused, for the Mountain is Bot2's. Blue is added though
+# the Island is already tapped: what it could produce does not depend on its cost being payable. On turn 1 the Druid was
+# summoning sick (CR 302.6).
+
+[Bot1 Deck]
+Forest
+Island
+Mox Pearl
+Harvester Druid
+Forest x12
+
+[Bot2 Deck]
+Mountain x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Harvester Druid.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Harvester Druid.Activate
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+! Bot1.Battlefield.Harvester Druid.Activate(Color: White)
+! Bot1.Battlefield.Harvester Druid.Activate(Color: Red)
+Bot1.Battlefield.Harvester Druid.Activate(Color: Blue)
+? Bot1.Mana = {U}{U}
+
+[Expect]
+Turn = 3
+Bot1.Battlefield.Harvester Druid.Tapped = true

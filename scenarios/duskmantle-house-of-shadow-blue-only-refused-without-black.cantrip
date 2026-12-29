@@ -1,0 +1,29 @@
+# Duskmantle, House of Shadow: "{U}{B}, {T}: Target player mills a card." With {U}{U} in the pool and no black source the
+# ability is refused: the amount is right and the color is not. With Mox Jet's {B} it is paid, and one {U} is left.
+
+[Bot1 Deck]
+Mox Sapphire x2
+Mox Jet
+Duskmantle, House of Shadow
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Duskmantle, House of Shadow.Play
+Bot1.Hand.Mox Sapphire#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Battlefield.Mox Sapphire#1.Activate
+Bot1.Battlefield.Mox Sapphire#2.Activate
+? Bot1.Mana = {U}{U}
+! Bot1.Battlefield.Duskmantle, House of Shadow.Activate(Ability: Target player mills a card; Bot2; Cost: short)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Duskmantle, House of Shadow.Activate(Ability: Target player mills a card; Bot2)
+? Bot1.Mana = {U}
+
+[Expect]
+Bot2.Library.Count = 12
+Bot2.Graveyard.Count = 1
+Bot1.Graveyard.Count = 0

@@ -1,0 +1,67 @@
+# Two Defilers of Vigor, one of them a Clone (CR 707.2), each let Bot1 pay 2 life for {G}: with both paid Kalonian Tusker ({G}{G}) costs no mana, Bot1
+# goes from 5 life to 1, and both trigger. Cast at 1 life, Llanowar Elves asks nothing, as 2 life can't be paid (CR 119.4), and costs {G}.
+
+[Life]
+Bot1: 5
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Defiler of Vigor
+Clone
+Kalonian Tusker
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Defiler of Vigor.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Clone.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Accept
+? Bot1.Battlefield = Defiler of Vigor; Defiler of Vigor; Mox Emerald; Mox Pearl; Mox Ruby; Mox Sapphire
+[T5 Bot1.Main1]
+Bot1.Hand.Kalonian Tusker.Cast
+Bot1.Modes(Pay 2 life)
+Bot1.Modes(Pay 2 life)
+? Bot1.Life = 1
+? Bot1.Battlefield.Mox Emerald.Tapped = false
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+! Bot1.Modes
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 5
+Bot1.Life = 1
+Bot1.Battlefield.Defiler of Vigor#1.Power = 10
+Bot1.Battlefield.Defiler of Vigor#2.Power = 10

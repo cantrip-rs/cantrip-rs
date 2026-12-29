@@ -1,0 +1,32 @@
+# Reality Hemorrhage costs {1}{R}. Mox Pearl and Mox Sapphire give two mana, white and blue, but no red, so the cast is refused (CR 601.2f, 118.3). With the Mountain played and
+# tapped into the pool, {1}{R} is paid, and Bot2 takes exactly 2 (CR 120.3a).
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mountain
+Reality Hemorrhage
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+! Bot1.Hand.Reality Hemorrhage.Cast(Bot2; Mana: short)
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Reality Hemorrhage.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 18
+Bot1.Graveyard = Reality Hemorrhage

@@ -901,18 +901,25 @@ fn one_into_hand_other_into_graveyard(g: &mut dyn Game, item: &StackItem, rule: 
         _ => crate::choose::select(g, you, item.object, Purpose::PutIntoHand, found.clone(), crate::select::cards(crate::select::exactly(1)))?,
     };
     let to_graveyard: Vec<ObjectId> = found.iter().copied().filter(|c| !to_hand.contains(c)).collect();
+    found_into_graveyard_and_hand(g, you, &to_graveyard, &to_hand, revealed);
+    g.shuffle(you);
+    Ok(())
+}
+
+/// "Put [some of the cards found] into your graveyard and the rest into your hand" (CR 608.2c, 101.4): both move at once, one
+/// instruction, so what watches "one or more" cards leave the library sees them once (CR 603.2c). `revealed` if the search
+/// showed them (CR 701.20a). Gifts Ungiven, Realms Uncharted, Fork in the Road, Jarad's Orders and Final Parting print it.
+pub fn found_into_graveyard_and_hand(g: &mut dyn Game, player: PlayerId, to_graveyard: &[ObjectId], to_hand: &[ObjectId], revealed: bool) {
     let moves: Vec<(ObjectId, Zone)> = to_hand
         .iter()
-        .map(|&c| (c, Zone::hand(you)))
-        .chain(to_graveyard.iter().map(|&c| (c, Zone::graveyard(you))))
+        .map(|&c| (c, Zone::hand(player)))
+        .chain(to_graveyard.iter().map(|&c| (c, Zone::graveyard(g.obj(c).owner))))
         .collect();
     if revealed {
         g.move_together_revealed(&moves, MoveReason::Search);
     } else {
         g.move_together(&moves, MoveReason::Search);
     }
-    g.shuffle(you);
-    Ok(())
 }
 
 const BIN: Question = Question::new(
@@ -2821,8 +2828,9 @@ pub fn you_mill_then_return_a_creature_card_to_the_battlefield<const N: u32>(g: 
     return_a_card_from_your_graveyard_to_the_battlefield(g, item, crate::select::creature_cards(crate::select::as_many_as_can(1)))
 }
 
-/// The choice and the move of the functions above that return a card to the battlefield: one card `rule` allows, from the graveyard as it stands, tapped or not.
-fn put_a_card_from_your_graveyard_onto_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection, tapped: bool) -> Result<(), Suspend> {
+/// The choice and the move of the functions above that return a card to the battlefield: one card `rule` allows, from the graveyard as it
+/// stands, tapped or not (CR 608.2d, 110.2a). Black Sun's Twilight returns a creature card tapped with it.
+pub fn put_a_card_from_your_graveyard_onto_the_battlefield(g: &mut dyn Game, item: &StackItem, rule: Selection, tapped: bool) -> Result<(), Suspend> {
     let you = item.controller;
     let graveyard = g.state().graveyard_cards(you).collect();
     if let Some(&card) = crate::choose::select(g, you, item.object, Purpose::PutOntoBattlefield, graveyard, rule)?.first() {

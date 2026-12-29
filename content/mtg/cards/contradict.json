@@ -1,0 +1,6 @@
+{
+  "name": "Contradict",
+  "manaCost": "{3}{U}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell.\nDraw a card."
+}

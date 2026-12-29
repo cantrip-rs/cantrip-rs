@@ -1,0 +1,34 @@
+# Neoform (CR 608.2h, 122.6a): sacrificing Grizzly Bears (2) finds exactly mana value 3 (not Hill Giant's 4), which enters with a
+# +1/+1 counter.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Grizzly Bears
+Neoform
+Forest
+Forest
+Forest
+Nessian Courser
+Hill Giant
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Neoform.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Search(Hill Giant)
+Bot1.Search(Nessian Courser)
+
+[Expect]
+Bot1.Battlefield.Nessian Courser.Counters.PlusOnePlusOne = 1
+Bot1.Battlefield.Nessian Courser.Power = 4
+Bot1.Graveyard.Count = 4

@@ -1,0 +1,35 @@
+# Ghostfire Slice {2}{R} costs {2} less if an opponent controls a multicolored permanent (CR 601.2f, 105.2b). Bot2 casts Baleful Strix
+# (blue-black) on turn 2 with two Moxes, so Bot1 pays {R} alone with its one Mountain on turn 3 and deals 4 to Bot2 (20 -> 16).
+
+[Bot1 Deck]
+Mountain
+Ghostfire Slice
+Island x18
+
+[Bot2 Deck]
+Mox Sapphire
+Mox Jet
+Baleful Strix
+Island x17
+
+[Actions]
+Bot1.Hand.Mountain.Play
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Baleful Strix.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Ghostfire Slice.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+
+[Expect]
+Bot2.Life = 16
+Bot1.Graveyard = Ghostfire Slice
+Bot1.Graveyard.Ghostfire Slice.Colors =

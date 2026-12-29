@@ -1,0 +1,50 @@
+# Kozilek's Translator's once-each-turn limit (CR 605.3, "Activate only once each turn") resets at the next turn: Bot1 activates on T5 and again on T7.
+# Each activation pays 1 life and adds {C}: Life 20 becomes 18, and the pool holds {C} after each.
+
+[Bot1 Deck]
+Swamp
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Kozilek's Translator
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Kozilek's Translator.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+[T5 Bot1.Main1]
+Bot1.Battlefield.Kozilek's Translator.Activate
+? Bot1.Mana = {C}
+? Bot1.Life = 19
+[T6 Bot2.Main1]
+[T7 Bot1.Main1]
+Bot1.Battlefield.Kozilek's Translator.Activate
+? Bot1.Mana = {C}
+? Bot1.Life = 18
+
+[Expect]
+Bot1.Life = 18
+Bot1.Battlefield.Kozilek's Translator.Colors = (absent)
+Bot2.Life = 20

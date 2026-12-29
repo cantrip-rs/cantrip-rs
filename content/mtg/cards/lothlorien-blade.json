@@ -1,0 +1,6 @@
+{
+  "name": "Lothlórien Blade",
+  "manaCost": "{3}",
+  "type": "Artifact — Equipment",
+  "oracleText": "Whenever equipped creature attacks, it deals damage equal to its power to target creature defending player controls.\nEquip Elf {2}\nEquip {5}"
+}

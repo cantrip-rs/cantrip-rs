@@ -1,0 +1,44 @@
+# Artificial Evolution changes Bounty's "Elf" to "Dryad". Dryad Arbor, a land and a Dryad, is taken once, as the Dryad card, and
+# Forest as the land card; Llanowar Elves is no longer offered.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x4
+Bounty of Skemfar
+Artificial Evolution
+Island x8
+Forest
+Dryad Arbor
+Llanowar Elves
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Battlefield.Gleemox.Activate(Color: Green)
+Bot1.Hand.Bounty of Skemfar.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Artificial Evolution.Cast(Stack.Bounty of Skemfar)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Elf)
+Bot1.Modes(Dryad)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+! Bot1.Choose(Llanowar Elves)
+Bot1.Choose(Dryad Arbor)
+
+[Expect]
+Bot1.Battlefield.Forest.Tapped = true
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Dryad Arbor.Power = 1

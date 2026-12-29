@@ -1,0 +1,6 @@
+{
+  "name": "Ritual of Rejuvenation",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "You gain 4 life.\nDraw a card."
+}

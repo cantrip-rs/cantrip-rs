@@ -1,0 +1,32 @@
+# Worry Beads: "At the beginning of each player's upkeep, that player mills a card." In a three-player game Bot2 mills one card
+# on turn 2 and Bot3 one on turn 3, each its own top card and nobody else's.
+
+[Bot1 Deck]
+Black Lotus
+Worry Beads
+Island x18
+
+[Bot2 Deck]
+Island x7
+Swamp
+Island x12
+
+[Bot3 Deck]
+Island x7
+Plains
+Island x12
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Worry Beads.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+? Bot2.Graveyard = Swamp
+? Bot3.Graveyard.Count = 0
+[T3 Bot3.Main1]
+
+[Expect]
+Bot1.Graveyard = Black Lotus
+Bot2.Graveyard = Swamp
+Bot3.Graveyard = Plains

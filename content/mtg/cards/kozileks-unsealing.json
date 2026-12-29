@@ -1,0 +1,6 @@
+{
+  "name": "Kozilek's Unsealing",
+  "manaCost": "{2}{U}",
+  "type": "Enchantment",
+  "oracleText": "Devoid (This card has no color.)\nWhenever you cast a creature spell with mana value 4, 5, or 6, create two 0/1 colorless Eldrazi Spawn creature tokens with \"Sacrifice this token: Add {C}.\"\nWhenever you cast a creature spell with mana value 7 or greater, draw three cards."
+}

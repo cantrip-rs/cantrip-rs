@@ -1,0 +1,41 @@
+# "Any target" is a planeswalker too (CR 115.4): Jace Beleren (loyalty 3) can't be the target until Shock has dealt it damage this
+# turn; then the 1 damage takes its last loyalty counter, and Bot1 draws a card.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x2
+Shock
+Needle Drop
+Island x20
+
+[Bot2 Deck]
+Black Lotus
+Jace Beleren
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+! Bot1.Hand.Needle Drop.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Hand.Shock.Cast(Bot2.Battlefield.Jace Beleren)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Jace Beleren.Counters.Loyalty = 1
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Needle Drop.Cast(Bot2.Battlefield.Jace Beleren)
+? Bot1.Hand.Count = 11
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Jace Beleren; Black Lotus
+Bot2.Life = 20
+Bot1.Hand.Count = 12

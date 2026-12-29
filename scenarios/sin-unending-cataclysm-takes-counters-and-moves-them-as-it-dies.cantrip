@@ -1,0 +1,79 @@
+# Sin, Unending Cataclysm (CR 614.1c, 614.12, 603.10a): as it enters it takes both players' counters of every kind (2 +1/+1 off
+# Mindless Automaton, 5 fade off Bot2's Parallax Wave; not Jace's loyalty) and enters with twice as many, 14. Dying, its counters go onto Grizzly Bears and it is shuffled into its
+# owner's library.
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Black Lotus
+Mox Emerald
+Mindless Automaton
+Mox Jet
+Sin, Unending Cataclysm
+Grizzly Bears
+Black Lotus
+Murder
+Forest x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Pearl
+Parallax Wave
+Jace Beleren
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Mindless Automaton.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: White)
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Parallax Wave.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Jace Beleren.Cast
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Blue)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Sin, Unending Cataclysm.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Choose(Jace Beleren)
+Bot1.Choose(Bot1.Battlefield.Mindless Automaton; Bot2.Battlefield.Parallax Wave)
+? Bot1.Battlefield.Sin, Unending Cataclysm.Counters.PlusOnePlusOne = 14
+? Bot1.Battlefield.Sin, Unending Cataclysm.Power = 19
+? Bot1.Graveyard = Mindless Automaton; Black Lotus; Black Lotus; Black Lotus
+? Bot2.Battlefield.Parallax Wave.Counters.Fade = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Grizzly Bears.Cast
+Bot1.Hand.Black Lotus.Cast
+[T7 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Sin, Unending Cataclysm)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = 14
+Bot1.Battlefield.Grizzly Bears.Power = 16
+Stack.Count = 0
+Bot1.Graveyard.Count = 6

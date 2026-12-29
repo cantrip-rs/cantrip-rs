@@ -1,0 +1,54 @@
+# The Cabbage Merchant: "sacrifice a Food token" is one of them (CR 701.21a). Bot2's two Lotus Petals make Bot1 two Foods on turn 2.
+# On turn 4 Bot2's Llanowar Elves deals one combat damage to Bot1, who chooses one Food to sacrifice and keeps the other.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+The Cabbage Merchant
+Forest x13
+
+[Bot2 Deck]
+Lotus Petal x2
+Forest
+Llanowar Elves
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.The Cabbage Merchant.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Battlefield.Forest.Activate
+Bot2.Hand.Llanowar Elves.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Hand.Lotus Petal.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield = Food Token; Food Token; Forest; The Cabbage Merchant
+[T4 Bot2.DeclareAttackers]
+Bot2.Attack(Llanowar Elves > Bot1)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot1.Choose(Food Token)
+
+[Expect]
+Bot1.Life = 19
+Bot1.Battlefield = Food Token; Forest; The Cabbage Merchant

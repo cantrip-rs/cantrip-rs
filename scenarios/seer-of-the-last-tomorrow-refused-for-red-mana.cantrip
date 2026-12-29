@@ -1,0 +1,27 @@
+# Seer of the Last Tomorrow's ability costs {U}. On turn 3 Bot1 has two red mana, a card to discard and an untapped Seer, but no
+# blue source, so the ability is refused.
+
+[Bot1 Deck]
+Black Lotus
+Seer of the Last Tomorrow
+Mox Ruby x2
+Island x16
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Seer of the Last Tomorrow.Cast
+Bot1.Hand.Mox Ruby#1.Cast
+Bot1.Hand.Mox Ruby.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+? Bot1.Mana = {R}{R}
+! Bot1.Battlefield.Seer of the Last Tomorrow.Activate(Bot2; Cost: short)
+
+[Expect]
+Bot2.Library.Count = 12
+Bot1.Hand.Count = 4

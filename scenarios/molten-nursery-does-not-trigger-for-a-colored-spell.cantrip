@@ -1,0 +1,51 @@
+# Molten Nursery's trigger is for a colorless spell only (CR 105.2c): on T3 Bot1 casts Grizzly Bears, a green creature spell, so there is
+# no trigger and no target is asked for:
+# the Bears resolve at the first pass. Nor does Bot2's own colorless Memnite on T2 trigger it. Bot2's Memnite survives at 1/1 and Bot2 keeps all 20 life.
+
+[Bot1 Deck]
+Mountain
+Mox Pearl
+Mox Emerald
+Molten Nursery
+Memnite
+Grizzly Bears
+Forest
+Island x20
+
+[Bot2 Deck]
+Memnite
+Island x19
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Molten Nursery.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Grizzly Bears.Cast
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Grizzly Bears.Power = 2
+
+[Expect]
+Stack.Count = 0
+Bot2.Battlefield.Memnite.Power = 1
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Graveyard.Count = 0
+Bot1.Battlefield.Grizzly Bears.Power = 2

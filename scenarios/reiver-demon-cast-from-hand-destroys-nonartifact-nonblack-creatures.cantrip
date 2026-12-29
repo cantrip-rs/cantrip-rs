@@ -1,0 +1,81 @@
+# Reiver Demon {4}{B}{B}{B}{B} cast from hand: Bot1's Savannah Lions and Bot2's River Boa die, though the Boa was given a
+# regeneration shield in response (they can't be regenerated); the Ornithopter (artifact), Bot2's black Walking Corpse and the
+# Demon stay.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Jet
+Mox Pearl
+Savannah Lions
+Ornithopter
+Reiver Demon
+Swamp x20
+
+[Bot2 Deck]
+Black Lotus
+Black Lotus
+Mox Emerald
+River Boa
+Walking Corpse
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Pearl.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.River Boa.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Hand.Walking Corpse.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Forest.Play
+[T7 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Savannah Lions.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Reiver Demon.Cast
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.River Boa.Activate(Ability: Regenerate)
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Ornithopter.Power = 0
+Bot1.Battlefield.Reiver Demon.Power = 6
+Bot1.Battlefield.Reiver Demon.Toughness = 6
+Bot1.Battlefield.Reiver Demon.Keywords = Flying
+Bot1.Battlefield.Savannah Lions = (absent)
+Bot2.Battlefield.River Boa = (absent)
+Bot2.Battlefield.Walking Corpse.Power = 2

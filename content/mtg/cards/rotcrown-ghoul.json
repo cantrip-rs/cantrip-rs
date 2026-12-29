@@ -1,0 +1,8 @@
+{
+  "name": "Rotcrown Ghoul",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Zombie",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "When this creature dies, target player mills five cards."
+}

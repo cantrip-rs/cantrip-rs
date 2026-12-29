@@ -1,0 +1,6 @@
+{
+  "name": "Convolute",
+  "manaCost": "{2}{U}",
+  "type": "Instant",
+  "oracleText": "Counter target spell unless its controller pays {4}."
+}

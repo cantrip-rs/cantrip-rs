@@ -1,0 +1,31 @@
+# Yuna's Decision, Continue the Pilgrimage with no creature: "if you do" fails, so no card is drawn and nothing is put onto the
+# battlefield.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Yuna's Decision
+Grizzly Bears
+Forest
+Island
+Island
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Yuna's Decision.Cast
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Battlefield = Mox Emerald
+Bot1.Hand.Count = 4
+Bot1.Graveyard = Yuna's Decision; Black Lotus

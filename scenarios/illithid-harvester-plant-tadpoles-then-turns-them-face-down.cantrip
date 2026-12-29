@@ -1,0 +1,67 @@
+# Plant Tadpoles with X = 2 taps Bot2's Hill Giant and Delver of Secrets and keeps them tapped through Bot2's untap step (they
+# untap the step after). Then the Harvester, cast from exile, turns the two tapped creatures face down: Hill Giant is a 2/2
+# Horror; Delver of Secrets is double-faced and stays as it is (CR 712.13).
+
+[Bot1 Deck]
+Black Lotus
+Black Lotus
+Mox Sapphire
+Illithid Harvester
+Island x24
+
+[Bot2 Deck]
+Black Lotus
+Mox Sapphire
+Hill Giant
+Delver of Secrets
+Mountain x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+Bot2.Hand.Mountain.Play
+Bot2.Battlefield.Mountain.Activate
+Bot2.Hand.Hill Giant.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Hand.Delver of Secrets.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Illithid Harvester.Cast(X: 2; Ability: Plant Tadpoles)
+Bot1.Target(Bot2.Battlefield.Hill Giant; Bot2.Battlefield.Delver of Secrets)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Hill Giant.Tapped = true
+? Bot2.Battlefield.Delver of Secrets.Tapped = true
+[T4 Bot2.Main1]
+? Bot2.Battlefield.Hill Giant.Tapped = true
+[T5 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Exile.Illithid Harvester.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Target(Bot2.Battlefield.Hill Giant; Bot2.Battlefield.Delver of Secrets)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Delver of Secrets.Tapped = true
+[T6 Bot2.Main1]
+
+[Expect]
+Bot2.Battlefield.Delver of Secrets.Power = 1
+Bot2.Battlefield.Delver of Secrets.Tapped = false
+Bot1.Battlefield.Illithid Harvester.Power = 4
+Bot2.Battlefield..Power = 2
+Bot2.Battlefield..Subtypes = Horror
+Bot2.Battlefield..FaceDown = true

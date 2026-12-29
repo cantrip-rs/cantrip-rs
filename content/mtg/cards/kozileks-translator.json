@@ -1,0 +1,8 @@
+{
+  "name": "Kozilek's Translator",
+  "manaCost": "{4}{B}",
+  "type": "Creature — Eldrazi Drone",
+  "power": 3,
+  "toughness": 5,
+  "oracleText": "Devoid (This card has no color.)\nPay 1 life: Add {C}. Activate only once each turn. ({C} represents colorless mana.)"
+}

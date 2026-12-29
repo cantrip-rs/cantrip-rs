@@ -1,0 +1,47 @@
+# Tippy-Toe, Terrific Partner replaces only tokens created under its controller's control (CR 111.2, 614.1a; the rulings
+# of 2023-06-16 read "you would create"). Bot2 casts Gilded Goose on turn 2 while Bot1's Tippy-Toe is out: the Goose's
+# enters trigger makes one Food for Bot2, and Bot1 gets none. Black Lotus gives Bot2 the three green mana for the Goose.
+
+[Bot1 Deck]
+Forest
+Black Lotus
+Tippy-Toe, Terrific Partner
+Forest
+Forest
+Forest
+Island
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Gilded Goose
+Island x12
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.Tippy-Toe, Terrific Partner.Cast
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield = Forest; Tippy-Toe, Terrific Partner
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Green)
+Bot2.Hand.Gilded Goose.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield = Food Token; Gilded Goose
+? Bot1.Battlefield = Forest; Tippy-Toe, Terrific Partner
+
+[Expect]
+Bot1.Life = 20
+Bot2.Battlefield = Food Token; Gilded Goose
+Bot1.Battlefield = Forest; Tippy-Toe, Terrific Partner

@@ -1,0 +1,38 @@
+# Bartered Cow: "when you discard this card" looks at the discard, not at the graveyard (CR 701.9, 113.6k). Bot2's Leyline of the Void exiles
+# the Cow as Bot1 discards it to Faithless Looting, and the Food is still made.
+
+[Bot1 Deck]
+Mountain
+Faithless Looting
+Bartered Cow
+Forest x10
+
+[Bot2 Deck]
+Black Lotus
+Mox Jet
+Leyline of the Void
+Island x20
+
+[Actions]
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Black Lotus.Activate(Color: Black)
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Leyline of the Void.Cast
+[T3 Bot1.Main1]
+? Bot2.Battlefield = Leyline of the Void; Mox Jet
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Faithless Looting.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bartered Cow; Forest)
+? Exile = Bartered Cow; Faithless Looting; Forest
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield = Food Token; Mountain
+Bot1.Graveyard.Bartered Cow = (absent)

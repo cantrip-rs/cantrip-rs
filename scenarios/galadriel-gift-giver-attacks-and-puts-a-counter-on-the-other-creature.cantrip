@@ -1,0 +1,50 @@
+# Galadriel attacks on turn 3 and chooses the first mode: a +1/+1 counter on another target creature (CR 700.2a, 122.1a). Her own
+# controller has no other creature, so Bot2's Memnite (cast on turn 2) is the only legal target and is chosen without a prompt. The
+# counter makes it a 2/2 and Galadriel's 4 damage takes Bot2 from 20 to 16. Galadriel herself is not a legal target ("another").
+
+[Bot1 Deck]
+Mox Emerald
+Mox Pearl
+Black Lotus
+Galadriel, Gift-Giver
+Plains x14
+
+[Bot2 Deck]
+Memnite
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Galadriel, Gift-Giver.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(2)
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Galadriel, Gift-Giver > Bot2)
+Bot1.Modes(1)
+Bot1.Pass
+Bot2.Pass
+? Bot2.Battlefield.Memnite.Counters.PlusOnePlusOne = 1
+? Bot2.Battlefield.Memnite.Power = 2
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 16
+Bot2.Battlefield.Memnite.Power = 2
+Bot2.Battlefield.Memnite.Toughness = 2
+Bot1.Battlefield.Galadriel, Gift-Giver.Power = 4
+Bot1.Battlefield.Treasure Token = (absent)

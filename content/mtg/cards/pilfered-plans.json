@@ -1,0 +1,6 @@
+{
+  "name": "Pilfered Plans",
+  "manaCost": "{1}{U}{B}",
+  "type": "Sorcery",
+  "oracleText": "Target player mills two cards. Draw two cards."
+}

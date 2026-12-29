@@ -1,0 +1,44 @@
+# Catacomb Sifter ({1}{B}{G}, devoid CR 702.114a, 2/3): when it enters, it creates one 1/1 colorless Eldrazi Scion (CR 111.1). Nothing else dies,
+# so no scry trigger happens. Bot1 pays with Mox Jet (B), Mox Emerald (G) and an Island (1), all activated before the cast.
+
+[Bot1 Deck]
+Mox Jet
+Mox Emerald
+Island
+Catacomb Sifter
+Island
+Island
+Island
+Mox Sapphire
+Island x12
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Catacomb Sifter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Bot1.Mana =
+? Stack.Count = 0
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Battlefield.Catacomb Sifter.Power = 2
+Bot1.Battlefield.Catacomb Sifter.Toughness = 3
+Bot1.Battlefield.Catacomb Sifter.Colors = (absent)
+Bot1.Battlefield.Eldrazi Scion Token.Power = 1
+Bot1.Battlefield.Eldrazi Scion Token.Colors = (absent)
+Bot2.Life = 20

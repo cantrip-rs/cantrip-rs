@@ -1,0 +1,6 @@
+{
+  "name": "Reviving Dose",
+  "manaCost": "{2}{W}",
+  "type": "Instant",
+  "oracleText": "You gain 3 life.\nDraw a card."
+}

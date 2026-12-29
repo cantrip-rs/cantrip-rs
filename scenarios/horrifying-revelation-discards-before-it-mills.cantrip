@@ -1,0 +1,27 @@
+# Horrifying Revelation makes Bot3 discard first and mill second, so the milled Swamp lies on top of the discarded Island. Bot2,
+# the other opponent, does neither.
+
+[Bot1 Deck]
+Mox Jet
+Horrifying Revelation
+Island x18
+
+[Bot2 Deck]
+Island x20
+
+[Bot3 Deck]
+Island x7
+Swamp
+Island x12
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Horrifying Revelation.Cast(Bot3)
+Bot3.Choose(Island)
+
+[Expect]
+Bot3.Graveyard = Swamp; Island
+Bot3.Hand.Count = 6
+Bot2.Graveyard.Count = 0
+Bot2.Hand.Count = 7

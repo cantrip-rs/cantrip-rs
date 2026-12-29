@@ -1,0 +1,62 @@
+# Intellect Devourer in a game of three: Bot2 and Bot3 each exile a card. Bot1 plays Bot3's Island and casts Bot2's Lightning
+# Bolt paying {B} (mana of any color). Killed, the Devourer returns nothing: both cards had left
+# exile (the 2022-06-10 ruling).
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Mox Jet
+Intellect Devourer
+Black Lotus
+Murder
+Swamp x20
+
+[Bot2 Deck]
+Lightning Bolt
+Giant Growth
+Mountain x20
+
+[Bot3 Deck]
+Island x24
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Intellect Devourer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot2.Choose(Lightning Bolt)
+Bot3.Choose(Island)
+? Exile.Count = 2
+Bot1.Exile.Island.Play
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Exile.Lightning Bolt.Cast(Bot3)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Murder.Cast(Bot1.Battlefield.Intellect Devourer)
+Bot1.Pass
+Bot2.Pass
+Bot3.Pass
+
+[Expect]
+Bot1.Graveyard.Intellect Devourer.Power = 2
+Bot3.Hand.Count = 6
+Bot3.Life = 17
+Bot1.Battlefield.Island.Subtypes = Island
+Bot2.Graveyard = Lightning Bolt

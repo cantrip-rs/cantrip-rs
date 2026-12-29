@@ -1,0 +1,70 @@
+# Silverskin Armor (+1/+1; an artifact in addition to its other types; equip {2}). Turn 1: Mox Pearl and Mox Jet pay for
+# the Armor, so the equip of Memnite is refused with no mana left. Turn 5 Mox Pearl and Mox Jet equip Accorder Paladin
+# (3/1): Paladin is 4/2 and an artifact.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Jet
+Silverskin Armor
+Accorder Paladin
+Memnite
+Lightning Bolt
+Lightning Bolt
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Silverskin Armor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+! Bot1.Battlefield.Silverskin Armor.Activate(Bot1.Battlefield.Memnite; Ability: Equip; Mana: short)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Accorder Paladin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Silverskin Armor.Activate(Bot1.Battlefield.Accorder Paladin; Ability: Equip)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Silverskin Armor.AttachedTo = Accorder Paladin
+Bot1.Battlefield.Accorder Paladin.Power = 4
+Bot1.Battlefield.Accorder Paladin.Toughness = 2
+Bot1.Battlefield.Accorder Paladin.Types = Creature; Artifact
+Bot1.Battlefield.Memnite.Power = 1
+Bot1.Battlefield.Memnite.Toughness = 1
+Bot1.Life = 20

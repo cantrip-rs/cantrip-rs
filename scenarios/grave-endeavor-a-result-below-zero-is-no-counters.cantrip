@@ -1,0 +1,59 @@
+# Grave Endeavor (CR 706.2, 107.1b): the results are those after modifiers. Two Xenosquirrels each lower a natural 1 by 1, to -1;
+# chosen for the creature, it is no counters at all (Grizzly Bears a plain 2/2), and the natural 5 drains.
+
+[Bot1 Deck]
+Black Lotus
+Mox Jet
+Xenosquirrels
+Xenosquirrels
+Black Lotus
+Black Lotus
+Grave Endeavor
+Entomb
+Forest
+Forest
+Grizzly Bears
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Dice]
+1; 5
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Xenosquirrels#1.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Xenosquirrels.Cast
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Entomb.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Search(Grizzly Bears)
+[T5 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Black)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Grave Endeavor.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(to make it 0)
+Bot1.Modes(to make it -1)
+Bot1.Modes(Keep the result)
+Bot1.Modes(result -1)
+Bot1.Choose(Grizzly Bears)
+
+[Expect]
+Bot1.DiceRolled = d10: -1 (natural 1); d10: 5
+Bot1.Battlefield.Grizzly Bears.Counters.PlusOnePlusOne = (absent)
+Bot1.Battlefield.Grizzly Bears.Power = 2
+Bot1.Life = 25
+Bot2.Life = 15

@@ -1,0 +1,45 @@
+# Cephalid Aristocrat: "Whenever this creature becomes the target of a spell or ability, mill two cards." Bot2's Shock on turn 2
+# and Bot2's Maze of Ith on turn 3 each target it, and each time Bot1, its controller, mills two. The Aristocrat, with toughness
+# 3, lives through the Shock.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Cephalid Aristocrat
+Island x16
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Maze of Ith
+Island x17
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Cephalid Aristocrat.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Maze of Ith.Play
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Cephalid Aristocrat)
+? Stack.Count = 2
+Bot2.Pass
+Bot1.Pass
+? Stack = Shock
+? Bot1.Library.Count = 11
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Cephalid Aristocrat > Bot2)
+Bot2.Battlefield.Maze of Ith.Activate(Cephalid Aristocrat)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 20
+Bot1.Library.Count = 8
+Bot1.Graveyard.Count = 5
+Bot2.Library.Count = 12

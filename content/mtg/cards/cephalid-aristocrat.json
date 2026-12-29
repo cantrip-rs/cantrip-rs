@@ -1,0 +1,8 @@
+{
+  "name": "Cephalid Aristocrat",
+  "manaCost": "{4}{U}",
+  "type": "Creature — Octopus Noble",
+  "power": 3,
+  "toughness": 3,
+  "oracleText": "Whenever this creature becomes the target of a spell or ability, mill two cards."
+}

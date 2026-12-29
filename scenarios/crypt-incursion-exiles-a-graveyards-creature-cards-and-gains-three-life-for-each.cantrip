@@ -1,0 +1,57 @@
+# Tome Scour fills both graveyards. The first Crypt Incursion targets Bot2: its two creature cards are exiled for 6 life, the
+# Shock stays, and Bot1's own Memnite in the graveyard is left alone. The second targets Bot1 itself and gains 3 for that one.
+
+[Variant]
+Bot1: hand 14; maximum 30
+
+[Bot1 Deck]
+Gleemox x6
+Tome Scour x2
+Crypt Incursion x2
+Island x4
+Memnite
+Island x4
+Island x20
+
+[Bot2 Deck]
+Island x7
+Memnite
+Ornithopter
+Shock
+Island x20
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Tome Scour.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Crypt Incursion.Cast(Bot2)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Life = 26
+? Bot2.Graveyard.Count = 4
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Battlefield.Gleemox.Activate(Color: Black)
+Bot1.Hand.Crypt Incursion.Cast(Bot1)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 29
+Bot2.Life = 20
+Exile = Memnite; Memnite; Ornithopter

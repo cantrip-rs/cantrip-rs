@@ -1,0 +1,55 @@
+# Artificial Evolution changes Beast to Goblin in the text of Ravenous Baloth (CR 612.2), so its ability reads "Sacrifice a
+# Goblin". Bot1 sacrifices Raging Goblin and gains 4 life.
+
+[Bot1 Deck]
+Black Lotus
+Ravenous Baloth
+Artificial Evolution
+Raging Goblin
+Mox Emerald
+Mox Sapphire
+Mox Ruby
+Wastes x20
+
+[Bot2 Deck]
+Wastes x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Ravenous Baloth.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Ravenous Baloth)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Beast)
+Bot1.Modes(Goblin)
+Bot1.Battlefield.Ravenous Baloth.Activate
+Bot1.Choose(Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 24
+Bot2.Life = 20
+Bot1.Battlefield.Ravenous Baloth.Power = 4
+Bot1.Battlefield.Raging Goblin = (absent)

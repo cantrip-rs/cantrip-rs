@@ -1,0 +1,6 @@
+{
+  "name": "From Beyond",
+  "manaCost": "{3}{G}",
+  "type": "Enchantment",
+  "oracleText": "Devoid (This card has no color.)\nAt the beginning of your upkeep, create a 1/1 colorless Eldrazi Scion creature token. It has \"Sacrifice this token: Add {C}.\"\n{1}{G}, Sacrifice this enchantment: Search your library for an Eldrazi card, reveal it, put it into your hand, then shuffle."
+}

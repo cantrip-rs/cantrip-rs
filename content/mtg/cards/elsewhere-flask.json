@@ -1,0 +1,6 @@
+{
+  "name": "Elsewhere Flask",
+  "manaCost": "{2}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, draw a card.\nSacrifice this artifact: Choose a basic land type. Each land you control becomes that type until end of turn."
+}

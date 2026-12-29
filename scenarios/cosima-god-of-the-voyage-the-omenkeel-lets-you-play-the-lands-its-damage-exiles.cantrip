@@ -1,0 +1,66 @@
+# The Omenkeel, the back face of Cosima (CR 712.3b), crewed by Memnite, deals 3 combat damage on turn 3: Bot2 exiles its top three cards. Bot1 may play the
+# lands among them while they stay exiled, not cast the Lightning Bolt or Malakir Rebirth with {R} or {B} at hand, but play that card's land face
+# Malakir Mire, on turn 5, after Disenchant has destroyed The Omenkeel (the ruling). Each is that turn's land play: a second is refused.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Ruby
+Memnite
+Cosima, God of the Voyage
+Island x20
+
+[Bot2 Deck]
+Mox Pearl
+Mox Emerald
+Disenchant
+Island
+Island
+Island
+Island
+Island
+Mountain
+Malakir Rebirth
+Lightning Bolt
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Cosima, God of the Voyage.Cast(Ability: back face)
+[T3 Bot1.Main1]
+Bot1.Battlefield.The Omenkeel.Activate(Ability: Crew)
+Bot1.Choose(Memnite)
+Bot1.Pass
+Bot2.Pass
+Bot1.Attack(The Omenkeel > Bot2)
+[T3 Bot1.Main2]
+? Bot2.Life = 17
+? Exile = Lightning Bolt; Malakir Rebirth; Mountain
+Bot1.Exile.Mountain.Play
+! Bot1.Exile.Malakir Rebirth.Play(Ability: back face)
+[T4 Bot2.Main1]
+! Bot2.Exile.Malakir Rebirth.Play(Ability: back face)
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Disenchant.Cast(Bot1.Battlefield.The Omenkeel)
+Bot2.Pass
+Bot1.Pass
+? Bot1.Battlefield.The Omenkeel = (absent)
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Exile.Malakir Rebirth.Cast(Bot1.Battlefield.Memnite)
+! Bot1.Exile.Lightning Bolt.Cast(Bot2)
+Bot1.Exile.Malakir Rebirth.Play(Ability: back face)
+
+[Expect]
+Turn = 5
+Exile = Lightning Bolt
+Bot1.Battlefield = Malakir Mire; Memnite; Mountain; Mox Jet; Mox Ruby; Mox Sapphire

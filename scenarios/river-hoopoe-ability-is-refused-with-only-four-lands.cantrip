@@ -1,0 +1,40 @@
+# River Hoopoe's ability costs {3}{G}{U}, five mana. On turn 7 Bot1 has four lands (Forest, Island, Forest, Plains), so the ability is refused
+# and Bot1 stays at 20 (CR 602.2b, 118.3).
+
+[Bot1 Deck]
+Forest
+Island
+River Hoopoe
+Forest
+Island
+Plains
+Plains
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Hand.River Hoopoe.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Pass
+Bot2.Pass
+[T7 Bot1.Main1]
+Bot1.Hand.Plains.Play
+! Bot1.Battlefield.River Hoopoe.Activate(Cost: short)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Life = 20
+Stack.Count = 0

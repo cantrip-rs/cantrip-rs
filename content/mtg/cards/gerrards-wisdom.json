@@ -1,0 +1,6 @@
+{
+  "name": "Gerrard's Wisdom",
+  "manaCost": "{2}{W}{W}",
+  "type": "Sorcery",
+  "oracleText": "You gain 2 life for each card in your hand."
+}

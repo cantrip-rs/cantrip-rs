@@ -1,0 +1,35 @@
+# Lily Bowen, Raging Grandma (CR 608.2h): destroyed with its upkeep ability on the stack, there is nothing to double or prune.
+
+[Bot1 Deck]
+Black Lotus
+Mox Emerald
+Mox Ruby
+Lily Bowen, Raging Grandma
+Shock
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Lily Bowen, Raging Grandma.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Upkeep]
+? Stack.Count = 1
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Shock.Cast(Bot1.Battlefield.Lily Bowen, Raging Grandma)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+
+[Expect]
+Bot1.Life = 20
+Bot1.Graveyard = Lily Bowen, Raging Grandma; Shock; Black Lotus

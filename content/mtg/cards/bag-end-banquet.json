@@ -1,0 +1,6 @@
+{
+  "name": "Bag End Banquet",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "When this artifact enters, create three Food tokens.\n{T}: Add {C} for each Food you control."
+}

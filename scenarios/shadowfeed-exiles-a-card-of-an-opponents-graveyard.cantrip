@@ -1,0 +1,32 @@
+# Shadowfeed takes a card of any graveyard: Bot2's Black Lotus is exiled from Bot2's graveyard and Bot1 gains 3 life.
+
+[Bot1 Deck]
+Shadowfeed
+Mox Jet
+Wastes x20
+
+[Bot2 Deck]
+Black Lotus
+Wastes x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Black Lotus.Activate(Color: Red)
+[T3 Bot1.Main1]
+Bot1.Hand.Shadowfeed.Cast(Bot2.Graveyard.Black Lotus)
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Life = 23
+Bot2.Life = 20
+Exile = Black Lotus
+Bot2.Graveyard.Count = 0

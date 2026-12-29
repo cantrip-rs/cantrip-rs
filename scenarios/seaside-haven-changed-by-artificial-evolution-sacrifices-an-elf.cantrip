@@ -1,0 +1,55 @@
+# Artificial Evolution changes Bird to Elf in Seaside Haven's text (CR 612.2), so its cost reads "Sacrifice an Elf": on turn 3
+# Judge's Familiar, a Bird, is refused and Llanowar Elves is sacrificed to draw a card.
+
+[Bot1 Deck]
+Seaside Haven
+Mox Pearl
+Mox Sapphire
+Mox Emerald
+Judge's Familiar
+Llanowar Elves
+Artificial Evolution
+Forest x15
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Seaside Haven.Play
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Judge's Familiar.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Llanowar Elves.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Seaside Haven)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Bird)
+Bot1.Modes(Elf)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Seaside Haven.Activate(Ability: Draw a card.)
+! Bot1.Choose(Judge's Familiar)
+Bot1.Choose(Llanowar Elves)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Graveyard = Llanowar Elves; Artificial Evolution
+Bot1.Hand.Count = 2
+Bot1.Battlefield.Judge's Familiar.Power = 1

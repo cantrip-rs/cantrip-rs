@@ -1,0 +1,34 @@
+# Kozilek's Unsealing {2}{U} (devoid, turn 1): the spawn trigger needs a creature spell with mana value 4, 5 or 6 (CR 603.2, 202.3).
+# Turn 1 Bot1 pays for the Unsealing with three Moxen, then casts Memnite (mana value 0, colorless creature spell): neither trigger fires,
+# so the battlefield holds three Moxen, the Unsealing and Memnite only, and no Eldrazi Spawn token is made.
+
+[Bot1 Deck]
+Mox Pearl
+Mox Sapphire
+Mox Jet
+Kozilek's Unsealing
+Memnite
+Island x2
+Island x8
+
+[Bot2 Deck]
+Island x15
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Kozilek's Unsealing.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Count = 5
+Bot1.Hand.Count = 2
+Bot2.Life = 20

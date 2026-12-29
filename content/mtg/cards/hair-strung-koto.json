@@ -1,0 +1,6 @@
+{
+  "name": "Hair-Strung Koto",
+  "manaCost": "{6}",
+  "type": "Artifact",
+  "oracleText": "Tap an untapped creature you control: Target player mills a card."
+}

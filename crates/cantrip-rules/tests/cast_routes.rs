@@ -2660,6 +2660,7 @@ fn a_permission_for_some_spells_judges_the_spell_the_card_is_cast_as() {
             (SpellsAllowed::InstantOrSorcery, as_instant_or_sorcery),
             (SpellsAllowed::Permanent, as_permanent),
             (SpellsAllowed::Creature, as_creature),
+            (SpellsAllowed::None, false),
         ];
         for (spells, open) in terms {
             let (mut game, spell) = game_with(name, Zone::exile, 0);

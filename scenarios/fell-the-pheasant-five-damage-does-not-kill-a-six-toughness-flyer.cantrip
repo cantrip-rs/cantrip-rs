@@ -1,0 +1,58 @@
+# Fell the Pheasant deals 5 damage, not 6: Bot1's Coastline Chimera (1/5 flying) gets a +1/+1 counter from The Art of Tea on T5, so it is
+# a 2/6 flyer. Five damage leaves it alive (6 toughness); the Chimera stays and two Foods are made (one by The Art of Tea, one by Fell).
+
+[Bot1 Deck]
+Fell the Pheasant
+Coastline Chimera
+The Art of Tea
+Mox Emerald
+Mox Sapphire
+Mox Pearl
+Plains
+Forest x6
+[Bot2 Deck]
+Island x20
+[Actions]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Plains.Play
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Coastline Chimera.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T5 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Hand.The Art of Tea.Cast(Bot1.Battlefield.Coastline Chimera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Plains.Activate
+Bot1.Hand.Fell the Pheasant.Cast(Bot1.Battlefield.Coastline Chimera)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+? Bot1.Battlefield.Coastline Chimera.Power = 2
+? Bot1.Battlefield.Coastline Chimera.Toughness = 6
+
+[Expect]
+Bot1.Battlefield = Coastline Chimera; Food Token; Food Token; Forest; Forest; Mox Emerald; Mox Pearl; Mox Sapphire; Plains
+Bot1.Graveyard = Fell the Pheasant; The Art of Tea

@@ -1,0 +1,62 @@
+# Ertai's Trickery ({U} instant): "Counter target spell if it was kicked" (CR 115.1a, 608.2b). It can target an unkicked
+# Highly Illogical, but the condition is false on resolution, so it does nothing and goes to Bot1's graveyard. Highly
+# Illogical then resolves and counters Bot1's Ornithopter.
+
+[Bot1 Deck]
+Island
+Mox Sapphire
+Mox Pearl
+Mox Ruby
+Mox Jet
+Ornithopter
+Ertai's Trickery
+Island x20
+
+[Bot2 Deck]
+Island
+Mountain
+Swamp
+Ornithopter
+Black Lotus
+Lightning Bolt
+Duress
+Highly Illogical
+Island x20
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+Bot1.Pass
+Bot2.Hand.Highly Illogical.Cast
+Bot2.Target(Stack.Ornithopter)
+Bot2.Battlefield.Island.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Ertai's Trickery.Cast(Highly Illogical)
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Stack.Count = 0
+Bot1.Graveyard.Count = 2
+Bot2.Graveyard.Count = 2
+Bot1.Battlefield = Island; Mox Sapphire; Mox Pearl; Mox Ruby; Mox Jet

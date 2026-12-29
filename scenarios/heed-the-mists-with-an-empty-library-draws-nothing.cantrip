@@ -1,0 +1,27 @@
+# Bot1 casts Heed the Mists with no card in its library. Nothing is milled, so there is no mana value to count and Bot1 draws no
+# cards. It does not try to draw from the empty library, so it does not lose.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Heed the Mists
+Island x3
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Heed the Mists.Cast
+
+[Expect]
+Result = InProgress
+Bot1.Hand.Count = 3
+Bot1.Library.Count = 0
+Bot1.Graveyard = Heed the Mists; Black Lotus
