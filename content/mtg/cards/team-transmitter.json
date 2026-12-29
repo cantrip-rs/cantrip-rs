@@ -1,0 +1,6 @@
+{
+  "name": "Team Transmitter",
+  "manaCost": "{3}",
+  "type": "Artifact",
+  "oracleText": "Whenever a Hero you control enters, you gain 1 life.\n{T}: Add one mana of any color."
+}

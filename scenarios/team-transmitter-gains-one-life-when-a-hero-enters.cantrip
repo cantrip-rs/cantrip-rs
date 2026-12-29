@@ -1,0 +1,56 @@
+# Team Transmitter's "Whenever a Hero you control enters, you gain 1 life." (CR 603.6a): Bot1's Memnite, a Construct, and
+# Bot2's Darwin, Adaptive Mutant, a Mutant Hero, do not trigger it. Bot1's own Darwin does on turn 3: 20 to 21.
+
+[Bot1 Deck]
+Black Lotus
+Team Transmitter
+Memnite
+Mox Emerald
+Forest
+Darwin, Adaptive Mutant
+Island x20
+
+[Bot2 Deck]
+Forest
+Mox Emerald
+Darwin, Adaptive Mutant
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Team Transmitter.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+[T2 Bot2.Main1]
+Bot2.Hand.Forest.Play
+Bot2.Hand.Mox Emerald.Cast
+Bot2.Battlefield.Forest.Activate
+Bot2.Battlefield.Mox Emerald.Activate
+Bot2.Hand.Darwin, Adaptive Mutant.Cast
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Darwin, Adaptive Mutant.Types = Creature
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Forest.Play
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Darwin, Adaptive Mutant.Cast
+? Bot1.Life = 20
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 1
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Turn = 3
+Bot1.Life = 21
+Bot2.Life = 20
