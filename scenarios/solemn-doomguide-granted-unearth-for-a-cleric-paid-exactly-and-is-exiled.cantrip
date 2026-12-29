@@ -1,0 +1,65 @@
+# Solemn Doomguide {3}{B}{B} grants unearth {1}{B} to each creature card in your graveyard that is a Cleric, Rogue, Warrior, or Wizard. Acolyte of
+# Xathrid is a Human Cleric (not an Elf); Lightning Bolt kills it on turn 3. Once Doomguide is on the battlefield (turn 9) the Acolyte in the
+# graveyard has unearth {1}{B}. Paid exactly on turn 11 with Swamp and Mountain, it is exiled at the end step (CR 702.84a).
+
+[Bot1 Deck]
+Acolyte of Xathrid
+Lightning Bolt
+Solemn Doomguide
+Mountain
+Swamp
+Swamp
+Forest
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Hand.Acolyte of Xathrid.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T3 Bot1.Main1]
+Bot1.Hand.Mountain.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot1.Battlefield.Acolyte of Xathrid)
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+[T7 Bot1.Main1]
+Bot1.Hand.Forest.Play
+[T9 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Forest.Activate
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Solemn Doomguide.Cast
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main1]
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mountain.Activate
+Bot1.Graveyard.Acolyte of Xathrid.Activate(Ability: Unearth)
+? Bot1.Mana =
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+[T11 Bot1.Main2]
+[T11 Bot1.End]
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 20
+Exile = Acolyte of Xathrid
+Bot1.Graveyard = Lightning Bolt
