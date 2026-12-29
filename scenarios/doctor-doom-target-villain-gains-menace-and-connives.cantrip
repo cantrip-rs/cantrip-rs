@@ -1,0 +1,45 @@
+# Doctor Doom at combat (CR 701.50a, 701.50c): the Villain he targets - himself - gains menace and connives. Discarding a Forest
+# on turn 1 triggers the drain (Bot2 -2), no counter; on turn 3 discarding Memnite puts a +1/+1 counter on him.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Doctor Doom, King of Latveria
+Forest
+Memnite
+Forest
+Forest
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doctor Doom, King of Latveria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+? Bot1.Battlefield.Doctor Doom, King of Latveria.Keywords = Menace
+? Bot1.Battlefield.Doctor Doom, King of Latveria.Power = 3
+Bot1.Pass
+Bot2.Pass
+? Bot2.Life = 18
+[T2 Bot2.Main1]
+? Bot1.Battlefield.Doctor Doom, King of Latveria.Keywords = (absent)
+[T3 Bot1.BeginCombat]
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Memnite)
+
+[Expect]
+Bot1.Battlefield.Doctor Doom, King of Latveria.Power = 4
+Bot2.Life = 18

@@ -1,0 +1,46 @@
+# Doctor Doom with "Villain" changed to "Goblin" (CR 612.2): the combat trigger reads Goblin and gives Raging Goblin menace.
+
+[Bot1 Deck]
+Black Lotus
+Mox Sapphire
+Mox Ruby
+Doctor Doom, King of Latveria
+Raging Goblin
+Black Lotus
+Artificial Evolution
+Forest x20
+
+[Bot2 Deck]
+Forest x20
+
+[Actions]
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Doctor Doom, King of Latveria.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Forest)
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Raging Goblin.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Artificial Evolution.Cast(Doctor Doom, King of Latveria)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Villain)
+Bot1.Modes(Goblin)
+[T3 Bot1.BeginCombat]
+Bot1.Target(Bot1.Battlefield.Raging Goblin)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Raging Goblin.Keywords = Haste; Menace
