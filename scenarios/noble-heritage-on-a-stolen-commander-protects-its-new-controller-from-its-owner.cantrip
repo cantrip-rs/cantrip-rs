@@ -1,0 +1,82 @@
+# Noble Heritage (CR 109.5, 122.6): Bot2 takes Isamaru, Bot1's commander, with Control Magic. It keeps the ability - Bot1 still owns
+# it - and "you" is now Bot2: at Bot2's upkeep Bot2 declines and Bot1 puts the counters on Memnite, so Bot2 has protection from
+# Bot1, whose Lightning Bolt can't target Bot2 and can target Isamaru. Bot1 puts its own two counters, and Bot1's Vorinclex,
+# Monstrous Raider makes them four.
+
+[Format]
+Commander
+
+[Bot1 Commander]
+Isamaru, Hound of Konda
+
+[Bot2 Commander]
+Raging Goblin
+
+[Bot1 Deck]
+Mox Pearl
+Mox Ruby
+Black Lotus
+Black Lotus
+Memnite
+Noble Heritage
+Vorinclex, Monstrous Raider
+Lightning Bolt
+Mountain x20
+
+[Bot2 Deck]
+Mox Sapphire
+Black Lotus
+Control Magic
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Black Lotus#1.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Command.Isamaru, Hound of Konda.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus#1.Activate(Color: Green)
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Vorinclex, Monstrous Raider.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Black Lotus.Cast
+Bot2.Pass
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot2.Hand.Control Magic.Cast(Bot1.Battlefield.Isamaru, Hound of Konda)
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Noble Heritage.Cast
+Bot1.Pass
+Bot2.Pass
+[T4 Bot2.Upkeep]
+? Stack.Count = 1
+Bot2.Pass
+Bot1.Pass
+Bot2.Choose()
+! Bot1.Choose(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Choose(Bot1.Battlefield.Memnite)
+? Bot1.Battlefield.Memnite.Counters.PlusOnePlusOne = 4
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Lightning Bolt.Cast(Bot2.Battlefield.Isamaru, Hound of Konda)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Battlefield.Isamaru, Hound of Konda = (absent)
+Bot2.Life = 40
