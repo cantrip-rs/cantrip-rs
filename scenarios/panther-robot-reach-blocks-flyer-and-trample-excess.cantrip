@@ -1,0 +1,62 @@
+# Panther Robot (8/8, reach, trample, "Affinity for artifacts" CR 702.41a) is cast on turn 5 with five Moxen.
+# On turn 6 Bot2's Ornithopter (0/2 flyer) attacks and Panther Robot blocks it: reach (CR 702.17b) makes the block legal.
+# On turn 7 Panther Robot attacks Bot2; Bot2's Memnite (1/1) blocks and trample assigns seven to Bot2: 20 - 7 = 13.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Ruby
+Mox Pearl
+Mox Jet
+Mox Emerald
+Panther Robot
+Island
+Island x18
+
+[Bot2 Deck]
+Ornithopter
+Memnite
+Island x18
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Hand.Ornithopter.Cast
+Bot2.Hand.Memnite.Cast
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot2.Hand.Island.Play
+Bot2.Pass
+Bot1.Pass
+[T5 Bot1.Main1]
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Panther Robot.Cast
+Bot1.Pass
+Bot2.Pass
+[T6 Bot2.DeclareAttackers]
+Bot2.Attack(Ornithopter > Bot1)
+Bot1.Block(Panther Robot > Ornithopter)
+Bot2.Pass
+Bot1.Pass
+[T7 Bot1.DeclareAttackers]
+Bot1.Attack(Panther Robot > Bot2)
+Bot2.Block(Memnite > Panther Robot)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Life = 13
+Bot1.Battlefield.Panther Robot.Power = 8
+Bot1.Battlefield.Panther Robot.Toughness = 8
