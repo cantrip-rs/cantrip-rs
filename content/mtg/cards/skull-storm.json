@@ -1,0 +1,6 @@
+{
+  "name": "Skull Storm",
+  "manaCost": "{7}{B}{B}",
+  "type": "Sorcery",
+  "oracleText": "When you cast this spell, copy it for each time you've cast your commander from the command zone this game.\nEach opponent sacrifices a creature of their choice. Each opponent who can't loses half their life, rounded up."
+}

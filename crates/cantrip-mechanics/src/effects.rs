@@ -3171,8 +3171,14 @@ pub fn may_gain_life_amount<const N: i32>(g: &mut dyn Game, item: &StackItem) ->
 /// less has no half to lose. Unstoppable Slasher and Dark Leo & Shredder print it for the player they damaged. The life
 /// actually lost, for "you gain life equal to the life lost this way" (Shard of the Nightbringer).
 pub fn lose_half_their_life(g: &mut dyn Game, player: PlayerId) -> i32 {
-    let life = g.state().player(player).life;
-    g.lose_life_together(&[(player, (life.max(0) + 1) / 2)])
+    each_loses_half_their_life(g, &[player])
+}
+
+/// `lose_half_their_life` for each of `players`, together: every half is of the life its player has before any is lost (CR 101.4).
+/// Betor, Kin to All (each opponent) and Skull Storm (each opponent who can't sacrifice a creature) print it.
+pub fn each_loses_half_their_life(g: &mut dyn Game, players: &[PlayerId]) -> i32 {
+    let losses: Vec<(PlayerId, i32)> = players.iter().map(|&p| (p, (g.state().player(p).life.max(0) + 1) / 2)).collect();
+    g.lose_life_together(&losses)
 }
 
 /// "They lose half their life, rounded up" of a trigger whose subject is the damaged player (see `lose_half_their_life`):

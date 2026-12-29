@@ -30,8 +30,8 @@ fn bigger_and_bigger(g: &mut dyn Game, item: &StackItem) -> Result<(), Suspend> 
     }
     if total_toughness(g, me) >= 40 {
         // Every opponent's half is worked out first, then they all lose it together (CR 101.4, 119.3).
-        let losses: Vec<(PlayerId, i32)> = g.state().opponents(me).map(|opponent| (opponent, (g.state().player(opponent).life.max(0) + 1) / 2)).collect();
-        g.lose_life_together(&losses);
+        let opponents: Vec<PlayerId> = g.state().opponents(me).collect();
+        effects::each_loses_half_their_life(g, &opponents);
     }
     Ok(())
 }
