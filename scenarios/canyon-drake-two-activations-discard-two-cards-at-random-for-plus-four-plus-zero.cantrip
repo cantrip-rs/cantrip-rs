@@ -1,0 +1,51 @@
+# Canyon Drake's ability can be activated again and again (CR 602.5): on turn 3 Bot1 plays an Island, pays {1} with the untapped Mountain
+# and then with the Island, discarding one card at random each time ([Dice] picks the first card both times). The Drake is 5/2 until
+# end of turn. Hand: five cards after the draw, four after the land, two after the discards.
+
+[Bot1 Deck]
+Black Lotus
+Canyon Drake
+Mountain
+Island x4
+Plains x30
+
+[Bot2 Deck]
+Island x20
+
+[Dice]
+1
+1
+
+[Actions]
+Bot1.Hand.Mountain.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mountain.Activate
+Bot1.Hand.Canyon Drake.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+Bot1.Hand.Island.Play
+Bot1.Battlefield.Mountain.Activate
+Bot1.Battlefield.Canyon Drake.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Canyon Drake.Activate
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot1.Battlefield.Canyon Drake.Power = 5
+Bot1.Battlefield.Canyon Drake.Toughness = 2
+Bot1.Hand.Count = 2
+Bot1.Graveyard.Count = 3
