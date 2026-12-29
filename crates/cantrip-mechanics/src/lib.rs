@@ -623,7 +623,7 @@ pub fn each_player_sacrifices(
     g: &mut dyn Game,
     source: ObjectId,
     count: u32,
-    kind: fn(&dyn Query, ObjectId) -> bool,
+    kind: impl Fn(&dyn Query, ObjectId) -> bool,
 ) -> Result<Vec<(PlayerId, ObjectId)>, Suspend> {
     let players: Vec<PlayerId> = g.state().apnap().collect();
     sacrifice_together(g, &players, source, count, kind)
@@ -758,7 +758,7 @@ fn sacrifice_together(
     players: &[PlayerId],
     source: ObjectId,
     count: u32,
-    kind: fn(&dyn Query, ObjectId) -> bool,
+    kind: impl Fn(&dyn Query, ObjectId) -> bool,
 ) -> Result<Vec<(PlayerId, ObjectId)>, Suspend> {
     let mut chosen = Vec::new();
     players::each_in_turn(g, players, |g, who| {

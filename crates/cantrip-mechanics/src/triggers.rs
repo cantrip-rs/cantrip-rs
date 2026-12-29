@@ -4774,6 +4774,18 @@ pub fn creature_you_control_leaves_without_dying(q: &dyn Query, me: &Asker, even
     creature_you_control_leaving_without_dying(q, me, Which::A, event)
 }
 
+/// "Whenever a creature you control leaves the battlefield" (CR 603.6c, 603.10a), looked back on: the creature as it last was on
+/// the battlefield, under the controller it last had, to whichever zone it went, the source too while it is a creature.
+/// Ninja Teen and Outpost Siege print it.
+pub fn creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
+    match event {
+        Event::ZoneChange { old, from, .. } if from.is(ZoneKind::Battlefield) && q.chars(*old).is(CardType::Creature) && q.obj(*old).controller == me.controller => {
+            Fired::PLAIN
+        }
+        _ => None,
+    }
+}
+
 /// "Whenever another creature you control leaves the battlefield" (CR 603.6c, 603.10a), looked back on: a creature other than
 /// the source, under its controller's control as it last was on the battlefield, to whichever zone it went. Dying counts too
 /// (unlike `another_creature_you_control_leaves_without_dying`). Aang at the Crossroads and Lunarch Veteran print it.

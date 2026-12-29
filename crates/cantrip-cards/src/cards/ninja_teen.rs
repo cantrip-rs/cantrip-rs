@@ -1,18 +1,7 @@
 use cantrip_api::*;
 use cantrip_mechanics::statics::{have_menace, plus_pt, your_creatures};
-use cantrip_mechanics::{class, effects, sneak};
+use cantrip_mechanics::{class, effects, sneak, triggers::creature_you_control_leaves};
 use cantrip_oracle as oracle;
-
-/// "Whenever a creature you control leaves the battlefield" (CR 603.10a), looked back on: the creature as it last was on the
-/// battlefield, under the controller it last had, wherever it went.
-fn creature_you_control_leaves(q: &dyn Query, me: &Asker, event: &Event) -> Option<Fired> {
-    match event {
-        Event::ZoneChange { old, from, .. } if from.is(ZoneKind::Battlefield) && q.chars(*old).is(CardType::Creature) && q.obj(*old).controller == me.controller => {
-            Fired::PLAIN
-        }
-        _ => None,
-    }
-}
 
 /// Level 2 and up (CR 717.2a): the Class's level as the layers ask for it.
 fn your_creatures_at_level_two(q: &dyn LayerQuery, source: ObjectId, affected: ObjectId, so_far: &Chars) -> bool {
