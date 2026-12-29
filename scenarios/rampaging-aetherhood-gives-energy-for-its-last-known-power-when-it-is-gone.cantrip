@@ -1,0 +1,49 @@
+# In response to the upkeep trigger Bot2 destroys it with Terror and pays {2} for ward with its last two mana. Its power was 4, so Bot1 still gets
+# four energy, and pays none.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Emerald
+Rampaging Aetherhood
+Island x20
+
+[Bot2 Deck]
+Island
+Sol Ring
+Terror
+Mox Sapphire
+Mox Jet
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampaging Aetherhood.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Island.Play
+Bot2.Battlefield.Island.Activate
+Bot2.Hand.Sol Ring.Cast
+Bot2.Hand.Mox Sapphire.Cast
+Bot2.Hand.Mox Jet.Cast
+[T3 Bot1.Upkeep]
+Bot1.Pass
+Bot2.Battlefield.Mox Sapphire.Activate
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Sol Ring.Activate
+Bot2.Hand.Terror.Cast(Bot1.Battlefield.Rampaging Aetherhood)
+Bot2.Pass
+Bot1.Pass
+Bot2.PayCost
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Rampaging Aetherhood; Black Lotus
+? Stack.Count = 1
+Bot1.Number(0)
+
+[Expect]
+Bot1.Energy = 4

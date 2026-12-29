@@ -1,0 +1,38 @@
+# In response to the upkeep trigger of turn 3 Befuddle takes its power to 0, so Bot1 gets no energy. On turn 5 it gives four, and Bot1 pays one for
+# one counter.
+
+[Bot1 Deck]
+Black Lotus
+Sol Ring
+Mox Emerald
+Rampaging Aetherhood
+Mox Sapphire
+Befuddle
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Green)
+Bot1.Hand.Sol Ring.Cast
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Rampaging Aetherhood.Cast
+Bot1.Hand.Mox Sapphire.Cast
+[T3 Bot1.Upkeep]
+Bot1.Battlefield.Sol Ring.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Hand.Befuddle.Cast(Bot1.Battlefield.Rampaging Aetherhood)
+[T3 Bot1.Main1]
+? Bot1.Energy = 0
+? Bot1.Battlefield.Rampaging Aetherhood.Power = 0
+? Bot1.Battlefield.Rampaging Aetherhood.Counters.PlusOnePlusOne = (absent)
+[T5 Bot1.Upkeep]
+Bot1.Number(1)
+
+[Expect]
+Bot1.Energy = 3
+Bot1.Battlefield.Rampaging Aetherhood.Power = 5
