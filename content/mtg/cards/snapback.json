@@ -1,0 +1,6 @@
+{
+  "name": "Snapback",
+  "manaCost": "{1}{U}",
+  "type": "Instant",
+  "oracleText": "You may exile a blue card from your hand rather than pay this spell's mana cost.\nReturn target creature to its owner's hand."
+}
