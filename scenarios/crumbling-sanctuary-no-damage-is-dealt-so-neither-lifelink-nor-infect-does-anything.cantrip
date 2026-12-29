@@ -1,0 +1,50 @@
+# On turn 3 Child of Night, with lifelink, and Glistener Elf, with infect, attack Bot2. Their 2 and 1 damage become
+# three exiled cards: Bot1 gains no life and Bot2 gets no poison counter.
+
+[Bot1 Deck]
+Black Lotus x3
+Crumbling Sanctuary
+Child of Night
+Glistener Elf
+Mox Emerald
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Battlefield.Black Lotus.Activate(Color: Black)
+Bot1.Hand.Crumbling Sanctuary.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Child of Night.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Hand.Glistener Elf.Cast
+Bot1.Pass
+Bot2.Pass
+[T3 Bot1.DeclareAttackers]
+Bot1.Attack(Child of Night > Bot2; Glistener Elf > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
+Bot2.Poison = 0
+Bot2.Library.Count = 9
+Exile.Count = 3
