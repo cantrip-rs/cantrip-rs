@@ -1,0 +1,8 @@
+{
+  "name": "Fire Servant",
+  "manaCost": "{3}{R}{R}",
+  "type": "Creature — Elemental",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "If a red instant or sorcery spell you control would deal damage, it deals double that damage instead."
+}
