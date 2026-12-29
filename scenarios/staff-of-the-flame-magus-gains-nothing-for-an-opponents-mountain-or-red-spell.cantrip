@@ -1,0 +1,43 @@
+# Staff of the Flame Magus: only its controller's Mountains and red spells count. Bot2 plays a Mountain and casts Raging Goblin ({R}) on
+# turn 2; the Staff gains Bot1 nothing, so Bot1 stays on 20 and Bot2 stays on 20.
+
+[Bot1 Deck]
+Mox Sapphire
+Mox Jet
+Mox Pearl
+Staff of the Flame Magus
+Island x20
+
+[Bot2 Deck]
+Mountain
+Raging Goblin
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Jet.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Hand.Staff of the Flame Magus.Cast
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Hand.Mountain.Play
+Bot2.Hand.Raging Goblin.Cast
+Bot2.Battlefield.Mountain.Activate
+Bot2.Pass
+Bot1.Pass
+? Stack.Count = 0
+? Bot1.Life = 20
+
+[Expect]
+Bot1.Life = 20
+Bot2.Life = 20
