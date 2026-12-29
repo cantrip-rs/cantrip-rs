@@ -1,0 +1,61 @@
+# Spelltwine: Lightning Bolt from Bot1's graveyard and Shock from Bot2's are exiled, copied and cast free, in the order Bot1
+# likes (CR 707.12, 608.2g); each must be cast, so Bot1 can't cancel the one begun. Black Lotus is no target, nor is Bot2's
+# card for the first target. Bot2 is dealt 3, then 2 + 3; the cards and Spelltwine stay in exile.
+
+[Bot1 Deck]
+Mox Ruby
+Lightning Bolt
+Mox Jet
+Dark Ritual
+Black Lotus
+Black Lotus
+Spelltwine
+Island x20
+
+[Bot2 Deck]
+Mox Ruby
+Shock
+Mox Jet
+Dark Ritual
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Lightning Bolt.Cast(Bot2)
+Bot1.Hand.Mox Jet.Cast
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Hand.Dark Ritual.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Ruby.Cast
+Bot2.Battlefield.Mox Ruby.Activate
+Bot2.Hand.Shock.Cast(Bot1)
+Bot2.Hand.Mox Jet.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Hand.Dark Ritual.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Black Lotus.Cast
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Hand.Spelltwine.Cast
+! Bot1.Target(Bot1.Graveyard.Black Lotus)
+! Bot1.Target(Bot2.Graveyard.Shock)
+Bot1.Target(Bot1.Graveyard.Lightning Bolt)
+! Bot1.Target(Bot1.Graveyard.Dark Ritual)
+Bot1.Target(Bot2.Graveyard.Shock)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Shock)
+! Bot1.Cancel
+Bot1.Target(Bot2)
+Bot1.Target(Bot2)
+? Stack = Lightning Bolt; Shock
+? Exile.Count = 3
+
+[Expect]
+Bot2.Life = 12
+Bot1.Life = 18
+Exile.Count = 3
+Bot1.Graveyard = Black Lotus; Black Lotus; Dark Ritual
+Bot2.Graveyard = Dark Ritual
