@@ -1,0 +1,63 @@
+# Dakmor Lancer ({4}{B}{B}): six mana with one black is refused. Its trigger does not say "may" or "an opponent
+# controls": Bot1's own Ornithopter is the only nonblack creature, the Lancer itself being black, and it is destroyed
+# (CR 603.3d).
+
+[Bot1 Deck]
+Dakmor Lancer
+Mox Jet
+Mox Emerald
+Mox Pearl
+Mox Sapphire
+Mox Ruby
+Ornithopter
+Plains
+Swamp x20
+
+[Bot2 Deck]
+Walking Corpse
+Mox Jet
+Mox Pearl
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Jet.Cast
+Bot1.Hand.Mox Emerald.Cast
+Bot1.Hand.Mox Pearl.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Hand.Ornithopter.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Mox Jet.Cast
+Bot2.Hand.Mox Pearl.Cast
+Bot2.Battlefield.Mox Jet.Activate
+Bot2.Battlefield.Mox Pearl.Activate
+Bot2.Hand.Walking Corpse.Cast
+[T3 Bot1.Main1]
+Bot1.Hand.Plains.Play
+Bot1.Battlefield.Plains.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+! Bot1.Hand.Dakmor Lancer.Cast(Mana: short)
+[T5 Bot1.Main1]
+Bot1.Hand.Swamp.Play
+Bot1.Battlefield.Swamp.Activate
+Bot1.Battlefield.Mox Jet.Activate
+Bot1.Battlefield.Mox Emerald.Activate
+Bot1.Battlefield.Mox Pearl.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Mox Ruby.Activate
+Bot1.Hand.Dakmor Lancer.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Count = 0
+? Bot1.Mana =
+
+[Expect]
+Bot1.Graveyard = Ornithopter
+Bot1.Battlefield.Dakmor Lancer.Power = 3
+Bot2.Battlefield.Walking Corpse.Power = 2
