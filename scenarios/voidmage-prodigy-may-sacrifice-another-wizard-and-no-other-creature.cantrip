@@ -1,0 +1,46 @@
+# CR 601.2h, 602.2b. For "Sacrifice a Wizard" Bot1 may choose the Prodigy or its Fugitive Wizard; its Memnite is
+# refused. It sacrifices the Fugitive Wizard, and Bot2's Ornithopter is countered.
+
+[Bot1 Deck]
+Voidmage Prodigy
+Black Lotus x2
+Mox Sapphire
+Fugitive Wizard
+Memnite
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Memnite.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Hand.Fugitive Wizard.Cast
+Bot1.Battlefield.Island.Activate
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Voidmage Prodigy.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Hand.Black Lotus.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.Voidmage Prodigy.Activate(Stack.Ornithopter)
+! Bot1.Choose(Memnite)
+Bot1.Choose(Fugitive Wizard)
+? Bot1.Mana = {U}
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Graveyard.Fugitive Wizard.Power = 1
+Bot1.Battlefield.Voidmage Prodigy.Power = 2
+Bot1.Battlefield.Memnite.Power = 1

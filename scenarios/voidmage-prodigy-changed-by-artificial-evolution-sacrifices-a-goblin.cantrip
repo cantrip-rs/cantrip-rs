@@ -1,0 +1,48 @@
+# CR 612.2. Artificial Evolution changes the word Wizard to Goblin on Voidmage Prodigy, in its text and its type line:
+# the Prodigy, now a Goblin, is all that can be sacrificed, and the Fugitive Wizard beside it stays.
+
+[Bot1 Deck]
+Voidmage Prodigy
+Black Lotus x2
+Artificial Evolution
+Mox Sapphire
+Fugitive Wizard
+Island
+Island x13
+
+[Bot2 Deck]
+Ornithopter
+Island x19
+
+[Actions]
+Bot1.Hand.Island.Play
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Voidmage Prodigy.Cast(Ability: Morph)
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Hand.Mox Sapphire.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Blue)
+Bot1.Battlefield.#1.Activate(Ability: morph cost)
+Bot1.Hand.Artificial Evolution.Cast(Bot1.Battlefield.Voidmage Prodigy)
+Bot1.Pass
+Bot2.Pass
+Bot1.Modes(Wizard)
+Bot1.Modes(Goblin)
+Bot1.Hand.Fugitive Wizard.Cast
+[T2 Bot2.Main1]
+Bot2.Hand.Ornithopter.Cast
+Bot2.Pass
+Bot1.Battlefield.Island.Activate
+Bot1.Battlefield.Mox Sapphire.Activate
+Bot1.Battlefield.Voidmage Prodigy.Activate(Stack.Ornithopter)
+Bot1.Pass
+Bot2.Pass
+
+[Expect]
+Bot2.Graveyard = Ornithopter
+Bot1.Battlefield.Voidmage Prodigy = (absent)
+Bot1.Battlefield.Fugitive Wizard.Power = 1
