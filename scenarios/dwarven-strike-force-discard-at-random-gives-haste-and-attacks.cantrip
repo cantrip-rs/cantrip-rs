@@ -1,0 +1,48 @@
+# Dwarven Strike Force, a 4/3: "Discard a card at random: This creature gains first strike and haste until end of turn." Cast
+# on turn 1, it has no haste of its own. On turn 3 the random discard (an Island, the only kind in hand) gives it haste, and it
+# attacks Bot2 for 4 (20 -> 16), as CR 302.6 allows only a creature that has been under control since the turn began or has haste.
+
+[Bot1 Deck]
+Mox Ruby x2
+Black Lotus
+Dwarven Strike Force
+Island x20
+
+[Bot2 Deck]
+Island x20
+
+[Actions]
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Mox Ruby.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Hand.Black Lotus.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Battlefield.Black Lotus.Activate(Color: Red)
+Bot1.Battlefield.Mox Ruby#1.Activate
+Bot1.Battlefield.Mox Ruby#2.Activate
+Bot1.Hand.Dwarven Strike Force.Cast
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+[T2 Bot2.Main1]
+Bot2.Pass
+Bot1.Pass
+Bot2.Pass
+Bot1.Pass
+[T3 Bot1.Main1]
+? Bot1.Battlefield.Dwarven Strike Force.Keywords = (absent)
+Bot1.Battlefield.Dwarven Strike Force.Activate
+Bot1.Pass
+Bot2.Pass
+? Bot1.Battlefield.Dwarven Strike Force.Keywords = FirstStrike; Haste
+Bot1.Attack(Dwarven Strike Force > Bot2)
+[T3 Bot1.Main2]
+
+[Expect]
+Bot2.Life = 16
+Bot1.Hand.Count = 3

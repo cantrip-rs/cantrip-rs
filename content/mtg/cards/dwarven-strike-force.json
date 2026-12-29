@@ -1,0 +1,8 @@
+{
+  "name": "Dwarven Strike Force",
+  "manaCost": "{4}{R}",
+  "type": "Creature — Dwarf Berserker",
+  "power": 4,
+  "toughness": 3,
+  "oracleText": "Discard a card at random: This creature gains first strike and haste until end of turn."
+}
