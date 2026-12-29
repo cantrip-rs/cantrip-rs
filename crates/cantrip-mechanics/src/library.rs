@@ -2652,16 +2652,23 @@ pub fn put_what_this_became_on_the_bottom(g: &mut dyn Game, item: &StackItem) ->
 /// top, Alabaster Dragon and Cavalier of Gales shuffle it in, and God-Eternal Rhonas, God-Eternal Oketra and Ilharg put it third
 /// from the top (`LibraryPlace::FromTop(2)`). Returns whether there was a card.
 pub fn put_what_this_became_into_library(g: &mut dyn Game, item: &StackItem, place: LibraryPlace) -> Result<bool, Suspend> {
-    let cards = g.found_all_after_move(item.object);
-    let owner = g.obj(item.object).owner;
+    put_what_it_became_into_library(g, item.object, item.object, place)
+}
+
+/// `put_what_this_became_into_library` for another object: what `left` became, as an ability of `source` puts it (CR 400.7e,
+/// 731.3c, 401.4). "Whenever a creature you control dies, put it on the bottom of its owner's library" (The Cauldron of
+/// Eternity) puts the creature it is about.
+pub fn put_what_it_became_into_library(g: &mut dyn Game, source: ObjectId, left: ObjectId, place: LibraryPlace) -> Result<bool, Suspend> {
+    let cards = g.found_all_after_move(left);
+    let owner = g.obj(left).owner;
     let arranged = match place {
         LibraryPlace::ShuffledIn if cards.is_empty() => {
             g.shuffle(owner);
             return Ok(false);
         }
         LibraryPlace::ShuffledIn => cards.clone(),
-        LibraryPlace::Top | LibraryPlace::FromTop(_) => ask_library_order(g, owner, item.object, &cards, DestinationKind::LibraryTop)?,
-        LibraryPlace::Bottom | LibraryPlace::BottomInRandomOrder => ask_library_order(g, owner, item.object, &cards, DestinationKind::LibraryBottom)?,
+        LibraryPlace::Top | LibraryPlace::FromTop(_) => ask_library_order(g, owner, source, &cards, DestinationKind::LibraryTop)?,
+        LibraryPlace::Bottom | LibraryPlace::BottomInRandomOrder => ask_library_order(g, owner, source, &cards, DestinationKind::LibraryBottom)?,
     };
     g.put_into_library(&arranged, place);
     Ok(!cards.is_empty())
