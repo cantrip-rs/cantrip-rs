@@ -1,0 +1,46 @@
+# Fractured Loyalty moved with its ability on the stack: Bot1's Aura Graft attaches it to Bot1's Ornithopter. "That creature" is
+# still the Memnite that became the target of Bot2's Giant Growth, not the creature enchanted now: Bot2 gains control of the
+# Memnite and Bot1 keeps the Ornithopter.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Fractured Loyalty
+Aura Graft
+Ornithopter
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Giant Growth
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Fractured Loyalty.Cast(Bot1.Battlefield.Memnite)
+[T3 Bot1.Main1]
+Bot1.Hand.Ornithopter.Cast
+[T4 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Battlefield.Gleemox.Activate(Color: Blue)
+Bot1.Hand.Aura Graft.Cast(Bot1.Battlefield.Fractured Loyalty)
+Bot1.Pass
+Bot2.Pass
+Bot1.Choose(Bot1.Battlefield.Ornithopter)
+? Bot1.Battlefield.Fractured Loyalty.AttachedTo = Ornithopter
+Bot2.Pass
+Bot1.Pass
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 4
+Bot1.Battlefield.Ornithopter.Power = 0

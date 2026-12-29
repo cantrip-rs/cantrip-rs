@@ -1,0 +1,45 @@
+# Fractured Loyalty: "that spell or ability's controller" is asked as the ability resolves. In a three-player game Bot3 gains
+# control of Bot2's Giant Growth with Commandeer in response, so Bot3 gains control of Bot1's Memnite, not Bot2.
+
+[Bot1 Deck]
+Gleemox x2
+Memnite
+Fractured Loyalty
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Giant Growth
+Island x30
+
+[Bot3 Deck]
+Commandeer
+Opt
+Brainstorm
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Fractured Loyalty.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot3.Hand.Commandeer.Cast(Stack.Giant Growth; Ability: Exile two blue)
+Bot3.Choose(Opt; Brainstorm)
+Bot3.Pass
+Bot1.Pass
+Bot2.Pass
+? Stack.Giant Growth.Controller = Bot3
+Bot2.Pass
+Bot3.Pass
+Bot1.Pass
+
+[Expect]
+Bot3.Battlefield.Memnite.Power = 4
+Bot2.Battlefield.Memnite = (absent)

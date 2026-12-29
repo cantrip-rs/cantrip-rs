@@ -1,0 +1,42 @@
+# Fractured Loyalty destroyed with its ability on the stack: the ability still resolves (CR 113.7a), and "that creature" is the
+# Memnite that became the target. Bot2 gains control of it.
+
+[Bot1 Deck]
+Gleemox x4
+Memnite
+Fractured Loyalty
+Disenchant
+Island x30
+
+[Bot2 Deck]
+Gleemox
+Giant Growth
+Island x30
+
+[Actions]
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Gleemox.Cast
+Bot1.Hand.Memnite.Cast
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Battlefield.Gleemox.Activate(Color: Red)
+Bot1.Hand.Fractured Loyalty.Cast(Bot1.Battlefield.Memnite)
+[T2 Bot2.Main1]
+Bot2.Hand.Gleemox.Cast
+Bot2.Battlefield.Gleemox.Activate(Color: Green)
+Bot2.Hand.Giant Growth.Cast(Bot1.Battlefield.Memnite)
+Bot2.Pass
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Battlefield.Gleemox.Activate(Color: White)
+Bot1.Hand.Disenchant.Cast(Bot1.Battlefield.Fractured Loyalty)
+Bot1.Pass
+Bot2.Pass
+? Bot1.Graveyard = Disenchant; Fractured Loyalty
+Bot2.Pass
+Bot1.Pass
+? Bot2.Battlefield.Memnite.Power = 1
+[T3 Bot1.Main1]
+
+[Expect]
+Bot2.Battlefield.Memnite.Power = 1
