@@ -8,12 +8,6 @@ fn exile_all_of(g: &mut dyn Game, kind: CardType) {
     g.exile_all(&all);
 }
 
-/// "Exile all artifacts."
-fn exile_artifacts(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
-    exile_all_of(g, CardType::Artifact);
-    Ok(())
-}
-
 /// "Exile all creatures."
 fn exile_creatures(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
     effects::exile_all_creatures(g);
@@ -34,7 +28,7 @@ fn exile_planeswalkers(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
 
 /// "Choose one —" (CR 700.2).
 static MODAL: ModalDef = modes(&[
-    mode(exile_artifacts, "Exile all artifacts."),
+    mode(effects::exile_all_artifacts, "Exile all artifacts."),
     mode(exile_creatures, "Exile all creatures."),
     mode(exile_enchantments, "Exile all enchantments."),
     mode(exile_planeswalkers, "Exile all planeswalkers."),

@@ -63,7 +63,8 @@ pub fn you_cast_it_from_your_hand(q: &dyn Query, id: ObjectId, player: PlayerId)
 /// "When this creature enters, if you cast it from your hand, ..." (CR 603.4, 601.2a, 109.5) as a triggered ability's `condition`, asked as
 /// it triggers and again as it resolves: `you_cast_it_from_your_hand` of the ability's source and controller. One put onto the
 /// battlefield without being cast or cast from the command zone does nothing; a Clone cast from your hand as a copy of it was cast so,
-/// and its copy of the ability does it (Wakening Sun's Avatar's rulings). Wakening Sun's Avatar and Radiant Performer print it.
+/// and its copy of the ability does it (Wakening Sun's Avatar's rulings). Wakening Sun's Avatar, Radiant Performer and Furnace
+/// Dragon print it.
 pub fn if_you_cast_it_from_your_hand(q: &dyn Query, asker: &Asker) -> bool {
     you_cast_it_from_your_hand(q, asker.source, asker.controller)
 }

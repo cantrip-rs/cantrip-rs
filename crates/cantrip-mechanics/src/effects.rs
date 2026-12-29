@@ -7561,6 +7561,14 @@ pub fn exile_all_creatures(g: &mut dyn Game) -> usize {
     g.permanents_left(&exiled).len()
 }
 
+/// "Exile all artifacts" (CR 406.2, 608.2f): every artifact on the battlefield, whoever controls it, in one move, tokens too. Farewell,
+/// Merciless Eviction and Furnace Dragon print it.
+pub fn exile_all_artifacts(g: &mut dyn Game, _: &StackItem) -> Result<(), Suspend> {
+    let artifacts: Vec<ObjectId> = g.state().battlefield().iter().copied().filter(|&id| g.chars(id).is(CardType::Artifact)).collect();
+    g.exile_all(&artifacts);
+    Ok(())
+}
+
 /// "Exile all graveyards" (CR 406.2): every card in every graveyard, each to its owner's exile zone, in one move (CR 608.2c).
 /// Rest in Peace and Farewell print it.
 pub fn exile_all_graveyards(g: &mut dyn Game) {
